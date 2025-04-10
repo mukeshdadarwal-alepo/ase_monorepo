@@ -90,26 +90,26 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
     private FinderPath _finderPathWithPaginationFindAll;
     private FinderPath _finderPathWithoutPaginationFindAll;
     private FinderPath _finderPathCountAll;
-    private FinderPath _finderPathWithPaginationFindByWebhookConfigId;
-    private FinderPath _finderPathWithoutPaginationFindByWebhookConfigId;
-    private FinderPath _finderPathCountByWebhookConfigId;
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
 
 
     /**
-     * Returns all the webhook parameters where webhookConfigId = &#63;.
+     * Returns all the webhook parameters where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @return the matching webhook parameters
      */
     @Override
-    public List<WebhookParameter> findByWebhookConfigId(long webhookConfigId)
+    public List<WebhookParameter> findByCompanyId(long companyId)
     {
-        return findByWebhookConfigId(webhookConfigId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the webhook parameters where webhookConfigId = &#63;.
+     * Returns a range of all the webhook parameters where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -122,21 +122,20 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
      * </p>
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of webhook parameters
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @return the range of matching webhook parameters
      */
     @Override
-    public List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, int start, int end)
+    public List<WebhookParameter> findByCompanyId(long companyId, int start, int end)
     {
-        return findByWebhookConfigId(webhookConfigId, start, end, null);
+        return findByCompanyId(companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the webhook parameters where webhookConfigId =
-     * &#63;.
+     * Returns an ordered range of all the webhook parameters where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -149,7 +148,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
      * </p>
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of webhook parameters
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -157,16 +156,14 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @return the ordered range of matching webhook parameters
      */
     @Override
-    public List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, int start, int end,
-            OrderByComparator<WebhookParameter> orderByComparator)
+    public List<WebhookParameter> findByCompanyId(long companyId, int start, int end, OrderByComparator<WebhookParameter> orderByComparator)
     {
-        return findByWebhookConfigId(webhookConfigId, start, end, orderByComparator, true);
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the webhook parameters where webhookConfigId =
-     * &#63;.
+     * Returns an ordered range of all the webhook parameters where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -179,7 +176,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
      * </p>
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of webhook parameters
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -188,8 +185,8 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @return the ordered range of matching webhook parameters
      */
     @Override
-    public List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, int start, int end,
-            OrderByComparator<WebhookParameter> orderByComparator, boolean useFinderCache)
+    public List<WebhookParameter> findByCompanyId(long companyId, int start, int end, OrderByComparator<WebhookParameter> orderByComparator,
+            boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -197,14 +194,14 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         {
             if (useFinderCache)
             {
-                finderPath = _finderPathWithoutPaginationFindByWebhookConfigId;
-                finderArgs = new Object[]{webhookConfigId};
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
             }
         }
         else if (useFinderCache)
         {
-            finderPath = _finderPathWithPaginationFindByWebhookConfigId;
-            finderArgs = new Object[]{webhookConfigId, start, end, orderByComparator};
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
         }
         List<WebhookParameter> list = null;
         if (useFinderCache)
@@ -214,7 +211,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
             {
                 for (WebhookParameter webhookParameter : list)
                 {
-                    if (webhookConfigId != webhookParameter.getWebhookConfigId())
+                    if (companyId != webhookParameter.getCompanyId())
                     {
                         list = null;
                         break;
@@ -234,7 +231,500 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
                 sb = new StringBundler(3);
             }
             sb.append(_SQL_SELECT_WEBHOOKPARAMETER_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(WebhookParameterModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<WebhookParameter>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first webhook parameter in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching webhook parameter
+     * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
+     *             be found
+     */
+    @Override
+    public WebhookParameter findByCompanyId_First(long companyId, OrderByComparator<WebhookParameter> orderByComparator)
+            throws NoSuchWebhookParameterException
+    {
+        WebhookParameter webhookParameter = fetchByCompanyId_First(companyId, orderByComparator);
+        if (webhookParameter != null)
+        {
+            return webhookParameter;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchWebhookParameterException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first webhook parameter in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching webhook parameter, or <code>null</code> if a matching
+     *         webhook parameter could not be found
+     */
+    @Override
+    public WebhookParameter fetchByCompanyId_First(long companyId, OrderByComparator<WebhookParameter> orderByComparator)
+    {
+        List<WebhookParameter> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last webhook parameter in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching webhook parameter
+     * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
+     *             be found
+     */
+    @Override
+    public WebhookParameter findByCompanyId_Last(long companyId, OrderByComparator<WebhookParameter> orderByComparator)
+            throws NoSuchWebhookParameterException
+    {
+        WebhookParameter webhookParameter = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (webhookParameter != null)
+        {
+            return webhookParameter;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchWebhookParameterException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last webhook parameter in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching webhook parameter, or <code>null</code> if a matching
+     *         webhook parameter could not be found
+     */
+    @Override
+    public WebhookParameter fetchByCompanyId_Last(long companyId, OrderByComparator<WebhookParameter> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<WebhookParameter> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the webhook parameters before and after the current webhook parameter in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param webhookParameterId the primary key of the current webhook parameter
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next webhook parameter
+     * @throws NoSuchWebhookParameterException if a webhook parameter with the primary key
+     *             could not be found
+     */
+    @Override
+    public WebhookParameter[] findByCompanyId_PrevAndNext(long webhookParameterId, long companyId,
+            OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException
+    {
+        WebhookParameter webhookParameter = findByPrimaryKey(webhookParameterId);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            WebhookParameter[] array = new WebhookParameterImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, webhookParameter, companyId, orderByComparator, true);
+            array[1] = webhookParameter;
+            array[2] = getByCompanyId_PrevAndNext(session, webhookParameter, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected WebhookParameter getByCompanyId_PrevAndNext(Session session, WebhookParameter webhookParameter, long companyId,
+            OrderByComparator<WebhookParameter> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_WEBHOOKPARAMETER_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(WebhookParameterModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(webhookParameter))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<WebhookParameter> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the webhook parameters where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (WebhookParameter webhookParameter : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(webhookParameter);
+        }
+    }
+
+
+    /**
+     * Returns the number of webhook parameters where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching webhook parameters
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_WEBHOOKPARAMETER_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "webhookParameter.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByWebhookConfigId;
+    private FinderPath _finderPathWithoutPaginationFindByWebhookConfigId;
+    private FinderPath _finderPathCountByWebhookConfigId;
+
+
+    /**
+     * Returns all the webhook parameters where webhookConfigId = &#63; and companyId =
+     * &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @return the matching webhook parameters
+     */
+    @Override
+    public List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId)
+    {
+        return findByWebhookConfigId(webhookConfigId, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the webhook parameters where webhookConfigId = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
+     * </p>
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook parameters
+     * @param end the upper bound of the range of webhook parameters (not inclusive)
+     * @return the range of matching webhook parameters
+     */
+    @Override
+    public List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId, int start, int end)
+    {
+        return findByWebhookConfigId(webhookConfigId, companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the webhook parameters where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
+     * </p>
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook parameters
+     * @param end the upper bound of the range of webhook parameters (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching webhook parameters
+     */
+    @Override
+    public List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId, int start, int end,
+            OrderByComparator<WebhookParameter> orderByComparator)
+    {
+        return findByWebhookConfigId(webhookConfigId, companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the webhook parameters where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
+     * </p>
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook parameters
+     * @param end the upper bound of the range of webhook parameters (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching webhook parameters
+     */
+    @Override
+    public List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId, int start, int end,
+            OrderByComparator<WebhookParameter> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByWebhookConfigId;
+                finderArgs = new Object[]{webhookConfigId, companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByWebhookConfigId;
+            finderArgs = new Object[]{webhookConfigId, companyId, start, end, orderByComparator};
+        }
+        List<WebhookParameter> list = null;
+        if (useFinderCache)
+        {
+            list = (List<WebhookParameter>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (WebhookParameter webhookParameter : list)
+                {
+                    if ((webhookConfigId != webhookParameter.getWebhookConfigId()) || (companyId != webhookParameter.getCompanyId()))
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(4);
+            }
+            sb.append(_SQL_SELECT_WEBHOOKPARAMETER_WHERE);
             sb.append(_FINDER_COLUMN_WEBHOOKCONFIGID_WEBHOOKCONFIGID_2);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGID_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -251,6 +741,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(webhookConfigId);
+                queryPos.add(companyId);
                 list = (List<WebhookParameter>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -273,9 +764,10 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
 
     /**
      * Returns the first webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching webhook parameter
@@ -283,18 +775,20 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *             be found
      */
     @Override
-    public WebhookParameter findByWebhookConfigId_First(long webhookConfigId, OrderByComparator<WebhookParameter> orderByComparator)
+    public WebhookParameter findByWebhookConfigId_First(long webhookConfigId, long companyId, OrderByComparator<WebhookParameter> orderByComparator)
             throws NoSuchWebhookParameterException
     {
-        WebhookParameter webhookParameter = fetchByWebhookConfigId_First(webhookConfigId, orderByComparator);
+        WebhookParameter webhookParameter = fetchByWebhookConfigId_First(webhookConfigId, companyId, orderByComparator);
         if (webhookParameter != null)
         {
             return webhookParameter;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("webhookConfigId=");
         sb.append(webhookConfigId);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchWebhookParameterException(sb.toString());
     }
@@ -302,18 +796,19 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
 
     /**
      * Returns the first webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
     @Override
-    public WebhookParameter fetchByWebhookConfigId_First(long webhookConfigId, OrderByComparator<WebhookParameter> orderByComparator)
+    public WebhookParameter fetchByWebhookConfigId_First(long webhookConfigId, long companyId, OrderByComparator<WebhookParameter> orderByComparator)
     {
-        List<WebhookParameter> list = findByWebhookConfigId(webhookConfigId, 0, 1, orderByComparator);
+        List<WebhookParameter> list = findByWebhookConfigId(webhookConfigId, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -323,10 +818,11 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
 
 
     /**
-     * Returns the last webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the last webhook parameter in the ordered set where webhookConfigId = &#63;
+     * and companyId = &#63;.
      *
      * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching webhook parameter
@@ -334,42 +830,45 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *             be found
      */
     @Override
-    public WebhookParameter findByWebhookConfigId_Last(long webhookConfigId, OrderByComparator<WebhookParameter> orderByComparator)
+    public WebhookParameter findByWebhookConfigId_Last(long webhookConfigId, long companyId, OrderByComparator<WebhookParameter> orderByComparator)
             throws NoSuchWebhookParameterException
     {
-        WebhookParameter webhookParameter = fetchByWebhookConfigId_Last(webhookConfigId, orderByComparator);
+        WebhookParameter webhookParameter = fetchByWebhookConfigId_Last(webhookConfigId, companyId, orderByComparator);
         if (webhookParameter != null)
         {
             return webhookParameter;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("webhookConfigId=");
         sb.append(webhookConfigId);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchWebhookParameterException(sb.toString());
     }
 
 
     /**
-     * Returns the last webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the last webhook parameter in the ordered set where webhookConfigId = &#63;
+     * and companyId = &#63;.
      *
      * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
     @Override
-    public WebhookParameter fetchByWebhookConfigId_Last(long webhookConfigId, OrderByComparator<WebhookParameter> orderByComparator)
+    public WebhookParameter fetchByWebhookConfigId_Last(long webhookConfigId, long companyId, OrderByComparator<WebhookParameter> orderByComparator)
     {
-        int count = countByWebhookConfigId(webhookConfigId);
+        int count = countByWebhookConfigId(webhookConfigId, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<WebhookParameter> list = findByWebhookConfigId(webhookConfigId, count - 1, count, orderByComparator);
+        List<WebhookParameter> list = findByWebhookConfigId(webhookConfigId, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -380,10 +879,11 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
 
     /**
      * Returns the webhook parameters before and after the current webhook parameter in
-     * the ordered set where webhookConfigId = &#63;.
+     * the ordered set where webhookConfigId = &#63; and companyId = &#63;.
      *
      * @param webhookParameterId the primary key of the current webhook parameter
      * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next webhook parameter
@@ -391,7 +891,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *             could not be found
      */
     @Override
-    public WebhookParameter[] findByWebhookConfigId_PrevAndNext(long webhookParameterId, long webhookConfigId,
+    public WebhookParameter[] findByWebhookConfigId_PrevAndNext(long webhookParameterId, long webhookConfigId, long companyId,
             OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException
     {
         WebhookParameter webhookParameter = findByPrimaryKey(webhookParameterId);
@@ -400,9 +900,9 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         {
             session = openSession();
             WebhookParameter[] array = new WebhookParameterImpl[3];
-            array[0] = getByWebhookConfigId_PrevAndNext(session, webhookParameter, webhookConfigId, orderByComparator, true);
+            array[0] = getByWebhookConfigId_PrevAndNext(session, webhookParameter, webhookConfigId, companyId, orderByComparator, true);
             array[1] = webhookParameter;
-            array[2] = getByWebhookConfigId_PrevAndNext(session, webhookParameter, webhookConfigId, orderByComparator, false);
+            array[2] = getByWebhookConfigId_PrevAndNext(session, webhookParameter, webhookConfigId, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -417,20 +917,21 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
 
 
     protected WebhookParameter getByWebhookConfigId_PrevAndNext(Session session, WebhookParameter webhookParameter, long webhookConfigId,
-            OrderByComparator<WebhookParameter> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<WebhookParameter> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_WEBHOOKPARAMETER_WHERE);
         sb.append(_FINDER_COLUMN_WEBHOOKCONFIGID_WEBHOOKCONFIGID_2);
+        sb.append(_FINDER_COLUMN_WEBHOOKCONFIGID_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -505,6 +1006,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(webhookConfigId);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(webhookParameter))
@@ -525,14 +1027,16 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
 
 
     /**
-     * Removes all the webhook parameters where webhookConfigId = &#63; from the database.
+     * Removes all the webhook parameters where webhookConfigId = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      */
     @Override
-    public void removeByWebhookConfigId(long webhookConfigId)
+    public void removeByWebhookConfigId(long webhookConfigId, long companyId)
     {
-        for (WebhookParameter webhookParameter : findByWebhookConfigId(webhookConfigId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (WebhookParameter webhookParameter : findByWebhookConfigId(webhookConfigId, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(webhookParameter);
         }
@@ -540,22 +1044,25 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
 
 
     /**
-     * Returns the number of webhook parameters where webhookConfigId = &#63;.
+     * Returns the number of webhook parameters where webhookConfigId = &#63; and
+     * companyId = &#63;.
      *
      * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @return the number of matching webhook parameters
      */
     @Override
-    public int countByWebhookConfigId(long webhookConfigId)
+    public int countByWebhookConfigId(long webhookConfigId, long companyId)
     {
         FinderPath finderPath = _finderPathCountByWebhookConfigId;
-        Object[] finderArgs = new Object[]{webhookConfigId};
+        Object[] finderArgs = new Object[]{webhookConfigId, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_WEBHOOKPARAMETER_WHERE);
             sb.append(_FINDER_COLUMN_WEBHOOKCONFIGID_WEBHOOKCONFIGID_2);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGID_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -564,6 +1071,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(webhookConfigId);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -579,10 +1087,11 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_WEBHOOKCONFIGID_WEBHOOKCONFIGID_2 = "webhookParameter.webhookConfigId = ?";
-    private FinderPath _finderPathWithPaginationFindByWCI_Type;
-    private FinderPath _finderPathWithoutPaginationFindByWCI_Type;
-    private FinderPath _finderPathCountByWCI_Type;
+    private static final String _FINDER_COLUMN_WEBHOOKCONFIGID_WEBHOOKCONFIGID_2 = "webhookParameter.webhookConfigId = ? AND ";
+    private static final String _FINDER_COLUMN_WEBHOOKCONFIGID_COMPANYID_2 = "webhookParameter.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByWebhookConfigIdAndType;
+    private FinderPath _finderPathWithoutPaginationFindByWebhookConfigIdAndType;
+    private FinderPath _finderPathCountByWebhookConfigIdAndType;
 
 
     /**
@@ -593,9 +1102,9 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @return the matching webhook parameters
      */
     @Override
-    public List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type)
+    public List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type)
     {
-        return findByWCI_Type(webhookConfigId, type, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByWebhookConfigIdAndType(webhookConfigId, type, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
@@ -621,9 +1130,9 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @return the range of matching webhook parameters
      */
     @Override
-    public List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type, int start, int end)
+    public List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type, int start, int end)
     {
-        return findByWCI_Type(webhookConfigId, type, start, end, null);
+        return findByWebhookConfigIdAndType(webhookConfigId, type, start, end, null);
     }
 
 
@@ -651,10 +1160,10 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @return the ordered range of matching webhook parameters
      */
     @Override
-    public List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type, int start, int end,
+    public List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type, int start, int end,
             OrderByComparator<WebhookParameter> orderByComparator)
     {
-        return findByWCI_Type(webhookConfigId, type, start, end, orderByComparator, true);
+        return findByWebhookConfigIdAndType(webhookConfigId, type, start, end, orderByComparator, true);
     }
 
 
@@ -683,7 +1192,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @return the ordered range of matching webhook parameters
      */
     @Override
-    public List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type, int start, int end,
+    public List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type, int start, int end,
             OrderByComparator<WebhookParameter> orderByComparator, boolean useFinderCache)
     {
         type = Objects.toString(type, "");
@@ -693,13 +1202,13 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         {
             if (useFinderCache)
             {
-                finderPath = _finderPathWithoutPaginationFindByWCI_Type;
+                finderPath = _finderPathWithoutPaginationFindByWebhookConfigIdAndType;
                 finderArgs = new Object[]{webhookConfigId, type};
             }
         }
         else if (useFinderCache)
         {
-            finderPath = _finderPathWithPaginationFindByWCI_Type;
+            finderPath = _finderPathWithPaginationFindByWebhookConfigIdAndType;
             finderArgs = new Object[]{webhookConfigId, type, start, end, orderByComparator};
         }
         List<WebhookParameter> list = null;
@@ -730,16 +1239,16 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
                 sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_WEBHOOKPARAMETER_WHERE);
-            sb.append(_FINDER_COLUMN_WCI_TYPE_WEBHOOKCONFIGID_2);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_WEBHOOKCONFIGID_2);
             boolean bindType = false;
             if (type.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_WCI_TYPE_TYPE_3);
+                sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_TYPE_3);
             }
             else
             {
                 bindType = true;
-                sb.append(_FINDER_COLUMN_WCI_TYPE_TYPE_2);
+                sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_TYPE_2);
             }
             if (orderByComparator != null)
             {
@@ -794,10 +1303,10 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *             be found
      */
     @Override
-    public WebhookParameter findByWCI_Type_First(long webhookConfigId, String type, OrderByComparator<WebhookParameter> orderByComparator)
-            throws NoSuchWebhookParameterException
+    public WebhookParameter findByWebhookConfigIdAndType_First(long webhookConfigId, String type,
+            OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException
     {
-        WebhookParameter webhookParameter = fetchByWCI_Type_First(webhookConfigId, type, orderByComparator);
+        WebhookParameter webhookParameter = fetchByWebhookConfigIdAndType_First(webhookConfigId, type, orderByComparator);
         if (webhookParameter != null)
         {
             return webhookParameter;
@@ -825,9 +1334,10 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *         webhook parameter could not be found
      */
     @Override
-    public WebhookParameter fetchByWCI_Type_First(long webhookConfigId, String type, OrderByComparator<WebhookParameter> orderByComparator)
+    public WebhookParameter fetchByWebhookConfigIdAndType_First(long webhookConfigId, String type,
+            OrderByComparator<WebhookParameter> orderByComparator)
     {
-        List<WebhookParameter> list = findByWCI_Type(webhookConfigId, type, 0, 1, orderByComparator);
+        List<WebhookParameter> list = findByWebhookConfigIdAndType(webhookConfigId, type, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -849,10 +1359,10 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *             be found
      */
     @Override
-    public WebhookParameter findByWCI_Type_Last(long webhookConfigId, String type, OrderByComparator<WebhookParameter> orderByComparator)
-            throws NoSuchWebhookParameterException
+    public WebhookParameter findByWebhookConfigIdAndType_Last(long webhookConfigId, String type,
+            OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException
     {
-        WebhookParameter webhookParameter = fetchByWCI_Type_Last(webhookConfigId, type, orderByComparator);
+        WebhookParameter webhookParameter = fetchByWebhookConfigIdAndType_Last(webhookConfigId, type, orderByComparator);
         if (webhookParameter != null)
         {
             return webhookParameter;
@@ -880,14 +1390,15 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *         webhook parameter could not be found
      */
     @Override
-    public WebhookParameter fetchByWCI_Type_Last(long webhookConfigId, String type, OrderByComparator<WebhookParameter> orderByComparator)
+    public WebhookParameter fetchByWebhookConfigIdAndType_Last(long webhookConfigId, String type,
+            OrderByComparator<WebhookParameter> orderByComparator)
     {
-        int count = countByWCI_Type(webhookConfigId, type);
+        int count = countByWebhookConfigIdAndType(webhookConfigId, type);
         if (count == 0)
         {
             return null;
         }
-        List<WebhookParameter> list = findByWCI_Type(webhookConfigId, type, count - 1, count, orderByComparator);
+        List<WebhookParameter> list = findByWebhookConfigIdAndType(webhookConfigId, type, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -910,7 +1421,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *             could not be found
      */
     @Override
-    public WebhookParameter[] findByWCI_Type_PrevAndNext(long webhookParameterId, long webhookConfigId, String type,
+    public WebhookParameter[] findByWebhookConfigIdAndType_PrevAndNext(long webhookParameterId, long webhookConfigId, String type,
             OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException
     {
         type = Objects.toString(type, "");
@@ -920,9 +1431,9 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         {
             session = openSession();
             WebhookParameter[] array = new WebhookParameterImpl[3];
-            array[0] = getByWCI_Type_PrevAndNext(session, webhookParameter, webhookConfigId, type, orderByComparator, true);
+            array[0] = getByWebhookConfigIdAndType_PrevAndNext(session, webhookParameter, webhookConfigId, type, orderByComparator, true);
             array[1] = webhookParameter;
-            array[2] = getByWCI_Type_PrevAndNext(session, webhookParameter, webhookConfigId, type, orderByComparator, false);
+            array[2] = getByWebhookConfigIdAndType_PrevAndNext(session, webhookParameter, webhookConfigId, type, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -936,8 +1447,8 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
     }
 
 
-    protected WebhookParameter getByWCI_Type_PrevAndNext(Session session, WebhookParameter webhookParameter, long webhookConfigId, String type,
-            OrderByComparator<WebhookParameter> orderByComparator, boolean previous)
+    protected WebhookParameter getByWebhookConfigIdAndType_PrevAndNext(Session session, WebhookParameter webhookParameter, long webhookConfigId,
+            String type, OrderByComparator<WebhookParameter> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
@@ -950,16 +1461,16 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
             sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_WEBHOOKPARAMETER_WHERE);
-        sb.append(_FINDER_COLUMN_WCI_TYPE_WEBHOOKCONFIGID_2);
+        sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_WEBHOOKCONFIGID_2);
         boolean bindType = false;
         if (type.isEmpty())
         {
-            sb.append(_FINDER_COLUMN_WCI_TYPE_TYPE_3);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_TYPE_3);
         }
         else
         {
             bindType = true;
-            sb.append(_FINDER_COLUMN_WCI_TYPE_TYPE_2);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_TYPE_2);
         }
         if (orderByComparator != null)
         {
@@ -1066,9 +1577,9 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @param type the type
      */
     @Override
-    public void removeByWCI_Type(long webhookConfigId, String type)
+    public void removeByWebhookConfigIdAndType(long webhookConfigId, String type)
     {
-        for (WebhookParameter webhookParameter : findByWCI_Type(webhookConfigId, type, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (WebhookParameter webhookParameter : findByWebhookConfigIdAndType(webhookConfigId, type, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(webhookParameter);
         }
@@ -1084,26 +1595,26 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @return the number of matching webhook parameters
      */
     @Override
-    public int countByWCI_Type(long webhookConfigId, String type)
+    public int countByWebhookConfigIdAndType(long webhookConfigId, String type)
     {
         type = Objects.toString(type, "");
-        FinderPath finderPath = _finderPathCountByWCI_Type;
+        FinderPath finderPath = _finderPathCountByWebhookConfigIdAndType;
         Object[] finderArgs = new Object[]{webhookConfigId, type};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
             StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_WEBHOOKPARAMETER_WHERE);
-            sb.append(_FINDER_COLUMN_WCI_TYPE_WEBHOOKCONFIGID_2);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_WEBHOOKCONFIGID_2);
             boolean bindType = false;
             if (type.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_WCI_TYPE_TYPE_3);
+                sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_TYPE_3);
             }
             else
             {
                 bindType = true;
-                sb.append(_FINDER_COLUMN_WCI_TYPE_TYPE_2);
+                sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_TYPE_2);
             }
             String sql = sb.toString();
             Session session = null;
@@ -1132,11 +1643,11 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_WCI_TYPE_WEBHOOKCONFIGID_2 = "webhookParameter.webhookConfigId = ? AND ";
-    private static final String _FINDER_COLUMN_WCI_TYPE_TYPE_2 = "webhookParameter.type = ?";
-    private static final String _FINDER_COLUMN_WCI_TYPE_TYPE_3 = "(webhookParameter.type IS NULL OR webhookParameter.type = '')";
-    private FinderPath _finderPathFetchByC_WCI_N;
-    private FinderPath _finderPathCountByC_WCI_N;
+    private static final String _FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_WEBHOOKCONFIGID_2 = "webhookParameter.webhookConfigId = ? AND ";
+    private static final String _FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_TYPE_2 = "webhookParameter.type = ?";
+    private static final String _FINDER_COLUMN_WEBHOOKCONFIGIDANDTYPE_TYPE_3 = "(webhookParameter.type IS NULL OR webhookParameter.type = '')";
+    private FinderPath _finderPathFetchByWebhookConfigIdAndName;
+    private FinderPath _finderPathCountByWebhookConfigIdAndName;
 
 
     /**
@@ -1152,9 +1663,9 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *             be found
      */
     @Override
-    public WebhookParameter findByC_WCI_N(long companyId, long webhookConfigId, String name) throws NoSuchWebhookParameterException
+    public WebhookParameter findByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name) throws NoSuchWebhookParameterException
     {
-        WebhookParameter webhookParameter = fetchByC_WCI_N(companyId, webhookConfigId, name);
+        WebhookParameter webhookParameter = fetchByWebhookConfigIdAndName(companyId, webhookConfigId, name);
         if (webhookParameter == null)
         {
             StringBundler sb = new StringBundler(8);
@@ -1188,9 +1699,9 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *         parameter could not be found
      */
     @Override
-    public WebhookParameter fetchByC_WCI_N(long companyId, long webhookConfigId, String name)
+    public WebhookParameter fetchByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name)
     {
-        return fetchByC_WCI_N(companyId, webhookConfigId, name, true);
+        return fetchByWebhookConfigIdAndName(companyId, webhookConfigId, name, true);
     }
 
 
@@ -1207,7 +1718,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      *         parameter could not be found
      */
     @Override
-    public WebhookParameter fetchByC_WCI_N(long companyId, long webhookConfigId, String name, boolean useFinderCache)
+    public WebhookParameter fetchByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name, boolean useFinderCache)
     {
         name = Objects.toString(name, "");
         Object[] finderArgs = null;
@@ -1218,7 +1729,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         Object result = null;
         if (useFinderCache)
         {
-            result = finderCache.getResult(_finderPathFetchByC_WCI_N, finderArgs);
+            result = finderCache.getResult(_finderPathFetchByWebhookConfigIdAndName, finderArgs);
         }
         if (result instanceof WebhookParameter)
         {
@@ -1233,17 +1744,17 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         {
             StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_WEBHOOKPARAMETER_WHERE);
-            sb.append(_FINDER_COLUMN_C_WCI_N_COMPANYID_2);
-            sb.append(_FINDER_COLUMN_C_WCI_N_WEBHOOKCONFIGID_2);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_WEBHOOKCONFIGID_2);
             boolean bindName = false;
             if (name.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_WCI_N_NAME_3);
+                sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_NAME_3);
             }
             else
             {
                 bindName = true;
-                sb.append(_FINDER_COLUMN_C_WCI_N_NAME_2);
+                sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_NAME_2);
             }
             String sql = sb.toString();
             Session session = null;
@@ -1263,7 +1774,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
                 {
                     if (useFinderCache)
                     {
-                        finderCache.putResult(_finderPathFetchByC_WCI_N, finderArgs, list);
+                        finderCache.putResult(_finderPathFetchByWebhookConfigIdAndName, finderArgs, list);
                     }
                 }
                 else
@@ -1303,9 +1814,9 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @return the webhook parameter that was removed
      */
     @Override
-    public WebhookParameter removeByC_WCI_N(long companyId, long webhookConfigId, String name) throws NoSuchWebhookParameterException
+    public WebhookParameter removeByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name) throws NoSuchWebhookParameterException
     {
-        WebhookParameter webhookParameter = findByC_WCI_N(companyId, webhookConfigId, name);
+        WebhookParameter webhookParameter = findByWebhookConfigIdAndName(companyId, webhookConfigId, name);
         return remove(webhookParameter);
     }
 
@@ -1320,27 +1831,27 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
      * @return the number of matching webhook parameters
      */
     @Override
-    public int countByC_WCI_N(long companyId, long webhookConfigId, String name)
+    public int countByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name)
     {
         name = Objects.toString(name, "");
-        FinderPath finderPath = _finderPathCountByC_WCI_N;
+        FinderPath finderPath = _finderPathCountByWebhookConfigIdAndName;
         Object[] finderArgs = new Object[]{companyId, webhookConfigId, name};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
             StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_WEBHOOKPARAMETER_WHERE);
-            sb.append(_FINDER_COLUMN_C_WCI_N_COMPANYID_2);
-            sb.append(_FINDER_COLUMN_C_WCI_N_WEBHOOKCONFIGID_2);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_WEBHOOKCONFIGID_2);
             boolean bindName = false;
             if (name.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_WCI_N_NAME_3);
+                sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_NAME_3);
             }
             else
             {
                 bindName = true;
-                sb.append(_FINDER_COLUMN_C_WCI_N_NAME_2);
+                sb.append(_FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_NAME_2);
             }
             String sql = sb.toString();
             Session session = null;
@@ -1370,10 +1881,10 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_C_WCI_N_COMPANYID_2 = "webhookParameter.companyId = ? AND ";
-    private static final String _FINDER_COLUMN_C_WCI_N_WEBHOOKCONFIGID_2 = "webhookParameter.webhookConfigId = ? AND ";
-    private static final String _FINDER_COLUMN_C_WCI_N_NAME_2 = "webhookParameter.name = ?";
-    private static final String _FINDER_COLUMN_C_WCI_N_NAME_3 = "(webhookParameter.name IS NULL OR webhookParameter.name = '')";
+    private static final String _FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_COMPANYID_2 = "webhookParameter.companyId = ? AND ";
+    private static final String _FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_WEBHOOKCONFIGID_2 = "webhookParameter.webhookConfigId = ? AND ";
+    private static final String _FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_NAME_2 = "webhookParameter.name = ?";
+    private static final String _FINDER_COLUMN_WEBHOOKCONFIGIDANDNAME_NAME_3 = "(webhookParameter.name IS NULL OR webhookParameter.name = '')";
 
 
     public WebhookParameterPersistenceImpl()
@@ -1394,7 +1905,7 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
     public void cacheResult(WebhookParameter webhookParameter)
     {
         entityCache.putResult(WebhookParameterImpl.class, webhookParameter.getPrimaryKey(), webhookParameter);
-        finderCache.putResult(_finderPathFetchByC_WCI_N,
+        finderCache.putResult(_finderPathFetchByWebhookConfigIdAndName,
                 new Object[]{webhookParameter.getCompanyId(), webhookParameter.getWebhookConfigId(), webhookParameter.getName()}, webhookParameter);
     }
 
@@ -1473,8 +1984,8 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
     {
         Object[] args = new Object[]{webhookParameterModelImpl.getCompanyId(), webhookParameterModelImpl.getWebhookConfigId(),
                 webhookParameterModelImpl.getName()};
-        finderCache.putResult(_finderPathCountByC_WCI_N, args, Long.valueOf(1));
-        finderCache.putResult(_finderPathFetchByC_WCI_N, args, webhookParameterModelImpl);
+        finderCache.putResult(_finderPathCountByWebhookConfigIdAndName, args, Long.valueOf(1));
+        finderCache.putResult(_finderPathFetchByWebhookConfigIdAndName, args, webhookParameterModelImpl);
     }
 
 
@@ -1950,25 +2461,34 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByWebhookConfigId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByWebhookConfigId",
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
                 new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"webhookConfigId"}, true);
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
+        _finderPathWithPaginationFindByWebhookConfigId = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByWebhookConfigId", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"webhookConfigId", "companyId"}, true);
         _finderPathWithoutPaginationFindByWebhookConfigId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByWebhookConfigId",
-                new String[]{Long.class.getName()}, new String[]{"webhookConfigId"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"webhookConfigId", "companyId"}, true);
         _finderPathCountByWebhookConfigId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByWebhookConfigId",
-                new String[]{Long.class.getName()}, new String[]{"webhookConfigId"}, false);
-        _finderPathWithPaginationFindByWCI_Type = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByWCI_Type", new String[]{Long.class.getName(), String.class.getName(),
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"webhookConfigId", "companyId"}, false);
+        _finderPathWithPaginationFindByWebhookConfigIdAndType = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByWebhookConfigIdAndType", new String[]{Long.class.getName(), String.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"webhookConfigId", "type"}, true);
-        _finderPathWithoutPaginationFindByWCI_Type = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByWCI_Type",
-                new String[]{Long.class.getName(), String.class.getName()}, new String[]{"webhookConfigId", "type"}, true);
-        _finderPathCountByWCI_Type = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByWCI_Type",
+        _finderPathWithoutPaginationFindByWebhookConfigIdAndType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+                "findByWebhookConfigIdAndType", new String[]{Long.class.getName(), String.class.getName()}, new String[]{"webhookConfigId", "type"},
+                true);
+        _finderPathCountByWebhookConfigIdAndType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByWebhookConfigIdAndType",
                 new String[]{Long.class.getName(), String.class.getName()}, new String[]{"webhookConfigId", "type"}, false);
-        _finderPathFetchByC_WCI_N = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByC_WCI_N",
+        _finderPathFetchByWebhookConfigIdAndName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByWebhookConfigIdAndName",
                 new String[]{Long.class.getName(), Long.class.getName(), String.class.getName()},
                 new String[]{"companyId", "webhookConfigId", "name"}, true);
-        _finderPathCountByC_WCI_N = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByC_WCI_N",
+        _finderPathCountByWebhookConfigIdAndName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByWebhookConfigIdAndName",
                 new String[]{Long.class.getName(), Long.class.getName(), String.class.getName()},
                 new String[]{"companyId", "webhookConfigId", "name"}, false);
     }

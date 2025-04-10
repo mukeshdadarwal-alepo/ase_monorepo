@@ -24,4 +24,5 @@ create index IX_C31606C6 on webhook_config (companyId, eventType[$COLUMN_LENGTH:
 create unique index IX_45A05893 on webhook_config (companyId, eventType[$COLUMN_LENGTH:75$], httpMethod[$COLUMN_LENGTH:75$], executionOrder);
 
 create unique index IX_869E102 on webhook_parameter (companyId, webhookConfigId, name[$COLUMN_LENGTH:75$]);
+create index IX_962488CB on webhook_parameter (webhookConfigId, companyId);
 create index IX_792D62B on webhook_parameter (webhookConfigId, type[$COLUMN_LENGTH:75$]);

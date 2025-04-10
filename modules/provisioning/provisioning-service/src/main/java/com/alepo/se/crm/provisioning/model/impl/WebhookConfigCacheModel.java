@@ -178,7 +178,7 @@ public class WebhookConfigCacheModel implements CacheModel<WebhookConfig>, Exter
         httpMethod = objectInput.readUTF();
         active = objectInput.readBoolean();
         executionOrder = objectInput.readLong();
-        async = objectInput.readInt();
+        async = objectInput.readBoolean();
     }
 
 
@@ -231,7 +231,7 @@ public class WebhookConfigCacheModel implements CacheModel<WebhookConfig>, Exter
         }
         objectOutput.writeBoolean(active);
         objectOutput.writeLong(executionOrder);
-        objectOutput.writeInt(async);
+        objectOutput.writeBoolean(async);
     }
 
     public long webhookConfigId;
@@ -245,5 +245,5 @@ public class WebhookConfigCacheModel implements CacheModel<WebhookConfig>, Exter
     public String httpMethod;
     public boolean active;
     public long executionOrder;
-    public int async;
+    public boolean async;
 }

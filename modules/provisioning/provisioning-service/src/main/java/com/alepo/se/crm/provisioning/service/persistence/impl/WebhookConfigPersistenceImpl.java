@@ -571,9 +571,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "webhookConfig.companyId = ?";
-    private FinderPath _finderPathWithPaginationFindByC_ET;
-    private FinderPath _finderPathWithoutPaginationFindByC_ET;
-    private FinderPath _finderPathCountByC_ET;
+    private FinderPath _finderPathWithPaginationFindByEventType;
+    private FinderPath _finderPathWithoutPaginationFindByEventType;
+    private FinderPath _finderPathCountByEventType;
 
 
     /**
@@ -584,9 +584,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_ET(long companyId, String eventType)
+    public List<WebhookConfig> findByEventType(long companyId, String eventType)
     {
-        return findByC_ET(companyId, eventType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByEventType(companyId, eventType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
@@ -612,9 +612,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the range of matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_ET(long companyId, String eventType, int start, int end)
+    public List<WebhookConfig> findByEventType(long companyId, String eventType, int start, int end)
     {
-        return findByC_ET(companyId, eventType, start, end, null);
+        return findByEventType(companyId, eventType, start, end, null);
     }
 
 
@@ -642,9 +642,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the ordered range of matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_ET(long companyId, String eventType, int start, int end, OrderByComparator<WebhookConfig> orderByComparator)
+    public List<WebhookConfig> findByEventType(long companyId, String eventType, int start, int end,
+            OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return findByC_ET(companyId, eventType, start, end, orderByComparator, true);
+        return findByEventType(companyId, eventType, start, end, orderByComparator, true);
     }
 
 
@@ -673,8 +674,8 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the ordered range of matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_ET(long companyId, String eventType, int start, int end, OrderByComparator<WebhookConfig> orderByComparator,
-            boolean useFinderCache)
+    public List<WebhookConfig> findByEventType(long companyId, String eventType, int start, int end,
+            OrderByComparator<WebhookConfig> orderByComparator, boolean useFinderCache)
     {
         eventType = Objects.toString(eventType, "");
         FinderPath finderPath = null;
@@ -683,13 +684,13 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         {
             if (useFinderCache)
             {
-                finderPath = _finderPathWithoutPaginationFindByC_ET;
+                finderPath = _finderPathWithoutPaginationFindByEventType;
                 finderArgs = new Object[]{companyId, eventType};
             }
         }
         else if (useFinderCache)
         {
-            finderPath = _finderPathWithPaginationFindByC_ET;
+            finderPath = _finderPathWithPaginationFindByEventType;
             finderArgs = new Object[]{companyId, eventType, start, end, orderByComparator};
         }
         List<WebhookConfig> list = null;
@@ -720,16 +721,16 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_WEBHOOKCONFIG_WHERE);
-            sb.append(_FINDER_COLUMN_C_ET_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_EVENTTYPE_COMPANYID_2);
             boolean bindEventType = false;
             if (eventType.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_ET_EVENTTYPE_3);
+                sb.append(_FINDER_COLUMN_EVENTTYPE_EVENTTYPE_3);
             }
             else
             {
                 bindEventType = true;
-                sb.append(_FINDER_COLUMN_C_ET_EVENTTYPE_2);
+                sb.append(_FINDER_COLUMN_EVENTTYPE_EVENTTYPE_2);
             }
             if (orderByComparator != null)
             {
@@ -784,10 +785,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             found
      */
     @Override
-    public WebhookConfig findByC_ET_First(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig findByEventType_First(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
             throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = fetchByC_ET_First(companyId, eventType, orderByComparator);
+        WebhookConfig webhookConfig = fetchByEventType_First(companyId, eventType, orderByComparator);
         if (webhookConfig != null)
         {
             return webhookConfig;
@@ -815,9 +816,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *         webhook config could not be found
      */
     @Override
-    public WebhookConfig fetchByC_ET_First(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig fetchByEventType_First(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
     {
-        List<WebhookConfig> list = findByC_ET(companyId, eventType, 0, 1, orderByComparator);
+        List<WebhookConfig> list = findByEventType(companyId, eventType, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -839,10 +840,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             found
      */
     @Override
-    public WebhookConfig findByC_ET_Last(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig findByEventType_Last(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
             throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = fetchByC_ET_Last(companyId, eventType, orderByComparator);
+        WebhookConfig webhookConfig = fetchByEventType_Last(companyId, eventType, orderByComparator);
         if (webhookConfig != null)
         {
             return webhookConfig;
@@ -870,14 +871,14 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *         webhook config could not be found
      */
     @Override
-    public WebhookConfig fetchByC_ET_Last(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig fetchByEventType_Last(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
     {
-        int count = countByC_ET(companyId, eventType);
+        int count = countByEventType(companyId, eventType);
         if (count == 0)
         {
             return null;
         }
-        List<WebhookConfig> list = findByC_ET(companyId, eventType, count - 1, count, orderByComparator);
+        List<WebhookConfig> list = findByEventType(companyId, eventType, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -900,7 +901,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             not be found
      */
     @Override
-    public WebhookConfig[] findByC_ET_PrevAndNext(long webhookConfigId, long companyId, String eventType,
+    public WebhookConfig[] findByEventType_PrevAndNext(long webhookConfigId, long companyId, String eventType,
             OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException
     {
         eventType = Objects.toString(eventType, "");
@@ -910,9 +911,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         {
             session = openSession();
             WebhookConfig[] array = new WebhookConfigImpl[3];
-            array[0] = getByC_ET_PrevAndNext(session, webhookConfig, companyId, eventType, orderByComparator, true);
+            array[0] = getByEventType_PrevAndNext(session, webhookConfig, companyId, eventType, orderByComparator, true);
             array[1] = webhookConfig;
-            array[2] = getByC_ET_PrevAndNext(session, webhookConfig, companyId, eventType, orderByComparator, false);
+            array[2] = getByEventType_PrevAndNext(session, webhookConfig, companyId, eventType, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -926,7 +927,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     }
 
 
-    protected WebhookConfig getByC_ET_PrevAndNext(Session session, WebhookConfig webhookConfig, long companyId, String eventType,
+    protected WebhookConfig getByEventType_PrevAndNext(Session session, WebhookConfig webhookConfig, long companyId, String eventType,
             OrderByComparator<WebhookConfig> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
@@ -940,16 +941,16 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
             sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_WEBHOOKCONFIG_WHERE);
-        sb.append(_FINDER_COLUMN_C_ET_COMPANYID_2);
+        sb.append(_FINDER_COLUMN_EVENTTYPE_COMPANYID_2);
         boolean bindEventType = false;
         if (eventType.isEmpty())
         {
-            sb.append(_FINDER_COLUMN_C_ET_EVENTTYPE_3);
+            sb.append(_FINDER_COLUMN_EVENTTYPE_EVENTTYPE_3);
         }
         else
         {
             bindEventType = true;
-            sb.append(_FINDER_COLUMN_C_ET_EVENTTYPE_2);
+            sb.append(_FINDER_COLUMN_EVENTTYPE_EVENTTYPE_2);
         }
         if (orderByComparator != null)
         {
@@ -1056,9 +1057,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @param eventType the event type
      */
     @Override
-    public void removeByC_ET(long companyId, String eventType)
+    public void removeByEventType(long companyId, String eventType)
     {
-        for (WebhookConfig webhookConfig : findByC_ET(companyId, eventType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (WebhookConfig webhookConfig : findByEventType(companyId, eventType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(webhookConfig);
         }
@@ -1074,26 +1075,26 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the number of matching webhook configs
      */
     @Override
-    public int countByC_ET(long companyId, String eventType)
+    public int countByEventType(long companyId, String eventType)
     {
         eventType = Objects.toString(eventType, "");
-        FinderPath finderPath = _finderPathCountByC_ET;
+        FinderPath finderPath = _finderPathCountByEventType;
         Object[] finderArgs = new Object[]{companyId, eventType};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
             StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_WEBHOOKCONFIG_WHERE);
-            sb.append(_FINDER_COLUMN_C_ET_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_EVENTTYPE_COMPANYID_2);
             boolean bindEventType = false;
             if (eventType.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_ET_EVENTTYPE_3);
+                sb.append(_FINDER_COLUMN_EVENTTYPE_EVENTTYPE_3);
             }
             else
             {
                 bindEventType = true;
-                sb.append(_FINDER_COLUMN_C_ET_EVENTTYPE_2);
+                sb.append(_FINDER_COLUMN_EVENTTYPE_EVENTTYPE_2);
             }
             String sql = sb.toString();
             Session session = null;
@@ -1122,12 +1123,12 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_C_ET_COMPANYID_2 = "webhookConfig.companyId = ? AND ";
-    private static final String _FINDER_COLUMN_C_ET_EVENTTYPE_2 = "webhookConfig.eventType = ?";
-    private static final String _FINDER_COLUMN_C_ET_EVENTTYPE_3 = "(webhookConfig.eventType IS NULL OR webhookConfig.eventType = '')";
-    private FinderPath _finderPathWithPaginationFindByC_A;
-    private FinderPath _finderPathWithoutPaginationFindByC_A;
-    private FinderPath _finderPathCountByC_A;
+    private static final String _FINDER_COLUMN_EVENTTYPE_COMPANYID_2 = "webhookConfig.companyId = ? AND ";
+    private static final String _FINDER_COLUMN_EVENTTYPE_EVENTTYPE_2 = "webhookConfig.eventType = ?";
+    private static final String _FINDER_COLUMN_EVENTTYPE_EVENTTYPE_3 = "(webhookConfig.eventType IS NULL OR webhookConfig.eventType = '')";
+    private FinderPath _finderPathWithPaginationFindByIsActive;
+    private FinderPath _finderPathWithoutPaginationFindByIsActive;
+    private FinderPath _finderPathCountByIsActive;
 
 
     /**
@@ -1138,9 +1139,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_A(long companyId, boolean active)
+    public List<WebhookConfig> findByIsActive(long companyId, boolean active)
     {
-        return findByC_A(companyId, active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByIsActive(companyId, active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
@@ -1166,9 +1167,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the range of matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_A(long companyId, boolean active, int start, int end)
+    public List<WebhookConfig> findByIsActive(long companyId, boolean active, int start, int end)
     {
-        return findByC_A(companyId, active, start, end, null);
+        return findByIsActive(companyId, active, start, end, null);
     }
 
 
@@ -1196,9 +1197,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the ordered range of matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_A(long companyId, boolean active, int start, int end, OrderByComparator<WebhookConfig> orderByComparator)
+    public List<WebhookConfig> findByIsActive(long companyId, boolean active, int start, int end, OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return findByC_A(companyId, active, start, end, orderByComparator, true);
+        return findByIsActive(companyId, active, start, end, orderByComparator, true);
     }
 
 
@@ -1227,7 +1228,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the ordered range of matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_A(long companyId, boolean active, int start, int end, OrderByComparator<WebhookConfig> orderByComparator,
+    public List<WebhookConfig> findByIsActive(long companyId, boolean active, int start, int end, OrderByComparator<WebhookConfig> orderByComparator,
             boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -1236,13 +1237,13 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         {
             if (useFinderCache)
             {
-                finderPath = _finderPathWithoutPaginationFindByC_A;
+                finderPath = _finderPathWithoutPaginationFindByIsActive;
                 finderArgs = new Object[]{companyId, active};
             }
         }
         else if (useFinderCache)
         {
-            finderPath = _finderPathWithPaginationFindByC_A;
+            finderPath = _finderPathWithPaginationFindByIsActive;
             finderArgs = new Object[]{companyId, active, start, end, orderByComparator};
         }
         List<WebhookConfig> list = null;
@@ -1273,8 +1274,8 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_WEBHOOKCONFIG_WHERE);
-            sb.append(_FINDER_COLUMN_C_A_COMPANYID_2);
-            sb.append(_FINDER_COLUMN_C_A_ACTIVE_2);
+            sb.append(_FINDER_COLUMN_ISACTIVE_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_ISACTIVE_ACTIVE_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1325,10 +1326,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             found
      */
     @Override
-    public WebhookConfig findByC_A_First(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig findByIsActive_First(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
             throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = fetchByC_A_First(companyId, active, orderByComparator);
+        WebhookConfig webhookConfig = fetchByIsActive_First(companyId, active, orderByComparator);
         if (webhookConfig != null)
         {
             return webhookConfig;
@@ -1356,9 +1357,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *         webhook config could not be found
      */
     @Override
-    public WebhookConfig fetchByC_A_First(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig fetchByIsActive_First(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
     {
-        List<WebhookConfig> list = findByC_A(companyId, active, 0, 1, orderByComparator);
+        List<WebhookConfig> list = findByIsActive(companyId, active, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1380,10 +1381,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             found
      */
     @Override
-    public WebhookConfig findByC_A_Last(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig findByIsActive_Last(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
             throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = fetchByC_A_Last(companyId, active, orderByComparator);
+        WebhookConfig webhookConfig = fetchByIsActive_Last(companyId, active, orderByComparator);
         if (webhookConfig != null)
         {
             return webhookConfig;
@@ -1411,14 +1412,14 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *         webhook config could not be found
      */
     @Override
-    public WebhookConfig fetchByC_A_Last(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig fetchByIsActive_Last(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
     {
-        int count = countByC_A(companyId, active);
+        int count = countByIsActive(companyId, active);
         if (count == 0)
         {
             return null;
         }
-        List<WebhookConfig> list = findByC_A(companyId, active, count - 1, count, orderByComparator);
+        List<WebhookConfig> list = findByIsActive(companyId, active, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1441,7 +1442,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             not be found
      */
     @Override
-    public WebhookConfig[] findByC_A_PrevAndNext(long webhookConfigId, long companyId, boolean active,
+    public WebhookConfig[] findByIsActive_PrevAndNext(long webhookConfigId, long companyId, boolean active,
             OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException
     {
         WebhookConfig webhookConfig = findByPrimaryKey(webhookConfigId);
@@ -1450,9 +1451,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         {
             session = openSession();
             WebhookConfig[] array = new WebhookConfigImpl[3];
-            array[0] = getByC_A_PrevAndNext(session, webhookConfig, companyId, active, orderByComparator, true);
+            array[0] = getByIsActive_PrevAndNext(session, webhookConfig, companyId, active, orderByComparator, true);
             array[1] = webhookConfig;
-            array[2] = getByC_A_PrevAndNext(session, webhookConfig, companyId, active, orderByComparator, false);
+            array[2] = getByIsActive_PrevAndNext(session, webhookConfig, companyId, active, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1466,7 +1467,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     }
 
 
-    protected WebhookConfig getByC_A_PrevAndNext(Session session, WebhookConfig webhookConfig, long companyId, boolean active,
+    protected WebhookConfig getByIsActive_PrevAndNext(Session session, WebhookConfig webhookConfig, long companyId, boolean active,
             OrderByComparator<WebhookConfig> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
@@ -1480,8 +1481,8 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
             sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_WEBHOOKCONFIG_WHERE);
-        sb.append(_FINDER_COLUMN_C_A_COMPANYID_2);
-        sb.append(_FINDER_COLUMN_C_A_ACTIVE_2);
+        sb.append(_FINDER_COLUMN_ISACTIVE_COMPANYID_2);
+        sb.append(_FINDER_COLUMN_ISACTIVE_ACTIVE_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1584,9 +1585,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @param active the active
      */
     @Override
-    public void removeByC_A(long companyId, boolean active)
+    public void removeByIsActive(long companyId, boolean active)
     {
-        for (WebhookConfig webhookConfig : findByC_A(companyId, active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (WebhookConfig webhookConfig : findByIsActive(companyId, active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(webhookConfig);
         }
@@ -1601,17 +1602,17 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the number of matching webhook configs
      */
     @Override
-    public int countByC_A(long companyId, boolean active)
+    public int countByIsActive(long companyId, boolean active)
     {
-        FinderPath finderPath = _finderPathCountByC_A;
+        FinderPath finderPath = _finderPathCountByIsActive;
         Object[] finderArgs = new Object[]{companyId, active};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
             StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_WEBHOOKCONFIG_WHERE);
-            sb.append(_FINDER_COLUMN_C_A_COMPANYID_2);
-            sb.append(_FINDER_COLUMN_C_A_ACTIVE_2);
+            sb.append(_FINDER_COLUMN_ISACTIVE_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_ISACTIVE_ACTIVE_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1636,11 +1637,11 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_C_A_COMPANYID_2 = "webhookConfig.companyId = ? AND ";
-    private static final String _FINDER_COLUMN_C_A_ACTIVE_2 = "webhookConfig.active = ?";
-    private FinderPath _finderPathWithPaginationFindByC_ET_A;
-    private FinderPath _finderPathWithoutPaginationFindByC_ET_A;
-    private FinderPath _finderPathCountByC_ET_A;
+    private static final String _FINDER_COLUMN_ISACTIVE_COMPANYID_2 = "webhookConfig.companyId = ? AND ";
+    private static final String _FINDER_COLUMN_ISACTIVE_ACTIVE_2 = "webhookConfig.active = ?";
+    private FinderPath _finderPathWithPaginationFindByActiveEventType;
+    private FinderPath _finderPathWithoutPaginationFindByActiveEventType;
+    private FinderPath _finderPathCountByActiveEventType;
 
 
     /**
@@ -1653,9 +1654,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active)
+    public List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active)
     {
-        return findByC_ET_A(companyId, eventType, active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByActiveEventType(companyId, eventType, active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
@@ -1682,9 +1683,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the range of matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active, int start, int end)
+    public List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active, int start, int end)
     {
-        return findByC_ET_A(companyId, eventType, active, start, end, null);
+        return findByActiveEventType(companyId, eventType, active, start, end, null);
     }
 
 
@@ -1713,10 +1714,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the ordered range of matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active, int start, int end,
+    public List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active, int start, int end,
             OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return findByC_ET_A(companyId, eventType, active, start, end, orderByComparator, true);
+        return findByActiveEventType(companyId, eventType, active, start, end, orderByComparator, true);
     }
 
 
@@ -1746,7 +1747,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the ordered range of matching webhook configs
      */
     @Override
-    public List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active, int start, int end,
+    public List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active, int start, int end,
             OrderByComparator<WebhookConfig> orderByComparator, boolean useFinderCache)
     {
         eventType = Objects.toString(eventType, "");
@@ -1756,13 +1757,13 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         {
             if (useFinderCache)
             {
-                finderPath = _finderPathWithoutPaginationFindByC_ET_A;
+                finderPath = _finderPathWithoutPaginationFindByActiveEventType;
                 finderArgs = new Object[]{companyId, eventType, active};
             }
         }
         else if (useFinderCache)
         {
-            finderPath = _finderPathWithPaginationFindByC_ET_A;
+            finderPath = _finderPathWithPaginationFindByActiveEventType;
             finderArgs = new Object[]{companyId, eventType, active, start, end, orderByComparator};
         }
         List<WebhookConfig> list = null;
@@ -1794,18 +1795,18 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_WEBHOOKCONFIG_WHERE);
-            sb.append(_FINDER_COLUMN_C_ET_A_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_COMPANYID_2);
             boolean bindEventType = false;
             if (eventType.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_ET_A_EVENTTYPE_3);
+                sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_EVENTTYPE_3);
             }
             else
             {
                 bindEventType = true;
-                sb.append(_FINDER_COLUMN_C_ET_A_EVENTTYPE_2);
+                sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_EVENTTYPE_2);
             }
-            sb.append(_FINDER_COLUMN_C_ET_A_ACTIVE_2);
+            sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_ACTIVE_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1861,10 +1862,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             found
      */
     @Override
-    public WebhookConfig findByC_ET_A_First(long companyId, String eventType, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
-            throws NoSuchWebhookConfigException
+    public WebhookConfig findByActiveEventType_First(long companyId, String eventType, boolean active,
+            OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = fetchByC_ET_A_First(companyId, eventType, active, orderByComparator);
+        WebhookConfig webhookConfig = fetchByActiveEventType_First(companyId, eventType, active, orderByComparator);
         if (webhookConfig != null)
         {
             return webhookConfig;
@@ -1895,9 +1896,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *         webhook config could not be found
      */
     @Override
-    public WebhookConfig fetchByC_ET_A_First(long companyId, String eventType, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig fetchByActiveEventType_First(long companyId, String eventType, boolean active,
+            OrderByComparator<WebhookConfig> orderByComparator)
     {
-        List<WebhookConfig> list = findByC_ET_A(companyId, eventType, active, 0, 1, orderByComparator);
+        List<WebhookConfig> list = findByActiveEventType(companyId, eventType, active, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1920,10 +1922,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             found
      */
     @Override
-    public WebhookConfig findByC_ET_A_Last(long companyId, String eventType, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
-            throws NoSuchWebhookConfigException
+    public WebhookConfig findByActiveEventType_Last(long companyId, String eventType, boolean active,
+            OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = fetchByC_ET_A_Last(companyId, eventType, active, orderByComparator);
+        WebhookConfig webhookConfig = fetchByActiveEventType_Last(companyId, eventType, active, orderByComparator);
         if (webhookConfig != null)
         {
             return webhookConfig;
@@ -1954,14 +1956,15 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *         webhook config could not be found
      */
     @Override
-    public WebhookConfig fetchByC_ET_A_Last(long companyId, String eventType, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public WebhookConfig fetchByActiveEventType_Last(long companyId, String eventType, boolean active,
+            OrderByComparator<WebhookConfig> orderByComparator)
     {
-        int count = countByC_ET_A(companyId, eventType, active);
+        int count = countByActiveEventType(companyId, eventType, active);
         if (count == 0)
         {
             return null;
         }
-        List<WebhookConfig> list = findByC_ET_A(companyId, eventType, active, count - 1, count, orderByComparator);
+        List<WebhookConfig> list = findByActiveEventType(companyId, eventType, active, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1985,7 +1988,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             not be found
      */
     @Override
-    public WebhookConfig[] findByC_ET_A_PrevAndNext(long webhookConfigId, long companyId, String eventType, boolean active,
+    public WebhookConfig[] findByActiveEventType_PrevAndNext(long webhookConfigId, long companyId, String eventType, boolean active,
             OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException
     {
         eventType = Objects.toString(eventType, "");
@@ -1995,9 +1998,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         {
             session = openSession();
             WebhookConfig[] array = new WebhookConfigImpl[3];
-            array[0] = getByC_ET_A_PrevAndNext(session, webhookConfig, companyId, eventType, active, orderByComparator, true);
+            array[0] = getByActiveEventType_PrevAndNext(session, webhookConfig, companyId, eventType, active, orderByComparator, true);
             array[1] = webhookConfig;
-            array[2] = getByC_ET_A_PrevAndNext(session, webhookConfig, companyId, eventType, active, orderByComparator, false);
+            array[2] = getByActiveEventType_PrevAndNext(session, webhookConfig, companyId, eventType, active, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2011,8 +2014,8 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     }
 
 
-    protected WebhookConfig getByC_ET_A_PrevAndNext(Session session, WebhookConfig webhookConfig, long companyId, String eventType, boolean active,
-            OrderByComparator<WebhookConfig> orderByComparator, boolean previous)
+    protected WebhookConfig getByActiveEventType_PrevAndNext(Session session, WebhookConfig webhookConfig, long companyId, String eventType,
+            boolean active, OrderByComparator<WebhookConfig> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
@@ -2025,18 +2028,18 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
             sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_WEBHOOKCONFIG_WHERE);
-        sb.append(_FINDER_COLUMN_C_ET_A_COMPANYID_2);
+        sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_COMPANYID_2);
         boolean bindEventType = false;
         if (eventType.isEmpty())
         {
-            sb.append(_FINDER_COLUMN_C_ET_A_EVENTTYPE_3);
+            sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_EVENTTYPE_3);
         }
         else
         {
             bindEventType = true;
-            sb.append(_FINDER_COLUMN_C_ET_A_EVENTTYPE_2);
+            sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_EVENTTYPE_2);
         }
-        sb.append(_FINDER_COLUMN_C_ET_A_ACTIVE_2);
+        sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_ACTIVE_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2144,9 +2147,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @param active the active
      */
     @Override
-    public void removeByC_ET_A(long companyId, String eventType, boolean active)
+    public void removeByActiveEventType(long companyId, String eventType, boolean active)
     {
-        for (WebhookConfig webhookConfig : findByC_ET_A(companyId, eventType, active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (WebhookConfig webhookConfig : findByActiveEventType(companyId, eventType, active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(webhookConfig);
         }
@@ -2163,28 +2166,28 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the number of matching webhook configs
      */
     @Override
-    public int countByC_ET_A(long companyId, String eventType, boolean active)
+    public int countByActiveEventType(long companyId, String eventType, boolean active)
     {
         eventType = Objects.toString(eventType, "");
-        FinderPath finderPath = _finderPathCountByC_ET_A;
+        FinderPath finderPath = _finderPathCountByActiveEventType;
         Object[] finderArgs = new Object[]{companyId, eventType, active};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
             StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_WEBHOOKCONFIG_WHERE);
-            sb.append(_FINDER_COLUMN_C_ET_A_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_COMPANYID_2);
             boolean bindEventType = false;
             if (eventType.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_ET_A_EVENTTYPE_3);
+                sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_EVENTTYPE_3);
             }
             else
             {
                 bindEventType = true;
-                sb.append(_FINDER_COLUMN_C_ET_A_EVENTTYPE_2);
+                sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_EVENTTYPE_2);
             }
-            sb.append(_FINDER_COLUMN_C_ET_A_ACTIVE_2);
+            sb.append(_FINDER_COLUMN_ACTIVEEVENTTYPE_ACTIVE_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2213,12 +2216,12 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_C_ET_A_COMPANYID_2 = "webhookConfig.companyId = ? AND ";
-    private static final String _FINDER_COLUMN_C_ET_A_EVENTTYPE_2 = "webhookConfig.eventType = ? AND ";
-    private static final String _FINDER_COLUMN_C_ET_A_EVENTTYPE_3 = "(webhookConfig.eventType IS NULL OR webhookConfig.eventType = '') AND ";
-    private static final String _FINDER_COLUMN_C_ET_A_ACTIVE_2 = "webhookConfig.active = ?";
-    private FinderPath _finderPathFetchByC_ET_HM_EO;
-    private FinderPath _finderPathCountByC_ET_HM_EO;
+    private static final String _FINDER_COLUMN_ACTIVEEVENTTYPE_COMPANYID_2 = "webhookConfig.companyId = ? AND ";
+    private static final String _FINDER_COLUMN_ACTIVEEVENTTYPE_EVENTTYPE_2 = "webhookConfig.eventType = ? AND ";
+    private static final String _FINDER_COLUMN_ACTIVEEVENTTYPE_EVENTTYPE_3 = "(webhookConfig.eventType IS NULL OR webhookConfig.eventType = '') AND ";
+    private static final String _FINDER_COLUMN_ACTIVEEVENTTYPE_ACTIVE_2 = "webhookConfig.active = ?";
+    private FinderPath _finderPathFetchByHttpMethod;
+    private FinderPath _finderPathCountByHttpMethod;
 
 
     /**
@@ -2235,10 +2238,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *             found
      */
     @Override
-    public WebhookConfig findByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public WebhookConfig findByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
             throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = fetchByC_ET_HM_EO(companyId, eventType, httpMethod, executionOrder);
+        WebhookConfig webhookConfig = fetchByHttpMethod(companyId, eventType, httpMethod, executionOrder);
         if (webhookConfig == null)
         {
             StringBundler sb = new StringBundler(10);
@@ -2275,9 +2278,9 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *         config could not be found
      */
     @Override
-    public WebhookConfig fetchByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
     {
-        return fetchByC_ET_HM_EO(companyId, eventType, httpMethod, executionOrder, true);
+        return fetchByHttpMethod(companyId, eventType, httpMethod, executionOrder, true);
     }
 
 
@@ -2295,7 +2298,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      *         config could not be found
      */
     @Override
-    public WebhookConfig fetchByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder, boolean useFinderCache)
+    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder, boolean useFinderCache)
     {
         eventType = Objects.toString(eventType, "");
         httpMethod = Objects.toString(httpMethod, "");
@@ -2307,7 +2310,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         Object result = null;
         if (useFinderCache)
         {
-            result = finderCache.getResult(_finderPathFetchByC_ET_HM_EO, finderArgs);
+            result = finderCache.getResult(_finderPathFetchByHttpMethod, finderArgs);
         }
         if (result instanceof WebhookConfig)
         {
@@ -2322,28 +2325,28 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         {
             StringBundler sb = new StringBundler(6);
             sb.append(_SQL_SELECT_WEBHOOKCONFIG_WHERE);
-            sb.append(_FINDER_COLUMN_C_ET_HM_EO_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_HTTPMETHOD_COMPANYID_2);
             boolean bindEventType = false;
             if (eventType.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_ET_HM_EO_EVENTTYPE_3);
+                sb.append(_FINDER_COLUMN_HTTPMETHOD_EVENTTYPE_3);
             }
             else
             {
                 bindEventType = true;
-                sb.append(_FINDER_COLUMN_C_ET_HM_EO_EVENTTYPE_2);
+                sb.append(_FINDER_COLUMN_HTTPMETHOD_EVENTTYPE_2);
             }
             boolean bindHttpMethod = false;
             if (httpMethod.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_ET_HM_EO_HTTPMETHOD_3);
+                sb.append(_FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_3);
             }
             else
             {
                 bindHttpMethod = true;
-                sb.append(_FINDER_COLUMN_C_ET_HM_EO_HTTPMETHOD_2);
+                sb.append(_FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_2);
             }
-            sb.append(_FINDER_COLUMN_C_ET_HM_EO_EXECUTIONORDER_2);
+            sb.append(_FINDER_COLUMN_HTTPMETHOD_EXECUTIONORDER_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2366,7 +2369,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 {
                     if (useFinderCache)
                     {
-                        finderCache.putResult(_finderPathFetchByC_ET_HM_EO, finderArgs, list);
+                        finderCache.putResult(_finderPathFetchByHttpMethod, finderArgs, list);
                     }
                 }
                 else
@@ -2407,10 +2410,10 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the webhook config that was removed
      */
     @Override
-    public WebhookConfig removeByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public WebhookConfig removeByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
             throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = findByC_ET_HM_EO(companyId, eventType, httpMethod, executionOrder);
+        WebhookConfig webhookConfig = findByHttpMethod(companyId, eventType, httpMethod, executionOrder);
         return remove(webhookConfig);
     }
 
@@ -2426,39 +2429,39 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
      * @return the number of matching webhook configs
      */
     @Override
-    public int countByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public int countByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
     {
         eventType = Objects.toString(eventType, "");
         httpMethod = Objects.toString(httpMethod, "");
-        FinderPath finderPath = _finderPathCountByC_ET_HM_EO;
+        FinderPath finderPath = _finderPathCountByHttpMethod;
         Object[] finderArgs = new Object[]{companyId, eventType, httpMethod, executionOrder};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
             StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_WEBHOOKCONFIG_WHERE);
-            sb.append(_FINDER_COLUMN_C_ET_HM_EO_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_HTTPMETHOD_COMPANYID_2);
             boolean bindEventType = false;
             if (eventType.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_ET_HM_EO_EVENTTYPE_3);
+                sb.append(_FINDER_COLUMN_HTTPMETHOD_EVENTTYPE_3);
             }
             else
             {
                 bindEventType = true;
-                sb.append(_FINDER_COLUMN_C_ET_HM_EO_EVENTTYPE_2);
+                sb.append(_FINDER_COLUMN_HTTPMETHOD_EVENTTYPE_2);
             }
             boolean bindHttpMethod = false;
             if (httpMethod.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_ET_HM_EO_HTTPMETHOD_3);
+                sb.append(_FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_3);
             }
             else
             {
                 bindHttpMethod = true;
-                sb.append(_FINDER_COLUMN_C_ET_HM_EO_HTTPMETHOD_2);
+                sb.append(_FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_2);
             }
-            sb.append(_FINDER_COLUMN_C_ET_HM_EO_EXECUTIONORDER_2);
+            sb.append(_FINDER_COLUMN_HTTPMETHOD_EXECUTIONORDER_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2491,12 +2494,12 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_C_ET_HM_EO_COMPANYID_2 = "webhookConfig.companyId = ? AND ";
-    private static final String _FINDER_COLUMN_C_ET_HM_EO_EVENTTYPE_2 = "webhookConfig.eventType = ? AND ";
-    private static final String _FINDER_COLUMN_C_ET_HM_EO_EVENTTYPE_3 = "(webhookConfig.eventType IS NULL OR webhookConfig.eventType = '') AND ";
-    private static final String _FINDER_COLUMN_C_ET_HM_EO_HTTPMETHOD_2 = "webhookConfig.httpMethod = ? AND ";
-    private static final String _FINDER_COLUMN_C_ET_HM_EO_HTTPMETHOD_3 = "(webhookConfig.httpMethod IS NULL OR webhookConfig.httpMethod = '') AND ";
-    private static final String _FINDER_COLUMN_C_ET_HM_EO_EXECUTIONORDER_2 = "webhookConfig.executionOrder = ?";
+    private static final String _FINDER_COLUMN_HTTPMETHOD_COMPANYID_2 = "webhookConfig.companyId = ? AND ";
+    private static final String _FINDER_COLUMN_HTTPMETHOD_EVENTTYPE_2 = "webhookConfig.eventType = ? AND ";
+    private static final String _FINDER_COLUMN_HTTPMETHOD_EVENTTYPE_3 = "(webhookConfig.eventType IS NULL OR webhookConfig.eventType = '') AND ";
+    private static final String _FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_2 = "webhookConfig.httpMethod = ? AND ";
+    private static final String _FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_3 = "(webhookConfig.httpMethod IS NULL OR webhookConfig.httpMethod = '') AND ";
+    private static final String _FINDER_COLUMN_HTTPMETHOD_EXECUTIONORDER_2 = "webhookConfig.executionOrder = ?";
 
 
     public WebhookConfigPersistenceImpl()
@@ -2517,7 +2520,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     public void cacheResult(WebhookConfig webhookConfig)
     {
         entityCache.putResult(WebhookConfigImpl.class, webhookConfig.getPrimaryKey(), webhookConfig);
-        finderCache.putResult(_finderPathFetchByC_ET_HM_EO, new Object[]{webhookConfig.getCompanyId(), webhookConfig.getEventType(),
+        finderCache.putResult(_finderPathFetchByHttpMethod, new Object[]{webhookConfig.getCompanyId(), webhookConfig.getEventType(),
                 webhookConfig.getHttpMethod(), webhookConfig.getExecutionOrder()}, webhookConfig);
     }
 
@@ -2596,8 +2599,8 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     {
         Object[] args = new Object[]{webhookConfigModelImpl.getCompanyId(), webhookConfigModelImpl.getEventType(),
                 webhookConfigModelImpl.getHttpMethod(), webhookConfigModelImpl.getExecutionOrder()};
-        finderCache.putResult(_finderPathCountByC_ET_HM_EO, args, Long.valueOf(1));
-        finderCache.putResult(_finderPathFetchByC_ET_HM_EO, args, webhookConfigModelImpl);
+        finderCache.putResult(_finderPathCountByHttpMethod, args, Long.valueOf(1));
+        finderCache.putResult(_finderPathFetchByHttpMethod, args, webhookConfigModelImpl);
     }
 
 
@@ -3080,36 +3083,36 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
         _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
                 new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
-        _finderPathWithPaginationFindByC_ET = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByC_ET", new String[]{Long.class.getName(), String.class.getName(),
+        _finderPathWithPaginationFindByEventType = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByEventType", new String[]{Long.class.getName(), String.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId", "eventType"}, true);
-        _finderPathWithoutPaginationFindByC_ET = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByC_ET",
+        _finderPathWithoutPaginationFindByEventType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByEventType",
                 new String[]{Long.class.getName(), String.class.getName()}, new String[]{"companyId", "eventType"}, true);
-        _finderPathCountByC_ET = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByC_ET",
+        _finderPathCountByEventType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByEventType",
                 new String[]{Long.class.getName(), String.class.getName()}, new String[]{"companyId", "eventType"}, false);
-        _finderPathWithPaginationFindByC_A = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByC_A", new String[]{Long.class.getName(), Boolean.class.getName(),
+        _finderPathWithPaginationFindByIsActive = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByIsActive", new String[]{Long.class.getName(), Boolean.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId", "active"}, true);
-        _finderPathWithoutPaginationFindByC_A = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByC_A",
+        _finderPathWithoutPaginationFindByIsActive = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByIsActive",
                 new String[]{Long.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "active"}, true);
-        _finderPathCountByC_A = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByC_A",
+        _finderPathCountByIsActive = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByIsActive",
                 new String[]{Long.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "active"}, false);
-        _finderPathWithPaginationFindByC_ET_A = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByC_ET_A", new String[]{Long.class.getName(), String.class.getName(),
+        _finderPathWithPaginationFindByActiveEventType = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByActiveEventType", new String[]{Long.class.getName(), String.class.getName(),
                         Boolean.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId", "eventType", "active"}, true);
-        _finderPathWithoutPaginationFindByC_ET_A = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByC_ET_A",
+        _finderPathWithoutPaginationFindByActiveEventType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByActiveEventType",
                 new String[]{Long.class.getName(), String.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "eventType", "active"},
                 true);
-        _finderPathCountByC_ET_A = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByC_ET_A",
+        _finderPathCountByActiveEventType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByActiveEventType",
                 new String[]{Long.class.getName(), String.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "eventType", "active"},
                 false);
-        _finderPathFetchByC_ET_HM_EO = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByC_ET_HM_EO",
+        _finderPathFetchByHttpMethod = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByHttpMethod",
                 new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
                 new String[]{"companyId", "eventType", "httpMethod", "executionOrder"}, true);
-        _finderPathCountByC_ET_HM_EO = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByC_ET_HM_EO",
+        _finderPathCountByHttpMethod = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByHttpMethod",
                 new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
                 new String[]{"companyId", "eventType", "httpMethod", "executionOrder"}, false);
     }

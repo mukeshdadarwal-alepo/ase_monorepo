@@ -343,9 +343,9 @@ public class WebhookConfigUtil
      * @param eventType the event type
      * @return the matching webhook configs
      */
-    public static List<WebhookConfig> findByC_ET(long companyId, String eventType)
+    public static List<WebhookConfig> findByEventType(long companyId, String eventType)
     {
-        return getPersistence().findByC_ET(companyId, eventType);
+        return getPersistence().findByEventType(companyId, eventType);
     }
 
 
@@ -370,9 +370,9 @@ public class WebhookConfigUtil
      * @param end the upper bound of the range of webhook configs (not inclusive)
      * @return the range of matching webhook configs
      */
-    public static List<WebhookConfig> findByC_ET(long companyId, String eventType, int start, int end)
+    public static List<WebhookConfig> findByEventType(long companyId, String eventType, int start, int end)
     {
-        return getPersistence().findByC_ET(companyId, eventType, start, end);
+        return getPersistence().findByEventType(companyId, eventType, start, end);
     }
 
 
@@ -399,10 +399,10 @@ public class WebhookConfigUtil
      *            <code>null</code>)
      * @return the ordered range of matching webhook configs
      */
-    public static List<WebhookConfig> findByC_ET(long companyId, String eventType, int start, int end,
+    public static List<WebhookConfig> findByEventType(long companyId, String eventType, int start, int end,
             OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return getPersistence().findByC_ET(companyId, eventType, start, end, orderByComparator);
+        return getPersistence().findByEventType(companyId, eventType, start, end, orderByComparator);
     }
 
 
@@ -430,10 +430,10 @@ public class WebhookConfigUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook configs
      */
-    public static List<WebhookConfig> findByC_ET(long companyId, String eventType, int start, int end,
+    public static List<WebhookConfig> findByEventType(long companyId, String eventType, int start, int end,
             OrderByComparator<WebhookConfig> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByC_ET(companyId, eventType, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByEventType(companyId, eventType, start, end, orderByComparator, useFinderCache);
     }
 
 
@@ -449,10 +449,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public static WebhookConfig findByC_ET_First(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
+    public static WebhookConfig findByEventType_First(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_ET_First(companyId, eventType, orderByComparator);
+        return getPersistence().findByEventType_First(companyId, eventType, orderByComparator);
     }
 
 
@@ -467,9 +467,9 @@ public class WebhookConfigUtil
      * @return the first matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public static WebhookConfig fetchByC_ET_First(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
+    public static WebhookConfig fetchByEventType_First(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return getPersistence().fetchByC_ET_First(companyId, eventType, orderByComparator);
+        return getPersistence().fetchByEventType_First(companyId, eventType, orderByComparator);
     }
 
 
@@ -485,10 +485,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public static WebhookConfig findByC_ET_Last(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
+    public static WebhookConfig findByEventType_Last(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_ET_Last(companyId, eventType, orderByComparator);
+        return getPersistence().findByEventType_Last(companyId, eventType, orderByComparator);
     }
 
 
@@ -503,9 +503,9 @@ public class WebhookConfigUtil
      * @return the last matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public static WebhookConfig fetchByC_ET_Last(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
+    public static WebhookConfig fetchByEventType_Last(long companyId, String eventType, OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return getPersistence().fetchByC_ET_Last(companyId, eventType, orderByComparator);
+        return getPersistence().fetchByEventType_Last(companyId, eventType, orderByComparator);
     }
 
 
@@ -522,10 +522,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a webhook config with the primary key could
      *             not be found
      */
-    public static WebhookConfig[] findByC_ET_PrevAndNext(long webhookConfigId, long companyId, String eventType,
+    public static WebhookConfig[] findByEventType_PrevAndNext(long webhookConfigId, long companyId, String eventType,
             OrderByComparator<WebhookConfig> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_ET_PrevAndNext(webhookConfigId, companyId, eventType, orderByComparator);
+        return getPersistence().findByEventType_PrevAndNext(webhookConfigId, companyId, eventType, orderByComparator);
     }
 
 
@@ -536,9 +536,9 @@ public class WebhookConfigUtil
      * @param companyId the company ID
      * @param eventType the event type
      */
-    public static void removeByC_ET(long companyId, String eventType)
+    public static void removeByEventType(long companyId, String eventType)
     {
-        getPersistence().removeByC_ET(companyId, eventType);
+        getPersistence().removeByEventType(companyId, eventType);
     }
 
 
@@ -550,9 +550,9 @@ public class WebhookConfigUtil
      * @param eventType the event type
      * @return the number of matching webhook configs
      */
-    public static int countByC_ET(long companyId, String eventType)
+    public static int countByEventType(long companyId, String eventType)
     {
-        return getPersistence().countByC_ET(companyId, eventType);
+        return getPersistence().countByEventType(companyId, eventType);
     }
 
 
@@ -563,9 +563,9 @@ public class WebhookConfigUtil
      * @param active the active
      * @return the matching webhook configs
      */
-    public static List<WebhookConfig> findByC_A(long companyId, boolean active)
+    public static List<WebhookConfig> findByIsActive(long companyId, boolean active)
     {
-        return getPersistence().findByC_A(companyId, active);
+        return getPersistence().findByIsActive(companyId, active);
     }
 
 
@@ -590,9 +590,9 @@ public class WebhookConfigUtil
      * @param end the upper bound of the range of webhook configs (not inclusive)
      * @return the range of matching webhook configs
      */
-    public static List<WebhookConfig> findByC_A(long companyId, boolean active, int start, int end)
+    public static List<WebhookConfig> findByIsActive(long companyId, boolean active, int start, int end)
     {
-        return getPersistence().findByC_A(companyId, active, start, end);
+        return getPersistence().findByIsActive(companyId, active, start, end);
     }
 
 
@@ -619,10 +619,10 @@ public class WebhookConfigUtil
      *            <code>null</code>)
      * @return the ordered range of matching webhook configs
      */
-    public static List<WebhookConfig> findByC_A(long companyId, boolean active, int start, int end,
+    public static List<WebhookConfig> findByIsActive(long companyId, boolean active, int start, int end,
             OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return getPersistence().findByC_A(companyId, active, start, end, orderByComparator);
+        return getPersistence().findByIsActive(companyId, active, start, end, orderByComparator);
     }
 
 
@@ -650,10 +650,10 @@ public class WebhookConfigUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook configs
      */
-    public static List<WebhookConfig> findByC_A(long companyId, boolean active, int start, int end,
+    public static List<WebhookConfig> findByIsActive(long companyId, boolean active, int start, int end,
             OrderByComparator<WebhookConfig> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByC_A(companyId, active, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByIsActive(companyId, active, start, end, orderByComparator, useFinderCache);
     }
 
 
@@ -669,10 +669,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public static WebhookConfig findByC_A_First(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public static WebhookConfig findByIsActive_First(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_A_First(companyId, active, orderByComparator);
+        return getPersistence().findByIsActive_First(companyId, active, orderByComparator);
     }
 
 
@@ -687,9 +687,9 @@ public class WebhookConfigUtil
      * @return the first matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public static WebhookConfig fetchByC_A_First(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public static WebhookConfig fetchByIsActive_First(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return getPersistence().fetchByC_A_First(companyId, active, orderByComparator);
+        return getPersistence().fetchByIsActive_First(companyId, active, orderByComparator);
     }
 
 
@@ -705,10 +705,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public static WebhookConfig findByC_A_Last(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public static WebhookConfig findByIsActive_Last(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_A_Last(companyId, active, orderByComparator);
+        return getPersistence().findByIsActive_Last(companyId, active, orderByComparator);
     }
 
 
@@ -723,9 +723,9 @@ public class WebhookConfigUtil
      * @return the last matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public static WebhookConfig fetchByC_A_Last(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
+    public static WebhookConfig fetchByIsActive_Last(long companyId, boolean active, OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return getPersistence().fetchByC_A_Last(companyId, active, orderByComparator);
+        return getPersistence().fetchByIsActive_Last(companyId, active, orderByComparator);
     }
 
 
@@ -742,10 +742,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a webhook config with the primary key could
      *             not be found
      */
-    public static WebhookConfig[] findByC_A_PrevAndNext(long webhookConfigId, long companyId, boolean active,
+    public static WebhookConfig[] findByIsActive_PrevAndNext(long webhookConfigId, long companyId, boolean active,
             OrderByComparator<WebhookConfig> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_A_PrevAndNext(webhookConfigId, companyId, active, orderByComparator);
+        return getPersistence().findByIsActive_PrevAndNext(webhookConfigId, companyId, active, orderByComparator);
     }
 
 
@@ -756,9 +756,9 @@ public class WebhookConfigUtil
      * @param companyId the company ID
      * @param active the active
      */
-    public static void removeByC_A(long companyId, boolean active)
+    public static void removeByIsActive(long companyId, boolean active)
     {
-        getPersistence().removeByC_A(companyId, active);
+        getPersistence().removeByIsActive(companyId, active);
     }
 
 
@@ -769,9 +769,9 @@ public class WebhookConfigUtil
      * @param active the active
      * @return the number of matching webhook configs
      */
-    public static int countByC_A(long companyId, boolean active)
+    public static int countByIsActive(long companyId, boolean active)
     {
-        return getPersistence().countByC_A(companyId, active);
+        return getPersistence().countByIsActive(companyId, active);
     }
 
 
@@ -784,9 +784,9 @@ public class WebhookConfigUtil
      * @param active the active
      * @return the matching webhook configs
      */
-    public static List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active)
+    public static List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active)
     {
-        return getPersistence().findByC_ET_A(companyId, eventType, active);
+        return getPersistence().findByActiveEventType(companyId, eventType, active);
     }
 
 
@@ -812,9 +812,9 @@ public class WebhookConfigUtil
      * @param end the upper bound of the range of webhook configs (not inclusive)
      * @return the range of matching webhook configs
      */
-    public static List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active, int start, int end)
+    public static List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active, int start, int end)
     {
-        return getPersistence().findByC_ET_A(companyId, eventType, active, start, end);
+        return getPersistence().findByActiveEventType(companyId, eventType, active, start, end);
     }
 
 
@@ -842,10 +842,10 @@ public class WebhookConfigUtil
      *            <code>null</code>)
      * @return the ordered range of matching webhook configs
      */
-    public static List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active, int start, int end,
+    public static List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active, int start, int end,
             OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return getPersistence().findByC_ET_A(companyId, eventType, active, start, end, orderByComparator);
+        return getPersistence().findByActiveEventType(companyId, eventType, active, start, end, orderByComparator);
     }
 
 
@@ -874,10 +874,10 @@ public class WebhookConfigUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook configs
      */
-    public static List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active, int start, int end,
+    public static List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active, int start, int end,
             OrderByComparator<WebhookConfig> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByC_ET_A(companyId, eventType, active, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByActiveEventType(companyId, eventType, active, start, end, orderByComparator, useFinderCache);
     }
 
 
@@ -894,10 +894,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public static WebhookConfig findByC_ET_A_First(long companyId, String eventType, boolean active,
+    public static WebhookConfig findByActiveEventType_First(long companyId, String eventType, boolean active,
             OrderByComparator<WebhookConfig> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_ET_A_First(companyId, eventType, active, orderByComparator);
+        return getPersistence().findByActiveEventType_First(companyId, eventType, active, orderByComparator);
     }
 
 
@@ -913,10 +913,10 @@ public class WebhookConfigUtil
      * @return the first matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public static WebhookConfig fetchByC_ET_A_First(long companyId, String eventType, boolean active,
+    public static WebhookConfig fetchByActiveEventType_First(long companyId, String eventType, boolean active,
             OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return getPersistence().fetchByC_ET_A_First(companyId, eventType, active, orderByComparator);
+        return getPersistence().fetchByActiveEventType_First(companyId, eventType, active, orderByComparator);
     }
 
 
@@ -933,10 +933,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public static WebhookConfig findByC_ET_A_Last(long companyId, String eventType, boolean active,
+    public static WebhookConfig findByActiveEventType_Last(long companyId, String eventType, boolean active,
             OrderByComparator<WebhookConfig> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_ET_A_Last(companyId, eventType, active, orderByComparator);
+        return getPersistence().findByActiveEventType_Last(companyId, eventType, active, orderByComparator);
     }
 
 
@@ -952,10 +952,10 @@ public class WebhookConfigUtil
      * @return the last matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public static WebhookConfig fetchByC_ET_A_Last(long companyId, String eventType, boolean active,
+    public static WebhookConfig fetchByActiveEventType_Last(long companyId, String eventType, boolean active,
             OrderByComparator<WebhookConfig> orderByComparator)
     {
-        return getPersistence().fetchByC_ET_A_Last(companyId, eventType, active, orderByComparator);
+        return getPersistence().fetchByActiveEventType_Last(companyId, eventType, active, orderByComparator);
     }
 
 
@@ -973,10 +973,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a webhook config with the primary key could
      *             not be found
      */
-    public static WebhookConfig[] findByC_ET_A_PrevAndNext(long webhookConfigId, long companyId, String eventType, boolean active,
+    public static WebhookConfig[] findByActiveEventType_PrevAndNext(long webhookConfigId, long companyId, String eventType, boolean active,
             OrderByComparator<WebhookConfig> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_ET_A_PrevAndNext(webhookConfigId, companyId, eventType, active, orderByComparator);
+        return getPersistence().findByActiveEventType_PrevAndNext(webhookConfigId, companyId, eventType, active, orderByComparator);
     }
 
 
@@ -988,9 +988,9 @@ public class WebhookConfigUtil
      * @param eventType the event type
      * @param active the active
      */
-    public static void removeByC_ET_A(long companyId, String eventType, boolean active)
+    public static void removeByActiveEventType(long companyId, String eventType, boolean active)
     {
-        getPersistence().removeByC_ET_A(companyId, eventType, active);
+        getPersistence().removeByActiveEventType(companyId, eventType, active);
     }
 
 
@@ -1003,9 +1003,9 @@ public class WebhookConfigUtil
      * @param active the active
      * @return the number of matching webhook configs
      */
-    public static int countByC_ET_A(long companyId, String eventType, boolean active)
+    public static int countByActiveEventType(long companyId, String eventType, boolean active)
     {
-        return getPersistence().countByC_ET_A(companyId, eventType, active);
+        return getPersistence().countByActiveEventType(companyId, eventType, active);
     }
 
 
@@ -1022,10 +1022,10 @@ public class WebhookConfigUtil
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public static WebhookConfig findByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public static WebhookConfig findByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByC_ET_HM_EO(companyId, eventType, httpMethod, executionOrder);
+        return getPersistence().findByHttpMethod(companyId, eventType, httpMethod, executionOrder);
     }
 
 
@@ -1041,9 +1041,9 @@ public class WebhookConfigUtil
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
-    public static WebhookConfig fetchByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public static WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
     {
-        return getPersistence().fetchByC_ET_HM_EO(companyId, eventType, httpMethod, executionOrder);
+        return getPersistence().fetchByHttpMethod(companyId, eventType, httpMethod, executionOrder);
     }
 
 
@@ -1060,9 +1060,9 @@ public class WebhookConfigUtil
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
-    public static WebhookConfig fetchByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder, boolean useFinderCache)
+    public static WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder, boolean useFinderCache)
     {
-        return getPersistence().fetchByC_ET_HM_EO(companyId, eventType, httpMethod, executionOrder, useFinderCache);
+        return getPersistence().fetchByHttpMethod(companyId, eventType, httpMethod, executionOrder, useFinderCache);
     }
 
 
@@ -1076,10 +1076,10 @@ public class WebhookConfigUtil
      * @param executionOrder the execution order
      * @return the webhook config that was removed
      */
-    public static WebhookConfig removeByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public static WebhookConfig removeByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().removeByC_ET_HM_EO(companyId, eventType, httpMethod, executionOrder);
+        return getPersistence().removeByHttpMethod(companyId, eventType, httpMethod, executionOrder);
     }
 
 
@@ -1093,9 +1093,9 @@ public class WebhookConfigUtil
      * @param executionOrder the execution order
      * @return the number of matching webhook configs
      */
-    public static int countByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public static int countByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
     {
-        return getPersistence().countByC_ET_HM_EO(companyId, eventType, httpMethod, executionOrder);
+        return getPersistence().countByHttpMethod(companyId, eventType, httpMethod, executionOrder);
     }
 
 

@@ -43,7 +43,7 @@ public class WebhookConfigSoap implements Serializable
         soapModel.setHttpMethod(model.getHttpMethod());
         soapModel.setActive(model.isActive());
         soapModel.setExecutionOrder(model.getExecutionOrder());
-        soapModel.setAsync(model.getAsync());
+        soapModel.setAsync(model.isAsync());
         return soapModel;
     }
 
@@ -244,13 +244,19 @@ public class WebhookConfigSoap implements Serializable
     }
 
 
-    public int getAsync()
+    public boolean getAsync()
     {
         return _async;
     }
 
 
-    public void setAsync(int async)
+    public boolean isAsync()
+    {
+        return _async;
+    }
+
+
+    public void setAsync(boolean async)
     {
         _async = async;
     }
@@ -266,5 +272,5 @@ public class WebhookConfigSoap implements Serializable
     private String _httpMethod;
     private boolean _active;
     private long _executionOrder;
-    private int _async;
+    private boolean _async;
 }

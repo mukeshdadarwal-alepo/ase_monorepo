@@ -166,15 +166,10 @@
 	</entity>
 	
 	<entity name="WebhookConfig" local-service="true" remote-service="false" uuid="false" table="webhook_config">
-        <!-- PK field -->
         <column name="webhookConfigId" type="long" primary="true" db-name="webhookConfigId"/>
-        
-        <!-- Audit fields -->
         <column name="companyId" type="long" db-name="companyId"/>
         <column name="createDate" type="Date" db-name="createDate"/>
         <column name="modifiedDate" type="Date" db-name="modifiedDate"/>
-        
-        <!-- Other fields -->
         <column name="name" type="String" db-name="name"/>
         <column name="description" type="String" db-name="description"/>
         <column name="eventType" type="String" db-name="eventType"/>
@@ -182,86 +177,62 @@
         <column name="httpMethod" type="String" db-name="httpMethod"/>
         <column name="active" type="boolean" db-name="active"/>
         <column name="executionOrder" type="long" db-name="executionOrder"/>
-        <column name="async" type="int" db-name="async"/>
-        
-        <!-- Order -->
+        <column name="async" type="boolean" db-name="async"/>
         <order by="asc">
             <order-column name="executionOrder" />
         </order>
-        
-        <!-- Finder methods -->
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
         </finder>
-        
-        <finder name="C_ET" return-type="Collection">
+        <finder name="EventType" return-type="Collection">
             <finder-column name="companyId" />
             <finder-column name="eventType" />
         </finder>
-        
-        <finder name="C_A" return-type="Collection">
+        <finder name="IsActive" return-type="Collection">
             <finder-column name="companyId" />
             <finder-column name="active" />
         </finder>
-        
-        <finder name="C_ET_A" return-type="Collection">
+        <finder name="ActiveEventType" return-type="Collection">
             <finder-column name="companyId" />
             <finder-column name="eventType" />
             <finder-column name="active" />
         </finder>
-        
-        <finder name="C_ET_HM_EO" return-type="WebhookConfig" unique="true">
+        <finder name="HttpMethod" return-type="WebhookConfig" unique="true">
             <finder-column name="companyId" />
             <finder-column name="eventType" />
             <finder-column name="httpMethod" />
             <finder-column name="executionOrder" />
         </finder>
-        
-        <!-- References -->
-        <reference entity="Resource" package-path="com.liferay.portal" />
-        <reference entity="User" package-path="com.liferay.portal" />
     </entity>
     
     <entity name="WebhookParameter" local-service="true" remote-service="true" uuid="false" table="webhook_parameter">
-        <!-- PK field -->
         <column name="webhookParameterId" type="long" primary="true" db-name="webhookParameterId"/>
-        
-        <!-- Audit fields -->
         <column name="companyId" type="long" db-name="companyId"/>
         <column name="createDate" type="Date" db-name="createDate"/>
         <column name="modifiedDate" type="Date" db-name="modifiedDate"/>
-        
-        <!-- Foreign key -->
         <column name="webhookConfigId" type="long" db-name="webhookConfigId"/>
-        
-        <!-- Other fields -->
         <column name="name" type="String" db-name="name" />
         <column name="value" type="String" db-name="value" />
-        <column name="type" type="String" db-name="type"/> <!-- header, query, body -->
-        
-        <!-- Order -->
+        <column name="type" type="String" db-name="type"/>
         <order by="asc">
             <order-column name="name" />
         </order>
-        
-        <!-- Finder methods -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
         <finder name="WebhookConfigId" return-type="Collection">
             <finder-column name="webhookConfigId" />
+            <finder-column name="companyId" />
         </finder>
-        
-        <finder name="WCI_Type" return-type="Collection">
+        <finder name="WebhookConfigIdAndType" return-type="Collection">
             <finder-column name="webhookConfigId" />
             <finder-column name="type" />
         </finder>
-        
-        <finder name="C_WCI_N" return-type="WebhookParameter" unique="true">
+        <finder name="WebhookConfigIdAndName" return-type="WebhookParameter" unique="true">
             <finder-column name="companyId" />
             <finder-column name="webhookConfigId" />
             <finder-column name="name" />
         </finder>
-        
-        <!-- References -->
-        <reference entity="WebhookConfig" package-path="com.alepo.se.crm.provisioning" />
     </entity>
 	
 </service-builder>

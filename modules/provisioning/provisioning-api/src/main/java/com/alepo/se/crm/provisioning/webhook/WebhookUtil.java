@@ -88,7 +88,7 @@ public class WebhookUtil
     {
         try
         {
-            List<WebhookConfig> webhooks = WebhookConfigLocalServiceUtil.getActiveWebhookConfigsByEventType(companyId, eventType);
+            List<WebhookConfig> webhooks = WebhookConfigLocalServiceUtil.getActiveWebhookConfigsByEventType(eventType, companyId);
             if (webhooks.isEmpty())
             {
                 _log.debug("No active webhooks found for event type: " + eventType);
@@ -96,7 +96,7 @@ public class WebhookUtil
             }
             for (WebhookConfig webhook : webhooks)
             {
-                if (webhook.getAsync() > 0)
+                if (webhook.isAsync())
                 {
                     _log.debug("Executing webhook asynchronously: " + webhook.getName());
                     _executorService.submit(() -> executeWebhook(webhook, contextData));

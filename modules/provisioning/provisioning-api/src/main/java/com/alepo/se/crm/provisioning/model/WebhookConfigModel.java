@@ -261,13 +261,22 @@ public interface WebhookConfigModel extends BaseModel<WebhookConfig>, ShardedMod
      *
      * @return the async of this webhook config
      */
-    public int getAsync();
+    public boolean getAsync();
 
 
     /**
-     * Sets the async of this webhook config.
+     * Returns <code>true</code> if this webhook config is async.
+     *
+     * @return <code>true</code> if this webhook config is async; <code>false</code>
+     *         otherwise
+     */
+    public boolean isAsync();
+
+
+    /**
+     * Sets whether this webhook config is async.
      *
      * @param async the async of this webhook config
      */
-    public void setAsync(int async);
+    public void setAsync(boolean async);
 }
