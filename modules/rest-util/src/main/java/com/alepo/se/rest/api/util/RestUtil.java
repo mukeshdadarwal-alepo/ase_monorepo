@@ -95,7 +95,7 @@ public class RestUtil
     * @throws IllegalArgumentException If the input contains invalid format
     * @AIGeneratedComment.
     */
-    public static final MultivaluedMap<String, String> processRequestBody(String jsonBody, HttpHeaders headers)
+    public static MultivaluedMap<String, String> processRequestBody(String jsonBody, HttpHeaders headers)
     {
         MultivaluedMap<String, String> formParams = new MultivaluedHashMap<>();
         if (headers == null || jsonBody == null)
