@@ -133,21 +133,18 @@
 	{
 		var currencySymbolTC = '<%=currencySymbolTC%>';
 		
-		var serviceDetailTR = "<tr> " +
-								"	<td colspan='4'> " +
-								"		<label style='text-align:left;'>[SERVICE_DETAIL]</label> " +
-								"	</td> " +
-							  "	</tr>";
-		
-		var serviceOptionFees = "<tr> " +
-								"	<td>[FEE_NAME]</td> " +
-								"	<td>[CURRENCY_SYMBOL] &nbsp;[FEE_AMOUNT]</td> " +
-								"	<td> " +
-								"		<div> " +
-								"			&nbsp; " +
-								"		</div> " +
-								"	</td> " +
-								"</tr>";
+		var serviceDetailTR = 
+        "<div class='service-header mb-2'>" +
+        "   <strong>[SERVICE_DETAIL]</strong>" +
+        "</div>";
+    
+    var serviceOptionFees = 
+        "<div class='fee-item mb-2'>" +
+        "   <div class='row'>" +
+        "       <div class='col-md-4'>[FEE_NAME]</div>" +
+        "       <div class='col-md-8'>[CURRENCY_SYMBOL] [FEE_AMOUNT]</div>" +
+        "   </div>" +
+        "</div>";
 									
 		var tempServiceName = "";
 		
@@ -246,30 +243,32 @@
 		var currencySymbolTC = '<%=currencySymbolTC%>';
 		var remainingMonths = parseInt('<%=remainingMonths%>');
 		
-		var tfServiceDetailTR = "<tr> " +
-								"	<td colspan='4'> " +
-								"		<label style='text-align:left;'>[SERVICE_DETAIL]</label> " +
-								"		<input type='hidden' name='[TFSERVICE_INDEX_SERVICE_ROW]' value='[SERVICE_INDEX]'></input> " +
-								"		<input type='hidden' value='[SERVICE_OPTION_INDEX]' name='[TFSERVICE_OPTION_INDEX_SERVICE_ROW]'></input> " +
-								"	</td> " +
-							  "	</tr>";
+		var tfServiceDetailTR = 
+        "<div class='service-header mb-2'>" +
+        "   <strong>[SERVICE_DETAIL]</strong>" +
+        "   <input type='hidden' name='[TFSERVICE_INDEX_SERVICE_ROW]' value='[SERVICE_INDEX]'></input>" +
+        "   <input type='hidden' value='[SERVICE_OPTION_INDEX]' name='[TFSERVICE_OPTION_INDEX_SERVICE_ROW]'></input>" +
+        "</div>";
 
-		var tfServiceOptionFees = "<div class='row px-2 pb-2'> " +
-								"	<div class='col-md-6'>[FEE_NAME]</div> " +
-								"	<div class='col-md-6'>[CURRENCY_SYMBOL] &nbsp;[FEE_AMOUNT]</div> " +
-								"</div > " +	
-								"<div class='row px-4'> " +								
-								"		<div class='col-md-12 pb-2'> " +
-								"		<div class='row'> " +								
-								"			<liferay-ui:message key='WAIVE_OFF'/> " +
-								"		</div> " +								
-								"		<div class='row'> " +			
-								"			<input type='text' name='[TFWAIVE_FEE_AMOUNT_SERVICE_FEE_CHILD]' class='waiverfeesAmount number form-control' onchange='calcualateFeesToBePaid(this)'></input> " +
-								"			<input type='hidden' value='[FEE_TYPE_INDEX]' name='[TFFEE_TYPE_INDEX_SERVICE_FEE_CHILD]'></input> " +
-								"			<input type='hidden' value='[FEE_TYPE_GLCODE]' name='[TFFEE_GLCODE_SERVICE_FEE_CHILD]'></input> " +
-								"		</div> " +
-								"		</div> " +
-								"</div>";
+    var tfServiceOptionFees = 
+        "<div class='fee-item mb-3'>" +
+        "   <div class='row'>" +
+        "       <div class='col-md-4'>[FEE_NAME]</div>" +
+        "       <div class='col-md-8'>[CURRENCY_SYMBOL] [FEE_AMOUNT]</div>" +
+        "   </div>" +
+        "   <div class='row mt-2'>" +
+        "       <div class='col-md-12'>" +
+        "           <label class='mr-2'><liferay-ui:message key='WAIVE_OFF'/></label>" +
+        "           <div class='input-group'>" +
+        "               <input type='text' name='[TFWAIVE_FEE_AMOUNT_SERVICE_FEE_CHILD]' " +
+        "                      class='waiverfeesAmount number form-control' " +
+        "                      onchange='calcualateFeesToBePaid(this)'></input>" +
+        "               <input type='hidden' value='[FEE_TYPE_INDEX]' name='[TFFEE_TYPE_INDEX_SERVICE_FEE_CHILD]'></input>" +
+        "               <input type='hidden' value='[FEE_TYPE_GLCODE]' name='[TFFEE_GLCODE_SERVICE_FEE_CHILD]'></input>" +
+        "           </div>" +
+        "       </div>" +
+        "   </div>" +
+        "</div>";
 		var tfRowCount = parseInt('0');
 		var tfFeeRowCount = parseInt('0');
 		var totalTerminateFee = parseFloat('0.0');
@@ -343,65 +342,64 @@
 	}
 </script>
 
-	
-         
-
 <alepo-core:div class="container-fluid">
     <form id="alepo-terminateContract-fm" name="<portlet:namespace/>fm" action="<%=terminateContractURL%>" method="POST">
-	    <input type='hidden' value='0' name='terminateFeesToBePaid' id="terminateFeesToBePaid" />
-            <alepo-core:div class="generic-text-color alepo-card-header">
-                <h4><alepo-core:message key="CURRENT_CONTRACT_DETAILS" /></h4>
+        <input type='hidden' value='0' name='terminateFeesToBePaid' id="terminateFeesToBePaid" />
+        <alepo-core:div class="card-body">
+            <alepo-core:div class="row mb-3">
+                <alepo-core:div class="col-12">
+                    <label>
+                        <liferay-ui:message key="YOU_HAVE_SUBSCRIBED_TO_A_CONTRATUAL_PLAN"/>&nbsp;"${contractName}"&nbsp;
+                        <liferay-ui:message key="FROM"/>&nbsp;${contractFromDate}
+                        <liferay-ui:message key="TO"/>&nbsp;${contractToDate}.
+                        <br/>
+                        <liferay-ui:message key="TERMINATION_REMAINING_MONTH"/>&nbsp;${remainingMonths}&nbsp;<liferay-ui:message key="MONTHS"/>!
+                    </label>
+                </alepo-core:div>
             </alepo-core:div>
-	    	<alepo-core:div class="taglib-search-iterator row px-4">
-		    	<alepo-core:div class="col-md-12 pb-2">
-					    <alepo-core:div class="row" dependson="terminationMSG" >
-						    <br/>
-						    <label>
-							    <liferay-ui:message key="YOU_HAVE_SUBSCRIBED_TO_A_CONTRATUAL_PLAN"/>&nbsp;"${contractName}"&nbsp;
-							    <liferay-ui:message key="FROM"/>&nbsp;${contractFromDate}
-							    <liferay-ui:message key="TO"/>&nbsp;${contractToDate}.
-							    <br/>
-							    <liferay-ui:message key="TERMINATION_REMAINING_MONTH"/>&nbsp;${remainingMonths}&nbsp;<liferay-ui:message key="MONTHS"/>!
-						    </label>
-					    </alepo-core:div>
-		    	</alepo-core:div>
-		    	<alepo-core:div class="col-md-12 pb-2">
-					    <alepo-core:div class="row" dependson="terminationMSG" >
-						    <liferay-ui:message key="THE_EARLY_TERMINATION_FEE_TOBE_PAID"/>&nbsp;
-						    <span class="feeToPaid" id="feesToBePaid">${currencySymbolTC}&nbsp;</span>
-						    <span class="feeToPaid" id="feesToBePaid">0</span>
-					    </alepo-core:div>
-			    </alepo-core:div>
-		    
-		    <br/>
-		    <fieldset class="ui-accordion-header col-md-12" style="padding-bottom: 5px">
-			<legend><label><alepo-core:message key="CURRENT_CONTRACT_DETAILS" /></label></legend>
-			<alepo-core:div class="row px-2">
-					<alepo-core:div id="terminateFeeListConfiguration" class="col-md-12">
-				</alepo-core:div>
-			</alepo-core:div>
-			</fieldset>
-		    <br/>
-		    <fieldset class="ui-accordion-header col-md-12" style="padding-bottom: 5px">
-			<legend><label><alepo-core:message key="REVISED_FEE_FOR_THE" />&nbsp;${subscriberPlanName}</label></legend>
-			<alepo-core:div class="row px-4">
-					<alepo-core:div id="revisedServicesFeesListConfiguration">
-				</alepo-core:div>
-			</alepo-core:div>
-		    		    
-		    <alepo-core:div class="row px-4">
-			    <alepo-core:div class="col-md-12 pb-2">
-				    <alepo-core:div class="row">
-					    <label><liferay-ui:message key="COMMENTS" /><font color="red">*</font></label>
-				    </alepo-core:div>
-				    <alepo-core:div class="row">	
-					    <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-				    </alepo-core:div>
-			    </alepo-core:div>
-		    </alepo-core:div>
-		    </fieldset>
-		  </alepo-core:div>  
-	    <alepo-core:div class="actions alepo-card-footer mx-2">
+            
+            <alepo-core:div class="row mb-4">
+                <alepo-core:div class="col-12 ml-1">
+                    <liferay-ui:message key="THE_EARLY_TERMINATION_FEE_TOBE_PAID"/>&nbsp;
+                    <span>${currencySymbolTC}</span>
+					<span class="feeToPaid" id="feesToBePaid">0</span>
+                </alepo-core:div>
+            </alepo-core:div>
+            
+            <alepo-core:div class="card mb-4">
+                <alepo-core:div class="card-header">
+                    <label><alepo-core:message key="CURRENT_CONTRACT_DETAILS" /></label>
+                </alepo-core:div>
+                <alepo-core:div class="card-body">
+                    <alepo-core:div class="row">
+                        <alepo-core:div id="terminateFeeListConfiguration" class="col-12">
+                        </alepo-core:div>
+                    </alepo-core:div>
+                </alepo-core:div>
+            </alepo-core:div>
+            
+            <alepo-core:div class="card mb-4">
+                <alepo-core:div class="card-header">
+                    <label><alepo-core:message key="REVISED_FEE_FOR_THE" />&nbsp;${subscriberPlanName}</label>
+                </alepo-core:div>
+                <alepo-core:div class="card-body">
+                    <alepo-core:div class="row">
+                        <alepo-core:div id="revisedServicesFeesListConfiguration" class="col-12">
+                        </alepo-core:div>
+                    </alepo-core:div>
+                </alepo-core:div>
+            </alepo-core:div>
+            
+            <alepo-core:div class="form-group">
+                <label for="operationComment">
+                    <liferay-ui:message key="COMMENTS" /><span class="text-danger">*</span>
+                </label>
+                <textarea id="operationComment" name="<portlet:namespace/>operationComment" 
+                          maxchars="750" rows="5" class="form-control required width100"></textarea>
+            </alepo-core:div>
+        </alepo-core:div>
+        
+        <alepo-core:div class="actions alepo-card-footer mx-2">
 			<button type="submit" class="save-button" id="terminateContractSubmitBTN"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SUBMIT"/>
 			</button>
 			<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
