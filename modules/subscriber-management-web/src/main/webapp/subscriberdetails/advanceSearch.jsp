@@ -486,7 +486,7 @@
 					<alepo-core:div class="taglib-search-iterator mt-3">
 						<alepo-core:div class="row">
 							<alepo-core:div class="col-md-3 pb-2">
-								<label><u><liferay-ui:message key="ADVANCESEARCH_CREATED_DATE"/></u></label>
+								<label><liferay-ui:message key="ADVANCESEARCH_CREATED_DATE"/></label>
 								<br/><br/>
 								<select id="fromDateCheck" style="display: none;">
 									<option value="ge" selected="selected">Greater Than Equals</option>
@@ -501,7 +501,7 @@
 								<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.userDetails.createDate" searchCondition="toDateCheck" size="16">
 							</alepo-core:div>
 							<alepo-core:div class="col-md-3 pb-2">
-								<label><u><liferay-ui:message key="ADVANCESEARCH_LAST_MODIFIED" /></u></label>
+								<label><liferay-ui:message key="ADVANCESEARCH_LAST_MODIFIED" /></label>
 								<br/><br/>
 								<select id="fromLastModifyCheck" style="display: none;">
 									<option value="ge" selected="selected">Greater Than Equals</option>
@@ -517,7 +517,7 @@
 
 							</alepo-core:div>
 							<alepo-core:div class="col-md-3 pb-2">
-								<label><u><liferay-ui:message key="ADVANCESEARCH_START_DATE" /></u></label>
+								<label><liferay-ui:message key="ADVANCESEARCH_START_DATE" /></label>
 								<br/><br/>
 								<select id="fromStartDateCheck" style="display: none;">
 									<option value="ge" selected="selected">Greater Than Equals</option>
@@ -532,7 +532,7 @@
 								<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.users.startDate" searchCondition="toStartDateCheck" size="16">
 							</alepo-core:div>
 							<alepo-core:div class="col-md-3 pb-2">
-								<label><u><liferay-ui:message key="ADVANCESEARCH_GRACE_EXPIRATION_DATE" /></u></label>
+								<label><liferay-ui:message key="ADVANCESEARCH_GRACE_EXPIRATION_DATE" /></label>
 								<br/><br/>
 								<select id="fromGraceExpirationDateCheck" style="display: none;">
 									<option value="ge" selected="selected">Greater Than Equals</option>
