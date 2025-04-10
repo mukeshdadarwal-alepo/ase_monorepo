@@ -498,7 +498,7 @@
 						<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
 							<label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6">
+						<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
 	      							<label class="switch">
 										<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
 										<div class="slider round"></div>
@@ -545,7 +545,7 @@
 				</alepo-core:div>
 				<%}%>
 
-				<alepo-core:div class="row pb-2 nowrap" id="block2_lastPaidAmount" dependson="lastPaidAmount">
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastPaidAmount" dependson="lastPaidAmount">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
 					</div>
@@ -601,7 +601,7 @@
 						<div class="col-lg-6 col-md-6 col-xs-6 pt-2 ">
 							<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
+						<div class="col-lg-6 col-md-6 col-xs-6 pt-2 ">
 								<label class="switch">
 	  								<input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
 									<div class="slider round"></div>
