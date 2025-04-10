@@ -545,7 +545,7 @@
 				</alepo-core:div>
 				<%}%>
 
-				<alepo-core:div class="row nowrap" id="block2_lastPaidAmount" dependson="lastPaidAmount">
+				<alepo-core:div class="row pb-2 nowrap" id="block2_lastPaidAmount" dependson="lastPaidAmount">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
 					</div>
