@@ -420,7 +420,7 @@
 			
 			<liferay-ui:tabs names="<%=tabsNameString %>" refresh="false">
 				<liferay-ui:section>
-					<alepo-core:div class="taglib-search-iterator mt-2">
+					<alepo-core:div class="taglib-search-iterator mt-3">
 						<alepo-core:div class="row">
 							<alepo-core:div class="col-md-3 pb-2">
 								<label><liferay-ui:message key="COUNTRY" /></label><br/>
@@ -483,8 +483,8 @@
 				
 				
 				<liferay-ui:section>
-					<alepo-core:div class="taglib-search-iterator">
-						<alepo-core:div class="row px-4">
+					<alepo-core:div class="taglib-search-iterator mt-3">
+						<alepo-core:div class="row">
 							<alepo-core:div class="col-md-3 pb-2">
 								<label><u><liferay-ui:message key="ADVANCESEARCH_CREATED_DATE"/></u></label>
 								<br/><br/>
@@ -496,7 +496,6 @@
 								<select id="toDateCheck" style="display: none;">
 									<option value="le" selected="selected">Less Than Equals</option>
 								</select>
-								<br/>
 								<br/>
 								<label><liferay-ui:message key="To" /> </label><br/>
 								<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.userDetails.createDate" searchCondition="toDateCheck" size="16">
@@ -512,7 +511,6 @@
 								<select id="toLastModifyCheck" style="display: none;">
 									<option value="le" selected="selected">Less Than Equals</option>
 								</select>
-								<br/>
 								<br/>
 								<label><liferay-ui:message key="To" /> </label><br/>
 								<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.users.lastModify" searchCondition="toLastModifyCheck" size="16">
@@ -530,7 +528,6 @@
 									<option value="le" selected="selected">Less Than Equals</option>
 								</select>
 								<br/>
-								<br/>
 								<label><liferay-ui:message key="To" /> </label><br/>
 								<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.users.startDate" searchCondition="toStartDateCheck" size="16">
 							</alepo-core:div>
@@ -545,7 +542,6 @@
 								<select id="toGraceExpirationDateCheck" style="display: none;">
 									<option value="le" selected="selected">Less Than Equals</option>
 								</select>
-								<br/>
 								<br/>
 								<label><liferay-ui:message key="To" /> </label><br/>
 								<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.users.gracePeriodExpiration" searchCondition="toGraceExpirationDateCheck" size="16">
