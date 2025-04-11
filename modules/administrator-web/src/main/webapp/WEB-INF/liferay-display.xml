@@ -13,8 +13,7 @@
 		<portlet id="administration" />
 		<portlet id="standardportlet" />
 		<portlet id="systeminformation"/>
-		<portlet id="tenantinformation"/>
-		<portlet id="tenantbarchart"/>
+		<portlet id="loginimageportlet"/>
 	</category>
 	<category name="Workflow">
 		<portlet id="pipelineportlet" />
