@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Notification Service
 Bundle-SymbolicName: com.alepo.se.notification.service
-Bundle-Version: 12.3.2
+Bundle-Version: 12.3.3
 Revision: HEAD
 Branch: main
 Liferay-Require-SchemaVersion: 1.0.0
