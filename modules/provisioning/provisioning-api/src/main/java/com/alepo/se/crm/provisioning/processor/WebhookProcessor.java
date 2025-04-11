@@ -18,30 +18,30 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.Validator;
 
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
 /**
- * Processor for handling Webhook configurations and parameters. This processor extends
- * GenericEntityProcessor to provide specific handling for WebhookConfig and
- * WebhookParameter entities including creation, updates, and deletion.
+ * Processor for handling Webhook configurations and parameters.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class WebhookProcessor extends GenericEntityProcessor
 {
 
     private static final Log _log = LogFactoryUtil.getLog(WebhookProcessor.class);
+    private static final String HEADER_TYPE = "header";
+    private static final String BODY_TYPE = "body";
 
 
     /**
      * Constructor for the WebhookProcessor
-     * 
-     * @param configurationParam The configuration parameter for this processor
-     * @throws Exception If there is an error during processor initialization
      */
     public WebhookProcessor(String configurationParam) throws Exception
     {
@@ -51,11 +51,6 @@ public class WebhookProcessor extends GenericEntityProcessor
 
     /**
      * Process the creation of a webhook entity and its associated parameters.
-     * 
-     * @param ctx The delegate context containing the request information
-     * @param entityClass The class of the entity to create
-     * @return DelegateResponse containing the result of the creation operation
-     * @throws AlepoCustomException if there is an error during creation
      */
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entityClass) throws AlepoCustomException
     {
@@ -69,8 +64,8 @@ public class WebhookProcessor extends GenericEntityProcessor
                 WebhookConfig webhookConfig = (WebhookConfig) ctx.getValue("entity");
                 if (webhookConfig != null)
                 {
-                    processParameters(ctx, webhookConfig, "header");
-                    processParameters(ctx, webhookConfig, "body");
+                    processParameters(ctx, webhookConfig, HEADER_TYPE);
+                    // processParameters(ctx, webhookConfig, BODY_TYPE);
                     response.setStatusKey(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_SUCCESS);
                 }
             }
@@ -86,11 +81,6 @@ public class WebhookProcessor extends GenericEntityProcessor
 
     /**
      * Process the update of a webhook entity and its associated parameters.
-     * 
-     * @param ctx The delegate context containing the request information
-     * @param entityClass The class of the entity to update
-     * @return DelegateResponse containing the result of the update operation
-     * @throws AlepoCustomException if there is an error during update
      */
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass) throws AlepoCustomException
     {
@@ -103,18 +93,8 @@ public class WebhookProcessor extends GenericEntityProcessor
                 WebhookConfig webhookConfig = (WebhookConfig) ctx.getValue("entity");
                 if (webhookConfig != null)
                 {
-                    List<WebhookParameter> existingParameters = WebhookParameterLocalServiceUtil
-                            .getParametersByWebhookConfigId(webhookConfig.getWebhookConfigId());
-                    Map<Long, Boolean> processedParamIds = new HashMap<>();
-                    processParameters(ctx, webhookConfig, "header", processedParamIds);
-                    processParameters(ctx, webhookConfig, "body", processedParamIds);
-                    for (WebhookParameter param : existingParameters)
-                    {
-                        if (!processedParamIds.containsKey(param.getWebhookParameterId()))
-                        {
-                            WebhookParameterLocalServiceUtil.deleteWebhookParameter(param);
-                        }
-                    }
+                    processParameters(ctx, webhookConfig, HEADER_TYPE);
+                    // processParameters(ctx, webhookConfig, BODY_TYPE);
                     response.setStatusKey(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_SUCCESS);
                 }
             }
@@ -130,11 +110,6 @@ public class WebhookProcessor extends GenericEntityProcessor
 
     /**
      * Process the deletion of a webhook entity and its associated parameters.
-     * 
-     * @param ctx The delegate context containing the request information
-     * @param entityClass The class of the entity to delete
-     * @return DelegateResponse containing the result of the deletion operation
-     * @throws AlepoCustomException if there is an error during deletion
      */
     public DelegateResponse processDelete(DelegateContext ctx, Class<?> entityClass) throws AlepoCustomException
     {
@@ -157,86 +132,53 @@ public class WebhookProcessor extends GenericEntityProcessor
 
     /**
      * Process parameters of a given type (header or body) from the request
-     * 
-     * @param ctx The delegate context
-     * @param webhookConfig The webhook configuration
-     * @param paramType The parameter type ("header" or "body")
-     * @throws PortalException if there is an error with the portal
-     * @throws SystemException if there is a system error
      */
     private void processParameters(DelegateContext ctx, WebhookConfig webhookConfig, String paramType) throws PortalException, SystemException
     {
-        processParameters(ctx, webhookConfig, paramType, new HashMap<>());
-    }
-
-
-    /**
-     * Process parameters of a given type (header or body) from the request
-     * 
-     * @param ctx The delegate context
-     * @param webhookConfig The webhook configuration
-     * @param paramType The parameter type ("header" or "body")
-     * @param processedParamIds Map to track processed parameter IDs
-     * @throws PortalException if there is an error with the portal
-     * @throws SystemException if there is a system error
-     */
-    private void processParameters(DelegateContext ctx, WebhookConfig webhookConfig, String paramType, Map<Long, Boolean> processedParamIds)
-            throws PortalException, SystemException
-    {
-        String[] paramNames;
-        String[] paramValues;
-        String[] paramIds;
-        if ("header".equals(paramType))
-        {
-            paramNames = getStringArray(ctx, "headerNames");
-            paramValues = getStringArray(ctx, "headerValues");
-            paramIds = getStringArray(ctx, "headerIds");
-        }
-        else
-        { // body params
-            paramNames = getStringArray(ctx, "parameterNames");
-            paramValues = getStringArray(ctx, "parameterValues");
-            paramIds = getStringArray(ctx, "parameterIds");
-        }
-        // If there are no parameters, return early
+        String namesKey = HEADER_TYPE.equals(paramType) ? "headerNames" : "parameterNames";
+        String valuesKey = HEADER_TYPE.equals(paramType) ? "headerValues" : "parameterValues";
+        String[] paramNames = getStringArray(ctx, namesKey);
+        String[] paramValues = getStringArray(ctx, valuesKey);
+        _log.info("Processing " + paramType + " parameters - Names: " + (paramNames != null ? String.join(", ", paramNames) : "null"));
         if (paramNames == null || paramNames.length == 0)
         {
             return;
         }
+        List<WebhookParameter> existingParameters = WebhookParameterLocalServiceUtil
+                .getParametersByWebhookConfigId(webhookConfig.getWebhookConfigId());
+        _log.info("Existing Parameters : " + existingParameters);
+        Map<String, WebhookParameter> parameterMap = existingParameters.stream().filter(param -> paramType.equals(param.getType()))
+                .collect(Collectors.toMap(WebhookParameter::getName, param -> param, (param1, param2) -> param1));
+        Set<Long> processedIds = new HashSet<>();
         for (int i = 0; i < paramNames.length; i++)
         {
-            // Skip empty parameter names
-            if (Validator.isNull(paramNames[i]))
+            String paramName = paramNames[i];
+            if (Validator.isNull(paramName))
             {
                 continue;
             }
-            String paramName = paramNames[i];
             String paramValue = (paramValues != null && paramValues.length > i) ? paramValues[i] : "";
-            long paramId = (paramIds != null && paramIds.length > i) ? GetterUtil.getLong(paramIds[i], 0) : 0;
             WebhookParameter parameter;
-            if (paramId > 0)
+            if (parameterMap.containsKey(paramName))
             {
-                // Update existing parameter
-                try
-                {
-                    parameter = WebhookParameterLocalServiceUtil.getWebhookParameter(paramId);
-                    parameter.setName(paramName);
-                    parameter.setValue(paramValue);
-                    parameter.setType(paramType);
-                    parameter = WebhookParameterLocalServiceUtil.updateWebhookParameter(parameter);
-                    // Mark this parameter as processed
-                    processedParamIds.put(paramId, Boolean.TRUE);
-                }
-                catch (PortalException e)
-                {
-                    // If the parameter doesn't exist, create a new one
-                    parameter = createParameter(webhookConfig.getCompanyId(), webhookConfig.getWebhookConfigId(), paramName, paramValue, paramType);
-                }
+                parameter = parameterMap.get(paramName);
+                parameter.setValue(paramValue);
+                parameter = WebhookParameterLocalServiceUtil.updateWebhookParameter(parameter);
             }
             else
             {
-                // Create new parameter
-                parameter = createParameter(webhookConfig.getCompanyId(), webhookConfig.getWebhookConfigId(), paramName, paramValue, paramType);
+                parameter = createParameter(webhookConfig.getWebhookConfigId(), paramName, paramValue, paramType);
+            }
+            if (parameter != null)
+            {
+                processedIds.add(parameter.getWebhookParameterId());
+            }
+        }
+        for (WebhookParameter param : existingParameters)
+        {
+            if (paramType.equals(param.getType()) && !processedIds.contains(param.getWebhookParameterId()))
+            {
+                WebhookParameterLocalServiceUtil.deleteWebhookParameter(param);
             }
         }
     }
@@ -244,23 +186,19 @@ public class WebhookProcessor extends GenericEntityProcessor
 
     /**
      * Create a new webhook parameter
-     * 
-     * @param companyId The company ID
-     * @param webhookConfigId The webhook configuration ID
-     * @param name The parameter name
-     * @param value The parameter value
-     * @param type The parameter type (header, body)
-     * @return The created WebhookParameter
-     * @throws SystemException if there is a system error
      */
-    private WebhookParameter createParameter(long companyId, long webhookConfigId, String name, String value, String type) throws SystemException
+    private WebhookParameter createParameter(long webhookConfigId, String name, String value, String type) throws SystemException
     {
+        if (StringUtils.isBlank(name))
+        {
+            _log.warn("Attempted to create parameter with empty name - ignoring");
+            return null;
+        }
         WebhookParameter parameter = WebhookParameterLocalServiceUtil
                 .createWebhookParameter(CounterLocalServiceUtil.increment(WebhookParameter.class.getName()));
-        parameter.setCompanyId(companyId);
         parameter.setWebhookConfigId(webhookConfigId);
         parameter.setName(name);
-        parameter.setValue(value);
+        parameter.setValue(value != null ? value : "");
         parameter.setType(type);
         return WebhookParameterLocalServiceUtil.addWebhookParameter(parameter);
     }
@@ -268,25 +206,14 @@ public class WebhookProcessor extends GenericEntityProcessor
 
     /**
      * Utility method to retrieve string array from the context
-     * 
-     * @param ctx The delegate context
-     * @param paramName The parameter name
-     * @return Array of strings or null if not found
      */
     private String[] getStringArray(DelegateContext ctx, String paramName)
     {
-        Object value = ctx.getValue(paramName);
-        if (value == null)
+        String value = ctx.getStringValue(paramName);
+        _log.debug("Parameter " + paramName + " value: " + value);
+        if (!StringUtils.isBlank(value))
         {
-            return new String[0];
-        }
-        if (value instanceof String[])
-        {
-            return (String[]) value;
-        }
-        else if (value instanceof String)
-        {
-            return new String[]{(String) value};
+            return value.split(",");
         }
         return new String[0];
     }
