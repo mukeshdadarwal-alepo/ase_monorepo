@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Import-Export API
 Bundle-SymbolicName: com.alepo.se.batchjob.api
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.2
 Export-Package:\
 	com.alepo.se.batchjob.exception,\
 	com.alepo.se.batchjob.model,\

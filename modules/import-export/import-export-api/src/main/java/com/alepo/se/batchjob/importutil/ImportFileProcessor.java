@@ -9,6 +9,7 @@ import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
@@ -134,7 +135,7 @@ public class ImportFileProcessor implements Runnable
                 boolean first = true;
                 BufferedReader br = new BufferedReader(new InputStreamReader(dataInputStream, Charset.defaultCharset()));
                 String line = null;
-                String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf");
+                String delimiter = GetterUtil.getString(ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf"),"|");
                 while ((line = br.readLine()) != null)
                 {
                     if (!isCancelled())

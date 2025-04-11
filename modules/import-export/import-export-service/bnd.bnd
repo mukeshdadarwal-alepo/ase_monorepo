@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Import-Export Service
 Bundle-SymbolicName: com.alepo.se.batchjob.service
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.2
 Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
