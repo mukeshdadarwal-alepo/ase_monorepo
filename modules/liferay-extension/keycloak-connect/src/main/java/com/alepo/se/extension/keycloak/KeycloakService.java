@@ -9,6 +9,7 @@ import com.liferay.portal.kernel.model.User;
 
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.common.VerificationException;
+import org.keycloak.representations.AccessToken;
 
 
 /**
@@ -76,8 +77,5 @@ public interface KeycloakService
     JSONObject getAuthTokenObject(String username, String password) throws AlepoCustomException;
 
 
-    boolean createRealm(String newRealmName);
-
-
-    String getClientSecret(String realmName);
+    AccessToken verifyToken(String tokenString) throws AlepoCustomException;
 }
