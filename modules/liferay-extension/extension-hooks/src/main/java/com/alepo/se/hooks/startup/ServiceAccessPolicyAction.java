@@ -5,23 +5,16 @@ import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
-import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
-import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.security.service.access.policy.model.SAPEntry;
 import com.liferay.portal.security.service.access.policy.service.SAPEntryLocalService;
+import com.liferay.portal.security.service.access.policy.service.SAPEntryLocalServiceUtil;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
 import com.liferay.portal.kernel.exception.PortalException;
@@ -39,13 +32,9 @@ import com.liferay.portal.kernel.exception.PortalException;
  * 
  * @author jitendra.jaware
  */
-@Component(property = {"key=application.startup.events", "service.ranking:Integer=-1000"}, service = LifecycleAction.class)
+@Component(immediate = true, property = {"key=application.startup.events"}, service = LifecycleAction.class)
 public class ServiceAccessPolicyAction implements LifecycleAction
 {
-
-    private static final int DEPENDENCY_WAIT_TIMEOUT = 5000; // 5 seconds
-    private static final int MAX_RETRY_ATTEMPTS = 12; // 1 minute total with 5-second intervals    
-    private ExecutorService executorService;    
 
     /**
      * Activates the service by enabling access or provisioning resources. This method is
@@ -62,168 +51,8 @@ public class ServiceAccessPolicyAction implements LifecycleAction
         {
             _log.info("activate");
         }
-        executorService = Executors.newSingleThreadExecutor();
-        initializeServiceAccessPolicies();        
     }
 
-    /**
-     * The method deactivate, handles the shutdown of executor service with a 60-second timeout.
-     * If graceful shutdown fails, forces immediate termination of all tasks.
-     * 
-     * @throws RuntimeException if shutdown process fails
-     * @AIGeneratedComment.
-     */
-    @Deactivate
-    public void deactivate()
-    {
-        if (executorService != null)
-        {
-            executorService.shutdown();
-            try
-            {
-                if (!executorService.awaitTermination(60, TimeUnit.SECONDS))
-                {
-                    executorService.shutdownNow();
-                }
-            }
-            catch (InterruptedException e)
-            {
-                Thread.currentThread().interrupt();
-                _log.error("Thread interrupted while shutting down executor service", e);
-                executorService.shutdownNow();
-            }
-        }
-    }    
-
-    /**
-     * The method initializeServiceAccessPolicies, initializes service access policies asynchronously.
-     * It waits for system dependencies, sets the company context, and updates the service access 
-     * policies. The process runs in a separate thread to avoid blocking during startup.
-     * 
-     * @throws RuntimeException if the executor service fails to submit the task
-     * @AIGeneratedComment.
-     */
-    private void initializeServiceAccessPolicies()
-    {
-        executorService.submit(() -> {
-            try
-            {
-                long companyId = waitForDependencies();
-                if (companyId == 0)
-                {
-                    _log.error("Failed to obtain valid company ID");
-                    return;
-                }
-                CompanyThreadLocal.setCompanyId(companyId);
-                updateSystemServiceAccessPolicies(companyId);
-            }
-            catch (Exception e)
-            {
-                _log.error("Failed to initialize service access policies", e);
-            }
-        });
-    }
-
-    /**
-     * The method updateSystemServiceAccessPolicies, updates the system default SAP entry with new service signatures.
-     * It retrieves the current allowed signatures, appends new signatures if they don't already exist,
-     * and updates the SAP entry in the system.
-     * 
-     * @param companyId The ID of the company whose SAP entry needs to be updated
-     * @throws PortalException if there's an error accessing or updating the SAP entry
-     * @AIGeneratedComment.
-     */
-    private void updateSystemServiceAccessPolicies(long companyId)
-    {
-        try
-        {
-            SAPEntry sapEntry = _sapEntryLocalService.getSAPEntry(companyId, "SYSTEM_DEFAULT");
-            String currentSignatures = sapEntry.getAllowedServiceSignatures();
-            
-            List<String> newServiceSignatures = Arrays.asList(
-                "com.liferay.portal.kernel.service.UserService#getCurrentUser",
-                "com.alepo.se.notification.service.NotificationService#trigger"
-            );
-
-            StringBuilder updatedSignatures = new StringBuilder(currentSignatures);
-            for (String signature : newServiceSignatures)
-            {
-                if (!currentSignatures.contains(signature))
-                {
-                    updatedSignatures.append("\n").append(signature);
-                }
-            }
-            sapEntry.setAllowedServiceSignatures(updatedSignatures.toString());
-            _sapEntryLocalService.updateSAPEntry(sapEntry);
-            _log.info("Successfully updated system service access policies");
-        }
-        catch (PortalException e)
-        {
-            _log.error("Error updating SAP entry", e);
-        }
-    }
-
-    /**
-     * The method waitForDependencies, polls for company creation with a retry mechanism.
-     * It attempts to retrieve the company ID at fixed intervals, up to a maximum number 
-     * of retries defined by MAX_RETRY_ATTEMPTS.
-     * 
-     * @return The company ID if successfully retrieved, 0 if the maximum retry attempts are exceeded
-     * @throws InterruptedException if the thread is interrupted during sleep
-     * @AIGeneratedComment.
-     */
-    private long waitForDependencies()
-    {
-        int attempts = 0;
-        long companyId = 0;
-        while (attempts < MAX_RETRY_ATTEMPTS && companyId == 0)
-        {
-            try
-            {
-                companyId = getCompanyId();
-                if (companyId == 0)
-                {
-                    _log.info("Waiting for company creation... Attempt: " + (attempts + 1));
-                    Thread.sleep(DEPENDENCY_WAIT_TIMEOUT);
-                }
-            }
-            catch (InterruptedException e)
-            {
-                Thread.currentThread().interrupt();
-                _log.error("Thread interrupted while waiting for dependencies", e);
-                return 0;
-            }
-            attempts++;
-        }
-        if (companyId == 0)
-        {
-            _log.error("Timeout waiting for company creation after " + MAX_RETRY_ATTEMPTS + " attempts");
-        }
-        return companyId;
-    }
-
-    /**
-     * The method getCompanyId, retrieves the company ID using the default web ID from system properties.
-     * If the company is not yet available, it returns 0.
-     * 
-     * @return The company ID if found, 0 if company is not yet available
-     * @throws PortalException if there's an error accessing the company information
-     * @AIGeneratedComment.
-     */
-    private long getCompanyId()
-    {
-        String webId = PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID);
-        try
-        {
-            Company company = CompanyLocalServiceUtil.getCompanyByWebId(webId);
-            return company.getCompanyId();
-        }
-        catch (PortalException e)
-        {
-            _log.debug("Company not yet available with webId: " + webId);
-            return 0;
-        }
-    }
 
     /**
      * Processes a lifecycle event by executing the appropriate action based on the event
@@ -241,9 +70,10 @@ public class ServiceAccessPolicyAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
+        _serviceAccessPolicyService.updateSAPEntry(CompanyThreadLocal.getCompanyId());
     }
 
     @Reference
-    private SAPEntryLocalService _sapEntryLocalService;
+    private ServiceAccessPolicyService _serviceAccessPolicyService;
     private static final Log _log = LogFactoryUtil.getLog(ServiceAccessPolicyAction.class);
 }
