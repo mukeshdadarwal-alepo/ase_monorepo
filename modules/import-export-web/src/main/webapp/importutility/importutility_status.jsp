@@ -72,7 +72,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="actions alepo-card-footer p-3 mx-2">
+			<div class="actions alepo-card-footer  mx-2">
        		  	 <% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
 					<button type="button" class="remove-button btn btn-danger" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />
 					</button>
@@ -125,7 +125,6 @@ function pushfunction(form, data){
    sDom = '<\"alptabletop\"l>r<\"alptablewrapper\"t>ip<\"alptablebottom\">'	   	
    languageKeyPrefix="BATCHIMPORTROWS"
    addUpdateWithPopup="false"
-   aaSorting="[[ 0, 'desc' ]]"	
    addVisible="false"
    beforecallbackfunction="pushfunction"
    entityClass="<%=BatchImportedRecords.class.getName() %>"
@@ -133,8 +132,8 @@ function pushfunction(form, data){
    processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
    queryId="importlogs.recordslist"
    hiddenColumnsIndex="0"
-   sortedColumnIndex="1"
-   aaSorting="[[1,'asc']]">
+   sortedColumnIndex="0"
+   aaSorting="[[0,'asc']]">
    <fnrender columnIndex="2">
       return row['ErrorCode'];
    </fnrender>

@@ -5,7 +5,6 @@
 <%@page import="com.liferay.portal.kernel.log.Log"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
 <%@page import="java.util.Date"%>
-<%@page import="com.alepo.aaa.ems.services.service.*"%>
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@page import="com.liferay.portal.kernel.util.PortalUtil"%>

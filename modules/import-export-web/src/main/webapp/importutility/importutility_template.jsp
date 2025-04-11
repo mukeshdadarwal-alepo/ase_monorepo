@@ -49,7 +49,7 @@
 			<span class="response portlet-msg-error"> <liferay-ui:message key="BATCHIMPORT_TEMPLATENOTDEFINED"/> </span>
 		<% } %>	
 	</div>
-	<div class="actions alepo-card-footer p-3 ml-2 mr-0">
+	<div class="actions alepo-card-footer ml-2 mr-0">
 		<button class="cancel-button" type="button" onclick="javascript:  Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL" />
 		</button>
 	</div>
