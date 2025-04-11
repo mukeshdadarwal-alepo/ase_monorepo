@@ -95,7 +95,7 @@ public class RestUtil
     * @throws IllegalArgumentException If the input contains invalid format
     * @AIGeneratedComment.
     */
-    public static MultivaluedMap<String, String> processRequestBody(String jsonBody, HttpHeaders headers)
+    public static MultivaluedMap<String, String> processRequestBody(String jsonBody, HttpHeaders headers) throws JSONException, IllegalArgumentException 
     {
         MultivaluedMap<String, String> formParams = new MultivaluedHashMap<>();
         if (headers == null || jsonBody == null)
@@ -105,26 +105,15 @@ public class RestUtil
         String contentType = headers.getHeaderString(CONTENT_TYPE_HEADER);
         if (contentType != null && contentType.contains(JSON_CONTENT_TYPE))
         {
-            try
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject(jsonBody);
+            // Convert JSON to form parameters
+            for (String key : jsonObject.keySet())
             {
-                JSONObject jsonObject = JSONFactoryUtil.createJSONObject(jsonBody);
-                // Convert JSON to form parameters
-                for (String key : jsonObject.keySet())
+                Object value = jsonObject.get(key);
+                if (value != null)
                 {
-                    Object value = jsonObject.get(key);
-                    if (value != null)
-                    {
-                        formParams.add(key, value.toString());
-                    }
+                    formParams.add(key, value.toString());
                 }
-            }
-            catch (JSONException e)
-            {
-                logger_.error("Error parsing JSON input: " + e.getMessage(), e);
-            }
-            catch (IllegalArgumentException e)
-            {
-                logger_.error("Invalid JSON format: " + e.getMessage(), e);
             }
         }
         else if (!jsonBody.isEmpty())
