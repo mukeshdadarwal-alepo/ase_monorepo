@@ -1,6 +1,6 @@
-Bundle-Name: Alepo Keycloak Connect
-Bundle-SymbolicName: com.alepo.se.extension.keycloak
-Bundle-Version: 12.3.2
+Bundle-Name: Alepo SSO Connect
+Bundle-SymbolicName: com.alepo.se.extension.sso
+Bundle-Version: 12.3.3
 Import-Package: !org.apache.avalon.*,\
 	!org.apache.http.*,\
 	!org.apache.log.*,\
@@ -16,7 +16,8 @@ Import-Package: !org.apache.avalon.*,\
 	*
 Export-Package: org.keycloak.representations,\
 	org.keycloak.common,\
-	com.alepo.se.extension.keycloak
+	com.alepo.se.extension.keycloak,\
+	com.alepo.se.extension.auth
 DynamicImport-Package: org.keycloak.admin.client.token
 -sources: true
 -fixupmessages: "Classes found in the wrong directory"; restrict:=error; is:=warning

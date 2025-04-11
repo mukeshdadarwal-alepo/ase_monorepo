@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceWrapper;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -132,9 +133,12 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //
             SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
             SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
-            //
+            // This call is added here to rollback the user addition, if keycloak is
+            // enabled and user is not successfully provisioned to keycloak
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
-            //
+            // update last login date for users to prevet the update user during API calls
+            user.setLastLoginDate(new Date());
+            user = super.updateUser(user);
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
             threadObect.add(Map.of(1, user));
             Map<String, String> dummyMap = new HashMap<String, String>();
@@ -205,9 +209,12 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //
             SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
             SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
-            //
+            // This call is added here to rollback the user addition, if keycloak is
+            // enabled and user is not successfully provisioned to keycloak
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
-            //
+            // update last login date for users to prevet the update user during API calls
+            user.setLastLoginDate(new Date());
+            user = super.updateUser(user);
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
             threadObect.add(Map.of(1, user));
             Map<String, String> dummyMap = new HashMap<String, String>();
@@ -239,11 +246,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
         try
         {
             _logger.trace("UserServiceWrapper.addUser() 3");
+            // update last login date for users to prevet the update user during API calls
+            user.setLastLoginDate(new Date());
             user = super.addUser(user);
             //
             SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
             SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
-            //
+            // This call is added here to rollback the user addition, if keycloak is
+            // enabled and user is not successfully provisioned to keycloak
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
@@ -313,7 +323,8 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //
             SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
             SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
-            //
+            // This call is added here to rollback the user addition, if keycloak is
+            // enabled and user is not successfully provisioned to keycloak
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
@@ -515,9 +526,21 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
         {
             _logger.trace("UserServiceWrapper.updatePassword ");
             User user = UserLocalServiceUtil.getUser(userId);
-            KeycloakUtil.getInstance().changePassword(user, password1, false);
+            if (KeycloakUtil.getInstance().isSSOEnabled())
+            {
+                try
+                {
+                    KeycloakUtil.getInstance().changePassword(user, password1, passwordReset);
+                }
+                catch (Exception e)
+                {
+                    _logger.error("Failed to update password in Keycloak: " + e.getMessage());
+                    throw new PortalException("Failed to change password in Keycloak: " + e.getMessage());
+                }
+            }
+            // If Keycloak update succeeded or wasn't needed, update in local DB
             user = super.updatePassword(userId, password1, password2, passwordReset);
-            //
+            _logger.debug("User password updated successfully");
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
             threadObect.add(Map.of(2, user));
             Map<String, String> dummyMap = new HashMap<String, String>();

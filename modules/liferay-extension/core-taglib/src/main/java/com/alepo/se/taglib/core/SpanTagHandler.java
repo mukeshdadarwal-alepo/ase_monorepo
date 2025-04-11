@@ -138,7 +138,7 @@ public class SpanTagHandler extends AlepoBodyTagSupport implements DynamicAttrib
         String decimalPlaces = StringPool.BLANK;
         try
         {
-            decimalPlaces = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
+            decimalPlaces = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "UICurrencyFormat");
         }
         catch (SystemException e)
         {

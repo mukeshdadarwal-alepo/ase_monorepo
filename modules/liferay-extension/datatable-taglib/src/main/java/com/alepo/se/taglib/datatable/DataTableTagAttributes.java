@@ -1633,7 +1633,7 @@ public class DataTableTagAttributes extends BodyTagSupport
                 + ", deleteVisible=" + deleteVisible + ", searchVisible=" + searchVisible + ", addCMD=" + addCMD + ", deleteCMD=" + deleteCMD
                 + ", updateCMD=" + updateCMD + ", entityClass=" + entityClass + ", languageKeyPrefix=" + languageKeyPrefix + ", hiddenColumnsIndex="
                 + hiddenColumnsIndex + ", sortedColumnIndex=" + sortedColumnIndex + ", sTaglibTable=" + sTaglibTable + ", searchColumnCount="
-                + searchColumnCount + ", beforecallbackfunction=" + beforecallbackfunction + ", pushVariables=" + pushVariables + ", defaultDate="
+                + searchColumnCount + ", beforecallbackfunction=" + beforecallbackfunction + ", afterCallBackFunction=" + afterCallBackFunction + ", pushVariables=" + pushVariables + ", defaultDate="
                 + defaultDate + ", showListCard=" + showListCard + ", dataColumnToAddDefaultDateSearch=" + dataColumnToAddDefaultDateSearch + ", addUpdateWithPopup="
                 + addUpdateWithPopup + ", showUpdateLink=" + showUpdateLink + ", autoAlignDates=" + autoAlignDates + "]";
     }
