@@ -346,7 +346,7 @@
     <form id="alepo-terminateContract-fm" name="<portlet:namespace/>fm" action="<%=terminateContractURL%>" method="POST">
         <input type='hidden' value='0' name='terminateFeesToBePaid' id="terminateFeesToBePaid" />
         <alepo-core:div class="card-body">
-            <alepo-core:div class="row mb-3">
+            <alepo-core:div class="row mb-3" dependson="terminationMSG">
                 <alepo-core:div class="col-12">
                     <label>
                         <liferay-ui:message key="YOU_HAVE_SUBSCRIBED_TO_A_CONTRATUAL_PLAN"/>&nbsp;"${contractName}"&nbsp;
@@ -358,7 +358,7 @@
                 </alepo-core:div>
             </alepo-core:div>
             
-            <alepo-core:div class="row mb-4">
+            <alepo-core:div class="row mb-4" dependson="terminationMSG">
                 <alepo-core:div class="col-12 ml-1">
                     <liferay-ui:message key="THE_EARLY_TERMINATION_FEE_TOBE_PAID"/>&nbsp;
                     <span>${currencySymbolTC}</span>
