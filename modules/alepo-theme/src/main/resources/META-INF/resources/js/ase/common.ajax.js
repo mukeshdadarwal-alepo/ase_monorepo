@@ -242,8 +242,6 @@ function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
             modal: true,
             height: _height,
             width: _width,
-            preventBodyScrolling: true,
-            visible: true,
             after: {
                 render: function(event) {
                     const controlMenu = document.querySelector('.control-menu-container');
@@ -257,8 +255,7 @@ function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
             }
         },
         dialogIframe: {
-            bodyCssClass: 'custom-css-class',
-            iframeCssClass: 'modal-iframe'
+            bodyCssClass: 'custom-css-class'
         },
         id: dialogId,
         title: Liferay.Language.get(""+_title),
@@ -323,10 +320,9 @@ function closePopup(dialogId) {
 		//In expression builder the popup is not closing thats why added this code snippet to close popup on click of the iframe close button
 		try {
 			parent.$("button").closest(".close").click();
+			parent.$("button").closest(".close").click();
 		} catch (e) {
 			// TODO: handle exception
-		}finally {
-			restoreControlMenu();
 		}
 		
 	}
@@ -336,7 +332,7 @@ function closeForm(url) {
 	location.href=url;
 }
 
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsgFlag ,buttonsToDisable) {
+function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsgFlag ,buttonsToDisable, extendErrorAction) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
@@ -386,7 +382,14 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 		    			resetForm(formId);
 		    		}
 				} else {
-					showErrorAlert($('#' + formId), data.statusText);
+					if(extendErrorAction)
+					{
+						onErrorExecute(data);
+					}
+					else
+					{
+						showErrorAlert($('#' + formId), data.statusText);
+					}
 				}
 				resetProgressAlert($('#' + formId));
 			}catch(err){
@@ -1396,14 +1399,15 @@ function padZeros(num) {
 }
 
 
-function processAjaxPostRequest(restAPIURL,postData, callBackFunction)
+function processAjaxPostRequest(restAPIURL,postData, callBackFunction, isSync)
 {
-	
+
 	$.ajax({
 		"dataType": 'json',
 		"type" : 'post',
 		"url" : restAPIURL,
 		'data' : postData,
+		'async': (isSync === true) ? false : true,
 		success: function(data)
 		{
 		   callBackFunction(null,data);	
@@ -1507,6 +1511,26 @@ function getQueryParameters() {
   
   return queryParams;
 }
+
+
+function syncAccordionIcon() {
+    $('.alepo-list-search').each(function() {
+        const accordionToggle = $(this).find('.accordion-toggle');
+        const collapseElement = $($(this).data('target'));
+
+        // Check if the collapse is actually shown
+        if (collapseElement.hasClass('show')) {
+            // Accordion is open
+            accordionToggle.removeClass('collapsed');
+            $(this).attr('aria-expanded', 'true');
+        } else {
+            // Accordion is closed
+            accordionToggle.addClass('collapsed');
+            $(this).attr('aria-expanded', 'false');
+        }
+    });
+}
+
 function removeFile()
  {
    $('#fileName').text('');

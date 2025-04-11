@@ -118,18 +118,13 @@ function hideSearch(searchForm, listForm){
 	$('[name="check"]').show();
 }
 
-function showSearch(searchForm, listForm){
-	$(searchForm).parent().parent().addClass('show');
-	$('.search-button', listForm).hide();
-	if($('.alepo-list-search').attr('aria-expanded')=='true')
-	{
-       $('.alepo-list-search').addClass("collapsed");
-    }
-    else
-    {
-      $('.alepo-list-search').removeClass("collapsed");
-    }
-	$('[name="check"]').hide();
+function showSearch(searchForm, listForm) {
+    $(searchForm).parent().parent().addClass('show');
+    $('.search-button', listForm).hide();
+    $('[name="check"]').hide();
+
+    // Sync icon with current state
+    syncAccordionIcon();
 }
 
 function toggleSearch(searchForm, listForm){
