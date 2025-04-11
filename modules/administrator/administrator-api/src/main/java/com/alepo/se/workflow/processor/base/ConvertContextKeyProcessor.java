@@ -205,12 +205,11 @@ public class ConvertContextKeyProcessor extends RequestProcessorAbstract
         logger_.debug(contextVO.getEntityClass() + " : " + contextVO.getSourceColumn() + " : " + contextVO.getDestinationColumn());
         try
         {
-            if (ctx.getValue(contextVO.getSourceKey()) == null)
-            {
-                logger_.warn("Source column value does not exist in the context, SourceColumn : " + contextVO.getSourceColumn());
+            Object sourceValue = ctx.getValue(contextVO.getSourceKey());
+            if (sourceValue == null || (sourceValue instanceof String && StringUtils.isBlank((String) sourceValue))) {
+                logger_.warn("Source column value is null or empty in the context, SourceColumn : " + contextVO.getSourceColumn());
+                return;
             }
-            else
-            {
                 Class entityClass = Class.forName(contextVO.getEntityClass());
                 Object destObject = DynamicQueryHelper.getObjectByColumnFilter(contextVO.getSourceColumn(), ctx.getValue(contextVO.getSourceKey()),
                         entityClass);
@@ -220,7 +219,6 @@ public class ConvertContextKeyProcessor extends RequestProcessorAbstract
                 Object destColumnValue = method.invoke(destObject, null);
                 logger_.debug("destColumnValue : " + destColumnValue);
                 ctx.setValue(contextVO.getDestinationKey(), destColumnValue);
-            }
         }
         catch (Exception e)
         {
