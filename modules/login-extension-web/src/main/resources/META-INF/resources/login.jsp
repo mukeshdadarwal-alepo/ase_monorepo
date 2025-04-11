@@ -17,6 +17,11 @@
 --%>
 
 <%@ include file="/init.jsp" %>
+<%@ page import="com.liferay.document.library.kernel.service.DLAppLocalServiceUtil" %>
+<%@ page import="com.liferay.document.library.kernel.model.DLFolderConstants" %>
+<%@ page import="com.liferay.portal.kernel.repository.model.FileEntry" %>
+<%@ page import="com.liferay.portal.kernel.util.CookieKeys" %>
+<%@ page import="com.liferay.portal.kernel.util.Validator" %>
 <c:choose>
 	<c:when test="<%= themeDisplay.isSignedIn() %>">
 
@@ -56,7 +61,67 @@
 			authType = company.getAuthType();
 		}
 		%>
+		<%
+        String logoLightPath = themeDisplay.getTheme().getSetting("light-logo");
+        String logoDarkPath = themeDisplay.getTheme().getSetting("dark-logo");
+        String defaultLightPath = themeDisplay.getPathThemeImages() + "/logo/logo-light.png";
+        String defaultDarkPath = themeDisplay.getPathThemeImages() + "/logo/logo-dark.png";
+        boolean isDarkTheme = GetterUtil.getBoolean(CookieKeys.getCookie(request, "darkTheme"), false);
 
+        // Generate document library URLs if custom logos exist
+        if (Validator.isNotNull(logoLightPath)) {
+            try {
+                FileEntry lightFileEntry = DLAppLocalServiceUtil.getFileEntry(
+                    themeDisplay.getScopeGroupId(),
+                    DLFolderConstants.DEFAULT_PARENT_FOLDER_ID,
+                    logoLightPath);
+                logoLightPath = "/documents/" + themeDisplay.getScopeGroupId() + "/" +
+                    lightFileEntry.getFolderId() + "/" + lightFileEntry.getTitle();
+            } catch (Exception e) {
+                logoLightPath = defaultLightPath;
+            }
+        }
+
+        if (Validator.isNotNull(logoDarkPath)) {
+            try {
+                FileEntry darkFileEntry = DLAppLocalServiceUtil.getFileEntry(
+                    themeDisplay.getScopeGroupId(),
+                    DLFolderConstants.DEFAULT_PARENT_FOLDER_ID,
+                    logoDarkPath);
+                logoDarkPath = "/documents/" + themeDisplay.getScopeGroupId() + "/" +
+                    darkFileEntry.getFolderId() + "/" + darkFileEntry.getTitle();
+            } catch (Exception e) {
+                logoDarkPath = defaultDarkPath;
+            }
+        }
+        %>
+        <aui:script>
+            function loadLoginLogo(isDark) {
+                var logoPath = isDark ?
+                    '<%= Validator.isNotNull(logoDarkPath) ? logoDarkPath : defaultDarkPath %>' :
+                    '<%= Validator.isNotNull(logoLightPath) ? logoLightPath : defaultLightPath %>';
+
+                $('#loginLogo').attr('src', logoPath);
+            }
+
+            $(document).ready(function() {
+                // Listen for theme changes through cookie
+                document.cookie.split(';').forEach(function(c) {
+                    if (c.trim().startsWith('darkTheme=')) {
+                        loadLoginLogo(c.trim().split('=')[1] === 'true');
+                    }
+                });
+
+                // Watch for cookie changes
+                var cookieObserver = setInterval(function() {
+                    document.cookie.split(';').forEach(function(c) {
+                        if (c.trim().startsWith('darkTheme=')) {
+                            loadLoginLogo(c.trim().split('=')[1] === 'true');
+                        }
+                    });
+                }, 1000);
+            });
+        </aui:script>
 		<div class="login-container">
 			<portlet:actionURL name="/login/login" secure="<%= PropsValues.COMPANY_SECURITY_AUTH_REQUIRES_HTTPS || request.isSecure() %>" var="loginURL">
 				<portlet:param name="mvcRenderCommandName" value="/login/login" />
@@ -173,6 +238,14 @@
 						loginLabel = "id";
 					}
 					%>
+					<div class="mb-3">
+                            <img id="loginLogo"
+                                 alt="<%= company.getName() %>"
+                                 class="mr-2"
+                                 height="65"
+                                 src="<%= isDarkTheme ? (Validator.isNotNull(logoDarkPath) ? logoDarkPath : defaultDarkPath) :
+                                                      (Validator.isNotNull(logoLightPath) ? logoLightPath : defaultLightPath) %>" />
+                    </div>
 					<p class="login">Login</p>
 					<aui:input autoFocus="<%= windowState.equals(LiferayWindowState.EXCLUSIVE) || windowState.equals(WindowState.MAXIMIZED) %>" cssClass="clearable" label="<%= loginLabel %>" name="login" showRequiredLabel="<%= false %>" type="text" value="<%= login %>">
 						<aui:validator name="required" />
