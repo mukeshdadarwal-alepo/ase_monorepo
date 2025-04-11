@@ -45,6 +45,7 @@ dependencies {
 	compileOnly project(":modules:utils")
     compileOnly project(":modules:administrator:administrator-api")
     compileOnly project(":modules:liferay-extension:liferay-extension-api")
+    compileInclude group: 'org.json', name: 'json', version: '20210307'
 }
 
 jacocoTestReport {

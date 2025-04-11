@@ -54,9 +54,9 @@ public class RestResponse
     /** The Constant ERROR_MESSAGE_EQUAL. */
     private static final Object ERROR_MESSAGE_EQUAL = ", errorMessage=";
     // The same set is member is of delegateResponse
-    private Set<Long> successStatusCodes = new HashSet<Long>(Arrays.asList(0L, 200L, 1016001L, 1018001L));
+    protected Set<Long> successStatusCodes = new HashSet<Long>(Arrays.asList(0L, 200L, 1016001L, 1018001L));
     //
-    private String version = StringPoolExt.BLANK;
+    protected String version = StringPoolExt.BLANK;
 
 
     /**
@@ -228,7 +228,7 @@ public class RestResponse
      * @return String JSON string representation of the response with error details
      * @AIGeneratedComment
      */
-    private String toStringWithErrorCode()
+    protected String toStringWithErrorCode()
     {
         JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
         /**
@@ -277,7 +277,7 @@ public class RestResponse
      * @return Object The parsed JSON object or the original object if parsing fails
      * @AIGeneratedComment
      */
-    private Object tryToParseJSON(Object object)
+    protected Object tryToParseJSON(Object object)
     {
         try
         {
@@ -357,7 +357,8 @@ public class RestResponse
         }
         else if (getErrorCode()
                 .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_RESOURCE_NOT_FOUND)))
-                || getErrorCode().equals("resourceNotFound"))
+                || getErrorCode().equals("resourceNotFound") 
+                || getErrorCode().equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_RECORD_NOT_FOUND) )))
         {
             return httpResponseWithMessage(404);
         }
