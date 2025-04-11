@@ -31,6 +31,8 @@
 			<setting configurable="true" key="rtl" type="checkbox" value="true" />
 			<setting key="light-logo" value="logo-light.png" />
 			<setting key="dark-logo" value="logo-dark.png" />
+			<setting key="infographics-light" value="" />
+			<setting key="infographics-dark" value="" />
 		</settings>
 		<roles>
 			<role-name>User</role-name>

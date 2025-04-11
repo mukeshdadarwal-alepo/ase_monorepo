@@ -64,8 +64,8 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper .search-button').addClass('btn').addClass('btn-primary');
 	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-primary');
 	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-primary');
-	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary');
-	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
+	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-primary');
 	jQuery('.aleposewrapper #refresh-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper .refresh-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper #view-button').addClass('btn').addClass('btn-outline-secondary');
@@ -112,7 +112,74 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('#content').addClass('alp-bg');
 
     window.addEventListener('load', applyThemeOnLoad);
+document.addEventListener('DOMContentLoaded', function() {
+    const checkSubmenuPosition = (submenu) => {
+        if (!submenu) return;
 
+        // Reset any previous positioning
+        submenu.style.top = '0';
+
+        // Force a reflow to get accurate measurements
+        void submenu.offsetHeight;
+
+        const rect = submenu.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+        const parentRect = submenu.parentElement.getBoundingClientRect();
+
+        // Start from the top of the parent
+        let topPosition = 0;
+
+        // If menu extends below viewport, adjust upward
+        if (rect.bottom > viewportHeight) {
+            // Calculate how far up we need to move
+            topPosition = Math.max(
+                -(rect.height - (viewportHeight - parentRect.top) + 20), // Don't go higher than needed
+                -rect.height + 50 // Keep at least 50px visible
+            );
+        }
+
+        submenu.style.top = `${topPosition}px`;
+    };
+
+    // Handle third-level dropdowns
+    function setupDropdownListeners() {
+        document.querySelectorAll('#navbar-wrapper .dropdown-menu .dropdown-menu .dropdown').forEach(dropdown => {
+            dropdown.addEventListener('mouseenter', () => {
+                const submenu = dropdown.querySelector('.dropdown-menu');
+                if (submenu) {
+                    setTimeout(() => checkSubmenuPosition(submenu), 0);
+                }
+            });
+        });
+    }
+
+    // Initial setup
+    setupDropdownListeners();
+
+    // Handle window resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            document.querySelectorAll('#navbar-wrapper .dropdown-menu .dropdown-menu .dropdown:hover > .dropdown-menu').forEach(submenu => {
+                checkSubmenuPosition(submenu);
+            });
+        }, 100);
+    });
+
+    // Observer for dynamic content changes
+    const observer = new MutationObserver(() => {
+        setupDropdownListeners();
+    });
+
+    const navbarWrapper = document.querySelector('#navbar-wrapper');
+    if (navbarWrapper) {
+        observer.observe(navbarWrapper, {
+            childList: true,
+            subtree: true
+        });
+    }
+});
 	//Date
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
@@ -130,27 +197,19 @@ Liferay.on('allPortletsReady', function() {
 		onSelect: function(selectedDate) {
 			if (selectedDate != "") {
 				const currentDate = new Date();
+                const $this = jQuery(this);
 				var hour = jQuery('.ui-datepicker .dateimepicker-hour :selected').val() || currentDate.getHours();
 				var minutes = jQuery('.ui-datepicker .dateimepicker-minuts :selected').val() || currentDate.getMinutes();
 				var seconds = jQuery('.ui-datepicker .dateimepicker-second :selected').val() || currentDate.getSeconds();
-				
-				console.log('before hour', hour);
-				console.log('before minutes', minutes);
-				console.log('before seconds', seconds);
 
 				var clickedElement = event.target;
 				var dataHandlerValue = clickedElement.getAttribute('data-handler');
-				console.log('dataHandlerValue ', dataHandlerValue);
 				
 				if (dataHandlerValue && dataHandlerValue === 'today') {
 				  hour = currentDate.getHours();
 				  minutes = currentDate.getMinutes();
 				  seconds = currentDate.getSeconds();
 				}
-				
-				console.log('hour', hour);
-				console.log('minutes', minutes);
-				console.log('seconds', seconds);
 				
 				var hourString = hour.toString().padStart(2, '0');
 				var minString = minutes.toString().padStart(2, '0');
@@ -160,10 +219,16 @@ Liferay.on('allPortletsReady', function() {
 				jQuery('.ui-datepicker .dateimepicker-minuts').val(minString);
 				jQuery('.ui-datepicker .dateimepicker-second').val(secondString);
 				var time = hourString + ":" + minString + ":" + secondString;
-				console.log('time ', time);
-				jQuery(this).val(selectedDate + " " + time);
+                var fullDateTime = selectedDate + " " + time;
+
+                // Update input value using proper jQuery method
+                $this.val(fullDateTime);
+                $this.attr('value', fullDateTime);
+
+                // Trigger change event to ensure value is registered
+                $this.trigger('change');
 			} else {
-				jQuery(this).val("");
+                jQuery(this).val("").attr('value', '');
 			}
 			//jQuery(this).focus();
 			jQuery(".dateTime").closest(".row").click();
@@ -171,12 +236,18 @@ Liferay.on('allPortletsReady', function() {
 				jQuery(".dateTime").closest(".row").click();
 			}, 10);
 		},
+
 		onClose: function(selectedDate, inst) {
-			jQuery(".dateTime").closest(".row").click();
+			const $this = jQuery(this);
+			const $row = $this.closest(".row");
+
+			// Ensure datepicker closes and input loses focus
 			setTimeout(() => {
-				jQuery(".dateTime").closest(".row").click();
-			}, 1000);
-			jQuery(jQuery(".dateTime").closest(".row")).focus();
+				$this.datetimepicker('hide');  // Force close the datepicker
+				$this.blur();                  // Remove focus from input
+				$row.click();                  // Click on the row
+				jQuery('body').click();        // Click outside to ensure closure
+			}, 10);
 		}
 	});
 	//Following Is The Code For Go to Today Date
