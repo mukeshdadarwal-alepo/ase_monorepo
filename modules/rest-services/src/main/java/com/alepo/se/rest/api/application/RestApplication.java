@@ -31,10 +31,10 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
  * @author jitendra.jaware
  */
 @Component(
-        property = {JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services", JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices",
+        property = {"auth.verifier.SSOAuthVerifier.urls.includes=/*", JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services",
+                JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices",
                 JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, " + "application/x-www-form-urlencoded,"
-                        + MediaType.MULTIPART_FORM_DATA,
-                "auth.verifier.guest.allowed=true", "liferay.access.control.disable=true"},
+                        + MediaType.MULTIPART_FORM_DATA},
         configurationPid = "com.alepo.se.rest.api.config.RESTConfiguration", configurationPolicy = ConfigurationPolicy.OPTIONAL,
         service = Application.class)
 public class RestApplication extends Application
