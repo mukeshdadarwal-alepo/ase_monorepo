@@ -267,8 +267,10 @@
 		%>
 			<div class="col-md-6 pb-2" id="isUpdatableByCustomer" style="display:none;" >
 				<div class="row pt-4">
-					<alepo-core:check name="isUpdatableByCustomer" checked="false"/>&nbsp;<b class="isUpdatableByCustomerLable"><liferay-ui:message key="UPDATABALE_AT_CUSTOMER_LEVEL"/></b> 
-					<liferay-ui:icon-help message="Selecting this will give control to user for enabling/disabling this notification from front end (Selfcare, Customer 360)" />
+					<alepo-core:check name="isUpdatableByCustomer" checked="false"/>&nbsp;<b class="isUpdatableByCustomerLable"><liferay-ui:message key="UPDATABALE_AT_CUSTOMER_LEVEL"/></b>
+					<span class="ml-2">
+						<liferay-ui:icon-help message="Selecting this will give control to user for enabling/disabling this notification from front end (Selfcare, Customer 360)" />
+					</span>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" id="displayName" style="display:none;" >
