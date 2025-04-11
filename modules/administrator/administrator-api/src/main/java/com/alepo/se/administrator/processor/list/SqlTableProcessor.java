@@ -559,6 +559,10 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             {
                                 logger_.error("Database Type: " + DBManagerUtil.getDB().getDBType().getName() + " Not Supported");
                             }
+                            if(StringUtils.isEmpty(actualValue))
+                            {
+                                continue;
+                            }
                             whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
                             filterParametersList.add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT)
