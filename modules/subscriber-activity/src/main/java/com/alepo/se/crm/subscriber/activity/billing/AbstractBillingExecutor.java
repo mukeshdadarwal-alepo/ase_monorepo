@@ -3,11 +3,9 @@ package com.alepo.se.crm.subscriber.activity.billing;
 import com.alepo.se.crm.subscriber.activity.billing.utils.BillUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.DateUtil;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
@@ -48,28 +46,6 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         }
     };
     protected Log logger = LogFactoryUtil.getLog(this.getClass());
-
-
-    /**
-     * Adds company parameters to the existing array of parameters. If company information
-     * cannot be retrieved, returns the original parameters unchanged.
-     * 
-     * @param existingParams The original array of parameters
-     * @return A new array containing all original parameters plus company parameters, or
-     *         original array if company info unavailable
-     */
-    protected String[] addCompanyParameters(String[] existingParams)
-    {
-        long companyId = CompanyThreadLocal.getCompanyId();
-        if (companyId == 0)
-        {
-            logger.warn("Invalid company ID (0). Returning original parameters.");
-            return existingParams;
-        }
-        String[] extendedParams = Arrays.copyOf(existingParams, existingParams.length + 1);
-        extendedParams[existingParams.length] = "/x-company-id=" + companyId;
-        return extendedParams;
-    }
 
 
     /**
@@ -149,7 +125,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         {
             list.add("/DiscountPolicyIndex=" + promotionalDiscountIndex);
         }
-        return executeBilling(subscriberId, addCompanyParameters(list.toArray(new String[list.size()])));
+        return executeBilling(subscriberId, list.toArray(new String[list.size()]));
     }
 
 
@@ -170,7 +146,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[0] = billLocation;
         runParams[1] = "finalizeuser";
         runParams[2] = "/u=\"" + subscriberId + "\"";
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -194,7 +170,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[1] = "updateuser";
         runParams[2] = "/u=\"" + subscriberId + "\"";
         runParams[3] = "/ForceRenew=" + forceRenew + "";
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -227,7 +203,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[5] = "/PromotionIndex=" + promotionIndex;
         runParams[6] = "/Aff=" + affiliateName;
         runParams[7] = "/overagecharges=" + overagecharges;
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -257,7 +233,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[4] = "/dt=" + DateUtil.getDate(dateStamp, "dd-MM-yy:HH:mm:ss", Locale.getDefault());
         runParams[5] = "/Aff=" + affiliateName;
         runParams[6] = "/overagecharges=" + overagecharges;
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -296,7 +272,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         {
             list.add("/DiscountPolicyIndex=" + promotionalDiscountIndex);
         }
-        return executeBilling(subscriberId, addCompanyParameters(list.toArray(new String[list.size()])));
+        return executeBilling(subscriberId, list.toArray(new String[list.size()]));
     }
 
 
@@ -332,7 +308,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         {
             list.add("/DiscountPolicyIndex=" + promotionalDiscountIndex);
         }
-        return executeBilling(subscriberId, addCompanyParameters(list.toArray(new String[list.size()])));
+        return executeBilling(subscriberId, list.toArray(new String[list.size()]));
     }
 
 
@@ -362,7 +338,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[3] = "/Service=" + service;
         runParams[4] = "/SerivceList=" + serviceTransactionIndex;
         runParams[5] = "/OptionSwitch=" + optionSwitch;
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -386,7 +362,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[2] = "/u=\"" + userId + "\"";
         runParams[3] = "/Charge=" + "0.000000";
         runParams[4] = "/PerformBalanceCheck=" + "1";
-        return executeBilling(userId, addCompanyParameters(runParams));
+        return executeBilling(userId, runParams);
     }
 
 
@@ -410,7 +386,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[1] = "generateinvoice";
         runParams[2] = "/data=" + billingData;
         String subscriberId = billingData.getString("userid");
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -441,7 +417,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[5] = "/d=\"" + billEndDate + "\"";
         runParams[6] = "/GLCode=\"" + glCode + "\"";
         runParams[7] = "/Remark=\"" + remark + "\"";
-        return executeBilling(userId, addCompanyParameters(runParams));
+        return executeBilling(userId, runParams);
     }
 
 
@@ -477,7 +453,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[7] = "/Remark=\"" + remark + "\"";
         runParams[8] = "/eventId=\"" + eventId + "\"";
         runParams[9] = "/contractIndex=\"" + contractIndex + "\"";
-        return executeBilling(userId, addCompanyParameters(runParams));
+        return executeBilling(userId, runParams);
     }
 
 
@@ -499,7 +475,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[0] = billLocation;
         runParams[1] = "fetchadvancepayments";
         runParams[2] = "/u=\"" + subscriberId + "\"";
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -524,7 +500,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[2] = "/TestBillTargetName=\"" + testTargetName + "\"";
         runParams[3] = "/dr=\"" + dateRange + "\"";
         logger.info("runParams " + runParams[2] + " " + runParams[3]);
-        return executeBilling(testTargetName, addCompanyParameters(runParams));
+        return executeBilling(testTargetName, runParams);
     }
 
 
@@ -551,7 +527,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[3] = "/FreezPolicy=" + freezepolicyindex;
         runParams[4] = "/dt=" + DateUtil.getDate(dateStamp, "dd-MM-yy:HH:mm:ss", Locale.getDefault());
         logger.info("Freez policy index parameter in unfreezsubscriber billing call: " + runParams[3]);
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -579,7 +555,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[4] = "/ServiceInstance=\"" + serviceTransactionIndex + "\"";
         logger.info("Block Subscriber Service called for serviceOptionIndex " + runParams[3]);
         logger.info("Block Subscriber Service called for service transaction " + runParams[4]);
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -609,7 +585,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[4] = "/ServiceInstance=\"" + serviceTransactionIndex + "\"";
         logger.info("Unblock Subscriber Service called for serviceOptionIndex " + runParams[3]);
         logger.info("Unblock Subscriber Service called for service transaction " + runParams[4]);
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -630,7 +606,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[1] = "proformabill";
         runParams[2] = "/u=\"" + subscriberId + "\"";
         logger.info("Proforma Bill called for subscriberId " + runParams[2]);
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -663,7 +639,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[6] = "/DiscountPolicyIndex=" + discountPolicyIndex;
         runParams[7] = "/ServiceTransIndices=" + serviceTransIndices;
         runParams[8] = "/items=" + items;
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -696,8 +672,8 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[6] = "/DiscountPolicyIndex=" + discountPolicyIndex;
         runParams[7] = "/ServiceTransIndices=" + serviceTransIndices;
         runParams[8] = "/items=" + items;
-        runParams[7] = "/ContractIndex=" + contractIndex;
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        runParams[9] = "/ContractIndex=" + contractIndex;
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -723,7 +699,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[2] = "/userid=" + subscriberId;
         runParams[3] = "/userindex=" + subscriberIndex;
         runParams[4] = "/billindex=" + billIndex;
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -746,7 +722,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[1] = "regenerateinvoice";
         runParams[2] = "/data=" + billingData;
         String subscriberId = billingData.getString("userid");
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 
@@ -774,7 +750,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[3] = "/Charge=\"" + charge + "\"";
         runParams[4] = "/GLCode=\"" + glCode + "\"";
         runParams[5] = "/Remark=\"" + remark + "\"";
-        return executeBilling(subscriberId, addCompanyParameters(runParams));
+        return executeBilling(subscriberId, runParams);
     }
 
 

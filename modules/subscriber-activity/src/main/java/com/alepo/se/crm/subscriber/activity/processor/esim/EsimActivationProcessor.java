@@ -2,17 +2,23 @@ package com.alepo.se.crm.subscriber.activity.processor.esim;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.utils.RestHttpClient;
+import com.alepo.se.crm.inventory.enums.InventoryState;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -20,8 +26,10 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.servlet.HttpHeaders;
 import com.liferay.portal.kernel.servlet.HttpMethods;
 import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -31,6 +39,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -51,11 +60,13 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(EsimActivationProcessor.class);
-    Map<String, String> esimConfig = ConfUtil.getConfiguration("admin", "", "esim");
-    ProvisioningTargets provisioningTarget = null;
-    static String smdpServerURL = StringPool.BLANK;
-    JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-    String esimAPIKeys = esimConfig.get("esimAPIKeys");
+    private static Map<String, String> esimConfig = ConfUtil.getConfiguration("admin", "", "esim");
+    private static ProvisioningTargets provisioningTarget;
+    // SMDP Response Status
+    private static final String STATUS_EXECUTED_SUCCESS = "Executed-Success";
+    private static final String STATUS_EXECUTED_WARNING = "Executed-WithWarning";
+    private static final String STATUS_FAILED = "Failed";
+    private static final String STATUS_EXPIRED = "Expired";
 
 
     /**
@@ -88,67 +99,137 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
+        JSONObject jsonRequestBody = JSONFactoryUtil.createJSONObject();
         DelegateResponse response = getNewResponseObject();
-        String configParameters = getConfigurationParamName();
+        String smdpAPI = getConfigurationParamName();
         try
         {
-            boolean isEsimLoggingEnable = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyFromValue("admin", "esim", "enableEsimApisLogging"),
-                    false);
             String apiURL = StringPool.BLANK;
+            boolean isEsimLoggingEnable = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("eSim", "enableEsimApisLogging", StringPool.BLANK),
+                    false);
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(StringPoolExt.SMDP_SERVER);
-            smdpServerURL = provisioningTarget.getWebServiceEndPoint();
-            if (configParameters.equalsIgnoreCase("downloadorder"))
+            switch (smdpAPI.toLowerCase())
             {
-                apiURL = getApiUrl("downloadOrderApiURL");
+                case "downloadorder" :
+                    validateMandatoryParameter(ctx);
+                    apiURL = getApiUrl("downloadOrderApiURL");
+                    break;
+                case "confirmorder" :
+                    apiURL = getApiUrl("confirmOrderApiURL");
+                    jsonRequestBody.put("matchingId", StringPool.BLANK);
+                    break;
+                case "releaseprofile" :
+                    apiURL = getApiUrl("releaseProfileApiURL");
+                    break;
+                case "getprofileinfo" :
+                    apiURL = getApiUrl("profileInfoApiURL");
+                    break;
+                case "cancelorder" :
+                    apiURL = getApiUrl("cancelOrderApiURL");
+                    break;
+                case "handledownloadprogressinfo" :
+                    apiURL = getApiUrl("handleDownloadProgressInfoApiURL");
+                    jsonRequestBody.put("timestamp", getFormattedTimestamp());
+                    break;
+                case "esimstatechange" :
+                    return updateInventory(ctx);
+                default :
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.INVALID_ACTION);
+                    return response;
             }
-            else if (configParameters.equalsIgnoreCase("confirmorder"))
-            {
-                apiURL = getApiUrl("confirmOrderApiURL");
-                jsonObject.put("releaseFlag", false);
-            }
-            else if (configParameters.equalsIgnoreCase("releaseprofile"))
-            {
-                apiURL = getApiUrl("releaseProfileApiURL");
-            }
-            else if (configParameters.equalsIgnoreCase("getprofileinfo"))
-            {
-                apiURL = getApiUrl("profileInfoApiURL");
-            }
-            else if (configParameters.equalsIgnoreCase("cancelorder"))
-            {
-                apiURL = getApiUrl("cancelOrderApiURL");
-            }
-            else if (configParameters.equalsIgnoreCase("handledownloadprogressinfo"))
-            {
-                apiURL = getApiUrl("handleDownloadProgressInfoApiURL");
-                LocalDateTime localDateTime = LocalDateTime.ofInstant(new Date().toInstant(), ZoneId.systemDefault());
-                ZonedDateTime zonedDateTime = ZonedDateTime.of(localDateTime, ZoneId.of("UTC"));
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'");
-                String formattedTimestamp = zonedDateTime.format(formatter);
-                // Added the formatted timestamp representing the current date and time in
-                // UTC with the key "timestamp"
-                jsonObject.put("timestamp", formattedTimestamp);
-            }
-            else
-            {
-                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.INVALID_ACTION);
-                return response;
-            }
-            jsonObject = createJSONObjects(ctx);
-            ctx.setValue("RequestBody", jsonObject);
-            logger.info("Request Body sent to SMDP : " + jsonObject);
+            createJSONRequestBody(ctx, jsonRequestBody);
+            ctx.setValue("RequestBody", jsonRequestBody);
+            logger.info("Request Body sent to SMDP : " + jsonRequestBody);
             if (isEsimLoggingEnable)
-                EsimActivityLogProcessor.initiateEsimActivityLog(ctx, jsonObject.toJSONString(), configParameters);
-            JSONObject apiResponse = RestHttpClient.invokeRestAPI(apiURL, jsonObject.toJSONString(), HttpMethods.POST, getAPIHeaders());
-            response = extractAPIResponse(apiResponse, response, ctx);
+            {
+                EsimActivityLogProcessor.initiateEsimActivityLog(ctx, jsonRequestBody.toJSONString(), smdpAPI);
+            }
+            JSONObject jsonResponse = RestHttpClient.invokeRestAPI(apiURL, jsonRequestBody.toJSONString(), HttpMethods.POST, getAPIHeaders());
+            // Set response body or error message in delegate response
+            createResponse(jsonResponse, response, ctx, smdpAPI);
+            //
             if (isEsimLoggingEnable)
-                EsimActivityLogProcessor.updateEsimApiResponse(ctx, apiResponse);
+            {
+                EsimActivityLogProcessor.updateEsimApiResponse(ctx, jsonResponse);
+            }
+        }
+        catch (AlepoRollBackException e)
+        {
+            logger.error("Failed to process operation " + smdpAPI, e);
+            response.setStatus(operation, e);
         }
         catch (NoSuchProvisioningTargetsException | SystemException | IOException e)
         {
-            e.printStackTrace();
+            logger.error("Failed to process operation " + smdpAPI, e);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION);
         }
         return response;
+    }
+
+
+    /**
+     * Validates the mandatory parameters for downloadOrder API required for eSIM
+     * activation based on the local inventory configuration. If local inventory is
+     * enabled, it checks for ICCID presence. If local inventory is disabled, it checks
+     * for profile type presence.
+     *
+     * @param ctx The DelegateContext containing the request parameters
+     * @throws AlepoRollBackException if mandatory parameters are missing: - When local
+     *             inventory is enabled: if ICCID is missing or blank - When local
+     *             inventory is disabled: if profile type is missing or blank
+     */
+    private void validateMandatoryParameter(DelegateContext ctx)
+    {
+        boolean localInventory = GetterUtil
+                .getBoolean(ConfUtil.getInstance().getKeyValue("eSim Configurations", "enableLocalInventory", StringPool.BLANK), true);
+        if (localInventory)
+        {
+            if (!ctx.containsKey("iccid") || StringUtils.isBlank(ctx.getStringValue("iccid")))
+            {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, StringPoolExt.ICCID);
+            }
+        }
+        else
+        {
+            if (!ctx.containsKey("profileType") || StringUtils.isBlank(ctx.getStringValue("profileType")))
+            {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, StringPoolExt.PROFILE_TYPE);
+            }
+        }
+    }
+
+
+    private void createResponse(JSONObject jsonResponse, DelegateResponse response, DelegateContext ctx, String smdpAPI)
+    {
+        if (jsonResponse.getInt("statusCode") == HttpURLConnection.HTTP_OK)
+        {
+            try
+            {
+                JSONObject responseBody = JSONFactoryUtil.createJSONObject(jsonResponse.getString("responseBody"));
+                String status = responseBody.getJSONObject("header").getJSONObject("functionExecutionStatus").getString("status");
+                if (STATUS_EXECUTED_SUCCESS.equals(status) || STATUS_EXECUTED_WARNING.equals(status))
+                {
+                    response.setValue("responseBody", responseBody);
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
+                }
+                else if (STATUS_FAILED.equals(status) || STATUS_EXPIRED.equals(status))
+                {
+                    String errorMessage = responseBody.getJSONObject("header").getJSONObject("functionExecutionStatus")
+                            .getJSONObject("statusCodeData").getString("message");
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SMDP_REQUEST_FAILED, smdpAPI, errorMessage);
+                }
+            }
+            catch (JSONException e)
+            {
+                logger.error("Failed to create JSON from SM-DP+ response, " + e.getMessage(), e);
+                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_CREATE_JSON);
+            }
+        }
+        else
+        {
+            String errorMessage = extractErrorMessage(jsonResponse);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SMDP_REQUEST_FAILED, smdpAPI, errorMessage);
+        }
     }
 
 
@@ -164,7 +245,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
      */
     private String getApiUrl(String apiPath)
     {
-        return smdpServerURL + esimConfig.get(apiPath);
+        return provisioningTarget.getWebServiceEndPoint() + esimConfig.get(apiPath);
     }
 
 
@@ -174,47 +255,18 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
      * the JSON payload for the API call.
      *
      * @param ctx The context containing data for the JSON object creation.
+     * @param jsonObject
      * @return A JSONObject representing the API request payload.
      *
      * @AIGeneratedComment.
      */
-    private JSONObject createJSONObjects(DelegateContext ctx)
+    private void createJSONRequestBody(DelegateContext ctx, JSONObject jsonRequestBody)
     {
-        for (String key : esimAPIKeys.split(","))
+        for (String key : esimConfig.get("esimAPIKeys").split(","))
         {
             if (ctx.containsKey(key))
-                jsonObject.put(key, ctx.getStringValue(key));
+                jsonRequestBody.put(key, ctx.getStringValue(key));
         }
-        return jsonObject;
-    }
-
-
-    /**
-     * Extracts relevant data from the API response and populates it into the
-     * DelegateResponse object. It parses the JSONObject representing the API response,
-     * extracts necessary information, and updates the response object.
-     *
-     * @param apiResponse The JSONObject containing the API response data.
-     * @param response The DelegateResponse object to be populated with extracted data.
-     * @param ctx The context holding additional information for processing.
-     * @return The updated DelegateResponse object with data extracted from the API
-     *         response.
-     *
-     * @AIGeneratedComment.
-     */
-    private DelegateResponse extractAPIResponse(JSONObject apiResponse, DelegateResponse response, DelegateContext ctx)
-    {
-        if (GetterUtil.getInteger(String.valueOf(apiResponse.get("responseCode"))) == HttpURLConnection.HTTP_OK)
-        {
-            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
-            response.setValue("ResponseBody", apiResponse.get("responseMessage"));
-        }
-        else
-        {
-            response.setStatusKey(apiResponse.get("responseCode").toString(), String.valueOf(apiResponse.get("responseMessage")));
-            response.setValue("ResponseBody", apiResponse.get("responseMessage"));
-        }
-        return response;
     }
 
 
@@ -228,18 +280,115 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
      */
     private Map<String, String> getAPIHeaders()
     {
-        /**
-         * Initializes a new HashMap to store API headers.
-         *
-         * @AIGeneratedComment.
-         */
         Map<String, String> headers = new HashMap<String, String>();
         headers.put("functionRequesterIdentifier", "API Requester");
         headers.put("functionCallIdentifier", "UNIVERSAL SERVICE");
         String credentials = provisioningTarget.getWebServiceEndPointUser() + ":" + provisioningTarget.getWebServiceEndPointPassword();
-        String encodedCredentials = Base64.getEncoder().encodeToString(credentials.getBytes());
+        String encodedCredentials = Base64.getEncoder().encodeToString(credentials.getBytes(StandardCharsets.UTF_8));
         headers.put(HttpHeaders.AUTHORIZATION, "Basic " + encodedCredentials);
         headers.put(HttpHeaders.CONTENT_TYPE, "application/json");
         return headers;
+    }
+
+
+    /**
+     * Updates the inventory status based on the notification status received from the
+     * API.
+     *
+     * @param ctx The delegate context containing the API request data
+     * @return
+     * @throws SystemException If there's an error during inventory update
+     */
+    private DelegateResponse updateInventory(DelegateContext ctx) throws SystemException
+    {
+        DelegateResponse response = getNewResponseObject();
+        try
+        {
+            // Extract the notification status from the request
+            String notificationJsonStr = ctx.getStringValue("notificationPointStatus");
+            JSONObject notificationJson = JSONFactoryUtil.createJSONObject(notificationJsonStr);
+            // Extract status from the notification JSON
+            String notificationPointStatus = notificationJson.getString("status");
+            logger_.info("notificationPointStatus: " + notificationPointStatus);
+            if (StringUtils.isNotEmpty(notificationPointStatus))
+            {
+                String eid = ctx.getStringValue("eid");
+                String iccid = ctx.getStringValue("iccid");
+                InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccid);
+                if (inventory != null)
+                {
+                    InventoryState inventoryState = InventoryState.valueOf(notificationPointStatus.toUpperCase());
+                    inventory.setEsimStatus(inventoryState.getIntValue());
+                    InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
+                    logger.info("Successfully updated inventory status for EID: " + eid + " / ICCID: " + iccid + " to status: "
+                            + notificationPointStatus);
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
+                }
+                else
+                {
+                    logger.error("No inventory found for EID: " + eid + " / ICCID: " + iccid);
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_IS_UNAVAILABLE);
+                }
+            }
+            else
+            {
+                logger.error("No notificationPointStatus found in the request");
+                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_IS_UNAVAILABLE);
+            }
+        }
+        catch (JSONException e)
+        {
+            logger.error("Error while updating esim profile status: " + e.getMessage());
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_IS_UNAVAILABLE);
+        }
+        return response;
+    }
+
+
+    private String getFormattedTimestamp()
+    {
+        LocalDateTime localDateTime = LocalDateTime.ofInstant(new Date().toInstant(), ZoneId.systemDefault());
+        ZonedDateTime zonedDateTime = ZonedDateTime.of(localDateTime, ZoneId.of("UTC"));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'");
+        String formattedTimestamp = zonedDateTime.format(formatter);
+        return formattedTimestamp;
+    }
+
+
+    private String extractErrorMessage(JSONObject jsonResponse)
+    {
+        try
+        {
+            if (jsonResponse.has("responseBody"))
+            {
+                String responseBody = jsonResponse.getString("responseBody");
+                if (StringUtils.isNotBlank(responseBody))
+                {
+                    JSONObject errorBody = JSONFactoryUtil.createJSONObject(responseBody);
+                    if (errorBody.has("message"))
+                    {
+                        return errorBody.getString("message");
+                    }
+                    if (errorBody.has("error"))
+                    {
+                        JSONObject error = errorBody.getJSONObject("error");
+                        if (error != null && error.has("message"))
+                        {
+                            return error.getString("message");
+                        }
+                        return errorBody.getString("error");
+                    }
+                    if (errorBody.has("errorMessage"))
+                    {
+                        return errorBody.getString("errorMessage");
+                    }
+                }
+            }
+        }
+        catch (JSONException e)
+        {
+            logger.error("Failed to extract error message from response: " + e.getMessage(), e);
+        }
+        return StringPool.BLANK;
     }
 }

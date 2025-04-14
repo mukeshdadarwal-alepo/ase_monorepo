@@ -54,7 +54,7 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
     /**
      * Constructor for PlanSwitchRollOverProcessor. Initializes a new instance of the
      * processor used for handling plan switch rollovers.
-     * 
+     *
      * @throws AlepoCustomException If an error occurs during the initialization of the
      *             processor.
      *
@@ -145,12 +145,6 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
                                 oldBankInstancesList.get(bankInstancesIncrement).getBalance(), cancelServiceOptionIndex);
                         logger_.debug("Rollovered Balance : " + rolledoverBalance);
                         logger_.debug("New bank balance before rollover  : " + newBankInstances.getBalance());
-                        RolloverPolicies policy = RolloverPolicyUtility.getInstance().fetchRolloverPolicy(cancelServiceOptionIndex,
-                                oldBankInstancesList.get(bankInstancesIncrement).getBankTypeIndex());
-                        if (!policy.isCarryForwardAcrossCycles())
-                        {
-                            rolledoverBalance = 0d;
-                        }
                         if (rolledoverBalance > 0)
                         {
                             newBankInstances.setBalance(newBankInstances.getBalance() + rolledoverBalance);
@@ -199,6 +193,14 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
             logger_.debug("newBankInstances after restoring balance from old service -- " + newBankInstances);
             // setting the bank instance index to reset balance to 0 after billing
             ctx.setValue("resetBankInstanceBalance", newBankInstances.getBankInstanceIndex());
+            try {
+                if (newBankInstances.isMainWallet()) {
+                    BankInstancesLocalServiceUtil.updateBankInstances(newBankInstances);
+                }
+            }catch(PortalException e)
+            {
+                logger_.error("Unable to update the bank instance. Error: " + e.getMessage());
+            }
             if (ctx.getOperationCode().equalsIgnoreCase(PipelineOperationsConstants.SWITCHPRODUCTENDOFPERIOD))
             {
                 boolean needToUpdate = false;
