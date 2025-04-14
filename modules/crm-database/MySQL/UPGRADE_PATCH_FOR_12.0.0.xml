@@ -3383,4 +3383,41 @@
     <changeSet author='ruhi.sharma' id='11April2025_14:30:00_tag'>
         <tagDatabase tag='12.3.4_11April2025_14:30:00' />
     </changeSet>
+	<changeSet author="jitendra.jaware" id="03Dec2024_12:20:00">
+        <comment>Adding multi-tenant support</comment>
+        <sqlFile path="multi-tenant-alter-stmt.sql" 
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 endDelimiter=";"
+                 relativeToChangelogFile="true"/>
+    </changeSet>
+    <changeSet author='jitendra.jaware' id='03Dec2024_12:20:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
+	<changeSet author="mukesh.dadarwal" id="23Dec2024_20:20:00">
+        <comment>Adding multi-tenant support SQL-Queries</comment>
+        <sqlFile path="multi-tenant-update-stmt-sqlquery.sql" 
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 endDelimiter=";"
+                 relativeToChangelogFile="true"/>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='23Dec2024_20:20:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
+	
+	<changeSet author="mukesh.dadarwal" id="26Dec2024_20:20:00">
+        <comment>Adding multi-tenant changes</comment>
+        <sqlFile path="multi-tenant-changes.sql" 
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 endDelimiter=";"
+                 relativeToChangelogFile="true"/>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='26Dec2024_20:20:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
 </databaseChangeLog>
