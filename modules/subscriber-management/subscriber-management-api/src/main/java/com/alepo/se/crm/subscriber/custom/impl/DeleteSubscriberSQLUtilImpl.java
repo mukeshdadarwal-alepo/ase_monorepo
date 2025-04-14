@@ -128,7 +128,6 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
             "INSERT INTO QRCODEHISTORY SELECT 0 AS QRCODEHISTORYINDEX, [SYSTEM_DATE] AS HISTORYDATE, QRCODE.* FROM QRCODE WHERE companyId=${CompanyId} AND SUBSCRIBERINDEX = '[USERINDEX]'",
             // Delete from QRCODE
             "DELETE FROM QRCODE  WHERE SUBSCRIBERINDEX = '[USERINDEX]'"));
-
     private static final List<String> SQL_QUERIES_WITH_USERID = Collections.unmodifiableList(Arrays.asList(
             // Insert into MEDIATIONEDRHISTORY
             "INSERT INTO MEDIATIONEDRHISTORY SELECT [SYSTEM_DATE] AS HISTORYDATE, MEDIATIONEDR.* FROM MEDIATIONEDR WHERE companyId=${CompanyId} AND SUBSCRIBERID = '[USERID]'",

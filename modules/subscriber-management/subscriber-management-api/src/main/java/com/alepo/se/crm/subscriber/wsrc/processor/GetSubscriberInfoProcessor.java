@@ -336,26 +336,37 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
                 response.setValue("timeSpentInContract", String.valueOf(getTimeSpentInContract(subscriber.getPurchaseContractDate())));
             }
             String state = subscriberDetail.getState();
-            if (state != null && !state.isEmpty()) {
-                try {
+            if (state != null && !state.isEmpty())
+            {
+                try
+                {
                     response.setValue("stateName", RegionLocalServiceUtil.getRegion(Long.parseLong(state)).getName());
-                } catch (Exception e) {
+                }
+                catch (Exception e)
+                {
                     logger.warn("Could not retrieve state name for subscriber: " + subscriber.getSubscriberId() + ", state: " + state);
                     response.setValue("stateName", "");
                 }
-            } else {
+            }
+            else
+            {
                 response.setValue("stateName", "");
             }
-
             long country = subscriberDetail.getCountry();
-            if (country > 0) {
-                try {
+            if (country > 0)
+            {
+                try
+                {
                     response.setValue("countryName", CountryLocalServiceUtil.getCountry(country).getNameCurrentValue());
-                } catch (Exception e) {
+                }
+                catch (Exception e)
+                {
                     logger.warn("Could not retrieve country name for subscriber: " + subscriber.getSubscriberId() + ", country: " + country);
                     response.setValue("countryName", "");
                 }
-            } else {
+            }
+            else
+            {
                 response.setValue("countryName", "");
             }
             checkEsimAssociation(subscriber, response);

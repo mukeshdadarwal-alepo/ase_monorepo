@@ -217,7 +217,8 @@ public class AffiliateSubscriberAdviceUtil
         {
             SubscriberLocalServiceUtil.deleteSubscriber(SubscriberLocalServiceUtil.getSubscriber(affiliate.getUserIndex()));
             SubscriberDetailLocalServiceUtil.deleteSubscriberDetail(SubscriberDetailLocalServiceUtil.getSubscriberDetail(affiliate.getUserIndex()));
-            CustomQueryLocalServiceUtil.queryExecute("DELETE FROM USERDOCUMENTS WHERE companyId=${CompanyId} and " + " SUBSCRIBERINDEX = " + affiliate.getUserIndex(), null);
+            CustomQueryLocalServiceUtil.queryExecute(
+                    "DELETE FROM USERDOCUMENTS WHERE companyId=${CompanyId} and " + " SUBSCRIBERINDEX = " + affiliate.getUserIndex(), null);
         }
         catch (PortalException e)
         {

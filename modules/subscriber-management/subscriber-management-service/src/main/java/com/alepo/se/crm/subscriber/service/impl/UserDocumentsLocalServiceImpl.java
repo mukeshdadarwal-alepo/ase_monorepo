@@ -94,7 +94,8 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
      */
     public void deletePhotoOfSubscriber(long subscriberIndex)
     {
-        String deleteQuery = "delete from userdocuments where companyId=${CompanyId} and document='Subscriber Photograph' and subscriberindex= " + subscriberIndex;
+        String deleteQuery = "delete from userdocuments where companyId=${CompanyId} and document='Subscriber Photograph' and subscriberindex= "
+                + subscriberIndex;
         try
         {
             CustomQueryLocalServiceUtil.queryExecute(deleteQuery, null);

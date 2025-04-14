@@ -6,10 +6,10 @@ create index IX_69900615 on ServiceStatusHistory (companyId);
 create index IX_815C05A1 on ServiceStatusHistory (subscriberIndex, companyId);
 
 create index IX_7D700F81 on SubscriberOTPLog (companyId);
-create index IX_B85E136A on SubscriberOTPLog (emailOrMobile[$COLUMN_LENGTH:75$]);
+create index IX_3D308A7E on SubscriberOTPLog (emailOrMobile[$COLUMN_LENGTH:75$], companyId);
 
 create index IX_463B2FD0 on airtimeTransferHistory (companyId);
-create index IX_DE025A41 on airtimeTransferHistory (transferFrom[$COLUMN_LENGTH:75$]);
+create index IX_F2766747 on airtimeTransferHistory (transferFrom[$COLUMN_LENGTH:75$], companyId);
 
 create index IX_1C0F7820 on bankinstances (companyId);
 create index IX_4B6DA594 on bankinstances (crmSystemId[$COLUMN_LENGTH:75$], AssociatedServices[$COLUMN_LENGTH:75$], subscriptionIdentifierIndex, companyId);
@@ -27,10 +27,11 @@ create index IX_9F89B1E4 on bankinstances (crmSystemId[$COLUMN_LENGTH:75$], vali
 create index IX_EFE4CC0F on billTestTarget (billTestTargetName[$COLUMN_LENGTH:75$], companyId);
 create index IX_27ACCCB8 on billTestTarget (companyId);
 
-create index IX_311B0854 on billtestusers (billTestTargetIndex, userIndex);
+create index IX_B0F246C5 on billtestusers (billTestTargetIndex, companyId);
+create index IX_90F43F54 on billtestusers (billTestTargetIndex, userIndex, companyId);
 create index IX_281DE073 on billtestusers (companyId);
 
-create index IX_B76D6C21 on blogs (CNF1);
+create index IX_1F976967 on blogs (CNF1, companyId);
 create index IX_997AC731 on blogs (companyId);
 
 create index IX_8B4C97C4 on chatbotlogs (companyId);
@@ -62,6 +63,10 @@ create index IX_990DD28D on passwordhistory (subscriberIndex, companyId);
 create index IX_D50149A3 on pinhistory (companyId);
 create index IX_F60D3B3 on pinhistory (subscriberindex, companyId);
 
+create index IX_F66B39A4 on portrequests (NumberToPort[$COLUMN_LENGTH:75$]);
+create index IX_FF6FE382 on portrequests (SubscriberId[$COLUMN_LENGTH:75$]);
+
+create index IX_733102E2 on qrcode (SubscriberIndex, Entity[$COLUMN_LENGTH:75$], EntityIndex);
 create index IX_1E0979E2 on qrcode (SubscriberIndex, companyId);
 create index IX_6D21FBD4 on qrcode (companyId);
 
@@ -149,7 +154,7 @@ create index IX_8DA5CA8A on userPromotion (companyId);
 
 create index IX_DCC8FA65 on userbanklog (companyId);
 
-create index IX_612B6FF6 on userdetails (AffiliateIndex);
+create index IX_ED81E72 on userdetails (AffiliateIndex, companyId);
 create index IX_9BA5B659 on userdetails (Email[$COLUMN_LENGTH:75$], companyId);
 create index IX_987FDF6D on userdetails (MbrUserindex, companyId);
 create index IX_1C9B3175 on userdetails (Mobile[$COLUMN_LENGTH:75$], companyId);

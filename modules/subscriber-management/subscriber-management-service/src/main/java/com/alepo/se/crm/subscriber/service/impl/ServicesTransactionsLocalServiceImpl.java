@@ -853,7 +853,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                 {
                     selectedServiceParameterForMultipleTransactions = serviceParameter;
                     selectedInputDataForMultipleTransactions = inputData;
-                    if (isNewTransaction && !selectedInputDataForMultipleTransactions.isEmpty() && null != selectedServiceParameterForMultipleTransactions)
+                    if (isNewTransaction && !selectedInputDataForMultipleTransactions.isEmpty()
+                            && null != selectedServiceParameterForMultipleTransactions)
                     {
                         createMultipleServiceTransaction(selectedInputDataForMultipleTransactions, servicesTransaction, servicesTransactionIndex,
                                 selectedServiceParameterForMultipleTransactions);
@@ -946,13 +947,12 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         {
             logger.info("processing boundel Inventory" + inputData);
             String boundelInventory = InventoryRepositoryLocalServiceUtil.procesBoundelInventory(defaultValue, subscriber.getSubscriberIndex());
-
             // Skip if boundelInventory is null or blank
-            if (StringUtils.isBlank(boundelInventory)) {
+            if (StringUtils.isBlank(boundelInventory))
+            {
                 logger.debug("Skipping parameter as boundelInventory is null or blank for defaultValue: " + defaultValue);
                 return shouldCreateMultipleDependentTransactions;
             }
-
             inputData = boundelInventory;
             // Handle dependent inventory allocation for bundled items when the main
             // inventory is not yet allocated
@@ -1179,8 +1179,10 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             SubscriberDetail subscriberDetail, String inputData)
             throws NumberFormatException, SystemException, PortalException, AlepoRollBackException
     {
-        if (inputData == null) {
-            if (GetterUtil.getString(parameter.getValidation()).equalsIgnoreCase("required")) {
+        if (inputData == null)
+        {
+            if (GetterUtil.getString(parameter.getValidation()).equalsIgnoreCase("required"))
+            {
                 throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, parameter.getParameterName());
             }
             logger.info("Skipping inventory allocation as inputData is null");
@@ -1256,8 +1258,9 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws NoSuchInventoryRepositoryException, SystemException, AlepoRollBackException
     {
         DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
-        //SER-12524 added check to skip in case of inventoryItem is blank
-        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()) && StringUtils.isNotBlank(inventoryItem))
+        // SER-12524 added check to skip in case of inventoryItem is blank
+        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode())
+                && StringUtils.isNotBlank(inventoryItem))
         {
             if (subscriberDetail.getAffiliateIndex() == 0)
             {
@@ -2093,7 +2096,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                     .getServiceParameterByInventoryType(inventoryRepositoryTemp.getInventoryTypeIndex());
             logger.info("Number of service parameters with this inventory type " + serviceParameterByInventoryType.size());
             StringBuffer queryString = new StringBuffer(
-                    " SELECT SERVICETRANSACTIONINDEX,USERINDEX FROM SERVICESTRANSACTIONS WHERE companyId=${CompanyId} and USERINDEX = " + subscriberIndex + " AND (");
+                    " SELECT SERVICETRANSACTIONINDEX,USERINDEX FROM SERVICESTRANSACTIONS WHERE companyId=${CompanyId} and USERINDEX = "
+                            + subscriberIndex + " AND (");
             for (ServiceParameters serviceParameters : serviceParameterByInventoryType)
             {
                 logger.info("Iterating through service parameters by invnetory type");
@@ -3407,8 +3411,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             if (inputParameters.containsKey("PLPMEMBER") && StringUtils.isNotEmpty(PLPMEMBER))
             {
                 String plpDuplicateQuery = "select p.* from users u,subscriptions sb,PLPMembers p where u.companyId=sb.companyId and p.companyId=sb.companyId and u.userIndex=sb.subscriberId "
-                        + " and sb.SUBSCRIPTIONINDEX=p.SUBSCRIPTIONINDEX and u.companyId=${CompanyId} and u.userid='" + subscriber.getSubscriberId() + "' and p.PLPMEMBER='"
-                        + PLPMEMBER + "'";
+                        + " and sb.SUBSCRIPTIONINDEX=p.SUBSCRIPTIONINDEX and u.companyId=${CompanyId} and u.userid='" + subscriber.getSubscriberId()
+                        + "' and p.PLPMEMBER='" + PLPMEMBER + "'";
                 List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(plpDuplicateQuery, 1);
                 logger.debug("PlpDuplicateQuery ResultSet :" + queryResultSet.size());
                 if (!queryResultSet.isEmpty())
