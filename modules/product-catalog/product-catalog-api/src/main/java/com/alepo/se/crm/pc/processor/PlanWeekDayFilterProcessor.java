@@ -55,7 +55,8 @@ public class PlanWeekDayFilterProcessor extends RequestProcessorAbstract
         int weekNumber = getWeek();
         ctx.setValue("WEEKNUMBER", (int) Math.pow(2, weekNumber));
         ctx.setValue("AVAILABLEONDAYS", 0);
-        if (ctx.containsKey("isMposRequest") && Boolean.TRUE.equals(ctx.getValue("isMposRequest"))) {
+        if (ctx.containsKey("isMposRequest") && Boolean.TRUE.equals(ctx.getValue("isMposRequest")))
+        {
             Object affiliateIndexValue = ctx.getValue("affiliateIndex");
             String affiliateIndex = affiliateIndexValue + ",0";
             ctx.setValue("affiliateIndex", affiliateIndex);

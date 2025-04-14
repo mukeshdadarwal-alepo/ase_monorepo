@@ -12,7 +12,6 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 
@@ -86,16 +85,26 @@ public interface ServiceParametersLocalService extends BaseLocalService, Persist
     public ServiceParameters addServiceParameters(ServiceParameters serviceParameters) throws AlepoRollBackException, SystemException;
 
 
+    /**
+     * Clears the cache used to store service parameters and other related information.
+     * This method should be called to ensure that stale data is not used in subsequent
+     * operations.
+     *
+     * @AIGeneratedComment.
+     */
     public void clearCache();
 
 
     /**
-     * Clones the service parameters.
+     * Clones a list of service parameters to a new service and service option based on
+     * the provided indices. This method is typically used when creating a new service
+     * option that should inherit parameters from an existing one.
      *
-     * @param olServiceParameters the ol service parameters
-     * @param serviceIndex the new service index
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws SystemException the system exception
+     * @param olServiceParameters The original list of service parameters to clone.
+     * @param serviceIndex The index of the new service to associate with the cloned
+     *            parameters.
+     * @param serviceOptionIndex The index of the new service option to associate with the
+     *            cloned parameters. @AIGeneratedComment.
      */
     public void clonedServiceParameters(List<ServiceParameters> olServiceParameters, Long serviceIndex, Long serviceOptionIndex)
             throws AlepoRollBackException, SystemException;
@@ -119,12 +128,18 @@ public interface ServiceParametersLocalService extends BaseLocalService, Persist
 
 
     /**
-     * Delete the overRidden service parameter
+     * Deletes overridden service parameters identified by the given service index and
+     * service option index. This operation is used to remove customizations for a service
+     * option, reverting it to default parameters.
      *
-     * @param service Index
-     * @param service option index
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws SystemException the system exception
+     * @param serviceIndex The index of the service whose overridden parameters are to be
+     *            deleted.
+     * @param serviceOptionIndex The index of the service option whose overridden
+     *            parameters are to be deleted.
+     * @throws SystemException If there is a system-level error during the deletion
+     *             process.
+     * @throws AlepoRollBackException If the transaction needs to be rolled back due to an
+     *             inconsistency or error. @AIGeneratedComment.
      */
     public void deleteOverriddenServiceParameter(int serviceIndex, Long serviceOptionIndex) throws AlepoRollBackException, SystemException;
 
@@ -269,21 +284,32 @@ public interface ServiceParametersLocalService extends BaseLocalService, Persist
 
 
     /**
-     * @param serviceIndex
-     * @param targetParamName
-     * @param taregetIndex
-     * @return
-     * @throws SystemException
-     * @throws PortalException
-     * @throws AlepoRollBackException fetches default value configured in the service
-     *             parameter which is mapped to a give provisioningTarget and
-     *             provisioningTarget Parameter
+     * Fetches the value associated with a provisioning target and its specific parameter
+     * based on the provided indices.
+     *
+     * @param serviceIndex The index identifying the service in the context.
+     * @param targetParamName The name of the target parameter to fetch the value for.
+     * @param taregetIndex The index identifying the target in the context.
+     * @return The fetched value as a String, or null if no value is
+     *         found. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public String fetchValueByProvisioningTargetAndTargetParam(int serviceIndex, String targetParamName, int taregetIndex)
             throws AlepoRollBackException, PortalException, SystemException;
 
 
+    /**
+     * Finds and returns the service parameters associated with a specific service and
+     * service option. This method is useful for determining the effective parameters that
+     * apply to a service option, including any overrides.
+     *
+     * @param serviceParam The name of the service parameter to find.
+     * @param serviceIndex The index of the service associated with the parameter.
+     * @param serviceOptionIndex The index of the service option associated with the
+     *            parameter.
+     * @return The service parameters object if found, otherwise
+     *         null. @AIGeneratedComment.
+     */
     public ServiceParameters findParameterServiceAndServiceOptions(String serviceParam, int serviceIndex, int serviceOptionIndex)
             throws SystemException;
 
@@ -292,35 +318,48 @@ public interface ServiceParametersLocalService extends BaseLocalService, Persist
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Retrieves all parameters for a given service and service option index. This method
+     * may throw a SystemException if it encounters issues during retrieval.
+     *
+     * @param serviceIndex The index of the service.
+     * @param serviceOptionIndex The index of the service option.
+     * @return A list of ServiceParameters for the specified service and option index.
+     * @throws SystemException If retrieval of parameters fails due to a system
+     *             error. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ServiceParameters> getAllParameters(int serviceIndex, int serviceOptionIndex) throws SystemException;
 
 
     /**
-     * Returns the map of service parameters for service & service option name. The
-     * service level service parameter will get overridden with service option level
-     * service parameter.
+     * Retrieves a map of all service parameters associated with a given service option.
+     * This method throws a SystemException if it encounters issues during the retrieval
+     * process.
      *
-     * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
-     * @return HashMap<String, ServiceParameters>
-     * @throws SystemException the system exception
+     * @param serviceIndex The service index
+     * @param serviceOptionIndex The service option index
+     * @return A map of parameter names to ServiceParameters objects.
+     * @throws SystemException If retrieval of parameters fails due to a system
+     *             error. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public Map<String, ServiceParameters> getAllServiceParameter(int serviceIndex, long serviceOptionIndex) throws SystemException;
+    public Map<String, ServiceParameters> getAllServiceParameter(int serviceIndex, long serviceOptionIndex);
 
 
     /**
-     * Returns the map of service parameters for service & service option name. The
-     * service level service parameter will get overridden with service option level
-     * service parameter.
+     * Retrieves a map of all service parameters associated with a given service option.
+     * This method throws a SystemException if it encounters issues during the retrieval
+     * process.
      *
-     * @param serviceOption the service option
-     * @return HashMap<String, ServiceParameters>
-     * @throws SystemException the system exception
+     * @param serviceOption The ServiceOptions object for which parameters are to be
+     *            retrieved.
+     * @return A map of parameter names to ServiceParameters objects.
+     * @throws SystemException If retrieval of parameters fails due to a system
+     *             error. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public Map<String, ServiceParameters> getAllServiceParameter(ServiceOptions serviceOption) throws SystemException;
+    public Map<String, ServiceParameters> getAllServiceParameter(ServiceOptions serviceOption);
 
 
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
@@ -336,12 +375,14 @@ public interface ServiceParametersLocalService extends BaseLocalService, Persist
 
 
     /**
-     * Returns the list of service overridden parameters.
+     * Obtains a list of overridden service parameters for a specified service and service
+     * option index. It throws a SystemException in case of retrieval issues.
      *
-     * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
-     * @return the overriden service paramters
-     * @throws SystemException the system exception
+     * @param serviceIndex The index of the service.
+     * @param serviceOptionIndex The index of the service option.
+     * @return A list of overridden ServiceParameters.
+     * @throws SystemException If the retrieval process encounters a system
+     *             error. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ServiceParameters> getOverridenServiceParamters(int serviceIndex, int serviceOptionIndex) throws SystemException;
@@ -356,18 +397,30 @@ public interface ServiceParametersLocalService extends BaseLocalService, Persist
 
 
     /**
-     * Returns the service parameter object, if exists with the service at service level
-     * or overrides the parameter which has service transaction column containing input
-     * date value or returns null if not.
+     * Gets a specific ServiceParameters instance based on the service option index,
+     * service index, and input data.
      *
-     * @param serviceOptionIndex the service option index
-     * @param inputData the input data
-     * @return the service parameter
+     * @param serviceOptionIndex The index representing the service option.
+     * @param serviceIndex The index representing the service.
+     * @param inputData The input data used to identify the specific ServiceParameters.
+     * @return The corresponding ServiceParameters object, or null if no matching
+     *         parameter is found. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public ServiceParameters getServiceParameter(int serviceOptionIndex, int serviceIndex, String inputData);
 
 
+    /**
+     * Retrieves a list of service parameters associated with a specific inventory type.
+     * This method is useful for filtering service parameters that are applicable to a
+     * particular type of inventory.
+     *
+     * @param inventoryTypeIndex The index of the inventory type for which to retrieve the
+     *            service parameters.
+     * @return A list of service parameters associated with the specified inventory type.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ServiceParameters> getServiceParameterByInventoryType(int inventoryTypeIndex) throws SystemException;
 
@@ -417,33 +470,65 @@ public interface ServiceParametersLocalService extends BaseLocalService, Persist
 
 
     /**
-     * Returns the list of service parameters.
+     * Fetches a list of ServiceParameters based on the service index provided. In case of
+     * failure during the process, a SystemException is thrown.
      *
-     * @param serviceIndex the service index
-     * @return the service paramters
-     * @throws SystemException the system exception
+     * @param serviceIndex The index identifying the service.
+     * @return A list of ServiceParameters associated with the given service index.
+     * @throws SystemException If there is an error in retrieving the service
+     *             parameters. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ServiceParameters> getServiceParamters(int serviceIndex) throws SystemException;
 
 
     /**
-     * Returns the list of subscription identifier name.
+     * Retrieves a set of all subscription identifier parameter names. This set maintains
+     * the order of insertion and ensures that the parameter names are unique.
      *
-     * @throws SystemException the system exception
+     * @return A set of unique subscription identifier parameter
+     *         names. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Set<String> getSubscriptionIdentifierParameterNameSet();
 
 
+    /**
+     * Retrieves a set of subscription identifier parameter names for a given service
+     * index. The set maintains the order of insertion and ensures that parameter names
+     * are unique.
+     *
+     * @param serviceIndex The index of the service to retrieve identifier parameter names
+     *            for.
+     * @return A set of unique subscription identifier parameter
+     *         names. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Set<String> getSubscriptionIdentifierParameterNameSet(int serviceIndex);
 
 
+    /**
+     * Fetches a list of ServiceParameters that are used as subscription identifiers.
+     *
+     * @return A list of ServiceParameters that act as subscription identifiers.
+     * @throws SystemException if there is an issue retrieving the
+     *             parameters. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ServiceParameters> getSubscriptionIdentifierParameters() throws SystemException;
 
 
+    /**
+     * Checks if any other subscription identifier already exists for the given service
+     * and service option indices and parameter index.
+     *
+     * @param serviceIndex The index of the service to check within.
+     * @param serviceOptionIndex The index of the service option to check within.
+     * @param serviceParameterIndex The index of the service parameter to check for
+     *            existing identifiers.
+     * @return True if another subscription identifier exists, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean isAnyOtherSubscriptionIdentifierAlreadyExist(int serviceIndex, int serviceOptionIndex, long serviceParameterIndex)
             throws AlepoRollBackException, SystemException;

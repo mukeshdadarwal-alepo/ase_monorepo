@@ -852,7 +852,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     private long _rolloverBank;
     private long _maxBankLimit;
     private long _validFor;
-    private boolean _carryForwardAcrossCycles = true;
+    private boolean _carryForwardAcrossCycles;
 
 
     public <T> T getColumnValue(String columnName)

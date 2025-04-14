@@ -11,13 +11,14 @@
  */
 package com.alepo.se.crm.pc.service.persistence;
 
-import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -557,86 +558,92 @@ public class TagsAndTokensUtil
 
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; or throws a <code>NoSuchTagsAndTokensException</code> if it could
-     * not be found.
+     * tagToken = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchTagsAndTokensException</code> if it could not be found.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the matching tags and tokens
      * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
      *             found
      */
-    public static TagsAndTokens findByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    public static TagsAndTokens findByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
     {
-        return getPersistence().findByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return getPersistence().findByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId);
     }
 
 
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; or returns <code>null</code> if it could not be found. Uses the
-     * finder cache.
+     * tagToken = &#63; and companyId = &#63; or returns <code>null</code> if it could not
+     * be found. Uses the finder cache.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the matching tags and tokens, or <code>null</code> if a matching tags and
      *         tokens could not be found
      */
-    public static TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    public static TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
     {
-        return getPersistence().fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return getPersistence().fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId);
     }
 
 
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; or returns <code>null</code> if it could not be found, optionally
-     * using the finder cache.
+     * tagToken = &#63; and companyId = &#63; or returns <code>null</code> if it could not
+     * be found, optionally using the finder cache.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching tags and tokens, or <code>null</code> if a matching tags and
      *         tokens could not be found
      */
-    public static TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, boolean useFinderCache)
+    public static TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, useFinderCache);
+        return getPersistence().fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; from the database.
+     * tagToken = &#63; and companyId = &#63; from the database.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the tags and tokens that was removed
      */
-    public static TagsAndTokens removeByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    public static TagsAndTokens removeByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
     {
-        return getPersistence().removeByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return getPersistence().removeByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId);
     }
 
 
     /**
      * Returns the number of tags and tokenses where entity = &#63; and entityIndex =
-     * &#63; and tagToken = &#63;.
+     * &#63; and tagToken = &#63; and companyId = &#63;.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the number of matching tags and tokenses
      */
-    public static int countByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    public static int countByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
     {
-        return getPersistence().countByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return getPersistence().countByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId);
     }
 
 
