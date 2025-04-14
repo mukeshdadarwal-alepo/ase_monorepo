@@ -647,6 +647,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 .split(",");
         List<String> operationCommands = Arrays.asList(systemConfigurationValues);
         String remoteIp = getRemoteIp();
+        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         if (!StringUtils.isEmpty(remoteIp))
         {
             logger_.debug("Operation initiated from source IP :" + remoteIp);
@@ -671,25 +672,38 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         {
             logger_.info("operationCommand : " + operationsEvent.getCommandName());
             operationsHistory.setOperatorID(ctx.getStringValue("Actor"));
+            if (ctx.containsKey("remoteIp") && StringUtils.isNotBlank(ctx.getStringValue("remoteIp")))
+            {
+                operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(ctx.getStringValue("remoteIp")));
+            }
+            if (ctx.containsKey("source") && StringUtils.isNotBlank(ctx.getStringValue("source")))
+            {
+                operationsHistory.setSource(ctx.getStringValue("source"));
+            }
         }
         else if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
         {
-            operationsHistory.setOperatorID(String.valueOf(ctx.getValue("userId")));
             operationsHistory.setSource(StringPoolExt.SOURCE_WSRC);
+            if (StringUtils.isNotBlank(ctx.getStringValue("userId"))){
+                operationsHistory.setOperatorID(ctx.getStringValue("userId"));
+            }
+            else if (StringUtils.isNotBlank(ctx.getStringValue("subscriberId")))
+            {
+                operationsHistory.setOperatorID(ctx.getStringValue("subscriberId"));
+            }
+            else if(subscriber != null)
+            {
+                operationsHistory.setOperatorID(subscriber.getSubscriberId());
+            }
         }
         else
         {
             operationsHistory.setOperatorID(ctx.getUser().getScreenName());
         }
-        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+
         if (subscriber != null && !subscriber.fetchWalletBanks().isEmpty())
         {
             ctx.setValue("MAINWALLETBALANCE", String.valueOf(subscriber.fetchWalletBalance()));
-        }
-        else if (operationsHistory.getSource().equalsIgnoreCase(StringPoolExt.SOURCE_WSRC) && operationsHistory.getOperatorID() == null
-                && subscriber != null)
-        {
-            operationsHistory.setOperatorID(subscriber.getSubscriberId());
         }
         Object newObject = ctx.getValue("newObject");
         Object oldObject = ctx.getValue("oldObject");

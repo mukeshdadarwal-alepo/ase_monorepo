@@ -76,8 +76,8 @@ public class EsimActivityLogProcessor
         try
         {
             SMDPRequestLogs smdpRequestLogs = SMDPRequestLogsLocalServiceUtil.getSMDPRequestLogsByTransactionId(ctx.getStringValue("transactionId"));
-            smdpRequestLogs.setResponse(String.valueOf(response.get("responseMessage")));
-            smdpRequestLogs.setStatus(GetterUtil.getInteger(String.valueOf(response.get("responseCode"))));
+            smdpRequestLogs.setResponse(response.getString("responseBody"));
+            smdpRequestLogs.setStatus(response.getInt("statusCode"));
             SMDPRequestLogsLocalServiceUtil.updateSMDPRequestLogs(smdpRequestLogs);
         }
         catch (SystemException | NoSuchSMDPRequestLogsException e)

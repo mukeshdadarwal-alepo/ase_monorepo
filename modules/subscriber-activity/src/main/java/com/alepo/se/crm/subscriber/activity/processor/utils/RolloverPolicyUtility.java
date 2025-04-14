@@ -170,6 +170,7 @@ public class RolloverPolicyUtility
             DelegateHandlerThreadLocal.getThreadObect().setContext(ctx);
         }
         ctx.setValue("transferRolloverBank", String.valueOf(policy.getRolloverBank()));
+        ctx.setValue("rolloverPolicyIndex", String.valueOf(policy.getRolloverPolicyIndex()));
         BankInstancesLocalServiceUtil.allocateSubscriberBank(allowance, serviceTransactionIndex, subscriberIndex, getDate(policy.getValidFor()));
         allowance.setCreditLimit(policy.getMaxBankLimit());
     }

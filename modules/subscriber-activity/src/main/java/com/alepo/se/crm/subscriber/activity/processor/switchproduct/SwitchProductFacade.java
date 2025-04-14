@@ -12,6 +12,7 @@ import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.bonusPoint.RewardPointUtils;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceBankFacade;
@@ -27,6 +28,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.threadlocal.CanceledServiceOptionThreadLocal;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -96,7 +98,7 @@ public class SwitchProductFacade
         try
         {
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            List<ServiceRequest> actualServiceRequestList = getActualServiceRequestList(ctx);
+            List<ServiceRequest> actualServiceRequestList = getActualServiceRequestList(ctx, subscriber);
             ctx.setValue("actualServiceRequestList", actualServiceRequestList);
             List<ServicesTransactions> serviceTransactionsList = ServicesTransactionsLocalServiceUtil
                     .getActiveServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
@@ -347,11 +349,12 @@ public class SwitchProductFacade
      * based on the current context.
      *
      * @param ctx The delegate context containing necessary data for processing.
+     * @param subscriber
      * @return An ArrayList of ServiceRequest objects that are to be processed.
      *
      * @AIGeneratedComment.
      */
-    private ArrayList<ServiceRequest> getActualServiceRequestList(DelegateContext ctx)
+    private ArrayList<ServiceRequest> getActualServiceRequestList(DelegateContext ctx, Subscriber subscriber)
             throws AlepoRollBackException, NoSuchServiceOptionsException, SystemException
     {
         ArrayList<ServiceRequest> serviceRequestsList = new ArrayList<ServiceRequest>();
@@ -361,6 +364,7 @@ public class SwitchProductFacade
         // in processContextAndValidate method
         for (ServiceRequest serviceRequest : serviceRequests)
         {
+            validateIfServiceAllowedInSwitchPlan(serviceRequest, subscriber);
             serviceRequest.log(logger_);
             serviceRequestsList.add(serviceRequest);
         }
@@ -552,7 +556,7 @@ public class SwitchProductFacade
                     // Re-allocating banks with
                     ServiceBankFacade.getInstance().allocatedServiceBank(servicesTransactions, serviceOptions);
                 }
-                else if (servicesTransactions.fetchServiceOption().isPerpetual())
+                else
                 {
                     ServicesTransactionsLocalServiceUtil.updateServicesTransactions(servicesTransactions);
                 }
@@ -668,6 +672,17 @@ public class SwitchProductFacade
         else
         {
             logger_.debug("Billing is disable so no neeed to set plan index for Billing");
+        }
+    }
+
+
+    private void validateIfServiceAllowedInSwitchPlan(ServiceRequest serviceRequest, Subscriber subscriber)
+    {
+        boolean isSimType = TagsAndTokensLocalServiceUtil.isTagAndTokenExists(Services.class.getName(), serviceRequest.getServiceIndex(),
+                StringPoolExt.SIM_TYPE);
+        if (isSimType && !subscriber.hasEsim())
+        {
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_SERVICE_NOT_ALLOWED_FOR_SWITCH, serviceRequest.getServiceName());
         }
     }
 }

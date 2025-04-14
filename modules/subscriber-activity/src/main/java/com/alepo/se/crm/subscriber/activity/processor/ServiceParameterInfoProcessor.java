@@ -6,6 +6,7 @@ import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -32,6 +33,12 @@ import java.util.Map;
 @Component(service = RequestProcessorAbstract.class)
 public class ServiceParameterInfoProcessor extends RequestProcessorAbstract
 {
+
+    /**
+     * Constant representing hidden display type for service parameters
+     */
+    private static final int DISPLAY_TYPE_HIDDEN = 4;
+
 
     /**
      * Constructor for ServiceParameterInfoProcessor. Initializes a new instance of the
@@ -87,7 +94,9 @@ public class ServiceParameterInfoProcessor extends RequestProcessorAbstract
                     for (Map.Entry<String, ServiceParameters> entry : serviceParamMap.entrySet())
                     {
                         ServiceParameters serviceParameter = entry.getValue();
-                        if (serviceParameter.getStoreValueIn().contains("ServicesTransactions"))
+                        if (serviceParameter.getStoreValueIn().contains("ServicesTransactions")
+                                && (serviceParameter.getDisplayType() != DISPLAY_TYPE_HIDDEN
+                                        || serviceParameter.getParameterName().equals(StringPoolExt.ESIM)))
                         {
                             String value = (String) UIHelper.getValue(serviceTransaction, serviceParameter.getServiceTransactionColumn(), true);
                             logger_.info("column:" + serviceParameter.getParameterName() + " value :" + value);

@@ -11,15 +11,16 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.time.LocalDateTime;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -90,7 +91,7 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         try
         {
-            extractEmailOrMobile(ctx);
+            extractSubscriberDetails(ctx);
             response.setValue("token", generateOTP(ctx));
         }
         catch (AlepoCustomException e)
@@ -138,7 +139,8 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
             ctx.setValue("eventDate", localDateTime);
             localDateTime = localDateTime.plusSeconds(otpExpiry);
             logger_.info("adding OTP expiry time" + ctx.getStringValue("otpExpiryTime"));
-            token = algo.encrypt(String.valueOf(otp) + " " + localDateTime + " " + ctx.getStringValue("emailOrMobile"));
+            token = algo.encrypt(String.valueOf(otp) + StringPool.SPACE + localDateTime + StringPool.SPACE + ctx.getStringValue("emailOrMobile")
+                    + StringPool.SPACE + ctx.getStringValue("otpRecipientIndex"));
         }
         catch (Exception e)
         {
@@ -158,9 +160,10 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
      *
      * @AIGeneratedComment.
      */
-    private void extractEmailOrMobile(DelegateContext ctx) throws AlepoCustomException
+    private void extractSubscriberDetails(DelegateContext ctx) throws AlepoCustomException
     {
         String emailOrMobile = StringPool.BLANK;
+        long subscriberIndex = 0;
         if (ctx.containsKey(SubscriberDetail.class.getName()))
         {
             SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
@@ -174,6 +177,7 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
             {
                 emailOrMobile = subscriberDetail.getMobile();
             }
+            subscriberIndex = subscriberDetail.getUserIndex();
         }
         else
         {
@@ -185,11 +189,16 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
             {
                 emailOrMobile = ctx.getStringValue("mobile");
             }
+            if (ctx.containsKey("subscriberIndex"))
+            {
+                subscriberIndex = GetterUtil.getLong(ctx.getStringValue("subscriberIndex"));
+            }
         }
         if (StringUtils.isEmpty(emailOrMobile))
         {
             throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_SUBSCRIBER_CONTACT_INFO_MISSING);
         }
         ctx.setValue("emailOrMobile", emailOrMobile);
+        ctx.setValue("otpRecipientIndex", subscriberIndex);
     }
 }

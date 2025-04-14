@@ -64,15 +64,22 @@ public class ChangePasswordProcessor extends RequestProcessorAbstract
         response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         try
         {
+            String newPassword = ctx.getStringValue("password");
+
+            // Add password length validation
+            if (newPassword != null && newPassword.length() > 60) {
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PASSWORD_LENGTH_EXCEEDED);
+                return response;
+            }
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             PasswordHistoryValidateUtil.validateUpdatePassword(ctx, response);
-            if (ctx.getStringValue("oldPassword").equals(ctx.getStringValue("password")))
+            if (ctx.getStringValue("oldPassword").equals(newPassword))
             {
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PASSWORD_SAME_AS_CURRENT_ERROR);
             }
             else if (ctx.getStringValue("oldPassword").equals(subscriber.getPassword()))
             {
-                subscriber.setPassword(ctx.getStringValue("password"));
+                subscriber.setPassword(newPassword);
                 subscriber.setForceChangePassword(GetterUtil.getBoolean(ctx.getStringValue("forceChangePassword"), false));
                 SubscriberLocalServiceUtil.updateSubscriber(subscriber);
             }

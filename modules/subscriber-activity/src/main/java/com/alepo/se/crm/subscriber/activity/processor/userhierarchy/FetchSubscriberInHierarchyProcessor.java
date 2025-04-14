@@ -207,7 +207,7 @@ public class FetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
         }
         if (responseStr.length() != 0)
         {
-            delegateResponse.setValue("SubscriberHierarchy", responseStr);
+            delegateResponse.setValue("SubscriberHierarchy", "[" + responseStr + "]");
         }
         else
         {

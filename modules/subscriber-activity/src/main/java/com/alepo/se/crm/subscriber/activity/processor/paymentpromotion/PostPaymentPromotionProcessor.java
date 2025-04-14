@@ -86,7 +86,7 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(ctx.getOperationCode(), AdminErrorCodes.KEY_SUCCESS);
         PaymentPromotionHelper ppHelper = new PaymentPromotionHelper();
-        int paymentMethod = Integer.parseInt((String) ctx.getValue("paymentMethod"));
+        int paymentMethod = Integer.parseInt(ctx.getStringValue("paymentMethod"));
         if (ppHelper.isPaymentPromotionExist(paymentMethod) && ppHelper.isPaymentPromotionAvailable(paymentMethod))
         {
             try
@@ -293,8 +293,8 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
             amount = GetterUtil.getDouble((String) ctx.getValue("amount"));
         }
         PaymentPromotionPolicy paymentPromotion = PaymentPromotionPolicyLocalServiceUtil
-                .getPaymentPromotionPolicyByPaymentMethod(Integer.parseInt((String) ctx.getValue("paymentMethod")));
-        logger.debug("Payment promotional policy exist for " + ctx.getValue("paymentMethod") + " payment Method.");
+                .getPaymentPromotionPolicyByPaymentMethod(Integer.parseInt(ctx.getStringValue("paymentMethod")));
+        logger.debug("Payment promotional policy exist for " + ctx.getStringValue("paymentMethod") + " payment Method.");
         String paymentCurrency = (String) ctx.getValue("paymentCurrency", defaultCurrency);
         if (ctx.containsKey("transactionFee") && StringUtils.isNotBlank(ctx.getValue("transactionFee").toString()))
         {
