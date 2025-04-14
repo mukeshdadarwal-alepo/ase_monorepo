@@ -5,11 +5,14 @@ import com.alepo.crm.provisioning.client.threadlocal.TokenThreadObject;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
 import com.alepo.se.crm.provisioning.executor.ScriptExecutor;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 
 import org.apache.log4j.MDC;
 
@@ -29,9 +32,10 @@ public class AsyncProvisioningThreadExecutor implements Runnable
 
     ProvisioningList commandList;
     String requestId;
-    UserThreadObject userThreadObject;
+    private UserThreadObject userThreadObject;
     private static Log logger = LogFactoryUtil.getLog(AsyncProvisioningThreadExecutor.class);
     TokenThreadObject tokenThreadObject;
+    private ServiceContext serviceContext;
 
 
     /**
@@ -44,14 +48,18 @@ public class AsyncProvisioningThreadExecutor implements Runnable
      * @param requestId The unique identifier for the provisioning request.
      * @param tokenThreadObject The token object that manages thread synchronization and
      *            state.
+     * @param serviceContext 
      *
      * @AIGeneratedComment.
      */
-    public AsyncProvisioningThreadExecutor(ProvisioningList commandList, String requestId, TokenThreadObject tokenThreadObject)
+    public AsyncProvisioningThreadExecutor(ProvisioningList commandList, String requestId, TokenThreadObject tokenThreadObject,
+            UserThreadObject userThreadObject, ServiceContext serviceContext)
     {
         this.commandList = commandList;
         this.requestId = requestId;
         this.tokenThreadObject = tokenThreadObject;
+        this.userThreadObject = userThreadObject;
+        this.serviceContext = serviceContext;
     }
 
 
@@ -69,6 +77,8 @@ public class AsyncProvisioningThreadExecutor implements Runnable
         {
             MDC.put("RequestId", requestId);
             TokenObjectThreadLocal.setObject(this.tokenThreadObject);
+            UserObjectThreadLocal.setObject(userThreadObject);
+            ServiceContextThreadLocal.pushServiceContext(serviceContext);
             while (!commandList.isEmpty())
             {
                 ProvisioningCommandVO provisioningCommandVO = null;
@@ -99,6 +109,8 @@ public class AsyncProvisioningThreadExecutor implements Runnable
             commandList = null;
             tokenThreadObject = null;
             TokenObjectThreadLocal.remove();
+            UserObjectThreadLocal.remove();
+            ServiceContextThreadLocal.popServiceContext();
         }
     }
 }

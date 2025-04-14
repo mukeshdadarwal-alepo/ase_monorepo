@@ -4,9 +4,11 @@ import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.concurrent.ExecutorService;
@@ -53,7 +55,7 @@ public class AsyncExecutor implements IExecutor
         {
             String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
             AsyncProvisioningThreadExecutor execturorThread = new AsyncProvisioningThreadExecutor(commandList, requestId,
-                    TokenObjectThreadLocal.getObject());
+                    TokenObjectThreadLocal.getObject(), UserObjectThreadLocal.getObject(), ServiceContextThreadLocal.getServiceContext());
             executor.execute(execturorThread);
         }
         catch (RuntimeException ex)
