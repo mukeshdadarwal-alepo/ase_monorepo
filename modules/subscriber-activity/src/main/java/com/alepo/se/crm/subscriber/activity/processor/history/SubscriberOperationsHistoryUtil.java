@@ -684,14 +684,15 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         else if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
         {
             operationsHistory.setSource(StringPoolExt.SOURCE_WSRC);
-            if (StringUtils.isNotBlank(ctx.getStringValue("userId"))){
+            if (StringUtils.isNotBlank(ctx.getStringValue("userId")))
+            {
                 operationsHistory.setOperatorID(ctx.getStringValue("userId"));
             }
             else if (StringUtils.isNotBlank(ctx.getStringValue("subscriberId")))
             {
                 operationsHistory.setOperatorID(ctx.getStringValue("subscriberId"));
             }
-            else if(subscriber != null)
+            else if (subscriber != null)
             {
                 operationsHistory.setOperatorID(subscriber.getSubscriberId());
             }
@@ -700,7 +701,6 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         {
             operationsHistory.setOperatorID(ctx.getUser().getScreenName());
         }
-
         if (subscriber != null && !subscriber.fetchWalletBanks().isEmpty())
         {
             ctx.setValue("MAINWALLETBALANCE", String.valueOf(subscriber.fetchWalletBalance()));

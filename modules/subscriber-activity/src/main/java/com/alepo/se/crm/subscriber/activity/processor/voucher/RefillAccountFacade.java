@@ -5,27 +5,30 @@ import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.helper.RestClientCache;
-import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.HttpUtil;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Set;
+import java.util.Optional;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 import org.json.JSONException;
 
 
@@ -42,15 +45,14 @@ public class RefillAccountFacade
 
     final private String operation;
     private AlepoRESTClient restClient;
-    private ProvisioningTargets provisioningTargets;
+    private String webServiceEndPoint;
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
-    private String rechargeWithOfferURL;
-    private String rechargeWithVoucherURL;
-    private static final String targetConstant = "ApplicationGateWay";
-    private static final String restClientConstant = "httpRestClient";
-    private static final String rechargeWithVoucherURLConstant = "/subscriber/";
-    private static final String rechargeWithOfferURLConstant = "/recharge/offer/";
+    private static final String targetConstant = "FFM";
     private static final String refillAccountByVoucher = "refillAccountByVoucher";
+    private JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+    private static final String restClientConstant = "httpRestClient";
+    private static final List<String> subscriptionIdentifierList = new ArrayList<>(
+            Arrays.asList("msisdn", "imsi", "usernai", "sipuri", "dnnumber", "adsluserid", "userid"));
 
 
     /**
@@ -81,21 +83,13 @@ public class RefillAccountFacade
     {
         try
         {
-            if (provisioningTargets == null)
-            {
-                provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(targetConstant);
-                logger_.info("provisioningTargets : " + provisioningTargets);
-            }
+            webServiceEndPoint = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(targetConstant).getWebServiceEndPoint();
+            logger_.info("webServiceEndPoint : " + webServiceEndPoint);
             if (restClient == null)
             {
-                restClient = RestClientCache.getInstance().getCachedRestClient(restClientConstant);
+                restClient = RestClientCache.getInstance()
+                        .getCachedRestClient(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + restClientConstant);
                 logger_.info("restClient : " + restClient);
-            }
-            if (rechargeWithVoucherURL == null || rechargeWithOfferURL == null)
-            {
-                String webServiceEndPoint = provisioningTargets.getWebServiceEndPoint();
-                rechargeWithVoucherURL = webServiceEndPoint + rechargeWithVoucherURLConstant;
-                rechargeWithOfferURL = webServiceEndPoint + rechargeWithOfferURLConstant;
             }
         }
         catch (Exception e)
@@ -140,7 +134,7 @@ public class RefillAccountFacade
             boolean isScratchCardEnabled = Boolean.parseBoolean(configuration.get("scratchCardEnabled"));
             if (isScratchCardEnabled && refillAccountByVoucher.equalsIgnoreCase(operation))
             {
-                restClient.addParameter("voucherId", StringPool.BLANK);
+                jsonObject.put("voucherId", StringPool.BLANK);
             }
         }
         catch (SystemException e)
@@ -161,8 +155,7 @@ public class RefillAccountFacade
     private DelegateResponse executeRefillByPhysicalVocuher() throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
-        RestResponse restResponse = restClient.post(rechargeWithVoucherURL + restClient.getParameter("subscriberId") + StringPool.FORWARD_SLASH
-                + "recharge" + StringPool.FORWARD_SLASH + "voucher");
+        RestResponse restResponse = restClient.postFFM(webServiceEndPoint, jsonObject);
         int statusCode = restResponse.getStatusCode();
         String statusMessage = StringPool.BLANK;
         try
@@ -239,10 +232,7 @@ public class RefillAccountFacade
     private DelegateResponse executeRefillByOfferID() throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
-        logger_.info("rechargeWithOfferURL URLString: " + rechargeWithOfferURL + restClient.getParameter("offerId") + StringPool.FORWARD_SLASH
-                + HttpUtil.encodePath(restClient.getParameter("subscriberId")));
-        RestResponse restResponse = restClient.post(rechargeWithOfferURL + restClient.getParameter("offerId") + StringPool.FORWARD_SLASH
-                + HttpUtil.encodePath(restClient.getParameter("subscriberId")));
+        RestResponse restResponse = restClient.postFFM(webServiceEndPoint, jsonObject);
         int statusCode = restResponse.getStatusCode();
         logger_.info("statusCode in  executeRefillByOfferID: " + statusCode);
         String statusMessage = StringPool.BLANK;
@@ -302,30 +292,44 @@ public class RefillAccountFacade
      */
     private void addParametersToRestClient(DelegateContext ctx) throws AlepoCustomException
     {
-        if (ctx.getKeyparamMap().isEmpty())
+        try
         {
-            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_INVALID_DATA_RECEIVED);
-        }
-        else
-        {
+            if (ctx.getKeyparamMap().isEmpty())
+            {
+                throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_INVALID_DATA_RECEIVED);
+            }
             Map<String, Object> keyparamMap = ctx.getKeyparamMap();
-            Set<Entry<String, Object>> entrySet = keyparamMap.entrySet();
-            for (Entry<String, Object> entry : entrySet)
+            for (Entry<String, Object> entry : keyparamMap.entrySet())
             {
                 if (skipAddingKey(entry))
                 {
-                    restClient.addParameter((String) entry.getKey(), (String) entry.getValue());
+                    jsonObject.put((String) entry.getKey(), (String) entry.getValue());
                 }
             }
+            Optional<String> foundIdentifier = subscriptionIdentifierList.stream().filter(keyparamMap::containsKey).findFirst();
+            if (foundIdentifier.isPresent())
+            {
+                String identifierKey = foundIdentifier.get();
+                String identifierValue = (String) keyparamMap.get(identifierKey);
+                jsonObject.put("serviceIdentifierKey", identifierKey);
+                jsonObject.put("serviceIdentifierValue", identifierValue);
+            }
+            addEmptyVoucherId();
+            jsonObject.put("subscriberIndex", ctx.getStringValue("subscriberIndex"));
+            jsonObject.put("subscriberId", ctx.getStringValue("subscriberId"));
+            jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
+            jsonObject.put("rechargeContextId", UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
+            jsonObject.put("definition", "RechargeJob");
+            jsonObject.put("offerId", ctx.getStringValue("offerId"));
+            jsonObject.put("actor", ContextHelperUtil.getActor());
+            jsonObject.put("customerIp", ContextHelperUtil.getActorIP());
+            jsonObject.put("subsystem", ContextHelperUtil.getSubsystem());
         }
-        addEmptyVoucherId();
-        restClient.addParameter("actor", ContextHelperUtil.getActor());
-        restClient.addParameter("customerIp", ContextHelperUtil.getActorIP());
-        restClient.addParameter("subsystem", ContextHelperUtil.getSubsystem());
-        restClient.addParameter("source", ctx.getSource());
-        restClient.addParameter("rechargeContextId ", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
-        restClient.addParameter("transactionId  ", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
-        logger_.info("######################*****************##########" + ctx.getKeyparamMap());
+        catch (JSONException e)
+        {
+            logger_.error("Error creating JSON object: " + e.getMessage());
+            throw new AlepoCustomException(operation, e.getMessage());
+        }
     }
 
 
