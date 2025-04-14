@@ -215,7 +215,7 @@ jQuery(document).ready(function() {
                     </alepo-core:div>
                     <alepo-core:div dependson="isSharedBank" class="col-md-6 pt-4">
                         <div class="row">
-                        <alepo-core:span class="isSharedBankLable">
+                        <alepo-core:span class="isSharedBankLable px-1">
                         	<alepo-core:check  id="isSharedBank" dependson="isSharedBank"  checked="${bankTypes.isSharedBank eq true}" name="isSharedBank" />
 							<label><alepo-core:message key="BANKTYPES_isSharedBank" dependson="isSharedBank"/></label>&nbsp;&nbsp;
 						</alepo-core:span>

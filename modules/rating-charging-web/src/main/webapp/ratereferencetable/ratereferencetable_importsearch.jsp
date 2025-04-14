@@ -67,7 +67,7 @@
 								<br/>
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<alepo-core:select id="category" name="category" style="width: 125px;">
+										<alepo-core:select id="category" name="category" >
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>

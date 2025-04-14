@@ -14,5 +14,6 @@
 	entityClass="<%=PLPMembers.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addVisible="false" 
+	aaSorting="[[ 2, 'asc']]"
 	deleteVisible="false" deleteCMD="deletePLPMember" showUpdateLink="false" addUpdateWithPopup="false" >
 </alepo-datatable:datatable>
