@@ -288,9 +288,9 @@ public class QrCodeLocalServiceUtil
     }
 
 
-    public static QrCode getQrCodeBySubscriberIndex(long subscriberIndex)
+    public static QrCode getQrCodeBySubscriberAndEntity(long subscriberIndex, String entity, long entityIndex)
     {
-        return getService().getQrCodeBySubscriberIndex(subscriberIndex);
+        return getService().getQrCodeBySubscriberAndEntity(subscriberIndex, entity, entityIndex);
     }
 
 
@@ -352,6 +352,12 @@ public class QrCodeLocalServiceUtil
     public static QrCodeLocalService getService()
     {
         return _service;
+    }
+
+
+    public static QrCode getQrCodeBySubscriberIndex(long subscriberIndex)
+    {
+        return getService().getQrCodeBySubscriberIndex(subscriberIndex);
     }
 
     private static volatile QrCodeLocalService _service;
