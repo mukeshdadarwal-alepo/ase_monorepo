@@ -85,19 +85,15 @@ public final class RatingChargingUtils
     {
         try
         {
-            String query = "select RATINGTOKENS from serviceoptions where companyId=${CompanyId} and ratingtokens != ''";
-            List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
-            for (Object ratingTokens : items)
+            String query = "select RATINGTOKENS from serviceoptions where ratingtokens != ''";
+            for (Object token : CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null))
             {
-                String[] dataArray = String.valueOf(ratingTokens).split(",");
-                for (String data : dataArray)
+                String tokenStr = String.valueOf(token);
+                // If the token contains the validateString, throw exception 
+                if (tokenStr.contains(validateString))
                 {
-                    String[] dataString = data.split("=");
-                    if (validateString.equals(dataString[0]) || validateString.equals(dataString[1]))
-                    {
-                        _log.debug(validateString + " is associated with RatingToken--" + String.valueOf(ratingTokens));
-                        throw new AlepoRollBackException(RatingErrorKeys.KEY_SERVICEOPTIONS_DEPENDENT);
-                    }
+                    _log.debug(validateString + " found in token: " + tokenStr);
+                    throw new AlepoRollBackException(RatingErrorKeys.KEY_SERVICEOPTIONS_DEPENDENT);
                 }
             }
         }
