@@ -6,12 +6,8 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.custom.exception.LicenseValidationException;
 import com.alepo.se.crm.pc.exception.NoSuchPlanException;
 import com.alepo.se.crm.pc.model.Plan;
-import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
-import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.activity.processor.esim.EsimAcitivityUtil;
 import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryManagementUtil;
 import com.alepo.se.crm.subscriber.enums.SubscriberAccountState;
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -30,12 +26,9 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -57,9 +50,6 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class AddSubscriberProcessor extends RequestProcessorAbstract
 {
-
-    private static final Pattern SERVICE_PATTERN = Pattern.compile("service_([^=]+)=([^,}]+)");
-
 
     /**
      * Constructor for AddSubscriberProcessor. It initializes the processor with necessary
@@ -149,30 +139,6 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             response.setValue("subscriberIndex", subscriber.getSubscriberIndex());
             response.setValue("newObject", subscriber);
             ctx.setValue("gender", subscriberDetail.getGender());
-            // invoking serviceoption from context
-            String serviceOptionName = StringPool.BLANK;
-            String contextString = ctx.getKeyparamMap().toString();
-            Matcher matcher = SERVICE_PATTERN.matcher(contextString);
-            while (matcher.find())
-            {
-                String serviceName = matcher.group(1);
-                serviceOptionName = matcher.group(2);
-            }
-            ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionName);
-            String providesTokens = serviceOptions.getProvidesTokens();
-            boolean containsESIM = false;
-            if (providesTokens != null && !providesTokens.isEmpty())
-            {
-                String[] tokens = providesTokens.split(",");
-                containsESIM = Arrays.stream(tokens).map(String::trim).anyMatch(token -> token.equals("ESIM"));
-            }
-            if (containsESIM)
-            {
-                ctx.setValue(Subscriber.class.getName(), subscriber);
-                ctx.setValue(SubscriberDetail.class.getName(), subscriberDetail);
-                ctx.setValue("subscriberIndex", subscriber.getSubscriberIndex());
-                EsimAcitivityUtil.processEsimInventoryAllocation(ctx);
-            }
             PasswordHistoryManagementUtil.addSubscriberPasswordHistory(subscriber.getSubscriberIndex(), ctx.getStringValue("password"));
         }
         catch (LicenseValidationException le)

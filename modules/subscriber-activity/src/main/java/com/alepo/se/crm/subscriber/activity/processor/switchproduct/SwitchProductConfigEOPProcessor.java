@@ -3,39 +3,40 @@ package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_FAILED_TO_CANCEL_SERVICE;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_SUCCESS;
 
-import java.util.Date;
-import java.util.List;
-
-import org.osgi.service.component.annotations.Component;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.crm.subscriber.enums.SwitchProductConfigEOPConstants;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.utils.ServiceConfigEOPConversionUtil;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
-import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
-import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.subscriber.enums.SwitchProductConfigEOPConstants;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOP;
 import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails;
-import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Date;
+import java.util.List;
+
+import org.osgi.service.component.annotations.Component;
 
 
 @Component(service = RequestProcessorAbstract.class)
@@ -72,7 +73,8 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
         try
         {
             DelegateResponse switchProductConfigEopContext = new SwitchProductEOPFacade().prepareSwitchProductConfigContextForEOP(ctx);
-            if (ProductCatalogErrorKeys.KEY_SERVICE_OPTION_NOT_ASSOCIATED_WITH_PLAN.equalsIgnoreCase(switchProductConfigEopContext.getStatusKey()))
+            if (ProductCatalogErrorKeys.KEY_SERVICE_OPTION_NOT_ASSOCIATED_WITH_PLAN.equalsIgnoreCase(switchProductConfigEopContext.getStatusKey())
+                    || SubscriberActivityErrorKeys.KEY_SERVICE_NOT_ALLOWED_FOR_SWITCH.equalsIgnoreCase(switchProductConfigEopContext.getStatusKey()))
             {
                 return switchProductConfigEopContext;
             }
