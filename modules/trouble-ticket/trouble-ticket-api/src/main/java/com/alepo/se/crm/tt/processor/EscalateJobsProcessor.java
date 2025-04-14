@@ -143,6 +143,7 @@ public final class EscalateJobsProcessor
                     setTicketOwner(troubleTicketsDB, rule);
                     troubleTicketsDB.setLastModify(new Date());
                     logger.info("ticket to update after escalation : " + troubleTicketsDB);
+                    ctx.setOperationCode("updateTroubleTicket");
                     TroubleTickets ticket = TroubleTicketsLocalServiceUtil.updateTroubleTickets(troubleTicketsDB);
                     ctx.setValue("modifiedValues", ticket);
                     threadObj.setContext(ctx);

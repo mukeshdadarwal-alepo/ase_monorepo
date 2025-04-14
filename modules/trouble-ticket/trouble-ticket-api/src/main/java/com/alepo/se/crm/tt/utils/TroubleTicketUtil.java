@@ -8,6 +8,7 @@ import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.service.TTReplyDeptLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TTStandardReplyLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -239,6 +240,19 @@ public class TroubleTicketUtil
         DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
         Object oldTTObject = ctx.getValue("oldTTObject");
         Object newTTObject = troubleTicket;
+        if (oldTTObject == null) {
+            try {
+                DynamicQuery ticketDynamicQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
+                        .add(PropertyFactoryUtil.forName("troubleTicketIndex").eq(troubleTicket.getTroubleTicketIndex()));
+                List<TroubleTickets> oldTicketList = (List) TroubleTicketsLocalServiceUtil.dynamicQuery(ticketDynamicQuery);
+                if (!oldTicketList.isEmpty()) {
+                    oldTTObject = (TroubleTickets) oldTicketList.get(0).clone();
+                    ctx.setValue("oldTTObject", oldTTObject);
+                }
+            } catch (Exception e) {
+                logger.error("Error while retrieving old TroubleTickets object: " + e.getMessage());
+            }
+        }
         try
         {
             JSONObject oldjson = convertStringToJSON(oldTTObject.toString());
