@@ -19,7 +19,6 @@ import com.alepo.se.crm.pc.model.impl.TagsAndTokensModelImpl;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPersistence;
 import com.alepo.se.crm.pc.service.persistence.impl.constants.productcatalogPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -34,21 +33,21 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
-import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.SetUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.InvocationHandler;
-
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -95,22 +94,20 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
 
 
     /**
-     * Returns all the tags and tokenses where entityIndex = &#63; and companyId = &#63;.
+     * Returns all the tags and tokenses where entityIndex = &#63;.
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @return the matching tags and tokenses
      */
     @Override
-    public List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId)
+    public List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex)
     {
-        return findByTagsAndTokensByPlan(entityIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByTagsAndTokensByPlan(entityIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the tags and tokenses where entityIndex = &#63; and
-     * companyId = &#63;.
+     * Returns a range of all the tags and tokenses where entityIndex = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -124,21 +121,19 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
      * </p>
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @param start the lower bound of the range of tags and tokenses
      * @param end the upper bound of the range of tags and tokenses (not inclusive)
      * @return the range of matching tags and tokenses
      */
     @Override
-    public List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId, int start, int end)
+    public List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, int start, int end)
     {
-        return findByTagsAndTokensByPlan(entityIndex, companyId, start, end, null);
+        return findByTagsAndTokensByPlan(entityIndex, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63; and
-     * companyId = &#63;.
+     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -152,7 +147,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
      * </p>
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @param start the lower bound of the range of tags and tokenses
      * @param end the upper bound of the range of tags and tokenses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -160,16 +154,14 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
      * @return the ordered range of matching tags and tokenses
      */
     @Override
-    public List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId, int start, int end,
-            OrderByComparator<TagsAndTokens> orderByComparator)
+    public List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, int start, int end, OrderByComparator<TagsAndTokens> orderByComparator)
     {
-        return findByTagsAndTokensByPlan(entityIndex, companyId, start, end, orderByComparator, true);
+        return findByTagsAndTokensByPlan(entityIndex, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63; and
-     * companyId = &#63;.
+     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -183,7 +175,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
      * </p>
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @param start the lower bound of the range of tags and tokenses
      * @param end the upper bound of the range of tags and tokenses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -192,8 +183,8 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
      * @return the ordered range of matching tags and tokenses
      */
     @Override
-    public List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId, int start, int end,
-            OrderByComparator<TagsAndTokens> orderByComparator, boolean useFinderCache)
+    public List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, int start, int end, OrderByComparator<TagsAndTokens> orderByComparator,
+            boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -202,13 +193,13 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByTagsAndTokensByPlan;
-                finderArgs = new Object[]{entityIndex, companyId};
+                finderArgs = new Object[]{entityIndex};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByTagsAndTokensByPlan;
-            finderArgs = new Object[]{entityIndex, companyId, start, end, orderByComparator};
+            finderArgs = new Object[]{entityIndex, start, end, orderByComparator};
         }
         List<TagsAndTokens> list = null;
         if (useFinderCache)
@@ -218,7 +209,7 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
             {
                 for (TagsAndTokens tagsAndTokens : list)
                 {
-                    if ((entityIndex != tagsAndTokens.getEntityIndex()) || (companyId != tagsAndTokens.getCompanyId()))
+                    if (entityIndex != tagsAndTokens.getEntityIndex())
                     {
                         list = null;
                         break;
@@ -231,15 +222,14 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(3);
             }
             sb.append(_SQL_SELECT_TAGSANDTOKENS_WHERE);
             sb.append(_FINDER_COLUMN_TAGSANDTOKENSBYPLAN_ENTITYINDEX_2);
-            sb.append(_FINDER_COLUMN_TAGSANDTOKENSBYPLAN_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -256,7 +246,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(entityIndex);
-                queryPos.add(companyId);
                 list = (List<TagsAndTokens>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -278,11 +267,9 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
 
 
     /**
-     * Returns the first tags and tokens in the ordered set where entityIndex = &#63; and
-     * companyId = &#63;.
+     * Returns the first tags and tokens in the ordered set where entityIndex = &#63;.
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tags and tokens
@@ -290,40 +277,36 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
      *             found
      */
     @Override
-    public TagsAndTokens findByTagsAndTokensByPlan_First(long entityIndex, long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
+    public TagsAndTokens findByTagsAndTokensByPlan_First(long entityIndex, OrderByComparator<TagsAndTokens> orderByComparator)
             throws NoSuchTagsAndTokensException
     {
-        TagsAndTokens tagsAndTokens = fetchByTagsAndTokensByPlan_First(entityIndex, companyId, orderByComparator);
+        TagsAndTokens tagsAndTokens = fetchByTagsAndTokensByPlan_First(entityIndex, orderByComparator);
         if (tagsAndTokens != null)
         {
             return tagsAndTokens;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(4);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("entityIndex=");
         sb.append(entityIndex);
-        sb.append(", companyId=");
-        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTagsAndTokensException(sb.toString());
     }
 
 
     /**
-     * Returns the first tags and tokens in the ordered set where entityIndex = &#63; and
-     * companyId = &#63;.
+     * Returns the first tags and tokens in the ordered set where entityIndex = &#63;.
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tags and tokens, or <code>null</code> if a matching tags
      *         and tokens could not be found
      */
     @Override
-    public TagsAndTokens fetchByTagsAndTokensByPlan_First(long entityIndex, long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
+    public TagsAndTokens fetchByTagsAndTokensByPlan_First(long entityIndex, OrderByComparator<TagsAndTokens> orderByComparator)
     {
-        List<TagsAndTokens> list = findByTagsAndTokensByPlan(entityIndex, companyId, 0, 1, orderByComparator);
+        List<TagsAndTokens> list = findByTagsAndTokensByPlan(entityIndex, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -333,11 +316,9 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
 
 
     /**
-     * Returns the last tags and tokens in the ordered set where entityIndex = &#63; and
-     * companyId = &#63;.
+     * Returns the last tags and tokens in the ordered set where entityIndex = &#63;.
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tags and tokens
@@ -345,45 +326,41 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
      *             found
      */
     @Override
-    public TagsAndTokens findByTagsAndTokensByPlan_Last(long entityIndex, long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
+    public TagsAndTokens findByTagsAndTokensByPlan_Last(long entityIndex, OrderByComparator<TagsAndTokens> orderByComparator)
             throws NoSuchTagsAndTokensException
     {
-        TagsAndTokens tagsAndTokens = fetchByTagsAndTokensByPlan_Last(entityIndex, companyId, orderByComparator);
+        TagsAndTokens tagsAndTokens = fetchByTagsAndTokensByPlan_Last(entityIndex, orderByComparator);
         if (tagsAndTokens != null)
         {
             return tagsAndTokens;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(4);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("entityIndex=");
         sb.append(entityIndex);
-        sb.append(", companyId=");
-        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTagsAndTokensException(sb.toString());
     }
 
 
     /**
-     * Returns the last tags and tokens in the ordered set where entityIndex = &#63; and
-     * companyId = &#63;.
+     * Returns the last tags and tokens in the ordered set where entityIndex = &#63;.
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tags and tokens, or <code>null</code> if a matching tags
      *         and tokens could not be found
      */
     @Override
-    public TagsAndTokens fetchByTagsAndTokensByPlan_Last(long entityIndex, long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
+    public TagsAndTokens fetchByTagsAndTokensByPlan_Last(long entityIndex, OrderByComparator<TagsAndTokens> orderByComparator)
     {
-        int count = countByTagsAndTokensByPlan(entityIndex, companyId);
+        int count = countByTagsAndTokensByPlan(entityIndex);
         if (count == 0)
         {
             return null;
         }
-        List<TagsAndTokens> list = findByTagsAndTokensByPlan(entityIndex, companyId, count - 1, count, orderByComparator);
+        List<TagsAndTokens> list = findByTagsAndTokensByPlan(entityIndex, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -394,11 +371,10 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
 
     /**
      * Returns the tags and tokenses before and after the current tags and tokens in the
-     * ordered set where entityIndex = &#63; and companyId = &#63;.
+     * ordered set where entityIndex = &#63;.
      *
      * @param tagsAndTokensPK the primary key of the current tags and tokens
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tags and tokens
@@ -406,7 +382,7 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
      *             could not be found
      */
     @Override
-    public TagsAndTokens[] findByTagsAndTokensByPlan_PrevAndNext(TagsAndTokensPK tagsAndTokensPK, long entityIndex, long companyId,
+    public TagsAndTokens[] findByTagsAndTokensByPlan_PrevAndNext(TagsAndTokensPK tagsAndTokensPK, long entityIndex,
             OrderByComparator<TagsAndTokens> orderByComparator) throws NoSuchTagsAndTokensException
     {
         TagsAndTokens tagsAndTokens = findByPrimaryKey(tagsAndTokensPK);
@@ -415,9 +391,9 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
         {
             session = openSession();
             TagsAndTokens[] array = new TagsAndTokensImpl[3];
-            array[0] = getByTagsAndTokensByPlan_PrevAndNext(session, tagsAndTokens, entityIndex, companyId, orderByComparator, true);
+            array[0] = getByTagsAndTokensByPlan_PrevAndNext(session, tagsAndTokens, entityIndex, orderByComparator, true);
             array[1] = tagsAndTokens;
-            array[2] = getByTagsAndTokensByPlan_PrevAndNext(session, tagsAndTokens, entityIndex, companyId, orderByComparator, false);
+            array[2] = getByTagsAndTokensByPlan_PrevAndNext(session, tagsAndTokens, entityIndex, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -431,22 +407,21 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     }
 
 
-    protected TagsAndTokens getByTagsAndTokensByPlan_PrevAndNext(Session session, TagsAndTokens tagsAndTokens, long entityIndex, long companyId,
+    protected TagsAndTokens getByTagsAndTokensByPlan_PrevAndNext(Session session, TagsAndTokens tagsAndTokens, long entityIndex,
             OrderByComparator<TagsAndTokens> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(3);
         }
         sb.append(_SQL_SELECT_TAGSANDTOKENS_WHERE);
         sb.append(_FINDER_COLUMN_TAGSANDTOKENSBYPLAN_ENTITYINDEX_2);
-        sb.append(_FINDER_COLUMN_TAGSANDTOKENSBYPLAN_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -521,7 +496,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(entityIndex);
-        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(tagsAndTokens))
@@ -542,16 +516,14 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
 
 
     /**
-     * Removes all the tags and tokenses where entityIndex = &#63; and companyId = &#63;
-     * from the database.
+     * Removes all the tags and tokenses where entityIndex = &#63; from the database.
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      */
     @Override
-    public void removeByTagsAndTokensByPlan(long entityIndex, long companyId)
+    public void removeByTagsAndTokensByPlan(long entityIndex)
     {
-        for (TagsAndTokens tagsAndTokens : findByTagsAndTokensByPlan(entityIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (TagsAndTokens tagsAndTokens : findByTagsAndTokensByPlan(entityIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(tagsAndTokens);
         }
@@ -559,25 +531,22 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
 
 
     /**
-     * Returns the number of tags and tokenses where entityIndex = &#63; and companyId =
-     * &#63;.
+     * Returns the number of tags and tokenses where entityIndex = &#63;.
      *
      * @param entityIndex the entity index
-     * @param companyId the company ID
      * @return the number of matching tags and tokenses
      */
     @Override
-    public int countByTagsAndTokensByPlan(long entityIndex, long companyId)
+    public int countByTagsAndTokensByPlan(long entityIndex)
     {
         FinderPath finderPath = _finderPathCountByTagsAndTokensByPlan;
-        Object[] finderArgs = new Object[]{entityIndex, companyId};
+        Object[] finderArgs = new Object[]{entityIndex};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(2);
             sb.append(_SQL_COUNT_TAGSANDTOKENS_WHERE);
             sb.append(_FINDER_COLUMN_TAGSANDTOKENSBYPLAN_ENTITYINDEX_2);
-            sb.append(_FINDER_COLUMN_TAGSANDTOKENSBYPLAN_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -586,7 +555,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(entityIndex);
-                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -602,157 +570,126 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_TAGSANDTOKENSBYPLAN_ENTITYINDEX_2 = "tagsAndTokens.id.entityIndex = ? AND ";
-    private static final String _FINDER_COLUMN_TAGSANDTOKENSBYPLAN_COMPANYID_2 = "tagsAndTokens.companyId = ?";
-    private FinderPath _finderPathWithPaginationFindByCompanyId;
-    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
-    private FinderPath _finderPathCountByCompanyId;
+    private static final String _FINDER_COLUMN_TAGSANDTOKENSBYPLAN_ENTITYINDEX_2 = "tagsAndTokens.id.entityIndex = ?";
+    private FinderPath _finderPathFetchByEntityAndEntityIndexAndTagName;
+    private FinderPath _finderPathCountByEntityAndEntityIndexAndTagName;
 
 
     /**
-     * Returns all the tags and tokenses where companyId = &#63;.
+     * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; or throws a <code>NoSuchTagsAndTokensException</code> if it could
+     * not be found.
      *
-     * @param companyId the company ID
-     * @return the matching tags and tokenses
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the matching tags and tokens
+     * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
+     *             found
      */
     @Override
-    public List<TagsAndTokens> findByCompanyId(long companyId)
+    public TagsAndTokens findByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken) throws NoSuchTagsAndTokensException
     {
-        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-    }
-
-
-    /**
-     * Returns a range of all the tags and tokenses where companyId = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>TagsAndTokensModelImpl</code>.
-     * </p>
-     *
-     * @param companyId the company ID
-     * @param start the lower bound of the range of tags and tokenses
-     * @param end the upper bound of the range of tags and tokenses (not inclusive)
-     * @return the range of matching tags and tokenses
-     */
-    @Override
-    public List<TagsAndTokens> findByCompanyId(long companyId, int start, int end)
-    {
-        return findByCompanyId(companyId, start, end, null);
-    }
-
-
-    /**
-     * Returns an ordered range of all the tags and tokenses where companyId = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>TagsAndTokensModelImpl</code>.
-     * </p>
-     *
-     * @param companyId the company ID
-     * @param start the lower bound of the range of tags and tokenses
-     * @param end the upper bound of the range of tags and tokenses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching tags and tokenses
-     */
-    @Override
-    public List<TagsAndTokens> findByCompanyId(long companyId, int start, int end, OrderByComparator<TagsAndTokens> orderByComparator)
-    {
-        return findByCompanyId(companyId, start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the tags and tokenses where companyId = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>TagsAndTokensModelImpl</code>.
-     * </p>
-     *
-     * @param companyId the company ID
-     * @param start the lower bound of the range of tags and tokenses
-     * @param end the upper bound of the range of tags and tokenses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching tags and tokenses
-     */
-    @Override
-    public List<TagsAndTokens> findByCompanyId(long companyId, int start, int end, OrderByComparator<TagsAndTokens> orderByComparator,
-            boolean useFinderCache)
-    {
-        FinderPath finderPath = null;
-        Object[] finderArgs = null;
-        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        TagsAndTokens tagsAndTokens = fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        if (tagsAndTokens == null)
         {
-            if (useFinderCache)
+            StringBundler sb = new StringBundler(8);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("entity=");
+            sb.append(entity);
+            sb.append(", entityIndex=");
+            sb.append(entityIndex);
+            sb.append(", tagToken=");
+            sb.append(tagToken);
+            sb.append("}");
+            if (_log.isDebugEnabled())
             {
-                finderPath = _finderPathWithoutPaginationFindByCompanyId;
-                finderArgs = new Object[]{companyId};
+                _log.debug(sb.toString());
             }
+            throw new NoSuchTagsAndTokensException(sb.toString());
         }
-        else if (useFinderCache)
-        {
-            finderPath = _finderPathWithPaginationFindByCompanyId;
-            finderArgs = new Object[]{companyId, start, end, orderByComparator};
-        }
-        List<TagsAndTokens> list = null;
+        return tagsAndTokens;
+    }
+
+
+    /**
+     * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the matching tags and tokens, or <code>null</code> if a matching tags and
+     *         tokens could not be found
+     */
+    @Override
+    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    {
+        return fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, true);
+    }
+
+
+    /**
+     * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching tags and tokens, or <code>null</code> if a matching tags and
+     *         tokens could not be found
+     */
+    @Override
+    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, boolean useFinderCache)
+    {
+        entity = Objects.toString(entity, "");
+        tagToken = Objects.toString(tagToken, "");
+        Object[] finderArgs = null;
         if (useFinderCache)
         {
-            list = (List<TagsAndTokens>) finderCache.getResult(finderPath, finderArgs);
-            if ((list != null) && !list.isEmpty())
+            finderArgs = new Object[]{entity, entityIndex, tagToken};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = finderCache.getResult(_finderPathFetchByEntityAndEntityIndexAndTagName, finderArgs);
+        }
+        if (result instanceof TagsAndTokens)
+        {
+            TagsAndTokens tagsAndTokens = (TagsAndTokens) result;
+            if (!Objects.equals(entity, tagsAndTokens.getEntity()) || (entityIndex != tagsAndTokens.getEntityIndex())
+                    || !Objects.equals(tagToken, tagsAndTokens.getTagToken()))
             {
-                for (TagsAndTokens tagsAndTokens : list)
-                {
-                    if (companyId != tagsAndTokens.getCompanyId())
-                    {
-                        list = null;
-                        break;
-                    }
-                }
+                result = null;
             }
         }
-        if (list == null)
+        if (result == null)
         {
-            StringBundler sb = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
-            }
-            else
-            {
-                sb = new StringBundler(3);
-            }
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_TAGSANDTOKENS_WHERE);
-            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
-            if (orderByComparator != null)
+            boolean bindEntity = false;
+            if (entity.isEmpty())
             {
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_3);
             }
             else
             {
-                sb.append(TagsAndTokensModelImpl.ORDER_BY_JPQL);
+                bindEntity = true;
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_2);
+            }
+            sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITYINDEX_2);
+            boolean bindTagToken = false;
+            if (tagToken.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_3);
+            }
+            else
+            {
+                bindTagToken = true;
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_2);
             }
             String sql = sb.toString();
             Session session = null;
@@ -761,12 +698,43 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
                 session = openSession();
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(companyId);
-                list = (List<TagsAndTokens>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
+                if (bindEntity)
                 {
-                    finderCache.putResult(finderPath, finderArgs, list);
+                    queryPos.add(entity);
+                }
+                queryPos.add(entityIndex);
+                if (bindTagToken)
+                {
+                    queryPos.add(tagToken);
+                }
+                List<TagsAndTokens> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        finderCache.putResult(_finderPathFetchByEntityAndEntityIndexAndTagName, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{entity, entityIndex, tagToken};
+                            }
+                            _log.warn(
+                                    "TagsAndTokensPersistenceImpl.fetchByEntityAndEntityIndexAndTagName(String, long, String, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    TagsAndTokens tagsAndTokens = list.get(0);
+                    result = tagsAndTokens;
+                    cacheResult(tagsAndTokens);
                 }
             }
             catch (Exception exception)
@@ -778,289 +746,76 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
                 closeSession(session);
             }
         }
-        return list;
-    }
-
-
-    /**
-     * Returns the first tags and tokens in the ordered set where companyId = &#63;.
-     *
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching tags and tokens
-     * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
-     *             found
-     */
-    @Override
-    public TagsAndTokens findByCompanyId_First(long companyId, OrderByComparator<TagsAndTokens> orderByComparator) throws NoSuchTagsAndTokensException
-    {
-        TagsAndTokens tagsAndTokens = fetchByCompanyId_First(companyId, orderByComparator);
-        if (tagsAndTokens != null)
-        {
-            return tagsAndTokens;
-        }
-        StringBundler sb = new StringBundler(4);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("companyId=");
-        sb.append(companyId);
-        sb.append("}");
-        throw new NoSuchTagsAndTokensException(sb.toString());
-    }
-
-
-    /**
-     * Returns the first tags and tokens in the ordered set where companyId = &#63;.
-     *
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching tags and tokens, or <code>null</code> if a matching tags
-     *         and tokens could not be found
-     */
-    @Override
-    public TagsAndTokens fetchByCompanyId_First(long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
-    {
-        List<TagsAndTokens> list = findByCompanyId(companyId, 0, 1, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the last tags and tokens in the ordered set where companyId = &#63;.
-     *
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching tags and tokens
-     * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
-     *             found
-     */
-    @Override
-    public TagsAndTokens findByCompanyId_Last(long companyId, OrderByComparator<TagsAndTokens> orderByComparator) throws NoSuchTagsAndTokensException
-    {
-        TagsAndTokens tagsAndTokens = fetchByCompanyId_Last(companyId, orderByComparator);
-        if (tagsAndTokens != null)
-        {
-            return tagsAndTokens;
-        }
-        StringBundler sb = new StringBundler(4);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("companyId=");
-        sb.append(companyId);
-        sb.append("}");
-        throw new NoSuchTagsAndTokensException(sb.toString());
-    }
-
-
-    /**
-     * Returns the last tags and tokens in the ordered set where companyId = &#63;.
-     *
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching tags and tokens, or <code>null</code> if a matching tags
-     *         and tokens could not be found
-     */
-    @Override
-    public TagsAndTokens fetchByCompanyId_Last(long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
-    {
-        int count = countByCompanyId(companyId);
-        if (count == 0)
+        if (result instanceof List<?>)
         {
             return null;
         }
-        List<TagsAndTokens> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
-        if (!list.isEmpty())
+        else
         {
-            return list.get(0);
+            return (TagsAndTokens) result;
         }
-        return null;
     }
 
 
     /**
-     * Returns the tags and tokenses before and after the current tags and tokens in the
-     * ordered set where companyId = &#63;.
+     * Removes the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; from the database.
      *
-     * @param tagsAndTokensPK the primary key of the current tags and tokens
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next tags and tokens
-     * @throws NoSuchTagsAndTokensException if a tags and tokens with the primary key
-     *             could not be found
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the tags and tokens that was removed
      */
     @Override
-    public TagsAndTokens[] findByCompanyId_PrevAndNext(TagsAndTokensPK tagsAndTokensPK, long companyId,
-            OrderByComparator<TagsAndTokens> orderByComparator) throws NoSuchTagsAndTokensException
+    public TagsAndTokens removeByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken) throws NoSuchTagsAndTokensException
     {
-        TagsAndTokens tagsAndTokens = findByPrimaryKey(tagsAndTokensPK);
-        Session session = null;
-        try
-        {
-            session = openSession();
-            TagsAndTokens[] array = new TagsAndTokensImpl[3];
-            array[0] = getByCompanyId_PrevAndNext(session, tagsAndTokens, companyId, orderByComparator, true);
-            array[1] = tagsAndTokens;
-            array[2] = getByCompanyId_PrevAndNext(session, tagsAndTokens, companyId, orderByComparator, false);
-            return array;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    protected TagsAndTokens getByCompanyId_PrevAndNext(Session session, TagsAndTokens tagsAndTokens, long companyId,
-            OrderByComparator<TagsAndTokens> orderByComparator, boolean previous)
-    {
-        StringBundler sb = null;
-        if (orderByComparator != null)
-        {
-            sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
-        }
-        else
-        {
-            sb = new StringBundler(3);
-        }
-        sb.append(_SQL_SELECT_TAGSANDTOKENS_WHERE);
-        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
-        if (orderByComparator != null)
-        {
-            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
-            if (orderByConditionFields.length > 0)
-            {
-                sb.append(WHERE_AND);
-            }
-            for (int i = 0; i < orderByConditionFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByConditionFields[i]);
-                if ((i + 1) < orderByConditionFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN);
-                    }
-                }
-            }
-            sb.append(ORDER_BY_CLAUSE);
-            String[] orderByFields = orderByComparator.getOrderByFields();
-            for (int i = 0; i < orderByFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByFields[i]);
-                if ((i + 1) < orderByFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC);
-                    }
-                }
-            }
-        }
-        else
-        {
-            sb.append(TagsAndTokensModelImpl.ORDER_BY_JPQL);
-        }
-        String sql = sb.toString();
-        Query query = session.createQuery(sql);
-        query.setFirstResult(0);
-        query.setMaxResults(2);
-        QueryPos queryPos = QueryPos.getInstance(query);
-        queryPos.add(companyId);
-        if (orderByComparator != null)
-        {
-            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(tagsAndTokens))
-            {
-                queryPos.add(orderByConditionValue);
-            }
-        }
-        List<TagsAndTokens> list = query.list();
-        if (list.size() == 2)
-        {
-            return list.get(1);
-        }
-        else
-        {
-            return null;
-        }
+        TagsAndTokens tagsAndTokens = findByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return remove(tagsAndTokens);
     }
 
 
     /**
-     * Removes all the tags and tokenses where companyId = &#63; from the database.
+     * Returns the number of tags and tokenses where entity = &#63; and entityIndex =
+     * &#63; and tagToken = &#63;.
      *
-     * @param companyId the company ID
-     */
-    @Override
-    public void removeByCompanyId(long companyId)
-    {
-        for (TagsAndTokens tagsAndTokens : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
-        {
-            remove(tagsAndTokens);
-        }
-    }
-
-
-    /**
-     * Returns the number of tags and tokenses where companyId = &#63;.
-     *
-     * @param companyId the company ID
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
      * @return the number of matching tags and tokenses
      */
     @Override
-    public int countByCompanyId(long companyId)
+    public int countByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
     {
-        FinderPath finderPath = _finderPathCountByCompanyId;
-        Object[] finderArgs = new Object[]{companyId};
+        entity = Objects.toString(entity, "");
+        tagToken = Objects.toString(tagToken, "");
+        FinderPath finderPath = _finderPathCountByEntityAndEntityIndexAndTagName;
+        Object[] finderArgs = new Object[]{entity, entityIndex, tagToken};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_TAGSANDTOKENS_WHERE);
-            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            boolean bindEntity = false;
+            if (entity.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_3);
+            }
+            else
+            {
+                bindEntity = true;
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_2);
+            }
+            sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITYINDEX_2);
+            boolean bindTagToken = false;
+            if (tagToken.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_3);
+            }
+            else
+            {
+                bindTagToken = true;
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_2);
+            }
             String sql = sb.toString();
             Session session = null;
             try
@@ -1068,7 +823,15 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
                 session = openSession();
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(companyId);
+                if (bindEntity)
+                {
+                    queryPos.add(entity);
+                }
+                queryPos.add(entityIndex);
+                if (bindTagToken)
+                {
+                    queryPos.add(tagToken);
+                }
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1084,7 +847,11 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "tagsAndTokens.companyId = ?";
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_2 = "tagsAndTokens.id.entity = ? AND ";
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_3 = "(tagsAndTokens.id.entity IS NULL OR tagsAndTokens.id.entity = '') AND ";
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITYINDEX_2 = "tagsAndTokens.id.entityIndex = ? AND ";
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_2 = "tagsAndTokens.id.tagToken = ?";
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_3 = "(tagsAndTokens.id.tagToken IS NULL OR tagsAndTokens.id.tagToken = '')";
 
 
     public TagsAndTokensPersistenceImpl()
@@ -1109,6 +876,8 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     public void cacheResult(TagsAndTokens tagsAndTokens)
     {
         entityCache.putResult(TagsAndTokensImpl.class, tagsAndTokens.getPrimaryKey(), tagsAndTokens);
+        finderCache.putResult(_finderPathFetchByEntityAndEntityIndexAndTagName,
+                new Object[]{tagsAndTokens.getEntity(), tagsAndTokens.getEntityIndex(), tagsAndTokens.getTagToken()}, tagsAndTokens);
     }
 
 
@@ -1182,6 +951,15 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     }
 
 
+    protected void cacheUniqueFindersCache(TagsAndTokensModelImpl tagsAndTokensModelImpl)
+    {
+        Object[] args = new Object[]{tagsAndTokensModelImpl.getEntity(), tagsAndTokensModelImpl.getEntityIndex(),
+                tagsAndTokensModelImpl.getTagToken()};
+        finderCache.putResult(_finderPathCountByEntityAndEntityIndexAndTagName, args, Long.valueOf(1));
+        finderCache.putResult(_finderPathFetchByEntityAndEntityIndexAndTagName, args, tagsAndTokensModelImpl);
+    }
+
+
     /**
      * Creates a new tags and tokens with the primary key. Does not add the tags and
      * tokens to the database.
@@ -1195,7 +973,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
         TagsAndTokens tagsAndTokens = new TagsAndTokensImpl();
         tagsAndTokens.setNew(true);
         tagsAndTokens.setPrimaryKey(tagsAndTokensPK);
-        tagsAndTokens.setCompanyId(CompanyThreadLocal.getCompanyId());
         return tagsAndTokens;
     }
 
@@ -1327,6 +1104,7 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
             closeSession(session);
         }
         entityCache.putResult(TagsAndTokensImpl.class, tagsAndTokensModelImpl, false, true);
+        cacheUniqueFindersCache(tagsAndTokensModelImpl);
         if (isNew)
         {
             tagsAndTokens.setNew(false);
@@ -1643,21 +1421,19 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByTagsAndTokensByPlan = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByTagsAndTokensByPlan", new String[]{Long.class.getName(), Long.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"entityindex", "companyId"}, true);
-        _finderPathWithoutPaginationFindByTagsAndTokensByPlan = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByTagsAndTokensByPlan",
-                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"entityindex", "companyId"}, true);
-        _finderPathCountByTagsAndTokensByPlan = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByTagsAndTokensByPlan",
-                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"entityindex", "companyId"}, false);
-        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+        _finderPathWithPaginationFindByTagsAndTokensByPlan = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByTagsAndTokensByPlan",
                 new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"companyId"}, true);
-        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
-                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
-        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
-                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
+                new String[]{"entityindex"}, true);
+        _finderPathWithoutPaginationFindByTagsAndTokensByPlan = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByTagsAndTokensByPlan",
+                new String[]{Long.class.getName()}, new String[]{"entityindex"}, true);
+        _finderPathCountByTagsAndTokensByPlan = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByTagsAndTokensByPlan",
+                new String[]{Long.class.getName()}, new String[]{"entityindex"}, false);
+        _finderPathFetchByEntityAndEntityIndexAndTagName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByEntityAndEntityIndexAndTagName",
+                new String[]{String.class.getName(), Long.class.getName(), String.class.getName()},
+                new String[]{"entity", "entityindex", "tag_token"}, true);
+        _finderPathCountByEntityAndEntityIndexAndTagName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+                "countByEntityAndEntityIndexAndTagName", new String[]{String.class.getName(), Long.class.getName(), String.class.getName()},
+                new String[]{"entity", "entityindex", "tag_token"}, false);
     }
 
 
