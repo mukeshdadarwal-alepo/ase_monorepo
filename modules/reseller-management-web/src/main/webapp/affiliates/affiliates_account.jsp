@@ -409,7 +409,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                     <%if(affiliateH == null){%>
                         <input type="text"  name="parentAffiliateName"  id="parentAffiliateName">
                     <%}else{ %>
-                    <input type="text"  name="parentAffiliateName" id="parentAffiliateName" value="<%=affiliateH.getAffiliateName()%>" >
+                    <input type="text"  name="parentAffiliateName" id="parentAffiliateName" value="<%=affiliateH.getAffiliateName()%>" readonly>
                     <%}%>
                     <button id="parent-affiliate-assign" type="button" class="search-icon-button" value="&nbsp;"
                     onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_PARENT_AFFILIATE"/>','<%=parentAffiliateRenderURL%>',800,750);">
@@ -664,7 +664,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
       <alepo-core:div class="actions alepo-card-footer mx-2">
          <%	if (recordId == 0L ) 
             { %>
-         <% if(affiliateH == null || (affiliateH != null && affiliateH.getNoOfChildAllowed()>0)){%>
+         <% if(affiliateH == null || (affiliateH != null && affiliateH.getNoOfChildAllowed()>0) && isShowable("save")){%>
          <alepo-core:submit  id="save-button" class="submitbutton" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return chkFields();" dependson="save"/>
          <%}%>
          <%	} 
@@ -673,7 +673,9 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
          <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliates.getAffiliateIndex() %>" />
          <input type="hidden" name="<portlet:namespace/>firstName" class="firstName"/>
          <input type="hidden" name="<portlet:namespace/>lastName" class="lastName" />
-         <alepo-core:submit  id="update-button" class="submitbutton" iconClass="fa-solid fa-floppy-disk btn-icon"  languageKey="UPDATE"  onclick="return chkFields();" dependson="update"/>
+         <% if(isShowable("update")){ %>
+         	<alepo-core:submit  id="update-button" class="submitbutton" iconClass="fa-solid fa-floppy-disk btn-icon"  languageKey="UPDATE"  onclick="return chkFields();" dependson="update"/>
+         	<%} %>
          <%	}	%>
 		 <button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET" />
 		  </button>

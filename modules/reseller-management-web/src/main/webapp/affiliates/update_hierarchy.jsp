@@ -88,7 +88,7 @@
                     </alepo-core:div>
                     <alepo-core:div class="row"  dependson="parentAffiliateIndex">
                         <div class="search-input-container">
-                        <input type="text"  name="parentAffiliateName"  id="parentAffiliateName" <%if(parentAffiliateHierarchy!=null){%> value="<%=parentAffiliateHierarchy.getAffiliateName()%>" <%}%>>
+                        <input type="text"  name="parentAffiliateName" readonly id="parentAffiliateName" <%if(parentAffiliateHierarchy!=null){%> value="<%=parentAffiliateHierarchy.getAffiliateName()%>" <%}%>>
 	                    <button type="button" id="parent-affiliate-assign" class="search-icon-button" value="&nbsp;"
 	                    onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_NEW_PARENT"/>','<%=parentAffiliateRenderURL%>',800,800);">
 						<i class="fa-solid fa-magnifying-glass gray-icon"></i>
@@ -107,7 +107,9 @@
             </div>
 
         <div class="actions alepo-card-footer mx-2">
+        <%if(isShowable("update")){ %>
             <alepo-core:submit  id="update-button" iconClass="fa-solid fa-floppy-disk btn-icon" languageKey="UPDATE" dependson="update"/> 
+          <%} %>
             <alepo-core:button id="cancel-button" class="back-button"  iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL_BUTTON" onclick="Liferay.Popup.close(this);"  />
         </div>
     </form>
