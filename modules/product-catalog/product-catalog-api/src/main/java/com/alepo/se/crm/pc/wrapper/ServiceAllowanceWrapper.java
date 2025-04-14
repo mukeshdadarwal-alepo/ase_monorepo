@@ -286,6 +286,4 @@ public class ServiceAllowanceWrapper extends ServiceAllowanceLocalServiceWrapper
     {
         return super.dslQuery(dslQuery);
     }
-
-
 }

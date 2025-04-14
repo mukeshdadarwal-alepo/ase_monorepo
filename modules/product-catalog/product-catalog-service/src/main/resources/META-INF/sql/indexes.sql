@@ -114,6 +114,7 @@ create index IX_3CD95BA8 on services (subscriptionType[$COLUMN_LENGTH:75$], Serv
 create index IX_1C168BF9 on services (subscriptionType[$COLUMN_LENGTH:75$], companyId);
 
 create index IX_9E07096A on tagsandtokens (companyId);
+create index IX_CBF96B2E on tagsandtokens (entity[$COLUMN_LENGTH:75$], entityindex, tag_token[$COLUMN_LENGTH:75$], companyId);
 create index IX_19012987 on tagsandtokens (entityindex, companyId);
 
 create unique index IX_C310F0D3 on taxtypes (Name[$COLUMN_LENGTH:75$]);

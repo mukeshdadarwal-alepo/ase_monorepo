@@ -24,205 +24,273 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
+
 @Component(immediate = true, property = {}, service = ServiceWrapper.class)
-public class ServiceOptionsFeesWrapper extends ServiceOptionsFeesLocalServiceWrapper {
+public class ServiceOptionsFeesWrapper extends ServiceOptionsFeesLocalServiceWrapper
+{
 
     private static final Log _logger = LogFactoryUtil.getLog(ServiceOptionsFeesWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "ServiceOptionsFees entity does not belong to the current company";
 
-    public ServiceOptionsFeesWrapper() {
+
+    public ServiceOptionsFeesWrapper()
+    {
         super(null);
     }
 
+
     @Reference(unbind = "-")
-    private void serviceSetter(ServiceOptionsFeesLocalService serviceOptionsFeesLocalService) {
+    private void serviceSetter(ServiceOptionsFeesLocalService serviceOptionsFeesLocalService)
+    {
         setWrappedService(serviceOptionsFeesLocalService);
     }
 
+
     // Dynamic Query Methods
     @Override
-    public DynamicQuery dynamicQuery() {
+    public DynamicQuery dynamicQuery()
+    {
         return DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery());
     }
 
+
     @Override
-    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
         return super.dynamicQuery(DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery));
     }
 
+
     @Override
-    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end) {
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
         return super.dynamicQuery(DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery), start, end);
     }
 
+
     @Override
-    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator) {
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
         return super.dynamicQuery(DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery), start, end, orderByComparator);
     }
 
+
     @Override
-    public long dynamicQueryCount(DynamicQuery dynamicQuery) {
+    public long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
         return super.dynamicQueryCount(DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery));
     }
 
+
     @Override
-    public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection) {
+    public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection)
+    {
         return super.dynamicQueryCount(DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery), projection);
     }
 
+
     // Custom Methods from LocalServiceImpl
     @Override
-    public List<Object> getReferenceColumns(String referenceTable) throws SystemException {
+    public List<Object> getReferenceColumns(String referenceTable) throws SystemException
+    {
         return super.getReferenceColumns(referenceTable);
     }
 
+
     @Override
-    public List<ServiceOptionsFees> findByServiceOptionAndFeeCategory(long serviceOptionIndex, int feeCategory) {
+    public List<ServiceOptionsFees> findByServiceOptionAndFeeCategory(long serviceOptionIndex, int feeCategory)
+    {
         return super.findByServiceOptionAndFeeCategory(serviceOptionIndex, feeCategory);
     }
 
+
     @Override
-    public List<ServiceOptionsFees> findByServiceOption(long serviceOptionIndex) {
+    public List<ServiceOptionsFees> findByServiceOption(long serviceOptionIndex)
+    {
         return super.findByServiceOption(serviceOptionIndex);
     }
 
+
     @Override
-    public ServiceOptionsFees findByServiceOptionAndFeeType(long serviceOptionIndex, long feeTypeIndex) throws SystemException {
+    public ServiceOptionsFees findByServiceOptionAndFeeType(long serviceOptionIndex, long feeTypeIndex) throws SystemException
+    {
         return super.findByServiceOptionAndFeeType(serviceOptionIndex, feeTypeIndex);
     }
 
+
     @Override
-    public ServiceOptionsFees findByServiceOptionAndFeeTypeGLCode(long serviceOptionIndex, int glCode) throws SystemException {
+    public ServiceOptionsFees findByServiceOptionAndFeeTypeGLCode(long serviceOptionIndex, int glCode) throws SystemException
+    {
         return super.findByServiceOptionAndFeeTypeGLCode(serviceOptionIndex, glCode);
     }
 
+
     @Override
-    public ServiceOptionsFees updateServiceOptionsFees(
-            long serviceOptionIndex, long feeTypeIndex, double feeAmount, 
-            String optionFeePriceColumn, double feeMultiplier, 
-            boolean formulateFeeFlag, int feeCategory) throws SystemException {
-        ServiceOptionsFees result = super.updateServiceOptionsFees(
-            serviceOptionIndex, feeTypeIndex, feeAmount, 
-            optionFeePriceColumn, feeMultiplier, formulateFeeFlag, feeCategory);
-        if (result.getCompanyId() == 0) {
+    public ServiceOptionsFees updateServiceOptionsFees(long serviceOptionIndex, long feeTypeIndex, double feeAmount, String optionFeePriceColumn,
+            double feeMultiplier, boolean formulateFeeFlag, int feeCategory) throws SystemException
+    {
+        ServiceOptionsFees result = super.updateServiceOptionsFees(serviceOptionIndex, feeTypeIndex, feeAmount, optionFeePriceColumn, feeMultiplier,
+                formulateFeeFlag, feeCategory);
+        if (result.getCompanyId() == 0)
+        {
             result.setCompanyId(CompanyThreadLocal.getCompanyId());
         }
         return result;
     }
 
+
     @Override
-    public void cloneServiceOptionFees(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException {
+    public void cloneServiceOptionFees(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException
+    {
         super.cloneServiceOptionFees(oldServiceOptionIndex, newServiceOptionIndex);
     }
 
+
     // CRUD Operations
     @Override
-    public ServiceOptionsFees addServiceOptionsFees(ServiceOptionsFees serviceOptionsFees) {
+    public ServiceOptionsFees addServiceOptionsFees(ServiceOptionsFees serviceOptionsFees)
+    {
         serviceOptionsFees.setCompanyId(CompanyThreadLocal.getCompanyId());
         return super.addServiceOptionsFees(serviceOptionsFees);
     }
 
+
     @Override
-    public ServiceOptionsFees createServiceOptionsFees(long serviceOptionFeeIndex) {
+    public ServiceOptionsFees createServiceOptionsFees(long serviceOptionFeeIndex)
+    {
         ServiceOptionsFees serviceOptionsFees = super.createServiceOptionsFees(serviceOptionFeeIndex);
         serviceOptionsFees.setCompanyId(CompanyThreadLocal.getCompanyId());
         return serviceOptionsFees;
     }
 
+
     @Override
-    public ServiceOptionsFees deleteServiceOptionsFees(long serviceOptionFeeIndex) throws PortalException {
+    public ServiceOptionsFees deleteServiceOptionsFees(long serviceOptionFeeIndex) throws PortalException
+    {
         ServiceOptionsFees serviceOptionsFees = getServiceOptionsFees(serviceOptionFeeIndex);
-        if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+        if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId())
+        {
             throw new PortalException(COMPANY_MISMATCH_MESSAGE);
         }
         return super.deleteServiceOptionsFees(serviceOptionFeeIndex);
     }
 
+
     @Override
-    public ServiceOptionsFees deleteServiceOptionsFees(ServiceOptionsFees serviceOptionsFees) {
-        if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+    public ServiceOptionsFees deleteServiceOptionsFees(ServiceOptionsFees serviceOptionsFees)
+    {
+        if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId())
+        {
             throw new SystemException(COMPANY_MISMATCH_MESSAGE);
         }
         return super.deleteServiceOptionsFees(serviceOptionsFees);
     }
 
+
     @Override
-    public ServiceOptionsFees fetchServiceOptionsFees(long serviceOptionFeeIndex) {
+    public ServiceOptionsFees fetchServiceOptionsFees(long serviceOptionFeeIndex)
+    {
         ServiceOptionsFees serviceOptionsFees = super.fetchServiceOptionsFees(serviceOptionFeeIndex);
-        if (serviceOptionsFees != null && serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+        if (serviceOptionsFees != null && serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId())
+        {
             return null;
         }
         return serviceOptionsFees;
     }
 
+
     @Override
-    public ServiceOptionsFees getServiceOptionsFees(long serviceOptionFeeIndex) throws PortalException {
+    public ServiceOptionsFees getServiceOptionsFees(long serviceOptionFeeIndex) throws PortalException
+    {
         ServiceOptionsFees serviceOptionsFees = super.getServiceOptionsFees(serviceOptionFeeIndex);
-        if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+        if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId())
+        {
             throw new PortalException(COMPANY_MISMATCH_MESSAGE);
         }
         return serviceOptionsFees;
     }
 
+
     @Override
-    public ServiceOptionsFees updateServiceOptionsFees(ServiceOptionsFees serviceOptionsFees) {
-        if (serviceOptionsFees.getCompanyId() == 0) {
+    public ServiceOptionsFees updateServiceOptionsFees(ServiceOptionsFees serviceOptionsFees)
+    {
+        if (serviceOptionsFees.getCompanyId() == 0)
+        {
             serviceOptionsFees.setCompanyId(CompanyThreadLocal.getCompanyId());
-        } else if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+        }
+        else if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId())
+        {
             throw new SystemException(COMPANY_MISMATCH_MESSAGE);
         }
         return super.updateServiceOptionsFees(serviceOptionsFees);
     }
 
+
     // List and Count Methods
     @Override
-    public List<ServiceOptionsFees> getServiceOptionsFeeses(int start, int end) {
+    public List<ServiceOptionsFees> getServiceOptionsFeeses(int start, int end)
+    {
         return super.dynamicQuery(DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery()), start, end);
     }
 
+
     @Override
-    public int getServiceOptionsFeesesCount() {
+    public int getServiceOptionsFeesesCount()
+    {
         return (int) super.dynamicQueryCount(DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery()));
     }
 
+
     // Persisted Model Methods
     @Override
-    public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException {
+    public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
         PersistedModel persistedModel = super.getPersistedModel(primaryKeyObj);
-        if (persistedModel instanceof ServiceOptionsFees) {
+        if (persistedModel instanceof ServiceOptionsFees)
+        {
             ServiceOptionsFees serviceOptionsFees = (ServiceOptionsFees) persistedModel;
-            if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+            if (serviceOptionsFees.getCompanyId() != CompanyThreadLocal.getCompanyId())
+            {
                 throw new PortalException(COMPANY_MISMATCH_MESSAGE);
             }
         }
         return persistedModel;
     }
 
+
     @Override
-    public PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException {
+    public PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
         PersistedModel persistedModel = super.createPersistedModel(primaryKeyObj);
-        if (persistedModel instanceof ServiceOptionsFees) {
+        if (persistedModel instanceof ServiceOptionsFees)
+        {
             ((ServiceOptionsFees) persistedModel).setCompanyId(CompanyThreadLocal.getCompanyId());
         }
         return persistedModel;
     }
 
+
     @Override
-    public ActionableDynamicQuery getActionableDynamicQuery() {
+    public ActionableDynamicQuery getActionableDynamicQuery()
+    {
         ActionableDynamicQuery actionableDynamicQuery = super.getActionableDynamicQuery();
         actionableDynamicQuery.setAddCriteriaMethod(dynamicQuery -> DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery));
         return actionableDynamicQuery;
     }
 
+
     @Override
-    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery() {
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
         IndexableActionableDynamicQuery indexableActionableDynamicQuery = super.getIndexableActionableDynamicQuery();
         indexableActionableDynamicQuery.setAddCriteriaMethod(dynamicQuery -> DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery));
         return indexableActionableDynamicQuery;
     }
 
+
     @Override
-    public <T> T dslQuery(DSLQuery dslQuery) {
+    public <T> T dslQuery(DSLQuery dslQuery)
+    {
         return super.dslQuery(dslQuery);
     }
 }

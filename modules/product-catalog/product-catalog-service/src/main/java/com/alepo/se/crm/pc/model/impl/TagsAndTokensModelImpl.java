@@ -96,12 +96,12 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ENTITYINDEX_COLUMN_BITMASK = 2L;
+    public static final long ENTITY_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ENTITY_COLUMN_BITMASK = 4L;
+    public static final long ENTITYINDEX_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
@@ -366,6 +366,17 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
     }
 
 
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public String getOriginalEntity()
+    {
+        return getColumnOriginalValue("entity");
+    }
+
+
     @JSON
     @Override
     public long getEntityIndex()
@@ -438,6 +449,17 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
             _setColumnOriginalValues();
         }
         _tagToken = tagToken;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public String getOriginalTagToken()
+    {
+        return getColumnOriginalValue("tag_token");
     }
 
 
