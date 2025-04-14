@@ -308,46 +308,13 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(subscriberId)");
         }
-        if (!ctx.containsKey("transactionType") && (!ctx.containsKey("amount") || !ctx.containsKey("invoiceNumber")))
+        if (!ctx.containsKey("reversePaymentNumber"))
         {
-            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(amount,transactionType)");
+            validateAmountAndInvoiceNumber(ctx);
         }
-        if (!ctx.getStringValue("transactionType").equalsIgnoreCase("Debit")
-                && !ctx.getStringValue("transactionType").toString().equalsIgnoreCase("Credit"))
-        {
-            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue("transactionType").toString(), "transactionType");
-        }
-        if (ctx.containsKey("invoiceNumber") && StringUtils.isNotBlank(ctx.getStringValue("invoiceNumber")) && ctx.containsKey("amount")
-                && NumberUtils.isDigits(ctx.getStringValue("amount")))
-        {
-            throw new AlepoRollBackException(BillingErrorKeys.KEY_PASS_ONLY_AMOUNT_OR_INVOICENUMBER);
-        }
-        if (ctx.containsKey("reversePaymentNumber") && StringUtils.isNotBlank(ctx.getStringValue("reversePaymentNumber")))
-        {
-            validatePaymentReversalLimits(ctx);
-            String paymentNumber = ctx.getStringValue("reversePaymentNumber");
-            long reversePaymentNo = PostAmountHelper.getInstance().isPaymentAlreadyReversed(GetterUtil.getLong(paymentNumber));
-            if (reversePaymentNo != 0)
-            {
-                throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_ALREADY_REVERSED_AGAINST_PAYMENTNO, paymentNumber,
-                        String.valueOf(reversePaymentNo));
-            }
-            ctx.setValue("transactionType", "Debit");
-            if (!ctx.containsKey("operationComment") && !StringUtils.isNotBlank(ctx.getStringValue("operationComment")))
-            {
-                String message = LanguageUtil.get(LocaleUtil.getDefault(), BillingErrorKeys.KEY_PAYMENT_REVERSED_AGAINST_PAYMENTNO) + paymentNumber;
-                if (ctx.containsKey("Comment") && StringUtils.isNotBlank("Comment"))
-                {
-                    message = message + '.' + " " + ctx.getStringValue("Comment");
-                }
-                ctx.setValue("operationComment", message);
-                ctx.setValue("description", message);
-            }
-        }
-        if (ctx.getStringValue("PaymentMethod").equalsIgnoreCase("10") && ctx.containsKey("reversePaymentNumber"))
-        {
-            throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSE_AGAINST_INVALID_PAYMENT_METHOD);
-        }
+        validateTransactionType(ctx);
+        validatePaymentReversal(ctx);
+        validatePaymentMethod(ctx);
         DelegateResponse response = SubscriberUtil.addSubscriberInContext(ctx);
         if (response.getStatusCode() != 0l)
         {
@@ -373,6 +340,94 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
+    private void validateAmountAndInvoiceNumber(DelegateContext ctx)
+    {
+        if (!ctx.containsKey("amount") && !ctx.containsKey("invoiceNumber"))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "amount or invoiceNumber");
+        }
+        else if (ctx.containsKey("invoiceNumber") && ctx.containsKey("amount"))
+        {
+            throw new AlepoRollBackException(BillingErrorKeys.KEY_PASS_ONLY_AMOUNT_OR_INVOICENUMBER);
+        }
+        else if (ctx.containsKey("amount") && !NumberUtils.isNumber(ctx.getStringValue("amount")))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("amount"), "amount");
+        }
+        else if (ctx.containsKey("invoiceNumber") && !NumberUtils.isDigits(ctx.getStringValue("invoiceNumber")))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("invoiceNumber"), "invoiceNumber");
+        }
+    }
+
+
+    private void validateTransactionType(DelegateContext ctx)
+    {
+        if (!ctx.containsKey("reversePaymentNumber") && StringUtils.isBlank(ctx.getStringValue("transactionType")))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "transactionType");
+        }
+        else if (StringUtils.isNotBlank(ctx.getStringValue("transactionType")) && !ctx.getStringValue("transactionType").equalsIgnoreCase("Debit")
+                && !ctx.getStringValue("transactionType").equalsIgnoreCase("Credit"))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("transactionType"), "transactionType");
+        }
+    }
+
+
+    private void validatePaymentReversal(DelegateContext ctx)
+    {
+        if (ctx.containsKey("reversePaymentNumber") && StringUtils.isNotBlank(ctx.getStringValue("reversePaymentNumber")))
+        {
+            validatePaymentReversalLimits(ctx);
+            String paymentNumber = ctx.getStringValue("reversePaymentNumber");
+            long reversePaymentNo = PostAmountHelper.getInstance().isPaymentAlreadyReversed(GetterUtil.getLong(paymentNumber));
+            if (reversePaymentNo != 0)
+            {
+                throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_ALREADY_REVERSED_AGAINST_PAYMENTNO, paymentNumber,
+                        String.valueOf(reversePaymentNo));
+            }
+            ctx.setValue("transactionType", "Debit");
+            if (!ctx.containsKey("operationComment") && !StringUtils.isNotBlank(ctx.getStringValue("operationComment")))
+            {
+                String message = LanguageUtil.get(LocaleUtil.getDefault(), BillingErrorKeys.KEY_PAYMENT_REVERSED_AGAINST_PAYMENTNO) + paymentNumber;
+                if (ctx.containsKey("Comment") && StringUtils.isNotBlank("Comment"))
+                {
+                    message = message + '.' + " " + ctx.getStringValue("Comment");
+                }
+                ctx.setValue("operationComment", message);
+                ctx.setValue("description", message);
+            }
+        }
+    }
+
+
+    private void validatePaymentMethod(DelegateContext ctx)
+    {
+        if (StringUtils.isBlank(ctx.getStringValue("paymentMethod")))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "paymentMethod");
+        }
+        else
+        {
+            String paymentMethod = ctx.getStringValue("paymentMethod");
+            if (!NumberUtils.isDigits(paymentMethod))
+            {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, paymentMethod, "paymentMethod");
+            }
+            Map<String, String> paymentMethodsMap = ConfUtil.getInstance().getKeyValues("paymentmethods", StringPool.BLANK);
+            if (!paymentMethodsMap.containsKey(paymentMethod))
+            {
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_PAYMENT_METHOD_DOES_NOT_EXIST, ctx.getStringValue("paymentMethod"));
+            }
+        }
+        if (ctx.getStringValue("paymentMethod").equalsIgnoreCase("10") && ctx.containsKey("reversePaymentNumber"))
+        {
+            throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSE_AGAINST_INVALID_PAYMENT_METHOD);
+        }
+    }
+
+
     private void validatePaymentReversalLimits(DelegateContext ctx) throws AlepoRollBackException
     {
         long subscriberIndex = GetterUtil.getLong(ctx.getValue("subscriberIndex"));
@@ -394,7 +449,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         List<Object> queryResults = PaymentsLocalServiceUtil.dynamicQuery(dynamicQuery);
         String customQuery = StringPool.BLANK;
         int paymentNumberIndex = Integer.parseInt(ctx.getStringValue("reversePaymentNumber"));
-        customQuery = "SELECT CREATEDATE FROM payments WHERE companyId=${CompanyId} and PAYMENTNUMBER =" + paymentNumberIndex;
+        customQuery = "SELECT CREATEDATE FROM payments WHERE PAYMENTNUMBER =" + paymentNumberIndex;
         List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(customQuery, 0, 10000);
         for (Object obj : items)
         {
