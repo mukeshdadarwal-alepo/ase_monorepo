@@ -153,8 +153,8 @@
 </script>
 <style>
 .moon .alert-info, .portlet-msg-help, .portlet-msg-info, .portlet-msg-progress {
-    background-color: background-color: var(--alepo-dark950) !important;
-    border-color: background-color: var(--alepo-dark950) !important;
-    color: background-color: var(--alepo-dark950) !important;
+    background-color: var(--alepo-dark950) !important;
+    border-color: var(--alepo-dark950) !important;
+    color: var(--alepo-dark950) !important;
 }    
 </style>
