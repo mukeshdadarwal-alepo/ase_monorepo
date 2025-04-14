@@ -125,16 +125,16 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      * This method throws a SystemException if it encounters issues during the retrieval
      * process.
      *
-     * @param serviceOption The ServiceOptions object for which parameters are to be
-     *            retrieved.
+     * @param serviceIndex The service index
+     * @param serviceOptionIndex The service option index
      * @return A map of parameter names to ServiceParameters objects.
      * @throws SystemException If retrieval of parameters fails due to a system error.
      *
      * @AIGeneratedComment.
      */
-    public Map<String, ServiceParameters> getAllServiceParameter(ServiceOptions serviceOption) throws SystemException
+    public Map<String, ServiceParameters> getAllServiceParameter(int serviceIndex, long serviceOptionIndex)
     {
-        if (parameterMapByServiceOption.isEmpty() || !parameterMapByServiceOption.containsKey(serviceOption.getServiceOptionIndex()))
+        if (parameterMapByServiceOption.isEmpty() || !parameterMapByServiceOption.containsKey(serviceOptionIndex))
         {
             synchronized (parameterMapByServiceOption)
             {
@@ -145,14 +145,13 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
                  *
                  * @AIGeneratedComment.
                  */
-                Map<String, ServiceParameters> parameterMap = new LinkedTreeMap<String, ServiceParameters>(String.CASE_INSENSITIVE_ORDER);
+                Map<String, ServiceParameters> parameterMap = new LinkedTreeMap<>(String.CASE_INSENSITIVE_ORDER);
                 // GET SERVICE OPTION LEVEL PARAMETER LIST
-                List<ServiceParameters> listServiceOptionParameters = getOverridenServiceParamters(serviceOption.getServiceIndex(),
-                        (int) serviceOption.getServiceOptionIndex());
+                List<ServiceParameters> listServiceOptionParameters = getOverridenServiceParamters(serviceIndex, (int) serviceOptionIndex);
                 // GET SERVICE LEVEL PARAMETER LIST
-                List<ServiceParameters> listServiceParameters = getServiceParamters(serviceOption.getServiceIndex());
+                List<ServiceParameters> listServiceParameters = getServiceParamters(serviceIndex);
                 // ADD SERVICE LEVEL PARAMETERS
-                if (listServiceParameters != null && listServiceParameters.size() != 0)
+                if ((listServiceParameters != null) && (listServiceParameters.size() != 0))
                 {
                     for (ServiceParameters parameter : listServiceParameters)
                     {
@@ -160,17 +159,35 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
                     }
                 }
                 // OVERRIDE SERVICE LEVEL PARAMETERS WITH SERVICE OPTION LEVEL PARAMETERS
-                if (listServiceOptionParameters != null && listServiceOptionParameters.size() != 0)
+                if ((listServiceOptionParameters != null) && (listServiceOptionParameters.size() != 0))
                 {
                     for (ServiceParameters parameter : listServiceOptionParameters)
                     {
                         parameterMap.put(parameter.getParameterName(), parameter);
                     }
                 }
-                parameterMapByServiceOption.put(serviceOption.getServiceOptionIndex(), parameterMap);
+                parameterMapByServiceOption.put(serviceOptionIndex, parameterMap);
             }
         }
-        return parameterMapByServiceOption.get(serviceOption.getServiceOptionIndex());
+        return parameterMapByServiceOption.get(serviceOptionIndex);
+    }
+
+
+    /**
+     * Retrieves a map of all service parameters associated with a given service option.
+     * This method throws a SystemException if it encounters issues during the retrieval
+     * process.
+     *
+     * @param serviceOption The ServiceOptions object for which parameters are to be
+     *            retrieved.
+     * @return A map of parameter names to ServiceParameters objects.
+     * @throws SystemException If retrieval of parameters fails due to a system error.
+     *
+     * @AIGeneratedComment.
+     */
+    public Map<String, ServiceParameters> getAllServiceParameter(ServiceOptions serviceOption)
+    {
+        return getAllServiceParameter(serviceOption.getServiceIndex(), serviceOption.getServiceOptionIndex());
     }
 
 

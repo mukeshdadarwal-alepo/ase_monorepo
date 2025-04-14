@@ -15,7 +15,6 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
@@ -32,7 +31,6 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -375,6 +373,10 @@ public interface TagsAndTokensLocalService extends BaseLocalService, PersistedMo
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TagsAndTokens> getTagsAndTokensListByPlan(long planIndex) throws NoSuchTagsAndTokensException, SystemException;
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public boolean isTagAndTokenExists(String entity, long entityIndex, String tagToken);
 
 
     /**
