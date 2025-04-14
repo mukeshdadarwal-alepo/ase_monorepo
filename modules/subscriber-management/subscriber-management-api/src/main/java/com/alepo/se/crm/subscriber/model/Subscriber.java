@@ -11,11 +11,7 @@
  */
 package com.alepo.se.crm.subscriber.model;
 
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.liferay.portal.kernel.annotation.ImplementationClassName;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.Accessor;
 

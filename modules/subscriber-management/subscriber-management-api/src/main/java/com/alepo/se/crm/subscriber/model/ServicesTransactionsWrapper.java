@@ -1335,8 +1335,6 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     }
 
 
-
-
     @Override
     public boolean isEsimService()
     {

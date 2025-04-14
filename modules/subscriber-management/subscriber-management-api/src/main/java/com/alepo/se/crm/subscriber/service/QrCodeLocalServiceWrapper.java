@@ -304,6 +304,13 @@ public class QrCodeLocalServiceWrapper implements QrCodeLocalService, ServiceWra
     }
 
 
+    @Override
+    public com.alepo.se.crm.subscriber.model.QrCode getQrCodeBySubscriberIndex(long subscriberIndex)
+    {
+        return _qrCodeLocalService.getQrCodeBySubscriberIndex(subscriberIndex);
+    }
+
+
     /**
      * Returns a range of all the qr codes.
      *
@@ -373,13 +380,6 @@ public class QrCodeLocalServiceWrapper implements QrCodeLocalService, ServiceWra
     public void setWrappedService(QrCodeLocalService qrCodeLocalService)
     {
         _qrCodeLocalService = qrCodeLocalService;
-    }
-
-
-    @Override
-    public com.alepo.se.crm.subscriber.model.QrCode getQrCodeBySubscriberIndex(long subscriberIndex)
-    {
-        return _qrCodeLocalService.getQrCodeBySubscriberIndex(subscriberIndex);
     }
 
     private QrCodeLocalService _qrCodeLocalService;

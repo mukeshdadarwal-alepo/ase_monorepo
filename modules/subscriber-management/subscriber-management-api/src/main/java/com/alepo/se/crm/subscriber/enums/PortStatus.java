@@ -30,9 +30,11 @@ public enum PortStatus {
         return val;
     }
 
+
     /**
-     * Gets the formatted name of the port status.
-     * Converts the enum name to proper case format (first letter capitalized, rest lowercase).
+     * Gets the formatted name of the port status. Converts the enum name to proper case
+     * format (first letter capitalized, rest lowercase).
+     * 
      * @return the formatted string representation of the port status
      */
     public String getFormattedName()

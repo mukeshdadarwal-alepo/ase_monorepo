@@ -33,6 +33,7 @@ import com.alepo.se.crm.subscriber.service.persistence.FreezeRequestsPersistence
 import com.alepo.se.crm.subscriber.service.persistence.ManualPromotionPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.PasswordHistoryPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.PinHistoryPersistence;
+import com.alepo.se.crm.subscriber.service.persistence.PortRequestsPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.QrCodeHistoryPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.QrCodePersistence;
 import com.alepo.se.crm.subscriber.service.persistence.RecurringGiftTransferPersistence;
@@ -224,6 +225,8 @@ public abstract class PinHistoryServiceBaseImpl extends BaseServiceImpl implemen
     protected PinHistoryService pinHistoryService;
     @Reference
     protected PinHistoryPersistence pinHistoryPersistence;
+    @Reference
+    protected PortRequestsPersistence portRequestsPersistence;
     @Reference
     protected QrCodePersistence qrCodePersistence;
     @Reference
