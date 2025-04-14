@@ -14,9 +14,12 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
-import com.liferay.portal.kernel.service.ServiceContext;
-import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.model.Group;
+import com.liferay.portal.kernel.model.Layout;
+import com.liferay.portal.kernel.model.LayoutTypePortlet;
+import com.liferay.portal.kernel.model.PortletPreferences;
+import com.liferay.portal.kernel.service.*;
+import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
@@ -297,6 +300,14 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
      * @param req The ActionRequest containing the form parameters.
      * @return An ActionResponseClass with status information.
      */
+    /**
+     * Processes the addition of a new field to the portlet.
+     * This method adds a new record to the PortletFieldsTable and also adds appropriate entries
+     * to the PortletFieldsPermission table for each role.
+     *
+     * @param req The ActionRequest containing the form parameters.
+     * @return An ActionResponseClass with status information.
+     */
     public ActionResponseClass addField(ActionRequest req)
     {
         ActionResponseClass actionResponseClass = new ActionResponseClass();
@@ -315,7 +326,6 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
             boolean mandatory = ParamUtil.getBoolean(request, "mandatory", false);
             boolean systemMandatory = ParamUtil.getBoolean(request, "systemMandatory", false);
             boolean hidden = ParamUtil.getBoolean(request, "hidden", false);
-            String deployedon = ParamUtil.getString(request, "deployedon", "");
 
             logger.info("Adding field - portletName: " + portletName + ", controllName: " + controllName +
                     ", controllType: " + controllType + ", controllKey: " + controllKey);
@@ -328,6 +338,13 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
                 return actionResponseClass;
             }
 
+            // Get the clean portlet name (without numeric suffix)
+            String cleanPortletName = portletName.replaceAll("\\d+$", "");
+
+            // Get deployment locations
+            List<String> deploymentLocations = Collections.singletonList(getPortletDeploymentLocations(cleanPortletName, companyId));
+            String deployedOnStr = String.join(", ", deploymentLocations);
+
             // Create and save the new PortletFieldsTable entry
             PortletFieldsTable portletField = PortletFieldsTableLocalServiceUtil.createPortletFieldsTable(0);
             portletField.setPortletName(portletName);
@@ -337,7 +354,7 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
             portletField.setMandatory(mandatory);
             portletField.setSystemMandatory(systemMandatory);
             portletField.setHidden(hidden);
-            portletField.setDeployedOn(deployedon);
+            portletField.setDeployedOn(deployedOnStr);
             portletField.setCompanyId(companyId);
 
             // Save the new field to the database
@@ -420,6 +437,14 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
      * @param req The ActionRequest containing the form parameters.
      * @return An ActionResponseClass with status information.
      */
+    /**
+     * Updates an existing field in the portlet.
+     * This method updates a record in the PortletFieldsTable and also updates entries
+     * in the PortletFieldsPermission table for each role.
+     *
+     * @param req The ActionRequest containing the form parameters.
+     * @return An ActionResponseClass with status information.
+     */
     public ActionResponseClass updateField(ActionRequest req)
     {
         ActionResponseClass actionResponseClass = new ActionResponseClass();
@@ -453,18 +478,28 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
             boolean mandatory = ParamUtil.getBoolean(request, "mandatory", false);
             boolean systemMandatory = ParamUtil.getBoolean(request, "systemMandatory", false);
             boolean hidden = ParamUtil.getBoolean(request, "hidden", false);
-            String deployedon = ParamUtil.getString(request, "deployedon", "");
 
             logger.info("Updating field - controllName: " + controllName +
                     ", controllType: " + controllType + ", controllKey: " + controllKey);
 
             // Validate required fields
-            if (StringUtils.isEmpty(controllName) || StringUtils.isEmpty(controllType) || 
+            if (StringUtils.isEmpty(controllName) || StringUtils.isEmpty(controllType) ||
                     StringUtils.isEmpty(controllKey)) {
                 actionResponseClass.setStatusCode(999);
                 actionResponseClass.setStatusText("Required fields are missing");
                 return actionResponseClass;
             }
+
+            // Get the clean portlet name (without numeric suffix)
+            String cleanPortletName = portletName.replaceAll("\\d+$", "");
+
+            // Get the service context
+            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+            long companyId = serviceContext != null ? serviceContext.getCompanyId() : 0;
+
+            // Get deployment locations
+            List<String> deploymentLocations = Collections.singletonList(getPortletDeploymentLocations(cleanPortletName, companyId));
+            String deployedOnStr = String.join(", ", deploymentLocations);
 
             // Update the PortletFieldsTable entry
             portletField.setControllName(controllName);
@@ -472,7 +507,7 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
             portletField.setControllKey(controllKey);
             portletField.setMandatory(mandatory);
             portletField.setSystemMandatory(systemMandatory);
-            
+
             // Update new fields (handle compatibility with older versions)
             try {
                 portletField.setHidden(hidden);
@@ -480,9 +515,9 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
                 // Field might not exist in older models
                 logger.warn("Could not set hidden field: " + e.getMessage());
             }
-            
+
             try {
-                portletField.setDeployedOn(deployedon);
+                portletField.setDeployedOn(deployedOnStr);
             } catch (Exception e) {
                 // Field might not exist in older models
                 logger.warn("Could not set deployedon field: " + e.getMessage());
@@ -495,11 +530,11 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
             Enumeration<String> paramNames = request.getParameterNames();
             // First get all current permissions for this field
             DynamicQuery permQuery = PortletFieldsPermissionLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("portletFieldId").eq(fieldId));
-                
-            List<PortletFieldsPermission> existingPermissions = 
-                PortletFieldsPermissionLocalServiceUtil.dynamicQuery(permQuery);
-            
+                    .add(PropertyFactoryUtil.forName("portletFieldId").eq(fieldId));
+
+            List<PortletFieldsPermission> existingPermissions =
+                    PortletFieldsPermissionLocalServiceUtil.dynamicQuery(permQuery);
+
             // Create a map for easier lookup
             Map<String, PortletFieldsPermission> permissionsMap = new HashMap<>();
             for (PortletFieldsPermission perm : existingPermissions) {
@@ -521,26 +556,23 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
                     // Check if we already have a permission entry for this role
                     if (permissionsMap.containsKey(roleName)) {
                         PortletFieldsPermission existingPerm = permissionsMap.get(roleName);
-                        
+
                         // If permission is "E" (update), delete the entry as it's the default
                         if (permission.equals("E")) {
                             PortletFieldsPermissionLocalServiceUtil.deletePortletFieldsPermission(existingPerm);
                             logger.info("Deleted permission entry for role: " + roleName);
-                        } 
+                        }
                         // If permission is different from current, update it
                         else if (!existingPerm.getPermission().equals(permission)) {
                             existingPerm.setPermission(permission);
                             PortletFieldsPermissionLocalServiceUtil.updatePortletFieldsPermission(existingPerm);
                             logger.info("Updated permission entry for role: " + roleName);
                         }
-                    } 
+                    }
                     // If we don't have an entry and permission is not "E", create a new one
                     else if (!permission.equals("E")) {
-                        ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-                        long companyId = serviceContext != null ? serviceContext.getCompanyId() : 0;
-                        
-                        PortletFieldsPermission permissionEntry = 
-                            PortletFieldsPermissionLocalServiceUtil.createPortletFieldsPermission(0);
+                        PortletFieldsPermission permissionEntry =
+                                PortletFieldsPermissionLocalServiceUtil.createPortletFieldsPermission(0);
                         permissionEntry.setPortletFieldId(fieldId);
                         permissionEntry.setRoleName(roleName);
                         permissionEntry.setPermission(permission);
@@ -552,7 +584,7 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
                     }
                 }
             }
-            
+
             // Success response
             actionResponseClass.setStatusCode(0);
             actionResponseClass.setStatusText("Field updated successfully");
@@ -564,6 +596,96 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
         }
 
         return actionResponseClass;
+    }
+
+    /**
+     * Retrieves the deployment locations (friendlyURLs) for a specific portlet
+     * @param portletId The base portlet ID to search for
+     * @param companyId The company ID
+     * @return A list of friendly URLs where the portlet is deployed
+     */
+    public String getPortletDeploymentLocations(String portletId, long companyId) {
+        Set<String> uniqueFriendlyURLs = new LinkedHashSet<>(); // Use Set to avoid duplicates
+
+        try {
+            logger.debug("Looking for portlet deployments with ID: " + portletId + " in company: " + companyId);
+
+            // Get all site groups for the company
+            List<Group> groups = GroupLocalServiceUtil.getCompanyGroups(companyId, 0, 1000);
+
+            for (Group group : groups) {
+                if (!group.isActive()) {
+                    continue;
+                }
+
+                // Get all layouts (pages) for this group - both public and private
+                processLayoutsForPortlet(group, false, portletId, uniqueFriendlyURLs);
+                processLayoutsForPortlet(group, true, portletId, uniqueFriendlyURLs);
+            }
+
+            logger.debug("Found " + uniqueFriendlyURLs.size() + " deployment locations for portlet: " + portletId);
+
+            // Convert the set to a comma-separated string
+            return String.join(", ", uniqueFriendlyURLs);
+        } catch (Exception e) {
+            logger.error("Error retrieving portlet deployment locations", e);
+            return "";
+        }
+    }
+
+    /**
+     * Helper method to process layouts and find portlet instances
+     */
+    private void processLayoutsForPortlet(
+            Group group,
+            boolean privateLayout,
+            String portletId,
+            Set<String> uniqueFriendlyURLs) {
+
+        try {
+            long groupId = group.getGroupId();
+
+            // Get layouts for this group
+            List<Layout> layouts = LayoutLocalServiceUtil.getLayouts(groupId, privateLayout);
+
+            for (Layout layout : layouts) {
+                // Get portlet preferences for this layout
+                try {
+                    List<com.liferay.portal.kernel.model.PortletPreferences> preferences =
+                            PortletPreferencesLocalServiceUtil.getPortletPreferencesByPlid(layout.getPlid());
+
+                    for (PortletPreferences pref : preferences) {
+                        // Check if this preference is for our target portlet
+                        String prefPortletId = pref.getPortletId();
+
+                        if (prefPortletId.startsWith(portletId)) {
+                            String friendlyURL = layout.getFriendlyURL();
+                            uniqueFriendlyURLs.add(friendlyURL);
+                            break;
+                        }
+                    }
+
+                    // Process child layouts
+                    List<Layout> childLayouts = layout.getChildren();
+                    for (Layout childLayout : childLayouts) {
+                        List<com.liferay.portal.kernel.model.PortletPreferences> childPrefs =
+                                PortletPreferencesLocalServiceUtil.getPortletPreferencesByPlid(childLayout.getPlid());
+
+                        for (com.liferay.portal.kernel.model.PortletPreferences childPref : childPrefs) {
+                            if (childPref.getPortletId().startsWith(portletId)) {
+                                String childFriendlyURL = childLayout.getFriendlyURL();
+                                uniqueFriendlyURLs.add(childFriendlyURL);
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    logger.warn("Error processing portlet preferences for layout: " + layout.getPlid(), e);
+                }
+            }
+        } catch (Exception e) {
+            logger.warn("Error processing layouts for group: " + group.getGroupId() + ", privateLayout: " + privateLayout, e);
+        }
     }
 
     /**

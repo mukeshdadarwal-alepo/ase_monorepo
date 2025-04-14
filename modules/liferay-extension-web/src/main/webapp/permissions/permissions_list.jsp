@@ -33,6 +33,53 @@ renderURL.setParameter("portletResource", request.getParameter("portletResource"
         return (value == 1) ? "Yes" : "No";
     }
     
+    function formatDeploymentLocations(deployedon) {
+        if (!deployedon || deployedon === '') {
+            return '<span class="text-muted">Not deployed</span>';
+        }
+        
+        var locations = deployedon.split(", ");
+        var count = locations.length;
+        
+        if (count === 0) {
+            return '<span class="text-muted">Not deployed</span>';
+        } else if (count === 1) {
+            // Create a direct link to the single location
+            // Don't encode the entire path - just use it directly since it already includes forward slashes
+            var url = '/group/admin' + deployedon; // Notice no encoding and adding deployedon directly
+            return '<a href="' + url + '" title="' + deployedon + '">' + deployedon + '</a>';
+        } else {
+            // Create a list of direct links for each location
+            var linksList = [];
+            for (var i = 0; i < locations.length; i++) {
+                var location = locations[i];
+                var url = '/group/admin' + location; // No encoding, add location directly
+                linksList.push('<a href="' + url + '">' + location + '</a>');
+            }
+            
+            // Return a dropdown or expandable list for multiple locations
+            return '<div class="deployment-links">' +
+                   '<span class="deployed-count" onclick="toggleDeploymentLinks(this)">' +
+                   'Deployed on ' + count + ' pages <i class="fa fa-caret-down"></i></span>' +
+                   '<div class="deployment-links-list" style="display:none;">' + 
+                   linksList.join('<br>') + 
+                   '</div></div>';
+        }
+    }
+
+    function toggleDeploymentLinks(element) {
+        var linksList = jQuery(element).siblings('.deployment-links-list');
+        linksList.toggle();
+        
+        // Change the caret icon based on visibility
+        var caretIcon = jQuery(element).find('i.fa');
+        if (linksList.is(':visible')) {
+            caretIcon.removeClass('fa-caret-down').addClass('fa-caret-up');
+        } else {
+            caretIcon.removeClass('fa-caret-up').addClass('fa-caret-down');
+        }
+    }
+    
     jQuery(document).ready(function() {
         // Hide the portletName div using jQuery
         jQuery('[for="table.p.portletName"]').parent().css("display", "none");
@@ -101,6 +148,9 @@ renderURL.setParameter("portletResource", request.getParameter("portletResource"
     </fnrender>
 	<fnrender columnIndex="7">
         return formatBooleanValue(row['hidden']);
+    </fnrender>
+    <fnrender columnIndex="8">
+        return formatDeploymentLocations(row['deployedon']);
     </fnrender>
     <searchColumnValues columnName="portletDisplayName"><%
         out.print("All=All");

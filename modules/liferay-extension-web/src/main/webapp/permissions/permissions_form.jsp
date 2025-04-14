@@ -46,23 +46,11 @@ if (isEdit) {
         
         // Handle new fields that might not be in older models
         try {
-            // Check if the hidden field exists using reflection
-            java.lang.reflect.Method getHiddenMethod = fieldData.getClass().getMethod("getHidden");
-            Object hiddenValue = getHiddenMethod.invoke(fieldData);
-            if (hiddenValue instanceof Boolean) {
-                hidden = (Boolean) hiddenValue;
-            }
-        } catch (Exception e) {
-            // Field might not exist in older models
-            hidden = false;
-        }
-        
-        try {
-            // Check if the deployedon field exists using reflection
-            java.lang.reflect.Method getDeployedonMethod = fieldData.getClass().getMethod("getDeployedon");
-            Object deployedonValue = getDeployedonMethod.invoke(fieldData);
-            if (deployedonValue instanceof String) {
-                deployedon = (String) deployedonValue;
+            // Check if the deployedOn field exists using reflection - with correct case
+            java.lang.reflect.Method getDeployedOnMethod = fieldData.getClass().getMethod("getDeployedOn");
+            Object deployedOnValue = getDeployedOnMethod.invoke(fieldData);
+            if (deployedOnValue instanceof String) {
+                deployedon = (String) deployedOnValue;
                 if (deployedon == null) {
                     deployedon = "";
                 }
@@ -71,6 +59,7 @@ if (isEdit) {
             // Field might not exist in older models
             deployedon = "";
         }
+        
         
         // Get permissions for this field
         DynamicQuery permQuery = PortletFieldsPermissionLocalServiceUtil.dynamicQuery()
@@ -360,44 +349,66 @@ jQuery(document).ready(function() {
                         </select>
                     </div>
                 </div>
-                
-                <!-- Deployed On -->
-                <div class="col-md-6 pb-2">
+                <div class="col-md-12 pb-2">
                     <div class="row">
-                        <label>
-                            <alepo-core:message key="DEPLOYED_ON" />
-                        </label>
-                    </div>
-                    <div class="row">
-                        <input type="text" id="deployedOn" name="<portlet:namespace/>deployedon" maxlength="75" value="<%=deployedon%>">
-                    </div>
-                </div>
-                
-                <!-- Checkbox Fields in one div -->
-                <div class="col-md-6 pb-2 pt-4">
-                    <div class="row">
-                        <div class="checkbox-group d-flex flex-column">
-                            <div class="mb-2">
-                                <input type="checkbox" id="mandatory" name="<portlet:namespace/>mandatory" value="1" class="checkboxField" <%=mandatory ? "checked" : ""%>>
+                        <div class="col-md-6">
+                            <div class="row">
                                 <label>
-                                    <alepo-core:message key="MANDATORY" />
+                                    <alepo-core:message key="DEPLOYED_ON" />
                                 </label>
                             </div>
-                            <div class="mb-2">
-                                <input type="checkbox" id="systemMandatory" name="<portlet:namespace/>systemMandatory" value="1" class="checkboxField" <%=systemMandatory ? "checked" : ""%>>
-                                <label>
-                                    <alepo-core:message key="SYSTEM_MANDATORY" />
-                                </label>
+                            <div class="row">
+                                <% if (deployedon != null && !deployedon.trim().isEmpty()) { %>
+                                    <div class="deployed-locations">
+                                        <% 
+                                        String[] locations = deployedon.split(", ");
+                                        for (String location : locations) {
+                                            if (location != null && !location.trim().isEmpty()) {
+                                                String url = "/group/admin" + location.trim();
+                                        %>
+                                            <div class="deployed-location-item">
+                                                <i class="fa-solid fa-link btn-icon"></i> 
+                                                <a href="<%= url %>" target="_blank" title="Visit <%= location.trim() %>">
+                                                    <%= location.trim() %>
+                                                </a>
+                                            </div>
+                                        <% 
+                                            }
+                                        } 
+                                        %>
+                                    </div>
+                                <% } else { %>
+                                    <div class="text-muted">
+                                        <i class="fa-solid fa-info-circle"></i> This portlet is not currently deployed on any page.
+                                    </div>
+                                <% } %>
                             </div>
-                            <div>
-                                <input type="checkbox" id="hidden" name="<portlet:namespace/>hidden" value="1" class="checkboxField" <%=hidden ? "checked" : ""%>>
-                                <label>
-                                    <alepo-core:message key="HIDDEN" />
-                                </label>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="checkbox-group d-flex align-items-center">
+                                <div class="form-check form-check-inline">
+                                    <input type="checkbox" id="mandatory" name="<portlet:namespace/>mandatory" value="1" class="form-check-input mt-3 checkboxField" <%=mandatory ? "checked" : ""%>>
+                                    <label class="form-check-label">
+                                        <alepo-core:message key="MANDATORY" />
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input type="checkbox" id="systemMandatory" name="<portlet:namespace/>systemMandatory" value="1" class="form-check-input mt-3  checkboxField" <%=systemMandatory ? "checked" : ""%>>
+                                    <label class="form-check-label">
+                                        <alepo-core:message key="SYSTEM_MANDATORY" />
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input type="checkbox" id="hidden" name="<portlet:namespace/>hidden" value="1" class="form-check-input mt-3 checkboxField" <%=hidden ? "checked" : ""%>>
+                                    <label class="form-check-label">
+                                        <alepo-core:message key="HIDDEN" />
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+                
                 
                 <!-- Role Permissions Section - Now with improved styling -->
                 <div class="col-md-12 mt-4">
@@ -572,6 +583,41 @@ jQuery(document).ready(function() {
     width: 120px;
 }
 
+/* Styling for the deployment locations */
+.deployed-locations {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid var(--alepo-nav300);
+    border-radius: 4px;
+    padding: 0.5rem;
+    background-color: var(--alepo-color50);
+}
+
+.moon .deployed-locations {
+    background-color: var(--alepo-dark800);
+    border-color: var(--alepo-dark700);
+}
+
+.deployed-location-item {
+    padding: 0.3rem 0.5rem;
+    margin-bottom: 0.25rem;
+    border-radius: 3px;
+    background-color: var(--alepo-nav100);
+}
+
+.moon .deployed-location-item {
+    background-color: var(--alepo-dark700);
+}
+
+.deployed-location-item:last-child {
+    margin-bottom: 0;
+}
+
+.deployed-location-item i {
+    margin-right: 0.5rem;
+    color: var(--alepo-color700) !important;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
     .permissions-card .card-header {
@@ -591,5 +637,23 @@ jQuery(document).ready(function() {
     .permissions-card .table td {
         padding: 0.4rem;
     }
+}
+
+.deployed-location-item a {
+    color: var(--alepo-color900);
+    text-decoration: none;
+}
+
+.deployed-location-item a:hover {
+    text-decoration: underline;
+    color: var(--alepo-color700);
+}
+
+.moon .deployed-location-item a {
+    color: var(--alepo-color200);
+}
+
+.moon .deployed-location-item a:hover {
+    color: var(--alepo-color100);
 }
 </style>
