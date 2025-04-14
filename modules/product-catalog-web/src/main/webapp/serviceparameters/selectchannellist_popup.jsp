@@ -1,7 +1,8 @@
-
 <%@ include file="../init.jsp" %>
 <%@page import="com.alepo.se.crm.subscriber.model.ServicesTransactions"%>
 <%@page import="com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil"%>
+<%@page import="java.util.ArrayList"%>
+<%@page import="java.util.List"%>
 
 <head>
 	<meta http-equiv="X-UA-Compatible" content="IE=8">
@@ -24,6 +25,20 @@
     previousChannels = (previousChannels == null || previousChannels.equals("null") || previousChannels.equals("undefined") || previousChannels.trim().isEmpty()) ? "" : previousChannels.trim();
 	String serviceOptionIndex=request.getParameter("serviceOptionIndex");
 	String tableName = (String)request.getAttribute("referenceTableName");
+	int totalChannelCount = 0;
+	try {
+	    List countResult = CustomQueryLocalServiceUtil.queryResultSet("select count(*) from " + tableName + " where 1=1", 1);
+	    if (countResult != null && !countResult.isEmpty()) {
+	        Object countObj = countResult.get(0);
+	        countObj = (countObj instanceof Object[]) ? ((Object[])countObj)[0] : countObj;
+	        totalChannelCount = (countObj instanceof Number) ? ((Number)countObj).intValue() : 
+	                           (countObj != null ? Integer.parseInt(countObj.toString()) : 0);
+	    }
+	    
+	    logger.info("Total channel count from database: " + totalChannelCount);
+	} catch (Exception e) {
+	    logger.error("Error getting total channel count: " + e.getMessage(), e);
+	}
     logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
 	List<String[]> feesColumnsInfo  = (List<String[]>)request.getAttribute("feesColumnsInfo");
 	List<String> additionalFeesHeaderColumns  = (List<String>)request.getAttribute("additionalFeesHeaderColumns");
@@ -143,78 +158,90 @@ function getRawFeeAmount(elementId) {
             console.error(e.stack);
         }
     }
-
+		
+	function calculateFees(channelName) {
+	    try {
+	        var index = feesArray.findIndex(elem => elem.name === channelName);
+	        if (index !== -1) {
+	            // Convert values to numbers and add to running totals
+	            selectedChannelsPeriodFee += parseFloat(feesArray[index].periodFees || 0);
+	            selectedChannelsSetupFee += parseFloat(feesArray[index].setupFees || 0);
+	            selectedChannelsDepositFee += parseFloat(feesArray[index].depositFees || 0);
 	
-function calculateFees(channelName) {
-    try {
-        var index = feesArray.findIndex(elem => elem.name === channelName);
-        if (index !== -1) {
-            // Convert values to numbers and add to running totals
-            selectedChannelsPeriodFee += parseFloat(feesArray[index].periodFees || 0);
-            selectedChannelsSetupFee += parseFloat(feesArray[index].setupFees || 0);
-            selectedChannelsDepositFee += parseFloat(feesArray[index].depositFees || 0);
+	        }
+	    } catch (e) {
+	        console.error("Error calculating fees for", channelName, e);
+	    }
+	}
+		
+	function setMultipleChannels() {
+	    try {
+	        localStorage.setItem("previousFees", JSON.stringify(feesArray));	
+	        // Reset fees
+	        selectedChannelsPeriodFee = 0.0;
+	        selectedChannelsSetupFee = 0.0;
+	        selectedChannelsDepositFee = 0.0;
 
-        }
-    } catch (e) {
-        console.error("Error calculating fees for", channelName, e);
-    }
-}
-	
-function setMultipleChannels() {
-    try {
-        localStorage.setItem("previousFees", JSON.stringify(feesArray));
+	        let channelList = null;
+	        const previousChannels = '<%=previousChannels %>';
 
-        // Reset fees
-        selectedChannelsPeriodFee = 0.0;
-        selectedChannelsSetupFee = 0.0;
-        selectedChannelsDepositFee = 0.0;
+	        // If no channels are selected in this session but we had previous selections, keep them
+	        if (selectedData.length === 0 && previousChannels && previousChannels.trim() !== '') {
+	            channelList = previousChannels;
+	            
+	            // Recalculate fees based on previous selection
+	            const prevChannelArray = previousChannels.split(',').filter(ch => ch.trim() !== '');
+	            for (let i = 0; i < prevChannelArray.length; i++) {
+	                calculateFees(prevChannelArray[i]);
+	            }
+	        } else if (selectedData.length > 0) {
+	            // Calculate total fees for newly selected channels
+	            for (let i = 0; i < selectedData.length; i++) {
+	                calculateFees(selectedData[i]);
+	                channelList = channelList ? channelList + "," + selectedData[i] : selectedData[i];
+	            }
+	        }
 
-        let channelList = null;
+	        const parentWindow = Liferay.Util.getOpener();
+	        if (!parentWindow) {
+	            console.error("Parent window not available");
+	            return;
+	        }
 
-        // Calculate total fees
-        for (let i = 0; i < selectedData.length; i++) {
-            calculateFees(selectedData[i]);
-            channelList = channelList ? channelList + "," + selectedData[i] : selectedData[i];
-        }
-
-        const parentWindow = Liferay.Util.getOpener();
-        if (!parentWindow) {
-            console.error("Parent window not available");
-            return;
-        }
-
-        try {
-            // Update channel list
-            if (channelList) {
-                parentWindow.jQuery('#outputDataId<%=counter%>').val(channelList);
-            } else {
-                parentWindow.jQuery('#outputDataId<%=counter%>').val('');
-            }
-
-            // Update fees
-            setCalculatedFees();
-
-            // Close popups using parent window reference
-            try {
-                if (typeof closePopup === 'function') {
-                    closePopup("listsPopup");
-                } else {
-                    parentWindow.jQuery('.cancel-button').click();
-                }
-            } catch (closeError) {
-                console.error("Error closing popup:", closeError);
-            }
-
-        } catch (e) {
-            console.error("Error updating parent window:", e);
-            console.error(e.stack);
-        }
-    } catch (e) {
-        console.error("Error in setMultipleChannels:", e);
-        console.error(e.stack);
-    }
-}
-
+	        try {
+	            // Update channel list in parent window
+	            if (channelList) {
+	                parentWindow.jQuery('#outputDataId<%=counter%>').val(channelList);
+	            } else {
+	                parentWindow.jQuery('#outputDataId<%=counter%>').val('');
+	            }
+	            setCalculatedFees();
+	            var currentDialog = Liferay.Util.getWindow();
+	            if (currentDialog && typeof currentDialog.hide === 'function') {
+	                currentDialog.hide();
+	            } else {
+	                try {
+	                    // Close only the current modal without affecting parent
+	                    jQuery(window.document).find('.modal').modal('hide');
+	                } catch (err) {
+	                    console.warn("Could not close modal with jQuery:", err);
+	                }
+	            }
+	            // Prevent default action if this is triggered by a form submit
+	            if (event) {
+	                event.preventDefault && event.preventDefault();
+	                event.stopPropagation && event.stopPropagation();
+	                return false;
+	            }
+	        } catch (e) {
+	            console.error("Error updating parent window:", e);
+	            console.error(e.stack);
+	        }
+	    } catch (e) {
+	        console.error("Error in setMultipleChannels:", e);
+	        console.error(e.stack);
+	    }
+	}
 
 	function setAllChannels()
 	{
@@ -247,6 +274,39 @@ function setMultipleChannels() {
 	jQuery(document).ready(function() 
 	{
  		createAndAddTabs();
+ 		// Custom pagination plugin for DataTables
+	 	$.fn.dataTableExt.oPagination.numbers = {
+	 	    "fnInit": function(oSettings, nPaging, fnCallbackDraw) {
+	 	        $(nPaging).addClass('paging_numbers btn-group btn-group-toggle');
+	 	        $(nPaging).append('<span></span>');
+	 	        // Add event listeners for page navigation
+	 	        $('span', nPaging).on('click', 'a', function(e) {
+	 	            e.preventDefault();
+	 	            var iPage = parseInt($(this).attr('data-dt-idx'));
+	 	            if (oSettings.oApi._fnPageChange(oSettings, iPage)) {
+	 	                fnCallbackDraw(oSettings);
+	 	            }
+	 	        });
+	 	    },
+	 	    "fnUpdate": function(oSettings, fnCallbackDraw) {
+	 	        var span = $('span', oSettings.aanFeatures.p);
+	 	        span.empty();
+	 	        // Get total records and calculate pages
+	 	        var totalRecords = <%= totalChannelCount %>;
+	 	        var pageLength = oSettings._iDisplayLength;
+	 	        var totalPages = Math.ceil(totalRecords / pageLength);
+	 	        // Current page
+	 	        var iCurrentPage = Math.ceil(oSettings._iDisplayStart / oSettings._iDisplayLength) + 1;
+	 	        // Create ALL page buttons at once
+	 	        for (var i = 0; i < totalPages; i++) {
+	 	            var page = i + 1;
+	 	            var buttonClass = page === iCurrentPage ? 
+	 	                'current btn btn-sm btn-primary' : 'btn btn-outline-primary btn-sm';
+	 	            span.append('<a class="' + buttonClass + '" ' + 'aria-controls="' + oSettings.sTableId + '" ' + 'data-dt-idx="' + i + '" ' + 'tabindex="0">' + page + '</a>');
+	 	        }
+	 	    }
+	 	};
+
         loadChannelImages().then(function() {
 
             loadDataTable();
@@ -449,6 +509,7 @@ function setMultipleChannels() {
     }
 
 	function loadDataTable() {
+		var totalChannelCount = <%= totalChannelCount %>;
          oTablepcChannels = jQuery('#pcChannelTable').dataTable({
             "bProcessing": true,
             "bServerSide": true,
@@ -503,6 +564,10 @@ function setMultipleChannels() {
             "sPaginationType": "numbers",
 			"sDom": 'lCTrRtip',
 			"bAutoWidth": false,
+			"fnInfoCallback": function(oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+	            // Use our stored total count instead of what the server returns
+	            return "Showing " + iStart + " to " + iEnd + " of " + totalChannelCount + " entries";
+	        },
             "aaSorting": [[0, "asc"]],
             "aoColumnDefs": [{
                 "sName": "image",
@@ -718,127 +783,119 @@ function setMultipleChannels() {
             return 0;
         }
 
-		function selectedChannelPopups() {
-            var previousFeesArray = JSON.parse(localStorage.getItem("previousFees"));
-            selectedChannelCount = 0;
-            var items = $("[name=selectChannel]");
-            var selectedChannelName = null;
-            var addChannel = "";
-            var preChannelSelected = '<%=previousChannels %>';
+        function selectedChannelPopups() {
+            try {
+                var previousFeesArray = JSON.parse(localStorage.getItem("previousFees")) || [];
+                selectedChannelCount = 0;
+                var items = $("[name=selectChannel]");
+                var selectedChannelName = null;
+                var addChannel = "";
+                var preChannelSelected = '<%=previousChannels %>';
 
-            if(channels != undefined) {
-                var preChannelSelected = channels;
-                var temp = preChannelSelected ? preChannelSelected.split(",") : [];
+                // Initialize selectedData with previous channels if it's empty
+                if (selectedData.length === 0 && preChannelSelected && preChannelSelected.trim() !== '') {
+                    var temp = preChannelSelected.split(",").filter(Boolean);
+                    selectedData = [...temp];
 
-                for(i=0; i<temp.length; i++) {
-                    var prechannelName = temp[i];
-                    if(prechannelName && !selectedData.includes(prechannelName)) {
-                        selectedData.push(prechannelName);
-
-                        feesArray.push({
-                            "name": prechannelName,
-                            "periodFees": document.getElementById("PeriodFee_"+prechannelName) ?
-                                document.getElementById("PeriodFee_"+prechannelName).value : 0,
-                            "setupFees": document.getElementById("SetupFee_"+prechannelName) ?
-                                document.getElementById("SetupFee_"+prechannelName).value : 0,
-                            "depositFees": document.getElementById("DepositFee_"+prechannelName) ?
-                                document.getElementById("DepositFee_"+prechannelName).value : 0
-                        });
+                    // Populate feesArray with previous data if available
+                    for (var i = 0; i < temp.length; i++) {
+                        var prechannelName = temp[i];
+                        if (!feesArray.some(item => item.name === prechannelName)) {
+                            feesArray.push({
+                                "name": prechannelName,
+                                "periodFees": 0,
+                                "setupFees": 0,
+                                "depositFees": 0
+                            });
+                        }
                     }
                 }
-            }
 
-            // Process current selections
-            for (i=0; i< items.length; i++) {
-                if(items[i].checked) {
-                    selectedChannelName = items[i].value;
-                    if(!selectedData.includes(selectedChannelName)) {
-                        selectedData.push(selectedChannelName);
+                // Process current selections
+                for (var i = 0; i < items.length; i++) {
+                    if (items[i].checked) {
+                        selectedChannelName = items[i].value;
+                        if (!selectedData.includes(selectedChannelName)) {
+                            selectedData.push(selectedChannelName);
 
-                        var sChannelId = selectedChannelName.replaceAll(' ','');
-                        var periodFee = getFeeValue(selectedChannelName, 'Period');
-                        var setupFee = getFeeValue(selectedChannelName, 'Setup');
-                        var depositFee = getFeeValue(selectedChannelName, 'Deposit');
+                            var sChannelId = selectedChannelName.replace(/[^a-zA-Z0-9]/g, '');
+                            var periodFee = getFeeValue(selectedChannelName, 'Period');
+                            var setupFee = getFeeValue(selectedChannelName, 'Setup');
+                            var depositFee = getFeeValue(selectedChannelName, 'Deposit');
 
-                        if(!feesArray.some(ele => ele.name === selectedChannelName)) {
-                            var periodFeeElem = document.getElementById("PeriodFee_"+sChannelId);
-                            var setupFeeElem = document.getElementById("SetupFee_"+sChannelId);
-                            var depositFeeElem = document.getElementById("DepositFee_"+sChannelId);
-
+                            if (!feesArray.some(ele => ele.name === selectedChannelName)) {
                                 feesArray.push({
                                     "name": selectedChannelName,
                                     "periodFees": periodFee,
                                     "setupFees": setupFee,
                                     "depositFees": depositFee
                                 });
+                            }
+                        }
+                    }
+                    if (!items[i].checked && selectedData.includes(items[i].value)) {
+                        const index = selectedData.indexOf(items[i].value);
+                        if (index > -1) {
+                            selectedData.splice(index, 1);
                         }
                     }
                 }
-                if(!items[i].checked && selectedData.includes(items[i].value)) {
-                    const index = selectedData.indexOf(items[i].value);
-                    if(index > -1) {
-                        selectedData.splice(index, 1);
+
+                // Update UI with selected channels
+                if (selectedData.length > 0) {
+                    for (var i = 0; i < selectedData.length; i++) {
+                        selectedChannelCount++;
+                        var channelId = selectedData[i].replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+                        addChannel += '<td class="channelIcon" id="channelIcon_' + channelId + '">' +
+                            selectedData[i] + '<span onclick="deselectChannel(\'' + selectedData[i] + '\')" ' +
+                            'style="cursor:pointer">&nbsp;&nbsp;&nbsp;x</span></td>';
                     }
+                    $("#sChannelsPopups").html(addChannel);
+                    $("#count").html('<span style="font-weight:600"><liferay-ui:message key="selected_channels" />&nbsp;(' + selectedChannelCount + ')</span>');
+                } else {
+                    $("#sChannelsPopups").empty();
+                    $(".channelIcon").css('display', 'none');
+                    $("#count").html('<span style="font-weight:600"><liferay-ui:message key="selected_channels" />&nbsp;(0)</span>');
                 }
+
+                updateAllChannelCheckboxState();
+            } catch (error) {
+                console.error("Error in selectedChannelPopups:", error);
             }
-
-            if(selectedData.length > 0) {
-                for(i=0; i<selectedData.length; i++) {
-                    selectedChannelCount = selectedData.length;
-                    channelId = selectedData[i].replaceAll(' ','').toLowerCase();
-                    addChannel += '<td class="channelIcon" id="channelIcon_'+channelId+'">'+
-                        selectedData[i]+'<span onclick="deselectChannel(\''+selectedData[i]+'\')" '+
-                        'style="cursor:pointer">&nbsp;&nbsp;&nbsp;x</span></td>';
-                }
-                $("#sChannelsPopups").html(addChannel);
-                $("#count").html('<span style="font-weight:600"><liferay-ui:message key="selected_channels" />&nbsp;('+selectedChannelCount+')</span>');
-            } else {
-                $("#sChannelsPopups").empty();
-                $(".channelIcon").css('display', 'none');
-                $("#count").html('<span style="font-weight:600"><liferay-ui:message key="selected_channels" />&nbsp;(0)</span>');
-            }
-
-            if(channels) {
-                var channelsArray = channels.split(',');
-                var filteredChannels = channelsArray.filter(channel =>
-                    channel && selectedData.includes(channel));
-                channels = filteredChannels.join(',');
-            }
-
-            var rowsInTable = document.querySelectorAll("#pcChannelTable tbody tr");
-            var numberOfRows = rowsInTable.length;
-            var hasUncheckedBoxes = Array.from(items).some(item => !item.checked);
-
-            $("[name=allChannel]").prop('checked',
-                selectedChannelCount >= numberOfRows && !hasUncheckedBoxes);
         }
 
-		function deselectChannel(channelId){
-			var rmChannelIcon = channelId.replaceAll(' ','').toLowerCase();
-			$("#channelIcon_"+rmChannelIcon).css('display','none');
-			var rmChanneId ="channelsName_"+rmChannelIcon;
-			if(document.getElementById(rmChanneId)){
-				var removeChannelId = document.getElementById(rmChanneId).checked = false;
-			}
-			for(i=0;i<selectedData.length;i++){
-				if(selectedData[i] == channelId){
-					selectedData.splice(i,1);
-				}
-			}
-			if(channels != undefined)
-			{
-			  channels=channels.split(",");
-			for(var i=0 ; i< channels.length ; i++)
-			{
-			  if(channels[i] == channelId)
-			  {
-				channels.splice(i, 1);
-			  }
-			}
-			 channels=channels.join(",");
+		function deselectChannel(channelId) {
+		    var rmChannelIcon = channelId.replaceAll(' ', '').toLowerCase();
+		    var iconElement = document.getElementById("channelIcon_" + rmChannelIcon);
+		    if (iconElement) {
+		        iconElement.style.display = 'none';
 		    }
-
-			selectedChannelPopups();
+		    
+		    var rmChanneId = "channelsName_" + rmChannelIcon;
+		    var checkboxElement = document.getElementById(rmChanneId);
+		    if (checkboxElement) {
+		        checkboxElement.checked = false;
+		    }
+		    
+		    for (var i = 0; i < selectedData.length; i++) {
+		        if (selectedData[i] == channelId) {
+		            selectedData.splice(i, 1);
+		            break;
+		        }
+		    }
+		    
+		    if (channels !== undefined) {
+		        channels = channels.split(",");
+		        for (var i = 0; i < channels.length; i++) {
+		            if (channels[i] == channelId) {
+		                channels.splice(i, 1);
+		                break;
+		            }
+		        }
+		        channels = channels.join(",");
+		    }
+		    
+		    selectedChannelPopups();
 		}
 
             function preSelectedChannelsList() {
@@ -1082,7 +1139,7 @@ input[type="number"]{
                           <option value="ge">Greater Than Equals</option>
                         </select>
                         <input type="text" placeholder="From"
-                               class="form-control positiveNumber"
+                               class="form-control positiveNumber search-border-radius"
                                id="PeriodFeeFromInput"
                                pattern="[0-9]*(\.[0-9]+)?"
                                oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
@@ -1099,7 +1156,7 @@ input[type="number"]{
                           <option value="le">Less Than Equals</option>
                         </select>
                         <input type="text" placeholder="To"
-                               class="form-control positiveNumber"
+                               class="form-control positiveNumber search-border-radius"
                                id="PeriodFeeToInput"
                                pattern="[0-9]*(\.[0-9]+)?"
                                oninput="this.value = this.value.replace(/[^0-9.]/g, '')">

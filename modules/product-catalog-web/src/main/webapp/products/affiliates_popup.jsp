@@ -68,9 +68,9 @@ function addNoSelect(formId, data)
 			return '<input type="checkbox" name="deleteItem"  value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	
 		}
 	</fnrender>	
-	
+
 </alepo-datatable:datatable>
 <div class="actions alepo-card-footer mr-0 pr-0">
-	<button type="button" id="cancel-button" name="popup-close" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/></button
-	<alepo-core:button id="select-button" class="search-button"  style="float:right;" languageKey="Select"   onclick="selectAffiliates()" />
+	<button type="button" id="cancel-button" name="popup-close" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/></button>
+	<alepo-core:button id="select-button" class="search-button float-right" iconClass="fa-solid fa-plus btn-icon" languageKey="Select" onClick="selectAffiliates();"/>
 </div>

@@ -203,23 +203,33 @@ function validateTheDates()
 		console.log("validating The Discount policy Dates");
 		var availableFromDate=$("#startDate").val();
 		var availableToDate=$("#endDate").val();
-		if(availableFromDate!=null && availableFromDate!= '' && availableToDate!=null && availableToDate!=''){
+		var currentDate= new Date();
+        currentDate.setHours(0, 0, 0, 0);
+		if(availableFromDate!=null && availableFromDate!= '')
+		{
 			var fromDate = new Date(availableFromDate);
-			var toDate = new Date(availableToDate);
-			var currentDate= new Date();
-			if (toDate < fromDate) {
-                alert("The 'Available Until' date cannot be earlier than the 'Available From' date,Please adjust the dates.");
-                return false;
-			}
-			if(toDate < currentDate)
-			{
-			 alert("The 'Available Until' date cannot be in the past. Please select today’s date or a future date");
-			 return false;
-			}
 			if(fromDate < currentDate)
 			{
-			 alert("The 'Available From' date cannot be in the past. Please select today’s date or a future date");
-			 return false;
+				alert("The 'Available From' date cannot be in the past. Please select today’s date or a future date");
+				return false;
+			}
+        }
+		if(availableToDate!=null && availableToDate!= '')
+		{
+			var toDate = new Date(availableToDate);
+			if(toDate < currentDate)
+			{
+				alert("The 'Available Until' date cannot be in the past. Please select today’s date or a future date");
+				return false;
+			}
+        }
+		if(availableFromDate!=null && availableFromDate!= '' && availableToDate!=null && availableToDate!='')
+		{
+			var fromDate = new Date(availableFromDate);
+			var toDate = new Date(availableToDate);
+			if (toDate < fromDate) {
+                alert("The 'Available Until' date cannot be earlier than the 'Available From' date, Please adjust the dates.");
+                return false;
 			}
         }
         return true;
