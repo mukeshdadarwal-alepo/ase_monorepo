@@ -89,6 +89,7 @@
 	deleteVisible="true"
 	deleteCMD="deleteRoleLimit"
 	deleteKeyColumnIndex="1"
+	aaSorting="[[ 2, 'asc' ]]"
 	pushVariables="<%=pushVariables%>"
 	showUpdateLink="true" addUpdateWithPopup="true">
 	<fnrender columnIndex="4">

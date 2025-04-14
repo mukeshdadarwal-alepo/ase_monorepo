@@ -75,7 +75,7 @@
 				}
 			}
 			if(Array.isArray(filledPositionArray) && filledPositionArray.length === 0) {
-				$('#alepo-operationLimit-fm').before('<span class="response portlet-msg-error"> ' 
+				$('#alepo-operationLimit-fm').after('<span class="response portlet-msg-error"> ' 
 					+ '<b>Misconfiguration for operation limit.</b>' 
 					+ '<br>Value 0 is not allowed.' 
 					+ '<br>Enter limit value greater than 0 to set operation limit for Day/Week/Month/Year./>' 
@@ -112,7 +112,7 @@
 				{
 					var configProp1 = property[filledPositionArray[jIndex]];
 					var configProp2 = property[filledPositionArray[jIndex + 1]];
-					$('#alepo-operationLimit-fm').before('<span class="response portlet-msg-error"> ' 
+					$('#alepo-operationLimit-fm').after('<span class="response portlet-msg-error"> ' 
 							+ '<b>Misconfiguration for operation limit.</b>' 
 							+ '<br>Wrong limit configuration between ' + configProp1 + ' & ' + configProp2 + '</span>');
 					$('.response').fadeOut(fadeOutValue);
