@@ -9,6 +9,7 @@
 		<column name="tabName" type="String" db-name="tabName" />
 		<column name="portletId" type="String" db-name="portletId" />
 		<column name="cmd" type="String" db-name="cmd" />
+		<column name="active" type="boolean" db-name="active" />
 	</entity>
 	<entity name="CustomerViewHistoryTab" table="customerviewhistorytabs"
 		local-service="true" cache-enabled="true">
