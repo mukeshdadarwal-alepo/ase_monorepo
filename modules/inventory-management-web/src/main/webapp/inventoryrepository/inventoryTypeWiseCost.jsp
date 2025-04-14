@@ -4,7 +4,7 @@
 			<div class="row px-4">
 				<div class="taglib-search-iterator" width="30%">
 					<alepo-core:div class="col-md-12 px-0 pb-2">
-					    <fieldset>
+					    <fieldset class="mr-4">
 						    <legend><label><alepo-core:message key="INVENTORY_PRICE_FOR_AFFILIATE" /></label></legend>
 						<alepo-core:div id="stocktransferpolicyTable" class="display stocktransferpolicyTable">
 					
@@ -19,7 +19,7 @@
 										<alepo-core:message key="COST_FOR_AFFILIATE" />
 									</alepo-core:div>
 									<alepo-core:div class="col-md-2 pb-2" >
-										<alepo-core:message key="DISCOUNT TYPE" />
+										<alepo-core:message key="DISCOUNT_TYPE" />
 									</alepo-core:div>
 									<alepo-core:div class="col-md-2 pb-2" >
 										<alepo-core:message key="DISCOUNT" />

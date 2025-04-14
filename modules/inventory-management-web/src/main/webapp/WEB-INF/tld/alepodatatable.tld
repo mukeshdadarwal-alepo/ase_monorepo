@@ -152,6 +152,11 @@
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>
 		<attribute>
+			<name>afterCallBackFunction</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+		<attribute>
 			<name>pushVariables</name>
 			<required>false</required>
 			<rtexprvalue>true</rtexprvalue>

@@ -58,7 +58,7 @@ function renderStatus(inveRepoQuranTime,releasedOn,status)
 	table.inventoryrepositoryhistory.PERFORMEDBYType,
 	table.inventoryrepositoryhistory.quarantineperiod,
 	table.inventoryrepositoryhistory.ReleaseDate"
-	searchColumns=""
+searchColumns=""
 	queryId="INVENTORYREPO_HISTORY.LIST"
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="INVENTORYREPO_HISTORY"
