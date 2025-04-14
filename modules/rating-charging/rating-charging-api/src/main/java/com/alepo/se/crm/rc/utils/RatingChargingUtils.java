@@ -86,13 +86,33 @@ public final class RatingChargingUtils
         try
         {
             String query = "select RATINGTOKENS from serviceoptions where ratingtokens != ''";
-            for (Object token : CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null))
+            List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
+            for (Object ratingTokens : items)
             {
-                String tokenStr = String.valueOf(token);
-                // If the token contains the validateString, throw exception 
-                if (tokenStr.contains(validateString))
-                {
-                    _log.debug(validateString + " found in token: " + tokenStr);
+                String tokenStr = String.valueOf(ratingTokens);
+                boolean isMatch = false;
+                // Handle JSON format
+                if (tokenStr.trim().startsWith("{")) {
+                    // Look for exact match with "Name":"validateString" followed by a delimiter
+                    isMatch = tokenStr.matches(".*\"Name\":\"" + validateString + "\".*");
+                }
+                // Handle key=value format
+                else {
+                    String[] dataArray = tokenStr.split(",");
+                    for (String data : dataArray)
+                    {
+                        if (data.contains("=")) {
+                            String[] dataString = data.split("=");
+                            if (dataString.length == 2 && (validateString.equals(dataString[0]) || validateString.equals(dataString[1])))
+                            {
+                                isMatch = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (isMatch) {
+                    _log.debug(validateString + " is associated with RatingToken--" + tokenStr);
                     throw new AlepoRollBackException(RatingErrorKeys.KEY_SERVICEOPTIONS_DEPENDENT);
                 }
             }
