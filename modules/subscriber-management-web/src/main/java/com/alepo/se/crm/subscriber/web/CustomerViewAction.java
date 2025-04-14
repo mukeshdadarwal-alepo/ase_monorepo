@@ -27,12 +27,13 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.util.Base64;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
-import com.liferay.portal.struts.model.ActionForward;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -72,7 +73,7 @@ public class CustomerViewAction extends GenericPortlet
      */
     private static boolean isViewEnabled = GetterUtil
             .getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
-
+    private final static String CUSTOMER_360_JSP_PATH = "/360customerview/customer_view.jsp";
 
     /**
      * Processes a specific action request for a given entity and constructs a response.
@@ -240,19 +241,25 @@ public class CustomerViewAction extends GenericPortlet
     {
         SimpleDateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
         String cmd = renderRequest.getParameter("CMD");
+        String mvcPath = renderRequest.getParameter("mvcPath");
         if (cmd == null)
         {
             cmd = "view";
         }
         // setting user index as recId in session object for recently viewed 360 customer
         PortletSession session = renderRequest.getPortletSession();
-        String recId = (String) renderRequest.getParameter("recId");
+        String recId = renderRequest.getParameter("recId");
+        String userId = renderRequest.getParameter("userId");
+        if (cmd.equals("view") && mvcPath.equalsIgnoreCase(CUSTOMER_360_JSP_PATH))
+        {
+            recId = decodeParameter(recId, "recId");
+            userId = decodeParameter(userId, "userId");
+        }
         if (recId == null)
         {
             try
             {
-                String subscriberID = (String) renderRequest.getParameter("userId");
-                Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberID);
+                Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(userId);
                 recId = String.valueOf(subscriber.getSubscriberIndex());
             }
             catch (NoSuchSubscriberException | SystemException e)
@@ -290,7 +297,6 @@ public class CustomerViewAction extends GenericPortlet
             logger.debug("cmd: view, userIndex: " + userIndex);
             if (StringUtils.isEmpty(userIndex))
             {
-                String userId = renderRequest.getParameter("userId");
                 customerPojo = new CustomerViewPojo(userId);
             }
             else
@@ -305,7 +311,6 @@ public class CustomerViewAction extends GenericPortlet
             logger.debug("cmd: view, userIndex: " + userIndex);
             if (StringUtils.isEmpty(userIndex))
             {
-                String userId = renderRequest.getParameter("userId");
                 customerPojo = new CustomerViewPojo(userId);
             }
             else
@@ -431,5 +436,22 @@ public class CustomerViewAction extends GenericPortlet
             logger.error(e);
         }
         return actionResponseClass;
+    }
+
+
+    private String decodeParameter(String encodedValue, String paramName)
+    {
+        try
+        {
+            if (encodedValue != null)
+            {
+                return new String(Base64.decode(encodedValue), StandardCharsets.UTF_8);
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error decoding parameter " + paramName, e);
+        }
+        return StringPool.BLANK;
     }
 }

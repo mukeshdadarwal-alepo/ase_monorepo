@@ -24,4 +24,8 @@ $(document).ready(function() {
 		return flag;
 	}, "Amount cannot exceed the actual deposit fee.");
 });
+
+function base64EncodeUTF8(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+}
 </script>

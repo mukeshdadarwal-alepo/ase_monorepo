@@ -5,7 +5,6 @@
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
 <%@page import="com.alepo.se.crm.inventory.model.InventoryType"%>
 <%@page import="com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil"%>
-<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 
 <%! Log logger=LogFactoryUtil.getLog("com.alepo.serviceslist_jsp"); %>
 <%
@@ -17,11 +16,8 @@
 	int serviceOptionIndex=ParamUtil.getInteger(request, "serviceOptionIndex");
 	String serviceOptionElementName=ParamUtil.getString(request, "serviceOptionElementName","");
 	long subscriberIndex=ParamUtil.getLong(request, "subscriberIndex",0);
-    boolean enableLocalInventory = GetterUtil.getBoolean(
-            SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory"));
 	//Get Service 
 	Services service=ServicesLocalServiceUtil.getServices((long)serviceIndex);
-	ServiceOptions serviceOption=ServiceOptionsLocalServiceUtil.getServiceOptions((long)serviceOptionIndex);
 	//
 	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/inventory-repository");
 	PortletURL inventoryListURL = PortletURLFactoryUtil.create(request, "inventoryrepository_WAR_inventorymanagement", layout1.getPlid(), PortletRequest.RENDER_PHASE);
@@ -72,13 +68,13 @@
 		function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex,serviceOptionElementName)
 		{
 			var affName = $("[name=<portlet:namespace/>affiliateIndex] option:selected" ).text();
-			var url = '<%=inventoryListURL%>' + 
+			var url = '<%=inventoryListURL%>' +
 						'&inventoryTypeIndex=' + inventoryTypeIndex +
-						'&parameter=' + parameter + 
-						'&serviceOptionIndex=' + serviceOptionIndex + 
-						'&counter=' + appendCounterId+ 
+						'&parameter=' + parameter +
+						'&serviceOptionIndex=' + serviceOptionIndex +
+						'&counter=' + appendCounterId+
 						'&serviceOptionElementName='+serviceOptionElementName;
-			
+
 			if(affName != "") {
 				modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName ,'900','540');
 			} else {
@@ -97,11 +93,25 @@
 			var popupWindowTitle='CUG List';
 			modalPopup(popupWindowTitle,url, '700','600');
 		}
-		function showChannels(packageName,appendCounterId,serviceOptionIndex){
-			var channelNames = jQuery('#outputDataId'+appendCounterId).val();
-			var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel='+ channelNames+'&serviceOptionIndex='+serviceOptionIndex;
-			var popupWindowTitle='Select Channel';
-			modalPopup(popupWindowTitle,url, '790','600');
+		
+		function showChannels(packageName, appendCounterId, serviceOptionIndex) {
+		    var channelNames = jQuery('#outputDataId' + appendCounterId).val() || "";
+		    var encodedPackageName = encodeURIComponent(packageName);
+		    var encodedChannelNames = encodeURIComponent(channelNames);
+		    var encodedCounter = encodeURIComponent(appendCounterId);
+		    var encodedServiceOptionIndex = encodeURIComponent(serviceOptionIndex);
+		    
+		    // Store the current channel value as a data attribute on the element
+		    jQuery('#outputDataId' + appendCounterId).attr('data-previous-selection', channelNames);
+		    
+		    var url = '<%=channelListURL.toString()%>' + 
+		              '&packageName=' + encodedPackageName + 
+		              '&counter=' + encodedCounter + 
+		              '&previousChannel=' + encodedChannelNames + 
+		              '&serviceOptionIndex=' + encodedServiceOptionIndex;
+		              
+		    console.log("Opening channel selector with previously selected: " + channelNames);
+		    modalPopup('Select Channel', url, '790', '600');
 		}
 
         function openExternalPopup(eleID){
@@ -130,15 +140,6 @@
         <%
         for(ServiceParameters serviceParameter : allParametersList){
             String parameterName = serviceParameter.getParameterName();
-            boolean shouldDisplay = false;
-            // Check conditions:
-            // 1. If parameter is not ICCID, show it
-            // 2. If parameter is ICCID and enableLocalInventory is true, show it
-            if(!"ICCID".equals(parameterName) ||
-                    ("ICCID".equals(parameterName) && enableLocalInventory)) {
-                shouldDisplay = true;
-            }
-            if(shouldDisplay){
             int valueInputControl = serviceParameter.getValueInputControl();
             int displayType = serviceParameter.getDisplayType();
             String validation = serviceParameter.getValidation();
@@ -256,7 +257,7 @@
                                 class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
                         <button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
                                 onClick="renderURLInv('<%=bundledInventoryParameter %>', '<%=serviceOptionIndex %>', '<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>', '<%=serviceParameter.getInventoryTypeIndex() %>','<%=serviceOptionElementName%>')"
-                                class="search-icon-button"><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
+                                class="search-icon-button" <%=displayType==3?"disabled":"" %>><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
                     </div>
                 <% } else { %>
                     <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
@@ -293,7 +294,7 @@
                 %>
                     <div class="search-input-container width80">
                         <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
-                                maxlength="50" value="<%=stiValue%>"
+                                value="<%=stiValue%>"
                                 name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
                                 id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
                                 class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
@@ -310,6 +311,22 @@
 
 
             </div>
-        <% }} %>
+        <% } %>
     </div>
 </div>
+<style>
+    .search-input-container input {
+        padding-right: 40px !important; /* Create space for the icon */
+        width: 100% !important;
+    }
+    .search-input-container .search-icon-button {
+        position: absolute !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        background: none !important;
+        border: none !important;
+        padding: 8px !important;
+        cursor: pointer !important;
+        min-width: 36px !important; /* Ensure minimum clickable area */
+    }
+</style>

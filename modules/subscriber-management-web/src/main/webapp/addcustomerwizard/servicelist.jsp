@@ -132,13 +132,8 @@
     renderServices.setWindowState(LiferayWindowState.POP_UP);
     Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]", "admin.conf");
     DecimalFormat decimalFormat = new DecimalFormat("0.00");
-    String fromChangeProduct = request.getParameter("fromChangeProduct");
-    if(fromChangeProduct == null )
-    {
-        fromChangeProduct = "false";
-    } else {
-        fromChangeProduct = "true";
-    }
+    
+    boolean fromChangeProduct = Boolean.parseBoolean(request.getParameter("fromChangeProduct"));
 
     int showOtherServicesCount=0;
     Map<String, Object> responseMap = new HashMap<String, Object>();
@@ -159,6 +154,10 @@
     context.setValue("product", productName);
     context.setValue("subscriptionType", subscriptionType);
     context.setValue("subscriberId", subscriberId);
+    if(fromChangeProduct)
+    {
+        context.setValue("filterSimTypeServices", "true");
+    }
     if(StringUtils.isNotEmpty(contractIndex))
     {
         context.setValue("contractIndex", contractIndex);
@@ -190,13 +189,13 @@
     cugListURL.setWindowState(LiferayWindowState.POP_UP);
     cugListURL.setParameter("mvcPath","/cug/cug_form.jsp");
     cugListURL.setParameter("showAddButton","false");
-
-    String pChannelName = "services_WAR_productcatalogweb";
-    long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalogweb");
-    PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
-    channelListURL.setWindowState(LiferayWindowState.POP_UP);
-    channelListURL.setParameter("mvcPath", "/serviceparameters/selectchannellist_popup.jsp");
-    channelListURL.setParameter("CMD","selectchannellist");
+   
+    String pChannelName = "services_WAR_productcatalog";
+	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pChannelName);
+	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
+	channelListURL.setWindowState(LiferayWindowState.POP_UP);
+	channelListURL.setParameter("mvcPath","/serviceparameters/selectchannellist_popup.jsp");
+	channelListURL.setParameter("CMD","selectchannellist");
 
     PortletURL packageListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
     packageListURL.setWindowState(LiferayWindowState.POP_UP);
@@ -204,6 +203,11 @@
     packageListURL.setParameter("CMD","channellist");
 
 %>
+
+<style type="text/css">
+	@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";
+	@import "<%=ctxPath%>/css/css_wizard/wizard_custom.css";
+</style>
 
 <script type="text/javascript">
     function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex)
@@ -348,19 +352,31 @@
         modalPopup(popupWindowTitle,url);
     }
 
-    function openPackageLISTPopup(packageName,eleID,serviceOptionIndex)
-    {
-        var channelNames = jQuery('#outputDataId'+eleID).val();
-        var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + eleID+'&previousChannel='+ channelNames+'&serviceOptionIndex='+serviceOptionIndex;
-        var popupWindowTitle='Package List';
-        modalPopup(popupWindowTitle,url);
+    function openPackageLISTPopup(packageName, eleID, serviceOptionIndex) {
+        var channelNames = jQuery('#outputDataId' + eleID).val() || "";
+        var encodedPackageName = encodeURIComponent(packageName);
+        var encodedChannelNames = encodeURIComponent(channelNames);
+        var encodedCounter = encodeURIComponent(eleID);
+        var encodedServiceOptionIndex = encodeURIComponent(serviceOptionIndex);
+        
+        // Store the current channel value as a data attribute on the element
+        jQuery('#outputDataId' + eleID).attr('data-previous-selection', channelNames);
+        
+        var url = '<%=channelListURL.toString()%>' + 
+                  '&packageName=' + encodedPackageName + 
+                  '&counter=' + encodedCounter + 
+                  '&previousChannel=' + encodedChannelNames + 
+                  '&serviceOptionIndex=' + encodedServiceOptionIndex;
+                  
+        console.log("Opening package selector with previously selected: " + channelNames);
+        modalPopup('Package List', url, '790', '600');
     }
 
     function viewDetailsChannelListPopUp(packageName)
     {
         var url='<%=packageListURL.toString()%>&packageName='+packageName;
         var popupWindowTitle='Item List';
-        modalPopup(popupWindowTitle,url);
+        modalPopup(popupWindowTitle,url,'790','600');
     }
 
     function setService(serviceIndex)
@@ -386,7 +402,7 @@
 </script>
 <div id="service-renderer" class="portal-add-content alpservicetablewrapper">
     <liferay-ui:panel-container id="panel-manage-container">
-        <% 	if (delegateResponse.getStatusCode() == 0) { %>
+        <% 	if (delegateResponse.getStatusCode() == 0 && rowMap.length > 0) { %>
         <table width='100%' class='taglib-search-iterator'>
             <tr class='header'>
                 <th width="5%"></th>
@@ -435,8 +451,7 @@
                 <td width="15%"></td>
                 <td width="15%" style="text-align: right;"><%=GetterUtil.get(objMap.get("serviceToken"), "") %> </td>
             </tr>
-            <%	boolean bChangeProduct = Boolean.parseBoolean(fromChangeProduct);
-                boolean aServiceOptionIsAlreadySelected = false;
+            <%  boolean aServiceOptionIsAlreadySelected = false;
                 for (int paramIndex = 0; paramIndex < rowMap.length; paramIndex++)
                 {
 
@@ -479,7 +494,7 @@
                         //logger.info("8 (paramIndex==(rowMap.length-1)): "+(paramIndex==(rowMap.length-1)));
                         //logger.info("9 aServiceOptionIsAlreadySelected: "+aServiceOptionIsAlreadySelected);
                         //logger.info("10 ====================================================aServiceOptionIsAlreadySelected: "+aServiceOptionIsAlreadySelected);
-                        if(bChangeProduct && (paramIndex==(rowMap.length-1)) && !aServiceOptionIsAlreadySelected)
+                        if(fromChangeProduct && (paramIndex==(rowMap.length-1)) && !aServiceOptionIsAlreadySelected)
                         {
                             //logger.info("11  making it explicitly selected as service is compulsary and no serviceOption was purchased");
                             check = true;
@@ -491,7 +506,7 @@
                            onclick="javascript:displayTemplate('<%=serviceIndex%>','<%=serviceOptionIndex%>');setService('<%=serviceIndex%>');"
                            value="<%=serviceOptionIndex%>-<%=serviceIndex%>" optionval='<%=serviceName+"-"+paramMap.get("serviceOptionName") %>'/>
                     <%	} else { %>
-                    <input type="radio"  <%=Boolean.parseBoolean(fromChangeProduct)?getSelectedAttribute(check,isServiceOptionAlreadyPurchased):""  %>
+                    <input type="radio"  <%=fromChangeProduct?getSelectedAttribute(check,isServiceOptionAlreadyPurchased):""  %>
                            name="serviceOptionIndex<%=serviceIndex%>"
                            onclick="javascript:displayTemplate('<%=serviceIndex%>','<%=serviceOptionIndex%>');setService('<%=serviceIndex%>');"
                            value="<%=serviceOptionIndex%>-<%=serviceIndex%>" optionval='<%=serviceName+"-"+paramMap.get("serviceOptionName") %>'/>
@@ -564,7 +579,9 @@
                             <td><%=temp[0] %></td>
                             <td><%=temp[1] %>
                                 <%if(!isContainsAlacarteTag && serviceParametersMap.containsKey(temp[0]) && StringUtils.isNotBlank(serviceParametersMap.get(temp[0]))){ %>
-                                <input type="button" class="button" value="Show" onclick="viewDetailsChannelListPopUp('<%=serviceParametersMap.get(temp[0])%>');">
+									<button type="button" class="search-icon-button" onclick="viewDetailsChannelListPopUp('<%=serviceParametersMap.get(temp[0])%>');">
+		                                <i class="fa-solid fa-list-ul gray-icon"></i>
+		                            </button>
                                 <%}%>
                             </td>
                         </tr>
@@ -573,7 +590,7 @@
                 </td>
             </tr>
             <%	}	%>
-            <tr <%=(Boolean.parseBoolean(fromChangeProduct) && paramMap.containsKey("alreadyPurchasedParameters"))? "style='display:none'" : "" %>>
+            <tr <%=(fromChangeProduct && paramMap.containsKey("alreadyPurchasedParameters"))? "style='display:none'" : "" %>>
                 <td></td>
                 <td>
                     <table width='100%' colspan='3' style="display: none;" class="template<%=serviceIndex%>" id="table<%=serviceOptionIndex%>">
@@ -754,17 +771,23 @@
                                 :
                             </td>
                             <td width="50%">
-                                <input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
+                                <input size="25" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
                             </td>
                             <td>
+                            <div class="search-input-container">
                                 <input type="hidden" id="externalProcessor" value="<%=externalProcessor%>"/>
                                 <% if(isContainsAlacarteTag){%>
-                                <input class="search-button" type="button" id="inventoryid<%=serviceOptionIndex%>" onclick="openPackageLISTPopup('<%=packageName%>','<%=appendCounterId %>','<%=serviceOptionIndex%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'/>
+                                <button type="button" class="search-icon-button" id="inventoryid<%=serviceOptionIndex%>" onclick="openPackageLISTPopup('<%=packageName%>','<%=appendCounterId %>','<%=serviceOptionIndex%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+                                	<i class="fa-solid fa-magnifying-glass gray-icon"></i>
+                                </button>
                                 <% }
                                 else
                                 {%>
-                                <input type="button" class="button" value="Show" onclick="viewDetailsChannelListPopUp('<%=packageName%>');">
+                                	<button type="button" class="search-icon-button" onclick="viewDetailsChannelListPopUp('<%=packageName%>');">
+		                                <i class="fa-solid fa-list-ul gray-icon"></i>
+		                        	</button>
                                 <%}%>
+                             </div>   
                             </td>
                         </tr>
                         <%	}
@@ -947,6 +970,7 @@
                         <font color="#545454">*<%=setupFeeInstalmentPeriod%> installments of <%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><%=decimalFormat.format(setupFeeInEachInstalmet)%> each will be charged</font>
                         <% 	}	%>
                         <tr>
+                         <td colspan="2">
                             <% 	if(isShowable("SetupFeeWaiverAmount") && feeAmount > 0) { %>
 
 
@@ -958,19 +982,16 @@
                             </td>
                             <%		}
                             } else { %>
-                            <td valign="top">
                                 <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=paramMap.get("serviceOptionName")%>_SetupFeeWaiverAmount_<%=feeName%>"
-                                       name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width110 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                       name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width105 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
                                         <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
                                        readonly="readonly"
                                         <% } %>/>
                                 <input type="hidden" class="actualSetupAmount" value="<%=feeAmount%>">
                                 <input type="hidden" name="setupFeeWaiverAmount" value="<%=feeAmount%>">
-                            </td>
-                            <%		}
-
-
-                            }%>
+                            <%		}%>
+							</td>
+                           <% }%>
                         </tr>
                         <%}}%>
                     </table>
@@ -998,6 +1019,7 @@
                             </td>
                         </tr>
                         <tr>
+                         <td colspan="2">
                             <% 	if(isShowable("DepositWaiverAmount") && feeAmount > 0) { %>
                             <% 	if(isServicePurchased) {
                                 if(StringUtils.isNotEmpty(alreadyPurchasedDepositWaiver) && alreadyPurchasedDepositWaiver!=null) {
@@ -1007,17 +1029,16 @@
                             </td>
                             <%		}
                             } else { %>
-                            <td valign="top">
                                 <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>"
-                                       name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width110 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                       name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width105 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
                                         <% if (getReadonly("DepositWaiverAmount") != "") { %>
                                        readonly="readonly"
                                         <% } %>/>
                                 <input type="hidden" class="actualDepositAmount" value="<%=feeAmount%>">
                                 <input type="hidden" name="depositWaiverAmount" value="<%=feeAmount%>">
+                            <%		}%>
                             </td>
-                            <%		}
-                            } %>
+                           <% } %>
                         </tr>
                         <%}}%>
                     </table>
@@ -1097,7 +1118,7 @@
                 %>
                 <tr >
                     <td width="5%">
-                        <input type='radio' name="serviceOptionIndex<%=serviceIndex%>" <%= Boolean.parseBoolean(fromChangeProduct) ? getSelectedAttribute(check,isServiceOptionAlreadyPurchased):"" %>
+                        <input type='radio' name="serviceOptionIndex<%=serviceIndex%>" <%= fromChangeProduct ? getSelectedAttribute(check,isServiceOptionAlreadyPurchased):"" %>
                                value="<%=serviceOptionIndex%>-<%=serviceIndex%>"
                                onclick="javascript:displayTemplate('<%=serviceIndex%>','<%=serviceOptionIndex%>');setService('<%=serviceIndex%>');"
                                class="serviceOptionIndex<%=serviceIndex%>" id="ser" readonly="readonly" optionval='<%=serviceName+"-"+paramMap.get("serviceOptionName") %>'/>
@@ -1173,7 +1194,9 @@
                                 <td><%=temp[0] %></td>
                                 <td><%=temp[1] %>
                                     <%if(!isContainsAlacarteTag && serviceParametersMap.containsKey(temp[0]) && StringUtils.isNotBlank(serviceParametersMap.get(temp[0]))){ %>
-                                    <input type="button" class="button" value="Show" onclick="viewDetailsChannelListPopUp('<%=serviceParametersMap.get(temp[0])%>');">
+                                   		<button type="button" class="search-icon-button" onclick="viewDetailsChannelListPopUp('<%=serviceParametersMap.get(temp[0])%>');">
+		                                	<i class="fa-solid fa-list-ul gray-icon"></i>
+		                            	</button>
                                     <%}%>
                                 </td>
                             </tr>
@@ -1182,7 +1205,7 @@
                     </td>
                 </tr>
                 <% 	} %>
-                <tr <%=(Boolean.parseBoolean(fromChangeProduct) && paramMap.containsKey("alreadyPurchasedParameters"))? "style='display:none'" : "" %>>
+                <tr <%=(fromChangeProduct && paramMap.containsKey("alreadyPurchasedParameters"))? "style='display:none'" : "" %>>
                     <td></td>
                     <td>
                         <table width='100%' style="display: none;" colspan='3' class="template<%=serviceIndex%>" id="table<%=serviceOptionIndex%>">
@@ -1318,7 +1341,7 @@
                                     :
                                 </td>
                                 <td width="50%">
-                                    <input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
+                                    <input size="25" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
                                 </td>
                                 <td>
                                     <input type="hidden" id="externalProcessor" value="<%=externalProcessor%>"/>
@@ -1347,17 +1370,21 @@
                                     :
                                 </td>
                                 <td width="50%">
-                                    <input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
+                                    <input size="25"  id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
                                 </td>
                                 <td>
+                                <div class="search-input-container">
                                     <input type="hidden" id="externalProcessor" value="<%=externalProcessor%>"/>
                                     <%	if(isContainsAlacarteTag){ %>
-                                    <input class="search-button" type="button" id="inventoryid<%=serviceOptionIndex%>" onclick="openPackageLISTPopup('<%=packageName%>','<%=appendCounterId %>','<%=serviceOptionIndex%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'/>
+                                    <button type="button" class="search-icon-button" id="inventoryid<%=serviceOptionIndex%>" onclick="openPackageLISTPopup('<%=packageName%>','<%=appendCounterId %>','<%=serviceOptionIndex%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+		                                <i class="fa-solid fa-magnifying-glass gray-icon"></i>
+		                            </button>
                                     <%}else { %>
-                                    <input type="button" class="button" value="Show" onclick="viewDetailsChannelListPopUp('<%=packageName%>');">
-
+									<button type="button" class="search-icon-button" onclick="viewDetailsChannelListPopUp('<%=packageName%>');">
+		                                <i class="fa-solid fa-list-ul gray-icon"></i>
+		                       		 </button>
                                     <%} %>
-
+								</div>
                                 </td>
                             </tr>
                             <%		}
@@ -1517,10 +1544,10 @@
                             <font color="#545454">*<%=setupFeeInstalmentPeriod%> installments of <%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><%=decimalFormat.format(setupFeeInEachInstalmet)%> each will be charged</font>
                             <% 	}	%>
                             <tr>
+                             <td colspan="2">
                                 <% 	if(isShowable("SetupFeeWaiverAmount") && feeAmount > 0) { %>
 
 
-                                <td></td>
                                 <% 	if(isServicePurchased) {
                                     if(StringUtils.isNotEmpty(alreadyPurchasedSetupWaiver) &&  alreadyPurchasedSetupWaiver!=null) {
                                 %>
@@ -1529,19 +1556,16 @@
                                 </td>
                                 <%		}
                                 } else { %>
-                                <td valign="top">
                                     <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=paramMap.get("serviceOptionName")%>_SetupFeeWaiverAmount_<%=feeName%>"
-                                           name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width110 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                           name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width105 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
                                             <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
                                            readonly="readonly"
                                             <% } %>/>
                                     <input type="hidden" class="actualSetupAmount" value="<%=feeAmount%>">
                                     <input type="hidden" name="setupFeeWaiverAmount" value="<%=feeAmount%>">
-                                </td>
-                                <%		}
-
-
-                                }%>
+                                <%		} %>
+								</td>
+                                <%}%>
                             </tr>
                             <%}}%>
                         </table>
@@ -1568,8 +1592,8 @@
                                 </td>
                             </tr>
                             <tr>
+                             <td colspan="2">
                                 <% 	if(isShowable("DepositWaiverAmount") && feeAmount > 0) { %>
-                                <td></td>
                                 <% 	if(isServicePurchased) {
                                     if(StringUtils.isNotEmpty(alreadyPurchasedDepositWaiver) && alreadyPurchasedDepositWaiver!=null) {
                                 %>
@@ -1578,17 +1602,16 @@
                                 </td>
                                 <%		}
                                 } else { %>
-                                <td valign="top">
                                     <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>"
-                                           name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width110 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                           name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width105 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
                                             <% if (getReadonly("DepositWaiverAmount") != "") { %>
                                            readonly="readonly"
                                             <% } %>/>
                                     <input type="hidden" class="actualDepositAmount" value="<%=feeAmount%>">
                                     <input type="hidden" name="depositWaiverAmount" value="<%=feeAmount%>">
+                                <%		}%>
                                 </td>
-                                <%		}
-                                } %>
+                                <%} %>
                             </tr>
                             <%}}%>
                         </table>
@@ -1617,11 +1640,9 @@
         <% 	}
 	else
             { %>
-        <table width='100%' class='taglib-search-iterator'>
-            <tr>
-                <td>No Services available for this product</td>
-            </tr>
-        </table>
+        <div class="note-message">
+			No Services available for this product
+		</div>
         <% 	} %>
     </liferay-ui:panel-container>
 </div>
@@ -1656,12 +1677,25 @@
         // $(".stepContainer").height($(".stepContainer").find("div:not(:hidden)").height());
     });
 </script>
-
-
 <style>
-    .width110{
-        width: 110px !important;
-    }
-
+.width105{
+	width : 105 !important;
+}
+.search-input-container input {
+    padding-right: 40px !important; /* Create space for the icon */
+    width: 100% !important;
+}
+.search-input-container .search-icon-button {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background: white !important;
+    border: none !important;
+    padding: 8px !important;
+    cursor: pointer !important;
+    min-width: 36px !important; /* Ensure minimum clickable area */
+}
+.moon .search-input-container .search-icon-button{
+	background: var(--alepo-dark700) !important;
+}
 </style>
-

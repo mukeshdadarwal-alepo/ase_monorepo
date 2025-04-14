@@ -9,6 +9,12 @@
 		border:#999 1px solid; 
 	}
 	
+	.moon #ServiceViewer table tr.header{
+		font-weight:bold;
+		background:#272833 !important;
+		border:#999 1px solid; 
+	}
+	
 	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
 		padding:6px;
 	}
@@ -53,6 +59,10 @@ width:80px;
 
 .hight22px{
 height:22px;
+}
+
+.width110{
+width: 110px !important;
 }
 
 .PENDING{

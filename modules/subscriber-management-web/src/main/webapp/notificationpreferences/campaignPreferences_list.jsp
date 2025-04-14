@@ -130,7 +130,7 @@ function UpdateMauticNotificationPreferences()
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=fetchPreferencesURL.toString() %>"
 	languageKeyPrefix="UserNotificationPreferences"
-	addVisible="false"  deleteVisible="false" >
+	addVisible="false"  deleteVisible="false" aaSorting="[]">
 	<fnrender columnIndex="0">
 		if(row['checkbox'] === true) 
 		{													

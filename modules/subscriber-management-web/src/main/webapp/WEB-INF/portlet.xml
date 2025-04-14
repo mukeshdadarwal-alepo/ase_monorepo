@@ -1013,6 +1013,47 @@
             <role-name>user</role-name>
         </security-role-ref>
     </portlet>
+
+    <portlet>
+        <portlet-name>portrequest</portlet-name>
+        <display-name>portrequest</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/portrequest/portrequest_list.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Port-In Requests</title>
+            <short-title>Port-In Requests</short-title>
+            <keywords>Port-In Requests</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+
     <portlet>
 		<portlet-name>tableauportlet</portlet-name>
 		<display-name>tableauportlet</display-name>

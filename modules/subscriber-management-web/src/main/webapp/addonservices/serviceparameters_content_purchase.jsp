@@ -50,13 +50,21 @@
 										    regexClass=" RegularExpression";
 										    expression="expression='"+regex+"'";										    
 										}
-										%>								
+										%>
 									<tr style="display:<%=displayType.equals("4")?"none":"" %>">
 										<td width="25%">
 										<label style="vertical-align:middle; text-align:center;"> <%=parameterName%>  </label>
 										 <input type="hidden"  name="<portlet:namespace/>serviceParameterName" value="<%=parameterName%>"> </td>
 										<td width="50%" style="white-space: normal;">
-										<%		
+										<%
+											if(displayType.equals("4")) {
+										%>
+											<input type="hidden"
+												   name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>"
+												   value="<%=stiValue%>"
+												   optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+											<%
+											}
 										//logger.info("valueInputControl is======="+valueInputControl);
 										if(valueInputControl.equals("1") && keyValueMap.get("isIdentifierForAddon").equalsIgnoreCase("true")){										
 											%>
@@ -78,7 +86,7 @@
 										<select id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" style="width: 240px;" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
 													<option value="">None</option>
 													
-													
+
 													<%
 													if( keyValueMap.get("dropdownValuesOfControl") !=null){ 
 														String[] paramValues = keyValueMap.get("dropdownValuesOfControl").split(",");
@@ -207,7 +215,6 @@
 													<div class="search-input-container">
                                                         <input type="<%=keyValueMap.get("validation").contains("mask") ? "password" : "text"%>"
                                                                <%=displayType.equals("3") ? "readonly" : ""%>
-                                                               maxlength="<%=keyValueMap.get("maxLength")%>"
                                                                id="outputDataId<%=counter%>"
                                                                name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>"
                                                                value="<%=stiValue%>"
@@ -239,6 +246,20 @@
 .custom-icon
 {
  margin-right:38rem !important;
+}
+.search-input-container input {
+ padding-right: 40px !important; /* Create space for the icon */
+ width: 100% !important;
+}
+.search-input-container .search-icon-button {
+ position: absolute !important;
+ top: 50% !important;
+ transform: translateY(-50%) !important;
+ background: none !important;
+ border: none !important;
+ padding: 8px !important;
+ cursor: pointer !important;
+ min-width: 36px !important; /* Ensure minimum clickable area */
 }
 </style>
 

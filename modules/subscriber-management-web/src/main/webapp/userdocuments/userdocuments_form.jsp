@@ -80,14 +80,12 @@
 				$(".allfiles").show();
 			}	
 	});
-	$("#alepo-userdocuments-fm").submit(function(event) {
-		event.preventDefault(); 
-		resetDocument();
-    });	
+
  }); 
  
  function onSuccessExecute(data){
-	 	oTableUserDocuments.draw(true);
+        resetDocument();
+	 	parent.oTableUserDocuments.draw(true);
 		$('.save-button').hide();
  }
   
@@ -95,7 +93,10 @@
 	        $('#documentType').val('');
 	        $('#user_document').val('');
 	        $('#uploadDocument').val('');
+	        const fileNameDisplay = document.getElementById('fileName');
+	        fileNameDisplay.textContent = 'No file chosen';
 	        $('#description').val('');
+			document.querySelector('.save-button').disabled = true;
  }
  
  function populateDocument(field){
@@ -139,6 +140,23 @@
 	    }
 	  });
 	});
+
+document.addEventListener('DOMContentLoaded', function() {
+  const uploadInput = document.getElementById('uploadDocument');
+  const saveButton = document.querySelector('.save-button');
+  
+  uploadInput.addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    const fileNameDisplay = document.getElementById('fileName');
+    if (file) {
+      fileNameDisplay.textContent = file.name;
+      saveButton.disabled = false;  // Enable save button when file is selected
+    } else {
+      fileNameDisplay.textContent = 'No file chosen';
+      saveButton.disabled = true;   // Disable save button when no file
+    }
+  });
+});
 </script>
     <form id="alepo-userdocuments-fm" class="crudform" name="_<%= pName %>_fm" action="<%= actionURL %>" method="POST">
 		<div class='alepo-card-body'>
@@ -276,7 +294,7 @@
 			</div>
 		</div>
 		<div class='actions alepo-card-footer mx-2'>
-			<button class="save-button" type="submit">
+			<button class="save-button" type="submit" disabled>
 				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE" />
 			</button>	
 			<button class="reset-button" type="reset" onclick="removeFile()">

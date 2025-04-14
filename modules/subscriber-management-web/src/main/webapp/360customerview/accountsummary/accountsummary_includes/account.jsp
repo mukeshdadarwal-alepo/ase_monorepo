@@ -162,7 +162,9 @@
             userURL.setParameter("mvc_Path", "/360customerview/view.jsp");
             userURL.setParameter("CMD", "view");
             %>
-            var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=userpName%>' + '_recId=' + userIndex + '&userId=' + userId ;
+            var encodedUserIndex = base64EncodeUTF8(userIndex);
+			var encodedUserId = base64EncodeUTF8(userId);
+            var url = '<%=pURL%>'+ '&userIndex=' +  encodedUserIndex + '&_' + '<%=userpName%>' + '_recId=' + encodedUserIndex + '&userId=' + encodedUserId ;
             window.location=url;
     }
 
@@ -660,7 +662,7 @@
 				</alepo-core:div>
 
 				<c:if test="${cusPojo.subscriberDetail.mbrUserIndex gt 0}">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block1_paymentResponsible">
+					<alepo-core:div class="row nowrap pb-2 mb-1" id="block1_paymentResponsible" dependson="paymentResponsible" >
 						<div class="col-lg-6 col-md-6 col-xs-6 ">
 							<label class="pull-text-right"><liferay-ui:message key="PAYMENT_RESPONSIBLE"/></label>
 						</div>
@@ -689,7 +691,7 @@
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
                             <label class="pull-text-right"><liferay-ui:message key="ENABLE_SELF_CARE_ACCESS" /></label>
                         </div>
-                        <div class="col-lg-6 col-md-6 col-xs-6  <portlet:namespace/>enableSelfCare">
+                        <div class="col-lg-6 col-md-6 col-xs-6  <portlet:namespace/>enableSelfCare" >
                             <c:choose>
                                 <c:when test="${cusPojo.subscriber.enableSelfCare}">
                                     <liferay-ui:message key="Enabled"/>
@@ -788,12 +790,14 @@
                                     </c:otherwise>
                                     </c:choose>
                                 </div>
+                                <% if(isShowable("updateAffiliate")){ %>
                                 <alepo-core:div dependson="updateAffiliate" class="col" >
                                     <a href="javascript: void(0);"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>',
                                     '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 400, 310);">
                                     <i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                                     </a>
                                 </alepo-core:div>
+                                <%} %>
                             </div>
                         </div>
                     </div>
@@ -860,7 +864,7 @@
                         <div class="col-lg-6 col-md-6 col-xs-6  addDataPass" dependson="addDataPass_edit">
                                 <c:choose>
                                     <c:when test="${_currentState ne 'FINALIZED'}">
-                                        <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 500, 440);" >
+                                        <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 420, 420);" >
                                         <i id="block1_edit_addDataPass" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                                         </a>
                                     </c:when>

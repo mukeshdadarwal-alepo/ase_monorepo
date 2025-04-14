@@ -115,11 +115,12 @@
                     <alepo-core:div class="col-md-6 pb-2">
                         <alepo-core:div class="row">
                             <label>
-                               <label>&nbsp;<alepo-core:message key="SALUTATION" dependson="firstName"/></label>
+                               <alepo-core:message key="SALUTATION" dependson="salutation"/>
                             </label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
                             <alepo-core:select name="salutation">
+                                        <option value=""><liferay-ui:message key="NONE"/></option>
                                 <% 	for (String option : salutationOptions.keySet()) {	%>
                                         <option value="<%=option%>"><%=salutationOptions.get(option)%></option>
                                 <%	} %>
@@ -129,10 +130,10 @@
                     <alepo-core:div class="col-md-6 pb-2">
                         <alepo-core:div class="row">
                             <label>
-                                <alepo-core:message key="FIRST_NAME" /></label>
+                                <alepo-core:message key="FIRST_NAME" dependson="firstName"/></label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
-                            <alepo-core:input  placeholder="First Name *" name="firstName"  maxchars="384" />
+                            <alepo-core:input  placeholder="First Name" name="firstName"  maxchars="384" />
                         </alepo-core:div>
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 pb-2">

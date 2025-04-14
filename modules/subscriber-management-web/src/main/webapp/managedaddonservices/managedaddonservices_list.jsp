@@ -4,6 +4,11 @@
 <%@page import="com.alepo.se.crm.subscriber.enums.*" %>
 <%@ page import="com.alepo.se.crm.subscriber.activity.processor.utils.SubscriberConfigEOPUtil" %>
 <%@ page import="java.util.Set" %>
+<%@ page import="com.alepo.se.crm.inventory.model.InventoryRepository" %>
+<%@ page import="com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil" %>
+<%@ page import="com.alepo.se.crm.inventory.enums.InventoryState" %>
+<%@ page import="com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil" %>
+<%@ page import="com.alepo.se.crm.inventory.model.InventoryType" %>
 
 <%
 	Log logger=LogFactoryUtil.getLog("managedaddonservices_list_jsp");
@@ -118,6 +123,7 @@
 	viewQRDetails.setParameter("CMD","viewqrdetails");
 	viewQRDetails.setParameter("subscriberIndex",userIndex);
 	viewQRDetails.setParameter("recId",userIndex);
+	viewQRDetails.setParameter("serviceTransactionIndex","SERVICE_TRANSACTION_INDEX");
 	
 		
 	SubscriberState currentState = users.getState();
@@ -133,6 +139,10 @@
 	addSubscriptionsURLwizard.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 
 	actionURL2.setParameter("mvcPath", "/360customerview/view.jsp");
+	
+	PortletURL getEsimProfileStatusUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	getEsimProfileStatusUrl.setParameter("CMD", "getEsimProfileStatus");
 %>
 
 <script type="text/javascript">
@@ -349,19 +359,35 @@
 				 var rowOut='';
 				if(data.statusCode==0 && data.additional){
 					var obj=data.additional;
-					var keys=Object.keys(data.additional);
+					const isEsimService = Object.keys(obj).some(key => key === 'ESIM' && obj[key] === 'TRUE');
+					delete obj.ESIM;
+					var keys=Object.keys(obj);
 					
-					if(aData['providesTokens']==='ESIM')
+					if(isEsimService)
 					{
 						rowOut += '<tr>';
-						rowOut += '<td width="10%" ><label><liferay-ui:message key="esim_activation" /></td><td><a class="viewQRClass" onclick="viewQRCode()"><liferay-ui:message key="esim_view_detail" /></a></td>';
+						rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="esim_activation" /></label></div></td><td><a class="viewQRClass" onclick="viewQRCode(' +serviceTransactionIndex+ ')"><liferay-ui:message key="esim_view_detail" /></a></td>';
 						rowOut += '</tr>';
 					}
 					for(var index=0;index<keys.length;index++){
-						 	rowOut += '<tr>';			
-						 	rowOut += '<td width="10%" ><label><liferay-ui:message key="'+keys[index]+'" /></label></td><td >' + obj[keys[index]] + '</td>';
-						 	rowOut += '</tr>';
-					 }
+						rowOut += '<tr>';			
+						rowOut += '<td width="15%"><div class="pt-1"><label><liferay-ui:message key="'+keys[index]+'" /></label></div></td><td >' + obj[keys[index]] + '</td>';
+						rowOut += '</tr>';
+					}
+					if (isEsimService) {
+						const getEsimProfileStatusUrl = '<%=getEsimProfileStatusUrl%>';
+						const requestData = {
+								"iccid":obj.ICCID
+						};
+						processAjaxPostRequest(getEsimProfileStatusUrl, requestData, function(error, response){
+							if(response.statusCode==0 && response.additional){
+								const esimProfileStatus = response.additional.esimProfileStatus;
+								rowOut += '<tr>';
+								rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></label></div></td><td >'+esimProfileStatus+'</td>';
+								rowOut += '</tr>';
+							}
+						}, true)
+					}
 				}
 				else
 				{
@@ -380,9 +406,10 @@
 		return sOut;
 	}
 
-	function viewQRCode(){
+	function viewQRCode(serviceTransactionIndex){
 		var url = '<%=viewQRDetails%>';
-		modalPopup('eSim Activation Details',url,"450","430");
+		url=url.replace("SERVICE_TRANSACTION_INDEX", serviceTransactionIndex);
+		modalPopup('<liferay-ui:message key="ESIM_ACTIVATION_LINK"/>',url,"450","430");
 		return true;
 	}
 </script>
@@ -444,12 +471,19 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	showUpdateLink="false">
 	<actionHTML> 
-		<alepo-core:button class="btn btn-primary" dependson="purchaseService" languageKey="PURCHASE_SERVICE" onclick="return goToAddSubscriptionsURLwizard();"></alepo-core:button>
+	<%if(isShowable("purchaseService")){ %>
+		<button type='button' name="purchaseService" dependson="purchaseService" class="btn btn-primary" onclick="return goToAddSubscriptionsURLwizard();">	
+			<i class="fa-solid fa-cart-shopping btn-icon" style="float: none !important;"></i><liferay-ui:message key="PURCHASE_SERVICE" />
+		</button>
+	<%} %>
 		<%if(StringUtils.isNotEmpty(identifierIndex)){ %>
-			<button type='button' name='cancelSubscription' class="cancel-button" onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL_SUBSCRIPTION" />
+			<button type='button' name='cancelSubscription' class="cancel-button" onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');">
+			    <i class="fa-solid fa-xmark btn-outline-icon" style="float: none !important;"></i><liferay-ui:message key="CANCEL_SUBSCRIPTION" />
 			</button>
-			<button type='button' name='updateSubscription' class="update-button" onclick="return updateSubscriptions('<%=identifierIndex %>','<%=subscriptionType%>')"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE_SUBSCRIPTION" />
-			</button>		
+			
+			<button type='button' name='updateSubscription' class="update-button" onclick="return updateSubscriptions('<%=identifierIndex %>','<%=subscriptionType%>')">
+			    <i class="fa-solid fa-floppy-disk btn-icon" style="float: none !important;"></i><liferay-ui:message key="UPDATE_SUBSCRIPTION" />
+			</button>	
 		 <%} %>																
 	  </actionHTML>
 	  

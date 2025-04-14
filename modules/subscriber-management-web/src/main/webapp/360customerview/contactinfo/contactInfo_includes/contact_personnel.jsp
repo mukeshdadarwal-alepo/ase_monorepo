@@ -188,6 +188,7 @@ function dobValidate()
                 <alepo-core:div class="col-md-3">
                     <alepo-core:div class="row" dependson="firstName">
                         <select name="<portlet:namespace/>salutation">
+                            <option value=""><liferay-ui:message key=""/></option>
                             <%
                                 for (String option : SalutationOptions.keySet())
                                     {
@@ -332,7 +333,7 @@ function dobValidate()
 	<br/>
 	<br/>
 	<div class="actions alepo-card-footer mx-2">
-		<%if(currentState != SubscriberState.FINALIZED){%>
+		<%if(currentState != SubscriberState.FINALIZED && isShowable("updatePersonalDetails")){%>
 			<alepo-core:button class="update-button" id="update-button" languageKey="UPDATE" onclick="return dobValidate();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="updatePersonalDetails"/>
 		<%}%>
 		<input type="hidden" name="<portlet:namespace/>operationComment" id="operationComment1" />

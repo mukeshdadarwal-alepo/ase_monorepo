@@ -1,20 +1,6 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
-
-
-
+<%@page import="com.liferay.portal.kernel.util.Base64" %>
+<%@page import="java.nio.charset.StandardCharsets" %>
 
 <%
 String plidValName = "customerview_WAR_subscribermanagement";
@@ -90,21 +76,23 @@ table.display thead th {
 					for(String userStr:usersMap.keySet())
 					{
 						try { 
-							Subscriber subscriebr = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userStr));
-							SubscriberDetail subscriebrDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userStr));
+							Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userStr));
+							SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userStr));
+							
+							String encodedRecId = Base64.encode(String.valueOf(subscriber.getSubscriberIndex()).getBytes(StandardCharsets.UTF_8));
+							String encodedUserId = Base64.encode(subscriber.getSubscriberId().getBytes(StandardCharsets.UTF_8));
 							
 							PortletURL pURL = PortletURLFactoryUtil.create(request, plidValName, plidVal, PortletRequest.RENDER_PHASE); 
 							pURL.setWindowState(LiferayWindowState.NORMAL);
 							pURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 							pURL.setParameter("CMD", "view");
-							pURL.setParameter("recId", String.valueOf(subscriebr.getSubscriberIndex()));  
-							String url = pURL.toString() + "&userId=" + 
-									subscriebr.getSubscriberId() + "&userIndex=" + 
-											subscriebr.getSubscriberIndex() + "&currentTime=" + System.currentTimeMillis();
+							pURL.setParameter("recId", encodedRecId);  
+							String url = pURL.toString() + "&userId=" + encodedUserId + "&userIndex=" + encodedRecId + "&currentTime=" + 
+								System.currentTimeMillis();
 						%>
 						<tr class="<%= index % 2 == 0 ? "even" : "odd" %>">
-							<td><a href="<%=url.toString() %> "><%=subscriebr.getSubscriberId()%></a></td>
-							<td><%=subscriebrDetail.getFirstName() + " " + subscriebrDetail.getLastName()%></td>
+							<td><a href="<%=url.toString() %> "><%=subscriber.getSubscriberId()%></a></td>
+							<td><%=subscriberDetail.getFirstName() + " " + subscriberDetail.getLastName()%></td>
 							<td><%=usersMap.get(userStr) %></td>
 						</tr>
 						<%
