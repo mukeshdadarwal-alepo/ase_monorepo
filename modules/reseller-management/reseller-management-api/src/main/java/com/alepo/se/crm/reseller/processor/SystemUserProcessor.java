@@ -281,6 +281,10 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     private DelegateResponse addSystemUser(DelegateContext ctx) throws AlepoCustomException, PortalException
     {
         DelegateResponse response = new DelegateResponse();
+        String roleNames = SystemUserHelper.getString(ctx.getKeyparamMap(), "rolename");
+        if (hasPOSRole(roleNames)) {
+            validatePOSRoleAffiliateId(ctx.getOperationCode(), ctx.getKeyparamMap());
+        }
         Affiliates affiliate = getAffiliate(ctx.getOperationCode(), ctx.getKeyparamMap());
         ctx.setValue("affiliateIndex", affiliate.getAffiliateIndex());
         ctx.setValue("email", SystemUserHelper.getString(ctx.getKeyparamMap(), "emailAddress"));
@@ -292,6 +296,29 @@ public class SystemUserProcessor extends RequestProcessorAbstract
         return response;
     }
 
+    private boolean hasPOSRole(String roleNames) {
+        if (roleNames == null) {
+            return false;
+        }
+
+        for (String role : roleNames.split(",")) {
+            String trimmedRole = role.trim();
+            if (trimmedRole.equals("POS Admin") || trimmedRole.equals("POS Agent")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void validatePOSRoleAffiliateId(String operationCode, Map<String, Object> keyparamMap)
+            throws AlepoCustomException {
+        if (!keyparamMap.containsKey("affiliateId") ||
+                StringUtils.isBlank((String) keyparamMap.get("affiliateId"))) {
+            throw new AlepoCustomException(operationCode,
+                    ResellerErrorCode.KEY_MANDATORY_PARAMETER_MISSING,
+                    "affiliateId");
+        }
+    }
 
     /**
      * Retrieves an affiliate based on the operation code and additional parameters. This
