@@ -10,6 +10,7 @@
 		<column name="tabName" type="String" db-name="tabName" />
 		<column name="portletId" type="String" db-name="portletId" />
 		<column name="cmd" type="String" db-name="cmd" />
+		<column name="active" type="boolean" db-name="active" />
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
