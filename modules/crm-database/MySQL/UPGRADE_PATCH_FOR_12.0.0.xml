@@ -2115,7 +2115,6 @@
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP+ download order API</comment>
 		<sql>
 			<![CDATA[			
-				INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE, DATEFORMAT) VALUES (13,'SMDP Server','SMDP Server','SMDP Server API configuration',13,'http://172.16.110.84:5000/gsma/rsp2/es2plus','admin@alepo.com','admin',7,0,1,0,'yyyyMMdd HH:mm:ss');
 				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('releaseProfileApiURL','/releaseProfile','text',1,'esim','set path of SMDP server release order API url','',0,'0');
 				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('profileInfoApiURL','/getProfileInfo','text',1,'esim','set path of SMDP server getProfileInfo API url','',0,'0');
 				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('downloadOrderApiURL','/downloadOrder','text',1,'esim','set path of SMDP server download order API url','',0,'0');
@@ -2127,7 +2126,6 @@
 		<rollback>
 			<sql><![CDATA[
 				delete from systemconfigurations where CONFIGGROUP='esim';
-				delete from provisioningtargets where PROVISIONINGTARGETNAME = 'SMDP Server';	
 			]]>
 			</sql>
 		</rollback>
@@ -2709,45 +2707,680 @@
             </sql>
         </rollback>
     </changeSet>
-	<changeSet author='shubham.mahajan' id='21Nov2024_12:20:00_tag'>
-		<tagDatabase tag='12.3.3_21Nov2024_12:20:00' />
+    <changeSet author='shubham.mahajan' id='21Nov2024_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_21Nov2024_12:20:00' />
     </changeSet>
-   <changeSet author="jitendra.jaware" id="03Dec2024_12:20:00">
-        <comment>Adding multi-tenant support</comment>
-        <sqlFile path="multi-tenant-alter-stmt.sql" 
-                 encoding="UTF-8"
-                 splitStatements="true"
-                 stripComments="true"
-                 endDelimiter=";"
-                 relativeToChangelogFile="true"/>
+    <changeSet author='shubham.mahajan' id='09Dec2024_10:10:00'>
+        <comment>SER-12356 : Added condition to check if eSIM profile status of inventory is in Available State for inventory allocation</comment>
+        <sql>
+            <![CDATA[
+                UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE dateOfUse is null AND inventoryRepository.status=0 AND inventoryRepository.esimStatus=0 AND (userIndex is null OR userIndex=0) AND (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION.LIST';
+                
+                UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE (((userIndex is null OR userIndex=0) AND inventoryRepository.status=0 AND inventoryRepository.esimStatus=0) OR ( userIndex = @userIndex@ and inventoryRepository.availableCapacity>0 and inventoryRepository.status in (0,1))) AND  (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION_SERVICES.LIST';
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE dateOfUse is null AND inventoryRepository.status=0 AND (userIndex is null OR userIndex=0) AND (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION.LIST';
+                    
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE (((userIndex is null OR userIndex=0) AND inventoryRepository.status=0) OR ( userIndex = @userIndex@ and inventoryRepository.availableCapacity>0 and inventoryRepository.status in (0,1))) AND  (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION_SERVICES.LIST';
+                ]]>
+            </sql>
+        </rollback>
     </changeSet>
-    <changeSet author='jitendra.jaware' id='03Dec2024_12:20:00_tag'>
-        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    <changeSet author='shubham.mahajan' id='09Dec2024_10:10:00_tag'>
+        <tagDatabase tag='12.3.3_09Dec2024_10:10:00' />
     </changeSet>
-	<changeSet author="mukesh.dadarwal" id="23Dec2024_20:20:00">
-        <comment>Adding multi-tenant support SQL-Queries</comment>
-        <sqlFile path="multi-tenant-update-stmt-sqlquery.sql" 
-                 encoding="UTF-8"
-                 splitStatements="true"
-                 stripComments="true"
-                 endDelimiter=";"
-                 relativeToChangelogFile="true"/>
+    <changeSet author='shubham.mahajan' id='09Dec2024_20:10:00'>
+        <comment>SER-12356 : Removed this configuration as it is handled in config group 'esim'</comment>
+        <sql>
+            <![CDATA[
+            	DELETE FROM systemconfigurations WHERE (CONFIGKEY = 'downloadOrder') and (CONFIGGROUP = 'eSim Configurations');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('downloadOrder', '/gsma/rsp2/es2plus/downloadOrder', 'text', '1', 'eSim Configurations', 'Network Url Path for the download Order API', '', '0', '0');
+                ]]>
+            </sql>
+        </rollback>
     </changeSet>
-    <changeSet author='mukesh.dadarwal' id='23Dec2024_20:20:00_tag'>
-        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    <changeSet author='shubham.mahajan' id='09Dec2024_20:10:00_tag'>
+        <tagDatabase tag='12.3.3_09Dec2024_20:10:00' />
     </changeSet>
-	
-	<changeSet author="mukesh.dadarwal" id="26Dec2024_20:20:00">
-        <comment>Adding multi-tenant changes</comment>
-        <sqlFile path="multi-tenant-changes.sql" 
-                 encoding="UTF-8"
-                 splitStatements="true"
-                 stripComments="true"
-                 endDelimiter=";"
-                 relativeToChangelogFile="true"/>
+    <changeSet author='rimjhim.agarwal' id='10Dec2024_13:03:00'>
+        <comment>SER-12290 :CRM 12.3.2 | getTroubletTicketList API is not returning trouble tickets which are created for customers as assigned to a specific affiliate</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.assignedaffiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+				  UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.affiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+			    ]]>
+            </sql>
+        </rollback>
     </changeSet>
-    <changeSet author='mukesh.dadarwal' id='26Dec2024_20:20:00_tag'>
-        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    <changeSet author='rimjhim.agarwal' id='10Dec2024_13:03:00_tag'>
+        <tagDatabase tag='12.3.3_10Dec2024_13:03:00' />
     </changeSet>
-	
+    <changeSet author='rimjhim.agarwal' id='15Dec2024_13:03:00'>
+        <comment>SER-12289:As an operator, I want the CRM to create the necessary database tables for number porting management So that the system can store and manage all porting-related data efficiently</comment>
+        <sql>
+            <![CDATA[
+              CREATE TABLE portRequests (PortRequestID BIGINT(20) PRIMARY KEY AUTO_INCREMENT NOT NULL,TransactionID VARCHAR(50) UNIQUE NOT NULL,PortDirection ENUM('IN', 'OUT'),PortStatus INT(11) NOT NULL,RequestedPortDate DATETIME,LastModifiedDate DATETIME,NumberToPort VARCHAR(50) UNIQUE NOT NULL,CustomerFirstname VARCHAR(512),CustomerLastname VARCHAR(512),SubscriberId varchar(256),CurrentProviderID VARCHAR(50),CurrentProviderName VARCHAR(512),AccountNumber VARCHAR(50),Email VARCHAR(512),ContactNumber VARCHAR(50),ValidationPIN VARCHAR(512),AddressLine1 VARCHAR(512),AddressLine2 VARCHAR(512),City VARCHAR(180),State VARCHAR(180),PostalCode VARCHAR(50),Country VARCHAR(50),DeviceID VARCHAR(50),CancelDependencies VARCHAR(512),PreferredWindow VARCHAR(512),DealerName VARCHAR(512),DealerContact VARCHAR(512),DealerContactNo VARCHAR(50),RejectionReason VARCHAR(512), CustomField1 VARCHAR(512),CustomField2 VARCHAR(512),CustomField3 VARCHAR(512),CustomField4 VARCHAR(512),CustomField5 VARCHAR(512),CustomNumfield1 DOUBLE(11,4),CustomNumfield2 DOUBLE(11,4),CustomNumfield3 DOUBLE(11,4),CustomNumfield4 DOUBLE(11,4),CustomNumfield5 DOUBLE(11,4),CustomDateField1 DATETIME,CustomDateField2 DATETIME,CustomDateField3 DATETIME,CustomDateField4 DATETIME,CustomDateField5 DATETIME,KEY SUBSCRIBER_ID_IDX (SubscriberId),KEY REQUESTED_PORT_DATE_IDX (RequestedPortDate),KEY PORT_STATUS_IDX (PortStatus));
+              INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('addPortRequest', 'Adding Port Request', 'portRequestId, transactionId, portDirection, portStatus, requestedPortDate, lastModifiedDate, numberToPort, customerFirstname, customerLastname,subscriberId, currentProviderId, currentProviderName, accountNumber,email, contactNumber, validationPin, addressLine1, addressLine2, city, state, postalCode, country, deviceId, cancelDependencies, preferredWindow, dealerName, dealerContact, dealerContactNo, rejectionReason, customField1, customField2, customField3, customField4, customField5, customNumfield1, customNumfield2, customNumfield3, customNumfield4, customNumfield5, customDateField1, customDateField2, customDateField3, customDateField4, customDateField5', 'com.alepo.se.crm.subscriber.model.PortRequestsModel', '0', '0', '1', '0');
+              INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('updatePortRequest', 'Updating Port request', 'portStatus,rejectionReason', 'com.alepo.se.crm.subscriber.model.PortRequestsModel', '0', '0', '1', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+				    DROP TABLE IF EXISTS portRequests;
+				    DELETE FROM operationsevent WHERE COMMANDNAME = 'addPortRequest';
+				    DELETE FROM operationsevent WHERE COMMANDNAME = 'updatePortRequest';
+			    ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='15Dec2024_13:03:00_tag'>
+        <tagDatabase tag='12.3.3_15Dec2024_13:03:00' />
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='17Dec2024_15:03:00'>
+        <comment>SER-12297:As an operator, I want CRM to expose a get API that will retrieve port request details So that the porting request details can be retrieved by the external systems</comment>
+        <sql>
+            <![CDATA[
+              INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PortRequestsQuery', 'SELECT [SELECT_CLAUSE] FROM portRequests where 1=1 [WHERE_CLAUSE]', 'ALL', 'Fetches portRequest details');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                  DELETE FROM sqlquery WHERE queryid = 'PortRequestsQuery';
+			    ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='17Dec2024_15:03:00_tag'>
+        <tagDatabase tag='12.3.3_17Dec2024_15:03:00' />
+    </changeSet>
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00'>
+	    <comment>SER-12279:Add Tiered tariff is giving duplicate error.</comment>
+	    <sql endDelimiter="GO" stripComments="true">
+	        <![CDATA[
+	            GO
+				CREATE TRIGGER BEFORE_INSERT_TIEREDTARIFFPOLICY BEFORE INSERT ON tieredtariffpolicy
+				FOR EACH ROW
+				BEGIN
+					IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+						SET NEW.RATINGGROUPIDENTIFIER = NULL;
+					END IF;
+					IF NEW.SERVICEIDENTIFIER = 0 THEN
+						SET NEW.SERVICEIDENTIFIER = NULL;
+					END IF;
+				END
+	            GO
+				CREATE TRIGGER BEFORE_UPDATE_TIEREDTARIFFPOLICY BEFORE UPDATE ON tieredtariffpolicy
+				FOR EACH ROW
+				BEGIN
+					IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+						SET NEW.RATINGGROUPIDENTIFIER = NULL;
+					END IF;
+					IF NEW.SERVICEIDENTIFIER = 0 THEN
+						SET NEW.SERVICEIDENTIFIER = NULL;
+					END IF;
+				END
+	            GO
+	        ]]>
+	    </sql>
+	    <rollback>
+	        <sql>
+	            <![CDATA[
+	                DROP TRIGGER IF EXISTS BEFORE_INSERT_TIEREDTARIFFPOLICY;
+	                DROP TRIGGER IF EXISTS BEFORE_UPDATE_TIEREDTARIFFPOLICY;
+	            ]]>
+	        </sql>
+	    </rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00_tag'>
+	    <tagDatabase tag='12.3.3_18Dec2024_12:55:00' />
+	</changeSet>
+	<changeSet author='ratnesh.sachan' id='18December2024_15:45:30'>
+        <comment>SER-12051:Selfcare App Security fixes</comment>
+        <sql>
+            <![CDATA[
+				update systemconfigurations set configvalue='{"addSubscriber":"ADD","deleteSubscriber":"DELETE","updateAccountType":"UPDATE","updateSubscriberDetailAdditionalInformation":"UPDATE","getUserHierarchy":"GETHIERARCHY","loadChildSubscribers":"LOADCHILD","LinkSubscriber":"UPDATE","DeLinkSubscriber":"UPDATE"}' where configkey='CustomerHierarchySupportedOps';
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('LinkSubscriber', 'Link subscriber with child subscriber', 'mbrUserIndex,isMbr,PAYMENTRESPONSIBLE', 'com.alepo.se.crm.subscriber.model.SubscriberDetail', '0', '0', '1', '0');
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('DeLinkSubscriber', 'De Link child subscriber', '', '', '0', '0', '1', '0');
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('UpdateSelfcareStatus', 'update subscribers selfare access status', '', '', '0', '0', '1', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update systemconfigurations set configvalue='{"addSubscriber":"ADD","deleteSubscriber":"DELETE","updateAccountType":"UPDATE","updateSubscriberDetailAdditionalInformation":"UPDATE","getUserHierarchy":"GETHIERARCHY","loadChildSubscribers":"LOADCHILD"}' where configkey='CustomerHierarchySupportedOps';
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'LinkSubscriber';
+				    DELETE FROM operationsevent WHERE COMMANDNAME = 'DeLinkSubscriber';
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'UpdateSelfcareStatus';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='18December2024_15:45:30_tag'>
+        <tagDatabase tag='12.3.3_18December2024_15:45:30' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='19Dec2024_15:36:00'>
+        <comment>SER-12346 : Added operation event for new operation replaceSim</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, FIELDPERMISSIONKEY, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('replaceSim', 'Replace Sim', 'com.alepo.se.crm.subscriber.model.Subscriber', '0', '0', '', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	DELETE FROM operationsevent WHERE COMMANDNAME = 'replaceSim';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19Dec2024_15:36:00_tag'>
+        <tagDatabase tag='12.3.3_19Dec2024_15:36:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='23Dec2024_14:30:00'>
+        <comment>SER-12436 : Added new columns in inventoryrepositoryhistory to maintain eSIM profile status change</comment>
+        <sql>
+            <![CDATA[
+            	ALTER TABLE inventoryrepositoryhistory ADD COLUMN oldEsimStatus INT(2) NULL AFTER newStatus, ADD COLUMN newEsimStatus INT(2) NULL AFTER oldEsimStatus;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	ALTER TABLE inventoryrepositoryhistory DROP COLUMN newEsimStatus, DROP COLUMN oldEsimStatus;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='23Dec2024_14:30:00_tag'>
+        <tagDatabase tag='12.3.3_23Dec2024_14:30:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='27December2024_14:45:00'>
+        <comment>SER-12496 : As a CSR agent, I shall be able to view the port-in requests in the system</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PORTREQUESTS.LIST', 'Select SELECT_CLAUSE From portrequests where WHERE_CLAUSE', 'ALL', 'List down the port in requests');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM sqlquery WHERE QUERYID = 'PORTREQUESTS.LIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='27December2024_14:45:00_tag'>
+        <tagDatabase tag='12.3.3_27December2024_14:45:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='31December2024_15:45:00'>
+       <comment>CRMUP-12059 : Document upload feature not working from Selfcare</comment>
+       <sql>
+           <![CDATA[
+   			   INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('allowedFileContentLength', '51200', 'text', 2, 'UserDocuments', 'This configuration is used to define the allowed maximum file size to upload as a subscriber document. If the value is 51200 it does not check for file size.', '', 0, 'Authorized System User,SI');
+               INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('allowedFileExtensions', 'txt,png,jpg,jpeg,doc,docx,xls', 'text', 2, 'UserDocuments', 'This configuration is used to define comma separated list of file extensions supported for subscriber''s documents in the Alepo system.', '', 0, 'Authorized System User,SI');
+               INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('allowedImageExtensions', 'jpg,jpeg', 'text', 2, 'UserDocuments', 'This configuration is used to define the allowed image extensions to upload the subscriber document.', '', 0, 'Authorized System User,SI');
+   		]]>
+       </sql>
+       <rollback>
+           <sql>
+               <![CDATA[
+   				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowedFileContentLength' AND CONFIGGROUP = 'UserDocuments' AND SUBSYSTEMINDEX = 2;
+                DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowedFileExtensions' AND CONFIGGROUP = 'UserDocuments' AND SUBSYSTEMINDEX = 2;
+                DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowedImageExtensions' AND CONFIGGROUP = 'UserDocuments' AND SUBSYSTEMINDEX = 2;
+   			]]>
+           </sql>
+       </rollback>
+   </changeSet>
+   <changeSet author='ruhi.sharma' id='31December2024_15:45:00_tag'>
+       <tagDatabase tag='12.3.3_31December2024_15:45:00' />
+   </changeSet>
+   <changeSet author='ruhi.sharma' id='03January2025_10:45:30'>
+        <comment>SER-12459: As an operator I want CRM to expose an API that will give the inventory and Inventory parameter mapping so that it is easier for the external system like selfcare to identify the inventory parameters associated with the inventory</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('InventoryTypeParameter', 'SELECT [SELECT_CLAUSE] FROM inventorytype where 1=1 [WHERE_CLAUSE]', 'ALL', 'List all parameters with inventory type');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM sqlquery WHERE QUERYID = 'InventoryTypeParameter';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='03January2025_10:45:30_tag'>
+        <tagDatabase tag='12.3.3_03January2025_10:45:30' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00'>
+        <comment>SER-12614 : Setting default value as 0 to column esimStatus in table inventoryrepository</comment>
+        <sql>
+            <![CDATA[
+            	ALTER TABLE inventoryrepository CHANGE COLUMN esimStatus esimStatus INT(11) NULL DEFAULT 0 ;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	ALTER TABLE inventoryrepository CHANGE COLUMN esimStatus esimStatus INT(11) NULL DEFAULT NULL ;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00_tag'>
+        <tagDatabase tag='12.3.3_23Jan2025_16:50:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00'>
+        <comment>SER-12504 : Setting column 'PROVISIONINGTARGETINDEX' to auto increment in table provisioningtargets</comment>
+        <sql>
+            <![CDATA[
+            	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL AUTO_INCREMENT;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:05:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:10:00'>
+        <comment>SER-10737 : Added new Provisioning Target for SM-DP+ server to activate eSIM</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('SMDP Server', 'SMDP Server', 'SMDP Server API configuration', '11', '${smdp.endpoint}/gsma/rsp2/es2plus', '${smdp.username}', '${smdp.password}', '7', '0', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'SMDP Server';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:10:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:10:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:20:00'>
+        <comment>SER-12504 : Added new Provisioning Target for Port-In Agent to which Port-In request details would be sent</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('PortInAgent', 'PortInAgent', 'Port-In Agent', '12', '${portInAgent.endpoint}', '${portInAgent.username}', '${portInAgent.password}', '7', '0', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'PortInAgent';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:20:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='05February2024_14:45:30'>
+        <comment>SER-12560: The currency formatter separator in CRM needs to be set to a comma.</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, CONFIGGROUP, SUBSYSTEMINDEX, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('UICurrencyFormat', '##,##,##0.00', 'Constants', '1','Configuration for setting comma seperated values as per international currency format',0,'0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM systemconfigurations WHERE CONFIGKEY = 'UICurrencyFormat' AND CONFIGGROUP = 'Constants' AND SUBSYSTEMINDEX = '1';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='05February2024_14:45:30_tag'>
+        <tagDatabase tag='12.3.3_05February2024_14:45:30' />
+    </changeSet>
+	<changeSet author='adarsh.kotian' id='05February2024_15:45:00'>
+        <comment>SER-12805 : Unable to Add Template on Export Data page</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE `exporttemplate`  ADD COLUMN  OUTPUTFORMAT INT(11)  DEFAULT 0;
+				ALTER TABLE `exporttemplate`  ADD COLUMN  QUERYTYPE INT(11)  DEFAULT 0;
+				ALTER TABLE `exporttemplate`  ADD COLUMN  QUERYID VARCHAR(255)  DEFAULT NULL;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE `exporttemplate`  DROP COLUMN  QUERYTYPE;
+					ALTER TABLE `exporttemplate`  DROP COLUMN  OUTPUTFORMAT;
+					ALTER TABLE `exporttemplate`  DROP COLUMN  QUERYID;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='adarsh.kotian' id='05February2024_15:45:00_tag'>
+        <tagDatabase tag='12.3.3_05February2024_15:45:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='10March2025_14:30:00'>
+        <comment>CRMUP-12963 : On Gifting operation, Adjust bank operation failed JDBC batch update while inserting data into userbanklog table</comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'debitAccount,adjustBank' WHERE (CONFIGKEY = 'LockOperationNames') AND (CONFIGGROUP = 'Misc') AND (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'debitAccount' WHERE (CONFIGKEY = 'LockOperationNames') AND (CONFIGGROUP = 'Misc') AND (SUBSYSTEMINDEX = '1');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='10March2025_14:30:00_tag'>
+        <tagDatabase tag='12.3.3_10March2025_14:30:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='18March2025_14:45:00'>
+        <comment>SER-12785 : Unable to see unassigned Trouble tickets on MPOS</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.affiliateIndex or affiliates.affiliateIndex=troubletickets.assignedaffiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.assignedaffiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='18March2025_14:45:00_tag'>
+        <tagDatabase tag='12.3.3_18March2025_14:45:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='26Mar2025_10:30:00'>
+        <comment>SER-12963: On Gifting operation, Adjust bank operation failed JDBC batch update while inserting data into userbanklog table</comment>
+        <sql endDelimiter="GO" stripComments="true">
+            <![CDATA[
+                DROP TRIGGER IF EXISTS TRIGGER_USERBANKLOG 
+                GO
+                
+                CREATE TRIGGER TRIGGER_USERBANKLOG
+                BEFORE INSERT ON USERBANKLOG FOR EACH ROW
+                BEGIN
+                IF @DISABLE_TRIGGERS IS NULL THEN
+                        IF NEW.USERBANKLOGINDEX > 0 THEN
+                                SET NEW.USERBANKLOGINDEX=0;
+                        END IF;
+                END IF;
+                END
+                GO
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DROP TRIGGER IF EXISTS TRIGGER_USERBANKLOG;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='26Mar2025_10:30:00_tag'>
+        <tagDatabase tag='12.3.3_26Mar2025_10:30:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='09April2025_12:20:00'>
+        <comment>SER-13093 : Updated duplicate Execution Order of Provisioning Targets</comment>
+        <sql>
+            <![CDATA[
+            	UPDATE provisioningtargets SET EXECUTIONORDER = '9' WHERE (PROVISIONINGTARGETINDEX = '8');
+				UPDATE provisioningtargets SET EXECUTIONORDER = '12' WHERE (PROVISIONINGTARGETINDEX = '13');
+				UPDATE provisioningtargets SET EXECUTIONORDER = '13' WHERE (PROVISIONINGTARGETINDEX = '14');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	UPDATE provisioningtargets SET EXECUTIONORDER = '8' WHERE (PROVISIONINGTARGETINDEX = '8');
+					UPDATE provisioningtargets SET EXECUTIONORDER = '11' WHERE (PROVISIONINGTARGETINDEX = '13');
+					UPDATE provisioningtargets SET EXECUTIONORDER = '12' WHERE (PROVISIONINGTARGETINDEX = '14');
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='09April2025_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_09April2025_12:20:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='10April2025_09:15:00'>
+        <comment>SER-13060 : Add active flag functionality to customer view tabs in Manage Customer 360 page</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE customerviewtabs ADD COLUMN ACTIVE TINYINT(1) NOT NULL DEFAULT 1;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE customerviewtabs DROP COLUMN ACTIVE;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='10April2025_09:15:00_tag'>
+        <tagDatabase tag='12.3.4_10April2025_09:15:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='11April2025_14:30:00'>
+        <comment>SER-13061 : Implement Role-Based Access (RBA) for all remaining fields and sections in Customer 360 of Manage Customer page</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO portletfieldstable (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
+				VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_billingInformation', 'text', 'billingInformation', '0', '0');
+
+                INSERT INTO portletfieldstable (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_subscriptionInformation', 'text', 'subscriptionInformation', '0', '0');
+                
+                INSERT INTO portletfieldstable (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contractInformation', 'text', 'contractInformation', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_freeze', 'text', 'freeze', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_postPayment', 'text', 'postPayment', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_manualRenew', 'text', 'manualRenew', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_rewardPointRedem', 'text', 'rewardPointRedem', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_provisioningStatus', 'text', 'provisioningStatus', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_subscription', 'text', 'subscription', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_eopPlanName', 'text', 'eopPlanName', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_planChangeScheduled', 'text', 'planChangeScheduled', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_paymentResponsible', 'text', 'paymentResponsible', '0', '0');
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'startDate' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_startDate';
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_firstLogon', 'text', 'firstLogon', '0', '0');
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'hotlinestatus' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_hotlineStatus';
+
+		              
+                UPDATE portletfieldstable SET CONTROLLKEY = 'rewardpoints' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_rewardPointStatement';
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'addDataPass' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_addDataPass';
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_finaliseaccount', 'text', 'finaliseaccount', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_notificationPreference', 'text', 'notificationPreference', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_mainWalletBalance', 'text', 'mainWalletBalance', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_outstandingBalance', 'text', 'outstandingBalance', '0', '0');
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'maxDebt' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_maxDebt';
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_manualexpiration', 'text', 'manualexpiration', '0', '0');
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'expiryDate' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_expiryDate';
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_status', 'text', 'status', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_autoDataTopup', 'text', 'autoDataTopup', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_INVOICE_PREFERENCE', 'text', 'INVOICE_PREFERENCE', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_INVOICE_PREFERENCE', 'text', 'invoicePreference', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contractName', 'text', 'contractName', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contractDescription', 'text', 'contractDescription', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contractTenure', 'text', 'contractTenure', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contract', 'text', 'contract', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_timeSpentInContract', 'text', 'timeSpentInContract', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_subscriptionIdentifier', 'text', 'subscriptionIdentifier', '0', '0');
+			
+				INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_comments', 'text', 'comments', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_billingInformation' AND CONTROLLKEY = 'billingInformation';
+
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_subscriptionInformation' AND CONTROLLKEY = 'subscriptionInformation';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contractInformation' AND CONTROLLKEY = 'contractInformation';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_freeze' AND CONTROLLKEY = 'freeze';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_postPayment' AND CONTROLLKEY = 'postPayment';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_manualRenew' AND CONTROLLKEY = 'manualRenew';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_rewardPointRedem' AND CONTROLLKEY = 'rewardPointRedem';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_provisioningStatus' AND CONTROLLKEY = 'provisioningStatus';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_subscription' AND CONTROLLKEY = 'subscription';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_eopPlanName' AND CONTROLLKEY = 'eopPlanName';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_planChangeScheduled' AND CONTROLLKEY = 'planChangeScheduled';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_paymentResponsible' AND CONTROLLKEY = 'paymentResponsible';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'START_DATE' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_startDate';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_firstLogon' AND CONTROLLKEY = 'firstLogon';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'HOTLINESTATUS' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_hotlineStatus';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_hotlinestatus' AND CONTROLLKEY = 'hotlinestatus';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'REWARD_POINT_STATEMENT' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_rewardPointStatement';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'ADDDATAPASS' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_addDataPass';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_finaliseaccount' AND CONTROLLKEY = 'finaliseaccount';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_notificationPreference' AND CONTROLLKEY = 'notificationPreference';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_mainWalletBalance' AND CONTROLLKEY = 'mainWalletBalance';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_outstandingBalance' AND CONTROLLKEY = 'outstandingBalance';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'MAX_DEBT' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_maxDebt';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_manualexpiration' AND CONTROLLKEY = 'manualexpiration';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'EXPIRY_DATE' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_expiryDate';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_status' AND CONTROLLKEY = 'status';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_autoDataTopup' AND CONTROLLKEY = 'autoDataTopup';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_INVOICE_PREFERENCE' AND CONTROLLKEY = 'INVOICE_PREFERENCE';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_INVOICE_PREFERENCE' AND CONTROLLKEY = 'invoicePreference';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contractName' AND CONTROLLKEY = 'contractName';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contractDescription' AND CONTROLLKEY = 'contractDescription';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contractTenure' AND CONTROLLKEY = 'contractTenure';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contract' AND CONTROLLKEY = 'contract';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_timeSpentInContract' AND CONTROLLKEY = 'timeSpentInContract';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_subscriptionIdentifier' AND CONTROLLKEY = 'subscriptionIdentifier';
+				
+					DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_comments' AND CONTROLLKEY = 'comments';
+					]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='11April2025_14:30:00_tag'>
+        <tagDatabase tag='12.3.4_11April2025_14:30:00' />
+    </changeSet>
 </databaseChangeLog>
