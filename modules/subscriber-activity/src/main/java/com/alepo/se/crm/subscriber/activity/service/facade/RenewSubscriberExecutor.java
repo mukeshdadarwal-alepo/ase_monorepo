@@ -18,6 +18,7 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -58,6 +59,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
     boolean billOnAnniversary;
     int cycleDate;
     DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    private long companyId;
     private Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
@@ -78,7 +80,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
      * @AIGeneratedComment.
      */
     public RenewSubscriberExecutor(String renewQuery, long userIndex, long billingIndex, boolean isBillInAdvance, int cycleDuration,
-            int cyclesBeforeInvoicing, boolean billOnAnniversary, int cycleDate, String billingDate)
+            int cyclesBeforeInvoicing, boolean billOnAnniversary, int cycleDate, String billingDate, long companyId)
     {
         this.renewQuery = renewQuery;
         this.userIndex = userIndex;
@@ -89,6 +91,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
         this.cyclesBeforeInvoicing = cyclesBeforeInvoicing;
         this.billOnAnniversary = billOnAnniversary;
         this.cycleDate = cycleDate;
+        this.companyId = companyId;
     }
 
 
@@ -103,14 +106,15 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
     @Override
     public List<String> call() throws Exception
     {
+        CompanyThreadLocal.setCompanyId(this.companyId);
         long startTime = System.currentTimeMillis();
         List<String> statments = new ArrayList<String>();
         List<Object[]> transactionList = getTransactions();
         logger.debug("Fetched user bank " + transactionList.size());
         List<Long> serviceOptionsList = new ArrayList<>();
         List<Object> carryRewardPoint = new ArrayList<>();
-        String queryForCarryRewardPoint = "select sum(TRANSACTIONVALUE) from rewardpointsstatement where EXPIRYDATE>=STR_TO_DATE('" + billingDate
-                + "','%Y-%m-%d %H:%i:%s') and SUBSCRIBERINDEX=" + userIndex;
+        String queryForCarryRewardPoint = "select sum(TRANSACTIONVALUE) from rewardpointsstatement where companyId=${CompanyId} and EXPIRYDATE>=STR_TO_DATE('"
+                + billingDate + "','%Y-%m-%d %H:%i:%s') and SUBSCRIBERINDEX=" + userIndex;
         logger.info("query to excecute :" + queryForCarryRewardPoint);
         carryRewardPoint = CustomQueryLocalServiceUtil.queryResultSet(queryForCarryRewardPoint, 0, 1);
         Long rewardPointsCarry = CollectionUtils.isNotEmpty(carryRewardPoint)
@@ -154,7 +158,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                             subscriberRewardPointHistory.setOperationCode("RenewServiceBank");
                             SubscriberRewardPointHistoryLocalServiceUtil.addSubscriberRewardPointHistory(subscriberRewardPointHistory);
                             List<Object> rewardPointIndexList = new ArrayList<>();
-                            String queryForRewardPointIndex = "select REWARDPOINTINDEX from subscriberrewardpoints where USERINDEX="
+                            String queryForRewardPointIndex = "select REWARDPOINTINDEX from subscriberrewardpoints where companyId=${CompanyId} and  USERINDEX="
                                     + Long.parseLong(String.valueOf(transaction[3]));
                             rewardPointIndexList = CustomQueryLocalServiceUtil.queryResultSet(queryForRewardPointIndex, 0, 1);
                             Long rewardPointIndex = CollectionUtils.isNotEmpty(rewardPointIndexList)
@@ -355,6 +359,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
         }
     }
 
+
     /**
      * Retrieves the operation event index for a given command name from the operation
      * event table.
@@ -368,26 +373,28 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
      *
      * @AIGeneratedComment.
      */
-    private Long fetchOperationEventIndex(String commandName) {
-        if (StringUtils.isBlank(commandName)) {
+    private Long fetchOperationEventIndex(String commandName)
+    {
+        if (StringUtils.isBlank(commandName))
+        {
             logger.warn("Command name cannot be null or empty");
             return 0L;
         }
-
-        try {
+        try
+        {
             // Use parameter binding for secure query
-            String query = "SELECT OPERATIONSEVENTINDEX FROM operationsevent WHERE COMMANDNAME = ?";
+            String query = "SELECT OPERATIONSEVENTINDEX FROM operationsevent WHERE  companyId=${CompanyId} and COMMANDNAME = ?";
             String[] filters = new String[]{commandName};  // Convert to array for the API
-
             List<Object> result = CustomQueryLocalServiceUtil.queryResultSet(query, filters, null, null);
-
-            if (CollectionUtils.isNotEmpty(result) && result.get(0) != null) {
+            if (CollectionUtils.isNotEmpty(result) && result.get(0) != null)
+            {
                 return Long.parseLong(String.valueOf(result.get(0)));
             }
-
             logger.warn("Operation event index not found for command name: " + commandName);
             return 0L;
-        } catch (SystemException e) {
+        }
+        catch (SystemException e)
+        {
             logger.error("Error fetching operation event index for command name " + commandName + ": " + e.getMessage());
             return 0L;
         }
