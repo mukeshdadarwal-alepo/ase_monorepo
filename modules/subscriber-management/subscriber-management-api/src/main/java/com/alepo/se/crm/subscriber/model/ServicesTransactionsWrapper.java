@@ -1176,6 +1176,13 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     }
 
 
+    @Override
+    public String getServiceParameterValue(String serviceParameterName)
+    {
+        return model.getServiceParameterValue(serviceParameterName);
+    }
+
+
     /**
      * Returns the service purchase date of this services transactions.
      *
@@ -1325,6 +1332,15 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     public boolean isActive() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {
         return model.isActive();
+    }
+
+
+
+
+    @Override
+    public boolean isEsimService()
+    {
+        return model.isEsimService();
     }
 
 

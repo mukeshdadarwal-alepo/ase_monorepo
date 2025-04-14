@@ -256,7 +256,8 @@ create table customerviewtabs (
 	tabIndex LONG not null primary key,
 	tabName VARCHAR(75) null,
 	portletId VARCHAR(75) null,
-	cmd VARCHAR(75) null
+	cmd VARCHAR(75) null,
+	active BOOLEAN
 );
 
 create table dunningnotificationlogs (
@@ -339,6 +340,53 @@ create table pinhistory (
 	subscriberindex LONG,
 	pin VARCHAR(75) null,
 	updatedtimestamp DATE null
+);
+
+create table portrequests (
+	PortRequestId LONG not null primary key,
+	TransactionId VARCHAR(75) null,
+	PortDirection VARCHAR(75) null,
+	PortStatus INTEGER,
+	RequestedPortDate DATE null,
+	LastModifiedDate DATE null,
+	NumberToPort VARCHAR(75) null,
+	CustomerFirstname VARCHAR(75) null,
+	CustomerLastname VARCHAR(75) null,
+	SubscriberId VARCHAR(75) null,
+	CurrentProviderId VARCHAR(75) null,
+	CurrentProviderName VARCHAR(75) null,
+	AccountNumber VARCHAR(75) null,
+	Email VARCHAR(75) null,
+	ContactNumber VARCHAR(75) null,
+	ValidationPIN VARCHAR(75) null,
+	AddressLine1 VARCHAR(75) null,
+	AddressLine2 VARCHAR(75) null,
+	City VARCHAR(75) null,
+	State VARCHAR(75) null,
+	PostalCode VARCHAR(75) null,
+	Country LONG,
+	DeviceId VARCHAR(75) null,
+	CancelDependencies VARCHAR(75) null,
+	PreferredWindow VARCHAR(75) null,
+	DealerName VARCHAR(75) null,
+	DealerContact VARCHAR(75) null,
+	DealerContactNo VARCHAR(75) null,
+	RejectionReason VARCHAR(75) null,
+	CustomField1 VARCHAR(75) null,
+	CustomField2 VARCHAR(75) null,
+	CustomField3 VARCHAR(75) null,
+	CustomField4 VARCHAR(75) null,
+	CustomField5 VARCHAR(75) null,
+	CustomNumField1 DOUBLE,
+	CustomNumField2 DOUBLE,
+	CustomNumField3 DOUBLE,
+	CustomNumField4 DOUBLE,
+	CustomNumField5 DOUBLE,
+	CustomDateField1 DATE null,
+	CustomDateField2 DATE null,
+	CustomDateField3 DATE null,
+	CustomDateField4 DATE null,
+	CustomDateField5 DATE null
 );
 
 create table qrcode (

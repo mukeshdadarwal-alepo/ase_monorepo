@@ -217,4 +217,10 @@ public interface ServicesTransactions extends PersistedModel, ServicesTransactio
      * @return The subscription type as a String. @AIGeneratedComment.
      */
     public String fetchSubscriptionType();
+
+
+    public boolean isEsimService();
+
+
+    public String getServiceParameterValue(String serviceParameterName);
 }

@@ -24,6 +24,10 @@ import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.enums.SubscriberType;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -40,12 +44,13 @@ import com.alepo.stateful.exception.NoTransitionPossibleExeption;
 import com.alepo.stateful.exception.TargetStateMisMatchException;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.DecimalFormat;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.ZoneId;
@@ -60,14 +65,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-
-import com.alepo.se.crm.subscriber.model.BankInstances;
-import com.alepo.se.crm.subscriber.model.ServicesTransactions;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 /**
@@ -2396,5 +2393,19 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         String expiryDate = PinHistoryImpl.getPinExpiry(getSubscriberIndex());
         return expiryDate;
+    }
+
+
+    public boolean hasEsim()
+    {
+        try
+        {
+            return ServicesTransactionsLocalServiceUtil.getActiveServiceTransactionsOfSubscriber(getSubscriberIndex(), getProductIndex()).stream()
+                    .anyMatch(ServicesTransactions::isEsimService);
+        }
+        catch (SystemException | PortalException e)
+        {
+            return false;
+        }
     }
 }

@@ -853,6 +853,11 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                 {
                     selectedServiceParameterForMultipleTransactions = serviceParameter;
                     selectedInputDataForMultipleTransactions = inputData;
+                    if (isNewTransaction && !selectedInputDataForMultipleTransactions.isEmpty() && null != selectedServiceParameterForMultipleTransactions)
+                    {
+                        createMultipleServiceTransaction(selectedInputDataForMultipleTransactions, servicesTransaction, servicesTransactionIndex,
+                                selectedServiceParameterForMultipleTransactions);
+                    }
                 }
             }
         }
@@ -940,7 +945,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         if (StringUtils.isEmpty(inputData) && defaultValue != null && defaultValue.startsWith("<INV"))
         {
             logger.info("processing boundel Inventory" + inputData);
-            inputData = InventoryRepositoryLocalServiceUtil.procesBoundelInventory(defaultValue, subscriber.getSubscriberIndex());
+            String boundelInventory = InventoryRepositoryLocalServiceUtil.procesBoundelInventory(defaultValue, subscriber.getSubscriberIndex());
+
+            // Skip if boundelInventory is null or blank
+            if (StringUtils.isBlank(boundelInventory)) {
+                logger.debug("Skipping parameter as boundelInventory is null or blank for defaultValue: " + defaultValue);
+                return shouldCreateMultipleDependentTransactions;
+            }
+
+            inputData = boundelInventory;
             // Handle dependent inventory allocation for bundled items when the main
             // inventory is not yet allocated
             if (StringUtils.isEmpty(inputData))
@@ -1166,6 +1179,13 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             SubscriberDetail subscriberDetail, String inputData)
             throws NumberFormatException, SystemException, PortalException, AlepoRollBackException
     {
+        if (inputData == null) {
+            if (GetterUtil.getString(parameter.getValidation()).equalsIgnoreCase("required")) {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, parameter.getParameterName());
+            }
+            logger.info("Skipping inventory allocation as inputData is null");
+            return;
+        }
         try
         {
             logger.info("Allocating Inventory : " + inputData + " , to subscriber : " + subscriber.getSubscriberId());
@@ -1236,7 +1256,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws NoSuchInventoryRepositoryException, SystemException, AlepoRollBackException
     {
         DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
-        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()))
+        //SER-12524 added check to skip in case of inventoryItem is blank
+        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()) && StringUtils.isNotBlank(inventoryItem))
         {
             if (subscriberDetail.getAffiliateIndex() == 0)
             {

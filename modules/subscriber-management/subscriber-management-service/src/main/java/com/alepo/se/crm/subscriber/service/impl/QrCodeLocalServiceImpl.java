@@ -13,7 +13,6 @@ package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.model.QrCode;
 import com.alepo.se.crm.subscriber.service.base.QrCodeLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
@@ -52,5 +51,11 @@ public class QrCodeLocalServiceImpl extends QrCodeLocalServiceBaseImpl
     public QrCode getQrCodeBySubscriberIndex(long subscriberIndex)
     {
         return this.qrCodePersistence.fetchBySubscriberIndex(subscriberIndex, CompanyThreadLocal.getCompanyId());
+    }
+
+
+    public QrCode getQrCodeBySubscriberAndEntity(long subscriberIndex, String entity, long entityIndex)
+    {
+        return this.qrCodePersistence.fetchBysubscriberAndEntity(subscriberIndex, entity, entityIndex);
     }
 }
