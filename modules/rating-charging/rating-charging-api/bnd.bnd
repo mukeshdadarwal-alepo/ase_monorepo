@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Rating Charging API
 Bundle-SymbolicName: com.alepo.se.crm.rc.api
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.1
 Revision: HEAD
 Branch: main
 Export-Package:\
