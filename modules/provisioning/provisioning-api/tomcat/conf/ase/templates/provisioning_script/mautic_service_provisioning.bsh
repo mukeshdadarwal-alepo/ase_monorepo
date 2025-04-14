@@ -60,7 +60,7 @@ if("addSubscriber".equalsIgnoreCase(operationName)) {
 		ffmClient.addParameter("isPromotionalNotificationsEnabled",ConfUtil.getInstance().getKeyValue("NotificationPreferences","EnablePromotionalNotifications",null));
 		ffmClient.addParameter("promotionalNotificationChannels",ConfUtil.getInstance().getKeyValue("NotificationPreferences","promotionalNotificationChannels",null));
 
-		restResponse = ffmClient.post(targetServerURL);
+		restResponse = ffmClient.postFFM(targetServerURL,null);
 		response.setStatusCode(0);
 		response.setStatusMessage("PROVISIONING SUCCESS");
         logger.info("FFM USER ID ===================::"+SUBSCRIBERID);
@@ -71,7 +71,7 @@ else if("deleteSubscriber".equalsIgnoreCase(operationName)) {
         ffmClient.addParameter("userId",SUBSCRIBERID);
         ffmClient.addParameter("mauticId",MAUTICID);
                 
-        restResponse = ffmClient.post(targetServerURL);
+        restResponse = ffmClient.postFFM(targetServerURL,null);
         response.setStatusCode(0);
         response.setStatusMessage("PROVISIONING SUCCESS");
 }

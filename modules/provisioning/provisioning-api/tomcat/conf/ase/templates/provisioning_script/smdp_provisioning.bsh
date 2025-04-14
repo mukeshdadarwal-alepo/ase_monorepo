@@ -1,217 +1,203 @@
 import com.alepo.se.workflow.handler.*;
-import org.apache.commons.lang.StringUtils;
-import java.util.Map.Entry;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.enums.InventoryState;
+import com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivityUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import org.apache.commons.lang.StringUtils;
 
-import org.json.JSONObject;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+logger.info("=========eSIM Provisioning: IN========================================================================");
 
+def transactionId = provisioningParam.get("transactionId")
+org.apache.log4j.MDC.put("RequestId", transactionId);
+logger.info("transactionId: " + transactionId);
 
-logger.info("==============================================================");
-logger.info("Provisioning Script");
-org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
-logger.info("=============================================================="+provisioningParam.get("transactionId"));
-logger.info("The operation is called for "+operationName);
+logger.info("Provisioning is called for operation: " + operationName);
 logger.info("arguments in provisioning script "+arguments);
+
 DelegateContext ctx = new DelegateContext();
 ctx.getKeyparamMap().putAll(provisioningParam);
-logger.info("ICCCID : "+provisioningParam.get("ICCID"));
 
-logger.info("=========eSIM Provisioning: IN =========");
-def iccid = provisioningParam.get("ICCID");
-def HOOK_OPERATION = "";
-boolean onAdd = false, onRemove = false, onUpdate = false;
-boolean isInventoryConfirmed = false;
-DelegateResponse operationResponse = null;
+def EID = provisioningParam.get("EID");
+def ICCID = provisioningParam.get("ICCID");
+def OLD_EID = provisioningParam.get("OLD_EID");
+def OLD_ICCID = provisioningParam.get("OLD_ICCID");
+def serviceState = provisioningParam.get("SERVICESTATE");
 
-	if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand")) {
-		logger.info("eSIM PROV: Add Command");
-		HOOK_OPERATION = "add";
-		onAdd = true;
-	}
-	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) {
-		logger.info("eSIM PROV: Update Command");
-		HOOK_OPERATION = "update";
-		onUpdate = true;
-	}
-	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) {
-		logger.info("eSIM PROV: Remove Command");
-		HOOK_OPERATION = "delete";
-		onRemove = true;
-	}
-	logger.info(":: "+provisioningParam.get("PROVISIONING_HOOK")+" ::"+HOOK_OPERATION);
-	if(onAdd || onUpdate)
-	{
-		ctx.setValue("iccid", provisioningParam.get("ICCID"));
-		ctx.setValue("eid", provisioningParam.get("EID"));
-		ctx.setValue("subscriberId", provisioningParam.get("subscriberId"));
-		ctx.setValue("matchingId","");
-		ctx.setOperationCode("eSimConfirmOrder");
-		operationResponse = DelegateHandler.getInstance().process(ctx);
-		response.setStatusCode(operationResponse.getStatusCode());
-		response.setStatusMessage("Request Processed Successfully.");
-		if(operationResponse.getStatusCode() == 200 || operationResponse.getStatusCode() == 0)
-		{
+boolean onAdd = provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand");
+boolean onRemove = false, onUpdate = false;
 
-			InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(provisioningParam.get("ICCID"));
-			if (inventory != null)
-			{
+boolean isEsimSwitchRequest = false;
+
+boolean isEsimService = provisioningParam.get("ESIM").equals("TRUE");
+
+boolean isSubscriberActive = provisioningParam.get("SUBSCRIBERSTATE").equals("ACTIVE");
+
+try {
+	if (provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) {
+		onRemove = true;	
+		isEsimService = provisioningParam.get("OLD_ESIM").equals("TRUE");
+	}
+		
+	if (!isEsimService) {
+		logger.info("ESIM service parameter is not found or its value is false, Skipping provisioning.");
+		response.setStatusCode(0);
+		response.setStatusMessage("ESIM service parameter is not found or its value is false, Provisioning is skipped");
+	}
+	else if (onAdd && !isSubscriberActive) {
+		logger.info("Subscriber in not in Active state, Provisioning is skipped");
+		response.setStatusCode(0);
+		response.setStatusMessage("Subscriber in not in Active state, Provisioning is skipped");
+	}
+	else {
+		if (provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) {
+			//Operations in which EID is not updated
+			Set<String> operations1 = Set.of("approveSubscriber".toUpperCase(), "startOnFirstConnect".toUpperCase());
+			//Operations in which EID is updated
+			Set<String> operations2 = Set.of("replaceSim".toUpperCase(), "updateSubscriberService".toUpperCase());
+			if (operations1.contains(operationName.toUpperCase()) && serviceState.equals("0")) {
+				onUpdate = true;
+			}
+			else if (operations2.contains(operationName.toUpperCase()) && serviceState.equals("0")) {
+				if (!StringUtils.equals(EID.trim(), OLD_EID.trim())) {
+					onUpdate = true;
+					isEsimSwitchRequest = true;
+				} 
+				else {
+					logger.info("Service parameter EID is not changed in update command, Provisioning is skipped");
+					response.setStatusCode(0);
+					response.setStatusMessage("Service parameter EID is not changed in update command, Provisioning is skipped");
+				}
+			}
+			else {
+				logger.info("Provisioning is not required for this operation, Provisioning is skipped");
+				response.setStatusCode(0);
+				response.setStatusMessage("Provisioning is not required for this operation, Provisioning is skipped");
+			}
+		}
+	
+		if (onAdd || onUpdate) {
+			logger.info("eSIM provisioning command: " + provisioningParam.get("PROVISIONING_HOOK"));
+			logger.info("EID in provisioning request: " + EID);
+			logger.info("ICCID in provisioning request: " + ICCID);
+		
+			InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(ICCID);
+
+			// Only execute confirmOrder if status is LINKED
+			if (inventory.getEsimStatus() == InventoryState.LINKED.getIntValue()) {
+				DelegateContext confirmOrderContext = new DelegateContext();
+				confirmOrderContext.setValue("iccid", ICCID);
+				confirmOrderContext.setValue("subscriberIndex", subscriberIndex);
+				confirmOrderContext.setValue("releaseFlag", false);
+				confirmOrderContext.setOperationCode("eSimConfirmOrder");
+				logger.info("Processing eSimConfirmOrder operation...");
+				DelegateResponse confirmOrderResponse = DelegateHandler.getInstance().process(confirmOrderContext);
+
+				if (confirmOrderResponse.getStatusCode() != 0) {
+					logger.error(confirmOrderResponse.getStatusMessage());
+					response.setStatusCode(confirmOrderResponse.getStatusCode());
+					response.setStatusMessage(confirmOrderResponse.getStatusMessage());
+					logger.info("=========eSIM Provisioning: OUT===========================================================================");
+					return response;
+				}
+				
+				JSONObject confirmOrderJsonResponse = (JSONObject) confirmOrderResponse.getKeyparamMap().get("responseBody");
+                String matchingId = confirmOrderJsonResponse.getString("matchingId");
+                provisioningParam.put("matchingId", matchingId);
+				logger.info("eSimConfirmOrder operation is successful");
 				inventory.setEsimStatus(InventoryState.CONFIRMED.getIntValue());
-				logger.info("Inventory Object:"+inventory);
-				InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-				if(inventory.getEsimStatus()==InventoryState.CONFIRMED.getIntValue())
-				{
-					isInventoryConfirmed = true;
+				inventory = InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
+			}
+
+            // Only execute releaseProfile if status is CONFIRMED
+            if (inventory.getEsimStatus() == InventoryState.CONFIRMED.getIntValue()) {
+				DelegateContext releaseProfileContext = new DelegateContext();
+				releaseProfileContext.setValue("iccid", ICCID);
+				releaseProfileContext.setValue("subscriberIndex", subscriberIndex);
+				releaseProfileContext.setOperationCode("eSimReleaseProfile");
+                logger.info("Processing eSimReleaseProfile operation...");
+                DelegateResponse releaseProfileResponse = DelegateHandler.getInstance().process(releaseProfileContext);
+
+                if (releaseProfileResponse.getStatusCode() != 0) {
+					String errorMessage = (String) releaseProfileResponse.getKeyparamMap().get("errorMessage");
+                    logger.error(releaseProfileResponse.getStatusMessage());
+                    response.setStatusCode(releaseProfileResponse.getStatusCode());
+                    response.setStatusMessage(releaseProfileResponse.getStatusMessage());
+					logger.info("=========eSIM Provisioning: OUT===========================================================================");
+                    return response;
+                }
+
+                logger.info("eSimReleaseProfile operation is successful");
+                inventory.setEsimStatus(InventoryState.RELEASED.getIntValue());
+                inventory = InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
+            }
+
+			// Only execute addQrCode if status is RELEASED
+			if (inventory.getEsimStatus() == InventoryState.RELEASED.getIntValue()) {
+				DelegateContext addQrContext = new DelegateContext();
+				addQrContext.setOperationCode("addQrCode");
+				addQrContext.setValue("serviceTransactionIndex", provisioningParam.get("serviceTransactionIndex"));
+				addQrContext.setValue("subscriberIndex", subscriberIndex);
+				addQrContext.setValue("MatchingId", provisioningParam.get("matchingId"));
+				addQrContext.setValue("isEsimSwitchRequest", isEsimSwitchRequest);
+				logger.info("Processing addQrCode operation...");
+				DelegateResponse addQrResponse = DelegateHandler.getInstance().process(addQrContext);
+
+				if (addQrResponse.getStatusCode() != 0) {
+					logger.error(addQrResponse.getStatusMessage());
+					response.setStatusCode(addQrResponse.getStatusCode());
+					response.setStatusMessage(addQrResponse.getStatusMessage());
+					logger.info("=========eSIM Provisioning: OUT===========================================================================");
+					return response;
+				}
+
+				logger.info("addQrCode operation is successful");
+				response.setStatusCode(0);
+				response.setStatusMessage("SM-DP+ Provisioning is successful for eSIM activation");
+
+				if (isEsimSwitchRequest) {
+					onRemove = true;
+					logger.info("Initiating cancelOrder of old eSIM profile with EID " + OLD_EID + " and ICCID " + OLD_ICCID);
 				}
 			}
-			try
-			{
-				if (!isInventoryConfirmed)
-				{
-					logger.error("Inventory status is not confirmed for EID: " + iccid);
-					response.setStatusCode(1);
-					response.setStatusMessage("Inventory status is not confirmed");
-					return;
-				}
-
-				DelegateContext releaseContext = new DelegateContext();
-				releaseContext.setOperationCode("eSimReleaseProfile");
-				releaseContext.setValue("subscriberIndex", subscriberIndex);
-				releaseContext.setValue("ICCID", iccid);
-				DelegateResponse releaseResponse = DelegateHandler.getInstance().process(releaseContext);
-				if (releaseResponse.getStatusCode() == 0 || releaseResponse.getStatusCode() == 200)
-				{
-				   String matchingId = "";
-                       try {
-                           Map<String, Object> responseMap = operationResponse.getKeyparamMap();
-                           if (responseMap != null && !responseMap.isEmpty()) {
-                               // Get the response string and trim it
-                               String responseStr = responseMap.toString();
-                               logger.info("Original response: " + responseStr);
-
-                               // Remove the [ResponseBody:] prefix and the enclosing brackets
-                               String trimmedResponse = responseStr;
-                               if (responseStr.startsWith("[ResponseBody:")) {
-                                   trimmedResponse = responseStr.substring("[ResponseBody:".length(), responseStr.length() - 1);
-                               }
-                               logger.info("Trimmed response: " + trimmedResponse);
-
-                               // Parse the JSON and extract matchingId
-                               JSONObject jsonResponse = new JSONObject(trimmedResponse);
-                               JSONObject body = jsonResponse.getJSONObject("body");
-                               matchingId = body.getString("matchingId");
-
-                               logger.info("Extracted matchingId from confirmOrder response: " + matchingId);
-                           } else {
-                               logger.warn("Empty response map from confirmOrder operation");
-                           }
-                       } catch (Exception e) {
-                           logger.error("Error parsing confirmOrder response for matchingId: " + e.getMessage(), e);
-                       }
-
-				    inventory.setEsimStatus(InventoryState.RELEASED.getIntValue());
-                    InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-					DelegateContext qrContext = new DelegateContext();
-					qrContext.setOperationCode("addQrCode");
-					qrContext.setValue("serviceTransactionIndex",provisioningParam.get("serviceTransactionIndex"));
-					qrContext.setValue("subscriberIndex", subscriberIndex);
-					qrContext.setValue("MatchingId",matchingId);
-					DelegateResponse qrResponse = DelegateHandler.getInstance().process(qrContext);
-					response.setStatusCode(qrResponse.getStatusCode());
-					response.setStatusMessage(qrResponse.getStatusMessage());
-				}
-				else
-				{
-					inventory.setEsimStatus(InventoryState.AVAILABLE.getIntValue());
-					InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-					DelegateContext cancelOrderContext = new DelegateContext();
-					cancelOrderContext.setOperationCode("eSimCancelOrder");
-					cancelOrderContext.setValue("subscriberId",provisioningParam.get("SUBSCRIBERID"));
-					cancelOrderContext.setValue("finalProfileStatusIndicator","AVAILABLE");
-					cancelOrderContext.setValue("iccid",provisioningParam.get("ICCID"));
-					DelegateResponse cancelOrderResponse = DelegateHandler.getInstance().process(cancelOrderContext);
-					response.setStatusCode(cancelOrderResponse.getStatusCode());
-					response.setStatusMessage(cancelOrderResponse.getStatusMessage());
-					response.setStatusCode(releaseResponse.getStatusCode());
-					response.setStatusMessage("Release profile failed: " + releaseResponse.getStatusMessage());
-				}
-			}catch (Exception e) {
-				logger.error("Exception occurred during eSIM provisioning: " + e.getMessage(), e);
-				response.setStatusCode(1);
-				response.setStatusMessage("Internal error during eSIM provisioning: " + e.getMessage());
+		} 
+		if (onRemove) {	
+			logger.info("eSIM provisioning command: " + provisioningParam.get("PROVISIONING_HOOK"));
+			logger.info("EID in provisioning request for cancel order: " + OLD_EID);
+			logger.info("ICCID in provisioning request for cancel order: " + OLD_ICCID);
+		
+			InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(OLD_ICCID);
+			if(inventory.getStatus() == 3) {
+				logger.info("ICCID is blocked as eSIM Profile status is in downloaded/installed state, skipping cancelOrder operation");
+				response.setStatusCode(0);
+				response.setStatusMessage("ICCID is blocked as eSIM Profile status is in downloaded/installed state, skipping cancelOrder operation");
 			}
-		}
-		else
-		{
-			InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(provisioningParam.get("ICCID"));
-			if (inventory != null)
-			{
-				inventory.setEsimStatus(InventoryState.AVAILABLE.getIntValue());
-				InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-				try
-				{
-					DelegateContext cancelOrderContext = new DelegateContext();
-					cancelOrderContext.setOperationCode("eSimCancelOrder");
-					cancelOrderContext.setValue("subscriberId",provisioningParam.get("SUBSCRIBERID"));
-					cancelOrderContext.setValue("finalProfileStatusIndicator","AVAILABLE");
-					cancelOrderContext.setValue("iccid",provisioningParam.get("ICCID"));
-					DelegateResponse cancelOrderResponse = DelegateHandler.getInstance().process(cancelOrderContext);
+			else {
+				logger.info("Processing eSimCancelOrder operation...");
+				DelegateResponse cancelOrderResponse = EsimActivityUtil.processESimCancelOrder(OLD_EID, OLD_ICCID, String.valueOf(subscriberIndex), 
+					inventory, true, false);
+				if (cancelOrderResponse.getStatusCode() == 0) {
+					logger.info("eSimCancelOrder operation is successful");
+					response.setStatusCode(0);
+					if (isEsimSwitchRequest) {
+						response.setStatusMessage("SM-DP+ Provisioning is successful for eSIM activation of new ICCID and cancelOrder of old ICCID");
+					}
+					else {
+						response.setStatusMessage("SM-DP+ Provisioning is successful for eSIM cancelOrder");
+					}
+				}
+				else {
+					logger.error(cancelOrderResponse.getStatusMessage());
 					response.setStatusCode(cancelOrderResponse.getStatusCode());
 					response.setStatusMessage(cancelOrderResponse.getStatusMessage());
 				}
-				catch(Exception e)
-				{
-					logger.error("Exception occurred during eSIM provisioning: " + e.getMessage(), e);
-					response.setStatusCode(1);
-					response.setStatusMessage("Internal error during eSIM provisioning: " + e.getMessage());
-				}
-			}
-
-			logger.info("Status=" + operationResponse.getStatusCode() + ", errorMessage=" + operationResponse.getStatusMessage());
-			response.setStatusCode(operationResponse.getStatusCode());
-			response.setStatusMessage(operationResponse.getStatusMessage());
-		}
-
-	}
-	if (onRemove)
-	{
-		logger.info("eSIM PROV: Processing remove operation");
-		logger.info("Inventory..........."+provisioningParam.get("OLD_ICCID"));
-		InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(provisioningParam.get("OLD_ICCID"));
-		if (inventory != null)
-		{
-			inventory.setEsimStatus(InventoryState.AVAILABLE.getIntValue());
-			logger.info("Inventory Object:"+inventory);
-			InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-			logger.info("Inventory Object:"+inventory);
-			logger.info("eSIM PROV: Updated inventory status to Available");
-			try
-			{
-				DelegateContext cancelOrderContext = new DelegateContext();
-				cancelOrderContext.setOperationCode("eSimCancelOrder");
-				cancelOrderContext.setValue("subscriberId",provisioningParam.get("SUBSCRIBERID"));
-				cancelOrderContext.setValue("finalProfileStatusIndicator","AVAILABLE");
-				cancelOrderContext.setValue("iccid",provisioningParam.get("ICCID"));
-				DelegateResponse cancelOrderResponse = DelegateHandler.getInstance().process(cancelOrderContext);
-				response.setStatusCode(cancelOrderResponse.getStatusCode());
-				response.setStatusMessage(cancelOrderResponse.getStatusMessage());
-			}
-			catch(Exception e)
-			{
-				logger.error("Exception occurred during eSIM provisioning: " + e.getMessage(), e);
-				response.setStatusCode(1);
-				response.setStatusMessage("Internal error during eSIM provisioning: " + e.getMessage());
-			}
-			response.setStatusCode(0);
-			response.setStatusMessage("Inventory status updated successfully");
-		} else {
-			logger.error("eSIM PROV: Could not update inventory status - inventory is null");
-			response.setStatusCode(1);
-			response.setStatusMessage("Failed to update inventory status");
+			}	
 		}
 	}
-	logger.info("=========eSIM Provisioning: OUT=========");
-
-logger.info("## SMDP+ ON ADD Provisioning Script ##");
+}
+catch (Exception e) {
+    logger.error("Error during eSIM activation: " + e.getMessage());
+    response.setStatusCode(-1);
+    response.setStatusMessage("Internal error during eSIM activation: " + e.getMessage());
+}
+logger.info("=========eSIM Provisioning: OUT===========================================================================");

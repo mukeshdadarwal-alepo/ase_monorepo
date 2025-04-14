@@ -54,7 +54,7 @@ dependencies {
 	compileOnly project(":modules:rating-charging:rating-charging-api")
 	compileOnly project(":modules:administrator:administrator-api")
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
-	compileOnly project(":modules:liferay-extension:keycloak-connect")
+	compileOnly project(":modules:liferay-extension:sso-connect")
 	compileOnly project(":modules:inventory-management:inventory-management-api")
 	compileOnly project(":modules:billing:billing-api")
 	compileOnly project(":modules:reseller-management:reseller-management-api")
