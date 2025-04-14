@@ -29,8 +29,29 @@
 	   $('#ttUserGroupIndex').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 	   $('#availableFor').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
        fetchApplicableFor(document.getElementById("categoryName").value);
-		$('#ttApplicableFor1').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });	  
+		$('#ttApplicableFor1').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });	
+	
+	    updateMinusButtons();
+
 	});
+
+	// Function to check if we need to show/hide minus buttons
+	function updateMinusButtons() {
+	    var table = document.getElementById('additionalDetails');
+	    var dataRowCount = table.rows.length - 1; // Subtract header row
+	    
+	    // If there's only one data row, hide its minus button
+	    if (dataRowCount === 1) {
+	        var minusIcon = table.rows[1].cells[4].getElementsByTagName('i')[0];
+	        minusIcon.style.display = 'none';
+	    } else {
+	        // If there are multiple rows, show ALL minus buttons
+	        for (var i = 1; i < table.rows.length; i++) {
+	            var minusIcon = table.rows[i].cells[4].getElementsByTagName('i')[0];
+	            minusIcon.style.display = '';
+	        }
+	    }
+	}
        function showContent() {
      		var additionalDetailTable = document.getElementById('additionalDetails');  
      		var rCount = additionalDetailTable.rows.length;
@@ -50,24 +71,44 @@
               }
       }
        function deleteRow(row) {
-  	 	var i = row.parentNode.parentNode.rowIndex;
-  	 	document.getElementById('additionalDetails').deleteRow(i);
+    	   var table = document.getElementById('additionalDetails');
+    	    var rowIndex = row.parentNode.parentNode.rowIndex;
+    	    
+    	    // Don't delete if it's the last row (2 total with header)
+    	    if (table.rows.length <= 2) {
+    	        return; // Do nothing if trying to delete the only row
+    	    }
+    	    
+    	    // Delete the row
+    	    table.deleteRow(rowIndex);
+    	    
+    	    // Update minus buttons visibility
+    	    updateMinusButtons();
       }
 	function insRow() {
-  	 var tables = document.getElementById('additionalDetails');
-  	 var new_row = tables.rows[1].cloneNode(true);
-  	 var len = tables.rows.length;
-  	 len=len-1;
-     var inp1 = new_row.cells[0].getElementsByTagName('input')[0];
-  	 inp1.id += len;
-  	 inp1.value = '';
-  	 var inp2 = new_row.cells[1].getElementsByTagName('select')[0];
-  	 inp2.id += len;
-  	 inp2.value = 'text';
-     var inp3 = new_row.cells[2].getElementsByTagName('input')[0];
-  	 inp3.id += len;
-  	 inp3.checked =false;  
-  	 tables.appendChild(new_row);
+		var tables = document.getElementById('additionalDetails');
+	    var new_row = tables.rows[1].cloneNode(true);
+	    var len = tables.rows.length;
+	    len = len - 1;
+	    
+	    var inp1 = new_row.cells[0].getElementsByTagName('input')[0];
+	    inp1.id += len;
+	    inp1.value = '';
+	    
+	    var inp2 = new_row.cells[1].getElementsByTagName('select')[0];
+	    inp2.id += len;
+	    inp2.value = 'text';
+	    
+	    var inp3 = new_row.cells[2].getElementsByTagName('input')[0];
+	    inp3.id += len;
+	    inp3.checked = false;
+	    
+	    // Add the new row
+	    tables.appendChild(new_row);
+	    
+	    // Update minus buttons visibility
+	    updateMinusButtons();
+
 	}
 		
 	
