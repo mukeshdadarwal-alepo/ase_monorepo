@@ -156,5 +156,23 @@
     background-color: var(--alepo-dark950) !important;
     border-color: var(--alepo-color1000) !important;
     color: var(--alepo-color1000) !important;
-}    
+}
+.chosen-container-multi .chosen-choices li.search-choice{
+	margin: .3em .3em .3em .3em !important;
+    padding: 4px 18px 4px 10px !important;
+    color: var(--alepo-dark100) !important;
+    border: 0.2px solid var(--alepo-gray-dark-text) !important;
+    background-color: var(--alepo-nav200) !important;
+    border-radius: 5px !important;
+}  
+.chosen-container-multi .chosen-choices li.search-choice .search-choice-close{
+	top: 5px !important;
+}
+
+.moon .chosen-container-multi .chosen-choices li.search-choice {
+    color: var(--alepo-color1000) !important;
+    background-color: var(--alepo-dark800) !important;
+    border: 0.2px solid var(--alepo-dark400) !important;
+    background-image: var(--alepo-dark800) !important;
+}
 </style>
