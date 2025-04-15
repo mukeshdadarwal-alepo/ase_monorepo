@@ -12,6 +12,7 @@
 package com.alepo.se.crm.inventory.model.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryRepositoryHistory;
+
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;
@@ -20,6 +21,7 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
+
 import java.util.Date;
 
 
@@ -62,8 +64,10 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(63);
-        sb.append("{inventoryRepositoryHistoryIndex=");
+        StringBundler sb = new StringBundler(65);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", inventoryRepositoryHistoryIndex=");
         sb.append(inventoryRepositoryHistoryIndex);
         sb.append(", inventoryRepositoryIndex=");
         sb.append(inventoryRepositoryIndex);

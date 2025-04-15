@@ -18,6 +18,7 @@ import com.alepo.se.crm.inventory.service.StockTransferItemsLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl;
 import com.alepo.se.crm.inventory.util.InventoryDepletionThread;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -1288,6 +1289,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         }
         return listOfReservedInventories;
     }
+
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause,

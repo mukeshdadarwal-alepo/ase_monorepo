@@ -80,6 +80,7 @@
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="queryId" type="long">
 			<generator class="assigned" />
 		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="companyId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 	</class>
 	<class name="com.alepo.se.crm.inventory.model.impl.DispatchOrderImpl" table="DispatchOrder">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="DispatchOrderIndex" name="dispatchOrderIndex" type="long">
