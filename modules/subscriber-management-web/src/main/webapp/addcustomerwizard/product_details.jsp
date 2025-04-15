@@ -23,7 +23,7 @@
                   <label><alepo-core:message key="SUBSCRIPTION_TYPE"/></label>
                </alepo-core:div>
                <alepo-core:div class="row pb-2">
-                    <select class="form-control" name="subscriptionTypeSelect" id="subscriptionTypeSelect" placeholder="Select Tag"
+                    <select class="form-control simple-tags" name="subscriptionTypeSelect" id="subscriptionTypeSelect" placeholder="Select Tag"
                         multiple>
                         <%
                             List<String> tokenList = new ArrayList<String>();
@@ -86,7 +86,7 @@
         <alepo-core:div class="row description-div d-none pb-2 ">
             <label><alepo-core:message key="DESCRIPTION" /></label>
         </alepo-core:div>
-        <alepo-core:div class="row pb-2">
+        <alepo-core:div class="row pb-2 px-1">
             <div class="description-container">
                 <p name="textarea" class="productDescription gray-text" readonly></p>
                 <div class="description-popover"></div>
@@ -151,3 +151,10 @@
 		
      });
 </script>
+<style>
+.moon .alert-info, .portlet-msg-help, .portlet-msg-info, .portlet-msg-progress {
+    background-color: var(--alepo-dark950) !important;
+    border-color: var(--alepo-color1000) !important;
+    color: var(--alepo-color1000) !important;
+}    
+</style>
