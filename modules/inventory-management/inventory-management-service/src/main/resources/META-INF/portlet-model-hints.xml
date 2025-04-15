@@ -52,6 +52,7 @@
 		<field name="taxTypeIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.CustomQuery">
+		<field name="companyId" type="long" />
 		<field name="queryId" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.DispatchOrder">

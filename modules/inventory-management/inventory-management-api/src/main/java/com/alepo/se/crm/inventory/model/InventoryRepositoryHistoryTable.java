@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
