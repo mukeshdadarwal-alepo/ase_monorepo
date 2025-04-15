@@ -12,7 +12,6 @@
 package com.alepo.se.crm.inventory.model;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -48,6 +47,8 @@ public class InventoryRepositoryHistorySoap implements Serializable
         soapModel.setFromLocationType(model.getFromLocationType());
         soapModel.setOldStatus(model.getOldStatus());
         soapModel.setNewStatus(model.getNewStatus());
+        soapModel.setOldEsimStatus(model.getOldEsimStatus());
+        soapModel.setNewEsimStatus(model.getNewEsimStatus());
         soapModel.setCustomField1(model.getCustomField1());
         soapModel.setCustomField2(model.getCustomField2());
         soapModel.setCustomField3(model.getCustomField3());
@@ -305,6 +306,30 @@ public class InventoryRepositoryHistorySoap implements Serializable
     }
 
 
+    public int getOldEsimStatus()
+    {
+        return _oldEsimStatus;
+    }
+
+
+    public void setOldEsimStatus(int oldEsimStatus)
+    {
+        _oldEsimStatus = oldEsimStatus;
+    }
+
+
+    public int getNewEsimStatus()
+    {
+        return _newEsimStatus;
+    }
+
+
+    public void setNewEsimStatus(int newEsimStatus)
+    {
+        _newEsimStatus = newEsimStatus;
+    }
+
+
     public String getCustomField1()
     {
         return _customField1;
@@ -499,6 +524,8 @@ public class InventoryRepositoryHistorySoap implements Serializable
     private String _fromLocationType;
     private int _oldStatus;
     private int _newStatus;
+    private int _oldEsimStatus;
+    private int _newEsimStatus;
     private String _customField1;
     private String _customField2;
     private String _customField3;

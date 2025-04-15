@@ -12,7 +12,6 @@
 package com.alepo.se.crm.inventory.model.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryRepositoryHistory;
-
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;
@@ -21,7 +20,6 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
-
 import java.util.Date;
 
 
@@ -64,10 +62,8 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(61);
-        sb.append("{companyId=");
-        sb.append(companyId);
-        sb.append(", inventoryRepositoryHistoryIndex=");
+        StringBundler sb = new StringBundler(63);
+        sb.append("{inventoryRepositoryHistoryIndex=");
         sb.append(inventoryRepositoryHistoryIndex);
         sb.append(", inventoryRepositoryIndex=");
         sb.append(inventoryRepositoryIndex);
@@ -95,6 +91,10 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
         sb.append(oldStatus);
         sb.append(", newStatus=");
         sb.append(newStatus);
+        sb.append(", oldEsimStatus=");
+        sb.append(oldEsimStatus);
+        sb.append(", newEsimStatus=");
+        sb.append(newEsimStatus);
         sb.append(", customField1=");
         sb.append(customField1);
         sb.append(", customField2=");
@@ -212,6 +212,8 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
         }
         inventoryRepositoryHistoryImpl.setOldStatus(oldStatus);
         inventoryRepositoryHistoryImpl.setNewStatus(newStatus);
+        inventoryRepositoryHistoryImpl.setOldEsimStatus(oldEsimStatus);
+        inventoryRepositoryHistoryImpl.setNewEsimStatus(newEsimStatus);
         if (customField1 == null)
         {
             inventoryRepositoryHistoryImpl.setCustomField1("");
@@ -320,6 +322,8 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
         fromLocationType = objectInput.readUTF();
         oldStatus = objectInput.readInt();
         newStatus = objectInput.readInt();
+        oldEsimStatus = objectInput.readInt();
+        newEsimStatus = objectInput.readInt();
         customField1 = objectInput.readUTF();
         customField2 = objectInput.readUTF();
         customField3 = objectInput.readUTF();
@@ -405,6 +409,8 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
         }
         objectOutput.writeInt(oldStatus);
         objectOutput.writeInt(newStatus);
+        objectOutput.writeInt(oldEsimStatus);
+        objectOutput.writeInt(newEsimStatus);
         if (customField1 == null)
         {
             objectOutput.writeUTF("");
@@ -472,6 +478,8 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
     public String fromLocationType;
     public int oldStatus;
     public int newStatus;
+    public int oldEsimStatus;
+    public int newEsimStatus;
     public String customField1;
     public String customField2;
     public String customField3;

@@ -15,7 +15,6 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
-
 import java.util.Date;
 
 
@@ -58,6 +57,10 @@ public class InventoryRepositoryHistoryTable extends BaseTable<InventoryReposito
     public final Column<InventoryRepositoryHistoryTable, Integer> oldStatus = createColumn("oldStatus", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
     public final Column<InventoryRepositoryHistoryTable, Integer> newStatus = createColumn("newStatus", Integer.class, Types.INTEGER,
+            Column.FLAG_DEFAULT);
+    public final Column<InventoryRepositoryHistoryTable, Integer> oldEsimStatus = createColumn("oldEsimStatus", Integer.class, Types.INTEGER,
+            Column.FLAG_DEFAULT);
+    public final Column<InventoryRepositoryHistoryTable, Integer> newEsimStatus = createColumn("newEsimStatus", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
     public final Column<InventoryRepositoryHistoryTable, String> customField1 = createColumn("CustomField1", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

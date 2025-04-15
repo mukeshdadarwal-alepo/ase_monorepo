@@ -317,6 +317,38 @@ public interface InventoryRepositoryHistoryModel extends BaseModel<InventoryRepo
 
 
     /**
+     * Returns the old esim status of this inventory repository history.
+     *
+     * @return the old esim status of this inventory repository history
+     */
+    public int getOldEsimStatus();
+
+
+    /**
+     * Sets the old esim status of this inventory repository history.
+     *
+     * @param oldEsimStatus the old esim status of this inventory repository history
+     */
+    public void setOldEsimStatus(int oldEsimStatus);
+
+
+    /**
+     * Returns the new esim status of this inventory repository history.
+     *
+     * @return the new esim status of this inventory repository history
+     */
+    public int getNewEsimStatus();
+
+
+    /**
+     * Sets the new esim status of this inventory repository history.
+     *
+     * @param newEsimStatus the new esim status of this inventory repository history
+     */
+    public void setNewEsimStatus(int newEsimStatus);
+
+
+    /**
      * Returns the custom field1 of this inventory repository history.
      *
      * @return the custom field1 of this inventory repository history

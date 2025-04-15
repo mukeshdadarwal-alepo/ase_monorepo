@@ -1288,4 +1288,34 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         }
         return listOfReservedInventories;
     }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause,
+            Map<String, String> placeholderValues)
+    {
+        List<InventoryRepository> inventoryRepositoryList = new ArrayList<>();
+        try
+        {
+            String customQuery = SqlQueriesUtil.getInstance().getQuery(queryId);
+            customQuery = customQuery.replace("@APPLICATION_DATE@", AjaxHelper.getDbDateFormat(new Date()));
+            customQuery = customQuery.replace(StringPoolExt.SELECT_CLAUSE, "inventoryRepository.*");
+            customQuery = customQuery.replace(StringPoolExt.WHERE_CLAUSE, "1=1");
+            if (placeholderValues != null)
+            {
+                for (Map.Entry<String, String> entry : placeholderValues.entrySet())
+                {
+                    customQuery = customQuery.replace(entry.getKey(), entry.getValue());
+                }
+            }
+            logger.debug("CustomQuery: " + customQuery);
+            Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
+            classMap.put("inventoryRepository", UIHelper.returnEntityIMPL(InventoryRepository.class));
+            inventoryRepositoryList = (List) CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap, filterClause, 0, 99999);
+        }
+        catch (ClassNotFoundException e)
+        {
+            logger.error("Failed to get inventoryRepository list by custom query" + e.getMessage(), e);
+        }
+        return inventoryRepositoryList;
+    }
 }
