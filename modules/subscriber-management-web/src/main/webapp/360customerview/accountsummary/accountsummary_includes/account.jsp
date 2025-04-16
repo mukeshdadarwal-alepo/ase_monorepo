@@ -719,7 +719,7 @@
                 </div>
 
                 <alepo-core:div  dependson="startDate" id="startDate">
-                    <div class="row nowrap pb-2 mb-1"  id="block1_StartDate">
+                    <div class="row nowrap pb-2 mb-1" dependson="startDate" id="block1_StartDate">
                         <div class="col-lg-6 col-md-6 col-xs-6">
                             <label class="pull-text-right"><liferay-ui:message key="START_DATE" /></label>
                         </div>
@@ -753,7 +753,7 @@
                 </div>
                 
                 <alepo-core:div  dependson="hotlinestatus" id="hotlinestatus">
-					<div class="row nowrap"  id="block1_hotlineStatus">
+					<div class="row nowrap" dependson="hotlinestatus"  id="block1_hotlineStatus">
 		    			<div class="col-lg-6 col-md-6 col-xs-6  ">
 		    				<label class="pull-text-right"><liferay-ui:message key="HOTLINESTATUS" /></label>
 		    			</div>
