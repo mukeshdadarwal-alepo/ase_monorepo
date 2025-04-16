@@ -479,7 +479,7 @@
 				</c:if>
 
 				<alepo-core:div class="row nowrap" id="block2_lastPaymentDate" dependson="lastPaymentDate">
-					<div class="col-lg-6 col-md-6 col-xs-6">
+					<div class="col-lg-6 col-md-6 col-xs-6 pb-2">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAYMENT_DATE"/></label>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6">
@@ -488,21 +488,21 @@
 				</alepo-core:div>
 
 				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_paymentType" dependson="paymentType">
-					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-						<label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
-					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6">
-						<div class="d-flex align-items-center">
-							<label class="switch mr-2">
-								<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
-								<div class="slider round"></div>
-							</label>
-							<a href="javascript: void(0);" class="accountInformationChange mt-3" id="EnableDirectDebit" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 600);">
-								<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square gray-icon mt-1"></i>
-							</a>
-						</div>
-					</div>
-				</alepo-core:div>
+                  <div class="col-lg-6 col-md-6 col-xs-6">
+                    <label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
+                  </div>
+                  <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div style="display: flex; align-items: center;">
+                      <label class="switch mb-0" style="top: 2px !important;">
+                        <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
+                        <div class="slider round"></div>
+                      </label>
+                      <a href="javascript: void(0);" class="accountInformationChange" id="EnableDirectDebit" style="visibility: hidden; margin-left: 8px;" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 600);">
+                        <i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square gray-icon"></i>
+                      </a>
+                    </div>
+                  </div>
+                </alepo-core:div>
 
 				<c:if test="${cusPojo.subscriber.paymentType eq 1}">
 					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_directDebitStatus" dependson="status">
@@ -574,7 +574,7 @@
 				</c:if>
 
 				<c:if test="${!cusPojo.subscriber.isPrepaid}">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_gracePeriodDate" dependson="gracePeriodDate">
+					<alepo-core:div class="row nowrap mb-1" id="block2_gracePeriodDate" dependson="gracePeriodDate">
 						<div class="col-lg-6 col-md-6 col-xs-6">
 							<label class="pull-text-right"><liferay-ui:message key="GRACE_PERIOD_DATE"/></label>
 						</div>
@@ -585,16 +585,18 @@
 				</c:if>
 
 				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_itemizedBill" dependson="itemizedBill">
-					<div class="col-lg-6 col-md-6 col-xs-6">
-						<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
-					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6">
-						<label class="switch">
-							<input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
-							<div class="slider round"></div>
-						</label>
-					</div>
-				</alepo-core:div>
+                  <div class="col-lg-6 col-md-6 col-xs-6 pt-2">
+                    <label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
+                  </div>
+                  <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="d-flex align-items-center">
+                      <label class="switch">
+                        <input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
+                        <div class="slider round"></div>
+                      </label>
+                    </div>
+                  </div>
+                </alepo-core:div>
 				
 				<alepo-core:div class="row nowrap pb-2 mb-1" id="invoicePreference" dependson="INVOICE_PREFERENCE">
 					<div class="col-lg-6 col-md-6 col-xs-6">
@@ -643,10 +645,10 @@
             $('#paymentType').change(function() {
                 if ($('#paymentType').is(':checked')) {
                     $("#paymentType").val(1);
-                    $("#EnableDirectDebit").show();
+                    $("#EnableDirectDebit").css('visibility', 'visible');
                 } else {
                     $("#paymentType").val(0);
-                    $("#EnableDirectDebit").hide();
+                    $("#EnableDirectDebit").css('visibility', 'hidden');
                 }
             });
 
@@ -674,17 +676,17 @@
         function changePaymentType() {
             if ($('#paymentType').is(':checked')) {
                 $("#paymentType").val(1);
-                $("#EnableDirectDebit").show();
+                $("#EnableDirectDebit").css('visibility', 'visible');
             } else {
                 $("#paymentType").val(0);
-                $("#EnableDirectDebit").hide();
+                $("#EnableDirectDebit").css('visibility', 'hidden');
             }
 
             var paymentType = $("input[name='paymentType']").val();
             var postData = {};
             var url = '<%=editSubscriberAccount%>' + '&paymentType='+ paymentType;
             $.ajax({
-                url:  url,
+                url: url,
                 type: 'POST',
                 dataType: 'json',
                 data: postData,
