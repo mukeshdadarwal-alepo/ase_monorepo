@@ -357,10 +357,10 @@
 							</alepo-core:div>
 						</alepo-core:div>
 
-						<div class="actions alepo-card-footer mx-2">
-									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button float-right" iconClass="fa-solid fa-circle-check btn-icon" languageKey='MANAGESHARING_APPLY' dependson="apply"/>
-						</div>
 		</alepo-core:div>
+		<div class="actions alepo-card-footer mx-2">
+			<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button float-right" iconClass="fa-solid fa-circle-check btn-icon" languageKey='MANAGESHARING_APPLY' dependson="apply"/>
+		</div>
 <!-- 		<table class="display"> -->
 <!-- 			<thead> -->
 <!-- 				<tr class="portlet-section-header results-header"> -->
