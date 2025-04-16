@@ -167,7 +167,7 @@
 		    }else if($(this).parent().attr('class').indexOf('balanceAdjustment')>-1){
 		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','<%=balanceAdjustment%>',550,480);
 		    }else if($(this).parent().attr('class').indexOf('raiseOTCCharges')>-1){
-		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',500,450);
+		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',700,310);
 		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){
 		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','<%=listOTCCharges%>',1000,670);
 		    }else if($(this).parent().attr('class').indexOf('generatePerformaInvoice')>-1){
@@ -377,13 +377,13 @@
 
             <div id="hiddenContent" class="hidden-content row px-4" style="display: none;">
             <div class="qk-line"></div>
-			<alepo-core:div class="row nowrap pb-2 mb-1" dependson="manualexpiration" id="block2_manualexpiration">
+				<alepo-core:div class="row nowrap pb-2 mb-1" dependson="manualexpiration" id="block2_manualexpiration">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="USE_MANUAL_EXPIRATION_ACCOUNT" /></label>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6 expirationAccount">
-						<c:choose >
-							<c:when test="${cusPojo.subscriber.isPrepaid }">
+						<c:choose>
+							<c:when test="${cusPojo.subscriber.isPrepaid}">
 								<label><liferay-ui:message key="PREPAID_CONTRACT_TYPE" /></label>
 							</c:when>
 							<c:otherwise>
@@ -448,7 +448,7 @@
 									<c:otherwise>
 									 <label for="expiryDate">${cusPojo.subscriber.expiryDateString}</label>
 									 <alepo-core:span dependson="expiryDateEdit" >
-										<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=expiryDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 450, 380);">
+										<a href="javascript: void(0);" class="accountInformationChange mt-3" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=expiryDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 450, 380);">
 											<i id="block2_expiryDate_change" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 										</a>
 									  </alepo-core:span>
@@ -479,7 +479,7 @@
 				</c:if>
 
 				<alepo-core:div class="row nowrap" id="block2_lastPaymentDate" dependson="lastPaymentDate">
-					<div class="col-lg-6 col-md-6 col-xs-6">
+					<div class="col-lg-6 col-md-6 col-xs-6 pb-2">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAYMENT_DATE"/></label>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6">
@@ -487,26 +487,22 @@
 					</div>
 				</alepo-core:div>
 
-				<alepo-core:div  id="block2_paymentType" dependson="paymentType">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_paymentType" dependson="paymentType">
-						<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-							<label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6">
-								<label class="switch">
-									<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
-									<div class="slider round"></div>
-								</label>
-								<div class="" id="EnableDirectDebit">
-									<div class="col-lg-9 col-md-9 col-xs-9">
-									<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 600);">
-										<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square gray-icon mr-2 mt-2"></i>
-									</a>
-									</div>		
-								</div>
-						</div>
-					</alepo-core:div>
-				</alepo-core:div>
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_paymentType" dependson="paymentType">
+                  <div class="col-lg-6 col-md-6 col-xs-6">
+                    <label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
+                  </div>
+                  <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div style="display: flex; align-items: center;">
+                      <label class="switch mb-0" style="top: 2px !important;">
+                        <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
+                        <div class="slider round"></div>
+                      </label>
+                      <a href="javascript: void(0);" class="accountInformationChange" id="EnableDirectDebit" style="visibility: hidden; margin-left: 8px;" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 600);">
+                        <i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square gray-icon"></i>
+                      </a>
+                    </div>
+                  </div>
+                </alepo-core:div>
 
 				<c:if test="${cusPojo.subscriber.paymentType eq 1}">
 					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_directDebitStatus" dependson="status">
@@ -531,7 +527,7 @@
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label for="autoDataTopup"><%=autoTopUpValue%></label>
 						<% if(autoTopUpValue == "Yes") { %>
-							<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="AUTO_DATA_TOP_UP_DETAILS"/>', '${openPageUrl}&CMD=autoTopupDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/autoTopupDetails.jsp', 400, 300);">
+							<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange mt-3" onclick="modalPopup('<liferay-ui:message key="AUTO_DATA_TOP_UP_DETAILS"/>', '${openPageUrl}&CMD=autoTopupDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/autoTopupDetails.jsp', 400, 300);">
 								View Details
 							</a>
 						<%}%>
@@ -539,7 +535,7 @@
 				</alepo-core:div>
 				<%}%>
 
-				<alepo-core:div class="row nowrap" id="block2_lastPaidAmount" dependson="lastPaidAmount">
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastPaidAmount" dependson="lastPaidAmount">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
 					</div>
@@ -577,46 +573,42 @@
 					</alepo-core:div>
 				</c:if>
 
-				<c:if test="${!cusPojo.subscriber.isPrepaid }">
-					<alepo-core:div id="block2_gracePeriodDate" dependson="gracePeriodDate">
-						<alepo-core:div class="row nowrap" id="block2_gracePeriodDate" dependson="gracePeriodDate">
-							<div class="col-lg-6 col-md-6 col-xs-6">
-								<label class="pull-text-right"><liferay-ui:message key="GRACE_PERIOD_DATE"/></label>
-							</div>
-							<div class="col-lg-6 col-md-6 col-xs-6 ">
-								<label for="gracePeriodDate">${billingInfo.paymentDueDate}</label>
-							</div>
-						</alepo-core:div>
+				<c:if test="${!cusPojo.subscriber.isPrepaid}">
+					<alepo-core:div class="row nowrap mb-1" id="block2_gracePeriodDate" dependson="gracePeriodDate">
+						<div class="col-lg-6 col-md-6 col-xs-6">
+							<label class="pull-text-right"><liferay-ui:message key="GRACE_PERIOD_DATE"/></label>
+						</div>
+						<div class="col-lg-6 col-md-6 col-xs-6">
+							<label for="gracePeriodDate">${billingInfo.paymentDueDate}</label>
+						</div>
 					</alepo-core:div>
 				</c:if>
 
-				<alepo-core:div  id="block2_itemizedBill" dependson="itemizedBill">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_itemizedBill" dependson="itemizedBill">
-						<div class="col-lg-6 col-md-6 col-xs-6 pt-2 ">
-							<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-								<label class="switch">
-	  								<input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
-									<div class="slider round"></div>
-								</label>
-						</div>
-					</alepo-core:div>
-				</alepo-core:div>
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_itemizedBill" dependson="itemizedBill">
+                  <div class="col-lg-6 col-md-6 col-xs-6 pt-2">
+                    <label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
+                  </div>
+                  <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="d-flex align-items-center">
+                      <label class="switch">
+                        <input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
+                        <div class="slider round"></div>
+                      </label>
+                    </div>
+                  </div>
+                </alepo-core:div>
 				
-				<alepo-core:div dependson="INVOICE_PREFERENCE" id="invoicePreference" >
-		    		<div class="row nowrap pb-2 mb-1" id="block2_invoicePreference" >
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-							<label class="pull-text-right"><liferay-ui:message key="INVOICE_PREFERENCE"/></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 invoicePreference">
-							${invoicePreference}
-							<alepo-core:span   dependson="invoicePreference">
-							   <a href="javascript: void(0);" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="UPDATE_INVOICE_PREFERENCE" />', '${openPageUrl}&CMD=InvoicePreferenceEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/invoicePreferenceEdit.jsp', 400, 300);">
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="invoicePreference" dependson="INVOICE_PREFERENCE">
+					<div class="col-lg-6 col-md-6 col-xs-6">
+						<label class="pull-text-right"><liferay-ui:message key="INVOICE_PREFERENCE"/></label>
+					</div>
+					<div class="col-lg-6 col-md-6 col-xs-6 invoicePreference">
+						${invoicePreference}
+						<alepo-core:span dependson="invoicePreference">
+							<a href="javascript: void(0);" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="UPDATE_INVOICE_PREFERENCE" />', '${openPageUrl}&CMD=InvoicePreferenceEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/invoicePreferenceEdit.jsp', 400, 300);">
 								<i id="block2_edit_invoicePreference" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-							   </a>
-							</alepo-core:span>
-						</div>
+							</a>
+						</alepo-core:span>
 					</div>
 				</alepo-core:div>
 			</alepo-core:div>
@@ -653,10 +645,10 @@
             $('#paymentType').change(function() {
                 if ($('#paymentType').is(':checked')) {
                     $("#paymentType").val(1);
-                    $("#EnableDirectDebit").show();
+                    $("#EnableDirectDebit").css('visibility', 'visible');
                 } else {
                     $("#paymentType").val(0);
-                    $("#EnableDirectDebit").hide();
+                    $("#EnableDirectDebit").css('visibility', 'hidden');
                 }
             });
 
@@ -684,17 +676,17 @@
         function changePaymentType() {
             if ($('#paymentType').is(':checked')) {
                 $("#paymentType").val(1);
-                $("#EnableDirectDebit").show();
+                $("#EnableDirectDebit").css('visibility', 'visible');
             } else {
                 $("#paymentType").val(0);
-                $("#EnableDirectDebit").hide();
+                $("#EnableDirectDebit").css('visibility', 'hidden');
             }
 
             var paymentType = $("input[name='paymentType']").val();
             var postData = {};
             var url = '<%=editSubscriberAccount%>' + '&paymentType='+ paymentType;
             $.ajax({
-                url:  url,
+                url: url,
                 type: 'POST',
                 dataType: 'json',
                 data: postData,

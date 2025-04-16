@@ -49,9 +49,9 @@
                 <div class="row align-items-center">
                     <div class="px-0 col-auto">
                         <%if(null!=userDocuments){ %>
-                            <img onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');" src="<%= downloadPhotoURL%>&fileName=${cusPojo.profilePicDocument.filePathForBrowserDisplay}" class="profile-pic"/>
+                            <img onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto', 650, 375);" src="<%= downloadPhotoURL%>&fileName=${cusPojo.profilePicDocument.filePathForBrowserDisplay}" class="profile-pic"/>
                         <%}else { %>
-                            <a href="javascript: void(0);">	<i class="fa-solid fa-circle-user profile-pic" onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');"></i></a>
+                            <a href="javascript: void(0);"><i class="fa-solid fa-circle-user profile-pic" onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto', 650, 375);"></i></a>
                         <%} %>
                     </div>
                     <div class="col d-flex flex-nowrap">
