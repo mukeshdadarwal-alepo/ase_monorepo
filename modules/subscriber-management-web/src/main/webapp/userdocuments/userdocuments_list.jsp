@@ -122,7 +122,7 @@
     
     function addDocuments()
     {
-        modalPopup("Add Document",'<%=addURL%>&recId='+'<%=userIndex%>',900,400);
+        modalPopup("Add Document",'<%=addURL%>&recId='+'<%=userIndex%>',900,375);
         return false;
     }
 	

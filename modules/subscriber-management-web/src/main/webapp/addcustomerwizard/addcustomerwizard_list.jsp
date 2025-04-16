@@ -49,6 +49,7 @@ Date currentTime=new Date();
             if(stepInfo.currentStep != 0){
             $('#smartwizard').smartWizard("reset");
             document.getElementById("releaseId").reset();
+            resetTagsComponent();
             $('#smartwizard').smartWizard("goToStep", 1);
             $('.sw-btn-next').html('Next  <i class="fa-solid fa-angles-right btn-icon"></i>');
             $('.sw-btn-prev').html('<i class="fa-solid fa-angles-left btn-icon"></i> Previous');
