@@ -103,7 +103,7 @@ if(recId!= null){
 </script>
 <div class="container-fluid">
 	<div class="row px-1 taglib-search-iterator">
-	<legend><big><liferay-ui:message key="OPERATION_HISTORY_TEXT"/></big></legend>
+	<h4 class="px-2"><liferay-ui:message key="OPERATION_HISTORY_TEXT"/></h4>
 	<br/>
 		<div class="col-sm-12" <%=getDisplay("nasName")%>>
 		<table class="taglib-search-iterator" width="90%" border="1"  id="textSummary" >
