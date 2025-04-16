@@ -4398,3 +4398,7 @@ body.guest-site.signed-out .flex-fill {
     border-top-left-radius: 8px !important;
     border-top-right-radius: 8px !important;
 }
+
+.yui3-widget.yui3-widget-stacked{
+	z-index: 900 !important;
+}
