@@ -266,7 +266,7 @@ function dobValidate()
         		</alepo-core:div>
     		</alepo-core:div>
 
-			<alepo-core:div class="row pt-2">
+			<alepo-core:div class="row pt-2" dependson="referredByUserIndex">
         		<alepo-core:div class="col-md-3 px-0">
             		<label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER" dependson="referredByUserIndex"/></label>
         		</alepo-core:div>
