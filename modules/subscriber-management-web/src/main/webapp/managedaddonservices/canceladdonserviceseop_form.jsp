@@ -44,49 +44,65 @@ function onSuccessExecute(data){
 		</button>
         </alepo-core:div>
 <% } else { %>
+	<div class="container-fluid">
         <form id="alepo-manageservice-fm" name="<portlet:namespace/>mangeservice-fm" action="<%=cancelEopURL%>" method="POST">
             <input type="hidden" name="subscriberIndex" value="<%=subscriberIndex%>"/>
             <input type="hidden" name="serviceTransactionIndex" value="<%=serviceTransactionIndex%>">
-            <div class="note-message px-3">
-    			<label style="text-wrap: balance;">
-    				<%=LanguageUtil.format(Locale.getDefault(), "ACTIVE_UNTIL_EOP_CANCELLATION_DATE", cancellationDate) %>
-    			</label>
-    		</div>
-    		<br/>
-            <alepo-core:div class="taglib-search-iterator">
-                <alepo-core:div class="row mx-1">
-                    <alepo-core:div class="col-6 pb-2"><label><liferay-ui:message key="SERVICE_NAME" /></label></alepo-core:div>
-                    <alepo-core:div class="col-6 pb-2"><b> <%=serviceName%> </b>
-                    <input type="hidden" name="serviceName" value="<%=serviceName%>"> </alepo-core:div>
-                </alepo-core:div>
-                <alepo-core:div class="row mx-1">
-                    <alepo-core:div class="col-6 pb-2"><label><liferay-ui:message key="SERVICE_OPTION_NAME" /></label></alepo-core:div>
-                    <alepo-core:div class="col-6 pb-2"><b> <%=serviceOptionName%> </b>
-                    <input type="hidden" name="serviceOptionName" value="<%=serviceOptionName%>">
+
+            <alepo-core:div class="container">
+                <alepo-core:div class="row note-message">
+                    <alepo-core:div class="col">
+                        <label style="text-wrap: balance;">
+                            <%=LanguageUtil.format(Locale.getDefault(), "ACTIVE_UNTIL_EOP_CANCELLATION_DATE", cancellationDate) %>
+                        </label>
                     </alepo-core:div>
                 </alepo-core:div>
-                <alepo-core:div class="row mx-1">
-                	<alepo-core:div class="col-6 pb-2">
-                    	<label><liferay-ui:message key="CANCELLATION_DATE" /></label>
+
+                <alepo-core:div class="row my-2">
+                    <alepo-core:div class="col">
+                        <label><liferay-ui:message key="SERVICE_NAME" /></label>
                     </alepo-core:div>
-                   <alepo-core:div class="col-6 pb-2"><b> <%=cancellationDate%> </b>
-                    <input type="hidden" name="cancellationDate" value="<%=cancellationDate%>">
+                    <alepo-core:div class="col">
+                        <span><%=serviceName%></span>
+                        <input type="hidden" name="serviceName" value="<%=serviceName%>">
                     </alepo-core:div>
-                 </alepo-core:div>   
-                <alepo-core:div class="row px-4">
-                <alepo-core:div class="col-12 pb-2">
-	                    <alepo-core:div class="row"><label><liferay-ui:message key="Comments"/><font color="red">*</font></label>
-	                    </alepo-core:div>
-	                    <alepo-core:div class="row">
-	                    <textarea name="operationComment" class="required" maxchars="500" ></textarea>
-	                    </alepo-core:div>
-	               </alepo-core:div>
-	            </alepo-core:div>
-			</alepo-core:div>
-            <div class="actions alepo-card-footer p-3 mx-2">
-                <input type="submit" class="save-button" value="<liferay-ui:message key="Cancel at EOP"/>" />
+                </alepo-core:div>
+
+                <alepo-core:div class="row my-2">
+                    <alepo-core:div class="col">
+                        <label><liferay-ui:message key="SERVICE_OPTION_NAME" /></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="col">
+                        <span><%=serviceOptionName%></span>
+                        <input type="hidden" name="serviceOptionName" value="<%=serviceOptionName%>">
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <alepo-core:div class="row my-2">
+                    <alepo-core:div class="col">
+                        <label><liferay-ui:message key="CANCELLATION_DATE" /></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="col">
+                        <span><%=cancellationDate%></span>
+                        <input type="hidden" name="cancellationDate" value="<%=cancellationDate%>">
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <alepo-core:div class="row my-2">
+                    <alepo-core:div class="col-12">
+                        <label><liferay-ui:message key="Comments"/><font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-12">
+                        <textarea name="operationComment" class="required" maxchars="500" ></textarea>
+                    </alepo-core:div>
+                </alepo-core:div>
+            </alepo-core:div>
+            <div class="actions alepo-card-footer mx-2">
+                <button type="submit" class="save-button"><i class="fa-solid fa-xmark btn-icon"></i><liferay-ui:message key="CANCEL_SERVICE_AT_EOP"/>
+				</button>
                 <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/>
 				</button>
             </div>
         </form>
+       </div>
 <% } %>

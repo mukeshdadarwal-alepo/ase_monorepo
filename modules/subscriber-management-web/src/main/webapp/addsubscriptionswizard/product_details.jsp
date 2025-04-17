@@ -1,37 +1,5 @@
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%
 	long subscriberIndex=(Long)request.getAttribute("subscriberIndex");
@@ -74,13 +42,15 @@
       </alepo-core:select>
     </alepo-core:div>
   </alepo-core:div>
-  <alepo-core:div class="col-md-6 pb-2">
+  <alepo-core:div class="col-md-6 my-4 pl-0">
     <alepo-core:div class="row">
-      <label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/></label>
-    </alepo-core:div>
-    <alepo-core:div class="row">
-      <input type="hidden" id="productName"  name="productName" value="<%=request.getAttribute("productName") %>"/>
+      <alepo-core:div class="col-3">
+        <label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/></label>
+      </alepo-core:div>
+      <alepo-core:div class="col-9">
+        <input type="hidden" id="productName"  name="productName" value="<%=request.getAttribute("productName") %>"/>
       <%=request.getAttribute("productName") %>
+      </alepo-core:div>
     </alepo-core:div>
   </alepo-core:div>
   <alepo-core:div class="col-md-6 pb-2">

@@ -55,7 +55,7 @@
                           <label><liferay-ui:message key="Date of birth"/></label>
                         </div>
                         <div class="col-md-6 pb-2">
-                          <div class="row dateOfBirth"></div>
+                          <span class="dateOfBirth"></span>
                         </div>
                    </div>
                    <div class="row">
@@ -221,7 +221,7 @@
               <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="SUBSCRIPTION_INFORMATION" /></h4>
               <div class="alepo-card-body">
                 <div class="subscription-info-container">
-                  <div class="row mb-3">
+                  <div class="row my-2">
                     <div class="col-md-3"><label><liferay-ui:message key="PLAN" /></label></div>
                     <div class="col-md-9"><span class="productName"></span></div>
                   </div>
@@ -231,8 +231,8 @@
                     for(ServicesTransactions servicesTransaction:list){
                       ServiceOptions serviceOptions=ServiceOptionsLocalServiceUtil.getServiceOptions((long)servicesTransaction.getServiceOptionIndex());
                   %>
-                      <div class="service-transaction border_top_btm mb-3">
-                        <div class="row">
+                      <div class="service-transaction border_top_btm">
+                        <div class="row my-2">
                           <div class="col-md-2"><label>Service</label></div>
                           <div class="col-md-2"><%=serviceOptions.getServiceName() %></div>
                           <div class="col-md-2"><label>Option</label></div>
@@ -246,7 +246,7 @@
                       for(ServiceParameters serviceParameter: paramaeterList){
                         if(StringUtils.isNotEmpty(UIHelper.invokeMethod(servicesTransaction, serviceParameter.getServiceTransactionColumn()))){
                   %>
-                          <div class="service-parameter mb-2">
+                          <div class="service-parameter py-2 mb-2">
                             <div class="row">
                               <div class="col-md-3"><%=serviceParameter.getParameterName() %></div>
                               <div class="col-md-9"><%=UIHelper.invokeMethod(servicesTransaction, serviceParameter.getServiceTransactionColumn()) %></div>
@@ -255,9 +255,6 @@
                   <%
                         }
                       }
-                  %>
-                      <div class="mb-3"></div>
-                  <%
                     }
                   %>
                 </div>
