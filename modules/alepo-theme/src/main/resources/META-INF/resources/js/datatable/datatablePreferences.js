@@ -125,41 +125,67 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 			$("#preferenesContainer").append(parameterContainer);
 			$("#preferenesContainer").append(preferencesTable);
 		//$("#preferences-dialog").dialog("open" );
-		$( "#preferences-dialog" ).dialog({
-		    title: Liferay.Language.get('PREFERENCES'),
-		    autoOpen: true,
-		    height: 400,
-		    width: 650,
-		    modal: true,
-		    buttons: [
-		        {
-		            text: ''+Liferay.Language.get('SAVE_PREFERENCES'),
-		            click: function() {
-		                savePreferences();
-		            },
-		            class: "btn btn-outline-secondary"
-		        },
-		        {
-		            text: ''+Liferay.Language.get('CLEAR_PREFERENCES'),
-		            click: function() {
-		                clearPreferences();
-		            },
-		            class: "btn btn-outline-secondary"
-		        },
-		        {
-		            text: "Close",
-		            click: function() {
-						$('.min-vh-100').removeClass('popupoverlay');
-		                $(this).dialog("close").dialog("destroy");
-		            },
-		            class: "btn btn-outline-secondary"
-		        }
-		    ],
-		    close: function (event, ui) {
-		        $('.min-vh-100').removeClass('popupoverlay');
-		        $(this).dialog("close").dialog("destroy");
-		    }
-		});
+			$("#preferences-dialog").dialog({
+			    title: Liferay.Language.get('PREFERENCES'),
+			    autoOpen: true,
+			    height: 400,
+			    width: 650,
+			    modal: true,
+			    dialogClass: "aleposewrapper",
+			    buttons: [
+			        {
+			            text: Liferay.Language.get('SAVE_PREFERENCES'),
+			            click: function() {
+			                savePreferences();
+			            },
+			            class: "save-button"
+			        },
+			        {
+			            text: Liferay.Language.get('CLEAR_PREFERENCES'),
+			            click: function() {
+			                clearPreferences();
+			            },
+			            class: "restore-button"
+			        },
+			        {
+			            text: Liferay.Language.get('CLOSE_PREFERENCES'),
+			            click: function() {
+			                $('.min-vh-100').removeClass('popupoverlay');
+			                $(this).dialog("close").dialog("destroy");
+			            },
+			            class: "close-button"
+			        }
+			    ],
+			    close: function (event, ui) {
+			        $('.min-vh-100').removeClass('popupoverlay');
+			        $(this).dialog("close").dialog("destroy");
+			    },
+			    // Using the create callback to modify buttons after dialog creation
+			    create: function(event, ui) {
+			        $('.ui-dialog-buttonpane .save-button')
+			            .addClass('btn btn-primary')
+			            .html('<i class="fa-solid fa-floppy-disk btn-icon"></i> ' + Liferay.Language.get('SAVE_PREFERENCES'));
+			            
+			        $('.ui-dialog-buttonpane .restore-button')
+			            .addClass('btn btn-outline-secondary')
+			            .html('<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> ' + Liferay.Language.get('CLEAR_PREFERENCES'));
+			            
+			        $('.ui-dialog-buttonpane .close-button')
+			            .addClass('btn btn-outline-secondary')
+			            .html('<i class="fa-solid fa-xmark btn-outline-icon"></i> ' + Liferay.Language.get('CLOSE_PREFERENCES'));
+			            
+			        // Remove default jQuery UI button classes if needed
+			        $('.ui-dialog-buttonpane button')
+			        	.removeClass('ui-button ui-corner-all ui-widget')
+			        	.css({
+			        		'padding': '0px 15px 0px 15px'
+			        	})
+			        	.each(function() {
+			                // This applies the style directly to the element, which will override CSS rules
+			                this.style.setProperty('height', '27px', 'important');
+			            });
+			    }
+			});
 		$('.min-vh-100').addClass('popupoverlay');
 		$("#preferences-dialog").closest('.ui-dialog').css("top","60px");
 }
