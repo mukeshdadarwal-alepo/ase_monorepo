@@ -155,22 +155,22 @@ public class OpenIdConfigHelper
         Dictionary<String, Object> dictionary = new Hashtable<String, Object>();
         try
         {
-            String realm = company.getVirtualHostname().split("\\.")[0];
-            _logger.info("-------> Extracted Realm :  " + realm);
+            String realm = company.getWebId().toLowerCase();
+            _logger.info(" creating configuration for Realm :  " + realm);
             String issuerURL = (realm.equalsIgnoreCase("localhost"))
-                    ? (GetterUtil.getString(PropsUtil.get("alepo.keycloak.issuerURL"), StringPool.BLANK))
-                    : GetterUtil.getString(PropsUtil.get("alepo.keycloak.issuerURL"), StringPool.BLANK).replace("alepo", realm);
-            _logger.info("-------> Extracted issuerURL :  " + issuerURL);
-            String openIdConnectClientId = GetterUtil.getString(PropsUtil.get("alepo.keycloak.openIdConnectClientId"), StringPool.BLANK);
+                    ? (GetterUtil.getString(PropsUtil.get("alepo.sso.issuerURL"), StringPool.BLANK))
+                    : GetterUtil.getString(PropsUtil.get("alepo.sso.issuerURL"), StringPool.BLANK).replace("alepo", realm);
+            _logger.info("Keycloak redirection URL " + issuerURL);
+            String openIdConnectClientId = GetterUtil.getString(PropsUtil.get("alepo.sso.openIdConnectClientId"), StringPool.BLANK);
             String openIdConnectClientSecret = secret;
-            String providerName = GetterUtil.getString(PropsUtil.get("alepo.keycloak.providerName"), StringPool.BLANK);
+            String providerName = GetterUtil.getString(PropsUtil.get("alepo.sso.providerName"), StringPool.BLANK);
             if (issuerURL.isBlank() || openIdConnectClientId.isBlank() || openIdConnectClientSecret.isBlank() || providerName.isBlank())
             {
                 _logger.error("Please check the following configuration properties in portal-ext.properties");
-                _logger.error(" alepo.keycloak.issuerURL                 = " + issuerURL);
-                _logger.error(" alepo.keycloak.openIdConnectClientId     = " + openIdConnectClientId);
-                _logger.error(" alepo.keycloak.openIdConnectClientSecret = " + openIdConnectClientSecret);
-                _logger.error(" alepo.keycloak.providerName              = " + providerName);
+                _logger.error(" alepo.sso.issuerURL                 = " + issuerURL);
+                _logger.error(" alepo.sso.openIdConnectClientId     = " + openIdConnectClientId);
+                _logger.error(" alepo.sso.openIdConnectClientSecret = " + openIdConnectClientSecret);
+                _logger.error(" alepo.sso.providerName              = " + providerName);
                 throw new ProviderException("OpenId Connect provider information is not properly configured ! ");
             }
             //
