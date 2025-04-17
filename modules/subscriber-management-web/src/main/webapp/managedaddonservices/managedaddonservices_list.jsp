@@ -203,7 +203,7 @@
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
 		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
-		modalPopup('Cancel Services',url,"500","305");
+		modalPopup('Cancel Services',url,"500","315");
 		return url;
 	}
 	
