@@ -111,6 +111,7 @@ border-top-bottom-radius:0px;
 }
 </style>
 
+<div class="card mx-1">
 <form id="searchpcChannels" class="searchForm">
     <div class="accordion" id="alepo-search-accordion-PCPackage-Acc-searchtab">
         <div class="card">
@@ -157,7 +158,7 @@ border-top-bottom-radius:0px;
         </div>
     </div>
 </form>
-
+</div>
 <div class="card mx-1">
     <form id="pcChannelTable-list" method="post" autocomplete="off">
         <div class="alepo-list-header card-header list-header-padding border-bottom card-border-color">

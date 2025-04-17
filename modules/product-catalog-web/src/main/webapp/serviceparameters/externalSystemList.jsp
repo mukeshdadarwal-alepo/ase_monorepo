@@ -35,6 +35,7 @@
     }
 </script>
 
+<div class="card mx-1">
 <alepo-datatable:datatable tableIdentifier="oTableExternalServiceList"	
 	datatableColumns="
 		table.groupName,
@@ -55,6 +56,6 @@
 	</fnrender>
 		
 </alepo-datatable:datatable>
-<br>
-<button type="button" class="cancel-button"  id="cancel-button-ext" onclick="closePopup('listsPopup');"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+<button type="button" class="cancel-button" id="cancel-button-ext" onclick="closePopup('listsPopup');"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
 </button>
+</div>
