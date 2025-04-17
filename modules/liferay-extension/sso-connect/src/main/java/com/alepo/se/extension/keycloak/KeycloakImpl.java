@@ -1532,7 +1532,8 @@ public class KeycloakImpl implements KeycloakService
         }
     }
 
-        /**
+
+    /**
      * Verifies the authenticity and validity of a Keycloak access token
      *
      * @param tokenString The raw JWT token string to verify

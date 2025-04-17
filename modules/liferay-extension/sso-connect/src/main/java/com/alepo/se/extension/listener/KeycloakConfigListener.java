@@ -32,7 +32,7 @@ public class KeycloakConfigListener extends BaseModelListener<Company>
 {
 
     private static final Log LOGGER = LogFactoryUtil.getLog(KeycloakConfigListener.class);
-    private static final String KEYCLOAK_SSO_ENABLED_PROPERTY = "alepo.keycloak.sso.enabled";
+    private static final String KEYCLOAK_SSO_ENABLED_PROPERTY = "alepo.sso.enabled";
     @Reference
     private OpenIdConfigHelper openIdConfigHelper;
 
@@ -40,7 +40,7 @@ public class KeycloakConfigListener extends BaseModelListener<Company>
     @Activate
     protected void activate()
     {
-        LOGGER.info("KeycloakConfigListener activated with ExecutorService");
+        LOGGER.info("KeycloakConfigListener activated");
     }
 
 
