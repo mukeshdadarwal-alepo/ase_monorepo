@@ -1272,7 +1272,7 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            String identityProvider = GetterUtil.getString(PropsUtil.get("alepo.keycloak.providerName"), StringPool.BLANK);;
+            String identityProvider = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER_NAME), StringPool.BLANK);;
             _log.info("Updating Identity Provider: " + identityProvider + " in realm: " + realmName);
             org.keycloak.representations.idm.IdentityProviderRepresentation idp = getKeycloak().realm(realmName).identityProviders()
                     .get(identityProvider).toRepresentation();
@@ -1321,7 +1321,7 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            String clientId = GetterUtil.getString(PropsUtil.get("alepo.keycloak.openIdConnectClientId"), StringPool.BLANK);
+            String clientId = GetterUtil.getString(PropsUtil.get(PROP_SSO_CLIENT_ID), StringPool.BLANK);
             _log.info("Checking client configuration for: " + clientId + " in realm: " + realmName);
             List<org.keycloak.representations.idm.ClientRepresentation> clients = getKeycloak().realm(realmName).clients().findByClientId(clientId);
             if (clients.isEmpty())
@@ -1425,7 +1425,7 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            String clientId = GetterUtil.getString(PropsUtil.get("alepo.keycloak.openIdConnectClientId"), StringPool.BLANK);
+            String clientId = GetterUtil.getString(PropsUtil.get(PROP_SSO_CLIENT_ID), StringPool.BLANK);
             _log.info("Retrieving client secret for: " + clientId + " in realm: " + realmName);
             String accessToken = keycloak.tokenManager().getAccessTokenString();
             String clientUUID = findClientUUID(realmName, clientId, accessToken);
