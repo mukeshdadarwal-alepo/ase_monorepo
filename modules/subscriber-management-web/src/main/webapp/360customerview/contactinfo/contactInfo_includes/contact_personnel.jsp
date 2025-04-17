@@ -146,7 +146,7 @@ function dobValidate()
 		$("#securityAnswer").focus();
 		return false;
 		}
-		validateAndPopup('personneldetails-fm','Update Personal Details', '<%=openUpdatePopup.toString() %>',450,400);
+		validateAndPopup('personneldetails-fm','Update Personal Details', '<%=openUpdatePopup.toString() %>',410,300);
 	if($('#securityQuestion').val()=='')
 	{
 		$('[name="<portlet:namespace/>securityAnswer"]').val('');
@@ -257,16 +257,24 @@ function dobValidate()
             <alepo-core:div id="test" class="row pb-2" dependson="userIdentificationNo">
                 <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
             </alepo-core:div>
-            <alepo-core:div class="row"><label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label></alepo-core:div>
-            <alepo-core:div class="row pb-2">
-                <span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>
-            </alepo-core:div>
+            <alepo-core:div class="row pb-2 pt-3">
+        		<alepo-core:div class="col-md-3 px-0">
+            		<label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label>
+        		</alepo-core:div>
+        		<alepo-core:div class="col-md-9 px-0">
+            		<span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>
+        		</alepo-core:div>
+    		</alepo-core:div>
 
-            <alepo-core:div class="row"><label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER"  dependson="referredByUserIndex"/></label></alepo-core:div>
-            <alepo-core:div class="row pb-2" dependson="referredByUserIndex">
-                <span><%=(subscriberOj.getReferredByUserIndex()!=null && subscriberOj.getReferredByUserIndex()!=0)?SubscriberLocalServiceUtil.getSubscriber(subscriberOj.getReferredByUserIndex().longValue()).getSubscriberId():""%></span>
-                <input type="hidden" name="referredByUserIndex"  value="<%=(subscriberOj.getReferredByUserIndex()!=null)?subscriberOj.getReferredByUserIndex():""%>" />
-            </alepo-core:div>
+			<alepo-core:div class="row pt-2">
+        		<alepo-core:div class="col-md-3 px-0">
+            		<label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER" dependson="referredByUserIndex"/></label>
+        		</alepo-core:div>
+        		<alepo-core:div class="col-md-9 px-0">
+            		<span><%=(subscriberOj.getReferredByUserIndex()!=null && subscriberOj.getReferredByUserIndex()!=0)?SubscriberLocalServiceUtil.getSubscriber(subscriberOj.getReferredByUserIndex().longValue()).getSubscriberId():""%></span>
+                	<input type="hidden" name="referredByUserIndex"  value="<%=(subscriberOj.getReferredByUserIndex()!=null)?subscriberOj.getReferredByUserIndex():""%>" />
+        		</alepo-core:div>
+    		</alepo-core:div>
 		</alepo-core:div>
         <alepo-core:div class="col-md-6 pb-2">
             <alepo-core:div class="row"><label for="company"><alepo-core:message key="COMPANY_NAME" dependson="company" /></label></alepo-core:div>

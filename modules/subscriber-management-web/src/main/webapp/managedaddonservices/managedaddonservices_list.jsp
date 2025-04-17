@@ -191,7 +191,7 @@
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
 		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
-		modalPopup('Update Services',url,"500","400");
+		modalPopup('Update Services',url,"580","400");
 		return url;
 	}
 	
@@ -203,7 +203,7 @@
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
 		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
-		modalPopup('Cancel Services',url,"500","280");
+		modalPopup('Cancel Services',url,"500","305");
 		return url;
 	}
 	
@@ -217,7 +217,7 @@
 		url=url.replace("SERVICE_TRANSACTION_INDEX",serviceTransactionIndex);
 		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
 		url += '&isSwitchProductScheduled=' + isSwitchProductScheduled;
-		modalPopup('Cancel Service at EOP',url,"500","400");
+		modalPopup('Cancel Service at EOP',url,"480","350");
 		return url;
 	}
 
@@ -271,7 +271,7 @@
 				if(oObj['purchaseOption'] != 0 && oObj['autorenew'] == 1 && oObj['cancelAllowed'] == 1)
 				{
 					actionString=actionString+'<li>';
-					actionString += '<a href="javascript:;;" id="cancel-eop-'+oObj['ServiceOptionIndex']+'" onclick="addParamToCancelEopLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');">Cancel at EOP</a>';
+					actionString += '<a href="javascript:;;" id="cancel-eop-'+oObj['ServiceOptionIndex']+'" onclick="addParamToCancelEopLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');"><liferay-ui:message key="CANCEL_SERVICE_AT_EOP" /></a>';
 					actionString=actionString+'</li>';
 				}
 		 <%	} %>

@@ -29,7 +29,6 @@
 
     <form id="contactdetails-fm" name="<portlet:namespace/>fm" action="<%= contactDetailsActionURL %>" method="POST" >
         <input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
-        <div class="alepo-card-body">
             <div class="taglib-search-iterator row px-4">
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row"><label for="email"><alepo-core:message key="EMAIL" /></label></alepo-core:div>
@@ -66,7 +65,6 @@
                     </alepo-core:div>
                 </alepo-core:div>
             </div>
-        </div>
         <div class="actions alepo-card-footer mx-2">
             <br/>
             <br/>  
