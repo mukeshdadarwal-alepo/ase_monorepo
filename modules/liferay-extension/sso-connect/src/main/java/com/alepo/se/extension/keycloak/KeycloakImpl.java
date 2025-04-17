@@ -843,7 +843,7 @@ public class KeycloakImpl implements KeycloakService
             }
             return company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID))
                     ? SOURCE_REALM
-                    : company.getVirtualHostname().split("\\.")[0].toLowerCase();
+                    : company.getWebId().toLowerCase();
         }
         catch (Exception e)
         {
