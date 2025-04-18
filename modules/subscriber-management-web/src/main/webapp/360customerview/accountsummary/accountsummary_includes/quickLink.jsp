@@ -47,7 +47,7 @@ hr{
 		</div>
 	</alepo-core:div>
 
-	<alepo-core:div class="row qk-row" dependson="viewPassword">
+	<alepo-core:div class="row qk-row" dependson="viewPassword" style="display: none;">
 		<div class="col-lg-12">
 			<a href="javascript:;;"  class="quickLinkViewPassword" id="quickLinkViewPasswordURL"
 			onClick="modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,240); return false;">

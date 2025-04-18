@@ -677,7 +677,7 @@
 					</alepo-core:div>
 				</c:if>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="customerType" id="block1_customerType">
+				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="customerType" id="block1_customerType" style="display:none;">
 					<div class="col-lg-6 col-md-6 col-xs-6 ">
 						<label class="pull-text-right"><liferay-ui:message key="CUSTOMER_TYPE"/></label>
 					</div>
@@ -686,7 +686,7 @@
 					</div>
 				</alepo-core:div>
 
-				<alepo-core:div  dependson="enableSelfCareAccess" id="enableSelfCareAccess">
+				<alepo-core:div  dependson="enableSelfCareAccess" id="enableSelfCareAccess" style="display: none;">
                     <div class="row nowrap pb-2 mb-1"  id="block1_enableSelfCareAccess">
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
                             <label class="pull-text-right"><liferay-ui:message key="ENABLE_SELF_CARE_ACCESS" /></label>
@@ -734,7 +734,7 @@
                     </div>
                 </alepo-core:div>
 
-                <div class="row nowrap pb-2 mb-1" dependson="firstLogon" id="block1_firstLogon">
+                <div class="row nowrap pb-2 mb-1" dependson="firstLogon" id="block1_firstLogon" style="display: none;">
                     <div class="col-lg-6 col-md-6 col-xs-6">
                         <label class="pull-text-right"><liferay-ui:message key="FIRST_LOGON" /></label>
                     </div>
@@ -803,7 +803,7 @@
                     </div>
                 </alepo-core:div> -->
 
-                <div class="row nowrap pb-2 mb-1" dependson="comments" id="block1_comments">
+                <div class="row nowrap pb-2 mb-1" dependson="comments" id="block1_comments" style="display:none;">
                     <div class="col-lg-6 col-md-6 col-xs-6">
                         <label class="pull-text-right"><liferay-ui:message key="NOTES" /></label>
                     </div>
