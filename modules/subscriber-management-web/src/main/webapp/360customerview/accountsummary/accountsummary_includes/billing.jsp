@@ -494,26 +494,36 @@
 						<label for="allowedOutstanding"><%=payment.getCreateDateString() %></label>
 					</div>
 				</alepo-core:div>
-
-				<alepo-core:div  id="block2_paymentType" dependson="paymentType">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_paymentType" dependson="paymentType">
-						<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-							<label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-	      							<label class="switch">
-										<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
-										<div class="slider round"></div>
-									</label>
-	    						<div class="" id="EnableDirectDebit">
-										<div class="col-lg-9 col-md-9 col-xs-9">
-										<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 600);">
-											<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square gray-icon mr-2 mt-2"></i>
-										</a>
-										</div>
-	   						 	</div>
-						</div>
-					</alepo-core:div>
+				
+				<!-- Direct Debit Status with Message Keys -->
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_paymentType" dependson="paymentType">
+				    <div class="col-lg-6 col-md-6 col-xs-6 pt-2">
+				        <label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
+				    </div>
+				    <div class="col-lg-6 col-md-6 col-xs-6 pt-2">
+				        <div class="d-flex align-items-center">
+				            <!-- Toggle switch -->
+				            <label class="switch">
+				                <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
+				                <div class="slider round"></div>
+				            </label>
+				            <!-- Status Indicator -->
+				            <div class="ml-2 direct-debit-status mb-1">
+				                <span id="status-enrolled" style="display:none; color:#31B404;">
+				                	<liferay-ui:message key="ENROLLED"/>
+				                </span>
+				                <span id="status-not-enrolled" style="display:none; color:#980000;">
+				                    <liferay-ui:message key="NOT_ENROLLED"/>
+				                </span>
+				            </div>
+				            <!-- Bank details link -->
+				            <div class="ml-2" id="EnableDirectDebit" style="display:none;">
+				                <a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 600);">
+				                    <i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square gray-icon mb-2"></i>
+				                </a>
+				            </div>
+				        </div>
+				    </div>
 				</alepo-core:div>
 
 				<c:if test="${cusPojo.subscriber.paymentType eq 1}">
@@ -639,19 +649,27 @@
                 $("#paymentType").val(0);
                 $("#paymentType").removeAttr('checked');
                 $("#EnableDirectDebit").hide();
+                $("#status-enrolled").hide();
+                $("#status-not-enrolled").show();
             } else {
                 $("#paymentType").val(1);
                 $("#paymentType").attr('checked', 'checked');
                 $("#EnableDirectDebit").show();
+                $("#status-enrolled").show();
+                $("#status-not-enrolled").hide();
             }
 
             $('#paymentType').change(function() {
                 if ($('#paymentType').is(':checked')) {
                     $("#paymentType").val(1);
                     $("#EnableDirectDebit").show();
+                    $("#status-enrolled").show();
+                    $("#status-not-enrolled").hide();
                 } else {
                     $("#paymentType").val(0);
                     $("#EnableDirectDebit").hide();
+                    $("#status-enrolled").hide();
+                    $("#status-not-enrolled").show();
                 }
             });
 

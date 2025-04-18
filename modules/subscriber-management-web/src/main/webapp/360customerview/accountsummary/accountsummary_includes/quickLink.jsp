@@ -47,7 +47,7 @@ hr{
 		</div>
 	</alepo-core:div>
 
-	<alepo-core:div class="row qk-row" dependson="viewPassword">
+	<alepo-core:div class="row qk-row" dependson="viewPassword" style="display: none;">
 		<div class="col-lg-12">
 			<a href="javascript:;;"  class="quickLinkViewPassword" id="quickLinkViewPasswordURL"
 			onClick="modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,240); return false;">
@@ -56,7 +56,7 @@ hr{
 		</div>
 	</alepo-core:div>
 
-	<alepo-core:div class="row qk-row" dependson="block">
+<%-- 	<alepo-core:div class="row qk-row" dependson="block">
 		<div class="col-lg-12">
 			<c:choose>
 				<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
@@ -75,7 +75,7 @@ hr{
 				</c:when>
 			</c:choose>
 		</div>
-	</alepo-core:div>
+	</alepo-core:div> --%>
     <div class="qk-line"></div>
 	<c:if test="${isActive eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="freeze">
