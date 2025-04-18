@@ -879,15 +879,6 @@ document.addEventListener('keydown', function(event) {
                     </alepo-core:div>
                 </alepo-core:div>
                 
-                <alepo-core:div class="col-md-6 pb-2">
-                    <alepo-core:div class="row" dependson="executionOrder">
-                        <label><liferay-ui:message key="executionOrder" /><font color="red">*</font></label>
-                    </alepo-core:div>
-                    <alepo-core:div class="row" dependson="executionOrder">
-                        <alepo-core:input type="text" id="executionOrder" size="35" name="executionOrder" class="required" value="${webhookConfig.executionOrder}" />
-                    </alepo-core:div>
-                </alepo-core:div>
-                
                 <alepo-core:div class="col-md-6 pb-2 mt-4 pl-4">
                     <alepo-core:div class="row" dependson="active">
                         <alepo-core:check id="active" name="active" checked="${webhookConfig.active}" />
@@ -897,7 +888,7 @@ document.addEventListener('keydown', function(event) {
                     </alepo-core:div>
                 </alepo-core:div>
                 
-				<alepo-core:div class="col-md-6 pb-2">
+                <alepo-core:div class="col-md-6 pb-2">
 				    <alepo-core:div class="row" dependson="schema">
 				        <label><liferay-ui:message key="Schema" /><font color="red">*</font></label>
 				    </alepo-core:div>
@@ -1033,93 +1024,21 @@ document.addEventListener('keydown', function(event) {
                     </alepo-core:div>
                 </alepo-core:div>
                 
-                <!-- Parameters Section -->
-                <alepo-core:div class="col-md-12 pb-2" style="display: none;">
-                    <alepo-core:div class="row">
-                        <fieldset style="width:100%">
-                            <legend>
-                                <label><liferay-ui:message key="parameters" /></label>
-                            </legend>
-                            <alepo-core:div>
-                                <button type="button" onclick="addParameterRow();" class="add-button float-right"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD" /></button>
-                            </alepo-core:div>
-                            <div class="alert alert-info">
-                                <strong><liferay-ui:message key="available-template-variables" />:</strong>
-                                <p class="text-muted mb-0">
-                                    {{subscriber.subscriberId}}, {{subscriber.name}}, {{subscriber.email}}
-                                </p>
-                            </div>
-                            <table id="parametersTable" class="taglib-search-iterator" width="100%">
-                                <thead>
-                                    <tr class="portlet-section-header results-header">
-                                        <th width="35%" class="pl-4">
-                                            <label>
-                                                <liferay-ui:message key="parameter-name" />
-                                                <font color="red">*</font>
-                                            </label>
-                                        </th>
-                                        <th width="35%" class="pl-4">
-                                            <label>
-                                                <liferay-ui:message key="parameter-value" />
-                                            </label>
-                                        </th>
-                                        <th width="30%">&nbsp;</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="<portlet:namespace />parametersContainer">
-                                    <!-- Template row - hidden, used for adding new rows -->
-                                    <tr class="parameter-row-template" style="display: none;">
-                                        <td align="center">
-                                            <input type="text" class="form-control parameter-name" name="parameterNames" placeholder="Parameter Name" />
-                                        </td>
-                                        <td align="center">
-                                            <input type="text" class="form-control parameter-value" name="parameterValues" placeholder="Parameter Value" />
-                                        </td>
-                                        <td align="center">
-                                            <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_PARAMETER"/></button>
-                                        </td>
-                                    </tr>
-                                    
-                                    <%
-                                    List<WebhookParameter> bodyParams = parameters.stream().filter(p -> "body".equals(p.getType())).collect(Collectors.toList());
-                                    if (bodyParams.isEmpty()) {
-                                    %>
-                                        <tr class="parameter-row">
-                                            <td align="center">
-                                                <input type="text" class="form-control parameter-name" name="parameterNames" value="subscriberId" />
-                                            </td>
-                                            <td align="center">
-                                                <input type="text" class="form-control parameter-value" name="parameterValues" value="{{subscriber.subscriberId}}" />
-                                            </td>
-                                            <td align="center">
-                                                <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_PARAMETER" /></button>
-                                            </td>
-                                        </tr>
-                                    <%
-                                    } else {
-                                        for (WebhookParameter param : bodyParams) {
-                                    %>
-                                        <tr class="parameter-row">
-                                            <td align="center">
-                                                <input type="text" class="form-control parameter-name" name="parameterNames" value="<%= param.getName() %>" />
-                                            </td>
-                                            <td align="center">
-                                                <input type="text" class="form-control parameter-value" name="parameterValues" value="<%= param.getValue() %>" />
-                                            </td>
-                                            <td align="center">
-                                                <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_PARAMETER" /></button>
-                                                <input type="hidden" name="parameterIds" value="<%= param.getWebhookParameterId() %>" />
-                                            </td>
-                                        </tr>
-                                    <%
-                                        }
-                                    }
-                                    %>
-                                </tbody>
-                            </table>
-                        </fieldset>
+                <alepo-core:div class="col-md-12 pb-2">
+                    <alepo-core:div class="row" dependson="httpBody">
+                        <label><liferay-ui:message key="HTTP Body (JSON)" /><font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="httpBody">
+                        <textarea id="httpBody" name="httpBody" class="form-control required" rows="10" style="font-family: monospace;">
+                        {
+				        "subscriberId": "{{subscriber.subscriberId}}",
+				        "email": "{{subscriber.email}}",
+				        "status": "{{subscriber.status}}"
+					    }
+						</textarea>
                     </alepo-core:div>
                 </alepo-core:div>
+                
             </alepo-core:div>
             
             <alepo-core:div class="actions alepo-card-footer mx-2">
