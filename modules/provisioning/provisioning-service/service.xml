@@ -176,11 +176,7 @@
         <column name="url" type="String" db-name="url"/>
         <column name="httpMethod" type="String" db-name="httpMethod"/>
         <column name="active" type="boolean" db-name="active"/>
-        <column name="executionOrder" type="long" db-name="executionOrder"/>
-        <column name="async" type="boolean" db-name="async"/>
-        <order by="asc">
-            <order-column name="executionOrder" />
-        </order>
+        <column name="httpBody" type="String" db-name="httpBody"/>
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
         </finder>
@@ -201,7 +197,6 @@
             <finder-column name="companyId" />
             <finder-column name="eventType" />
             <finder-column name="httpMethod" />
-            <finder-column name="executionOrder" />
         </finder>
     </entity>
     

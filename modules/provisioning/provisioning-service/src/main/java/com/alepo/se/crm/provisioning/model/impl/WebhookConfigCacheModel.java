@@ -64,7 +64,7 @@ public class WebhookConfigCacheModel implements CacheModel<WebhookConfig>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
+        StringBundler sb = new StringBundler(23);
         sb.append("{webhookConfigId=");
         sb.append(webhookConfigId);
         sb.append(", companyId=");
@@ -85,10 +85,8 @@ public class WebhookConfigCacheModel implements CacheModel<WebhookConfig>, Exter
         sb.append(httpMethod);
         sb.append(", active=");
         sb.append(active);
-        sb.append(", executionOrder=");
-        sb.append(executionOrder);
-        sb.append(", async=");
-        sb.append(async);
+        sb.append(", httpBody=");
+        sb.append(httpBody);
         sb.append("}");
         return sb.toString();
     }
@@ -157,8 +155,14 @@ public class WebhookConfigCacheModel implements CacheModel<WebhookConfig>, Exter
             webhookConfigImpl.setHttpMethod(httpMethod);
         }
         webhookConfigImpl.setActive(active);
-        webhookConfigImpl.setExecutionOrder(executionOrder);
-        webhookConfigImpl.setAsync(async);
+        if (httpBody == null)
+        {
+            webhookConfigImpl.setHttpBody("");
+        }
+        else
+        {
+            webhookConfigImpl.setHttpBody(httpBody);
+        }
         webhookConfigImpl.resetOriginalValues();
         return webhookConfigImpl;
     }
@@ -177,8 +181,7 @@ public class WebhookConfigCacheModel implements CacheModel<WebhookConfig>, Exter
         url = objectInput.readUTF();
         httpMethod = objectInput.readUTF();
         active = objectInput.readBoolean();
-        executionOrder = objectInput.readLong();
-        async = objectInput.readBoolean();
+        httpBody = objectInput.readUTF();
     }
 
 
@@ -230,8 +233,14 @@ public class WebhookConfigCacheModel implements CacheModel<WebhookConfig>, Exter
             objectOutput.writeUTF(httpMethod);
         }
         objectOutput.writeBoolean(active);
-        objectOutput.writeLong(executionOrder);
-        objectOutput.writeBoolean(async);
+        if (httpBody == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(httpBody);
+        }
     }
 
     public long webhookConfigId;
@@ -244,6 +253,5 @@ public class WebhookConfigCacheModel implements CacheModel<WebhookConfig>, Exter
     public String url;
     public String httpMethod;
     public boolean active;
-    public long executionOrder;
-    public boolean async;
+    public String httpBody;
 }

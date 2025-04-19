@@ -21,7 +21,7 @@ create index IX_4545C011 on externaltransactionlog (companyId);
 
 create index IX_8DE23D2 on webhook_config (companyId, active);
 create index IX_C31606C6 on webhook_config (companyId, eventType[$COLUMN_LENGTH:75$], active);
-create unique index IX_45A05893 on webhook_config (companyId, eventType[$COLUMN_LENGTH:75$], httpMethod[$COLUMN_LENGTH:75$], executionOrder);
+create unique index IX_AE0CFB89 on webhook_config (companyId, eventType[$COLUMN_LENGTH:75$], httpMethod[$COLUMN_LENGTH:75$]);
 
 create unique index IX_869E102 on webhook_parameter (companyId, webhookConfigId, name[$COLUMN_LENGTH:75$]);
 create index IX_962488CB on webhook_parameter (webhookConfigId, companyId);

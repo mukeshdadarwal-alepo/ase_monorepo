@@ -788,77 +788,70 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
 
     /**
      * Returns the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; or throws a
-     * <code>NoSuchWebhookConfigException</code> if it could not be found.
+     * httpMethod = &#63; or throws a <code>NoSuchWebhookConfigException</code> if it
+     * could not be found.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the matching webhook config
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public WebhookConfig findByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
-            throws NoSuchWebhookConfigException;
+    public WebhookConfig findByHttpMethod(long companyId, String eventType, String httpMethod) throws NoSuchWebhookConfigException;
 
 
     /**
      * Returns the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
+     * httpMethod = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
-    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder);
+    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod);
 
 
     /**
      * Returns the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
+     * httpMethod = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @param useFinderCache whether to use the finder cache
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
-    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder, boolean useFinderCache);
+    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, boolean useFinderCache);
 
 
     /**
      * Removes the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; from the database.
+     * httpMethod = &#63; from the database.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the webhook config that was removed
      */
-    public WebhookConfig removeByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
-            throws NoSuchWebhookConfigException;
+    public WebhookConfig removeByHttpMethod(long companyId, String eventType, String httpMethod) throws NoSuchWebhookConfigException;
 
 
     /**
      * Returns the number of webhook configs where companyId = &#63; and eventType = &#63;
-     * and httpMethod = &#63; and executionOrder = &#63;.
+     * and httpMethod = &#63;.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the number of matching webhook configs
      */
-    public int countByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder);
+    public int countByHttpMethod(long companyId, String eventType, String httpMethod);
 
 
     /**

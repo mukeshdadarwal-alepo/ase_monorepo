@@ -90,8 +90,7 @@
 		<field name="url" type="String" />
 		<field name="httpMethod" type="String" />
 		<field name="active" type="boolean" />
-		<field name="executionOrder" type="long" />
-		<field name="async" type="boolean" />
+		<field name="httpBody" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.WebhookParameter">
 		<field name="webhookParameterId" type="long" />

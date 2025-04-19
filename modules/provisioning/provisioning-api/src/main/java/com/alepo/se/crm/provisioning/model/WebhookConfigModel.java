@@ -241,42 +241,18 @@ public interface WebhookConfigModel extends BaseModel<WebhookConfig>, ShardedMod
 
 
     /**
-     * Returns the execution order of this webhook config.
+     * Returns the http body of this webhook config.
      *
-     * @return the execution order of this webhook config
+     * @return the http body of this webhook config
      */
-    public long getExecutionOrder();
+    @AutoEscape
+    public String getHttpBody();
 
 
     /**
-     * Sets the execution order of this webhook config.
+     * Sets the http body of this webhook config.
      *
-     * @param executionOrder the execution order of this webhook config
+     * @param httpBody the http body of this webhook config
      */
-    public void setExecutionOrder(long executionOrder);
-
-
-    /**
-     * Returns the async of this webhook config.
-     *
-     * @return the async of this webhook config
-     */
-    public boolean getAsync();
-
-
-    /**
-     * Returns <code>true</code> if this webhook config is async.
-     *
-     * @return <code>true</code> if this webhook config is async; <code>false</code>
-     *         otherwise
-     */
-    public boolean isAsync();
-
-
-    /**
-     * Sets whether this webhook config is async.
-     *
-     * @param async the async of this webhook config
-     */
-    public void setAsync(boolean async);
+    public void setHttpBody(String httpBody);
 }

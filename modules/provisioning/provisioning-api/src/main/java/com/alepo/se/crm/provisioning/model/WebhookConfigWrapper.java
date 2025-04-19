@@ -51,8 +51,7 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
         attributes.put("url", getUrl());
         attributes.put("httpMethod", getHttpMethod());
         attributes.put("active", isActive());
-        attributes.put("executionOrder", getExecutionOrder());
-        attributes.put("async", isAsync());
+        attributes.put("httpBody", getHttpBody());
         return attributes;
     }
 
@@ -110,15 +109,10 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
         {
             setActive(active);
         }
-        Long executionOrder = (Long) attributes.get("executionOrder");
-        if (executionOrder != null)
+        String httpBody = (String) attributes.get("httpBody");
+        if (httpBody != null)
         {
-            setExecutionOrder(executionOrder);
-        }
-        Boolean async = (Boolean) attributes.get("async");
-        if (async != null)
-        {
-            setAsync(async);
+            setHttpBody(httpBody);
         }
     }
 
@@ -132,18 +126,6 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
     public boolean getActive()
     {
         return model.getActive();
-    }
-
-
-    /**
-     * Returns the async of this webhook config.
-     *
-     * @return the async of this webhook config
-     */
-    @Override
-    public boolean getAsync()
-    {
-        return model.getAsync();
     }
 
 
@@ -196,14 +178,14 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
 
 
     /**
-     * Returns the execution order of this webhook config.
+     * Returns the http body of this webhook config.
      *
-     * @return the execution order of this webhook config
+     * @return the http body of this webhook config
      */
     @Override
-    public long getExecutionOrder()
+    public String getHttpBody()
     {
-        return model.getExecutionOrder();
+        return model.getHttpBody();
     }
 
 
@@ -292,19 +274,6 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
     }
 
 
-    /**
-     * Returns <code>true</code> if this webhook config is async.
-     *
-     * @return <code>true</code> if this webhook config is async; <code>false</code>
-     *         otherwise
-     */
-    @Override
-    public boolean isAsync()
-    {
-        return model.isAsync();
-    }
-
-
     @Override
     public void persist()
     {
@@ -321,18 +290,6 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
     public void setActive(boolean active)
     {
         model.setActive(active);
-    }
-
-
-    /**
-     * Sets whether this webhook config is async.
-     *
-     * @param async the async of this webhook config
-     */
-    @Override
-    public void setAsync(boolean async)
-    {
-        model.setAsync(async);
     }
 
 
@@ -385,14 +342,14 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
 
 
     /**
-     * Sets the execution order of this webhook config.
+     * Sets the http body of this webhook config.
      *
-     * @param executionOrder the execution order of this webhook config
+     * @param httpBody the http body of this webhook config
      */
     @Override
-    public void setExecutionOrder(long executionOrder)
+    public void setHttpBody(String httpBody)
     {
-        model.setExecutionOrder(executionOrder);
+        model.setHttpBody(httpBody);
     }
 
 

@@ -2226,25 +2226,23 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
 
     /**
      * Returns the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; or throws a
-     * <code>NoSuchWebhookConfigException</code> if it could not be found.
+     * httpMethod = &#63; or throws a <code>NoSuchWebhookConfigException</code> if it
+     * could not be found.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the matching webhook config
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
     @Override
-    public WebhookConfig findByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
-            throws NoSuchWebhookConfigException
+    public WebhookConfig findByHttpMethod(long companyId, String eventType, String httpMethod) throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = fetchByHttpMethod(companyId, eventType, httpMethod, executionOrder);
+        WebhookConfig webhookConfig = fetchByHttpMethod(companyId, eventType, httpMethod);
         if (webhookConfig == null)
         {
-            StringBundler sb = new StringBundler(10);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("companyId=");
             sb.append(companyId);
@@ -2252,8 +2250,6 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
             sb.append(eventType);
             sb.append(", httpMethod=");
             sb.append(httpMethod);
-            sb.append(", executionOrder=");
-            sb.append(executionOrder);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -2267,45 +2263,43 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
 
     /**
      * Returns the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
+     * httpMethod = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
     @Override
-    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
+    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod)
     {
-        return fetchByHttpMethod(companyId, eventType, httpMethod, executionOrder, true);
+        return fetchByHttpMethod(companyId, eventType, httpMethod, true);
     }
 
 
     /**
      * Returns the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
+     * httpMethod = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @param useFinderCache whether to use the finder cache
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
     @Override
-    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder, boolean useFinderCache)
+    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, boolean useFinderCache)
     {
         eventType = Objects.toString(eventType, "");
         httpMethod = Objects.toString(httpMethod, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{companyId, eventType, httpMethod, executionOrder};
+            finderArgs = new Object[]{companyId, eventType, httpMethod};
         }
         Object result = null;
         if (useFinderCache)
@@ -2316,14 +2310,14 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         {
             WebhookConfig webhookConfig = (WebhookConfig) result;
             if ((companyId != webhookConfig.getCompanyId()) || !Objects.equals(eventType, webhookConfig.getEventType())
-                    || !Objects.equals(httpMethod, webhookConfig.getHttpMethod()) || (executionOrder != webhookConfig.getExecutionOrder()))
+                    || !Objects.equals(httpMethod, webhookConfig.getHttpMethod()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_WEBHOOKCONFIG_WHERE);
             sb.append(_FINDER_COLUMN_HTTPMETHOD_COMPANYID_2);
             boolean bindEventType = false;
@@ -2346,7 +2340,6 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 bindHttpMethod = true;
                 sb.append(_FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_2);
             }
-            sb.append(_FINDER_COLUMN_HTTPMETHOD_EXECUTIONORDER_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2363,7 +2356,6 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 {
                     queryPos.add(httpMethod);
                 }
-                queryPos.add(executionOrder);
                 List<WebhookConfig> list = query.list();
                 if (list.isEmpty())
                 {
@@ -2401,44 +2393,41 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
 
     /**
      * Removes the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; from the database.
+     * httpMethod = &#63; from the database.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the webhook config that was removed
      */
     @Override
-    public WebhookConfig removeByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
-            throws NoSuchWebhookConfigException
+    public WebhookConfig removeByHttpMethod(long companyId, String eventType, String httpMethod) throws NoSuchWebhookConfigException
     {
-        WebhookConfig webhookConfig = findByHttpMethod(companyId, eventType, httpMethod, executionOrder);
+        WebhookConfig webhookConfig = findByHttpMethod(companyId, eventType, httpMethod);
         return remove(webhookConfig);
     }
 
 
     /**
      * Returns the number of webhook configs where companyId = &#63; and eventType = &#63;
-     * and httpMethod = &#63; and executionOrder = &#63;.
+     * and httpMethod = &#63;.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the number of matching webhook configs
      */
     @Override
-    public int countByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
+    public int countByHttpMethod(long companyId, String eventType, String httpMethod)
     {
         eventType = Objects.toString(eventType, "");
         httpMethod = Objects.toString(httpMethod, "");
         FinderPath finderPath = _finderPathCountByHttpMethod;
-        Object[] finderArgs = new Object[]{companyId, eventType, httpMethod, executionOrder};
+        Object[] finderArgs = new Object[]{companyId, eventType, httpMethod};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_WEBHOOKCONFIG_WHERE);
             sb.append(_FINDER_COLUMN_HTTPMETHOD_COMPANYID_2);
             boolean bindEventType = false;
@@ -2461,7 +2450,6 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 bindHttpMethod = true;
                 sb.append(_FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_2);
             }
-            sb.append(_FINDER_COLUMN_HTTPMETHOD_EXECUTIONORDER_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2478,7 +2466,6 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 {
                     queryPos.add(httpMethod);
                 }
-                queryPos.add(executionOrder);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2497,9 +2484,8 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     private static final String _FINDER_COLUMN_HTTPMETHOD_COMPANYID_2 = "webhookConfig.companyId = ? AND ";
     private static final String _FINDER_COLUMN_HTTPMETHOD_EVENTTYPE_2 = "webhookConfig.eventType = ? AND ";
     private static final String _FINDER_COLUMN_HTTPMETHOD_EVENTTYPE_3 = "(webhookConfig.eventType IS NULL OR webhookConfig.eventType = '') AND ";
-    private static final String _FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_2 = "webhookConfig.httpMethod = ? AND ";
-    private static final String _FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_3 = "(webhookConfig.httpMethod IS NULL OR webhookConfig.httpMethod = '') AND ";
-    private static final String _FINDER_COLUMN_HTTPMETHOD_EXECUTIONORDER_2 = "webhookConfig.executionOrder = ?";
+    private static final String _FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_2 = "webhookConfig.httpMethod = ?";
+    private static final String _FINDER_COLUMN_HTTPMETHOD_HTTPMETHOD_3 = "(webhookConfig.httpMethod IS NULL OR webhookConfig.httpMethod = '')";
 
 
     public WebhookConfigPersistenceImpl()
@@ -2520,8 +2506,8 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     public void cacheResult(WebhookConfig webhookConfig)
     {
         entityCache.putResult(WebhookConfigImpl.class, webhookConfig.getPrimaryKey(), webhookConfig);
-        finderCache.putResult(_finderPathFetchByHttpMethod, new Object[]{webhookConfig.getCompanyId(), webhookConfig.getEventType(),
-                webhookConfig.getHttpMethod(), webhookConfig.getExecutionOrder()}, webhookConfig);
+        finderCache.putResult(_finderPathFetchByHttpMethod,
+                new Object[]{webhookConfig.getCompanyId(), webhookConfig.getEventType(), webhookConfig.getHttpMethod()}, webhookConfig);
     }
 
 
@@ -2598,7 +2584,7 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     protected void cacheUniqueFindersCache(WebhookConfigModelImpl webhookConfigModelImpl)
     {
         Object[] args = new Object[]{webhookConfigModelImpl.getCompanyId(), webhookConfigModelImpl.getEventType(),
-                webhookConfigModelImpl.getHttpMethod(), webhookConfigModelImpl.getExecutionOrder()};
+                webhookConfigModelImpl.getHttpMethod()};
         finderCache.putResult(_finderPathCountByHttpMethod, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByHttpMethod, args, webhookConfigModelImpl);
     }
@@ -3110,11 +3096,11 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
                 new String[]{Long.class.getName(), String.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "eventType", "active"},
                 false);
         _finderPathFetchByHttpMethod = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByHttpMethod",
-                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
-                new String[]{"companyId", "eventType", "httpMethod", "executionOrder"}, true);
+                new String[]{Long.class.getName(), String.class.getName(), String.class.getName()},
+                new String[]{"companyId", "eventType", "httpMethod"}, true);
         _finderPathCountByHttpMethod = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByHttpMethod",
-                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
-                new String[]{"companyId", "eventType", "httpMethod", "executionOrder"}, false);
+                new String[]{Long.class.getName(), String.class.getName(), String.class.getName()},
+                new String[]{"companyId", "eventType", "httpMethod"}, false);
     }
 
 

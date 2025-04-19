@@ -1011,91 +1011,86 @@ public class WebhookConfigUtil
 
     /**
      * Returns the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; or throws a
-     * <code>NoSuchWebhookConfigException</code> if it could not be found.
+     * httpMethod = &#63; or throws a <code>NoSuchWebhookConfigException</code> if it
+     * could not be found.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the matching webhook config
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public static WebhookConfig findByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
+    public static WebhookConfig findByHttpMethod(long companyId, String eventType, String httpMethod)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().findByHttpMethod(companyId, eventType, httpMethod, executionOrder);
+        return getPersistence().findByHttpMethod(companyId, eventType, httpMethod);
     }
 
 
     /**
      * Returns the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
+     * httpMethod = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
-    public static WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
+    public static WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod)
     {
-        return getPersistence().fetchByHttpMethod(companyId, eventType, httpMethod, executionOrder);
+        return getPersistence().fetchByHttpMethod(companyId, eventType, httpMethod);
     }
 
 
     /**
      * Returns the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
+     * httpMethod = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @param useFinderCache whether to use the finder cache
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
-    public static WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder, boolean useFinderCache)
+    public static WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, boolean useFinderCache)
     {
-        return getPersistence().fetchByHttpMethod(companyId, eventType, httpMethod, executionOrder, useFinderCache);
+        return getPersistence().fetchByHttpMethod(companyId, eventType, httpMethod, useFinderCache);
     }
 
 
     /**
      * Removes the webhook config where companyId = &#63; and eventType = &#63; and
-     * httpMethod = &#63; and executionOrder = &#63; from the database.
+     * httpMethod = &#63; from the database.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the webhook config that was removed
      */
-    public static WebhookConfig removeByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
+    public static WebhookConfig removeByHttpMethod(long companyId, String eventType, String httpMethod)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookConfigException
     {
-        return getPersistence().removeByHttpMethod(companyId, eventType, httpMethod, executionOrder);
+        return getPersistence().removeByHttpMethod(companyId, eventType, httpMethod);
     }
 
 
     /**
      * Returns the number of webhook configs where companyId = &#63; and eventType = &#63;
-     * and httpMethod = &#63; and executionOrder = &#63;.
+     * and httpMethod = &#63;.
      *
      * @param companyId the company ID
      * @param eventType the event type
      * @param httpMethod the http method
-     * @param executionOrder the execution order
      * @return the number of matching webhook configs
      */
-    public static int countByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
+    public static int countByHttpMethod(long companyId, String eventType, String httpMethod)
     {
-        return getPersistence().countByHttpMethod(companyId, eventType, httpMethod, executionOrder);
+        return getPersistence().countByHttpMethod(companyId, eventType, httpMethod);
     }
 
 

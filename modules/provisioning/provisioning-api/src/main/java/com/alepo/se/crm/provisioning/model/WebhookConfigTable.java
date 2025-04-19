@@ -40,8 +40,7 @@ public class WebhookConfigTable extends BaseTable<WebhookConfigTable>
     public final Column<WebhookConfigTable, String> url = createColumn("url", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<WebhookConfigTable, String> httpMethod = createColumn("httpMethod", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<WebhookConfigTable, Boolean> active = createColumn("active", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
-    public final Column<WebhookConfigTable, Long> executionOrder = createColumn("executionOrder", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
-    public final Column<WebhookConfigTable, Boolean> async = createColumn("async", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+    public final Column<WebhookConfigTable, String> httpBody = createColumn("httpBody", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 
     private WebhookConfigTable()
