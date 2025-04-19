@@ -286,31 +286,9 @@ public class PipelineImportHelper
     private void moveFile(File srcFile, String importedpipeline)
     {
         DateFormat dateFormat = new SimpleDateFormat("yyyyMMdd");
+        FileUtil.move(srcFile,
+                new File(importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__" + dateFormat.format(new Date()) + ".txt"));
         _log.fatal(srcFile.getName() + " file imported successfully!");
-        try
-        {
-            Company company = CompanyLocalServiceUtil.getCompany(CompanyThreadLocal.getCompanyId());
-            boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
-            if (isDefaultTenant)
-            {
-                FileUtil.move(srcFile, new File(
-                        importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__" + dateFormat.format(new Date()) + ".txt"));
-            }
-            else
-            {
-                FileUtil.copyFile(srcFile, new File(
-                        importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__" + dateFormat.format(new Date()) + ".txt"));
-            }
-            _log.fatal(srcFile.getName() + " file imported successfully!");
-        }
-        catch (PortalException e)
-        {
-            _log.debug("Error while marking the file imported", e);
-        }
-        catch (IOException e)
-        {
-            _log.debug("Error while marking the file imported during copy", e);
-        }
     }
 
 
