@@ -24,8 +24,13 @@ public class SubscriberModelEvents extends BaseModelEvents<Subscriber>
 {
 
     private static final Log _log = LogFactoryUtil.getLog(SubscriberModelEvents.class);
+
+
     @Reference
-    private EventMessageProducer eventMessageProducer;
+    protected void setEventMessageProducer(EventMessageProducer eventMessageProducer)
+    {
+        super.setEventMessageProducer(eventMessageProducer);
+    }
 
 
     @Override

@@ -1,5 +1,6 @@
 package com.alepo.se.crm.provisioning.webhook.consumer;
 
+import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.crm.provisioning.webhook.WebhookConstants;
 import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
 import com.liferay.portal.kernel.json.JSONException;
@@ -7,6 +8,10 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.jms.Connection;
 import javax.jms.ConnectionFactory;
@@ -23,10 +28,9 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
-
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import org.osgi.service.component.annotations.ReferenceCardinality;
+import org.osgi.service.component.annotations.ReferencePolicy;
+import org.osgi.service.component.annotations.ReferencePolicyOption;
 
 
 /**
@@ -35,7 +39,7 @@ import java.util.Map;
  *
  * @author AIGenerated
  */
-@Component(immediate = true, service = EventMessageConsumer.class)
+@Component(immediate = true, property = {"service.ranking:Integer=0"}, service = EventMessageConsumer.class)
 public class EventMessageConsumer implements MessageListener
 {
 
@@ -47,15 +51,48 @@ public class EventMessageConsumer implements MessageListener
     private Queue queue;
     @Reference
     private WebhookProcessor webhookProcessor;
+    @Reference(
+            service = SystemConfigurationsLocalService.class, cardinality = ReferenceCardinality.MANDATORY, policy = ReferencePolicy.STATIC,
+            policyOption = ReferencePolicyOption.GREEDY, bind = "setSystemConfigurationsLocalService")
+    private volatile SystemConfigurationsLocalService systemConfigurationsLocalService;
+
+
+    protected void setSystemConfigurationsLocalService(SystemConfigurationsLocalService systemConfigurationsLocalService)
+    {
+        this.systemConfigurationsLocalService = systemConfigurationsLocalService;
+        initializeJMSResources();
+    }
 
 
     @Activate
     protected void activate()
     {
+        if (systemConfigurationsLocalService != null)
+        {
+            initializeJMSResources();
+        }
+    }
+
+
+    private void initializeJMSResources()
+    {
         try
         {
+            if (connection != null)
+            {
+                // Already initialized
+                return;
+            }
+            Map<String, String> configuration = systemConfigurationsLocalService.getConfiguration("admin", "NotificationFW");
+            String url = configuration.get("activemq.url");
+            if (url == null || url.trim().isEmpty())
+            {
+                _log.error("ActiveMQ URL configuration is missing");
+                return;
+            }
             // Initialize ActiveMQ connection
-            connectionFactory = new ActiveMQConnectionFactory(WebhookConstants.DEFAULT_BROKER_URL);
+            connectionFactory = new ActiveMQConnectionFactory(ActiveMQConnectionFactory.DEFAULT_USER, ActiveMQConnectionFactory.DEFAULT_PASSWORD,
+                    url);
             connection = connectionFactory.createConnection();
             // Create session and queue
             session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
@@ -67,9 +104,37 @@ public class EventMessageConsumer implements MessageListener
             connection.start();
             _log.info("EventMessageConsumer initialized successfully");
         }
-        catch (JMSException e)
+        catch (Exception e)
         {
             _log.error("Failed to initialize EventMessageConsumer: " + e.getMessage(), e);
+            cleanup();
+        }
+    }
+
+
+    private void cleanup()
+    {
+        try
+        {
+            if (consumer != null)
+            {
+                consumer.close();
+                consumer = null;
+            }
+            if (session != null)
+            {
+                session.close();
+                session = null;
+            }
+            if (connection != null)
+            {
+                connection.close();
+                connection = null;
+            }
+        }
+        catch (JMSException e)
+        {
+            _log.error("Error cleaning up JMS resources: " + e.getMessage(), e);
         }
     }
 
@@ -77,26 +142,8 @@ public class EventMessageConsumer implements MessageListener
     @Deactivate
     protected void deactivate()
     {
-        try
-        {
-            if (consumer != null)
-            {
-                consumer.close();
-            }
-            if (session != null)
-            {
-                session.close();
-            }
-            if (connection != null)
-            {
-                connection.close();
-            }
-            _log.info("EventMessageConsumer resources released");
-        }
-        catch (JMSException e)
-        {
-            _log.error("Error closing JMS resources: " + e.getMessage(), e);
-        }
+        cleanup();
+        _log.info("EventMessageConsumer resources released");
     }
 
 

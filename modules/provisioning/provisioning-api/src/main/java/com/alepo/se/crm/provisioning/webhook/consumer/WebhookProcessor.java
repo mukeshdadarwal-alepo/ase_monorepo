@@ -19,7 +19,6 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +43,10 @@ public class WebhookProcessor
 {
 
     private static final Log _log = LogFactoryUtil.getLog(WebhookProcessor.class);
+    private static final int CONNECTION_TIMEOUT = 10000; // 10 seconds
+    private static final int READ_TIMEOUT = 30000; // 30 seconds
+    private static final int MAX_RETRIES = 3;
+    private static final long RETRY_DELAY = 2000; // 2 seconds
     // Pattern to match template variables in a string: {{variable.name}}
     private static Pattern TEMPLATE_PATTERN = Pattern.compile("\\{\\{([^}]+)\\}\\}");
     // Thread pool for asynchronous webhook execution
@@ -162,58 +165,126 @@ public class WebhookProcessor
     {
         WebhookResult result = new WebhookResult();
         HttpURLConnection connection = null;
-        try
+        Exception lastException = null;
+        // Log the request details before execution
+        StringBuilder requestLog = new StringBuilder("\nWebhook Request Details:\n");
+        requestLog.append("URL: ").append(url).append("\n");
+        requestLog.append("Method: ").append(method).append("\n");
+        requestLog.append("Request Body: ").append(body).append("\n");
+        requestLog.append("Headers:\n");
+        if (headerParams != null)
         {
-            URL urlObj = new URL(url);
-            connection = (HttpURLConnection) urlObj.openConnection();
-            connection.setRequestMethod(method);
-            // Set headers
-            if (headerParams != null)
+            for (WebhookParameter param : headerParams)
             {
-                for (WebhookParameter param : headerParams)
-                {
-                    connection.setRequestProperty(param.getName(), param.getValue());
-                }
-            }
-            // Add default content type if not specified
-            if (!"GET".equalsIgnoreCase(method) && connection.getRequestProperty("Content-Type") == null)
-            {
-                connection.setRequestProperty("Content-Type", "application/json");
-            }
-            // Add body for POST/PUT
-            if (Validator.isNotNull(body) && ("POST".equalsIgnoreCase(method) || "PUT".equalsIgnoreCase(method)))
-            {
-                connection.setDoOutput(true);
-                try (OutputStream os = connection.getOutputStream())
-                {
-                    os.write(body.getBytes("UTF-8"));
-                }
-            }
-            // Get response
-            int responseCode = connection.getResponseCode();
-            result.setResponseCode(responseCode);
-            // Read response body
-            StringBuilder response = new StringBuilder();
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(responseCode >= 400 ? connection.getErrorStream() : connection.getInputStream())))
-            {
-                String line;
-                while ((line = reader.readLine()) != null)
-                {
-                    response.append(line);
-                }
-            }
-            result.setResponse(response.toString());
-            result.setSuccess(responseCode >= 200 && responseCode < 300);
-        }
-        finally
-        {
-            if (connection != null)
-            {
-                connection.disconnect();
+                requestLog.append("  ").append(param.getName()).append(": ").append(param.getValue()).append("\n");
             }
         }
-        return result;
+        _log.info(requestLog.toString());
+        for (int attempt = 1; attempt <= MAX_RETRIES; attempt++)
+        {
+            try
+            {
+                URL urlObj = new URL(url);
+                connection = (HttpURLConnection) urlObj.openConnection();
+                connection.setRequestMethod(method);
+                connection.setConnectTimeout(CONNECTION_TIMEOUT);
+                connection.setReadTimeout(READ_TIMEOUT);
+                // Set headers
+                if (headerParams != null)
+                {
+                    for (WebhookParameter param : headerParams)
+                    {
+                        connection.setRequestProperty(param.getName(), param.getValue());
+                    }
+                }
+                // Add default content type if not specified
+                if (!"GET".equalsIgnoreCase(method) && connection.getRequestProperty("Content-Type") == null)
+                {
+                    connection.setRequestProperty("Content-Type", "application/json");
+                }
+                // Add body for POST/PUT
+                if (Validator.isNotNull(body) && ("POST".equalsIgnoreCase(method) || "PUT".equalsIgnoreCase(method)))
+                {
+                    connection.setDoOutput(true);
+                    try (OutputStream os = connection.getOutputStream())
+                    {
+                        os.write(body.getBytes("UTF-8"));
+                    }
+                }
+                // Get response
+                int responseCode = connection.getResponseCode();
+                result.setResponseCode(responseCode);
+                // Read response body
+                StringBuilder response = new StringBuilder();
+                try (BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(responseCode >= 400 ? connection.getErrorStream() : connection.getInputStream())))
+                {
+                    String line;
+                    while ((line = reader.readLine()) != null)
+                    {
+                        response.append(line);
+                    }
+                }
+                result.setResponse(response.toString());
+                result.setSuccess(responseCode >= 200 && responseCode < 300);
+                // Log the response details
+                StringBuilder responseLog = new StringBuilder("\nWebhook Response Details:\n");
+                responseLog.append("Attempt: ").append(attempt).append("\n");
+                responseLog.append("Response Code: ").append(responseCode).append("\n");
+                responseLog.append("Response Headers:\n");
+                for (Map.Entry<String, List<String>> header : connection.getHeaderFields().entrySet())
+                {
+                    if (header.getKey() != null)
+                    { // Skip status line
+                        responseLog.append("  ").append(header.getKey()).append(": ").append(String.join(", ", header.getValue())).append("\n");
+                    }
+                }
+                responseLog.append("Response Body: ").append(response.toString()).append("\n");
+                responseLog.append("Success: ").append(result.isSuccess()).append("\n");
+                _log.info(responseLog.toString());
+                // If successful, break the retry loop
+                return result;
+            }
+            catch (IOException e)
+            {
+                lastException = e;
+                StringBuilder errorLog = new StringBuilder("\nWebhook Error Details:\n");
+                errorLog.append("Attempt: ").append(attempt).append("\n");
+                errorLog.append("Error Type: ").append(e.getClass().getName()).append("\n");
+                errorLog.append("Error Message: ").append(e.getMessage()).append("\n");
+                errorLog.append("Stack Trace:\n");
+                for (StackTraceElement element : e.getStackTrace())
+                {
+                    errorLog.append("  ").append(element.toString()).append("\n");
+                }
+                _log.error(errorLog.toString());
+                if (attempt < MAX_RETRIES)
+                {
+                    try
+                    {
+                        Thread.sleep(RETRY_DELAY * attempt); // Exponential backoff
+                    }
+                    catch (InterruptedException ie)
+                    {
+                        Thread.currentThread().interrupt();
+                        throw new IOException("Webhook retry interrupted", ie);
+                    }
+                }
+            }
+            finally
+            {
+                if (connection != null)
+                {
+                    connection.disconnect();
+                }
+            }
+        }
+        // If we get here, all retries failed
+        result.setSuccess(false);
+        result.setResponseCode(0);
+        result.setResponse("All retry attempts failed. Last error: " + (lastException != null ? lastException.getMessage() : "Unknown error"));
+        throw new IOException("Webhook execution failed after " + MAX_RETRIES + " attempts. Last error: "
+                + (lastException != null ? lastException.getMessage() : "Unknown error"), lastException);
     }
 
 

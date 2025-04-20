@@ -1,13 +1,15 @@
 package com.alepo.se.crm.provisioning.webhook.producer;
 
+import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.crm.provisioning.webhook.WebhookConstants;
 import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.Map;
+
 import javax.jms.Connection;
 import javax.jms.ConnectionFactory;
-import javax.jms.Destination;
 import javax.jms.JMSException;
 import javax.jms.MessageProducer;
 import javax.jms.Queue;
@@ -19,6 +21,10 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Modified;
+import org.osgi.service.component.annotations.Reference;
+import org.osgi.service.component.annotations.ReferenceCardinality;
+import org.osgi.service.component.annotations.ReferencePolicy;
+import org.osgi.service.component.annotations.ReferencePolicyOption;
 
 
 /**
@@ -37,16 +43,49 @@ public class EventMessageProducer
     private Session session;
     private MessageProducer producer;
     private Queue queue;
+    @Reference(
+            service = SystemConfigurationsLocalService.class, cardinality = ReferenceCardinality.MANDATORY, policy = ReferencePolicy.STATIC,
+            policyOption = ReferencePolicyOption.GREEDY, bind = "setSystemConfigurationsLocalService")
+    private volatile SystemConfigurationsLocalService systemConfigurationsLocalService;
+
+
+    protected void setSystemConfigurationsLocalService(SystemConfigurationsLocalService systemConfigurationsLocalService)
+    {
+        this.systemConfigurationsLocalService = systemConfigurationsLocalService;
+        initializeJMSResources();
+    }
 
 
     @Activate
     @Modified
     protected void activate()
     {
+        if (systemConfigurationsLocalService != null)
+        {
+            initializeJMSResources();
+        }
+    }
+
+
+    private void initializeJMSResources()
+    {
         try
         {
+            if (connection != null)
+            {
+                // Already initialized
+                return;
+            }
+            Map<String, String> configuration = systemConfigurationsLocalService.getConfiguration("admin", "NotificationFW");
+            String url = configuration.get("activemq.url");
+            if (url == null || url.trim().isEmpty())
+            {
+                _log.error("ActiveMQ URL configuration is missing");
+                return;
+            }
             // Initialize ActiveMQ connection
-            connectionFactory = new ActiveMQConnectionFactory(WebhookConstants.DEFAULT_BROKER_URL);
+            connectionFactory = new ActiveMQConnectionFactory(ActiveMQConnectionFactory.DEFAULT_USER, ActiveMQConnectionFactory.DEFAULT_PASSWORD,
+                    url);
             connection = connectionFactory.createConnection();
             connection.start();
             // Create session, queue and producer
@@ -55,9 +94,37 @@ public class EventMessageProducer
             producer = session.createProducer(queue);
             _log.info("EventMessageProducer initialized successfully");
         }
-        catch (JMSException e)
+        catch (Exception e)
         {
             _log.error("Failed to initialize EventMessageProducer: " + e.getMessage(), e);
+            cleanup();
+        }
+    }
+
+
+    private void cleanup()
+    {
+        try
+        {
+            if (producer != null)
+            {
+                producer.close();
+                producer = null;
+            }
+            if (session != null)
+            {
+                session.close();
+                session = null;
+            }
+            if (connection != null)
+            {
+                connection.close();
+                connection = null;
+            }
+        }
+        catch (JMSException e)
+        {
+            _log.error("Error cleaning up JMS resources: " + e.getMessage(), e);
         }
     }
 
@@ -65,26 +132,8 @@ public class EventMessageProducer
     @Deactivate
     protected void deactivate()
     {
-        try
-        {
-            if (producer != null)
-            {
-                producer.close();
-            }
-            if (session != null)
-            {
-                session.close();
-            }
-            if (connection != null)
-            {
-                connection.close();
-            }
-            _log.info("EventMessageProducer resources released");
-        }
-        catch (JMSException e)
-        {
-            _log.error("Error closing JMS resources: " + e.getMessage(), e);
-        }
+        cleanup();
+        _log.info("EventMessageProducer resources released");
     }
 
 
