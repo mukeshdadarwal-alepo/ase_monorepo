@@ -11,28 +11,14 @@
  */
 package com.alepo.se.crm.provisioning.webhook;
 
-import com.alepo.se.crm.provisioning.model.WebhookConfig;
-import com.alepo.se.crm.provisioning.model.WebhookParameter;
-import com.alepo.se.crm.provisioning.service.WebhookConfigLocalServiceUtil;
-import com.alepo.se.crm.provisioning.service.WebhookParameterLocalServiceUtil;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.KeyValuePair;
-import com.liferay.portal.kernel.util.StringUtil;
-import com.liferay.portal.kernel.util.Validator;
 
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 
