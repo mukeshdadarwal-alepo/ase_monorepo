@@ -2,6 +2,7 @@ package com.alepo.se.crm.provisioning.webhook.consumer;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.crm.provisioning.webhook.WebhookConstants;
+import com.alepo.se.crm.provisioning.webhook.WebhookUtil;
 import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -9,12 +10,18 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 import javax.jms.Connection;
 import javax.jms.ConnectionFactory;
+import javax.jms.Destination;
+import javax.jms.ExceptionListener;
 import javax.jms.JMSException;
 import javax.jms.Message;
 import javax.jms.MessageConsumer;
@@ -40,15 +47,20 @@ import org.osgi.service.component.annotations.ReferencePolicyOption;
  * @author AIGenerated
  */
 @Component(immediate = true, property = {"service.ranking:Integer=0"}, service = EventMessageConsumer.class)
-public class EventMessageConsumer implements MessageListener
+public class EventMessageConsumer implements MessageListener, ExceptionListener
 {
 
     private static final Log _log = LogFactoryUtil.getLog(EventMessageConsumer.class);
     private ConnectionFactory connectionFactory;
     private Connection connection;
-    private Session session;
-    private MessageConsumer consumer;
-    private Queue queue;
+    private Map<String, List<Session>> sessionsMap;
+    private Map<String, List<MessageConsumer>> consumersMap;
+    private static volatile boolean isCleaning;
+    private static volatile boolean isInitializing;
+    private static final Object MUTEX = new Object();
+    private static final Object MUTEX_INIT = new Object();
+    private String activeMQUrl;
+    private static final int DEFAULT_CONSUMERS_PER_QUEUE = 1;
     @Reference
     private WebhookProcessor webhookProcessor;
     @Reference(
@@ -60,7 +72,7 @@ public class EventMessageConsumer implements MessageListener
     protected void setSystemConfigurationsLocalService(SystemConfigurationsLocalService systemConfigurationsLocalService)
     {
         this.systemConfigurationsLocalService = systemConfigurationsLocalService;
-        initializeJMSResources();
+        checkAndInitializeConsumers();
     }
 
 
@@ -69,6 +81,34 @@ public class EventMessageConsumer implements MessageListener
     {
         if (systemConfigurationsLocalService != null)
         {
+            checkAndInitializeConsumers();
+        }
+    }
+
+
+    /**
+     * Checks the current state of consumers and initializes them if necessary. This
+     * method ensures that all required consumers are ready for consuming messages.
+     */
+    private void checkAndInitializeConsumers()
+    {
+        Map<String, String> configuration = systemConfigurationsLocalService.getConfiguration("admin", "NotificationFW");
+        String configUrl = configuration.get("activemq.url");
+        if (configUrl == null || configUrl.trim().isEmpty())
+        {
+            _log.error("ActiveMQ URL configuration is missing");
+            return;
+        }
+        if (activeMQUrl != null && configUrl.equalsIgnoreCase(activeMQUrl))
+        {
+            if (consumersMap == null || consumersMap.isEmpty())
+            {
+                initializeJMSResources();
+            }
+        }
+        else
+        {
+            activeMQUrl = configUrl;
             initializeJMSResources();
         }
     }
@@ -76,65 +116,204 @@ public class EventMessageConsumer implements MessageListener
 
     private void initializeJMSResources()
     {
-        try
+        if (!isInitializing)
         {
-            if (connection != null)
+            synchronized (MUTEX_INIT)
             {
-                // Already initialized
-                return;
+                if (!isInitializing)
+                {
+                    doCleanup();
+                    isInitializing = true;
+                    sessionsMap = Collections.synchronizedMap(new HashMap<String, List<Session>>());
+                    consumersMap = Collections.synchronizedMap(new HashMap<String, List<MessageConsumer>>());
+                    try
+                    {
+                        // Initialize ActiveMQ connection
+                        connectionFactory = new ActiveMQConnectionFactory(ActiveMQConnectionFactory.DEFAULT_USER,
+                                ActiveMQConnectionFactory.DEFAULT_PASSWORD, activeMQUrl);
+                        _log.info("Connecting to ActiveMQ URL: " + activeMQUrl);
+                        connection = connectionFactory.createConnection();
+                        connection.setExceptionListener(this);
+                        connection.start();
+                        // Create consumer for default queue
+                        createConsumer(WebhookConstants.DEFAULT_QUEUE_NAME);
+                        _log.info("EventMessageConsumer initialized successfully");
+                        isInitializing = false;
+                    }
+                    catch (Exception e)
+                    {
+                        _log.error("Failed to initialize EventMessageConsumer: " + e.getMessage(), e);
+                        doCleanup();
+                    }
+                    isInitializing = false;
+                }
             }
-            Map<String, String> configuration = systemConfigurationsLocalService.getConfiguration("admin", "NotificationFW");
-            String url = configuration.get("activemq.url");
-            if (url == null || url.trim().isEmpty())
-            {
-                _log.error("ActiveMQ URL configuration is missing");
-                return;
-            }
-            // Initialize ActiveMQ connection
-            connectionFactory = new ActiveMQConnectionFactory(ActiveMQConnectionFactory.DEFAULT_USER, ActiveMQConnectionFactory.DEFAULT_PASSWORD,
-                    url);
-            connection = connectionFactory.createConnection();
-            // Create session and queue
-            session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-            queue = session.createQueue(WebhookConstants.DEFAULT_QUEUE_NAME);
-            // Create consumer
-            consumer = session.createConsumer(queue);
-            consumer.setMessageListener(this);
-            // Start connection
-            connection.start();
-            _log.info("EventMessageConsumer initialized successfully");
-        }
-        catch (Exception e)
-        {
-            _log.error("Failed to initialize EventMessageConsumer: " + e.getMessage(), e);
-            cleanup();
         }
     }
 
 
-    private void cleanup()
+    /**
+     * Creates a consumer for the specified queue name with multiple consumer instances
+     * for concurrent processing.
+     *
+     * @param queueName The name of the queue for which to create consumers
+     * @throws Exception if there is an error creating the consumers
+     */
+    private void createConsumer(String queueName) throws Exception
+    {
+        List<Session> sessions = new ArrayList<Session>();
+        List<MessageConsumer> consumers = new ArrayList<MessageConsumer>();
+        int numberOfConsumers = DEFAULT_CONSUMERS_PER_QUEUE;
+        Map<String, String> configuration = systemConfigurationsLocalService.getConfiguration("admin", "NotificationFW");
+        String configConsumers = configuration.get("activemq.consumers");
+        if (configConsumers != null && !configConsumers.isEmpty())
+        {
+            try
+            {
+                numberOfConsumers = Integer.parseInt(configConsumers);
+            }
+            catch (NumberFormatException e)
+            {
+                _log.warn("Invalid activemq.consumers value: " + configConsumers + ", using default: " + DEFAULT_CONSUMERS_PER_QUEUE);
+            }
+        }
+        for (int i = 0; i < numberOfConsumers; i++)
+        {
+            Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+            Destination destination = session.createQueue(queueName);
+            MessageConsumer consumer = session.createConsumer(destination);
+            consumer.setMessageListener(this);
+            sessions.add(session);
+            consumers.add(consumer);
+            _log.debug("Created consumer " + (i + 1) + " for queue: " + queueName);
+        }
+        sessionsMap.put(queueName, sessions);
+        consumersMap.put(queueName, consumers);
+        _log.info("Created " + consumers.size() + " consumers for queue: " + queueName);
+    }
+
+
+    private void doCleanup()
+    {
+        if (!isCleaning && !isInitializing)
+        {
+            synchronized (MUTEX)
+            {
+                if (!isCleaning && !isInitializing)
+                {
+                    isCleaning = true;
+                    _log.info("Cleanup on consumers invoked");
+                    closeConsumers();
+                    closeSessions();
+                    closeConnection();
+                    _log.info("Cleanup done...");
+                    isCleaning = false;
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Closes all active consumers.
+     */
+    private void closeConsumers()
+    {
+        if (consumersMap != null)
+        {
+            for (Iterator<String> iterator = consumersMap.keySet().iterator(); iterator.hasNext();)
+            {
+                String queueName = iterator.next();
+                closeConsumer(consumersMap.get(queueName));
+            }
+            consumersMap.clear();
+        }
+    }
+
+
+    /**
+     * Closes all consumers in the provided list.
+     *
+     * @param consumers The list of consumers to be closed
+     */
+    private void closeConsumer(List<MessageConsumer> consumers)
+    {
+        if (consumers != null)
+        {
+            for (MessageConsumer consumer : consumers)
+            {
+                try
+                {
+                    _log.info("Closing consumer " + consumer);
+                    consumer.close();
+                }
+                catch (Exception e)
+                {
+                    _log.error("Error closing consumer: " + e.getMessage(), e);
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Closes all active sessions.
+     */
+    private void closeSessions()
+    {
+        if (sessionsMap != null)
+        {
+            for (Iterator<String> iterator = sessionsMap.keySet().iterator(); iterator.hasNext();)
+            {
+                String queueName = iterator.next();
+                closeSession(sessionsMap.get(queueName));
+            }
+            sessionsMap.clear();
+        }
+    }
+
+
+    /**
+     * Closes all sessions in the provided list.
+     *
+     * @param sessions The list of sessions to be closed
+     */
+    private void closeSession(List<Session> sessions)
+    {
+        if (sessions != null)
+        {
+            for (Session session : sessions)
+            {
+                try
+                {
+                    _log.info("Closing session " + session);
+                    session.close();
+                }
+                catch (Exception e)
+                {
+                    _log.error("Error closing session: " + e.getMessage(), e);
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Closes the JMS connection.
+     */
+    private void closeConnection()
     {
         try
         {
-            if (consumer != null)
-            {
-                consumer.close();
-                consumer = null;
-            }
-            if (session != null)
-            {
-                session.close();
-                session = null;
-            }
             if (connection != null)
             {
                 connection.close();
                 connection = null;
             }
         }
-        catch (JMSException e)
+        catch (Exception e)
         {
-            _log.error("Error cleaning up JMS resources: " + e.getMessage(), e);
+            _log.error("Error closing connection: " + e.getMessage(), e);
         }
     }
 
@@ -142,8 +321,52 @@ public class EventMessageConsumer implements MessageListener
     @Deactivate
     protected void deactivate()
     {
-        cleanup();
+        doCleanup();
         _log.info("EventMessageConsumer resources released");
+    }
+
+
+    /**
+     * Exception listener implementation that handles JMS exceptions by reinitializing
+     * resources.
+     */
+    @Override
+    public void onException(JMSException exception)
+    {
+        _log.error("JMS Exception occurred. Reinitializing consumers.", exception);
+        // Reinitialize in a separate thread to avoid blocking the JMS provider's thread
+        new Thread(() -> {
+            doCleanup();
+            checkAndInitializeConsumers();
+        }, "ConsumerReinitializer").start();
+    }
+
+
+    /**
+     * Checks if the consumer is properly initialized and attempts to reinitialize if
+     * needed.
+     * 
+     * @return true if consumer is initialized or reinitialization was successful, false
+     *         otherwise
+     */
+    private boolean ensureConsumerInitialized()
+    {
+        if (connection != null && !consumersMap.isEmpty() && !sessionsMap.isEmpty())
+        {
+            try
+            {
+                // Test connection by getting metadata
+                connection.getMetaData();
+                return true;
+            }
+            catch (JMSException e)
+            {
+                _log.warn("Connection test failed, attempting reinitialization", e);
+            }
+        }
+        // Reinitialize resources
+        checkAndInitializeConsumers();
+        return connection != null && !consumersMap.isEmpty() && !sessionsMap.isEmpty();
     }
 
 
@@ -152,13 +375,19 @@ public class EventMessageConsumer implements MessageListener
     {
         try
         {
+            // Ensure consumer is initialized before processing message
+            if (!ensureConsumerInitialized())
+            {
+                _log.error("Failed to initialize consumer. Message processing skipped.");
+                return;
+            }
             if (message instanceof TextMessage)
             {
                 TextMessage textMessage = (TextMessage) message;
                 String messageContent = textMessage.getText();
                 _log.debug("Received message: " + messageContent);
                 // Convert message content to EventMessage
-                EventMessage eventMessage = parseEventMessage(messageContent);
+                EventMessage eventMessage = WebhookUtil.parseEventMessage(messageContent);
                 // Process event with webhook processor
                 webhookProcessor.processEvent(eventMessage);
             }
@@ -175,30 +404,32 @@ public class EventMessageConsumer implements MessageListener
 
 
     /**
-     * Parse a JSON string into an EventMessage object.
+     * Reinitializes a specific consumer by queue name.
      *
-     * @param messageContent The JSON string to parse
-     * @return The parsed EventMessage
-     * @throws JSONException If parsing fails
+     * @param queueName The name of the queue whose consumer should be reinitialized
+     * @return true if successful, false otherwise
      */
-    private EventMessage parseEventMessage(String messageContent) throws JSONException
+    public boolean reinitializeConsumer(String queueName)
     {
-        JSONObject jsonObject = JSONFactoryUtil.createJSONObject(messageContent);
-        EventMessage eventMessage = new EventMessage();
-        eventMessage.setEventType(jsonObject.getString("eventType"));
-        eventMessage.setCompanyId(jsonObject.getLong("companyId"));
-        eventMessage.setModelName(jsonObject.getString("modelName"));
-        // Set event time
-        long eventTimeMillis = jsonObject.getLong("eventTime");
-        eventMessage.setEventTime(new Date(eventTimeMillis));
-        // Parse model data
-        JSONObject modelDataJson = jsonObject.getJSONObject("modelData");
-        Map<String, Object> modelData = new HashMap<>();
-        for (String key : modelDataJson.keySet())
+        try
         {
-            modelData.put(key, modelDataJson.get(key));
+            if (consumersMap != null && consumersMap.containsKey(queueName))
+            {
+                closeConsumer(consumersMap.get(queueName));
+                consumersMap.remove(queueName);
+            }
+            if (sessionsMap != null && sessionsMap.containsKey(queueName))
+            {
+                closeSession(sessionsMap.get(queueName));
+                sessionsMap.remove(queueName);
+            }
+            createConsumer(queueName);
+            return true;
         }
-        eventMessage.setModelData(modelData);
-        return eventMessage;
+        catch (Exception e)
+        {
+            _log.error("Failed to reinitialize consumer for queue: " + queueName, e);
+            return false;
+        }
     }
 }

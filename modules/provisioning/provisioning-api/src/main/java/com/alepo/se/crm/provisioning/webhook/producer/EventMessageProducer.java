@@ -3,10 +3,14 @@ package com.alepo.se.crm.provisioning.webhook.producer;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.crm.provisioning.webhook.WebhookConstants;
 import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
+import com.alepo.se.crm.provisioning.webhook.consumer.WebhookProcessor;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Iterator;
 
 import javax.jms.Connection;
 import javax.jms.ConnectionFactory;
@@ -41,8 +45,20 @@ public class EventMessageProducer
     private ConnectionFactory connectionFactory;
     private Connection connection;
     private Session session;
-    private MessageProducer producer;
-    private Queue queue;
+    private Map<String, MessageProducer> producerMap;
+    private static volatile boolean isCleaning;
+    private static volatile boolean isInitializing;
+    private static final Object MUTEX = new Object();
+    private static final Object MUTEX_INIT = new Object();
+    private String activeMQUrl;
+
+    // Adding reference to WebhookProcessor for direct processing when queue is unavailable
+    @Reference
+    private volatile WebhookProcessor webhookProcessor;
+
+    // Flag to control direct processing fallback behavior
+    private boolean enableDirectProcessingFallback = true;
+
     @Reference(
             service = SystemConfigurationsLocalService.class, cardinality = ReferenceCardinality.MANDATORY, policy = ReferencePolicy.STATIC,
             policyOption = ReferencePolicyOption.GREEDY, bind = "setSystemConfigurationsLocalService")
@@ -52,7 +68,7 @@ public class EventMessageProducer
     protected void setSystemConfigurationsLocalService(SystemConfigurationsLocalService systemConfigurationsLocalService)
     {
         this.systemConfigurationsLocalService = systemConfigurationsLocalService;
-        initializeJMSResources();
+        checkAndInitializeProducers();
     }
 
 
@@ -62,6 +78,34 @@ public class EventMessageProducer
     {
         if (systemConfigurationsLocalService != null)
         {
+            checkAndInitializeProducers();
+        }
+    }
+
+
+    /**
+     * Checks the current state of producers and initializes them if necessary. This
+     * method ensures that all required producers are ready for sending messages.
+     */
+    private void checkAndInitializeProducers()
+    {
+        Map<String, String> configuration = systemConfigurationsLocalService.getConfiguration("admin", "NotificationFW");
+        String configUrl = configuration.get("activemq.url");
+        if (configUrl == null || configUrl.trim().isEmpty())
+        {
+            _log.error("ActiveMQ URL configuration is missing");
+            return;
+        }
+        if (activeMQUrl != null && configUrl.equalsIgnoreCase(activeMQUrl))
+        {
+            if (producerMap == null || producerMap.isEmpty())
+            {
+                initializeJMSResources();
+            }
+        }
+        else
+        {
+            activeMQUrl = configUrl;
             initializeJMSResources();
         }
     }
@@ -69,62 +113,204 @@ public class EventMessageProducer
 
     private void initializeJMSResources()
     {
-        try
+        if (!isInitializing)
         {
-            if (connection != null)
+            synchronized (MUTEX_INIT)
             {
-                // Already initialized
-                return;
+                if (!isInitializing)
+                {
+                    doCleanup();
+                    isInitializing = true;
+                    producerMap = Collections.synchronizedMap(new HashMap<String, MessageProducer>());
+                    try
+                    {
+                        // Initialize ActiveMQ connection
+                        connectionFactory = new ActiveMQConnectionFactory(ActiveMQConnectionFactory.DEFAULT_USER,
+                                ActiveMQConnectionFactory.DEFAULT_PASSWORD, activeMQUrl);
+                        _log.info("Connecting to ActiveMQ URL: " + activeMQUrl);
+                        connection = connectionFactory.createConnection();
+                        connection.start();
+                        // Create session
+                        session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+                        // Create default queue producer
+                        createProducer(WebhookConstants.DEFAULT_QUEUE_NAME);
+                        _log.info("EventMessageProducer initialized successfully");
+                        isInitializing = false;
+                    }
+                    catch (Exception e)
+                    {
+                        _log.error("Failed to initialize EventMessageProducer: " + e.getMessage(), e);
+                        doCleanup();
+                    }
+                    isInitializing = false;
+                }
             }
-            Map<String, String> configuration = systemConfigurationsLocalService.getConfiguration("admin", "NotificationFW");
-            String url = configuration.get("activemq.url");
-            if (url == null || url.trim().isEmpty())
-            {
-                _log.error("ActiveMQ URL configuration is missing");
-                return;
-            }
-            // Initialize ActiveMQ connection
-            connectionFactory = new ActiveMQConnectionFactory(ActiveMQConnectionFactory.DEFAULT_USER, ActiveMQConnectionFactory.DEFAULT_PASSWORD,
-                    url);
-            connection = connectionFactory.createConnection();
-            connection.start();
-            // Create session, queue and producer
-            session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-            queue = session.createQueue(WebhookConstants.DEFAULT_QUEUE_NAME);
-            producer = session.createProducer(queue);
-            _log.info("EventMessageProducer initialized successfully");
-        }
-        catch (Exception e)
-        {
-            _log.error("Failed to initialize EventMessageProducer: " + e.getMessage(), e);
-            cleanup();
         }
     }
 
 
-    private void cleanup()
+    /**
+     * Creates a producer for the specified queue name.
+     *
+     * @param queueName The name of the queue for which to create a producer
+     * @throws Exception if there is an error creating the producer
+     */
+    private void createProducer(String queueName) throws Exception
+    {
+        if (session != null)
+        {
+            Queue queue = session.createQueue(queueName);
+            MessageProducer producer = session.createProducer(queue);
+            producerMap.put(queueName, producer);
+            _log.debug("Created producer for queue: " + queueName);
+        }
+    }
+
+
+    /**
+     * Gets a producer for the specified queue name, creating one if it doesn't exist.
+     *
+     * @param queueName The name of the queue
+     * @return The message producer for the queue
+     * @throws Exception if there is an error getting or creating the producer
+     */
+    private MessageProducer getProducer(String queueName) throws Exception
+    {
+        if (!producerMap.containsKey(queueName))
+        {
+            try
+            {
+                createProducer(queueName);
+            }
+            catch (javax.jms.IllegalStateException e)
+            {
+                closeProducer(queueName);
+                closeSession();
+                createSession();
+                createProducer(queueName);
+            }
+        }
+        return producerMap.get(queueName);
+    }
+
+
+    /**
+     * Creates a new session for the existing connection.
+     *
+     * @throws Exception if there is an error creating the session
+     */
+    private void createSession() throws Exception
+    {
+        if (connection != null)
+        {
+            session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+        }
+    }
+
+
+    private void doCleanup()
+    {
+        if (!isCleaning && !isInitializing)
+        {
+            synchronized (MUTEX)
+            {
+                if (!isCleaning && !isInitializing)
+                {
+                    isCleaning = true;
+                    _log.info("Cleanup on producers invoked");
+                    if (producerMap != null)
+                    {
+                        for (Iterator<String> iterator = producerMap.keySet().iterator(); iterator.hasNext();)
+                        {
+                            String queueName = iterator.next();
+                            closeProducer(producerMap.get(queueName));
+                        }
+                        producerMap.clear();
+                    }
+                    producerMap = null;
+                    closeSession();
+                    closeConnection();
+                    _log.info("Cleanup done...");
+                    isCleaning = false;
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Closes the producer for the specified queue name.
+     *
+     * @param queueName The name of the queue whose producer should be closed
+     */
+    private void closeProducer(String queueName)
+    {
+        if (producerMap != null && producerMap.containsKey(queueName))
+        {
+            closeProducer(producerMap.get(queueName));
+            producerMap.remove(queueName);
+        }
+    }
+
+
+    /**
+     * Closes the specified message producer.
+     *
+     * @param producer The producer to close
+     */
+    private void closeProducer(MessageProducer producer)
     {
         try
         {
             if (producer != null)
             {
+                _log.info("Closing producer " + producer);
                 producer.close();
-                producer = null;
             }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error closing producer: " + e.getMessage(), e);
+        }
+    }
+
+
+    /**
+     * Closes the JMS session.
+     */
+    private void closeSession()
+    {
+        try
+        {
             if (session != null)
             {
                 session.close();
                 session = null;
             }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error closing session: " + e.getMessage(), e);
+        }
+    }
+
+
+    /**
+     * Closes the JMS connection.
+     */
+    private void closeConnection()
+    {
+        try
+        {
             if (connection != null)
             {
                 connection.close();
                 connection = null;
             }
         }
-        catch (JMSException e)
+        catch (Exception e)
         {
-            _log.error("Error cleaning up JMS resources: " + e.getMessage(), e);
+            _log.error("Error closing connection: " + e.getMessage(), e);
         }
     }
 
@@ -132,8 +318,36 @@ public class EventMessageProducer
     @Deactivate
     protected void deactivate()
     {
-        cleanup();
+        doCleanup();
         _log.info("EventMessageProducer resources released");
+    }
+
+
+    /**
+     * Checks if the producer is properly initialized and attempts to reinitialize if
+     * needed.
+     *
+     * @return true if producer is initialized or reinitialization was successful, false
+     *         otherwise
+     */
+    private boolean ensureProducerInitialized()
+    {
+        if (connection != null && session != null && producerMap != null && !producerMap.isEmpty())
+        {
+            try
+            {
+                // Test connection by getting metadata
+                connection.getMetaData();
+                return true;
+            }
+            catch (JMSException e)
+            {
+                _log.warn("Connection test failed, attempting reinitialization", e);
+            }
+        }
+        // Reinitialize resources
+        checkAndInitializeProducers();
+        return connection != null && session != null && producerMap != null && !producerMap.isEmpty();
     }
 
 
@@ -147,16 +361,21 @@ public class EventMessageProducer
     {
         try
         {
-            if (producer == null || session == null)
+            // Ensure producer is initialized before publishing message
+            if (!ensureProducerInitialized())
             {
-                _log.warn("Producer or session is null. Trying to reinitialize...");
-                activate();
-                if (producer == null || session == null)
-                {
-                    _log.error("Failed to reinitialize JMS resources");
-                    return false;
-                }
+                _log.warn("Failed to initialize producer. Checking if direct processing is possible.");
+                return processDirectly(eventMessage);
             }
+
+            // Get the producer for the default queue
+            MessageProducer producer = getProducer(WebhookConstants.DEFAULT_QUEUE_NAME);
+            if (producer == null)
+            {
+                _log.warn("Failed to get producer for queue. Checking if direct processing is possible.");
+                return processDirectly(eventMessage);
+            }
+
             // Create and send text message with JSON content
             TextMessage message = session.createTextMessage(eventMessage.toString());
             message.setStringProperty("eventType", eventMessage.getEventType());
@@ -169,7 +388,52 @@ public class EventMessageProducer
         catch (JMSException e)
         {
             _log.error("Failed to publish message: " + e.getMessage(), e);
+            // Try to cleanup and reinitialize on failure
+            doCleanup();
+            checkAndInitializeProducers();
+
+            // Attempt direct processing as fallback
+            return processDirectly(eventMessage);
+        }
+        catch (Exception e)
+        {
+            _log.error("Unexpected error publishing message: " + e.getMessage(), e);
+
+            // Attempt direct processing as fallback
+            return processDirectly(eventMessage);
+        }
+    }
+
+    /**
+     * Process the event message directly through the webhook processor
+     * This is a fallback when ActiveMQ is unavailable
+     *
+     * @param eventMessage The event message to process
+     * @return true if processed successfully, false otherwise
+     */
+    private boolean processDirectly(EventMessage eventMessage) {
+        if (!enableDirectProcessingFallback || webhookProcessor == null) {
+            _log.error("Direct processing fallback is disabled or webhook processor is unavailable. Message processing skipped.");
             return false;
         }
+
+        try {
+            _log.info("ActiveMQ unavailable, processing message directly: " + eventMessage.getEventType());
+            webhookProcessor.processEvent(eventMessage);
+            return true;
+        } catch (Exception e) {
+            _log.error("Failed to process message directly: " + e.getMessage(), e);
+            return false;
+        }
+    }
+
+    /**
+     * Enable or disable direct processing fallback
+     *
+     * @param enable true to enable, false to disable
+     */
+    public void setDirectProcessingFallback(boolean enable) {
+        this.enableDirectProcessingFallback = enable;
+        _log.info("Direct processing fallback " + (enable ? "enabled" : "disabled"));
     }
 }

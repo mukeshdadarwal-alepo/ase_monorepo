@@ -11,12 +11,19 @@
  */
 package com.alepo.se.crm.provisioning.webhook;
 
+import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.KeyValuePair;
 
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
@@ -60,5 +67,34 @@ public class WebhookUtil
         eventTypes.add(new KeyValuePair("payment.failed", "Payment Failed"));
         eventTypes.add(new KeyValuePair("bill.generated", "Bill Generated"));
         return eventTypes;
+    }
+
+
+    /**
+     * Parse a JSON string into an EventMessage object.
+     *
+     * @param messageContent The JSON string to parse
+     * @return The parsed EventMessage
+     * @throws JSONException If parsing fails
+     */
+    public static EventMessage parseEventMessage(String messageContent) throws JSONException
+    {
+        JSONObject jsonObject = JSONFactoryUtil.createJSONObject(messageContent);
+        EventMessage eventMessage = new EventMessage();
+        eventMessage.setEventType(jsonObject.getString("eventType"));
+        eventMessage.setCompanyId(jsonObject.getLong("companyId"));
+        eventMessage.setModelName(jsonObject.getString("modelName"));
+        // Set event time
+        long eventTimeMillis = jsonObject.getLong("eventTime");
+        eventMessage.setEventTime(new Date(eventTimeMillis));
+        // Parse model data
+        JSONObject modelDataJson = jsonObject.getJSONObject("modelData");
+        Map<String, Object> modelData = new HashMap<>();
+        for (String key : modelDataJson.keySet())
+        {
+            modelData.put(key, modelDataJson.get(key));
+        }
+        eventMessage.setModelData(modelData);
+        return eventMessage;
     }
 }
