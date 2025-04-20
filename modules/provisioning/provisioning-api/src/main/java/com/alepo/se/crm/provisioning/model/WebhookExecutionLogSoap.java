@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.provisioning.model;
 
 import java.io.Serializable;
@@ -19,6 +16,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+
 
 /**
  * This class is used by SOAP remote services.
@@ -28,218 +26,273 @@ import java.util.List;
  * @generated
  */
 @Deprecated
-public class WebhookExecutionLogSoap implements Serializable {
+public class WebhookExecutionLogSoap implements Serializable
+{
 
-	public static WebhookExecutionLogSoap toSoapModel(
-		WebhookExecutionLog model) {
+    public static WebhookExecutionLogSoap toSoapModel(WebhookExecutionLog model)
+    {
+        WebhookExecutionLogSoap soapModel = new WebhookExecutionLogSoap();
+        soapModel.setExecutionLogId(model.getExecutionLogId());
+        soapModel.setCompanyId(model.getCompanyId());
+        soapModel.setCreateDate(model.getCreateDate());
+        soapModel.setWebhookConfigId(model.getWebhookConfigId());
+        soapModel.setEventType(model.getEventType());
+        soapModel.setModelName(model.getModelName());
+        soapModel.setModelId(model.getModelId());
+        soapModel.setRequestUrl(model.getRequestUrl());
+        soapModel.setRequestMethod(model.getRequestMethod());
+        soapModel.setRequestBody(model.getRequestBody());
+        soapModel.setResponseCode(model.getResponseCode());
+        soapModel.setResponseBody(model.getResponseBody());
+        soapModel.setSuccess(model.isSuccess());
+        soapModel.setErrorMessage(model.getErrorMessage());
+        return soapModel;
+    }
 
-		WebhookExecutionLogSoap soapModel = new WebhookExecutionLogSoap();
 
-		soapModel.setExecutionLogId(model.getExecutionLogId());
-		soapModel.setCompanyId(model.getCompanyId());
-		soapModel.setCreateDate(model.getCreateDate());
-		soapModel.setWebhookConfigId(model.getWebhookConfigId());
-		soapModel.setEventType(model.getEventType());
-		soapModel.setModelName(model.getModelName());
-		soapModel.setModelId(model.getModelId());
-		soapModel.setRequestUrl(model.getRequestUrl());
-		soapModel.setRequestMethod(model.getRequestMethod());
-		soapModel.setRequestBody(model.getRequestBody());
-		soapModel.setResponseCode(model.getResponseCode());
-		soapModel.setResponseBody(model.getResponseBody());
-		soapModel.setSuccess(model.isSuccess());
-		soapModel.setErrorMessage(model.getErrorMessage());
+    public static WebhookExecutionLogSoap[] toSoapModels(WebhookExecutionLog[] models)
+    {
+        WebhookExecutionLogSoap[] soapModels = new WebhookExecutionLogSoap[models.length];
+        for (int i = 0; i < models.length; i++)
+        {
+            soapModels[i] = toSoapModel(models[i]);
+        }
+        return soapModels;
+    }
 
-		return soapModel;
-	}
 
-	public static WebhookExecutionLogSoap[] toSoapModels(
-		WebhookExecutionLog[] models) {
+    public static WebhookExecutionLogSoap[][] toSoapModels(WebhookExecutionLog[][] models)
+    {
+        WebhookExecutionLogSoap[][] soapModels = null;
+        if (models.length > 0)
+        {
+            soapModels = new WebhookExecutionLogSoap[models.length][models[0].length];
+        }
+        else
+        {
+            soapModels = new WebhookExecutionLogSoap[0][0];
+        }
+        for (int i = 0; i < models.length; i++)
+        {
+            soapModels[i] = toSoapModels(models[i]);
+        }
+        return soapModels;
+    }
 
-		WebhookExecutionLogSoap[] soapModels =
-			new WebhookExecutionLogSoap[models.length];
 
-		for (int i = 0; i < models.length; i++) {
-			soapModels[i] = toSoapModel(models[i]);
-		}
+    public static WebhookExecutionLogSoap[] toSoapModels(List<WebhookExecutionLog> models)
+    {
+        List<WebhookExecutionLogSoap> soapModels = new ArrayList<WebhookExecutionLogSoap>(models.size());
+        for (WebhookExecutionLog model : models)
+        {
+            soapModels.add(toSoapModel(model));
+        }
+        return soapModels.toArray(new WebhookExecutionLogSoap[soapModels.size()]);
+    }
 
-		return soapModels;
-	}
 
-	public static WebhookExecutionLogSoap[][] toSoapModels(
-		WebhookExecutionLog[][] models) {
+    public WebhookExecutionLogSoap()
+    {
+    }
 
-		WebhookExecutionLogSoap[][] soapModels = null;
 
-		if (models.length > 0) {
-			soapModels =
-				new WebhookExecutionLogSoap[models.length][models[0].length];
-		}
-		else {
-			soapModels = new WebhookExecutionLogSoap[0][0];
-		}
+    public long getPrimaryKey()
+    {
+        return _executionLogId;
+    }
 
-		for (int i = 0; i < models.length; i++) {
-			soapModels[i] = toSoapModels(models[i]);
-		}
 
-		return soapModels;
-	}
+    public void setPrimaryKey(long pk)
+    {
+        setExecutionLogId(pk);
+    }
 
-	public static WebhookExecutionLogSoap[] toSoapModels(
-		List<WebhookExecutionLog> models) {
 
-		List<WebhookExecutionLogSoap> soapModels =
-			new ArrayList<WebhookExecutionLogSoap>(models.size());
+    public long getExecutionLogId()
+    {
+        return _executionLogId;
+    }
 
-		for (WebhookExecutionLog model : models) {
-			soapModels.add(toSoapModel(model));
-		}
 
-		return soapModels.toArray(
-			new WebhookExecutionLogSoap[soapModels.size()]);
-	}
+    public void setExecutionLogId(long executionLogId)
+    {
+        _executionLogId = executionLogId;
+    }
 
-	public WebhookExecutionLogSoap() {
-	}
 
-	public long getPrimaryKey() {
-		return _executionLogId;
-	}
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
 
-	public void setPrimaryKey(long pk) {
-		setExecutionLogId(pk);
-	}
 
-	public long getExecutionLogId() {
-		return _executionLogId;
-	}
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
 
-	public void setExecutionLogId(long executionLogId) {
-		_executionLogId = executionLogId;
-	}
 
-	public long getCompanyId() {
-		return _companyId;
-	}
+    public Date getCreateDate()
+    {
+        return _createDate;
+    }
 
-	public void setCompanyId(long companyId) {
-		_companyId = companyId;
-	}
 
-	public Date getCreateDate() {
-		return _createDate;
-	}
+    public void setCreateDate(Date createDate)
+    {
+        _createDate = createDate;
+    }
 
-	public void setCreateDate(Date createDate) {
-		_createDate = createDate;
-	}
 
-	public long getWebhookConfigId() {
-		return _webhookConfigId;
-	}
+    public long getWebhookConfigId()
+    {
+        return _webhookConfigId;
+    }
 
-	public void setWebhookConfigId(long webhookConfigId) {
-		_webhookConfigId = webhookConfigId;
-	}
 
-	public String getEventType() {
-		return _eventType;
-	}
+    public void setWebhookConfigId(long webhookConfigId)
+    {
+        _webhookConfigId = webhookConfigId;
+    }
 
-	public void setEventType(String eventType) {
-		_eventType = eventType;
-	}
 
-	public String getModelName() {
-		return _modelName;
-	}
+    public String getEventType()
+    {
+        return _eventType;
+    }
 
-	public void setModelName(String modelName) {
-		_modelName = modelName;
-	}
 
-	public String getModelId() {
-		return _modelId;
-	}
+    public void setEventType(String eventType)
+    {
+        _eventType = eventType;
+    }
 
-	public void setModelId(String modelId) {
-		_modelId = modelId;
-	}
 
-	public String getRequestUrl() {
-		return _requestUrl;
-	}
+    public String getModelName()
+    {
+        return _modelName;
+    }
 
-	public void setRequestUrl(String requestUrl) {
-		_requestUrl = requestUrl;
-	}
 
-	public String getRequestMethod() {
-		return _requestMethod;
-	}
+    public void setModelName(String modelName)
+    {
+        _modelName = modelName;
+    }
 
-	public void setRequestMethod(String requestMethod) {
-		_requestMethod = requestMethod;
-	}
 
-	public String getRequestBody() {
-		return _requestBody;
-	}
+    public String getModelId()
+    {
+        return _modelId;
+    }
 
-	public void setRequestBody(String requestBody) {
-		_requestBody = requestBody;
-	}
 
-	public int getResponseCode() {
-		return _responseCode;
-	}
+    public void setModelId(String modelId)
+    {
+        _modelId = modelId;
+    }
 
-	public void setResponseCode(int responseCode) {
-		_responseCode = responseCode;
-	}
 
-	public String getResponseBody() {
-		return _responseBody;
-	}
+    public String getRequestUrl()
+    {
+        return _requestUrl;
+    }
 
-	public void setResponseBody(String responseBody) {
-		_responseBody = responseBody;
-	}
 
-	public boolean getSuccess() {
-		return _success;
-	}
+    public void setRequestUrl(String requestUrl)
+    {
+        _requestUrl = requestUrl;
+    }
 
-	public boolean isSuccess() {
-		return _success;
-	}
 
-	public void setSuccess(boolean success) {
-		_success = success;
-	}
+    public String getRequestMethod()
+    {
+        return _requestMethod;
+    }
 
-	public String getErrorMessage() {
-		return _errorMessage;
-	}
 
-	public void setErrorMessage(String errorMessage) {
-		_errorMessage = errorMessage;
-	}
+    public void setRequestMethod(String requestMethod)
+    {
+        _requestMethod = requestMethod;
+    }
 
-	private long _executionLogId;
-	private long _companyId;
-	private Date _createDate;
-	private long _webhookConfigId;
-	private String _eventType;
-	private String _modelName;
-	private String _modelId;
-	private String _requestUrl;
-	private String _requestMethod;
-	private String _requestBody;
-	private int _responseCode;
-	private String _responseBody;
-	private boolean _success;
-	private String _errorMessage;
 
+    public String getRequestBody()
+    {
+        return _requestBody;
+    }
+
+
+    public void setRequestBody(String requestBody)
+    {
+        _requestBody = requestBody;
+    }
+
+
+    public int getResponseCode()
+    {
+        return _responseCode;
+    }
+
+
+    public void setResponseCode(int responseCode)
+    {
+        _responseCode = responseCode;
+    }
+
+
+    public String getResponseBody()
+    {
+        return _responseBody;
+    }
+
+
+    public void setResponseBody(String responseBody)
+    {
+        _responseBody = responseBody;
+    }
+
+
+    public boolean getSuccess()
+    {
+        return _success;
+    }
+
+
+    public boolean isSuccess()
+    {
+        return _success;
+    }
+
+
+    public void setSuccess(boolean success)
+    {
+        _success = success;
+    }
+
+
+    public String getErrorMessage()
+    {
+        return _errorMessage;
+    }
+
+
+    public void setErrorMessage(String errorMessage)
+    {
+        _errorMessage = errorMessage;
+    }
+
+    private long _executionLogId;
+    private long _companyId;
+    private Date _createDate;
+    private long _webhookConfigId;
+    private String _eventType;
+    private String _modelName;
+    private String _modelId;
+    private String _requestUrl;
+    private String _requestMethod;
+    private String _requestBody;
+    private int _responseCode;
+    private String _responseBody;
+    private boolean _success;
+    private String _errorMessage;
 }
