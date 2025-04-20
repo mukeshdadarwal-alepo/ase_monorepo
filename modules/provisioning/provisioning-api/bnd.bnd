@@ -20,18 +20,58 @@ Export-Package:\
 	com.alepo.se.crm.provisioning.webhook
 
 Import-Package:\
+	!bsh.*,\
+	!com.ibm.*,\
+	!com.jamonapi.*,\
+	!com.thoughtworks.qdox.*,\
 	!com.thoughtworks.xstream.*,\
-	\
+	!io.netty.*,\
+	!io.reactivex.*,\
+	!javax.*,\
+	!javax.enterprise.concurrent.*,\
 	!javax.swing.*,\
-	\
-	!org.apache.commons.cli.*,\
-	!org.apache.ivy.*,\
-	\
-	!org.fusesource.jansi.*,\
-	!org.aspectj.runtime.internal,\
+	!joptsimple.*,\
+	!kotlin.*,\
+	!kotlinx.*,\
+	!org.apache.activeio.*,\
+	!org.apache.activemq.jaas.*,\
 	!org.apache.avalon.*,\
+	!org.apache.commons.cli.*,\
+	!org.apache.commons.daemon.*,\
+	!org.apache.commons.net.*,\
+	!org.apache.commons.pool2.*,\
+	!org.apache.derby.*,\
+	!org.apache.geronimo.*,\
+	!org.apache.http.*,\
+	!org.apache.ivy.*,\
 	!org.apache.log.*,\
-	\
+	!org.apache.maven.*,\
+	!org.apache.qpid.*,\
+	!org.apache.xbean.spring.context.*,\
+	!org.apache.zookeeper.*,\
+	!org.aspectj.bridge.*,\
+	!org.aspectj.runtime.internal,\
+	!org.aspectj.weaver.*,\
+	!org.codehaus.*,\
+	!org.eclipse.jetty.*,\
+	!org.fusesource.*,\
+	!org.fusesource.jansi.*,\
+	!org.hibernate.validator.*,\
+	!org.iq80.*,\
+	!org.joda.*,\
+	!org.jruby.*,\
+	!org.linkedin.*,\
+	!org.omg.*,\
+	!org.reactivestreams.*,\
+	!org.slf4j.impl.*,\
+	!org.springframework.instrument.*,\
+	!org.xerial.snappy.*,\
+	!org.xmlpull.*,\
+	!org.yaml.*,\
+	!reactor.*,\
+	!scala.*,\
+	!sun.nio.*,\
+	!sun.rmi.*,\
 	*
 DynamicImport-Package: *
 -liferay-aggregate-resource-bundles: \
