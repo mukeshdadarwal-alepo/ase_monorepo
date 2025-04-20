@@ -22,6 +22,7 @@ import com.alepo.se.crm.provisioning.service.persistence.ProvisioningScriptsPers
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetParametersPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.WebhookConfigPersistence;
+import com.alepo.se.crm.provisioning.service.persistence.WebhookExecutionLogPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.WebhookParameterPersistence;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -532,6 +533,8 @@ public abstract class WebhookParameterLocalServiceBaseImpl extends BaseLocalServ
     protected ProvisioningTargetsPersistence provisioningTargetsPersistence;
     @Reference
     protected WebhookConfigPersistence webhookConfigPersistence;
+    @Reference
+    protected WebhookExecutionLogPersistence webhookExecutionLogPersistence;
     protected WebhookParameterLocalService webhookParameterLocalService;
     @Reference
     protected WebhookParameterPersistence webhookParameterPersistence;

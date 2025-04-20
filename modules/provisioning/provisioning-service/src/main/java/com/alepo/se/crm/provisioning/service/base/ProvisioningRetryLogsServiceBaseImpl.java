@@ -22,6 +22,7 @@ import com.alepo.se.crm.provisioning.service.persistence.ProvisioningScriptsPers
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetParametersPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.WebhookConfigPersistence;
+import com.alepo.se.crm.provisioning.service.persistence.WebhookExecutionLogPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.WebhookParameterPersistence;
 
 import com.liferay.portal.aop.AopService;
@@ -172,6 +173,8 @@ public abstract class ProvisioningRetryLogsServiceBaseImpl extends BaseServiceIm
     protected ProvisioningTargetsPersistence provisioningTargetsPersistence;
     @Reference
     protected WebhookConfigPersistence webhookConfigPersistence;
+    @Reference
+    protected WebhookExecutionLogPersistence webhookExecutionLogPersistence;
     @Reference
     protected WebhookParameterPersistence webhookParameterPersistence;
     @Reference

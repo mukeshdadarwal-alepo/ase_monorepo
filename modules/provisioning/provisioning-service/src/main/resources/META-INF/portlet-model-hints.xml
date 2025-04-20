@@ -92,6 +92,22 @@
 		<field name="active" type="boolean" />
 		<field name="httpBody" type="String" />
 	</model>
+	<model name="com.alepo.se.crm.provisioning.model.WebhookExecutionLog">
+		<field name="executionLogId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="createDate" type="Date" />
+		<field name="webhookConfigId" type="long" />
+		<field name="eventType" type="String" />
+		<field name="modelName" type="String" />
+		<field name="modelId" type="String" />
+		<field name="requestUrl" type="String" />
+		<field name="requestMethod" type="String" />
+		<field name="requestBody" type="String" />
+		<field name="responseCode" type="int" />
+		<field name="responseBody" type="String" />
+		<field name="success" type="boolean" />
+		<field name="errorMessage" type="String" />
+	</model>
 	<model name="com.alepo.se.crm.provisioning.model.WebhookParameter">
 		<field name="webhookParameterId" type="long" />
 		<field name="companyId" type="long" />

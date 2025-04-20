@@ -63,6 +63,23 @@ create table ProvisioningTargets (
 	dateFormat VARCHAR(75) null
 );
 
+create table WebhookExecutionLog (
+	executionLogId LONG not null primary key,
+	companyId LONG,
+	createDate DATE null,
+	webhookConfigId LONG,
+	eventType VARCHAR(75) null,
+	modelName VARCHAR(75) null,
+	modelId VARCHAR(75) null,
+	requestUrl VARCHAR(75) null,
+	requestMethod VARCHAR(75) null,
+	requestBody VARCHAR(75) null,
+	responseCode INTEGER,
+	responseBody VARCHAR(75) null,
+	success BOOLEAN,
+	errorMessage VARCHAR(75) null
+);
+
 create table correlationids (
 	companyId LONG,
 	servicetransactionindex LONG not null,
