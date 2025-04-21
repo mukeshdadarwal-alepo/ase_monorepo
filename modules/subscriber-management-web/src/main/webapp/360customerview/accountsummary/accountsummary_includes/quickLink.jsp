@@ -29,34 +29,7 @@ hr{
   <div class="quicklink-header">
         <h4><liferay-ui:message key="QUICK_ACTIONS" /></h4>
   </div>
-  	<alepo-core:div class="row qk-row" dependson="changePassword" >
-		<div class="col-lg-12 pt-2">
-			<a href="javascript:;;" class="quickLinkChangePassword" id="quickLinkChangePasswordURL"
-			onClick="modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',490,500); return false;">
-			<liferay-ui:message key="CHANGE_PASSWORD" />
-			</a>
-		</div>
-	</alepo-core:div>
-	
-	<alepo-core:div class="row qk-row" dependson="sendSms">
-		<div class="col-lg-12">
-			<a href="javascript:;;"  class="quickLinkSendSms" id="quickLinkSendSmsURL" 
-			onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250); return false;">
-			<liferay-ui:message key="SEND_SMS_PASSWORD" />
-			</a>
-		</div>
-	</alepo-core:div>
-
-	<alepo-core:div class="row qk-row" dependson="viewPassword" style="display: none;">
-		<div class="col-lg-12">
-			<a href="javascript:;;"  class="quickLinkViewPassword" id="quickLinkViewPasswordURL"
-			onClick="modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,240); return false;">
-			<liferay-ui:message key="VIEW_PASSWORD" />
-			</a>
-		</div>
-	</alepo-core:div>
-
-	<%-- <alepo-core:div class="row qk-row" dependson="block">
+	<alepo-core:div class="row qk-row" dependson="block">
 		<div class="col-lg-12">
 			<c:choose>
 				<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
@@ -75,8 +48,8 @@ hr{
 				</c:when>
 			</c:choose>
 		</div>
-	</alepo-core:div> --%>
-    <div class="qk-line"></div>
+	</alepo-core:div>
+   
 	<c:if test="${isActive eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="freeze">
 			<div class="col-lg-12">
@@ -100,7 +73,7 @@ hr{
 			</div>
 		</alepo-core:div>
 	</c:if>
-
+ <div class="qk-line"></div>
 	<c:if test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="postPayment">
 			<div class="col-lg-12">

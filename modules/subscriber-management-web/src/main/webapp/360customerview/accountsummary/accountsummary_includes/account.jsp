@@ -1,5 +1,7 @@
+<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>
 <%@ page import="org.apache.commons.lang3.StringEscapeUtils" %>
 <%
+	DateParserHelper dateParserHelper = DateParserHelper.getInstance();
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
 	String endFreezeDate = "";
@@ -188,15 +190,7 @@
 		$('.accountInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    // Add your desired functionality here
-		    if($(this).parent().attr('class').indexOf('changePassword')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',490,500);
-		    }else if($(this).parent().attr('class').indexOf('resetPassword')>-1){
-		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250);
-		    }else if($(this).parent().attr('class').indexOf('sendSms')>-1){
-		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250);
-		    }else if($(this).parent().attr('class').indexOf('viewPassword')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,240);
-		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
+		    if($(this).parent().attr('class').indexOf('unBlock')>-1){
 		    	confirmUnBlockDialog("UnBlock",300,280);
 		    }else if($(this).parent().attr('class').indexOf('block')>-1){
 		    	confirmBlockDialog("Block",300,280);
@@ -424,29 +418,7 @@
 				<h4 ><liferay-ui:message key="ACCOUNT_INFORMATION"/> </h4>
 				<div id="accountInformationmenu" class="onclick-Menu" >
 				<liferay-ui:icon-menu id="accountInformationmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
-						<c:choose>
-							<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
-								<%if(isShowable("changePassword")) {%>
-								<liferay-ui:icon message="CHANGE_PASSWORD" target="_blank" id="changePasswordURL" cssClass="changePassword" url="#"/>
-								<%} %>
-								<c:choose>
-									<c:when test="${cusPojo.subscriber.passwordEncryptionMethod eq '1'}">
-										<%if(isShowable("resetPassword")) {%>
-										<liferay-ui:icon  message="RESET_PASSWORD" target="_blank" id="resetPasswordURL" cssClass="resetPassword" url="#"/>
-										<%} %>
-									</c:when>
-									<c:otherwise>
-										<%if(isShowable("sendSms")) {%>
-										<liferay-ui:icon message="SEND_SMS_PASSWORD" target="_blank" id="sendSmsURL" cssClass="sendSms" url="#"/>
-										<%} %>
-									</c:otherwise>
-								</c:choose>
-							</c:when>
-						</c:choose>
-						<%if(isShowable("viewPassword")) {%>
-						<liferay-ui:icon  message="VIEW_PASSWORD" target="_blank" id="viewPasswordURL" cssClass="viewPassword" url="#"/>
-						<%} %>
-
+						
 						<c:choose>
 							<c:when test="${_currentState ne 'FINALIZED'}">
 									<c:choose>
@@ -540,12 +512,12 @@
 							</span>
 							<c:if test="${ _currentState eq 'UNAPPROVED' }">
 								<alepo-core:span  dependson="approveAccountURL" >
-								<a href="javascript: void(0);"  style="color:#0080C0" id="approveAccountURL" onClick='approveAccountPopUp();'><liferay-ui:message key="CLICK_HERE_TO_APPROVE" /></a>
+								<a href="javascript: void(0);"  style="color:#0080C0" id="approveAccountURL" onClick='approveAccountPopUp();'><i class="fa-solid fa-pen-to-square gray-icon mb-2"></i></a>
 								</alepo-core:span>
 							</c:if>
 							<c:if test="${ _currentState eq 'PAYMENTPENDING' }">
 								<alepo-core:span  dependson="approvePaymentPendingURL" >
-								<a href="javascript: void(0);"  style="color:#0080C0" id="approvePaymentPendingURL" onClick='approvePaymentPendingPopUp();'><liferay-ui:message key="CLICK_HERE_TO_APPROVE" /></a>
+								<a href="javascript: void(0);"  style="color:#0080C0" id="approvePaymentPendingURL" onClick='approvePaymentPendingPopUp();'><i class="fa-solid fa-pen-to-square gray-icon mb-2"></i></a>
 								</alepo-core:span>
 							</c:if>
 						</c:if>
@@ -714,7 +686,7 @@
                         <label class="pull-text-right"><liferay-ui:message key="ACTIVATION_DATE" /></label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6 activationDate">
-                        ${cusPojo.subscriberDetail.createDateString}
+                        <%=dateParserHelper.getFormattedDateOnly(subdetails.getCreateDate()) %>
                     </div>
                 </div>
 
@@ -724,12 +696,7 @@
                             <label class="pull-text-right"><liferay-ui:message key="START_DATE" /></label>
                         </div>
                         <div class="col-lg-6 col-md-6 col-xs-6">
-                        ${cusPojo.subscriber.startDateString}
-                         <alepo-core:span  dependson="startDate_edit" >
-                            <a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_STARTDATE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 310);">
-                                <i id="block2_startDate_change" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-                            </a>
-                        </alepo-core:span>
+                        	<%=dateParserHelper.getFormattedDateOnly(subscriberObj.getStartDate()) %>
                         </div>
                     </div>
                 </alepo-core:div>
@@ -739,7 +706,7 @@
                         <label class="pull-text-right"><liferay-ui:message key="FIRST_LOGON" /></label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6 firstLogon">
-                        ${cusPojo.subscriber.firstLogonString}
+                    	<%=dateParserHelper.getFormattedDateOnly(subscriberObj.getFirstLogon()) %>
                     </div>
                 </div>
 
@@ -748,7 +715,7 @@
                         <label class="pull-text-right"><liferay-ui:message key="LAST_MODIFIED" /></label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6 lastModified">
-                        ${cusPojo.subscriber.lastModifyString}
+                        <%=dateParserHelper.getFormattedDateOnly(subscriberObj.getLastModify()) %>
                     </div>
                 </div>
                 
@@ -880,8 +847,7 @@
 					<div class="col-lg-6 col-md-6 col-xs-6  finaliseaccount">
 						<alepo-core:tr >
 							<alepo-core:td style="text-align: center">
-								${cusPojo.subscriber.expiryDateString}
-								<%--<%=subscriber.getExpiryDate() %>--%>
+								<%=dateParserHelper.getFormattedDateOnly(subscriberObj.getExpiryDate()) %>
 							</alepo-core:td>
 							<a href="javascript: void(0);"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '<%=revokeFinalizeUrl%>&CMD=revokeFinalisation&endPeriod=true', 400, 260);">
 								Revoke
@@ -921,7 +887,7 @@
 					</c:when>
 				</c:choose>
 
-				<div class="row nowrap pb-2 mb-1" dependson="lockout" id="block1_lockout">
+				<div class="row nowrap pb-2 mb-1" dependson="lockout" id="block1_lockout" style="display: none;">
 	    			<div class="col-lg-6 col-md-6 col-xs-6 ">
 	    				<label class="pull-text-right"><liferay-ui:message key="LOCKOUT" /></label>
 	    			</div>
@@ -939,7 +905,7 @@
 	    		</div>
 
 				<%if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences"))){%>
-				<alepo-core:div dependson="notificationPreference" id="notificationPreference" >
+				<alepo-core:div dependson="notificationPreference" id="notificationPreference" style="display: none;">
 		    		<div class="row nowrap pb-2 mb-1" id="block1_notificationPreference" >
 						<div class="col-lg-6 col-md-6 col-xs-6  ">
 							<label class="pull-text-right"><liferay-ui:message key="NOTIFICATION_PREFERENCE"/></label>
