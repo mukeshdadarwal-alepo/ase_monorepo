@@ -1,5 +1,6 @@
-
+<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>
 <%
+	DateParserHelper dateParserHelper = DateParserHelper.getInstance();
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
 	String endFreezeDate = "";
@@ -147,6 +148,8 @@
 	}
 	request.setAttribute("lastPaidAmount", payment.getAmount());
 	request.setAttribute("lastPaidAmountBasedOnPreferredCurrency", payment.getAmount()*exchangeRate1);
+	
+
 %>
 
 <script type="text/javascript">
@@ -256,20 +259,6 @@
                     </alepo-core:div>
                 </alepo-core:div>
 
-                <alepo-core:div class="col-4 pb-2" id="block2_allowedOutstanding" dependson="maxDebt">
-                    <alepo-core:div class="row pb-2 main-gray-text">
-                        <liferay-ui:message key="MAX_DEBT" />
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${cusPojo.subscriber.maxDebt}</alepo-core:span></label>
-                        <%	if(isShowable("updateMaxDebt")) { %>
-                                <a href="javascript: void(0);" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 400, 300);">
-                                    <i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square gray-icon pt-1 ml-1 mt-1"></i>
-                                </a>
-                        <% 	} %>
-                    </alepo-core:div>
-                </alepo-core:div>
-
                 <alepo-core:div class="col-4 pb-2" id="block2_lastInvoiceAmount" dependson="lastInvoiceAmount">
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="LAST_INVOICE_AMOUNT"/>
@@ -278,6 +267,36 @@
                         <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${lastBillTotal}</alepo-core:span></label>
                     </alepo-core:div>
                 </alepo-core:div>
+                
+               <alepo-core:div class="col-4 pb-2" id="block2_expiryDate" dependson="expiryDate">
+					 <alepo-core:div class="row pb-2 main-gray-text">
+							<c:choose >
+								<c:when test="${cusPojo.subscriber.isPrepaid}">
+									<liferay-ui:message key="PREPAID_EXPIRY_DATE" />
+								</c:when>
+								<c:otherwise>
+									<liferay-ui:message key="POSTPAID_EXPIRY_DATE" />
+								</c:otherwise>
+							</c:choose>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<c:choose>
+							<c:when test="${cusPojo.subscriber.isPrepaid}">
+									<c:choose>
+										<c:when test="${perpetualServiceAvailable}">
+											<label for="expiryDate" class="font-big">${perpetualExpirayDate}</label>
+										</c:when>
+										<c:otherwise>
+										 <label for="expiryDate" class="font-big"><%=dateParserHelper.getFormattedDateOnly(subscriberObj.getExpiryDate()) %></label>
+										</c:otherwise>
+									</c:choose>
+							</c:when>
+							<c:otherwise>
+									<label class="font-big"><%=dateParserHelper.getFormattedDateOnly(subscriberObj.getExpiryDate()) %></label>
+							</c:otherwise>
+						</c:choose>
+					</alepo-core:div>
+				</alepo-core:div>
 
                 <!-- Hidden elements with col-4 class instead of col-6 -->
                 <alepo-core:div class="col-4 pb-2" id="block2_mainWalletBalance" dependson="mainWalletBalance" style="display: none;">
@@ -324,19 +343,7 @@
                     </alepo-core:div>
                 </alepo-core:div>
 
-                <alepo-core:div class="col-4 pb-2" id="block2_allowedOutstanding_PreferredCurrency" dependson="maxDebt" style="display: none;">
-                    <alepo-core:div class="row pb-2 main-gray-text">
-                        <liferay-ui:message key="MAX_DEBT" />
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <label for="allowedOutstanding" class="font-big">${preferredCurrencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${maxdebitBalanceBasedOnPreferredCurrency}</alepo-core:span></label>
-                        <%	if(isShowable("updateMaxDebt")) { %>
-                            <a href="javascript: void(0);" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 400, 300);">
-                                <i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square gray-icon ml-1 pt-1 mt-1"></i>
-                            </a>
-                        <% 	} %>
-                    </alepo-core:div>
-                </alepo-core:div>
+                
 
                 <alepo-core:div class="col-4 pb-2" id="block2_lastInvoiceAmount_PreferredCurrency" dependson="lastInvoiceAmount" style="display: none;">
                     <alepo-core:div class="row pb-2 main-gray-text">
@@ -433,46 +440,6 @@
 					</div>
 				</alepo-core:div>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_expiryDate" dependson="expiryDate">
-					<div class="col-lg-6 col-md-6 col-xs-6">
-						<label class="pull-text-right">
-							<c:choose >
-								<c:when test="${cusPojo.subscriber.isPrepaid}">
-									<liferay-ui:message key="PREPAID_EXPIRY_DATE" />
-								</c:when>
-								<c:otherwise>
-									<liferay-ui:message key="POSTPAID_EXPIRY_DATE" />
-								</c:otherwise>
-							</c:choose>
-						</label>
-					</div>
-					<c:choose>
-						<c:when test="${cusPojo.subscriber.isPrepaid}">
-							<div class="col-lg-6 col-md-6 col-xs-6">
-								<c:choose>
-									<c:when test="${perpetualServiceAvailable}">
-										<label for="expiryDate">${perpetualExpirayDate}</label>
-									</c:when>
-									<c:otherwise>
-									 <label for="expiryDate">${cusPojo.subscriber.expiryDateString}</label>
-									 <alepo-core:span dependson="expiryDateEdit" >
-										<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=expiryDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 450, 380);">
-											<i id="block2_expiryDate_change" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-										</a>
-									  </alepo-core:span>
-									</c:otherwise>
-								</c:choose>
-							</div>
-						</c:when>
-						<c:otherwise>
-							<div class="col-lg-6 col-md-6 col-xs-6">
-								<label>${cusPojo.subscriber.expiryDateString}
-								</label>
-							</div>
-						</c:otherwise>
-					</c:choose>
-				</alepo-core:div>
-
 				<c:if test="${not cusPojo.subscriber.isPrepaid}">
 					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastInvoiceDate" dependson="lastInvoiceDate">
 						<div class="col-lg-6 col-md-6 col-xs-6">
@@ -503,7 +470,7 @@
 				    <div class="col-lg-6 col-md-6 col-xs-6 pt-2">
 				        <div class="d-flex align-items-center">
 				            <!-- Toggle switch -->
-				            <label class="switch">
+				            <label class="switch" style="top: 0 !important;">
 				                <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
 				                <div class="slider round"></div>
 				            </label>
@@ -614,7 +581,7 @@
 							<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6 pt-2 ">
-								<label class="switch">
+								<label class="switch" style="top: 0 !important;">
 	  								<input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
 									<div class="slider round"></div>
 								</label>
@@ -761,8 +728,6 @@
                 $("#block2_outstandingBalance_PreferredCurrency").show();
                 $("#block2_isPrepaid").hide();
                 $("#block2_isPrepaid_PreferredCurrency").show();
-                $("#block2_allowedOutstanding").hide();
-                $("#block2_allowedOutstanding_PreferredCurrency").show();
                 $("#block2_lastInvoiceAmount").hide();
                 $("#block2_lastInvoiceAmount_PreferredCurrency").show();
                 $("#block2_lastPaidAmount").hide();
@@ -774,8 +739,6 @@
                 $("#block2_outstandingBalance_PreferredCurrency").hide();
                 $("#block2_isPrepaid").show();
                 $("#block2_isPrepaid_PreferredCurrency").hide();
-                $("#block2_allowedOutstanding").show();
-                $("#block2_allowedOutstanding_PreferredCurrency").hide();
                 $("#block2_lastInvoiceAmount").show();
                 $("#block2_lastInvoiceAmount_PreferredCurrency").hide();
                 $("#block2_lastPaidAmount").show();
