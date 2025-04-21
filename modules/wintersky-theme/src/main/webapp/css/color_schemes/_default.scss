@@ -4406,3 +4406,7 @@ body.guest-site.signed-out .flex-fill {
 .mh-100{
     min-height: 100px !important;
 }
+
+.lfr-icon-menu-open,div.yui3-widget.overlay.overlay-focused{
+    z-index: 900 !important;
+}
