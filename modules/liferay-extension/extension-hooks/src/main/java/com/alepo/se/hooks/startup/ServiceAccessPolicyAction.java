@@ -12,10 +12,11 @@ import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.security.service.access.policy.model.SAPEntry;
 import com.liferay.portal.security.service.access.policy.service.SAPEntryLocalService;
+import com.liferay.portal.security.service.access.policy.exception.NoSuchEntryException;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
@@ -44,8 +45,10 @@ public class ServiceAccessPolicyAction implements LifecycleAction
 {
 
     private static final int DEPENDENCY_WAIT_TIMEOUT = 5000; // 5 seconds
-    private static final int MAX_RETRY_ATTEMPTS = 12; // 1 minute total with 5-second intervals    
-    private ExecutorService executorService;    
+    private static final int MAX_RETRY_ATTEMPTS = 12; // 1 minute total with 5-second intervals
+    private static final int SAP_RETRY_TIMEOUT = 5000; // 5 seconds
+    private static final int MAX_SAP_RETRY_ATTEMPTS = 12; // 1 minute total with 5-second intervals
+    private ScheduledExecutorService executorService;    
 
     /**
      * Activates the service by enabling access or provisioning resources. This method is
@@ -62,7 +65,7 @@ public class ServiceAccessPolicyAction implements LifecycleAction
         {
             _log.info("activate");
         }
-        executorService = Executors.newSingleThreadExecutor();
+        executorService = Executors.newScheduledThreadPool(1);
         initializeServiceAccessPolicies();        
     }
 
@@ -115,7 +118,7 @@ public class ServiceAccessPolicyAction implements LifecycleAction
                     return;
                 }
                 CompanyThreadLocal.setCompanyId(companyId);
-                updateSystemServiceAccessPolicies(companyId);
+                updateSystemServiceAccessPolicies(companyId, 0);
             }
             catch (Exception e)
             {
@@ -127,17 +130,37 @@ public class ServiceAccessPolicyAction implements LifecycleAction
     /**
      * The method updateSystemServiceAccessPolicies, updates the system default SAP entry with new service signatures.
      * It retrieves the current allowed signatures, appends new signatures if they don't already exist,
-     * and updates the SAP entry in the system.
+     * and updates the SAP entry in the system. If the SAP entry doesn't exist yet, it schedules a retry.
      * 
      * @param companyId The ID of the company whose SAP entry needs to be updated
-     * @throws PortalException if there's an error accessing or updating the SAP entry
+     * @param retryCount The current retry attempt count
      * @AIGeneratedComment.
      */
-    private void updateSystemServiceAccessPolicies(long companyId)
+    private void updateSystemServiceAccessPolicies(long companyId, int retryCount)
     {
         try
         {
-            SAPEntry sapEntry = _sapEntryLocalService.getSAPEntry(companyId, "SYSTEM_DEFAULT");
+            SAPEntry sapEntry = null;
+            
+            try
+            {
+                sapEntry = _sapEntryLocalService.getSAPEntry(companyId, "SYSTEM_DEFAULT");
+            }
+            catch (NoSuchEntryException e)
+            {
+                if (retryCount < MAX_SAP_RETRY_ATTEMPTS)
+                {
+                    _log.info("SYSTEM_DEFAULT SAP entry not found, scheduling retry attempt " + (retryCount + 1));
+                    scheduleRetry(companyId, retryCount + 1);
+                    return;
+                }
+                else
+                {
+                    _log.error("Maximum retry attempts reached. Could not find SYSTEM_DEFAULT SAP entry.");
+                    return;
+                }
+            }
+            
             String currentSignatures = sapEntry.getAllowedServiceSignatures();
             
             List<String> newServiceSignatures = Arrays.asList(
@@ -161,6 +184,27 @@ public class ServiceAccessPolicyAction implements LifecycleAction
         {
             _log.error("Error updating SAP entry", e);
         }
+    }
+    
+    /**
+     * Schedules a retry for updating the system service access policies after a delay.
+     * 
+     * @param companyId The ID of the company whose SAP entry needs to be updated
+     * @param retryCount The current retry attempt count
+     */
+    private void scheduleRetry(long companyId, int retryCount)
+    {
+        executorService.schedule(() -> {
+            try
+            {
+                CompanyThreadLocal.setCompanyId(companyId);
+                updateSystemServiceAccessPolicies(companyId, retryCount);
+            }
+            catch (Exception e)
+            {
+                _log.error("Failed to update service access policies during retry", e);
+            }
+        }, SAP_RETRY_TIMEOUT, TimeUnit.MILLISECONDS);
     }
 
     /**
