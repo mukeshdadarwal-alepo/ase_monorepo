@@ -3,7 +3,7 @@ package com.alepo.se.crm.provisioning.webhook.consumer;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.crm.provisioning.webhook.WebhookConstants;
 import com.alepo.se.crm.provisioning.webhook.WebhookUtil;
-import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
+import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;

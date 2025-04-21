@@ -11,7 +11,8 @@
  */
 package com.alepo.se.crm.provisioning.webhook;
 
-import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
+import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
+import com.alepo.se.crm.provisioning.webhook.model.DeadLetterMessage;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -96,5 +97,39 @@ public class WebhookUtil
         }
         eventMessage.setModelData(modelData);
         return eventMessage;
+    }
+
+
+    /**
+     * Parse a JSON string into a DeadLetterMessage object.
+     *
+     * @param messageContent The JSON string to parse
+     * @return The parsed DeadLetterMessage
+     * @throws JSONException If parsing fails
+     */
+    public static DeadLetterMessage parseDeadLetterMessage(String messageContent) throws JSONException
+    {
+        JSONObject jsonObject = JSONFactoryUtil.createJSONObject(messageContent);
+        DeadLetterMessage deadLetterMessage = new DeadLetterMessage();
+        // Set message ID
+        deadLetterMessage.setMessageId(jsonObject.getString("messageId"));
+        // Set error message
+        deadLetterMessage.setErrorMessage(jsonObject.getString("errorMessage"));
+        // Set retry count
+        deadLetterMessage.setRetryCount(jsonObject.getInt("retryCount"));
+        // Set created time
+        long createdTimeMillis = jsonObject.getLong("createdTime");
+        deadLetterMessage.setCreatedTime(new Date(createdTimeMillis));
+        // Set last retry time if available
+        if (jsonObject.has("lastRetryTime"))
+        {
+            long lastRetryTimeMillis = jsonObject.getLong("lastRetryTime");
+            deadLetterMessage.setLastRetryTime(new Date(lastRetryTimeMillis));
+        }
+        // Parse original message
+        JSONObject originalMessageJson = jsonObject.getJSONObject("originalMessage");
+        EventMessage originalMessage = parseEventMessage(originalMessageJson.toString());
+        deadLetterMessage.setOriginalMessage(originalMessage);
+        return deadLetterMessage;
     }
 }

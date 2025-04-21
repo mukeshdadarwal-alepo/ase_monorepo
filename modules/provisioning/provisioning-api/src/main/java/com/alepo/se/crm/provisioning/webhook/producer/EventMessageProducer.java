@@ -2,7 +2,8 @@ package com.alepo.se.crm.provisioning.webhook.producer;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.crm.provisioning.webhook.WebhookConstants;
-import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
+import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
+import com.alepo.se.crm.provisioning.webhook.model.DeadLetterMessage;
 import com.alepo.se.crm.provisioning.webhook.consumer.WebhookProcessor;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -11,6 +12,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Iterator;
+import java.util.UUID;
 
 import javax.jms.Connection;
 import javax.jms.ConnectionFactory;
@@ -51,14 +53,14 @@ public class EventMessageProducer
     private static final Object MUTEX = new Object();
     private static final Object MUTEX_INIT = new Object();
     private String activeMQUrl;
-
-    // Adding reference to WebhookProcessor for direct processing when queue is unavailable
+    // Adding reference to WebhookProcessor for direct processing when queue is
+    // unavailable
     @Reference
     private volatile WebhookProcessor webhookProcessor;
-
     // Flag to control direct processing fallback behavior
     private boolean enableDirectProcessingFallback = true;
-
+    // Flag to control dead letter queue behavior
+    private boolean enableDeadLetterQueue = true;
     @Reference(
             service = SystemConfigurationsLocalService.class, cardinality = ReferenceCardinality.MANDATORY, policy = ReferencePolicy.STATIC,
             policyOption = ReferencePolicyOption.GREEDY, bind = "setSystemConfigurationsLocalService")
@@ -134,6 +136,8 @@ public class EventMessageProducer
                         session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
                         // Create default queue producer
                         createProducer(WebhookConstants.DEFAULT_QUEUE_NAME);
+                        // Create dead letter queue producer
+                        createProducer(WebhookConstants.DEAD_LETTER_QUEUE_NAME);
                         _log.info("EventMessageProducer initialized successfully");
                         isInitializing = false;
                     }
@@ -367,7 +371,6 @@ public class EventMessageProducer
                 _log.warn("Failed to initialize producer. Checking if direct processing is possible.");
                 return processDirectly(eventMessage);
             }
-
             // Get the producer for the default queue
             MessageProducer producer = getProducer(WebhookConstants.DEFAULT_QUEUE_NAME);
             if (producer == null)
@@ -375,7 +378,6 @@ public class EventMessageProducer
                 _log.warn("Failed to get producer for queue. Checking if direct processing is possible.");
                 return processDirectly(eventMessage);
             }
-
             // Create and send text message with JSON content
             TextMessage message = session.createTextMessage(eventMessage.toString());
             message.setStringProperty("eventType", eventMessage.getEventType());
@@ -391,49 +393,130 @@ public class EventMessageProducer
             // Try to cleanup and reinitialize on failure
             doCleanup();
             checkAndInitializeProducers();
-
-            // Attempt direct processing as fallback
-            return processDirectly(eventMessage);
+            // Try to send to dead letter queue or process directly as fallback
+            return handleFailedMessage(eventMessage, "JMS Error: " + e.getMessage());
         }
         catch (Exception e)
         {
             _log.error("Unexpected error publishing message: " + e.getMessage(), e);
-
-            // Attempt direct processing as fallback
-            return processDirectly(eventMessage);
+            // Try to send to dead letter queue or process directly as fallback
+            return handleFailedMessage(eventMessage, "Unexpected Error: " + e.getMessage());
         }
     }
 
+
     /**
-     * Process the event message directly through the webhook processor
-     * This is a fallback when ActiveMQ is unavailable
+     * Handles a failed message either by sending it to the dead letter queue or
+     * processing it directly if the dead letter queue is unavailable
+     *
+     * @param eventMessage The original event message that failed
+     * @param errorMessage The error message describing the failure
+     * @return true if the message was handled successfully, false otherwise
+     */
+    private boolean handleFailedMessage(EventMessage eventMessage, String errorMessage)
+    {
+        if (enableDeadLetterQueue)
+        {
+            try
+            {
+                return sendToDeadLetterQueue(eventMessage, errorMessage);
+            }
+            catch (Exception e)
+            {
+                _log.error("Failed to send to dead letter queue: " + e.getMessage(), e);
+            }
+        }
+        // If dead letter queue is disabled or sending to it failed, try direct processing
+        return processDirectly(eventMessage);
+    }
+
+
+    /**
+     * Sends a failed message to the dead letter queue
+     *
+     * @param eventMessage The original event message that failed
+     * @param errorMessage The error message describing the failure
+     * @return true if sent successfully, false otherwise
+     */
+    private boolean sendToDeadLetterQueue(EventMessage eventMessage, String errorMessage) throws Exception
+    {
+        // Ensure producer is initialized
+        if (!ensureProducerInitialized())
+        {
+            _log.error("Failed to initialize producer for dead letter queue. Message lost.");
+            return false;
+        }
+        // Get the producer for the dead letter queue
+        MessageProducer producer = getProducer(WebhookConstants.DEAD_LETTER_QUEUE_NAME);
+        if (producer == null)
+        {
+            _log.error("Failed to get producer for dead letter queue. Message lost.");
+            return false;
+        }
+        // Create dead letter message
+        DeadLetterMessage deadLetterMessage = new DeadLetterMessage(eventMessage, errorMessage, UUID.randomUUID().toString());
+        // Create and send text message
+        TextMessage message = session.createTextMessage(deadLetterMessage.toString());
+        message.setStringProperty("messageId", deadLetterMessage.getMessageId());
+        message.setStringProperty("eventType", eventMessage.getEventType());
+        message.setLongProperty("companyId", eventMessage.getCompanyId());
+        message.setStringProperty("modelName", eventMessage.getModelName());
+        message.setIntProperty("retryCount", deadLetterMessage.getRetryCount());
+        message.setLongProperty("createdTime", deadLetterMessage.getCreatedTime().getTime());
+        producer.send(message);
+        _log.info("Sent message to dead letter queue: " + deadLetterMessage.getMessageId());
+        return true;
+    }
+
+
+    /**
+     * Process the event message directly through the webhook processor This is a fallback
+     * when ActiveMQ is unavailable
      *
      * @param eventMessage The event message to process
      * @return true if processed successfully, false otherwise
      */
-    private boolean processDirectly(EventMessage eventMessage) {
-        if (!enableDirectProcessingFallback || webhookProcessor == null) {
+    private boolean processDirectly(EventMessage eventMessage)
+    {
+        if (!enableDirectProcessingFallback || webhookProcessor == null)
+        {
             _log.error("Direct processing fallback is disabled or webhook processor is unavailable. Message processing skipped.");
             return false;
         }
-
-        try {
+        try
+        {
             _log.info("ActiveMQ unavailable, processing message directly: " + eventMessage.getEventType());
             webhookProcessor.processEvent(eventMessage);
             return true;
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             _log.error("Failed to process message directly: " + e.getMessage(), e);
             return false;
         }
     }
+
 
     /**
      * Enable or disable direct processing fallback
      *
      * @param enable true to enable, false to disable
      */
-    public void setDirectProcessingFallback(boolean enable) {
+    public void setDirectProcessingFallback(boolean enable)
+    {
         this.enableDirectProcessingFallback = enable;
         _log.info("Direct processing fallback " + (enable ? "enabled" : "disabled"));
+    }
+
+
+    /**
+     * Enable or disable dead letter queue
+     *
+     * @param enable true to enable, false to disable
+     */
+    public void setDeadLetterQueue(boolean enable)
+    {
+        this.enableDeadLetterQueue = enable;
+        _log.info("Dead letter queue " + (enable ? "enabled" : "disabled"));
     }
 }

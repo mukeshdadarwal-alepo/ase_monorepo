@@ -5,7 +5,7 @@ import com.alepo.se.crm.provisioning.model.WebhookParameter;
 import com.alepo.se.crm.provisioning.service.WebhookConfigLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.WebhookExecutionLogLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.WebhookParameterLocalServiceUtil;
-import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
+import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;

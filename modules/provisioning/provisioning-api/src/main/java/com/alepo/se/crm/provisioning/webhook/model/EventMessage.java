@@ -1,4 +1,4 @@
-package com.alepo.se.crm.provisioning.webhook.producer.model;
+package com.alepo.se.crm.provisioning.webhook.model;
 
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;

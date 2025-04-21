@@ -1,7 +1,7 @@
 package com.alepo.se.crm.provisioning.webhook.events;
 
 import com.alepo.se.crm.provisioning.webhook.producer.EventMessageProducer;
-import com.alepo.se.crm.provisioning.webhook.producer.model.EventMessage;
+import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
