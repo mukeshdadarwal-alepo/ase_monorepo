@@ -77,7 +77,7 @@ public class WebhookConfigLocalServiceImpl extends WebhookConfigLocalServiceBase
         try
         {
             WebhookConfig webConfig = WebhookConfigLocalServiceUtil.getWebhookConfig(webhookConfig.getWebhookConfigId());
-            if (webConfig.getSecret() != webhookConfig.getSecret())
+            if (webConfig.getSecret() != encryptSecret(webhookConfig.getSecret()))
             {
                 webhookConfig.setSecret(encryptSecret(webhookConfig.getSecret()));
             }
