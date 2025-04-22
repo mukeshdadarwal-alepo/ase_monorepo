@@ -413,22 +413,6 @@
 				<div id="accountInformationmenu" class="onclick-Menu" >
 				<liferay-ui:icon-menu id="accountInformationmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
 						
-						<c:choose>
-							<c:when test="${_currentState ne 'FINALIZED'}">
-									<c:choose>
-										<c:when test="${not empty cusPojo.subscriber.accountStatusDate &&  cusPojo.subscriber.accountStatus eq 6}">
-											<%if(isShowable("unBlock")) {%>
-											<liferay-ui:icon  message="UNBLOCK" target="_blank" id="unBlockURL"  cssClass="unBlock" url="#"/>
-											<%} %>
-										</c:when>
-										<c:otherwise>
-											<%if(isShowable("block")) {%>
-											<liferay-ui:icon  message="BLOCK" target="_blank" id="blockURL"  cssClass="block" url="#"/>
-											<%} %>
-										</c:otherwise>
-									</c:choose>
-							</c:when>
-						</c:choose>
 
 						<c:if test="${isActive eq 'true'}">
 							<c:choose>
