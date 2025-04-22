@@ -18,7 +18,7 @@ create unique index IX_EBC29E78 on ProvisioningTargets (provisioningTargetName[$
 create index IX_544CC47F on WebhookExecutionLog (companyId);
 create index IX_7A20B54D on WebhookExecutionLog (eventType[$COLUMN_LENGTH:75$], companyId);
 create index IX_AA03882F on WebhookExecutionLog (modelName[$COLUMN_LENGTH:75$], modelId[$COLUMN_LENGTH:75$], companyId);
-create index IX_5A7D455E on WebhookExecutionLog (success, companyId);
+create index IX_8D7812D9 on WebhookExecutionLog (status, companyId);
 create index IX_3ABE666D on WebhookExecutionLog (webhookConfigId, companyId);
 
 create index IX_92A6E6C on correlationids (companyId);

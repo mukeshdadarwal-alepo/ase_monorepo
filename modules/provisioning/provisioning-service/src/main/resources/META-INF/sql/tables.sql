@@ -76,7 +76,7 @@ create table WebhookExecutionLog (
 	requestBody VARCHAR(75) null,
 	responseCode INTEGER,
 	responseBody VARCHAR(75) null,
-	success BOOLEAN,
+	status BOOLEAN,
 	errorMessage VARCHAR(75) null
 );
 
@@ -112,6 +112,7 @@ create table webhook_config (
 	url VARCHAR(75) null,
 	httpMethod VARCHAR(75) null,
 	active BOOLEAN,
+	secret VARCHAR(75) null,
 	httpBody VARCHAR(75) null
 );
 

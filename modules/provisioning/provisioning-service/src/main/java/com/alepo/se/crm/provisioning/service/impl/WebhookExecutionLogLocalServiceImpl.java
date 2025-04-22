@@ -80,12 +80,12 @@ public class WebhookExecutionLogLocalServiceImpl extends WebhookExecutionLogLoca
         executionLog.setEventType(eventType);
         executionLog.setModelName(modelName);
         executionLog.setModelId(modelId);
-        // executionLog.setUrl(url);
-        // executionLog.setHttpMethod(httpMethod);
+        executionLog.setRequestUrl(url);
+        executionLog.setRequestMethod(httpMethod);
         executionLog.setRequestBody(requestBody);
         executionLog.setResponseCode(responseCode);
         executionLog.setResponseBody(responseBody);
-        executionLog.setSuccess(success);
+        executionLog.setStatus(success);
         executionLog.setErrorMessage(errorMessage);
         Date now = new Date();
         executionLog.setCreateDate(now);

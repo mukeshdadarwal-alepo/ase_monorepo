@@ -90,6 +90,7 @@
 		<field name="url" type="String" />
 		<field name="httpMethod" type="String" />
 		<field name="active" type="boolean" />
+		<field name="secret" type="String" />
 		<field name="httpBody" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.WebhookExecutionLog">
@@ -105,7 +106,7 @@
 		<field name="requestBody" type="String" />
 		<field name="responseCode" type="int" />
 		<field name="responseBody" type="String" />
-		<field name="success" type="boolean" />
+		<field name="status" type="boolean" />
 		<field name="errorMessage" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.WebhookParameter">

@@ -176,6 +176,7 @@
         <column name="url" type="String" db-name="url"/>
         <column name="httpMethod" type="String" db-name="httpMethod"/>
         <column name="active" type="boolean" db-name="active"/>
+        <column name="secret" type="String" db-name="secret"/>
         <column name="httpBody" type="String" db-name="httpBody"/>
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
@@ -244,7 +245,7 @@
 		<column name="requestBody" type="String" db-name="requestBody" />
 		<column name="responseCode" type="int" db-name="responseCode" />
 		<column name="responseBody" type="String" db-name="responseBody" />
-		<column name="success" type="boolean" db-name="success" />
+		<column name="status" type="boolean" db-name="status" />
 		<column name="errorMessage" type="String" db-name="errorMessage" />
 		<finder name="CompanyId" return-type="Collection">
 			<finder-column name="companyId" />
@@ -257,8 +258,8 @@
 			<finder-column name="eventType" />
 			<finder-column name="companyId" />
 		</finder>
-		<finder name="Success" return-type="Collection">
-			<finder-column name="success" />
+		<finder name="Status" return-type="Collection">
+			<finder-column name="status" />
 			<finder-column name="companyId" />
 		</finder>
 		<finder name="ModelInfo" return-type="Collection">
