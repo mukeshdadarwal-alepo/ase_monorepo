@@ -253,10 +253,7 @@ function dobValidate()
 				<alepo-core:input type="text" name="dateOfBirth" readonly="readonly"  id="dateOfBirth"  class="dateTime notFutureDate" value="<%=hiddenDOB%>"></alepo-core:input> 
             </alepo-core:div>
             </alepo-core:div>
-            <alepo-core:div class="row"><label for="userIdentificationNo"><alepo-core:message key="NATIONALID_PASSPORT" dependson="userIdentificationNo"/></label></alepo-core:div>
-            <alepo-core:div id="test" class="row pb-2" dependson="userIdentificationNo">
-                <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
-            </alepo-core:div>
+
             <alepo-core:div class="row"><label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label></alepo-core:div>
             <alepo-core:div class="row pb-2">
                 <span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>
@@ -296,7 +293,7 @@ function dobValidate()
                 <alepo-core:input type="text" maxchars="150" id="securityAnswer" name="securityAnswer" value="${subscriberDetailOj.securityAnswer}"> </alepo-core:input>
             </alepo-core:div>
             <alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
-			<alepo-core:div class="row" dependson="tags">
+			<alepo-core:div class="row pb-2" dependson="tags">
 				<div class="scrollContainer">
 					<div class="tagContainer">
 						<div id="myTags" class="simple-tags autocomplete" ></div>
@@ -304,6 +301,10 @@ function dobValidate()
 				</div>
 				<input type="hidden" id="tags" name="tags" value="${subscriberDetailOj.tags}"/>
 			</alepo-core:div>
+			 <alepo-core:div class="row"><label for="userIdentificationNo"><alepo-core:message key="NATIONALID_PASSPORT" dependson="userIdentificationNo"/></label></alepo-core:div>
+                <alepo-core:div id="test" class="row pb-2" dependson="userIdentificationNo">
+                    <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
+                </alepo-core:div>
         </alepo-core:div>
 	</div>
 	<br/>
