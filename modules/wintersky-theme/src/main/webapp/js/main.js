@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	jQuery('#toDate').addClass('dateTime toDate');
 	jQuery('#fromDate').addClass('dateTime fromDate');
 	
-	var calendarDateFormat = "dd-M-yy";
+	//var calendarDateFormat = "dd-M-yy";
 	jQuery(".dateTime").datetimepicker({
 		showButtonPanel: true,
 		//buttonImage: "/o/alepo-theme/images/ase/calendar.png",
