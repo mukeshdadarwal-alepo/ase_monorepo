@@ -593,7 +593,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 
                <%if(affiliates.getAffiliateIndex() != loggedInAffiliateIndex){%>
                <alepo-core:span dependson="PostPayment">
-                  <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="POSTPAYMENTS"/>', '<%=postPaymentURL %>',500,600);  return false;"><alepo-core:message key="POSTPAYMENTS"/></a>
+                  <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="ACCOUNT_ADJUSTMENT"/>', '<%=postPaymentURL %>',500,600);  return false;"><alepo-core:message key="ACCOUNT_ADJUSTMENT"/></a>
                </alepo-core:span>
                <%}%>
 
