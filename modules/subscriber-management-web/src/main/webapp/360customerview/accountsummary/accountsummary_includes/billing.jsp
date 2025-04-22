@@ -155,7 +155,7 @@
 		$('.billingInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('postPaymentURL')>-1){
-		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','<%=postPaymentURL%>',1100,850);
+		    	modalPopup('<liferay-ui:message key="ACCOUNT_ADJUSTMENT" />','<%=postPaymentURL%>',1100,850);
 		    }else if($(this).parent().attr('class').indexOf('viewInvoice')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','<%=viewInvoiceURL%>',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransferredInvoices')>-1){
@@ -189,7 +189,7 @@
 						<c:choose>
 						  		<c:when test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
 						    		<%if(isShowable("postPaymentURL")) {%>
-						    			<liferay-ui:icon  message="POSTPAYMENTS" target="_blank" id="postPaymentURL" cssClass="postPaymentURL" url="#"/>
+						    			<liferay-ui:icon  message="ACCOUNT_ADJUSTMENT" target="_blank" id="postPaymentURL" cssClass="postPaymentURL" url="#"/>
 						    		<%} %>
 						  		</c:when>
 						</c:choose>

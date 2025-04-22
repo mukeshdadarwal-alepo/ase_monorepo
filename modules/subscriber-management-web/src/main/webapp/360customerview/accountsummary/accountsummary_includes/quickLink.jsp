@@ -77,8 +77,8 @@ hr{
 		<alepo-core:div class="row qk-row" dependson="postPayment">
 			<div class="col-lg-12">
 	    		<alepo-core:div  class="menu-link postPaymentURL" dependson="postPaymentURL">
-	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT" />', '<%=postPaymentURL%>',1100,850);  return false;	">
-						<liferay-ui:message key="POSTPAYMENTS"/>
+	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="ACCOUNT_ADJUSTMENT" />', '<%=postPaymentURL%>',1100,850);  return false;	">
+						<liferay-ui:message key="ACCOUNT_ADJUSTMENT"/>
 					</a>
 				</alepo-core:div>
 			</div>
