@@ -707,8 +707,8 @@
             	<input type="text" name="<portlet:namespace/>amount" value="0" id="amount" maxlength="11" size="25" class="number"/>
             </alepo-core:div>
          </alepo-core:div>
-         
-         <alepo-core:div class="col-sm-3 pb-2 px-4">
+
+         <alepo-core:div class="col-sm-3 pb-2 px-4 d-none">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="PREFERRED_CURRENCY" /></label>
             </alepo-core:div>
