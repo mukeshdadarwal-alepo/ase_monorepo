@@ -26,6 +26,14 @@
 	jQuery(document).ready(function() {		
 		makeAjaxSubmit('customerpasswordpolicy-fm', false, true);	
 		initAll();
+		$("button[type='reset']").on('click', function() {
+	        setTimeout(function() {
+	            var isChecked = $("#notificationEnabled").is(":checked");	            
+	            if (!isChecked) {
+	                $(".notificationPeriodClass").hide();
+	            }
+	        }, 10);
+	    });
 	});
 
 	function onSuccessExecute(data)
@@ -84,9 +92,9 @@
 				<alepo-core:div dependson="pattern" class="col-md-6 pb-2">
 					<alepo-core:div class="row">
 						<label>
-							<liferay-ui:icon-help message="Regex = .*[@]*.<br> &#13;&#10; <span>Regex = ^(?=.*\\w)(?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,256}$</span>" />
-              <alepo-core:message key="PASSWORD_PATTERN" dependson="pattern"/><font color="red">*</font>
-            </label>
+			              <alepo-core:message key="PASSWORD_PATTERN" dependson="pattern"/><font color="red">*</font>
+   			  			   <liferay-ui:icon-help message="Regex = .*[@]*.<br> &#13;&#10; <span>Regex = ^(?=.*\\w)(?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,256}$</span>" />
+            			</label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
 						<alepo-core:input type="text" name="pattern" id="pattern" class="required" value="<%=customerPasswordPolicy.getPattern()%>" />
