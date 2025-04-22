@@ -2499,7 +2499,7 @@ table.dataTable.no-footer {
     left: 50% !important;
     color: var(--alepo-color1000) !important;
     .moon & {
-            color: var(--alepo-color0) !important;
+            color: var(--alepo-color1000) !important;
             background: -webkit-gradient(linear, left top, right top, color-stop(0%, rgba(30, 30, 30, 0)), color-stop(25%, rgba(30, 30, 30, 0.9)), color-stop(75%, rgba(30, 30, 30, 0.9)), color-stop(100%, rgba(30, 30, 30, 0))) !important;
             background: -webkit-linear-gradient(left, rgba(30, 30, 30, 0) 0%, rgba(30, 30, 30, 0.9) 25%, rgba(30, 30, 30, 0.9) 75%, rgba(30, 30, 30, 0) 100%) !important;
             background: -moz-linear-gradient(left, rgba(30, 30, 30, 0) 0%, rgba(30, 30, 30, 0.9) 25%, rgba(30, 30, 30, 0.9) 75%, rgba(30, 30, 30, 0) 100%) !important;
@@ -3906,9 +3906,9 @@ border-bottom: none !important;
 }
 
 table.dataTable thead .sorting {
-    border-right: 20px solid var(--alepo-gray-thead);
+    border-right: 10px solid var(--alepo-gray-thead);
     .moon & {
-         border-right: 20px solid var(--alepo-dark600);
+         border-right: 10px solid var(--alepo-dark600);
     }
 }
 
@@ -4398,6 +4398,15 @@ body.guest-site.signed-out .flex-fill {
     border-top-left-radius: 8px !important;
     border-top-right-radius: 8px !important;
 }
+
+.alptablewrapper table.dataTable thead .sorting_disabled {
+    background-image: none !important;
+}
+
+.mh-100{
+    min-height: 100px !important;
+}
+
 .lfr-icon-menu-open,div.yui3-widget.overlay.overlay-focused{
     z-index: 900 !important;
 }
