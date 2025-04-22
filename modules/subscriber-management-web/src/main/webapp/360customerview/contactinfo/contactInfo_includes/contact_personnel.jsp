@@ -282,30 +282,6 @@ function dobValidate()
                 </alepo-core:select>
                 <span></span>
             </alepo-core:div>
-            <alepo-core:div class="row"><label for="preferredCurrency"><alepo-core:message key="PREFERRED_CURRENCY" dependson="preferredCurrency" /></label></alepo-core:div>
-            <alepo-core:div class="row pb-2" dependson="preferredCurrency">
-                <alepo-core:select name="preferredCurrency"  onchange="preferredCurrencySwitch();" id="preferredCurrency">
-                    <c:forEach items="${preferredCurrencyMap}" var="preferredCurrencyEntry">
-                        <option value="${preferredCurrencyEntry.key}" <c:out value="${subscriberDetailOj.preferredCurrency==preferredCurrencyEntry.key?'selected':''}"/>>${preferredCurrencyEntry.key}</option>
-                    </c:forEach>
-                </alepo-core:select>
-            </alepo-core:div>
-            <alepo-core:div class="row"><label for="userCategory"><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory"/></label></alepo-core:div>
-            <alepo-core:div class="row pb-2" dependson="userCategory">
-                <alepo-core:select name="userCategory" onchange="populateSubType(this)">
-                    <c:forEach items="${userCategoryMap}" var="userCategoryEntry">
-                        <option systemKey="${userCategoryEntry.key}" value="${userCategoryEntry.key}" <c:out value="${subscriberDetailOj.userCategory==userCategoryEntry.key?'selected':''}"/>>${userCategoryEntry.value}</option>
-                    </c:forEach>
-                </alepo-core:select>
-            </alepo-core:div>
-            <alepo-core:div class="row">
-                <label><alepo-core:message key="SUB_TYPE" dependson="userSubCategory"/></label>
-            </alepo-core:div>
-            <alepo-core:div class="row pb-2">
-                <alepo-core:select class="alepo-customtag-element" name="userSubCategory" id="userSubCategory">
-                    <option value=""><liferay-ui:message key="--None--"/></option>
-                </alepo-core:select>
-            </alepo-core:div>
             <alepo-core:div class="row"><label><alepo-core:message key="SECURITY_QUESTION" dependson="securityQuestion"/></label></alepo-core:div>
             <alepo-core:div class="row pb-2" dependson="securityQuestion">
                 <alepo-core:select name="securityQuestion"   >
