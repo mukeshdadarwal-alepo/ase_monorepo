@@ -93,4 +93,24 @@ ALTER TABLE portletfieldstable ADD COLUMN HIDDEN smallint(6) DEFAULT 0 COMMENT '
 
 update systemconfigurations set CONFIGVALUE='$' where CONFIGGROUP='PreferredCurrency' and CONFIGKEY='Dollar';
 
+ALTER TABLE webhook_config ADD COLUMN secret VARCHAR(1045);
+
+CREATE TABLE webhookexecutionlog (
+  executionLogId int(11) NOT NULL AUTO_INCREMENT,
+  companyId bigint(20) DEFAULT NULL,
+  createDate datetime DEFAULT NULL,
+  webhookConfigId bigint(20) DEFAULT NULL,
+  eventType varchar(255) DEFAULT NULL,
+  modelName varchar(255) DEFAULT NULL,
+  modelId varchar(255) DEFAULT NULL,
+  requestUrl varchar(2000) DEFAULT NULL,
+  requestMethod varchar(10) DEFAULT NULL,
+  requestBody mediumtext DEFAULT NULL,
+  responseCode int(11) DEFAULT NULL,
+  responseBody mediumtext DEFAULT NULL,
+  status tinyint(1) DEFAULT NULL,
+  errorMessage text DEFAULT NULL,
+  PRIMARY KEY (executionLogId)
+);
+
 set FOREIGN_KEY_CHECKS = 1;
