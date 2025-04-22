@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
 import com.liferay.portal.kernel.util.FileUtil;
 
 import java.io.File;
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -48,7 +49,7 @@ import org.osgi.service.component.annotations.Reference;
 public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
 {
 
-    private static final Log _log = LogFactoryUtil.getLog(DLFileEntryServiceWrapper.class);
+    private static final Log LOGGER = LogFactoryUtil.getLog(DLFileEntryServiceWrapper.class);
     private static final String LOGO_FILENAME = "logo.png";
     private static final String TEMPLATES_IMAGE_PATH = "templates" + File.separator + "image";
 
@@ -83,7 +84,7 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
     @Reference(unbind = "-")
     private void serviceSetter(DLFileEntryLocalService dlFileEntryLocalService)
     {
-        _log.debug("Setting DLFileEntryLocalService in wrapper");
+        LOGGER.debug("Setting DLFileEntryLocalService in wrapper");
         setWrappedService(dlFileEntryLocalService);
     }
 
@@ -97,26 +98,19 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
             String mimeType, String title, String description, String changeLog, long fileEntryTypeId, Map<String, DDMFormValues> ddmFormValuesMap,
             File file, InputStream inputStream, long size, Date expirationDate, Date reviewDate, ServiceContext serviceContext) throws PortalException
     {
-        _log.info("Processing file upload for: " + sourceFileName);
+        LOGGER.info("Processing file upload for: " + sourceFileName);
         DLFileEntry fileEntry = super.addFileEntry(externalReferenceCode, userId, groupId, repositoryId, folderId, sourceFileName, mimeType, title,
                 description, changeLog, fileEntryTypeId, ddmFormValuesMap, file, inputStream, size, expirationDate, reviewDate, serviceContext);
         if (isLogoFile(sourceFileName, title))
         {
-            try
-            {
-                _log.info("Detected logo.png file upload: " + sourceFileName);
-                String filePath = getLogoStoragePath(CompanyThreadLocal.getCompanyId());
-                _log.info("Storing logo.png at custom location: " + filePath);
-                storeLogoFileAtCustomLocation(fileEntry.getFileEntryId(), filePath);
-            }
-            catch (Exception e)
-            {
-                _log.error("Error storing logo.png at custom location: " + e.getMessage(), e);
-            }
+            LOGGER.info("Detected logo.png file upload: " + sourceFileName);
+            String filePath = getLogoStoragePath(CompanyThreadLocal.getCompanyId());
+            LOGGER.info("Storing logo.png at custom location: " + filePath);
+            storeLogoFileAtCustomLocation(fileEntry.getFileEntryId(), filePath);
         }
         else
         {
-            _log.debug("File is not logo.png, proceeding with standard flow: " + sourceFileName);
+            LOGGER.debug("File is not logo.png, proceeding with standard flow: " + sourceFileName);
         }
         return fileEntry;
     }
@@ -128,14 +122,13 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
      * @param fileEntryId The ID of the DLFileEntry to copy
      * @param customPath The custom path where the file should be stored
      * @return true if the file was successfully stored, false otherwise
-     * @throws Exception If an error occurs during file copying
      */
-    protected boolean storeLogoFileAtCustomLocation(long fileEntryId, String customPath) throws Exception
+    protected void storeLogoFileAtCustomLocation(long fileEntryId, String customPath)
     {
-        DLFileEntry fileEntry = getFileEntry(fileEntryId);
         File tempFile = null;
         try
         {
+            DLFileEntry fileEntry = getFileEntry(fileEntryId);
             try (InputStream inputStream = fileEntry.getContentStream())
             {
                 tempFile = FileUtil.createTempFile(fileEntry.getExtension());
@@ -144,18 +137,16 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
             Path targetDir = Paths.get(customPath);
             if (!Files.exists(targetDir))
             {
-                _log.info("Creating target directory structure: " + targetDir);
+                LOGGER.info("Creating target directory structure: " + targetDir);
                 Files.createDirectories(targetDir);
             }
             Path targetPath = targetDir.resolve(LOGO_FILENAME);
             Files.copy(tempFile.toPath(), targetPath, StandardCopyOption.REPLACE_EXISTING);
-            _log.info("Successfully stored logo.png at custom location: " + targetPath);
-            return true;
+            LOGGER.info("Successfully stored logo.png at custom location: " + targetPath);
         }
-        catch (Exception e)
+        catch (PortalException | IOException e)
         {
-            _log.error("Error storing logo.png at custom location: " + e.getMessage(), e);
-            throw e;
+            LOGGER.error("Error storing logo.png at custom location: " + e.getMessage(), e);
         }
         finally
         {
