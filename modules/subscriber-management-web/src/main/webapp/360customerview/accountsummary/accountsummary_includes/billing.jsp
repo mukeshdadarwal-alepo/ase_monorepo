@@ -283,7 +283,7 @@
 									</c:choose>
 							</c:when>
 							<c:otherwise>
-									<label class="font-big">{cusPojo.subscriber.expiryDateString}</label>
+									<label class="font-big">${cusPojo.subscriber.expiryDateString}</label>
 							</c:otherwise>
 						</c:choose>
 					</alepo-core:div>
