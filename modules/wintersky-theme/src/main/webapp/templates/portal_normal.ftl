@@ -148,9 +148,11 @@
 							| &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html" target="popup" 
   									onclick="window.open('/o/alepo-theme/html/agreement.html','popup','width=600,height=600'); return false;"><@liferay.language key="footer.company.agreement" /></a> 
 						</div>
+						<!--
 						<div class="col text-center text-md-left">
 						<marquee class="license_expiration_message"> ${license_expiration_message} </marquee>
 						</div>
+						-->
 					</div>
 				</div>
 			</footer>
