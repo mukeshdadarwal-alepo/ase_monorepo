@@ -1,9 +1,4 @@
-<%@page import="com.alepo.se.crm.billing.service.BillsLocalServiceUtil"%>
-<%@page import="com.alepo.se.crm.billing.model.Bills"%>
-<%@page import="com.alepo.se.crm.subscriber.pojo.BillingInfo"%>
-<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>
 <%
-	DateParserHelper dateParserHelper = DateParserHelper.getInstance();
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
 	String endFreezeDate = "";
@@ -15,8 +10,6 @@
 
 	Subscriber subscriberObj = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
 	SubscriberState subscriberState = subscriberObj.getState();
-	BillingInfo billInformation=new BillingInfo(subscriberObj);
-	Bills lastBill =BillsLocalServiceUtil.getLastBill(Long.parseLong(recId));
 	float subscriberMainWalletBalance = subscriberObj.fetchWalletBalance();
 
 	isActive = subscriberObj.hasFreezePolicy();
@@ -42,7 +35,7 @@
 		    perpetualServiceAvailable = true;
 		    SimpleDateFormat sDateFormat = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
 		    Date pExpirayDate =  DateUtils.addYears(subscriberDetail.getCreateDate(), 99);
-		    perpetualExpirayDate = dateParserHelper.getFormattedDateOnly(pExpirayDate);
+		    perpetualExpirayDate = sDateFormat.format(pExpirayDate);
 		}
 	} catch(Exception e) {
         // Log exception if needed
@@ -178,9 +171,7 @@
 		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',500,450);
 		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){
 		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','<%=listOTCCharges%>',1000,670);
-		    }else if($(this).parent().attr('class').indexOf('generatePerformaInvoice')>-1){
-		    	modalPopup('<liferay-ui:message key="PROFORMA_INVOICE" />','<%=generateProformaInvoiceUrl%>',700,450);
-		    }   
+		    }  
 		});
 	});
 </script>
@@ -287,12 +278,12 @@
 											<label for="expiryDate" class="font-big">${perpetualExpirayDate}</label>
 										</c:when>
 										<c:otherwise>
-										 <label for="expiryDate" class="font-big"><%=dateParserHelper.getFormattedDateOnly(subscriberObj.getExpiryDate()) %></label>
+										 <label for="expiryDate" class="font-big">${cusPojo.subscriber.expiryDateString}</label>
 										</c:otherwise>
 									</c:choose>
 							</c:when>
 							<c:otherwise>
-									<label class="font-big"><%=dateParserHelper.getFormattedDateOnly(subscriberObj.getExpiryDate()) %></label>
+									<label class="font-big">{cusPojo.subscriber.expiryDateString}</label>
 							</c:otherwise>
 						</c:choose>
 					</alepo-core:div>
@@ -446,7 +437,7 @@
 							<label class="pull-text-right"><liferay-ui:message key="LAST_INVOICE_DATE"/></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6">
-							<label for="allowedOutstanding"><%=dateParserHelper.getFormattedDateOnly(billInformation.getLastBill().getCreateDate())%></label>
+							<label for="allowedOutstanding">${billingInfo.lastBill.createDateString }</label>
 						</div>
 					</alepo-core:div>
 
@@ -458,7 +449,7 @@
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAYMENT_DATE"/></label>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6">
-						<label for="allowedOutstanding"><%=dateParserHelper.getFormattedDateOnly(payment.getCreateDate())%></label>
+						<label for="allowedOutstanding"><span id="currencySymbolCls">${currencySymbol}</span><alepo-core:span currencyFormat="true" >${lastPaidAmount}</alepo-core:span>&nbsp; <alepo-core:span><%=payment.getCreateDateString() %></alepo-core:span></label>
 					</div>
 				</alepo-core:div>
 				
@@ -524,7 +515,7 @@
 				</alepo-core:div>
 				<%}%>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastPaidAmount" dependson="lastPaidAmount">
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastPaidAmount" dependson="lastPaidAmount" style="display: none;">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
 					</div>
@@ -548,7 +539,7 @@
 							<label class="pull-text-right"><liferay-ui:message key="SUSPEND_DATE"/></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6">
-							<label for="suspendDate"> <%=dateParserHelper.getFormattedDateOnly(subscriberObj.getSuspendDate()) %></label>
+							<label for="suspendDate">${cusPojo.subscriber.suspendDateString}</label>
 						</div>
 					</alepo-core:div>
 
@@ -557,7 +548,7 @@
 							<label class="pull-text-right"><liferay-ui:message key="BLOCKED_DATE"/></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6">
-							<label for="accountStatusDate"><%=dateParserHelper.getFormattedDateOnly(subscriberObj.getAccountStatusDate()) %></label>
+							<label for="accountStatusDate">${cusPojo.subscriber.accountStatusDateString}</label>
 						</div>
 					</alepo-core:div>
 				</c:if>
@@ -569,7 +560,7 @@
 								<label class="pull-text-right"><liferay-ui:message key="GRACE_PERIOD_DATE"/></label>
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 ">
-								<label for="gracePeriodDate"><%=dateParserHelper.getFormattedDateOnly(lastBill.getDueDate()) %></label>
+								<label for="gracePeriodDate">${billingInfo.paymentDueDate}</label>
 							</div>
 						</alepo-core:div>
 					</alepo-core:div>
