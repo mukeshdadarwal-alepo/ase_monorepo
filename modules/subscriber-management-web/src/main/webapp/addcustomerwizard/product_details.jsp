@@ -97,11 +97,13 @@
 	<br/>
 	<div>
 		<div class="row d-flex flex-row-reverse pr-7 mb-3">
-           <label class="switch">
-                <input type="checkbox" class="cb-value" >
-                <div class="slider round"></div>
-            </label>
-            <label class="pt-2">
+			<div class="pt-1">
+	           <label class="switch">
+	                <input type="checkbox" class="cb-value" >
+	                <div class="slider round"></div>
+	            </label>
+	         </div>   
+            <label>
               <liferay-ui:message key="HIDE_OPTIONAL_SERVICES" />
            </label>
 		</div>
@@ -174,5 +176,8 @@
     background-color: var(--alepo-dark800) !important;
     border: 0.2px solid var(--alepo-dark400) !important;
     background-image: var(--alepo-dark800) !important;
+}
+.moon .chosen-container-active .chosen-choices li.search-field input[type="text"] {
+   color: var(--alepo-color1000) !important;
 }
 </style>
