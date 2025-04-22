@@ -865,6 +865,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GetInvoiceTotalPr
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@paymentAmount
 
 [updatePreferredLanguage]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@language
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SystemConfigValidateProcessor@|@{"groupName":"PreferredLanguage","parameter":"language"}
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateSubscriberProcessor@|@
