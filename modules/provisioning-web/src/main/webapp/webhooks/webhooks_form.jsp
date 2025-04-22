@@ -222,7 +222,7 @@ function removeRow(button) {
                         <label><liferay-ui:message key="Secret" /><font color="red">*</font></label>
                     </alepo-core:div>
                     <alepo-core:div class="row" dependson="secret">
-                        <input type="password" id="secret" size="35" name="secret" class="required" value="876545678998765445" />
+                        <input type="password" id="secret" size="35" name="secret" class="required" value="${webhookConfig.secret}" />
                     </alepo-core:div>
                 </alepo-core:div>
 
