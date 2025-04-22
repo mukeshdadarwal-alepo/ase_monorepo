@@ -31,6 +31,14 @@
         <header-portal-css>/css/main.css</header-portal-css>
         <css-class-wrapper>webhooks aleposewrapper</css-class-wrapper>
     </portlet>
+    <portlet>
+        <portlet-name>webhooklogs</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>webhooklogs aleposewrapper</css-class-wrapper>
+    </portlet>
     <role-mapper>
         <role-name>administrator</role-name>
         <role-link>Administrator</role-link>
