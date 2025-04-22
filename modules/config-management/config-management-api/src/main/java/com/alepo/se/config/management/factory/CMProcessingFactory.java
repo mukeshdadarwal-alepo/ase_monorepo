@@ -7,6 +7,7 @@ import com.alepo.jmx.beans.AlepoConfigurationMBean;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.config.management.exception.CMBeanException;
 import com.alepo.se.config.management.exception.CMException;
 import com.alepo.se.config.management.helpers.SVNHelper;
@@ -26,6 +27,7 @@ import com.alepo.se.config.management.service.ConfOperationsLocalServiceUtil;
 import com.alepo.se.config.management.service.ConfigurationNodesLocalServiceUtil;
 import com.alepo.se.config.management.service.ConfigurationsLocalServiceUtil;
 import com.alepo.se.config.management.service.DSCNotificationLocalServiceUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -74,6 +76,7 @@ import javax.management.remote.JMXServiceURL;
 import javax.portlet.ActionRequest;
 
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
 
 
@@ -1247,6 +1250,12 @@ public final class CMProcessingFactory
             {
                 actionlog = actionlog.substring(1, actionlog.length() - 1);
             }
+
+            if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp())) {
+                String ipAddress = UserObjectThreadLocal.getObject().getRemoteIp();
+                actionLog.setIPAddress(CommonUtils.getInstance().convertIpIntoLong(ipAddress));
+            }
+
             actionLog.setActionLogData(actionlog);
             actionLog.setTableName(tableName);
             actionLog.setRecordId(recordId);
