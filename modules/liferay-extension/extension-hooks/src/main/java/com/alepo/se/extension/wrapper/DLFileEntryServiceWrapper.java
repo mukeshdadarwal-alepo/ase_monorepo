@@ -32,15 +32,16 @@ import org.osgi.service.component.annotations.Reference;
  * 
  * <p>
  * This implementation extends the standard Document and Media functionality to intercept
- * logo.png file uploads and store a copy of them in a custom location while still
- * allowing the standard Liferay processing to continue. This ensures that logo.png files
- * are available for custom UI components while maintaining standard document management.
+ * logo-light.png file uploads and store a copy of them in a custom location while still
+ * allowing the standard Liferay processing to continue. This ensures that logo-light.png
+ * files are available for custom UI components while maintaining standard document
+ * management.
  * </p>
  * 
  * <p>
- * The wrapper only processes logo.png files and ignores all other file types. When a
- * logo.png file is detected, it copies the file to a company-specific templates/image
- * directory defined by the AdminConstants.ASE_FOLDER base path.
+ * The wrapper only processes logo-light.png files and ignores all other file types. When
+ * a logo-light.png file is detected, it copies the file to a company-specific
+ * templates/image directory defined by the AdminConstants.ASE_FOLDER base path.
  * </p>
  * 
  * @author mukesh.dadarwal
@@ -50,7 +51,7 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
 {
 
     private static final Log LOGGER = LogFactoryUtil.getLog(DLFileEntryServiceWrapper.class);
-    private static final String LOGO_FILENAME = "logo.png";
+    private static final String LOGO_FILENAME = "logo-light.png";
     private static final String TEMPLATES_IMAGE_PATH = "templates" + File.separator + "image";
 
 
@@ -90,8 +91,8 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
 
 
     /**
-     * Overrides the addFileEntry method to intercept file uploads and process logo.png
-     * files.
+     * Overrides the addFileEntry method to intercept file uploads and process
+     * logo-light.png files.
      */
     @Override
     public DLFileEntry addFileEntry(String externalReferenceCode, long userId, long groupId, long repositoryId, long folderId, String sourceFileName,
@@ -103,21 +104,21 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
                 description, changeLog, fileEntryTypeId, ddmFormValuesMap, file, inputStream, size, expirationDate, reviewDate, serviceContext);
         if (isLogoFile(sourceFileName, title))
         {
-            LOGGER.info("Detected logo.png file upload: " + sourceFileName);
+            LOGGER.info("Detected logo-light.png file upload: " + sourceFileName);
             String filePath = getLogoStoragePath(CompanyThreadLocal.getCompanyId());
-            LOGGER.info("Storing logo.png at custom location: " + filePath);
+            LOGGER.info("Storing logo-light.png at custom location: " + filePath);
             storeLogoFileAtCustomLocation(fileEntry.getFileEntryId(), filePath);
         }
         else
         {
-            LOGGER.debug("File is not logo.png, proceeding with standard flow: " + sourceFileName);
+            LOGGER.debug("File is not logo-light.png, proceeding with standard flow: " + sourceFileName);
         }
         return fileEntry;
     }
 
 
     /**
-     * Stores a copy of the logo.png file at a custom location on the filesystem.
+     * Stores a copy of the logo-light.png file at a custom location on the filesystem.
      * 
      * @param fileEntryId The ID of the DLFileEntry to copy
      * @param customPath The custom path where the file should be stored
@@ -142,11 +143,11 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
             }
             Path targetPath = targetDir.resolve(LOGO_FILENAME);
             Files.copy(tempFile.toPath(), targetPath, StandardCopyOption.REPLACE_EXISTING);
-            LOGGER.info("Successfully stored logo.png at custom location: " + targetPath);
+            LOGGER.info("Successfully stored logo-light.png at custom location: " + targetPath);
         }
         catch (PortalException | IOException e)
         {
-            LOGGER.error("Error storing logo.png at custom location: " + e.getMessage(), e);
+            LOGGER.error("Error storing logo-light.png at custom location: " + e.getMessage(), e);
         }
         finally
         {
@@ -159,11 +160,11 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
 
 
     /**
-     * Determines if a file is the logo.png file based on filename or title.
+     * Determines if a file is the logo-light.png file based on filename or title.
      * 
      * @param sourceFileName The source filename of the uploaded file
      * @param title The title assigned to the file in Document and Media
-     * @return true if the file is identified as logo.png, false otherwise
+     * @return true if the file is identified as logo-light.png, false otherwise
      */
     protected boolean isLogoFile(String sourceFileName, String title)
     {
