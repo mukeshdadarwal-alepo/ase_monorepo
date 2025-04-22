@@ -1,5 +1,7 @@
 package com.alepo.se.crm.provisioning.webhook.consumer;
 
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.crm.provisioning.model.WebhookConfig;
 import com.alepo.se.crm.provisioning.model.WebhookParameter;
 import com.alepo.se.crm.provisioning.service.WebhookConfigLocalServiceUtil;
@@ -133,7 +135,7 @@ public class WebhookProcessor
                 List<WebhookParameter> headerParams = WebhookParameterLocalServiceUtil
                         .getWebhookParametersByConfigIdAndType(webhook.getWebhookConfigId());
                 // Execute HTTP request
-                WebhookResult result = executeHttpRequest(processedUrl, webhook.getHttpMethod(), processedBody, headerParams);
+                WebhookResult result = executeHttpRequest(processedUrl, webhook.getHttpMethod(), processedBody, headerParams, webhook);
                 // Log webhook execution
                 logWebhookExecution(webhook, result, eventMessage, processedUrl, processedBody);
             }
@@ -161,7 +163,8 @@ public class WebhookProcessor
      * @return WebhookResult containing the response
      * @throws IOException If an I/O error occurs
      */
-    private WebhookResult executeHttpRequest(String url, String method, String body, List<WebhookParameter> headerParams) throws IOException
+    private WebhookResult executeHttpRequest(String url, String method, String body, List<WebhookParameter> headerParams, WebhookConfig webhook)
+            throws IOException
     {
         WebhookResult result = new WebhookResult();
         HttpURLConnection connection = null;
@@ -194,7 +197,15 @@ public class WebhookProcessor
                 {
                     for (WebhookParameter param : headerParams)
                     {
-                        connection.setRequestProperty(param.getName(), param.getValue());
+                        if (param.getValue().contains("secret"))
+                        {
+                            String value = param.getValue().replace("{{secret}}", decryptSecret(webhook.getSecret()));
+                            connection.setRequestProperty(param.getName(), value);
+                        }
+                        else
+                        {
+                            connection.setRequestProperty(param.getName(), param.getValue());
+                        }
                     }
                 }
                 // Add default content type if not specified
@@ -379,6 +390,20 @@ public class WebhookProcessor
         {
             _log.error("Error logging webhook execution: " + e.getMessage(), e);
         }
+    }
+
+
+    private String decryptSecret(String secret)
+    {
+        EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+        try
+        {
+            return algo.decrypt(secret);
+        }
+        catch (Exception e)
+        {
+        }
+        return secret;
     }
 
     /**
