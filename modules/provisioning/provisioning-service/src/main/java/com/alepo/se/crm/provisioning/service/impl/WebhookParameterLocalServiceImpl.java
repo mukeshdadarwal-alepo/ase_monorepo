@@ -58,6 +58,12 @@ public class WebhookParameterLocalServiceImpl extends WebhookParameterLocalServi
     }
 
 
+    public List<WebhookParameter> getWebhookParametersByConfigIdAndType(long webhookConfigId)
+    {
+        return this.webhookParameterPersistence.findByWebhookConfigIdAndType(webhookConfigId, "header");
+    }
+
+
     public void deleteParametersByWebhookConfigId(long webhookConfigId)
     {
         List<WebhookParameter> existingParameters = getParametersByWebhookConfigId(webhookConfigId);

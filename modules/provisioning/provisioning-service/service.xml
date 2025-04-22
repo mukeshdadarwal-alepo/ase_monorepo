@@ -14,7 +14,7 @@
             <finder-column name="companyId" />
         </finder>
 	</entity>
-	
+
 	<entity name="ProvisioningLogs" table="ProvisioningLogs" local-service="true" cache-enabled="false">
 		<column name="companyId" type="long"/>
 		<column name="provisioningLogIndex" type="long" primary="true" db-name="provisioningLogIndex" />
@@ -62,7 +62,7 @@
             <finder-column name="companyId" />
         </finder>
 	</entity>
-	
+
 	<entity name="ProvisioningRetryLogs" table="ProvisioningRetryLogs" local-service="true" cache-enabled="false">
 		<column name="companyId" type="long"/>
 		<column name="provisioningRetryLogIndex" type="long" primary="true" db-name="provisioningRetryLogIndex" />
@@ -77,7 +77,7 @@
             <finder-column name="companyId" />
         </finder>
 	</entity>
-	
+
 	<entity name="ExternalTransactionLog" table="externaltransactionlog" local-service="true" cache-enabled="false">
 		<column name="companyId" type="long"/>
 		<column name="transactionLogIndex" type="int" db-name="TransactionLogIndex" primary="true" />
@@ -94,7 +94,7 @@
             <finder-column name="companyId" />
         </finder>
 	</entity>
-	
+
     <entity name="ProvisioningTargets" table="ProvisioningTargets" local-service="true" cache-enabled="true">
 		<column name="companyId" type="long"/>
 		<column name="provisioningTargetIndex" type="long" primary="true" db-name="provisioningTargetIndex" />
@@ -130,7 +130,7 @@
             <finder-column name="companyId" />
         </finder>
 	</entity>
-	
+
 	<entity name="ProvisioningTargetParameters" table="ProvisioningTargetParameters"
 		local-service="true" cache-enabled="true">
 		<column name="companyId" type="long"/>
@@ -147,7 +147,7 @@
             <finder-column name="companyId" />
         </finder>
 	</entity>
-	
+
 	<entity name="ProvisioningScripts" table="ProvisioningScripts" local-service="true" cache-enabled="true">
 		<column name="companyId" type="long" />
 		<column name="scriptIndex" type="long" primary="true"/>
@@ -164,7 +164,7 @@
 			<finder-column name="companyId" />
 		</finder>
 	</entity>
-	
+
 	<entity name="WebhookConfig" local-service="true" remote-service="false" uuid="false" table="webhook_config">
         <column name="webhookConfigId" type="long" primary="true" db-name="webhookConfigId"/>
         <column name="companyId" type="long" db-name="companyId"/>
@@ -176,11 +176,8 @@
         <column name="url" type="String" db-name="url"/>
         <column name="httpMethod" type="String" db-name="httpMethod"/>
         <column name="active" type="boolean" db-name="active"/>
-        <column name="executionOrder" type="long" db-name="executionOrder"/>
-        <column name="async" type="boolean" db-name="async"/>
-        <order by="asc">
-            <order-column name="executionOrder" />
-        </order>
+        <column name="secret" type="String" db-name="secret"/>
+        <column name="httpBody" type="String" db-name="httpBody"/>
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
         </finder>
@@ -201,10 +198,9 @@
             <finder-column name="companyId" />
             <finder-column name="eventType" />
             <finder-column name="httpMethod" />
-            <finder-column name="executionOrder" />
         </finder>
     </entity>
-    
+
     <entity name="WebhookParameter" local-service="true" remote-service="true" uuid="false" table="webhook_parameter">
         <column name="webhookParameterId" type="long" primary="true" db-name="webhookParameterId"/>
         <column name="companyId" type="long" db-name="companyId"/>
@@ -234,5 +230,42 @@
             <finder-column name="name" />
         </finder>
     </entity>
-	
+	<!-- Webhook execution log -->
+	<entity name="WebhookExecutionLog" local-service="true" remote-service="false" uuid="false"
+		table="WebhookExecutionLog">
+		<column name="executionLogId" type="long" primary="true" db-name="executionLogId" />
+		<column name="companyId" type="long" db-name="companyId" />
+		<column name="createDate" type="Date" db-name="createDate" />
+		<column name="webhookConfigId" type="long" db-name="webhookConfigId" />
+		<column name="eventType" type="String" db-name="eventType" />
+		<column name="modelName" type="String" db-name="modelName" />
+		<column name="modelId" type="String" db-name="modelId" />
+		<column name="requestUrl" type="String" db-name="requestUrl" />
+		<column name="requestMethod" type="String" db-name="requestMethod" />
+		<column name="requestBody" type="String" db-name="requestBody" />
+		<column name="responseCode" type="int" db-name="responseCode" />
+		<column name="responseBody" type="String" db-name="responseBody" />
+		<column name="status" type="boolean" db-name="status" />
+		<column name="errorMessage" type="String" db-name="errorMessage" />
+		<finder name="CompanyId" return-type="Collection">
+			<finder-column name="companyId" />
+		</finder>
+		<finder name="WebhookConfigId" return-type="Collection">
+			<finder-column name="webhookConfigId" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder name="EventType" return-type="Collection">
+			<finder-column name="eventType" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder name="Status" return-type="Collection">
+			<finder-column name="status" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder name="ModelInfo" return-type="Collection">
+			<finder-column name="modelName" />
+			<finder-column name="modelId" />
+			<finder-column name="companyId" />
+		</finder>
+	</entity>
 </service-builder>

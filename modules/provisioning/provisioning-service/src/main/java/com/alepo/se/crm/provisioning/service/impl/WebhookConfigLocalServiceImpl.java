@@ -11,9 +11,14 @@
  */
 package com.alepo.se.crm.provisioning.service.impl;
 
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.crm.provisioning.model.WebhookConfig;
+import com.alepo.se.crm.provisioning.service.WebhookConfigLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.base.WebhookConfigLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.search.Indexable;
+import com.liferay.portal.kernel.search.IndexableType;
 
 import java.util.List;
 
@@ -52,5 +57,48 @@ public class WebhookConfigLocalServiceImpl extends WebhookConfigLocalServiceBase
     public List<WebhookConfig> getActiveWebhookConfigsByEventType(String eventType, long companyId)
     {
         return this.webhookConfigPersistence.findByActiveEventType(companyId, eventType, true);
+    }
+
+
+    @Indexable(type = IndexableType.REINDEX)
+    @Override
+    public WebhookConfig addWebhookConfig(WebhookConfig webhookConfig)
+    {
+        webhookConfig.setNew(true);
+        webhookConfig.setSecret(encryptSecret(webhookConfig.getSecret()));
+        return webhookConfigPersistence.update(webhookConfig);
+    }
+
+
+    @Indexable(type = IndexableType.REINDEX)
+    @Override
+    public WebhookConfig updateWebhookConfig(WebhookConfig webhookConfig)
+    {
+        try
+        {
+            WebhookConfig webConfig = WebhookConfigLocalServiceUtil.getWebhookConfig(webhookConfig.getWebhookConfigId());
+            if (webConfig.getSecret() != encryptSecret(webhookConfig.getSecret()))
+            {
+                webhookConfig.setSecret(encryptSecret(webhookConfig.getSecret()));
+            }
+        }
+        catch (Exception e)
+        {
+        }
+        return webhookConfigPersistence.update(webhookConfig);
+    }
+
+
+    private String encryptSecret(String secret)
+    {
+        EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+        try
+        {
+            return algo.encrypt(secret);
+        }
+        catch (Exception e)
+        {
+        }
+        return null;
     }
 }

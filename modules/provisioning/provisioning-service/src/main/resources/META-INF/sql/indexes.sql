@@ -15,13 +15,19 @@ create index IX_56A41177 on ProvisioningTargets (async, companyId);
 create index IX_6110CD8D on ProvisioningTargets (companyId);
 create unique index IX_EBC29E78 on ProvisioningTargets (provisioningTargetName[$COLUMN_LENGTH:75$]);
 
+create index IX_544CC47F on WebhookExecutionLog (companyId);
+create index IX_7A20B54D on WebhookExecutionLog (eventType[$COLUMN_LENGTH:75$], companyId);
+create index IX_AA03882F on WebhookExecutionLog (modelName[$COLUMN_LENGTH:75$], modelId[$COLUMN_LENGTH:75$], companyId);
+create index IX_8D7812D9 on WebhookExecutionLog (status, companyId);
+create index IX_3ABE666D on WebhookExecutionLog (webhookConfigId, companyId);
+
 create index IX_92A6E6C on correlationids (companyId);
 
 create index IX_4545C011 on externaltransactionlog (companyId);
 
 create index IX_8DE23D2 on webhook_config (companyId, active);
 create index IX_C31606C6 on webhook_config (companyId, eventType[$COLUMN_LENGTH:75$], active);
-create unique index IX_45A05893 on webhook_config (companyId, eventType[$COLUMN_LENGTH:75$], httpMethod[$COLUMN_LENGTH:75$], executionOrder);
+create unique index IX_AE0CFB89 on webhook_config (companyId, eventType[$COLUMN_LENGTH:75$], httpMethod[$COLUMN_LENGTH:75$]);
 
 create unique index IX_869E102 on webhook_parameter (companyId, webhookConfigId, name[$COLUMN_LENGTH:75$]);
 create index IX_962488CB on webhook_parameter (webhookConfigId, companyId);
