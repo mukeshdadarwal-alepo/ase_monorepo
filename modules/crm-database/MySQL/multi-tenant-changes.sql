@@ -113,4 +113,6 @@ CREATE TABLE webhookexecutionlog (
   PRIMARY KEY (executionLogId)
 );
 
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('admin.javascript.dateformat', 'dd-mm-yy', 'text', 1, 'Misc', NULL, NULL, '0', '0');
+
 set FOREIGN_KEY_CHECKS = 1;
