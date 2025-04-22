@@ -29,26 +29,6 @@ hr{
   <div class="quicklink-header">
         <h4><liferay-ui:message key="QUICK_ACTIONS" /></h4>
   </div>
-	<alepo-core:div class="row qk-row" dependson="block">
-		<div class="col-lg-12">
-			<c:choose>
-				<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
-					<c:choose>
-						<c:when test="${not empty cusPojo.subscriber.accountStatusDate && cusPojo.subscriber.accountStatus eq 6}">
-							<a href="javascript:;;" id="quickLinkUnBlockURL" onclick='confirmUnBlockDialog("UnBlock",400,270);'>
-								<liferay-ui:message key="UNBLOCK" />
-							</a>
-						</c:when>
-						<c:otherwise>
-							<a href="javascript:;;" id="quickLinkBlockURL" onclick='confirmBlockDialog("Block",400,270);' >
-								<liferay-ui:message key="BLOCK" />
-							</a>
-						</c:otherwise>
-					</c:choose>
-				</c:when>
-			</c:choose>
-		</div>
-	</alepo-core:div>
    
 	<c:if test="${isActive eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="freeze">

@@ -1,7 +1,5 @@
-<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>
 <%@ page import="org.apache.commons.lang3.StringEscapeUtils" %>
 <%
-	DateParserHelper dateParserHelper = DateParserHelper.getInstance();
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
 	String endFreezeDate = "";
@@ -190,11 +188,7 @@
 		$('.accountInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    // Add your desired functionality here
-		    if($(this).parent().attr('class').indexOf('unBlock')>-1){
-		    	confirmUnBlockDialog("UnBlock",300,280);
-		    }else if($(this).parent().attr('class').indexOf('block')>-1){
-		    	confirmBlockDialog("Block",300,280);
-		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
+		    if($(this).parent().attr('class').indexOf('unFreeze')>-1){
 		    	confirmUnFreezeDialog("Unfreeze",400,275);
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
 		    	confirmFreezeDialog("Freeze",400,375);
@@ -419,22 +413,6 @@
 				<div id="accountInformationmenu" class="onclick-Menu" >
 				<liferay-ui:icon-menu id="accountInformationmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
 						
-						<c:choose>
-							<c:when test="${_currentState ne 'FINALIZED'}">
-									<c:choose>
-										<c:when test="${not empty cusPojo.subscriber.accountStatusDate &&  cusPojo.subscriber.accountStatus eq 6}">
-											<%if(isShowable("unBlock")) {%>
-											<liferay-ui:icon  message="UNBLOCK" target="_blank" id="unBlockURL"  cssClass="unBlock" url="#"/>
-											<%} %>
-										</c:when>
-										<c:otherwise>
-											<%if(isShowable("block")) {%>
-											<liferay-ui:icon  message="BLOCK" target="_blank" id="blockURL"  cssClass="block" url="#"/>
-											<%} %>
-										</c:otherwise>
-									</c:choose>
-							</c:when>
-						</c:choose>
 
 						<c:if test="${isActive eq 'true'}">
 							<c:choose>
@@ -512,7 +490,7 @@
 							</span>
 							<c:if test="${ _currentState eq 'UNAPPROVED' }">
 								<alepo-core:span  dependson="approveAccountURL" >
-								<a href="javascript: void(0);"  style="color:#0080C0" id="approveAccountURL" onClick='approveAccountPopUp();'><i class="fa-solid fa-pen-to-square gray-icon mb-2"></i></a>
+								<a href="javascript: void(0);"  style="color:#0080C0" id="approveAccountURL" onClick='approveAccountPopUp();'><i class="fa-solid fa-pen-to-square gray-icon mb-2 ml-1"></i></a>
 								</alepo-core:span>
 							</c:if>
 							<c:if test="${ _currentState eq 'PAYMENTPENDING' }">
@@ -686,7 +664,7 @@
                         <label class="pull-text-right"><liferay-ui:message key="ACTIVATION_DATE" /></label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6 activationDate">
-                        <%=dateParserHelper.getFormattedDateOnly(subdetails.getCreateDate()) %>
+                        ${cusPojo.subscriberDetail.createDateString}
                     </div>
                 </div>
 
@@ -696,7 +674,7 @@
                             <label class="pull-text-right"><liferay-ui:message key="START_DATE" /></label>
                         </div>
                         <div class="col-lg-6 col-md-6 col-xs-6">
-                        	<%=dateParserHelper.getFormattedDateOnly(subscriberObj.getStartDate()) %>
+                        	${cusPojo.subscriber.startDateString}
                         </div>
                     </div>
                 </alepo-core:div>
@@ -706,7 +684,7 @@
                         <label class="pull-text-right"><liferay-ui:message key="FIRST_LOGON" /></label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6 firstLogon">
-                    	<%=dateParserHelper.getFormattedDateOnly(subscriberObj.getFirstLogon()) %>
+                        ${cusPojo.subscriber.firstLogonString}
                     </div>
                 </div>
 
@@ -715,7 +693,7 @@
                         <label class="pull-text-right"><liferay-ui:message key="LAST_MODIFIED" /></label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6 lastModified">
-                        <%=dateParserHelper.getFormattedDateOnly(subscriberObj.getLastModify()) %>
+                        ${cusPojo.subscriber.lastModifyString}
                     </div>
                 </div>
                 
@@ -795,34 +773,6 @@
 					</div>
 				</alepo-core:div>
 
-                <c:choose>
-                    <c:when test="${cusPojo.subscriber.lockout=='true'}">
-                        <div class="row nowrap pb-2 mb-1" dependson="lockoutTime">
-                            <div class="col-lg-6 col-md-6 col-xs-6">
-                                <label class="pull-text-right"><liferay-ui:message key="LOCKOUT_TIME" /></label>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 lockoutTime">
-                                ${cusPojo.subscriber.lockOutTimeString}
-                            </div>
-                        </div>
-                        <div class="row nowrap pb-2 mb-1" dependson="lockoutCount">
-                            <div class="col-lg-6 col-md-6 col-xs-6">
-                                <label class="pull-text-right"><liferay-ui:message key="LOCKOUT_COUNT" /></label>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 lockoutCount">
-                                ${cusPojo.subscriber.lockoutCount}
-                            </div>
-                        </div>
-                        <div class="row nowrap pb-2 mb-1" dependson="lockoutReason">
-                            <div class="col-lg-6 col-md-6 col-xs-6">
-                                <label class="pull-text-right"><liferay-ui:message key="LOCKOUT_REASON" /></label>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 lockoutReason">
-                                ${cusPojo.subscriber.lockOutReason}
-                            </div>
-                        </div>
-                    </c:when>
-                </c:choose>
                 <!--<alepo-core:div  dependson="addDataPass" id="block1_addDataPass">
                     <div class="row nowrap pb-2 mb-1 " dependson="addDataPass" id="block1_addDataPass">
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -847,7 +797,8 @@
 					<div class="col-lg-6 col-md-6 col-xs-6  finaliseaccount">
 						<alepo-core:tr >
 							<alepo-core:td style="text-align: center">
-								<%=dateParserHelper.getFormattedDateOnly(subscriberObj.getExpiryDate()) %>
+								${cusPojo.subscriber.expiryDateString}
+								<%--<%=subscriber.getExpiryDate() %>--%>
 							</alepo-core:td>
 							<a href="javascript: void(0);"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '<%=revokeFinalizeUrl%>&CMD=revokeFinalisation&endPeriod=true', 400, 260);">
 								Revoke
@@ -887,7 +838,7 @@
 					</c:when>
 				</c:choose>
 
-				<div class="row nowrap pb-2 mb-1" dependson="lockout" id="block1_lockout" style="display: none;">
+				<div class="row nowrap pb-2 mb-1" dependson="lockout" id="block1_lockout">
 	    			<div class="col-lg-6 col-md-6 col-xs-6 ">
 	    				<label class="pull-text-right"><liferay-ui:message key="LOCKOUT" /></label>
 	    			</div>
