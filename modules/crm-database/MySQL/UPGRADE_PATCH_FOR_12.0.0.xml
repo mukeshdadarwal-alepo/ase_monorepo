@@ -3365,4 +3365,22 @@
     <changeSet author='ruhi.sharma' id='11April2025_14:30:00_tag'>
         <tagDatabase tag='12.3.4_11April2025_14:30:00' />
     </changeSet>
+    <changeSet author='shubham.mahajan' id='22April2025_12:20:00'>
+        <comment>SER-13093 : Updated webServiceEndpoint for AAA Provisioning Target</comment>
+        <sql>
+            <![CDATA[
+            	UPDATE provisioningtargets SET WEBSERVICEENDPOINT = 'http://${EMS_IP}:${EMS_PORT}/o/aaa-ems/v12.0/' WHERE (PROVISIONINGTARGETINDEX = '1');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	UPDATE provisioningtargets SET WEBSERVICEENDPOINT = 'http://172.17.10.90:7080/tunnel-web/axis/Portlet_ase_BusinessDomainService' WHERE (PROVISIONINGTARGETINDEX = '1');
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='22April2025_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_22April2025_12:20:00' />
+    </changeSet>
 </databaseChangeLog>
