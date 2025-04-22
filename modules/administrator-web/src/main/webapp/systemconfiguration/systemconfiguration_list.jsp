@@ -101,7 +101,7 @@
 		}		
 	}
 	function updateGroup(elem){
-		modalPopup('Update','<%=groupURL%>&configGroup='+elem,500,525);
+		modalPopup('Update','<%=groupURL%>&configGroup='+elem,480,525);
 		event.stopPropagation();
 		return false;
 	}

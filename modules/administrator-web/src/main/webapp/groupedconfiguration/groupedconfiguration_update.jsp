@@ -13,7 +13,7 @@
 <script>
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
-	$('.lexicon-icon-question-circle-full').addClass('mt-3 ml-2');
+	$('.lexicon-icon-question-circle-full').addClass('mt-0 ml-2');
 });
 function onSuccessExecute(data){
 	parent.oTableSystemConfiguration.draw(false);
@@ -42,6 +42,9 @@ function onSuccessExecute(data){
 		<div class="col-sm-6 pb-2">
 			<div class="row">
 				<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey().replace(' ', '.')%>"/></label>
+				<% if(!StringUtils.isEmpty(systemConfiguration.getDescription())){ %>
+					<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription()) %>"/>
+				<% } %>
 			</div>
 			<div class="row">
 				<input type="hidden" name="subsystemIndex" value="<%=systemConfiguration.getSubSystemIndex() %>" >
@@ -62,9 +65,7 @@ function onSuccessExecute(data){
 						<textarea name="configValue" style="width:90%"><%=systemConfiguration.getConfigValue() %></textarea>
 						<%} else{ %>
 						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" style="width:90%;float: left">
-						<%} if(!StringUtils.isEmpty(systemConfiguration.getDescription())){%>
-							<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription()) %>" />
-						<%} %>
+						<%}%>
 			</div>
 		</div>
 		<%						    
