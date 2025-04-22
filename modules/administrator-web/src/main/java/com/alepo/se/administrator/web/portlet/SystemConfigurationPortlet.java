@@ -71,6 +71,18 @@ public class SystemConfigurationPortlet extends GenericPortlet
         try
         {
             String cmd = ParamUtil.getString(req, StringPoolExt.CMD, StringPool.BLANK);
+            if ("clone".equalsIgnoreCase(ParamUtil.getString(req, "clone")))
+            {
+                String[] subSystemIndexArray = ParamUtil.getStringValues(req, "subSystemIndex");
+                String requestSubSystemIndex = subSystemIndexArray.length > 0 ? subSystemIndexArray[0] : "";
+                DynamicQuery dynamicQuery = SystemConfigurationsLocalServiceUtil.dynamicQuery()
+                        .add(PropertyFactoryUtil.forName("primaryKey.subSystemIndex").eq(Long.valueOf(requestSubSystemIndex)));
+                List<SystemConfigurations> existingConfigurations = SystemConfigurationsLocalServiceUtil.dynamicQuery(dynamicQuery);
+                if (existingConfigurations != null && !existingConfigurations.isEmpty())
+                {
+                    throw new AlepoCustomException("addSystemConfiguration", AdminErrorCodes.KEY_ALREADY_EXISTS);
+                }
+            }
             if ("updateGroup".equalsIgnoreCase(cmd))
             {
                 String[] subsystemIndex = ParamUtil.getStringValues(req, "subsystemIndex");

@@ -46,6 +46,7 @@
 		 tags=systemConfigurations.getTags();
 		 if (mode.equals("clone")){
 		 	actionURL.setParameter("CMD","addSystemConfiguration");
+		 	actionURL.setParameter("clone","clone");
 		 }else{
 		 	actionURL.setParameter("CMD","updateSystemConfiguration");
 		 }
