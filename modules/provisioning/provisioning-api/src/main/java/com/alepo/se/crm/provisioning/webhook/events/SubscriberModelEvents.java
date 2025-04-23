@@ -2,11 +2,14 @@ package com.alepo.se.crm.provisioning.webhook.events;
 
 import com.alepo.se.crm.provisioning.webhook.producer.EventMessageProducer;
 import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.liferay.portal.kernel.exception.ModelListenerException;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.ModelListener;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
@@ -39,7 +42,10 @@ public class SubscriberModelEvents extends BaseModelEvents<Subscriber>
         try
         {
             _log.debug("Subscriber created: " + subscriber.getSubscriberId());
-            publishEvent(subscriber, "subscriber.created", Subscriber.class.getName(), extractModelData(subscriber));
+            Map<String, Object> modelData = new HashMap<String, Object>();
+            modelData.putAll(extractModelData(subscriber));
+            modelData.putAll(extractSubscriberDetailsData(subscriber));
+            publishEvent(subscriber, "subscriber.created", Subscriber.class.getName(), modelData);
         }
         catch (Exception e)
         {
@@ -55,7 +61,10 @@ public class SubscriberModelEvents extends BaseModelEvents<Subscriber>
         try
         {
             _log.debug("Subscriber updated: " + subscriber.getSubscriberId());
-            publishEvent(subscriber, "subscriber.updated", Subscriber.class.getName(), extractModelData(subscriber));
+            Map<String, Object> modelData = new HashMap<String, Object>();
+            modelData.putAll(extractModelData(subscriber));
+            modelData.putAll(extractSubscriberDetailsData(subscriber));
+            publishEvent(subscriber, "subscriber.updated", Subscriber.class.getName(), modelData);
         }
         catch (Exception e)
         {
@@ -71,7 +80,10 @@ public class SubscriberModelEvents extends BaseModelEvents<Subscriber>
         try
         {
             _log.debug("Subscriber removed: " + subscriber.getSubscriberId());
-            publishEvent(subscriber, "subscriber.deleted", Subscriber.class.getName(), extractModelData(subscriber));
+            Map<String, Object> modelData = new HashMap<String, Object>();
+            modelData.putAll(extractModelData(subscriber));
+            modelData.putAll(extractSubscriberDetailsData(subscriber));
+            publishEvent(subscriber, "subscriber.deleted", Subscriber.class.getName(), modelData);
         }
         catch (Exception e)
         {
@@ -85,5 +97,18 @@ public class SubscriberModelEvents extends BaseModelEvents<Subscriber>
     protected Map<String, Object> extractModelData(Subscriber subscriber)
     {
         return subscriber.getModelAttributes();
+    }
+
+
+    protected Map<String, Object> extractSubscriberDetailsData(Subscriber subscriber)
+    {
+        try
+        {
+            return SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex()).getModelAttributes();
+        }
+        catch (PortalException e)
+        {
+        }
+        return null;
     }
 }
