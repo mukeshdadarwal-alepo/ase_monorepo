@@ -13,7 +13,7 @@
 <%@ page import="com.alepo.se.extension.service.PortletFieldsPermissionLocalServiceUtil" %>
 <%@ page import="com.liferay.portal.kernel.dao.orm.DynamicQuery" %>
 <%@ page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil" %>
-
+<%@ page import="com.alepo.se.taglib.util.LiferayExtensionHelper" %>
 <%
 // Check if we're in edit mode
 String mode = ParamUtil.getString(request, "CMD", "create");
@@ -87,28 +87,29 @@ if (isEdit) {
 }
 
 // Retrieve the role map from the request or create it if not present
-Map<Long, String> allRolesMap = new HashMap<Long, String>();
+Map<String, Long> allRolesMap = new HashMap<String, Long>();
 Map<Long, String> filteredRoleMap = new HashMap<Long, String>();
 try {
-    allRolesMap = RoleBasedAccessUtility.getInstance().getRoleMap();
+
+    allRolesMap = RoleBasedAccessUtility.getInstance().getApplicationRoleMap(LiferayExtensionHelper.getLoggedInUserId());
     
     // Filter roles based on subtype
-    for (Map.Entry<Long, String> entry : allRolesMap.entrySet()) {
+    for (Map.Entry<String, Long> entry : allRolesMap.entrySet()) {
         try {
             // Get the role object by its ID
             com.liferay.portal.kernel.model.Role role = 
-                com.liferay.portal.kernel.service.RoleLocalServiceUtil.getRole(entry.getKey());
+                com.liferay.portal.kernel.service.RoleLocalServiceUtil.getRole(entry.getValue());
             
             // Check if the role's subtype matches our criteria
             if (role.getSubtype() != null && 
                 (role.getSubtype().equalsIgnoreCase("Affiliate Admin") || 
                  role.getSubtype().equalsIgnoreCase("System Admin"))) {
                 // Add the role to our filtered map
-                filteredRoleMap.put(entry.getKey(), entry.getValue());
+                filteredRoleMap.put(entry.getValue(), entry.getKey());
             }
         } catch (Exception ex) {
             // Skip this role if there's an error
-            System.out.println("Error checking role subtype for role ID: " + entry.getKey());
+            System.out.println("Error checking role subtype for role ID: " + entry.getValue());
             ex.printStackTrace();
         }
     }
