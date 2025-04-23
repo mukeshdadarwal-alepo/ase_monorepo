@@ -250,6 +250,7 @@ var titleLength = '';
 		
 	}
 </script>
+
 <alepo-datatable:datatable tableIdentifier="oTableEvent"	
 	datatableColumns="checkbox,
 	table.event.eventname,
@@ -293,4 +294,8 @@ var titleLength = '';
 	</actionHTML> 
 	
 </alepo-datatable:datatable>	
-
+<style>
+.card{
+	border-radius: 15px 15px 15px 15px !important;
+}
+</style>
