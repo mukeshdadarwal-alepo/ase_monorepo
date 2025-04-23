@@ -24,9 +24,251 @@
     List<String> httpMethods = Arrays.asList("POST", "PUT", "DELETE");
     request.setAttribute("webhookConfig", webhookConfig);
     request.setAttribute("actionURL", actionURL);
+    String currentTime = String.valueOf(System.currentTimeMillis());
 %>
-
+<!-- Include the external CSS file -->
+<link href="<%=request.getContextPath()%>/css/json_viewer/json_viewer.css?<%=currentTime%>" rel="stylesheet" type="text/css" />
 <script type="text/javascript">
+const examplePayloadsByEventType = {
+		  "subscriber.created": {
+			    "eventType": "subscriber.created",
+			    "eventTime": "2025-04-09T10:15:30Z",
+			    "subscriber": {
+			      "companyId": 1001,
+			      "subscriberIndex": 12346,
+			      "subscriberId": "janesmith@example.com",
+			      "location": "San Francisco",
+			      "encryptedPassword": "hashedpassword456",
+			      "expiryDate": "2026-04-09T00:00:00Z",
+			      "startDate": "2025-04-09T00:00:00Z",
+			      "userActive": true,
+			      "billingPolicyIndex": 2,
+			      "userPaymentBalance": 0,
+			      "lockout": false,
+			      "gracePeriodDays": 14,
+			      "referralCount": 0,
+			      "billingCycle": 1,
+			      "PIndex": 2,
+			      "depositPaid": 50.00,
+			      "enableSelfCare": true,
+			      "forceChangePassword": true,
+			      "itemizedBill": false,
+			      "barringStatus": 0,
+			      "hotLineStatus": 0,
+			      "dunningActionStatus": 0,
+			      "customField1": "New Customer",
+			      "lastModify": "2025-04-09T10:15:30Z",
+			      "firstLogon": null,
+			      "lastLoginTime": null,
+			      "accountStatus": 1,
+			      "firstActivationDate": "2025-04-09T10:15:30Z",
+			      "prorateCoefficient": 1.0,
+			      "maxDebt": 200,
+			      "paymentType": 1,
+			      "AutoTopup": 0,
+			      "isAffiliate": false
+			    },
+			    "subscriberDetail": {
+			      "companyId": 1001,
+			      "userIndex": 12346,
+			      "firstName": "Jane",
+			      "lastName": "Smith",
+			      "company": "Tech Solutions LLC",
+			      "address1": "456 Market Street",
+			      "address2": "Suite 300",
+			      "city": "San Francisco",
+			      "state": "CA",
+			      "country": 840,
+			      "zip": "94105",
+			      "shippingaddress1": "456 Market Street",
+			      "shippingaddress2": "Suite 300",
+			      "shippingcity": "San Francisco",
+			      "shippingstate": "CA",
+			      "shippingcountry": "US",
+			      "shippingzip": "94105",
+			      "phoneHome": "415-555-1234",
+			      "phoneWork": "415-555-5678",
+			      "email": "janesmith@example.com",
+			      "createDate": "2025-04-09T10:15:30Z",
+			      "lastModify": "2025-04-09T10:15:30Z",
+			      "newUser": 1,
+			      "taxType": 1,
+			      "creditCardType": 1,
+			      "encryptedCreditCardNumber": "encryptedvalue456",
+			      "ccEncryptionMethod": 2,
+			      "creditExpiration": 202712,
+			      "creditHolderName": "Jane Smith",
+			      "language": "en-US",
+			      "preferredCurrency": "USD",
+			      "userCategory": "business",
+			      "userIdentificationNo": "ID789012",
+			      "mobile": "415-555-9876",
+			      "dateOfBirth": "1990-08-21T00:00:00Z",
+			      "gender": 2,
+			      "paymentResponsible": true,
+			      "invoicePreference": 1,
+			      "tags": "business,new"
+			    },
+			    "UpdatedValue": {
+			      "subscriber": {},
+			      "subscriberDetail": {}
+			    }
+			  },
+			  "subscriber.updated": {
+			    "eventType": "subscriber.updated",
+			    "eventTime": "2025-04-09T15:42:17Z",
+			    "subscriber": {
+			      "companyId": 1001,
+			      "subscriberIndex": 12345,
+			      "subscriberId": "johndoe@example.com",
+			      "location": "New York",
+			      "encryptedPassword": "hashedpassword123",
+			      "expiryDate": "2026-04-09T00:00:00Z",
+			      "startDate": "2025-01-15T00:00:00Z",
+			      "userActive": true,
+			      "billingPolicyIndex": 3,
+			      "userPaymentBalance": 250.75,
+			      "lockout": false,
+			      "gracePeriodDays": 14,
+			      "referralCount": 3,
+			      "billingCycle": 1,
+			      "PIndex": 4,
+			      "depositPaid": 100.00,
+			      "enableSelfCare": true,
+			      "forceChangePassword": false,
+			      "itemizedBill": true,
+			      "barringStatus": 0,
+			      "hotLineStatus": 0,
+			      "dunningActionStatus": 0,
+			      "customField1": "VIP Customer",
+			      "customNumField1": 1500,
+			      "lastModify": "2025-04-09T15:42:17Z",
+			      "firstLogon": "2025-01-15T12:30:45Z",
+			      "lastLoginTime": "2025-04-08T18:22:33Z",
+			      "accountStatus": 1,
+			      "prorateCoefficient": 1.0,
+			      "maxDebt": 500,
+			      "paymentType": 2,
+			      "AutoTopup": 1,
+			      "frequencyPeriod": 30,
+			      "frequency": 1,
+			      "nextUpcomingTopupDate": "2025-05-09T00:00:00Z",
+			      "isAffiliate": false
+			    },
+			    "subscriberDetail": {
+			      "companyId": 1001,
+			      "userIndex": 12345,
+			      "firstName": "John",
+			      "middleName": "Robert",
+			      "lastName": "Doe",
+			      "company": "Acme Inc.",
+			      "address1": "123 Main Street",
+			      "address2": "Apt 4B",
+			      "city": "New York",
+			      "state": "NY",
+			      "country": 840,
+			      "zip": "10001",
+			      "shippingaddress1": "123 Main Street",
+			      "shippingaddress2": "Apt 4B",
+			      "shippingcity": "New York",
+			      "shippingstate": "NY",
+			      "shippingcountry": "US",
+			      "shippingzip": "10001",
+			      "phoneHome": "212-555-1234",
+			      "phoneWork": "212-555-5678",
+			      "email": "johndoe@example.com",
+			      "createDate": "2025-01-15T00:00:00Z",
+			      "lastModify": "2025-04-09T15:42:17Z",
+			      "newUser": 0,
+			      "taxType": 1,
+			      "creditCardType": 2,
+			      "encryptedCreditCardNumber": "encryptedvalue123",
+			      "ccEncryptionMethod": 2,
+			      "creditExpiration": 202612,
+			      "creditHolderName": "John R Doe",
+			      "language": "en-US",
+			      "preferredCurrency": "USD",
+			      "userCategory": "residential",
+			      "userIdentificationNo": "ID123456",
+			      "mobile": "212-555-9876",
+			      "dateOfBirth": "1985-06-15T00:00:00Z",
+			      "gender": 1,
+			      "paymentResponsible": true,
+			      "lastRenewalDate": "2025-03-15T00:00:00Z",
+			      "invoicePreference": 2,
+			      "tags": "premium,loyal,early-adopter"
+			    },
+			    "UpdatedValue": {
+			      "subscriber": {
+			        "userPaymentBalance": {
+			          "oldValue": 200.25,
+			          "newValue": 250.75
+			        },
+			        "lastModify": {
+			          "oldValue": "2025-03-15T09:22:45Z",
+			          "newValue": "2025-04-09T15:42:17Z"
+			        },
+			        "lastLoginTime": {
+			          "oldValue": "2025-04-01T14:15:32Z",
+			          "newValue": "2025-04-08T18:22:33Z"
+			        }
+			      },
+			      "subscriberDetail": {
+			        "phoneWork": {
+			          "oldValue": "212-555-4321",
+			          "newValue": "212-555-5678"
+			        },
+			        "lastModify": {
+			          "oldValue": "2025-03-15T09:22:45Z",
+			          "newValue": "2025-04-09T15:42:17Z"
+			        }
+			      }
+			    }
+			  },
+			  "subscriber.deleted": {
+			    "eventType": "subscriber.deleted",
+			    "eventTime": "2025-04-09T18:22:45Z",
+			    "subscriber": {
+			      "companyId": 1001,
+			      "subscriberIndex": 12344,
+			      "subscriberId": "michaelwilson@example.com",
+			      "userActive": false,
+			      "accountStatus": 0,
+			      "lastModify": "2025-04-09T18:22:45Z"
+			    },
+			    "subscriberDetail": {
+			      "companyId": 1001,
+			      "userIndex": 12344,
+			      "firstName": "Michael",
+			      "lastName": "Wilson",
+			      "email": "michaelwilson@example.com",
+			      "lastModify": "2025-04-09T18:22:45Z"
+			    },
+			    "UpdatedValue": {
+			      "subscriber": {
+			        "userActive": {
+			          "oldValue": true,
+			          "newValue": false
+			        },
+			        "accountStatus": {
+			          "oldValue": 1,
+			          "newValue": 0
+			        },
+			        "lastModify": {
+			          "oldValue": "2025-03-12T14:30:22Z",
+			          "newValue": "2025-04-09T18:22:45Z"
+			        }
+			      },
+			      "subscriberDetail": {
+			        "lastModify": {
+			          "oldValue": "2025-03-12T14:30:22Z",
+			          "newValue": "2025-04-09T18:22:45Z"
+			        }
+			      }
+			    }
+			  }
+			};
+
 jQuery(document).ready(function() {
     var webhookConfigId = "${webhookConfigId}";
     if (webhookConfigId != 0) {
@@ -34,6 +276,18 @@ jQuery(document).ready(function() {
     } else {
         makeAjaxSubmit('webhookConfig-general-fm', true, true);
     }
+    const eventTypeSelect = document.getElementById('eventType');
+    if (eventTypeSelect) {
+      eventTypeSelect.addEventListener('change', function() {
+        // If the JSON viewer is open, update its content
+        if (document.getElementById('customJsonViewer').style.display === 'block') {
+          openJsonViewer();
+        }
+      });
+    }
+    
+    // Initialize the JSON viewer
+    initJsonViewer();
 });
 
 function validateForm() {
@@ -134,6 +388,75 @@ function removeRow(button) {
         console.error("Row or parent node not found");
     }
 }
+
+//Function to open the JSON viewer with example payload
+function openJsonViewer() {
+  const eventTypeSelect = document.getElementById('eventType');
+  const selectedEventType = eventTypeSelect.value;
+  
+  // Set the title based on the event type
+  const title = "Example Payload";
+  
+  document.getElementById('jsonViewerTitle').textContent = title;
+  
+  // Set the content
+  if (!selectedEventType || selectedEventType === "") {
+    document.getElementById('jsonViewerContent').textContent = "Please select an Event Type to view the example payload.";
+  } else if (examplePayloadsByEventType[selectedEventType]) {
+    const jsonContent = JSON.stringify(examplePayloadsByEventType[selectedEventType], null, 2);
+    document.getElementById('jsonViewerContent').textContent = jsonContent;
+  } else {
+    document.getElementById('jsonViewerContent').textContent = "No example available for the selected event type.";
+  }
+  
+  // Show the JSON viewer
+  document.getElementById('customJsonViewer').style.display = 'block';
+}
+
+// Initialize the JSON viewer controls
+function initJsonViewer() {
+  // Close button in the header
+  const closeBtn = document.querySelector('.json-viewer-close');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function() {
+      document.getElementById('customJsonViewer').style.display = 'none';
+    });
+  }
+  
+  // Close button in the footer
+  const closeJsonBtn = document.getElementById('closeJsonBtn');
+  if (closeJsonBtn) {
+    closeJsonBtn.addEventListener('click', function() {
+      document.getElementById('customJsonViewer').style.display = 'none';
+    });
+  }
+  
+  // Copy to clipboard button
+  const copyJsonBtn = document.getElementById('copyJsonBtn');
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', function() {
+      const content = document.getElementById('jsonViewerContent').textContent;
+      
+      // Create a temporary textarea element to copy the content
+      const textarea = document.createElement('textarea');
+      textarea.value = content;
+      document.body.appendChild(textarea);
+      textarea.select();
+      
+      try {
+        // Execute copy command
+        document.execCommand('copy');
+       // alert('JSON copied to clipboard!');
+      } catch (err) {
+        console.error('Failed to copy: ', err);
+       // alert('Failed to copy JSON to clipboard');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    });
+  }
+}
+
 </script>
 
 <alepo-core:div class="card">
@@ -180,7 +503,7 @@ function removeRow(button) {
 
                 <alepo-core:div class="col-md-6 pb-2">
 				    <alepo-core:div class="row" dependson="eventType">
-				        <label class="field-label"><liferay-ui:message key="event-type" /><font color="red">*</font></label>
+				        <label class="field-label"><liferay-ui:message key="event-type" /> <font color="red">*</font></label>
 				    </alepo-core:div>
 				    <alepo-core:div class="row" dependson="eventType">
 				        <select id="eventType" name="eventType" class="form-control required">
@@ -194,7 +517,7 @@ function removeRow(button) {
 
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row" dependson="httpMethod">
-                        <label><liferay-ui:message key="http-method" /><font color="red">*</font></label>
+                        <label><liferay-ui:message key="http-method" /> <font color="red">*</font></label>
                     </alepo-core:div>
                     <alepo-core:div class="row" dependson="httpMethod">
                         <select id="httpMethod" name="httpMethod" class="form-control required">
@@ -208,7 +531,7 @@ function removeRow(button) {
 
                 <alepo-core:div class="col-md-6 pb-2">
 				    <alepo-core:div class="row" dependson="webhookUrl">
-				        <label><liferay-ui:message key="webhook-url" /><font color="red">*</font></label>
+				        <label><liferay-ui:message key="webhook-url" /> <font color="red">*</font></label>
 				    </alepo-core:div>
 				    <alepo-core:div class="row" dependson="webhookUrl">
 				        <alepo-core:input type="text" id="webhookUrl" size="35" name="url" class="required"
@@ -219,7 +542,7 @@ function removeRow(button) {
 
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row" dependson="secret">
-                        <label><liferay-ui:message key="Secret" /><font color="red">*</font></label>
+                        <label><liferay-ui:message key="Secret" /> <font color="red">*</font></label>
                     </alepo-core:div>
                     <alepo-core:div class="row" dependson="secret">
                         <input type="password" id="secret" size="35" name="secret" class="required" value="${webhookConfig.secret}" />
@@ -234,7 +557,42 @@ function removeRow(button) {
                         </label>
                     </alepo-core:div>
                 </alepo-core:div>
-
+				
+				<alepo-core:div class="col-md-6 pb-2" style="display:none;">
+				    <alepo-core:div class="row" dependson="schema">
+				        <label><liferay-ui:message key="Schema" /> <font color="red">*</font></label>
+				    </alepo-core:div>
+				    <alepo-core:div class="row" dependson="schema">
+				        <select id="schema" name="schema" class="form-control required">
+				            <option value="1.0" selected="selected">1.0</option>
+				        </select>
+				    </alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-md-6 pb-2 mt-4">
+				    <a href="javascript:void(0);" onclick="openJsonViewer(); return false;"><i class="fa fa-info-circle"></i> <liferay-ui:message key="Schema 1.0" /></a>
+				</alepo-core:div>
+				
+				<!-- Custom JSON Viewer -->
+					<div id="customJsonViewer" class="json-viewer-overlay">
+					    <div class="json-viewer-container">
+					        <div class="json-viewer-header">
+					            <h5 class="json-viewer-title" id="jsonViewerTitle">JSON Data</h5>
+					            <span class="json-viewer-close">&times;</span>
+					        </div>
+					        <div class="json-viewer-content">
+					            <pre id="jsonViewerContent"></pre>
+					        </div>
+					        <div class="json-viewer-footer alepo-card-footer">
+					            <button id="copyJsonBtn" class="btn btn-primary" type="button">
+					                <i class="fa-solid fa-copy btn-icon"></i>Copy to Clipboard
+					            </button>
+					            <button id="closeJsonBtn" class="btn cancel-button" type="button">
+					                <i class="fa-solid fa-xmark btn-outline-icon"></i>Close
+					            </button>
+					        </div>
+					    </div>
+					</div>
                 <!-- HTTP Headers Section -->
                 <alepo-core:div class="col-md-12 pb-2">
                     <alepo-core:div class="row">
@@ -322,7 +680,7 @@ function removeRow(button) {
                         <label><liferay-ui:message key="HTTP Body (JSON)" /><font color="red">*</font></label>
                     </alepo-core:div>
                     <alepo-core:div class="row" dependson="httpBody">
-                        <textarea id="httpBody" name="httpBody" class="form-control required" rows="10" style="font-family: monospace;"><c:choose><c:when test="${empty webhookConfig.httpBody}">{
+                        <textarea id="httpBody" name="httpBody" class="form-control required" rows="10" style="font-family: monospace;height: auto;width: 100%;"><c:choose><c:when test="${empty webhookConfig.httpBody}">{
     "subscriberId": "{{subscriber.subscriberId}}",
     "email": "{{subscriber.email}}",
     "status": "{{subscriber.status}}"
