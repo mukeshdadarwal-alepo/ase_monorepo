@@ -21,7 +21,18 @@ jQuery(document).ready(function() {
 		beforeSubmit: function(){
 			$('.response').remove();
 			if($('#alepo-usersimport-form').valid()){
-				$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i><br/> Processing...</h3>' });
+				actionHTML = $('.actions').html();
+				var $button = $('#import-button');
+                $button.prop('disabled', true);
+                // Find existing icon and replace with spinner
+                var $icon = $button.find('i');
+                if ($icon.length > 0) {
+                    $icon.data('original-class', $icon.attr('class'));
+                    $icon.attr('class', 'spin-icon fa fa-spinner fa-spin mr-1');
+                } else {
+                    // If no icon exists, prepend spinner
+                    $button.prepend('<i class="spin-icon fa fa-spinner fa-spin mr-1"></i> ');
+                }
 				return true;
 			}
 			return false;
@@ -52,12 +63,12 @@ jQuery(document).ready(function() {
 					type: 'danger',
 				});
 			}
-			$.unblockUI();
+	    	$('.actions').html(actionHTML);
 		},
 		error: function(data)
 		{
 			$("#alepo-usersimport-form").before('<span class="response portlet-msg-error"> Unknown Error </span>');
-			$.unblockUI();
+			$('.actions').html(actionHTML);
 		}
 	});
 });
@@ -80,7 +91,7 @@ function htmlDecode(input){
 	</div>
 	<br>
 	<div class="actions alepo-card-footer mr-0">
-		 <button type="submit" class="save-button"><i class="fa-solid fa-file-import btn-icon"></i><liferay-ui:message key="IMPORT_RECORDS"/>
+		 <button type="submit" id="import-button" class="save-button"><i class="fa-solid fa-file-import btn-icon"></i><liferay-ui:message key="IMPORT_RECORDS"/>
 		  </button>     
 		  <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
 		  </button>
