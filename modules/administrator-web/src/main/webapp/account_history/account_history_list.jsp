@@ -81,7 +81,7 @@ function returnRenderURL(dataId,textValue)
 	return '<div style="max-width:300px; word-wrap: break-word;"><a href="javascript:;;"' + return_url + '>' + 'View Text' + '</a></div>';
 }
 
-function fnFormatOperationHistoryActiveDetails(aData )
+function fnFormatOperationHistoryForActiveUsers(row)
 {
 	var sOut = '';
 	sOut += '<table class="taglib-search-iterator" width="100%">';
@@ -127,7 +127,7 @@ $(document).ready(function()
 		else 
 		{
 			// Open this row
-			row.child(fnFormatOperationHistoryActiveDetails(row.data())).show();
+			row.child(fnFormatOperationHistoryForActiveUsers(row.data())).show();
 			tr.addClass('shown');
 		}
 	});
