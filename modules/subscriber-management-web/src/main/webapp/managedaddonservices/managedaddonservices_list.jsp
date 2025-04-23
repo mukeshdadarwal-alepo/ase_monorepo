@@ -191,7 +191,7 @@
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
 		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
-		modalPopup('Update Services',url,"580","400");
+		modalPopup('Update Services',url,"580","300");
 		return url;
 	}
 	
