@@ -501,7 +501,6 @@
 						</c:if>
 					</div>
 				</alepo-core:div>
-				<div class="h-line"></div>
                 <alepo-core:div dependson="subscription">
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planName" id="block3_planName">
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -561,7 +560,6 @@
                         </alepo-core:div>
 					<%} %> 	
                 </alepo-core:div>
-                <div class="h-line"></div>
 			<%	if(subscriberState == SubscriberState.FREEZE) {	%>
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="subscriberState" id="block1_endFreezeDate">
 						<div class="col-lg-6 col-md-6 col-xs-6">
