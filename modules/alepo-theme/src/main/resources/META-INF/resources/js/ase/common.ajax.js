@@ -15,10 +15,10 @@ Liferay = { ...Liferay,
 
 var customFieldPid;
 //
-var globalDateFormat = "dd-MMM-yyyy";
-var globalTimeFormat = "HH:mm:ss";
+//var globalDateFormat = "dd-MMM-yyyy";
+//var globalTimeFormat = "HH:mm:ss";
 var globalServerDateTime;
-var calendarDateFormat = "dd-M-yy";
+//var calendarDateFormat = "dd-M-yy";
 var toastTimeProperty;
 function getSearchDateFormat(){
 	var searchDateFormat ;
