@@ -61,6 +61,10 @@
 		        skin : "o2k7",
 		        skin_variant : "silver",
 
+		        //tinyMCE.init dark theme configuration
+		        body_class : "moon",
+		        content_css : "",
+		        
 		        // Drop lists for link/image/media/template dialogs
 		        template_external_list_url : "js/template_list.js",
 		        external_link_list_url : "js/link_list.js",
@@ -480,5 +484,8 @@ function updateData(id){
 }
 .fieldsetbox{
 	width:93% !important;
+}
+.fa-pen-to-square {
+	color: var(--alepo-color500) !important;
 }
 </style>
