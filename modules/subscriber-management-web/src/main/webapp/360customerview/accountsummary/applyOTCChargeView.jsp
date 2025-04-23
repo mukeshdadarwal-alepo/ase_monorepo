@@ -34,12 +34,17 @@
    request.setAttribute("ChargeListMap", ChargeListMap);
   %>
    jQuery(document).ready(function() {
-    makeAjaxSubmit('alepo-raiseotccharges-fm', true, true);
-     console.log(charge);
-
-     document.getElementById("tax").innerHTML ='<%=currencySymbol%>&nbsp;0';
+      makeAjaxSubmit('alepo-raiseotccharges-fm', true, true);
+      console.log(charge);
+      document.getElementById("tax").innerHTML ='<%=currencySymbol%>&nbsp;0';
       document.getElementById("amount").innerHTML ='<%=currencySymbol%>&nbsp;0';
+     
+      $("#alepo-raiseotccharges-fm").on("submit", function() {
+          if ($("#charge").hasClass("error") || $("#charge-error").is(":visible")) {
+              $("#charge-error").addClass("mr-8");
+          }
       });
+    });
   function onSuccessExecute(data){
    $('#update-button').css('display','none');
   }
