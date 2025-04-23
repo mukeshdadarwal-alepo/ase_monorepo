@@ -81,7 +81,7 @@ function returnRenderURL(dataId,textValue)
 	return '<div style="max-width:300px; word-wrap: break-word;"><a href="javascript:;;"' + return_url + '>' + 'View Text' + '</a></div>';
 }
 
-function fnFormatOperationHistoryForActiveUsers(row)
+function fnFormatOperationHistoryForActiveUsers(aData)
 {
 	var sOut = '';
 	sOut += '<table class="taglib-search-iterator" width="100%">';
