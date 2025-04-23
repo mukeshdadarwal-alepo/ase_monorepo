@@ -115,4 +115,6 @@ CREATE TABLE webhookexecutionlog (
 
 INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('admin.javascript.dateformat', 'dd-mm-yy', 'text', 1, 'Misc', NULL, NULL, '0', '0');
 
+INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'WEBHOOKLOGS.LIST', 'select 1 FROM webhookexecutionlog P WHERE P.companyId = ${CompanyId} AND 1=1', 'ALL', NULL, 0);
+
 set FOREIGN_KEY_CHECKS = 1;
