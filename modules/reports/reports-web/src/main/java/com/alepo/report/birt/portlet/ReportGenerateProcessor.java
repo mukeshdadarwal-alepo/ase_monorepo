@@ -5,6 +5,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -14,6 +15,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
@@ -44,12 +46,14 @@ public class ReportGenerateProcessor extends RequestProcessorAbstract
         try
         {
             String operationName = ctx.getOperationCode();
-            if(operationName != null)
+            if (operationName != null)
             {
-                if ((operationName.equalsIgnoreCase("downloadPayment")) || (ctx.containsKey("design-file") && ctx.getStringValue("design-file")
-                        .equalsIgnoreCase("fetchFromSubscriberBillingPolicy") && ctx.containsKey("billSubscriberIndex")))
+                if ((operationName.equalsIgnoreCase("downloadPayment"))
+                        || (ctx.containsKey("design-file") && ctx.getStringValue("design-file").equalsIgnoreCase("fetchFromSubscriberBillingPolicy")
+                                && ctx.containsKey("billSubscriberIndex")))
                 {
-                    String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                    String outputfilePath = AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator
+                            + "templates" + File.separator;
                     if (operationName.equalsIgnoreCase("downloadPayment"))
                     {
                         getPaymentDesignFile(outputfilePath, ctx);
