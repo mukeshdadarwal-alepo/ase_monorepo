@@ -108,7 +108,7 @@ public class SubscriberModelEvents extends BaseModelEvents<Subscriber>
         }
         catch (PortalException e)
         {
+            return new HashMap<String, Object>();
         }
-        return null;
     }
 }
