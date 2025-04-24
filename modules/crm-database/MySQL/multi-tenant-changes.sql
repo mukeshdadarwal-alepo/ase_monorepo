@@ -117,4 +117,6 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 
 INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'WEBHOOKLOGS.LIST', 'select 1 FROM webhookexecutionlog P WHERE P.companyId = ${CompanyId} AND 1=1', 'ALL', NULL, 0);
 
+UPDATE systemconfigurations SET CONFIGVALUE = '' WHERE CONFIGKEY = 'admin.time.format' and CONFIGGROUP = 'Misc' ;
+
 set FOREIGN_KEY_CHECKS = 1;
