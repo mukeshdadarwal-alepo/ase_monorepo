@@ -674,3 +674,9 @@ function openInvoicePopUp(billIndex, ele) {
     </actionHTML>
 	
 </alepo-datatable:datatable>
+<style>
+th[aria-label^="User ID:"]::after {
+  content: ""; /* Create a pseudo-element for spacing */
+  margin-left: 0.7em; /* Adjust the spacing as needed */
+}
+</style>
