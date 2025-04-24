@@ -8,11 +8,13 @@ import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.*;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -109,7 +111,8 @@ public class ViewInvoicePortlet extends GenericPortlet
                     {
                         DelegateContext context = new DelegateContext();
                         DelegateResponse delegateResponse = new DelegateResponse();
-                        String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                        String outputfilePath = AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator
+                                + "templates" + File.separator;
                         String vatPercentage = ConfUtil.getInstance().getKeyValue("Misc", "VatPercentage", "Message.properties");
                         String templateFileName = outputfilePath + File.separator + designFile;
                         outputfilePath = file.getParent() + File.separator;
@@ -145,7 +148,8 @@ public class ViewInvoicePortlet extends GenericPortlet
                     }
                     else
                     {
-                        String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                        String outputfilePath = AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator
+                                + "templates" + File.separator;
                         String vatPercentage = ConfUtil.getInstance().getKeyValue("Misc", "VatPercentage", "Message.properties");
                         Map<String, Object> changes = new HashMap<String, Object>();
                         String templateFileName = outputfilePath + File.separator + designFile;
