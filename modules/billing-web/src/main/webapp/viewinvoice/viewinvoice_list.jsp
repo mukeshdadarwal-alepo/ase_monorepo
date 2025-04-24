@@ -156,11 +156,6 @@ jQuery(document).ready(function() {
     <%}else{%>
           $("[for='table.b.UserId']").parent().css("display", "");
     <%}%>
-    
-    $('th[aria-label^="User ID:"]').each(function() {
-        let text = $(this).text();
-        $(this).html(text + '&nbsp;&nbsp;&nbsp;'); // Add non-breaking spaces
-    });
 	
 });
 
@@ -679,7 +674,6 @@ function openInvoicePopUp(billIndex, ele) {
     </actionHTML>
 	
 </alepo-datatable:datatable>
-
 <style>
 th[aria-label^="User ID:"]::after {
   content: ""; /* Create a pseudo-element for spacing */
