@@ -683,6 +683,6 @@ function openInvoicePopUp(billIndex, ele) {
 <style>
 th[aria-label^="User ID:"]::after {
   content: ""; /* Create a pseudo-element for spacing */
-  margin-left: 0.5em; /* Adjust the spacing as needed */
+  margin-left: 0.7em; /* Adjust the spacing as needed */
 }
 </style>
