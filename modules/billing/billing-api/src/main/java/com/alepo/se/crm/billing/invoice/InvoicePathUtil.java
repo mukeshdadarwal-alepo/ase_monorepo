@@ -1,17 +1,17 @@
 package com.alepo.se.crm.billing.invoice;
 
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.io.FileUtils;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.io.File;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 
 
 /**
@@ -50,8 +50,8 @@ public final class InvoicePathUtil
         String invoicePath = "";
         try
         {
-            Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
-            String webInvoicePath = configMap.get("GlobalFileBasePath");
+            String webInvoicePath = AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator + "templates"
+                    + File.separator;
             String mainquery = "select bills.Status from bills where companyId=${CompanyId} and billIndex=" + invoiceNumber;
             List<Object> status = CustomQueryLocalServiceUtil.queryResultSet(mainquery, 1000);
             String fileName = "";
