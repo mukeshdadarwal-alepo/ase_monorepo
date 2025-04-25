@@ -44,7 +44,10 @@
         esimURL.setParameter("userId", subscriberId);
 
 %>
-
+<style>
+.moon #ServiceViewer table tr.header {
+    background: var(--alepo-dark700) !important;
+</style>
 
 <script type="text/javascript">
     jQuery(document).ready(function() {
