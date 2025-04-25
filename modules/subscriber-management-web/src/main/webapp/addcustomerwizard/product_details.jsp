@@ -180,4 +180,7 @@
 .moon .chosen-container-active .chosen-choices li.search-field input[type="text"] {
    color: var(--alepo-color1000) !important;
 }
+.moon .chosen-container .chosen-results {
+   color: var(--alepo-color950) !important;
+}
 </style>
