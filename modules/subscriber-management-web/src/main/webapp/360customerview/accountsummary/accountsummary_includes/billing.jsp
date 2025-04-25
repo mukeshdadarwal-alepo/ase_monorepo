@@ -590,7 +590,7 @@
                   </div>
                   <div class="col-lg-6 col-md-6 col-xs-6">
                     <div class="d-flex align-items-center">
-                      <label class="switch">
+                      <label class="switch mt-2">
                         <input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
                         <div class="slider round"></div>
                       </label>
