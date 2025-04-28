@@ -390,11 +390,11 @@
                     <alepo-core:div dependson="timeFormat" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="timeFormat">
-                                <label class="field-label"><alepo-core:message key="TIME_FORMAT" dependson="timeFormat"/><font color="red">*</font></label>
+                                <label class="field-label"><alepo-core:message key="TIME_FORMAT" dependson="timeFormat"/></label>
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="timeFormat" maxchars="20" class="form-control required" value="${timeFormat}" />
+                            <alepo-core:input name="timeFormat" maxchars="20" class="form-control" value="${timeFormat}" />
                         </div>
                     </alepo-core:div>
                     
@@ -491,7 +491,7 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="primaryEmail" maxchars="100" class="form-control required" value="${primaryEmail}" />
+                            <alepo-core:input name="primaryEmail" maxchars="100" type="email" class="form-control required" value="${primaryEmail}" />
                         </div>
                     </alepo-core:div>
                     
