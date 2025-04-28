@@ -57,6 +57,7 @@ CREATE TABLE webhook_config (
 	active TINYINT(1) NULL DEFAULT NULL,
 	executionOrder BIGINT(20) NULL DEFAULT NULL,
 	async SMALLINT(6) NULL DEFAULT NULL,
+	httpBody varchar(4096) DEFAULT NULL,
 	PRIMARY KEY (webhookConfigId) USING BTREE,
 	UNIQUE INDEX uk_webhook_config (companyId,eventType, httpMethod, executionOrder) USING BTREE
 );
