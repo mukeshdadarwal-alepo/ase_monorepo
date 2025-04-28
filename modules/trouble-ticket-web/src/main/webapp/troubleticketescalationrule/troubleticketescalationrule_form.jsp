@@ -55,6 +55,8 @@
 		else 
 		{
 			makeAjaxSubmit('troubleTicketEscalationRule-fm', true, true);
+			// Hide details section initially for new records
+	        $("#categoryDetailsSection").hide();
 		}
 	});
 	
@@ -75,6 +77,12 @@
 		var categoryIndex = $("#categoryIndex").val();
 		var recordId = "${recordId}";
 		var subCategoryIndex = '<%=troubleTicketEscalationRule.getSubCategoryIndex()%>';
+		 // Show/hide details section based on category selection
+	    if(categoryIndex !== "") {
+	        $("#categoryDetailsSection").show();
+	    } else {
+	        $("#categoryDetailsSection").hide();
+	    }
 		if(categoryIndex !== "")
 		{
 			$.ajax({
@@ -369,38 +377,40 @@
          </div>
         </div>
         <div class="col-6">
-        	<alepo-core:div class="row pb-4 pt-4" dependson="ttSubcategoryPriority">
-        		<div class="col-2 pl-0">
-					<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_PRIORITY" dependson="ttSubcategoryPriority"/></label>
-				</div>
-				<div class="col-6">
-					<label for="ttSubcategoryPriority"></label>
-				</div>
-            </alepo-core:div>
-            <alepo-core:div class="row pb-4" dependson="ttSubcategorySeverity">
-            	<div class="col-2 pl-0">
-					<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_SEVERITY" dependson="ttSubcategorySeverity"/></label>
-				</div>
-				<div class="col-6">
-					<label for="ttSubcategorySeverity"></label>
-				</div>
-            </alepo-core:div>
-            <alepo-core:div class="row userGroup pb-4" dependson="userGroup">
-            	<div class="col-2 pl-0">
-					<label><alepo-core:message key="ETESCALATION_USERGROUP" dependson="userGroup"/></label>
-				</div>
-				<div class="col-6">
-					<label for="userGroup"></label>
-				</div>
-            </alepo-core:div>
-            <alepo-core:div class="row pb-4">
-            	<div class="col-2 pl-0">
-					<label><alepo-core:message key="ETESCALATION_USER_ROLE" dependson="autoAssignTo"/></label>
-				</div>
-				<div class="col-9">
-					<label for="userRoles" class="wraptext"></label>
-				</div>
-            </alepo-core:div>
+        	<div id="categoryDetailsSection">
+	        	<alepo-core:div class="row pb-4 pt-4" dependson="ttSubcategoryPriority">
+	        		<div class="col-2 pl-0">
+						<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_PRIORITY" dependson="ttSubcategoryPriority"/></label>
+					</div>
+					<div class="col-6">
+						<label for="ttSubcategoryPriority"></label>
+					</div>
+	            </alepo-core:div>
+	            <alepo-core:div class="row pb-4" dependson="ttSubcategorySeverity">
+	            	<div class="col-2 pl-0">
+						<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_SEVERITY" dependson="ttSubcategorySeverity"/></label>
+					</div>
+					<div class="col-6">
+						<label for="ttSubcategorySeverity"></label>
+					</div>
+	            </alepo-core:div>
+	            <alepo-core:div class="row userGroup pb-4" dependson="userGroup">
+	            	<div class="col-2 pl-0">
+						<label><alepo-core:message key="ETESCALATION_USERGROUP" dependson="userGroup"/></label>
+					</div>
+					<div class="col-6">
+						<label for="userGroup"></label>
+					</div>
+	            </alepo-core:div>
+	            <alepo-core:div class="row pb-4">
+	            	<div class="col-2 pl-0">
+						<label><alepo-core:message key="ETESCALATION_USER_ROLE" dependson="autoAssignTo"/></label>
+					</div>
+					<div class="col-9">
+						<label for="userRoles" class="wraptext"></label>
+					</div>
+	            </alepo-core:div>
+            </div>
         </div>
       </div>
      </div>
