@@ -104,11 +104,13 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
      */
     private void executeKeycloakOperation(Runnable task)
     {
+        long companyId = CompanyThreadLocal.getCompanyId();
         if (keycloakThreadPool != null && !keycloakThreadPool.isShutdown())
         {
             keycloakThreadPool.submit(() -> {
                 try
                 {
+                    CompanyThreadLocal.setCompanyId(companyId);
                     task.run();
                 }
                 catch (Exception e)
@@ -122,6 +124,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
             _logger.warn("Keycloak thread pool is not available. Executing operation in the current thread.");
             try
             {
+                CompanyThreadLocal.setCompanyId(companyId);
                 task.run();
             }
             catch (Exception e)
@@ -222,6 +225,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
     {
         try
         {
+            role.setCompanyId(CompanyThreadLocal.getCompanyId());
             role = super.addRole(role);
             final String roleName = role.getName();
             final String roleDescription = role.getDescription();
