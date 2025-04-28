@@ -25,16 +25,44 @@
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 	   makeAjaxSubmit('alepo-troubletickettype-fm', true, true);
-	   $.validator.messages.noRepeatValue="<br />Label has to be unique";			
-	   $('#ttUserGroupIndex').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-	   $('#availableFor').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-       fetchApplicableFor(document.getElementById("categoryName").value);
-		$('#ttApplicableFor1').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });	
-	
-	    updateMinusButtons();
-
+	   $.validator.messages.noRepeatValue="<br />Label has to be unique";
+	   // Common function to clear errors for an element
+	   function clearErrors(element, errorElement) {
+	      $(element).removeClass("error");
+	      $(errorElement).hide();
+	   }
+	   // Configure multiSelect for ttUserGroupIndex
+	   $('#ttUserGroupIndex').multiSelect({ 
+	      oneOrMoreSelected: '*',
+	      showTooltip: true,
+	      onCheck: function() {
+	         clearErrors("#_troubleticketsubcategory_WAR_troubleticket_ttUserGroupIndex", 
+	                    "#_troubleticketsubcategory_WAR_troubleticket_ttUserGroupIndex-error");
+	      }
+	   });
+	   // Configure multiSelects for availableFor
+	   $('#availableFor').multiSelect({ oneOrMoreSelected: '*', showTooltip: true });
+	   fetchApplicableFor(document.getElementById("categoryName").value);
+	   
+	   $('#ttApplicableFor1').multiSelect({ 
+	      oneOrMoreSelected: '*', 
+	      showTooltip: true,
+	      onCheck: function() {
+	    	  clearErrors("#_troubleticketsubcategory_WAR_troubleticket_ttApplicableFor", 
+			   			 "#_troubleticketsubcategory_WAR_troubleticket_ttApplicableFor-error");
+	      }
+	   });
+	   updateMinusButtons();
+	   // Single event handler for any multiselect checkbox
+	   $('body').on('change', '.multiSelectOptions input[name="_troubleticketsubcategory_WAR_troubleticket_ttUserGroupIndex_Check"]', function() {
+		   clearErrors("#_troubleticketsubcategory_WAR_troubleticket_ttUserGroupIndex", 
+           "#_troubleticketsubcategory_WAR_troubleticket_ttUserGroupIndex-error");
+	   });
+	   $('body').on('change', '.multiSelectOptions input[name="_troubleticketsubcategory_WAR_troubleticket_ttApplicableFor_Check"]', function() {
+		    clearErrors("#_troubleticketsubcategory_WAR_troubleticket_ttApplicableFor", 
+		    "#_troubleticketsubcategory_WAR_troubleticket_ttApplicableFor-error");
+		});
 	});
-
 	// Function to check if we need to show/hide minus buttons
 	function updateMinusButtons() {
 	    var table = document.getElementById('additionalDetails');
