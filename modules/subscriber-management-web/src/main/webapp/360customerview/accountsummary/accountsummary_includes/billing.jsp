@@ -344,7 +344,7 @@
 
 				</c:if>
 
-				<alepo-core:div class="row nowrap" id="block2_lastPaymentDate" dependson="lastPaymentDate">
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastPaymentDate" dependson="lastPaymentDate">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAYMENT_DATE"/>&nbsp;&nbsp;:</label>
 					</div>
@@ -353,29 +353,25 @@
 					</div>
 				</alepo-core:div>
 				
-				<!-- Direct Debit Status with Message Keys -->
+			
 				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_paymentType" dependson="paymentType">
-				    <div class="col-lg-6 col-md-6 col-xs-6 pt-2">
+				    <div class="col-lg-6 col-md-6 col-xs-6">
 				        <label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/>&nbsp;&nbsp;:</label>
 				    </div>
-				    <div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-				        <div class="d-flex align-items-center">
-				            <!-- Toggle switch -->
-				            <label class="switch" style="top: 0 !important;">
-				                <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
-				                <div class="slider round"></div>
-				            </label>
-				            <!-- Status Indicator -->
-				            <div class="ml-2 direct-debit-status mb-1">
-				                <span id="status-enrolled" style="display:none; color:#31B404;">
-				                	<liferay-ui:message key="ENROLLED"/>
-				                </span>
-				                <span id="status-not-enrolled" style="display:none; color:#980000;">
-				                    <liferay-ui:message key="NOT_ENROLLED"/>
-				                </span>
-				            </div>
-				        </div>
-				    </div>
+				    <div class="d-flex align-items-center col-lg-6 col-md-6 col-xs-6">
+					    <label class="switch" style="top: 0 !important;">
+					        <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
+					        <div class="slider round"></div>
+					    </label>
+					    <div class="ml-2 direct-debit-status mb-1">
+					        <span id="status-enrolled" style="display:none; color:#31B404;">
+					        	<liferay-ui:message key="ENROLLED"/>
+					        </span>
+					        <span id="status-not-enrolled" style="display:none; color:#980000;">
+					            <liferay-ui:message key="NOT_ENROLLED"/>
+					        </span>
+					    </div>
+					</div>
 				</alepo-core:div>
 
 				<c:if test="${cusPojo.subscriber.paymentType eq 1}">
@@ -431,30 +427,26 @@
 				</c:if>
 
 				<c:if test="${!cusPojo.subscriber.isPrepaid }">
-					<alepo-core:div id="block2_gracePeriodDate" dependson="gracePeriodDate">
-						<alepo-core:div class="row nowrap" id="block2_gracePeriodDate" dependson="gracePeriodDate">
-							<div class="col-lg-6 col-md-6 col-xs-6">
-								<label class="pull-text-right"><liferay-ui:message key="GRACE_PERIOD_DATE"/>&nbsp;&nbsp;:</label>
-							</div>
-							<div class="col-lg-6 col-md-6 col-xs-6 ">
-								<label for="gracePeriodDate">${billingInfo.paymentDueDate}</label>
-							</div>
-						</alepo-core:div>
+					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_gracePeriodDate" dependson="gracePeriodDate">
+						<div class="col-lg-6 col-md-6 col-xs-6">
+							<label class="pull-text-right"><liferay-ui:message key="GRACE_PERIOD_DATE"/>&nbsp;&nbsp;:</label>
+						</div>
+						<div class="col-lg-6 col-md-6 col-xs-6 ">
+							<label for="gracePeriodDate">${billingInfo.paymentDueDate}</label>
+						</div>
 					</alepo-core:div>
 				</c:if>
 
-				<alepo-core:div  id="block2_itemizedBill" dependson="itemizedBill">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_itemizedBill" dependson="itemizedBill">
-						<div class="col-lg-6 col-md-6 col-xs-6 pt-2 ">
-							<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/>&nbsp;&nbsp;:</label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 pt-2 ">
-								<label class="switch" style="top: 0 !important;">
-	  								<input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
-									<div class="slider round"></div>
-								</label>
-						</div>
-					</alepo-core:div>
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_itemizedBill" dependson="itemizedBill">
+					<div class="col-lg-6 col-md-6 col-xs-6">
+						<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/>&nbsp;&nbsp;:</label>
+					</div>
+					<div class="col-lg-6 col-md-6 col-xs-6">
+							<label class="switch" style="top: 0 !important;">
+	  							<input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
+								<div class="slider round"></div>
+							</label>
+					</div>
 				</alepo-core:div>
 				
 				<alepo-core:div dependson="INVOICE_PREFERENCE" id="invoicePreference" >
