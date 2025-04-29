@@ -80,12 +80,12 @@ copy_artifacts_files() {
         mkdir -p $PATCH_CONTENT
         printf "Copying file $MODULES/$modulePath/$changedFile to ${GREEN}$PATCH_CONTENT/${NC}\n"
         cp "$MODULES/$modulePath/$changedFile" "$PATCH_CONTENT/"
-        echo "$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/$changedFile" >> $PATCH_PATH/backup-file-list.txt
+        echo "$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/$(basename $changedFile)" >> $PATCH_PATH/backup-file-list.txt
     elif [[ $changedFile == *bin/* ]]; then
         mkdir -p $PATCH_BIN
         printf "Copying file $MODULES/$modulePath/$changedFile to ${GREEN}$PATCH_BIN/${NC}\n"
         cp "$MODULES/$modulePath/$changedFile" "$PATCH_BIN/"
-        echo "$TOMCAT_VERSION/bin/$changedFile" >> $PATCH_PATH/backup-file-list.txt
+        echo "$TOMCAT_VERSION/bin/$(basename $changedFile)" >> $PATCH_PATH/backup-file-list.txt
     else
         printf "${ORANGE}Unhandled file type for $moduleName: ${GREEN}$changedFile${NC}\n"
     fi
