@@ -39,8 +39,7 @@
 	      });
 	    });
 	  });
-	})();
-
+})();
 function openDeletePopupLink() {
 	modalPopup('Delete User', '<%=openDeletePopup.toString() %>','440','310');
 }

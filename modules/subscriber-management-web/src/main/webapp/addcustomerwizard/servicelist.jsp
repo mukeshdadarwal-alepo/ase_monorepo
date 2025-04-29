@@ -231,7 +231,7 @@
         if(affName != "") {
             modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName, '900', '600');
         } else {
-            modalPopup('<liferay-ui:message key="INVENTORY"/>', url, '900', '600');
+            modalPopup('<liferay-ui:message key="INVENTORY"/>', url, '800', '600');
         }
     }
 
