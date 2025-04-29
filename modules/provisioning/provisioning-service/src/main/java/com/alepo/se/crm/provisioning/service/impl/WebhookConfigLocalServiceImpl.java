@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.search.IndexableType;
 
 import java.util.List;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -77,7 +78,8 @@ public class WebhookConfigLocalServiceImpl extends WebhookConfigLocalServiceBase
         try
         {
             WebhookConfig webConfig = WebhookConfigLocalServiceUtil.getWebhookConfig(webhookConfig.getWebhookConfigId());
-            if (webConfig.getSecret() != encryptSecret(webhookConfig.getSecret()))
+            String secret = decryptSecret(webhookConfig.getSecret());
+            if (StringUtils.isBlank(secret) && webConfig.getSecret() != encryptSecret(webhookConfig.getSecret()))
             {
                 webhookConfig.setSecret(encryptSecret(webhookConfig.getSecret()));
             }
@@ -100,5 +102,19 @@ public class WebhookConfigLocalServiceImpl extends WebhookConfigLocalServiceBase
         {
         }
         return null;
+    }
+
+
+    private String decryptSecret(String secret)
+    {
+        EncoderAlgo algo = EncoderFactory.createAlgoFactory(getClass().getName());
+        try
+        {
+            return algo.decrypt(secret);
+        }
+        catch (Exception exception)
+        {
+            return null;
+        }
     }
 }
