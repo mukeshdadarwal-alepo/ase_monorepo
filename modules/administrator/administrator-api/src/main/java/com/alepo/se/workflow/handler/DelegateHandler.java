@@ -47,10 +47,12 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
@@ -119,6 +121,7 @@ public class DelegateHandler implements DelegateHandlerService
     private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
     //
     private static boolean PROCESS_BACKWARD_COMPATIBILITY = false;
+    private static Set<Long> initializedCompanies = new HashSet<>();
 
 
     // Following dependancy is required for initializing the module and initializing
@@ -200,15 +203,14 @@ public class DelegateHandler implements DelegateHandlerService
     public static DelegateHandler getInstance()
     {
         if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty()
-                || !delegateHandlerSingleTon.delegateOperationMap.keySet().stream()
-                        .anyMatch(key -> key.startsWith(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE)))
+                || !initializedCompanies.contains(CompanyThreadLocal.getCompanyId()))
         {
             synchronized (DelegateHandler.class)
             {
                 if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty()
-                        || !delegateHandlerSingleTon.delegateOperationMap.keySet().stream()
-                                .anyMatch(key -> key.startsWith(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE)))
+                        || !initializedCompanies.contains(CompanyThreadLocal.getCompanyId()))
                 {
+                    initializedCompanies.add(CompanyThreadLocal.getCompanyId());
                     delegateHandlerSingleTon.initializePipeline();
                 }
             }
@@ -434,8 +436,15 @@ public class DelegateHandler implements DelegateHandlerService
             if (PropsValues.CLUSTER_LINK_ENABLED && clusteredCacheManager.isCacheRefreshed(PipelineOperations.class.getName()))
             {
                 delegateHandlerSingleTon.delegateOperationMap.clear();
+                initializedCompanies.clear();
+                initializedCompanies.add(CompanyThreadLocal.getCompanyId());
                 initializePipeline();
                 clusteredCacheManager.put(PipelineOperations.class.getName(), PipelineOperations.class.getName());
+            }
+            if (!initializedCompanies.contains(CompanyThreadLocal.getCompanyId()))
+            {
+                initializedCompanies.add(CompanyThreadLocal.getCompanyId());
+                initializePipeline();
             }
             if (delegateOperationMap.containsKey(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operation))
             {
