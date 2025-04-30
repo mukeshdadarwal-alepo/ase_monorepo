@@ -454,7 +454,7 @@
 						<div class="col-lg-6 col-md-6 col-xs-6 ">
 							<label class="pull-text-right"><liferay-ui:message key="INVOICE_PREFERENCE"/>&nbsp;&nbsp;:</label>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 invoicePreference">
+						<div class="col-lg-6 col-md-6 col-xs-6 invoicePreference pl-3">
 							${invoicePreference}
 							<alepo-core:span   dependson="invoicePreference">
 							   <a href="javascript: void(0);" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="UPDATE_INVOICE_PREFERENCE" />', '${openPageUrl}&CMD=InvoicePreferenceEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/invoicePreferenceEdit.jsp', 400, 300);">
