@@ -379,29 +379,29 @@ jQuery(document).ready(function() {
                                         %>
                                     </div>
                                 <% } else { %>
-                                    <div class="text-muted">
+                                    <div class="text-muted pt-2">
                                         <i class="fa-solid fa-info-circle"></i> This portlet is not currently deployed on any page.
                                     </div>
                                 <% } %>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6 pl-1">
                             <div class="checkbox-group d-flex align-items-center">
                                 <div class="form-check form-check-inline">
                                     <input type="checkbox" id="mandatory" name="<portlet:namespace/>mandatory" value="1" class="form-check-input mt-3 checkboxField" <%=mandatory ? "checked" : ""%>>
-                                    <label class="form-check-label">
+                                    <label class="form-check-label mb-1">
                                         <alepo-core:message key="MANDATORY" />
                                     </label>
                                 </div>
                                 <div class="form-check form-check-inline">
                                     <input type="checkbox" id="systemMandatory" name="<portlet:namespace/>systemMandatory" value="1" class="form-check-input mt-3  checkboxField" <%=systemMandatory ? "checked" : ""%>>
-                                    <label class="form-check-label">
+                                    <label class="form-check-label mb-1">
                                         <alepo-core:message key="SYSTEM_MANDATORY" />
                                     </label>
                                 </div>
                                 <div class="form-check form-check-inline">
                                     <input type="checkbox" id="hidden" name="<portlet:namespace/>hidden" value="1" class="form-check-input mt-3 checkboxField" <%=hidden ? "checked" : ""%>>
-                                    <label class="form-check-label">
+                                    <label class="form-check-label mb-1">
                                         <alepo-core:message key="HIDDEN" />
                                     </label>
                                 </div>
@@ -412,7 +412,7 @@ jQuery(document).ready(function() {
                 
                 
                 <!-- Role Permissions Section - Now with improved styling -->
-                <div class="col-md-12 mt-4">
+                <div class="col-md-12 mt-4 px-0">
                     <div class="card permissions-card">
                         <div class="card-header bg-light">
                             <div class="d-flex justify-content-between align-items-center">
