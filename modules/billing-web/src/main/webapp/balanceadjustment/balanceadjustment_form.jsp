@@ -101,5 +101,8 @@
             </button>
             <alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Liferay.Popup.close(this);" iconClass="fa-solid fa-xmark btn-outline-icon"/>
         </alepo-core:div>
+        <alepo-core:div class="row">
+        	<label class="text-wrap small mb-3"><alepo-core:message key="BALANCE_ADJUSTMENT_PAGE_DESCRIPTION"/></label>
+        </alepo-core:div>
     </form>
 </alepo-core:div>
