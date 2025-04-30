@@ -87,7 +87,7 @@
 			  </alepo-core:div>
 		</alepo-core:div>
 			  <alepo-core:div class="col-md-6 pb-4">
-			  		<alepo-core:div class="row pt-4">
+			  		<alepo-core:div class="row pt-4 px-1">
 			  			<alepo-core:check checked="" id="allowExternalToInternalTransfers" dependson="allowExternalToInternalTransfers"  name="allowExternalToInternalTransfers" />
 						<label><alepo-core:message key="StockTransferPolicy_allowExternalToInternalTransfers" dependson="allowExternalToInternalTransfers"/></label>
 			  		</alepo-core:div>
@@ -119,8 +119,8 @@
 	</div>
 	
 					<br>
-					<label style="margin-left: 15px;"><alepo-core:message key="AIRTIME_PRICE_FOR_AFFILIATE" /></label>
-					<table border="1" id="stocktransferpolicyTable" class="taglib-search-iterator stocktransferpolicyTable" style="width: 94%;margin-left: 10px;">
+					<label class="px-2 ml-2"><alepo-core:message key="AIRTIME_PRICE_FOR_AFFILIATE" /></label>
+					<table border="1" id="stocktransferpolicyTable" class="taglib-search-iterator stocktransferpolicyTable" style="width: 92%;margin-left: 15px;">
 		               <thead>
 		                   <tr class="portlet-section-header results-header">
 		                       <th align="center" style="text-align: center;" width="10%">
@@ -166,8 +166,8 @@
 					</table> 
 
 					<br>
-					<label style="margin-left: 15px;"><alepo-core:message key="INVENTORY_PRICE_FOR_AFFILIATE" /></label>
-					<table border="1" id="stocktransferpolicyTable" class="taglib-search-iterator stocktransferpolicyTable" style="width: 94%;margin-left: 10px;">
+					<label class="px-2 ml-2"><alepo-core:message key="INVENTORY_PRICE_FOR_AFFILIATE" /></label>
+					<table border="1" id="stocktransferpolicyTable" class="taglib-search-iterator stocktransferpolicyTable" style="width: 92%;margin-left: 15px;">
 		               <thead>
 		                   <tr class="portlet-section-header results-header">
 		                   	<th align="center" style="text-align: center;" width="10%">
