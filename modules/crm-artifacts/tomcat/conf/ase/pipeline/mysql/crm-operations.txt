@@ -3078,3 +3078,6 @@ JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookProcessor@|@{"ent
 [deleteWebhook]
 JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.WebhookConfig","command":"delete"}
 
+[RetryWebhook]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@webhooklogId
+JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookDeadLetterProcessor@|@
