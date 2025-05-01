@@ -1,3 +1,5 @@
+<%@page import="java.util.stream.Collectors"%>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@ include file="../init.jsp" %>
 
 <script src="${pageContext.request.contextPath}/js/taxtypes.js?"></script>
@@ -20,7 +22,9 @@
     Map<String, String> regionMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
     request.setAttribute("stateName", regionMap);
     List<Region> regions = RegionServiceUtil.getRegions();
-    request.setAttribute("regions", regions);
+    request.setAttribute("regions", regions.stream()
+    	    .filter(r -> (r.getCompanyId() == CompanyThreadLocal.getCompanyId()))
+    	    .collect(Collectors.toList()));
     Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");
     request.setAttribute("GLCodes", GLCodes);
 	request.setAttribute("fromInventorySales", request.getParameter("fromInventorySales"));
