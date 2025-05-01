@@ -6,14 +6,13 @@
 <%@page import="com.liferay.portal.kernel.json.JSONArray"%>
 
 <%
-	List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT company.webId, COUNT(DISTINCT affiliates.AFFILIATEINDEX), COUNT(DISTINCT users.USERINDEX) FROM company LEFT JOIN affiliates ON company.companyId = affiliates.companyId LEFT JOIN users ON company.companyId = users.companyId AND users.isAffiliate = 0 GROUP BY company.webId", null, null, null);
+	List<Object> perTenantUserCountList = CustomQueryLocalServiceUtil.queryResultSet("SELECT company.webId, COUNT(DISTINCT users.USERINDEX) FROM company LEFT JOIN users ON company.companyId = users.companyId AND users.isAffiliate = 0 WHERE company.webId != 'alepo.com' GROUP BY company.webId ORDER BY company.webId", null, null, null);
 	JSONArray dataArray = JSONFactoryUtil.createJSONArray();
-	for (Object obj : affObj) {
+	for (Object obj : perTenantUserCountList) {
 	    Object[] row = (Object[]) obj;
 	    JSONObject dataPoint = JSONFactoryUtil.createJSONObject();
         dataPoint.put("tenant", row[0]);
-        dataPoint.put("affiliates", row[1]);
-        dataPoint.put("users",row[2]);
+        dataPoint.put("users",row[1]);
         dataArray.put(dataPoint);
 	}
     String chartData = dataArray.toString();
@@ -28,7 +27,7 @@
                 </div>
                 <div class="card-body p-3">
                     <div class="chart-container" style="position: relative; height:400px; width:100%;">
-                        <canvas id="tenantAffiliatesChart"></canvas>
+                        <canvas id="tenantSubscribersChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -41,28 +40,24 @@
 <script type="text/javascript">
     jQuery(document).ready(function() {
         var allChartData = <%= chartData %>;
-        var tenantAffiliatesChart;
+        var tenantSubscribersChart;
         
-        renderTenantAffiliatesChart();
+        rendertenantSubscribersChart();
     
-        function renderTenantAffiliatesChart() {
-            if (tenantAffiliatesChart) {
-                tenantAffiliatesChart.destroy();
+        function rendertenantSubscribersChart() {
+            if (tenantSubscribersChart) {
+                tenantSubscribersChart.destroy();
             }
             
             var labels = allChartData.map(function(item) {
                 return item.tenant;
             });
             
-            var affiliateData = allChartData.map(function(item) {
-                return item.affiliates;
-            });
-            
             var userData = allChartData.map(function(item) {
                 return item.users;
             });
             
-            var ctx = document.getElementById('tenantAffiliatesChart').getContext('2d');
+            var ctx = document.getElementById('tenantSubscribersChart').getContext('2d');
             
             var barWidth;
             if (labels.length <= 15) {
@@ -71,32 +66,20 @@
                 barWidth = Math.max(8, Math.floor(ctx.canvas.width / (labels.length * 2) / 2));
             }
             
-            tenantAffiliatesChart = new Chart(ctx, {
+            tenantSubscribersChart = new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels: labels,
                     datasets: [
                         {
-                            label: 'Affiliates',
-                            data: affiliateData,
-                            backgroundColor: 'rgba(100, 181, 246, 0.6)',
-                            borderColor: 'rgba(66, 165, 245, 1)',
-                            borderWidth: 1,
-                            borderRadius: 6,
-                            hoverBackgroundColor: 'rgba(66, 165, 245, 0.8)',
-                            barThickness: barWidth,
-                            order: 1
-                        },
-                        {
-                            label: 'Users',
+                            label: 'Subscribers',
                             data: userData,
                             backgroundColor: 'rgba(255, 112, 67, 0.6)',
                             borderColor: 'rgba(244, 81, 30, 1)',
                             borderWidth: 1,
                             borderRadius: 6,
                             hoverBackgroundColor: 'rgba(244, 81, 30, 0.8)',
-                            barThickness: barWidth,
-                            order: 2
+                            barThickness: barWidth
                         }
                     ]
                 },
@@ -184,7 +167,7 @@
                 }
             });
             
-            addDataValueLabels(tenantAffiliatesChart);
+            addDataValueLabels(tenantSubscribersChart);
         }
         
         function addDataValueLabels(chart) {
