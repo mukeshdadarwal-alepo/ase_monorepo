@@ -11,14 +11,20 @@
  */
 package com.alepo.se.crm.provisioning.webhook;
 
-import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
+import com.alepo.se.crm.provisioning.model.WebhookConfig;
+import com.alepo.se.crm.provisioning.model.WebhookExecutionLog;
+import com.alepo.se.crm.provisioning.service.WebhookExecutionLogLocalServiceUtil;
+import com.alepo.se.crm.provisioning.webhook.consumer.WebhookResult;
 import com.alepo.se.crm.provisioning.webhook.model.DeadLetterMessage;
+import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.KeyValuePair;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -128,8 +134,117 @@ public class WebhookUtil
         }
         // Parse original message
         JSONObject originalMessageJson = jsonObject.getJSONObject("originalMessage");
-        EventMessage originalMessage = parseEventMessage(originalMessageJson.toString());
+        String message = "";
+        if (null != originalMessageJson)
+        {
+            message = originalMessageJson.toString();
+        }
+        else
+        {
+            message = jsonObject.getString("body");
+        }
+        EventMessage originalMessage = parseEventMessage(message);
         deadLetterMessage.setOriginalMessage(originalMessage);
         return deadLetterMessage;
+    }
+
+
+    /**
+     * Log the webhook execution result to the database and application log.
+     *
+     * @param webhook The webhook that was executed
+     * @param result The execution result
+     * @param eventMessage The original event message
+     * @param processedUrl The processed URL with variables replaced
+     * @param processedBody The processed body with variables replaced
+     */
+    public static WebhookExecutionLog logWebhookExecution(WebhookConfig webhook, WebhookResult result, EventMessage eventMessage, String processedUrl,
+            String processedBody)
+    {
+        try
+        {
+            // Get model ID if available in the model data
+            String modelId = "";
+            if (eventMessage.getModelData().containsKey("subscriberIndex"))
+            {
+                modelId = String.valueOf(eventMessage.getModelData().get("subscriberIndex"));
+            }
+            else if (eventMessage.getModelData().containsKey("id"))
+            {
+                modelId = String.valueOf(eventMessage.getModelData().get("id"));
+            }
+            // Create log entry in database
+            WebhookExecutionLog executionlog = WebhookExecutionLogLocalServiceUtil.addWebhookExecutionLog(webhook.getWebhookConfigId(),
+                    eventMessage.getCompanyId(), eventMessage.getEventType(), eventMessage.getModelName(), modelId, processedUrl,
+                    webhook.getHttpMethod(), processedBody, result.getResponseCode(), StringUtil.shorten(result.getResponse(), 4000), // Limit
+                                                                                                                                      // response
+                                                                                                                                      // size
+                    result.isSuccess(), result.isSuccess() ? "" : "Error: Response code " + result.getResponseCode());
+            // Also log to application log
+            if (result.isSuccess())
+            {
+                _log.info("Webhook executed successfully: " + webhook.getName() + ", EventType: " + webhook.getEventType() + ", ResponseCode: "
+                        + result.getResponseCode());
+            }
+            else
+            {
+                _log.error("Webhook execution failed: " + webhook.getName() + ", EventType: " + webhook.getEventType() + ", ResponseCode: "
+                        + result.getResponseCode() + ", Response: " + StringUtil.shorten(result.getResponse(), 200));
+            }
+            return executionlog;
+        }
+        catch (Exception e)
+        {
+            _log.error("Error logging webhook execution: " + e.getMessage(), e);
+        }
+        return null;
+    }
+
+
+    public static void updateLogWebhookExecution(WebhookConfig webhook, WebhookResult result, EventMessage eventMessage, String processedUrl,
+            String processedBody)
+    {
+        long webhooklogId = 0;
+        if (eventMessage.getModelData().containsKey("webhooklogId"))
+        {
+            webhooklogId = GetterUtil.getLong(eventMessage.getModelData().get("webhooklogId"));
+        }
+        updateConfigExecutionlog(webhooklogId, webhook, result);
+    }
+
+
+    private static void updateConfigExecutionlog(long webhooklogId, WebhookConfig webhook, WebhookResult result)
+    {
+        try
+        {
+            WebhookExecutionLog webhookExecutionLog = WebhookExecutionLogLocalServiceUtil.getWebhookExecutionLog(webhooklogId);
+            webhookExecutionLog.setResponseCode(result.getResponseCode());
+            webhookExecutionLog.setResponseBody(StringUtil.shorten(result.getResponse(), 4000));
+            webhookExecutionLog.setStatus(result.isSuccess());
+            webhookExecutionLog.setErrorMessage(result.isSuccess() ? "" : "Error: Response code " + result.getResponseCode());
+            // Update log entry in database
+            WebhookExecutionLogLocalServiceUtil.updateWebhookExecutionLog(webhookExecutionLog);
+            // Also log to application log
+            if (result.isSuccess())
+            {
+                _log.info("Webhook executed successfully: " + webhook.getName() + ", EventType: " + webhook.getEventType() + ", ResponseCode: "
+                        + result.getResponseCode());
+            }
+            else
+            {
+                _log.error("Webhook execution failed: " + webhook.getName() + ", EventType: " + webhook.getEventType() + ", ResponseCode: "
+                        + result.getResponseCode() + ", Response: " + StringUtil.shorten(result.getResponse(), 200));
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error logging webhook execution: " + e.getMessage(), e);
+        }
+    }
+
+
+    public static void updateLogWebhookExecution(long webhooklogId, WebhookConfig webhook, WebhookResult result)
+    {
+        updateConfigExecutionlog(webhooklogId, webhook, result);
     }
 }

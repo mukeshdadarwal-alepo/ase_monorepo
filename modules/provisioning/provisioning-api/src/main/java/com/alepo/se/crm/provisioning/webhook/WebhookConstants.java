@@ -7,9 +7,9 @@ public class WebhookConstants
 {
 
     // Default queue name for event messages
-    public static final String DEFAULT_QUEUE_NAME = "webhook_event_queue";
+    public static final String DEFAULT_QUEUE_NAME = "Webhook.Event";
     // Dead letter queue for failed messages
-    public static final String DEAD_LETTER_QUEUE_NAME = "webhook_dead_letter_queue";
+    public static final String DEAD_LETTER_QUEUE_NAME = "Webhook.DeadLetter";
     // Maximum number of retry attempts for dead letter queue messages
     public static final int MAX_RETRY_ATTEMPTS = 5;
     // Default delay between retries in milliseconds (5 minutes)

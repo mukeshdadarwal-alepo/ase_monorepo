@@ -1,17 +1,25 @@
 package com.alepo.se.crm.provisioning.webhook.producer;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.provisioning.model.WebhookConfig;
+import com.alepo.se.crm.provisioning.model.WebhookExecutionLog;
+import com.alepo.se.crm.provisioning.service.WebhookConfigLocalServiceUtil;
 import com.alepo.se.crm.provisioning.webhook.WebhookConstants;
-import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
-import com.alepo.se.crm.provisioning.webhook.model.DeadLetterMessage;
+import com.alepo.se.crm.provisioning.webhook.WebhookUtil;
 import com.alepo.se.crm.provisioning.webhook.consumer.WebhookProcessor;
+import com.alepo.se.crm.provisioning.webhook.consumer.WebhookResult;
+import com.alepo.se.crm.provisioning.webhook.model.DeadLetterMessage;
+import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
+import com.alepo.se.crm.provisioning.webhook.util.WebhookCommonUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import javax.jms.Connection;
@@ -91,7 +99,7 @@ public class EventMessageProducer
      */
     private void checkAndInitializeProducers()
     {
-        Map<String, String> configuration = systemConfigurationsLocalService.getConfiguration("admin", "NotificationFW");
+        Map<String, String> configuration = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "NotificationFW");
         String configUrl = configuration.get("activemq.url");
         if (configUrl == null || configUrl.trim().isEmpty())
         {
@@ -365,26 +373,64 @@ public class EventMessageProducer
     {
         try
         {
-            // Ensure producer is initialized before publishing message
-            if (!ensureProducerInitialized())
+            // Get active webhooks for this event type to log pending executions
+            List<WebhookConfig> webhooks = WebhookConfigLocalServiceUtil.getActiveWebhookConfigsByEventType(eventMessage.getEventType(),
+                    eventMessage.getCompanyId());
+            if (webhooks == null || webhooks.isEmpty())
             {
-                _log.warn("Failed to initialize producer. Checking if direct processing is possible.");
-                return processDirectly(eventMessage);
+                _log.debug("No active webhooks found for event type: " + eventMessage.getEventType());
+                return true; // No webhooks to process, consider it successful
             }
-            // Get the producer for the default queue
-            MessageProducer producer = getProducer(WebhookConstants.DEFAULT_QUEUE_NAME);
-            if (producer == null)
+            // Create context and pending result
+            Map<String, Object> context = WebhookCommonUtil.createTemplateContext(eventMessage);
+            WebhookResult pendingResult = WebhookCommonUtil.createPendingResult("Pending execution - Message queued");
+            // Log pending execution for each webhook
+            for (WebhookConfig webhook : webhooks)
             {
-                _log.warn("Failed to get producer for queue. Checking if direct processing is possible.");
-                return processDirectly(eventMessage);
+                WebhookExecutionLog executionlog = null;
+                try
+                {
+                    // Process templates
+                    WebhookCommonUtil.ProcessedWebhookData processedData = WebhookCommonUtil.processWebhookTemplates(webhook, context);
+                    // Log pending execution
+                    executionlog = WebhookUtil.logWebhookExecution(webhook, pendingResult, eventMessage, processedData.getProcessedUrl(),
+                            processedData.getProcessedBody());
+                    if (executionlog != null)
+                    {
+                        eventMessage.getModelData().put("webhooklogId", executionlog.getExecutionLogId());
+                        eventMessage.getModelData().put("webhookId", webhook.getWebhookConfigId());
+                        eventMessage.setModelData(eventMessage.getModelData());
+                    }
+                }
+                catch (Exception e)
+                {
+                    _log.error("Error logging pending webhook execution for webhook " + webhook.getWebhookConfigId() + ": " + e.getMessage(), e);
+                }
+                // Ensure producer is initialized before publishing message
+                if (!ensureProducerInitialized())
+                {
+                    _log.warn("Failed to initialize producer. Checking if direct processing is possible.");
+                    return processDirectly(eventMessage);
+                }
+                // Get the producer for the default queue
+                MessageProducer producer = getProducer(WebhookConstants.DEFAULT_QUEUE_NAME);
+                if (producer == null)
+                {
+                    _log.warn("Failed to get producer for queue. Checking if direct processing is possible.");
+                    return processDirectly(eventMessage);
+                }
+                // Create and send text message with JSON content
+                TextMessage message = session.createTextMessage(eventMessage.toString());
+                message.setStringProperty("eventType", eventMessage.getEventType());
+                message.setLongProperty("companyId", eventMessage.getCompanyId());
+                message.setStringProperty("modelName", eventMessage.getModelName());
+                if (executionlog != null)
+                {
+                    message.setLongProperty("webhooklogId", executionlog.getExecutionLogId());
+                }
+                producer.send(message);
+                _log.debug("Published message: " + eventMessage.toString());
             }
-            // Create and send text message with JSON content
-            TextMessage message = session.createTextMessage(eventMessage.toString());
-            message.setStringProperty("eventType", eventMessage.getEventType());
-            message.setLongProperty("companyId", eventMessage.getCompanyId());
-            message.setStringProperty("modelName", eventMessage.getModelName());
-            producer.send(message);
-            _log.debug("Published message: " + eventMessage.toString());
             return true;
         }
         catch (JMSException e)
