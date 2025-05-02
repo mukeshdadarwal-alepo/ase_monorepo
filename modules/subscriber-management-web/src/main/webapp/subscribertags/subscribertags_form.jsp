@@ -27,7 +27,7 @@
 <div class="container-fluid">
 <form id="add-subscribertagsform" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	<div class="alepo-card-body">
-		<div class="row taglib-search-iterator">
+		<div class="row">
 			<div class="col-md-6 pb-2 pt-2" >
 				<div class="row"><label>	<liferay-ui:message key="subscribertags_configValue"/><font color="red">*</font></label>							
 				</div>
@@ -49,7 +49,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="actions alepo-card-footer mx-2 mt-3">
+		<div class="actions alepo-card-footer mt-3">
 			<button type="submit" class="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE_BUTTON"/>
 			</button>
 			<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
