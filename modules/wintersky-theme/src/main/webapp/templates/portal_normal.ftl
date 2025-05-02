@@ -5,7 +5,7 @@
 <html class="${root_css_class}" dir="<@liferay.language key="lang.dir" />" lang="${w3c_language_id}">
 
 <head>
-	<title>${html_title}</title>
+	<title><@liferay.language key="demo" /> ${html_title}</title>
 
 	<meta content="initial-scale=1.0, width=device-width" name="viewport" />
 
