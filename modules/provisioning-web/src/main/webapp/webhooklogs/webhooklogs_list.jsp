@@ -162,11 +162,19 @@
                     'data-content="' + encodedResponseBody + '" ' +
                     'data-execution-log-id="' + row['executionLogId'] + '" ' +
                     'data-webhook-config-id="' + row['webhookConfigId'] + '" ' +
-                    'title="Response Body"><i class="fa-solid fa-download action-icon"></i></a>';
+                    'title="View Response Body"><i class="fa-solid fa-download action-icon"></i></a>';
         }
 
-        if (row['errorMessage']) {
-            icons += '<a href="javascript:void(0);" class="retry-webhook-error" data-execution-log-id="' + row['executionLogId'] + '" title="' + row['errorMessage'] + '"><i class="fa-solid fa-triangle-exclamation action-icon error"></i></a>';
+        if (requestBody || row['errorMessage']) {
+            if (row['status'] != '1' && row['status'] != 'true') {
+                var encodedRequestBody = btoa(unescape(encodeURIComponent(requestBody)));
+                icons += '<a href="javascript:void(0);" class="view-json-data" data-type="errorMessage" ' +
+                        'data-content="' + encodedRequestBody + '" ' +
+                        'data-execution-log-id="' + row['executionLogId'] + '" ' +
+                        'data-webhook-config-id="' + row['webhookConfigId'] + '" ' +
+                        'data-status="' + row['status'] + '" ' +
+                        'title="Retry Execution"><i class="fa-solid fa-triangle-exclamation action-icon error"></i></a>';
+            }
         }
 
         return icons || '<span class="text-muted">No Data</span>';
@@ -246,27 +254,26 @@
             
             // Always start by making content non-editable and hiding submit button
             $('#jsonViewerContent').attr('contenteditable', 'false');
-            // Also add a style to enforce non-editability
             $('#jsonViewerContent').css({'user-select': 'text', 'pointer-events': 'auto'});
             $('#submitJsonBtn').hide();
             
-            // Only make content editable for request bodies of non-successful webhooks
-            if (type === 'request' && !isSuccess) {
-                title = 'Edit Request Body';
+             if (type === 'request') {
+                title = 'View Request Body';
+            } else if (type === 'response') {
+                title = 'View Response Body';
+            } else if (type === 'errorMessage' && !isSuccess) {
+                title = 'Retry Execution';
                 $('#submitJsonBtn').show();
                 $('#jsonViewerContent').attr('contenteditable', 'true');
                 $('#jsonViewerContent').css({'user-select': 'auto', 'pointer-events': 'auto'});
-            } else if (type === 'request') {
-                title = 'View Request Body';
-            } else {
-                title = 'View Response Body';
+                
             }
 
             try {
                 // Decode the base64 encoded content
                 var jsonString = decodeURIComponent(escape(atob(content)));
-
-                // Parse and format the JSON
+                
+                // Try to parse as JSON and format
                 var parsedJson = JSON.parse(jsonString);
                 var formattedJson = JSON.stringify(parsedJson, null, 2);
 
@@ -281,7 +288,7 @@
 
                 // Show raw content if JSON parsing fails
                 $('#jsonViewerTitle').text(title + ' (Raw Data)');
-                $('#jsonViewerContent').text(decodeURIComponent(escape(atob(content))));
+                $('#jsonViewerContent').text(jsonString);
                 $('#customJsonViewer').fadeIn(200);
             }
         });
@@ -377,35 +384,6 @@
             }
         });
         
-        // Handle click on error icon to retry webhook
-        $(document).on('click', '.retry-webhook-error', function() {
-            var executionLogId = $(this).data('execution-log-id');
-            
-            if (confirm("Do you want to retry this webhook?")) {
-                
-                $.ajax({
-                    type: "POST",
-                    url: "<%=actionURL%>",
-                    dataType: "json",
-                    data: { 
-                        "webhooklogId": executionLogId
-                    },
-                    success: function(jsonResult) {
-                        if(jsonResult.statusCode == "0") {
-                            showSuccessAlert('oTableWebhookLogs-list', "Webhook retry submitted successfully");
-                            // Refresh the table to show updated status
-                            oTableWebhookLogs.draw(false);
-                        } else {
-                            showErrorAlert('oTableWebhookLogs-list', "" + (jsonResult.message || "Unknown error"));
-                        }
-                    }, 
-                    error: function(xhr, status, error) {
-                        showErrorAlert('oTableWebhookLogs-list', "Failed to retry webhook: " + error);
-                    }
-                });
-            }
-        });
-
         // Function to handle checkbox selections and show/hide retry button
         function checkAllWebhookLogs(checkbox) {
             // Count checked non-disabled checkboxes
