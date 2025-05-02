@@ -43,6 +43,7 @@ if (isEdit) {
         controllType = fieldData.getControllType();
         mandatory = fieldData.getMandatory();
         systemMandatory = fieldData.getSystemMandatory();
+        hidden = fieldData.getHidden(); 
         
         // Handle new fields that might not be in older models
         try {
@@ -147,8 +148,8 @@ function savePortletField() {
 }
 
 jQuery(document).ready(function() {
-    // Set up form submission with AJAX
-    makeAjaxSubmit('portletField-fm', true, true);
+    
+    makeAjaxSubmit('portletField-fm', <%= !isEdit %>, true);
     
     <% if (!isEdit) { %>
     // When portlet display name dropdown changes, update the hidden portlet name field
