@@ -692,7 +692,7 @@ function setDefaultValue(defaultValue,eleID){
             </alepo-core:div>
          </alepo-core:div>
       </alepo-core:div>
-      <alepo-core:div class="card">
+      <alepo-core:div class="card" dependson="provisioningMapping">
          <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false">
             <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" href="#collapseTwo">
                <liferay-ui:message key="SERVICE_PARAMETER_ADVANCEDOPTIONS"/>
