@@ -24,7 +24,7 @@
     List<String> httpMethods = Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH");
     request.setAttribute("webhookConfig", webhookConfig);
     request.setAttribute("actionURL", actionURL);
-    Map<String, String> webHookEventConfigMap = ConfUtil.getInstance().getKeyValues("[WebHookEventConfig]", "");
+   // Map<String, String> webHookEventConfigMap = ConfUtil.getInstance().getKeyValues("[WebHookEventConfig]", "");
     String currentTime = String.valueOf(System.currentTimeMillis());
 %>
 
@@ -32,6 +32,348 @@
 <%@ include file="schema_table_viewer.jsp" %>
 
 <script type="text/javascript">
+//Event payload templates extracted from the SQL insert statements
+const eventPayloadTemplates = {
+  "subscriber.created": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "subscriber": {
+      "companyId": "{{subscriber.companyId}}",
+      "subscriberIndex": "{{subscriber.subscriberIndex}}",
+      "subscriberId": "{{subscriber.subscriberId}}",
+      "location": "{{subscriber.location}}",
+      "encryptedPassword": "{{subscriber.encryptedPassword}}",
+      "expiryDate": "{{subscriber.expiryDate}}",
+      "startDate": "{{subscriber.startDate}}",
+      "userActive": "{{subscriber.userActive}}",
+      "billingPolicyIndex": "{{subscriber.billingPolicyIndex}}",
+      "userPaymentBalance": "{{subscriber.userPaymentBalance}}",
+      "lockout": "{{subscriber.lockout}}",
+      "gracePeriodDays": "{{subscriber.gracePeriodDays}}",
+      "referralCount": "{{subscriber.referralCount}}",
+      "billingCycle": "{{subscriber.billingCycle}}",
+      "planIndex": "{{subscriber.planIndex}}",
+      "depositPaid": "{{subscriber.depositPaid}}",
+      "enableSelfCare": "{{subscriber.enableSelfCare}}",
+      "forceChangePassword": "{{subscriber.forceChangePassword}}",
+      "itemizedBill": "{{subscriber.itemizedBill}}",
+      "barringStatus": "{{subscriber.barringStatus}}",
+      "hotlineStatus": "{{subscriber.hotlineStatus}}",
+      "dunningActionStatus": "{{subscriber.dunningActionStatus}}",
+      "customField1": "{{subscriber.customField1}}",
+      "lastModify": "{{subscriber.lastModify}}",
+      "firstLogon": "{{subscriber.firstLogon}}",
+      "lastLoginTime": "{{subscriber.lastLoginTime}}",
+      "accountStatus": "{{subscriber.accountStatus}}",
+      "firstActivationDate": "{{subscriber.firstActivationDate}}",
+      "prorateCoefficient": "{{subscriber.prorateCoefficient}}",
+      "maxDebt": "{{subscriber.maxDebt}}",
+      "paymentType": "{{subscriber.paymentType}}",
+      "autoTopup": "{{subscriber.autoTopup}}",
+      "isAffiliate": "{{subscriber.isAffiliate}}"
+    },
+    "subscriberDetail": {
+      "companyId": "{{subscriberDetail.companyId}}",
+      "userIndex": "{{subscriberDetail.userIndex}}",
+      "firstName": "{{subscriberDetail.firstName}}",
+      "lastName": "{{subscriberDetail.lastName}}",
+      "company": "{{subscriberDetail.company}}",
+      "address1": "{{subscriberDetail.address1}}",
+      "address2": "{{subscriberDetail.address2}}",
+      "city": "{{subscriberDetail.city}}",
+      "state": "{{subscriberDetail.state}}",
+      "country": "{{subscriberDetail.country}}",
+      "zip": "{{subscriberDetail.zip}}",
+      "shippingaddress1": "{{subscriberDetail.shippingAddress1}}",
+      "shippingaddress2": "{{subscriberDetail.shippingAddress2}}",
+      "shippingcity": "{{subscriberDetail.shippingCity}}",
+      "shippingstate": "{{subscriberDetail.shippingState}}",
+      "shippingcountry": "{{subscriberDetail.shippingCountry}}",
+      "shippingzip": "{{subscriberDetail.shippingZip}}",
+      "phoneHome": "{{subscriberDetail.phoneHome}}",
+      "phoneWork": "{{subscriberDetail.phoneWork}}",
+      "email": "{{subscriberDetail.email}}",
+      "createDate": "{{subscriberDetail.createDate}}",
+      "lastModify": "{{subscriberDetail.lastModify}}",
+      "newUser": "{{subscriberDetail.newUser}}",
+      "taxType": "{{subscriberDetail.taxType}}",
+      "creditCardType": "{{subscriberDetail.creditCardType}}",
+      "encryptedCreditCardNumber": "{{subscriberDetail.encryptedCreditCardNumber}}",
+      "ccEncryptionMethod": "{{subscriberDetail.ccEncryptionMethod}}",
+      "creditExpiration": "{{subscriberDetail.creditExpiration}}",
+      "creditHolderName": "{{subscriberDetail.creditHolderName}}",
+      "language": "{{subscriberDetail.language}}",
+      "preferredCurrency": "{{subscriberDetail.preferredCurrency}}",
+      "userCategory": "{{subscriberDetail.userCategory}}",
+      "userIdentificationNo": "{{subscriberDetail.userIdentificationNo}}",
+      "mobile": "{{subscriberDetail.mobile}}",
+      "dateOfBirth": "{{subscriberDetail.dateOfBirth}}",
+      "gender": "{{subscriberDetail.gender}}",
+      "paymentResponsible": "{{subscriberDetail.paymentResponsible}}",
+      "invoicePreference": "{{subscriberDetail.invoicePreference}}",
+      "tags": "{{subscriberDetail.tags}}"
+    }
+  },
+  "subscriber.updated": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "subscriber": {
+      "companyId": "{{subscriber.companyId}}",
+      "subscriberIndex": "{{subscriber.subscriberIndex}}",
+      "subscriberId": "{{subscriber.subscriberId}}",
+      "location": "{{subscriber.location}}",
+      "encryptedPassword": "{{subscriber.encryptedPassword}}",
+      "expiryDate": "{{subscriber.expiryDate}}",
+      "startDate": "{{subscriber.startDate}}",
+      "userActive": "{{subscriber.userActive}}",
+      "billingPolicyIndex": "{{subscriber.billingPolicyIndex}}",
+      "userPaymentBalance": "{{subscriber.userPaymentBalance}}",
+      "lockout": "{{subscriber.lockout}}",
+      "gracePeriodDays": "{{subscriber.gracePeriodDays}}",
+      "referralCount": "{{subscriber.referralCount}}",
+      "billingCycle": "{{subscriber.billingCycle}}",
+      "planIndex": "{{subscriber.planIndex}}",
+      "depositPaid": "{{subscriber.depositPaid}}",
+      "enableSelfCare": "{{subscriber.enableSelfCare}}",
+      "forceChangePassword": "{{subscriber.forceChangePassword}}",
+      "itemizedBill": "{{subscriber.itemizedBill}}",
+      "barringStatus": "{{subscriber.barringStatus}}",
+      "hotlineStatus": "{{subscriber.hotlineStatus}}",
+      "dunningActionStatus": "{{subscriber.dunningActionStatus}}",
+      "customField1": "{{subscriber.customField1}}",
+      "customNumField1": "{{subscriber.customNumField1}}",
+      "lastModify": "{{subscriber.lastModify}}",
+      "firstLogon": "{{subscriber.firstLogon}}",
+      "lastLoginTime": "{{subscriber.lastLoginTime}}",
+      "accountStatus": "{{subscriber.accountStatus}}",
+      "prorateCoefficient": "{{subscriber.prorateCoefficient}}",
+      "maxDebt": "{{subscriber.maxDebt}}",
+      "paymentType": "{{subscriber.paymentType}}",
+      "autoTopup": "{{subscriber.autoTopup}}",
+      "frequencyPeriod": "{{subscriber.frequencyPeriod}}",
+      "frequency": "{{subscriber.frequency}}",
+      "nextUpcomingTopupDate": "{{subscriber.nextUpcomingTopupDate}}",
+      "isAffiliate": "{{subscriber.isAffiliate}}"
+    },
+    "subscriberDetail": {
+      "companyId": "{{subscriberDetail.companyId}}",
+      "userIndex": "{{subscriberDetail.userIndex}}",
+      "firstName": "{{subscriberDetail.firstName}}",
+      "middleName": "{{subscriberDetail.middleName}}",
+      "lastName": "{{subscriberDetail.lastName}}",
+      "company": "{{subscriberDetail.company}}",
+      "address1": "{{subscriberDetail.address1}}",
+      "address2": "{{subscriberDetail.address2}}",
+      "city": "{{subscriberDetail.city}}",
+      "state": "{{subscriberDetail.state}}",
+      "country": "{{subscriberDetail.country}}",
+      "zip": "{{subscriberDetail.zip}}",
+      "shippingaddress1": "{{subscriberDetail.shippingAddress1}}",
+      "shippingaddress2": "{{subscriberDetail.shippingAddress2}}",
+      "shippingcity": "{{subscriberDetail.shippingCity}}",
+      "shippingstate": "{{subscriberDetail.shippingState}}",
+      "shippingcountry": "{{subscriberDetail.shippingCountry}}",
+      "shippingzip": "{{subscriberDetail.shippingZip}}",
+      "phoneHome": "{{subscriberDetail.phoneHome}}",
+      "phoneWork": "{{subscriberDetail.phoneWork}}",
+      "email": "{{subscriberDetail.email}}",
+      "createDate": "{{subscriberDetail.createDate}}",
+      "lastModify": "{{subscriberDetail.lastModify}}",
+      "newUser": "{{subscriberDetail.newUser}}",
+      "taxType": "{{subscriberDetail.taxType}}",
+      "creditCardType": "{{subscriberDetail.creditCardType}}",
+      "encryptedCreditCardNumber": "{{subscriberDetail.encryptedCreditCardNumber}}",
+      "ccEncryptionMethod": "{{subscriberDetail.ccEncryptionMethod}}",
+      "creditExpiration": "{{subscriberDetail.creditExpiration}}",
+      "creditHolderName": "{{subscriberDetail.creditHolderName}}",
+      "language": "{{subscriberDetail.language}}",
+      "preferredCurrency": "{{subscriberDetail.preferredCurrency}}",
+      "userCategory": "{{subscriberDetail.userCategory}}",
+      "userIdentificationNo": "{{subscriberDetail.userIdentificationNo}}",
+      "mobile": "{{subscriberDetail.mobile}}",
+      "dateOfBirth": "{{subscriberDetail.dateOfBirth}}",
+      "gender": "{{subscriberDetail.gender}}",
+      "paymentResponsible": "{{subscriberDetail.paymentResponsible}}",
+      "lastRenewalDate": "{{subscriberDetail.lastRenewalDate}}",
+      "invoicePreference": "{{subscriberDetail.invoicePreference}}",
+      "tags": "{{subscriberDetail.tags}}"
+    }
+  },
+  "subscriber.deleted": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "subscriber": {
+      "companyId": "{{subscriber.companyId}}",
+      "subscriberIndex": "{{subscriber.subscriberIndex}}",
+      "subscriberId": "{{subscriber.subscriberId}}",
+      "userActive": "{{subscriber.userActive}}",
+      "accountStatus": "{{subscriber.accountStatus}}",
+      "lastModify": "{{subscriber.lastModify}}"
+    },
+    "subscriberDetail": {
+      "companyId": "{{subscriberDetail.companyId}}",
+      "userIndex": "{{subscriberDetail.userIndex}}",
+      "firstName": "{{subscriberDetail.firstName}}",
+      "lastName": "{{subscriberDetail.lastName}}",
+      "email": "{{subscriberDetail.email}}",
+      "lastModify": "{{subscriberDetail.lastModify}}"
+    }
+  },
+  "servicetransaction.purchased": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "service": {
+      "companyId": "{{service.companyId}}",
+      "serviceTransactionIndex": "{{service.serviceTransactionIndex}}",
+      "serviceOptionIndex": "{{service.serviceOptionIndex}}",
+      "serviceIndex": "{{service.serviceIndex}}",
+      "userIndex": "{{service.userIndex}}",
+      "servicePurchaseDate": "{{service.servicePurchaseDate}}",
+      "serviceActivationDate": "{{service.serviceActivationDate}}",
+      "startDate": "{{service.startDate}}",
+      "endDate": "{{service.endDate}}",
+      "inputData1": "{{service.inputData1}}",
+      "inputData2": "{{service.inputData2}}",
+      "inputData3": "{{service.inputData3}}",
+      "provisioningStatus": "{{service.provisioningStatus}}",
+      "state": "{{service.state}}",
+      "serviceCycleCount": "{{service.serviceCycleCount}}",
+      "alertsCount": "{{service.alertsCount}}",
+      "lastModify": "{{service.lastModify}}",
+      "planIndex": "{{service.planIndex}}",
+      "subscriptionIndex": "{{service.subscriptionIndex}}",
+      "barringStatus": "{{service.barringStatus}}",
+      "item": "{{service.item}}"
+    }
+  },
+  "servicetransaction.updated": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "service": {
+      "companyId": "{{service.companyId}}",
+      "serviceTransactionIndex": "{{service.serviceTransactionIndex}}",
+      "serviceOptionIndex": "{{service.serviceOptionIndex}}",
+      "serviceIndex": "{{service.serviceIndex}}",
+      "userIndex": "{{service.userIndex}}",
+      "servicePurchaseDate": "{{service.servicePurchaseDate}}",
+      "serviceActivationDate": "{{service.serviceActivationDate}}",
+      "startDate": "{{service.startDate}}",
+      "endDate": "{{service.endDate}}",
+      "inputData1": "{{service.inputData1}}",
+      "inputData2": "{{service.inputData2}}",
+      "inputData3": "{{service.inputData3}}",
+      "provisioningStatus": "{{service.provisioningStatus}}",
+      "state": "{{service.state}}",
+      "serviceBillState": "{{service.serviceBillState}}",
+      "serviceCycleCount": "{{service.serviceCycleCount}}",
+      "alertsCount": "{{service.alertsCount}}",
+      "lastModify": "{{service.lastModify}}",
+      "planIndex": "{{service.planIndex}}",
+      "subscriptionIndex": "{{service.subscriptionIndex}}",
+      "barringStatus": "{{service.barringStatus}}",
+      "item": "{{service.item}}"
+    }
+  },
+  "servicetransaction.cancelled": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "service": {
+      "companyId": "{{service.companyId}}",
+      "serviceTransactionIndex": "{{service.serviceTransactionIndex}}",
+      "serviceOptionIndex": "{{service.serviceOptionIndex}}",
+      "serviceIndex": "{{service.serviceIndex}}",
+      "userIndex": "{{service.userIndex}}",
+      "startDate": "{{service.startDate}}",
+      "endDate": "{{service.endDate}}",
+      "state": "{{service.state}}",
+      "serviceBillState": "{{service.serviceBillState}}",
+      "serviceCycleCount": "{{service.serviceCycleCount}}",
+      "lastModify": "{{service.lastModify}}",
+      "planIndex": "{{service.planIndex}}",
+      "item": "{{service.item}}"
+    }
+  },
+  "servicetransaction.expired": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "service": {
+      "companyId": "{{service.companyId}}",
+      "serviceTransactionIndex": "{{service.serviceTransactionIndex}}",
+      "serviceOptionIndex": "{{service.serviceOptionIndex}}",
+      "serviceIndex": "{{service.serviceIndex}}",
+      "userIndex": "{{service.userIndex}}",
+      "startDate": "{{service.startDate}}",
+      "endDate": "{{service.endDate}}",
+      "state": "{{service.state}}",
+      "serviceBillState": "{{service.serviceBillState}}",
+      "serviceCycleCount": "{{service.serviceCycleCount}}",
+      "planIndex": "{{service.planIndex}}",
+      "item": "{{service.item}}"
+    }
+  },
+  "payment.success": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "payment": {
+      "companyId": "{{payment.companyId}}",
+      "paymentNumber": "{{payment.paymentNumber}}",
+      "paymentMethod": "{{payment.paymentMethod}}",
+      "createDate": "{{payment.createDate}}",
+      "userIndex": "{{payment.userIndex}}",
+      "amount": "{{payment.amount}}",
+      "remark": "{{payment.remark}}",
+      "exported1": "{{payment.exported1}}",
+      "prepayCardId": "{{payment.prepayCardId}}",
+      "paymentId": "{{payment.paymentId}}",
+      "paymentReceiver": "{{payment.paymentReceiver}}",
+      "paymentCurrency": "{{payment.paymentCurrency}}",
+      "paymentAmount": "{{payment.paymentAmount}}",
+      "paymentCurrencyRate": "{{payment.paymentCurrencyRate}}",
+      "transactionFee": "{{payment.transactionFee}}",
+      "unallocatedAmount": "{{payment.unallocatedAmount}}"
+    }
+  },
+  "payment.failed": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "payment": {
+      "companyId": "{{payment.companyId}}",
+      "paymentNumber": "{{payment.paymentNumber}}",
+      "paymentMethod": "{{payment.paymentMethod}}",
+      "createDate": "{{payment.createDate}}",
+      "userIndex": "{{payment.userIndex}}",
+      "amount": "{{payment.amount}}",
+      "remark": "{{payment.remark}}",
+      "paymentId": "{{payment.paymentId}}",
+      "paymentCurrency": "{{payment.paymentCurrency}}",
+      "status": "FAILED",
+      "failureReason": "PROCESSING_ERROR"
+    }
+  },
+  "bill.generated": {
+    "eventType": "{{eventType}}",
+    "eventTime": "{{eventTime}}",
+    "bill": {
+      "companyId": "{{bill.companyId}}",
+      "billIndex": "{{bill.billIndex}}",
+      "billType": "{{bill.billType}}",
+      "userIndex": "{{bill.userIndex}}",
+      "billStartDate": "{{bill.billStartDate}}",
+      "billEndDate": "{{bill.billEndDate}}",
+      "createDate": "{{bill.createDate}}",
+      "emailed": "{{bill.emailed}}",
+      "emailedSessions": "{{bill.emailedSessions}}",
+      "paymentNumber": "{{bill.paymentNumber}}",
+      "total": "{{bill.total}}",
+      "subTotal": "{{bill.subTotal}}",
+      "dueDate": "{{bill.dueDate}}",
+      "unpaidAmount": "{{bill.unpaidAmount}}",
+      "status": "{{bill.status}}",
+      "preferredCurrency": "{{bill.preferredCurrency}}"
+    }
+  }
+};
+
 jQuery(document).ready(function() {
     var webhookConfigId = "${webhookConfigId}";
     if (webhookConfigId != 0) {
@@ -66,56 +408,11 @@ function updateHttpBody() {
         return;
     }
     
-    // Parse the webHookEventConfigMap from the JSP
-    try {
-        // This will get the map from the JSP as a string
-        const webHookEventConfigMapStr = '<%=webHookEventConfigMap%>';
-        
-        // Convert the map string to a usable JavaScript object
-        const mapEntries = webHookEventConfigMapStr
-            .replace('{', '')
-            .replace('}', '')
-            .split(', ')
-            .filter(entry => entry.trim() !== '');
-        
-        const webHookEventConfigMap = {};
-        
-        mapEntries.forEach(entry => {
-            const [key, value] = entry.split('=');
-            if (key && value) {
-                webHookEventConfigMap[key.trim()] = value.trim();
-            }
-        });
-        
-        console.log('Parsed map:', webHookEventConfigMap);
-        
-        // Update the textarea with the corresponding template from the map
-        if (webHookEventConfigMap[selectedEventType]) {
-            let jsonValue = webHookEventConfigMap[selectedEventType];
-            
-            // Try to parse and format the JSON
-            try {
-                // Some basic cleanup in case the JSON contains escaped quotes
-                jsonValue = jsonValue.replace(/\\"/g, '"');
-                
-                // Parse the JSON
-                const parsedJson = JSON.parse(jsonValue);
-                
-                // Format the JSON with proper indentation
-                const formattedJson = JSON.stringify(parsedJson, null, 2);
-                
-                httpBodyTextarea.value = formattedJson;
-            } catch (jsonError) {
-                console.error('Error formatting JSON:', jsonError);
-                // If JSON parsing fails, just use the original value
-                httpBodyTextarea.value = jsonValue;
-            }
-        } else {
-            httpBodyTextarea.value = `No template found for event type: ${selectedEventType}`;
-        }
-    } catch (error) {
-        console.error('Error parsing webHookEventConfigMap:', error);
-        httpBodyTextarea.value = 'Error loading template for selected event type';
+    if (eventPayloadTemplates[selectedEventType]) {
+        // Convert the object to a properly formatted JSON string
+        httpBodyTextarea.value = JSON.stringify(eventPayloadTemplates[selectedEventType], null, 4);
+    } else {
+        httpBodyTextarea.value = 'No template found for this event type';
     }
 }
 
