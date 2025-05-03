@@ -118,6 +118,34 @@ public class DLFileEntryServiceWrapper extends DLFileEntryLocalServiceWrapper
 
 
     /**
+     * Overrides the updateFileEntry method to intercept file updates and process
+     * logo-light.png files.
+     */
+    @Override
+    public DLFileEntry updateFileEntry(long userId, long fileEntryId, String sourceFileName, String mimeType, String title, String description,
+            String changeLog, com.liferay.document.library.kernel.model.DLVersionNumberIncrease dlVersionNumberIncrease, long fileEntryTypeId,
+            java.util.Map<String, com.liferay.dynamic.data.mapping.kernel.DDMFormValues> ddmFormValuesMap, java.io.File file,
+            java.io.InputStream inputStream, long size, Date expirationDate, Date reviewDate, ServiceContext serviceContext) throws PortalException
+    {
+        LOGGER.info("Processing file update for: " + sourceFileName);
+        DLFileEntry fileEntry = super.updateFileEntry(userId, fileEntryId, sourceFileName, mimeType, title, description, changeLog,
+                dlVersionNumberIncrease, fileEntryTypeId, ddmFormValuesMap, file, inputStream, size, expirationDate, reviewDate, serviceContext);
+        if (isLogoFile(sourceFileName, title))
+        {
+            LOGGER.info("Detected logo-light.png file update: " + sourceFileName);
+            String filePath = getLogoStoragePath(CompanyThreadLocal.getCompanyId());
+            LOGGER.info("Storing logo-light.png at custom location: " + filePath);
+            storeLogoFileAtCustomLocation(fileEntry.getFileEntryId(), filePath);
+        }
+        else
+        {
+            LOGGER.debug("File is not logo-light.png, proceeding with standard flow: " + sourceFileName);
+        }
+        return fileEntry;
+    }
+
+
+    /**
      * Stores a copy of the logo-light.png file at a custom location on the filesystem.
      * 
      * @param fileEntryId The ID of the DLFileEntry to copy
