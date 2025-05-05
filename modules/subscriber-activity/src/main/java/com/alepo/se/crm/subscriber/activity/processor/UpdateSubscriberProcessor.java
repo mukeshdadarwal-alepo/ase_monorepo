@@ -18,6 +18,7 @@ import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -195,6 +196,36 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
                     }
                     else
                         ctx.setValue("skipEmail", true);
+                }
+                if (ctx.containsKey("referredByUserIndex") && StringUtils.isNotBlank(ctx.getStringValue("referredByUserIndex")))
+                {
+                    try
+                    {
+                        // Get current subscriber and new referredByUserIndex value
+                        long subscriberIndex = Long.parseLong(ctx.getStringValue("subscriberIndex"));
+                        int newReferredByUserIndex = Integer.parseInt(ctx.getStringValue("referredByUserIndex"));
+                        // Get and update current subscriber
+                        Subscriber currentUser = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+                        int oldReferredByUserIndex = currentUser.getReferredByUserIndex();
+                        currentUser.setReferredByUserIndex(newReferredByUserIndex);
+                        SubscriberLocalServiceUtil.updateSubscriber(currentUser);
+                        // If this is a new referral (was null or 0 before), increment
+                        // referral count of referrer
+                        if ((oldReferredByUserIndex == 0 || oldReferredByUserIndex == Integer.MIN_VALUE) && newReferredByUserIndex > 0)
+                        {
+                            Subscriber referrer = SubscriberLocalServiceUtil.getSubscriber(newReferredByUserIndex);
+                            if (referrer != null)
+                            {
+                                referrer.setReferralCount(referrer.getReferralCount() + 1);
+                                SubscriberLocalServiceUtil.updateSubscriber(referrer);
+                                logger_.info("Incremented referralCount for user " + newReferredByUserIndex);
+                            }
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        logger_.error("Error updating referral information: " + e.getMessage(), e);
+                    }
                 }
                 ctx.setValue("newObject", actualImplObj);
                 Object oObj = BeanUtils.cloneBean(oldObject);
