@@ -35,6 +35,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
 
+import org.apache.commons.lang.StringUtils;
+
 
 /**
  * Utility methods for webhook operations
@@ -209,16 +211,20 @@ public class WebhookUtil
         {
             webhooklogId = GetterUtil.getLong(eventMessage.getModelData().get("webhooklogId"));
         }
-        updateConfigExecutionlog(webhooklogId, webhook, result);
+        updateConfigExecutionlog(webhooklogId, webhook, result, processedUrl, processedBody);
     }
 
 
-    private static void updateConfigExecutionlog(long webhooklogId, WebhookConfig webhook, WebhookResult result)
+    private static void updateConfigExecutionlog(long webhooklogId, WebhookConfig webhook, WebhookResult result, String processedUrl,
+            String processedBody)
     {
         try
         {
             WebhookExecutionLog webhookExecutionLog = WebhookExecutionLogLocalServiceUtil.getWebhookExecutionLog(webhooklogId);
             webhookExecutionLog.setResponseCode(result.getResponseCode());
+            if (StringUtils.isNotBlank(processedUrl))
+                webhookExecutionLog.setRequestUrl(processedUrl);
+            webhookExecutionLog.setRequestBody(processedBody);
             webhookExecutionLog.setResponseBody(StringUtil.shorten(result.getResponse(), 4000));
             webhookExecutionLog.setStatus(result.isSuccess());
             webhookExecutionLog.setErrorMessage(result.isSuccess() ? "" : "Error: Response code " + result.getResponseCode());
@@ -243,8 +249,8 @@ public class WebhookUtil
     }
 
 
-    public static void updateLogWebhookExecution(long webhooklogId, WebhookConfig webhook, WebhookResult result)
+    public static void updateLogWebhookExecution(long webhooklogId, WebhookConfig webhook, WebhookResult result, String httpBody)
     {
-        updateConfigExecutionlog(webhooklogId, webhook, result);
+        updateConfigExecutionlog(webhooklogId, webhook, result, null, httpBody);
     }
 }

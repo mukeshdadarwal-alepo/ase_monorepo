@@ -391,10 +391,10 @@ public class EventMessageProducer
                 try
                 {
                     // Process templates
-                    WebhookCommonUtil.ProcessedWebhookData processedData = WebhookCommonUtil.processWebhookTemplates(webhook, context);
+                    // WebhookCommonUtil.ProcessedWebhookData processedData =
+                    // WebhookCommonUtil.processWebhookTemplates(webhook, context);
                     // Log pending execution
-                    executionlog = WebhookUtil.logWebhookExecution(webhook, pendingResult, eventMessage, processedData.getProcessedUrl(),
-                            processedData.getProcessedBody());
+                    executionlog = WebhookUtil.logWebhookExecution(webhook, pendingResult, eventMessage, webhook.getUrl(), webhook.getHttpBody());
                     if (executionlog != null)
                     {
                         eventMessage.getModelData().put("webhooklogId", executionlog.getExecutionLogId());

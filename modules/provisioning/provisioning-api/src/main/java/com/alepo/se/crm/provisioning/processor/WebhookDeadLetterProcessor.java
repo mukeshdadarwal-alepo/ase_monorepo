@@ -222,7 +222,7 @@ public class WebhookDeadLetterProcessor extends RequestProcessorAbstract
             }
             WebhookResult result = WebhookHttpExecutor.executeHttpRequest(webhookExecutionLog.getRequestUrl(), webhook.getHttpMethod(), httpBody,
                     headerParams, webhook, null);
-            WebhookUtil.updateLogWebhookExecution(webhooklogId, webhook, result);
+            WebhookUtil.updateLogWebhookExecution(webhooklogId, webhook, result, httpBody);
         }
         catch (Exception e)
         {

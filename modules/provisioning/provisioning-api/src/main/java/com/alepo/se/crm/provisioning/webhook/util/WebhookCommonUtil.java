@@ -105,6 +105,26 @@ public class WebhookCommonUtil
     }
 
 
+    public static Map<String, Object> addJSONContext(Map<String, Object> modelObject, String modelName)
+    {
+        Map<String, Object> context = new HashMap<>();
+        try
+        {
+            JSONObject modelJson = JSONFactoryUtil.createJSONObject();
+            for (Map.Entry<String, Object> entry : modelObject.entrySet())
+            {
+                modelJson.put(entry.getKey(), String.valueOf(entry.getValue()));
+            }
+            context.put(modelName, modelJson);
+        }
+        catch (Exception e)
+        {
+            _log.error("Error creating json context: for model" + modelName, e);
+        }
+        return context;
+    }
+
+
     /**
      * Process templates for a webhook configuration
      */

@@ -9,8 +9,11 @@ import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.alepo.se.crm.provisioning.webhook.service.WebhookDeadLetterService;
 import com.alepo.se.crm.provisioning.webhook.util.WebhookCommonUtil;
 import com.alepo.se.crm.provisioning.webhook.util.WebhookHttpExecutor;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.List;
@@ -113,6 +116,23 @@ public class WebhookProcessor
             try
             {
                 // Process templates
+                if (eventMessage.getModelData().containsKey("subscriberIndex"))
+                {
+                    long userIndex = GetterUtil.getLong(eventMessage.getModelData().get("subscriberIndex"));
+                    try
+                    {
+                        if (CompanyThreadLocal.getCompanyId() == 0)
+                        {
+                            CompanyThreadLocal.setCompanyId(eventMessage.getCompanyId());
+                        }
+                        SubscriberDetail details = SubscriberDetailLocalServiceUtil.getSubscriberDetail(userIndex);
+                        context.putAll(WebhookCommonUtil.addJSONContext(details.getModelAttributes(), "subscriberDetails"));
+                    }
+                    catch (Exception e)
+                    {
+                        _log.error("unable to fetch subscriber: " + e.getMessage());
+                    }
+                }
                 WebhookCommonUtil.ProcessedWebhookData processedData = WebhookCommonUtil.processWebhookTemplates(webhook, context);
                 // Get webhook parameters
                 List<WebhookParameter> headerParams = WebhookParameterLocalServiceUtil

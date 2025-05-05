@@ -3,7 +3,11 @@ package com.alepo.se.crm.provisioning.webhook.listener;
 import com.alepo.se.administrator.utils.Result;
 import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.alepo.se.crm.provisioning.webhook.producer.EventMessageProducer;
+import com.alepo.se.crm.subscriber.constants.ProvisioningConstants;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
@@ -37,17 +41,58 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
     {
         try
         {
-        	logger.info("Subscriber created: " );
+            logger.info("Subscriber created: ");
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            logger.info("Subscriber created: " + subscriber.getSubscriberId());
-            @SuppressWarnings("unchecked")
-            Map<String, Result> detailedCompareResult = (Map<String, Result>) ctx.getValue("detailedCompareResult");
             Map<String, Object> modelData = new HashMap<String, Object>();
+            String eventName = "";
+            String className = "";
+            if (ctx.getOperationCode().equalsIgnoreCase("addSubscriber"))
+            {
+                eventName = "subscriber.created";
+                className = Subscriber.class.getName();
+            }
+            else if (ctx.getOperationCode().equalsIgnoreCase("deleteSubscriber"))
+            {
+                eventName = "subscriber.deleted";
+                className = Subscriber.class.getName();
+            }
+            else if (ctx.containsKey("event.update") && ctx.getStringValue("event.update") == StringPoolExt.TRUE)
+            {
+                eventName = "subscriber.updated";
+                className = Subscriber.class.getName();
+            }
+            else if (ctx.containsKey("event.create.service"))
+            {
+                eventName = "servicetransaction.purchased";
+                className = ServicesTransactions.class.getName();
+            }
+            else if (ctx.containsKey("event.update.service"))
+            {
+                if (ctx.getStringValue("event.update.service").equalsIgnoreCase(ProvisioningConstants.SERVICESONUPDATECOMMAND))
+                {
+                    eventName = "servicetransaction.updated";
+                }
+                else
+                {
+                    eventName = "servicetransaction.cancelled";
+                }
+                className = "com.alepo.se.crm.subscriber.model.Service";
+            }
+            if (className.equalsIgnoreCase(Subscriber.class.getName()))
+            {
+                Map<String, Result> detailedCompareResult = (Map<String, Result>) ctx.getValue("detailedCompareResult");
+                modelData.putAll(detailedCompareResult);
+            }
+            if (ctx.containsKey(ServicesTransactions.class.getName()))
+            {
+                ServicesTransactions servicesTransactions = (ServicesTransactions) ctx.getValue(ServicesTransactions.class.getName());
+                modelData.putAll(servicesTransactions.getModelAttributes());
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(servicesTransactions.getUserIndex());
+            }
+            logger.info("Subscriber created: " + subscriber.getSubscriberId());
             Map<String, Object> subscriberAttributes = extractModelData(subscriber);
             modelData.putAll(subscriberAttributes);
-            modelData.putAll(detailedCompareResult);
-            publishEvent("subscriber.updated", Subscriber.class.getName(), modelData,
-                    Long.valueOf(String.valueOf(subscriberAttributes.get("companyId"))));
+            publishEvent(eventName, className, modelData, Long.valueOf(String.valueOf(subscriberAttributes.get("companyId"))));
         }
         catch (Exception e)
         {
