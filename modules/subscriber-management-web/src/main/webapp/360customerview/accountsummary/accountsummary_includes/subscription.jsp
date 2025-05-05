@@ -131,7 +131,7 @@
 
 	<c:if test="${cusPojo.subscriber.contractIndex ne 0}">
 	
-	<alepo-core:div class="customer360card contractCard" id="block5">
+	<alepo-core:div class="customer360card contractCard" id="block5" dependson="contractInformation" >
 			<div class="customer-card-header ">
 					<h4 ><liferay-ui:message key="CONTRACT"/> </h4>	
 					<div id="contractmenu" class="onclick-Menu" >
@@ -245,7 +245,7 @@
 <!-- 		</alepo-core:div> -->
 <!-- 	</alepo-core:div> -->
 	<alepo-core:div class="">
-		<alepo-core:div class="customer360card usagebalanceCard pb-2 mb-3" id="block4">
+		<alepo-core:div class="customer360card usagebalanceCard pb-2 mb-3" id="block4" dependson="subscriptionInformation">
 			<div class="customer-card-header ">
 					<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>
 					<div id="usagebalancemenu" class="onclick-Menu" >

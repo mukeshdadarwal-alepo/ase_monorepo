@@ -23,7 +23,7 @@
                   <label><alepo-core:message key="SUBSCRIPTION_TYPE"/></label>
                </alepo-core:div>
                <alepo-core:div class="row pb-2">
-                    <select class="form-control" name="subscriptionTypeSelect" id="subscriptionTypeSelect" placeholder="Select Tag"
+                    <select class="form-control simple-tags" name="subscriptionTypeSelect" id="subscriptionTypeSelect" placeholder="Select Tag"
                         multiple>
                         <%
                             List<String> tokenList = new ArrayList<String>();
@@ -86,7 +86,7 @@
         <alepo-core:div class="row description-div d-none pb-2 ">
             <label><alepo-core:message key="DESCRIPTION" /></label>
         </alepo-core:div>
-        <alepo-core:div class="row pb-2">
+        <alepo-core:div class="row pb-2 px-1">
             <div class="description-container">
                 <p name="textarea" class="productDescription gray-text" readonly></p>
                 <div class="description-popover"></div>
@@ -97,11 +97,13 @@
 	<br/>
 	<div>
 		<div class="row d-flex flex-row-reverse pr-7 mb-3">
-           <label class="switch">
-                <input type="checkbox" class="cb-value" >
-                <div class="slider round"></div>
-            </label>
-            <label class="pt-2">
+			<div class="pt-1">
+	           <label class="switch">
+	                <input type="checkbox" class="cb-value" >
+	                <div class="slider round"></div>
+	            </label>
+	         </div>   
+            <label>
               <liferay-ui:message key="HIDE_OPTIONAL_SERVICES" />
            </label>
 		</div>
@@ -151,3 +153,34 @@
 		
      });
 </script>
+<style>
+.moon .alert-info, .portlet-msg-help, .portlet-msg-info, .portlet-msg-progress {
+    background-color: var(--alepo-dark950) !important;
+    border-color: var(--alepo-color1000) !important;
+    color: var(--alepo-color1000) !important;
+}
+.chosen-container-multi .chosen-choices li.search-choice{
+	margin: .3em .3em .3em .3em !important;
+    padding: 4px 18px 4px 10px !important;
+    color: var(--alepo-dark100) !important;
+    border: 0.2px solid var(--alepo-gray-dark-text) !important;
+    background-color: var(--alepo-nav200) !important;
+    border-radius: 5px !important;
+}  
+.chosen-container-multi .chosen-choices li.search-choice .search-choice-close{
+	top: 5px !important;
+}
+
+.moon .chosen-container-multi .chosen-choices li.search-choice {
+    color: var(--alepo-color1000) !important;
+    background-color: var(--alepo-dark800) !important;
+    border: 0.2px solid var(--alepo-dark400) !important;
+    background-image: var(--alepo-dark800) !important;
+}
+.moon .chosen-container-active .chosen-choices li.search-field input[type="text"] {
+   color: var(--alepo-color1000) !important;
+}
+.moon .chosen-container .chosen-results {
+   color: var(--alepo-color950) !important;
+}
+</style>

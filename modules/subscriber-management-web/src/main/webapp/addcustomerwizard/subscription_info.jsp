@@ -265,7 +265,7 @@ $("input[name=searchCouponCodes]").show();
 											<portlet:param name="mvcPath" value="/addcustomerwizard/couponCode_popup.jsp" />
 											<portlet:param name="CMD" value="couponCode_popup" />
 									</portlet:renderURL>
-									<alepo-core:buttonsearch id="promotionalCode" inputValue="" readOnly="readonly" buttonName="searchCouponCodes" buttonClass="" iconClass="" name="promotionalCode" popuptitle="APPLY_COUPON_CODE" modalurl='<%=couponCodeByUrl%>' popupwidth="700" popupheight="600" popupId="" />
+									<alepo-core:buttonsearch id="promotionalCode" inputValue="" readOnly="readonly" buttonName="searchCouponCodes" buttonClass="" iconClass="" name="promotionalCode" popuptitle="APPLY_COUPON_CODE" modalurl='<%=couponCodeByUrl%>' popupwidth="700" popupheight="400" popupId="" />
 									<a href="javascript: void(0);" id="remove" onClick="removeOfferDetails()">&nbsp;Remove&nbsp;</a>
 					           </alepo-core:div>
 					</alepo-core:div>

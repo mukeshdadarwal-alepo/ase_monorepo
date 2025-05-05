@@ -229,9 +229,9 @@
             '&serviceOptionIndex=' + serviceOptionIndex +
             '&counter=' + appendCounterId ;
         if(affName != "") {
-            modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName, '600', '600');
+            modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName, '900', '600');
         } else {
-            modalPopup('<liferay-ui:message key="INVENTORY"/>', url, '600', '600');
+            modalPopup('<liferay-ui:message key="INVENTORY"/>', url, '800', '600');
         }
     }
 
@@ -1689,13 +1689,10 @@
     position: absolute !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
-    background: white !important;
     border: none !important;
-    padding: 8px !important;
+    padding: 6px !important;
     cursor: pointer !important;
     min-width: 36px !important; /* Ensure minimum clickable area */
 }
-.moon .search-input-container .search-icon-button{
-	background: var(--alepo-dark700) !important;
-}
+
 </style>

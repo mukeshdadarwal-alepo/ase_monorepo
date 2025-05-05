@@ -147,25 +147,32 @@
 
 <script type="text/javascript">
 	
-	$(document).ready(function() {
-		// Add event listener for opening and closing details
-		$('#oTableManageAddonServices-table tbody').on('click', 'td.dt-control', function() {
-			var tr = $(this).closest('tr');
-			var row = oTableManageAddonServices.row(tr);
-            var icon = $(this).find('i');
-			if (row.child.isShown()) {
-				// This row is already open - close it
-				row.child.hide();
-				tr.removeClass('shown');
-				icon.removeClass('fa-angle-up').addClass('fa-angle-down');
-			} else {
-				// Open this row
-				row.child(showServiceDetails(row.data())).show();
-				tr.addClass('shown');
-				icon.removeClass('fa-angle-down').addClass('fa-angle-up');
-			}
-		});
-	});
+$(document).ready(function() {
+    $('.alepo-list-search.alepo-card-header').on('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $target = $('#collapse-oTableManageAddonServices-Acc-searchtab');
+        $target.toggleClass('show');
+        var isExpanded = $target.hasClass('show');
+        $(this).attr('aria-expanded', isExpanded);
+        var $icon = $(this).find('.fa-angle-down, .fa-angle-up');
+        if ($icon.length) {
+            $icon.toggleClass('fa-angle-down fa-angle-up');
+        }
+    });
+    
+    $('#collapse-oTableManageAddonServices-Acc-searchtab').on('hide.bs.collapse show.bs.collapse', function(e) {
+        if (e.type === 'hide' && $(this).hasClass('show')) {
+            setTimeout(function() {
+                $('#collapse-oTableManageAddonServices-Acc-searchtab').removeClass('show');
+            }, 0);
+        } else if (e.type === 'show' && !$(this).hasClass('show')) {
+            setTimeout(function() {
+                $('#collapse-oTableManageAddonServices-Acc-searchtab').addClass('show');
+            }, 0);
+        }
+    });
+});
 
 	var serviceStateMap = new Map();
 	<%for (ServiceState state : values){%>
@@ -191,7 +198,7 @@
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
 		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
-		modalPopup('Update Services',url,"500","400");
+		modalPopup('Update Services',url,"580","300");
 		return url;
 	}
 	
@@ -203,7 +210,7 @@
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
 		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
-		modalPopup('Cancel Services',url,"500","280");
+		modalPopup('Cancel Services',url,"500","315");
 		return url;
 	}
 	
@@ -217,7 +224,7 @@
 		url=url.replace("SERVICE_TRANSACTION_INDEX",serviceTransactionIndex);
 		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
 		url += '&isSwitchProductScheduled=' + isSwitchProductScheduled;
-		modalPopup('Cancel Service at EOP',url,"500","400");
+		modalPopup('Cancel Service at EOP',url,"480","350");
 		return url;
 	}
 
@@ -271,7 +278,7 @@
 				if(oObj['purchaseOption'] != 0 && oObj['autorenew'] == 1 && oObj['cancelAllowed'] == 1)
 				{
 					actionString=actionString+'<li>';
-					actionString += '<a href="javascript:;;" id="cancel-eop-'+oObj['ServiceOptionIndex']+'" onclick="addParamToCancelEopLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');">Cancel at EOP</a>';
+					actionString += '<a href="javascript:;;" id="cancel-eop-'+oObj['ServiceOptionIndex']+'" onclick="addParamToCancelEopLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');"><liferay-ui:message key="CANCEL_SERVICE_AT_EOP" /></a>';
 					actionString=actionString+'</li>';
 				}
 		 <%	} %>

@@ -29,33 +29,6 @@ hr{
   <div class="quicklink-header">
         <h4><liferay-ui:message key="QUICK_ACTIONS" /></h4>
   </div>
-  	<alepo-core:div class="row qk-row" dependson="changePassword" >
-		<div class="col-lg-12 pt-2">
-			<a href="javascript:;;" class="quickLinkChangePassword" id="quickLinkChangePasswordURL"
-			onClick="modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',490,500); return false;">
-			<liferay-ui:message key="CHANGE_PASSWORD" />
-			</a>
-		</div>
-	</alepo-core:div>
-	
-	<alepo-core:div class="row qk-row" dependson="sendSms">
-		<div class="col-lg-12">
-			<a href="javascript:;;"  class="quickLinkSendSms" id="quickLinkSendSmsURL" 
-			onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250); return false;">
-			<liferay-ui:message key="SEND_SMS_PASSWORD" />
-			</a>
-		</div>
-	</alepo-core:div>
-
-	<alepo-core:div class="row qk-row" dependson="viewPassword">
-		<div class="col-lg-12">
-			<a href="javascript:;;"  class="quickLinkViewPassword" id="quickLinkViewPasswordURL"
-			onClick="modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,240); return false;">
-			<liferay-ui:message key="VIEW_PASSWORD" />
-			</a>
-		</div>
-	</alepo-core:div>
-
 	<alepo-core:div class="row qk-row" dependson="block">
 		<div class="col-lg-12">
 			<c:choose>
@@ -76,7 +49,6 @@ hr{
 			</c:choose>
 		</div>
 	</alepo-core:div>
-    <div class="qk-line"></div>
 	<c:if test="${isActive eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="freeze">
 			<div class="col-lg-12">
@@ -95,7 +67,7 @@ hr{
 	<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'FINALIZED' }">
 		<alepo-core:div class="row qk-row" dependson="finalizeUser" >
 			<div class="col-lg-12">
-				<a href="javascript:;;" id="quickLinkFinalizeUserURL" class="quickLinkFinalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,310); return false;">
+				<a href="javascript:;;" id="quickLinkFinalizeUserURL" class="quickLinkFinalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,240); return false;">
 				<liferay-ui:message key="FINALISE_USER" /></a>
 			</div>
 		</alepo-core:div>
@@ -105,8 +77,8 @@ hr{
 		<alepo-core:div class="row qk-row" dependson="postPayment">
 			<div class="col-lg-12">
 	    		<alepo-core:div  class="menu-link postPaymentURL" dependson="postPaymentURL">
-	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT" />', '<%=postPaymentURL%>',1100,850);  return false;	">
-						<liferay-ui:message key="POSTPAYMENTS"/>
+	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="ACCOUNT_ADJUSTMENT" />', '<%=postPaymentURL%>',1100,850);  return false;	">
+						<liferay-ui:message key="ACCOUNT_ADJUSTMENT"/>
 					</a>
 				</alepo-core:div>
 			</div>
