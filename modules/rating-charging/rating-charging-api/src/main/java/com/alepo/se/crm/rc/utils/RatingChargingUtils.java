@@ -89,15 +89,31 @@ public final class RatingChargingUtils
             List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
             for (Object ratingTokens : items)
             {
-                String[] dataArray = String.valueOf(ratingTokens).split(",");
-                for (String data : dataArray)
-                {
-                    String[] dataString = data.split("=");
-                    if (validateString.equals(dataString[0]) || validateString.equals(dataString[1]))
+                String tokenStr = String.valueOf(ratingTokens);
+                boolean isMatch = false;
+                // Handle JSON format
+                if (tokenStr.trim().startsWith("{")) {
+                    // Look for exact match with "Name":"validateString" followed by a delimiter
+                    isMatch = tokenStr.matches(".*\"Name\":\"" + validateString + "\".*");
+                }
+                // Handle key=value format
+                else {
+                    String[] dataArray = tokenStr.split(",");
+                    for (String data : dataArray)
                     {
-                        _log.debug(validateString + " is associated with RatingToken--" + String.valueOf(ratingTokens));
-                        throw new AlepoRollBackException(RatingErrorKeys.KEY_SERVICEOPTIONS_DEPENDENT);
+                        if (data.contains("=")) {
+                            String[] dataString = data.split("=");
+                            if (dataString.length == 2 && (validateString.equals(dataString[0]) || validateString.equals(dataString[1])))
+                            {
+                                isMatch = true;
+                                break;
+                            }
+                        }
                     }
+                }
+                if (isMatch) {
+                    _log.debug(validateString + " is associated with RatingToken--" + tokenStr);
+                    throw new AlepoRollBackException(RatingErrorKeys.KEY_SERVICEOPTIONS_DEPENDENT);
                 }
             }
         }
