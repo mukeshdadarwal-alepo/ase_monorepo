@@ -3,6 +3,7 @@
 
 
 <%
+	long currentUserIndex = GetterUtil.getLong(request.getParameter("currentUserIndex"));
     int affIndex = 0;
 	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null){
 		affIndex = (Integer) sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);}
@@ -17,7 +18,15 @@
 	}
 	function pushAffiliateIndex(searchFormId,data)
 	{
+		var userIndex= <%=currentUserIndex%>;
 		 data['appFilter']= "table.userdetails.affiliateIndex:<%=affIndex%>";
+		 <% if(currentUserIndex > 0) { %>
+		    if (data['appFilter']) {
+		        data['appFilter'] += ",table.users.userIndex:"+userIndex+":<>";
+		    } else {
+		        data['appFilter'] = "table.users.userIndex:"+userIndex+":<>";
+		    }
+		<% } %>
     }
 
 </script>

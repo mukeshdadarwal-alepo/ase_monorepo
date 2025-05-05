@@ -264,6 +264,7 @@ function dobValidate()
 			            <portlet:renderURL var="referredByUrl" windowState="pop_up">
 			                <portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
 			                <portlet:param name="CMD" value="referreduser_popup" />
+			                <portlet:param name="currentUserIndex" value="<%=String.valueOf(subscriberOj.getSubscriberIndex())%>" />
 			            </portlet:renderURL>
 			            <alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
 			        </alepo-core:div>
