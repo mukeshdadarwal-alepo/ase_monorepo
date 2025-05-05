@@ -45,27 +45,64 @@ if(recId!= null){
 		var details = '<%=summary%>';
 		if(newDetails != null && newDetails != "" && details != "")
 		{
-			newDetails = extractKeyValuePairs(newDetails);
-			details = extractKeyValuePairs(details);
-			var newmatches = newDetails.filter(s => s.includes('MAINWALLETBALANCE'));
-			var oldmatches = details.filter(s => s.includes('MAINWALLETBALANCE'));
-			if(newmatches != null && newmatches != "" && oldmatches != null && oldmatches != ""){
-				$("#textSummary").append('<tr class="portlet-section-body results-row"><td style="height: 25px;">' 
-				+ oldmatches + '</td><td style="height: 25px;">' 
-				+ newmatches + '</td></tr>');
-			}
-			for(var i=0; i< newDetails.length; i++)
-			{
-				if(newDetails[i] == undefined || newDetails[i] == null)
-					newDetails[i] = "";
-				if(details[i] == undefined || details[i] == null)
-					details[i] = "";
-				if(!newDetails[i].includes("MAINWALLETBALANCE") && !details[i].includes("MAINWALLETBALANCE")){
-					$("#textSummary").append('<tr class="portlet-section-body results-row"><td style="height: 25px;">' 
-					+ details[i] + '</td><td style="height: 25px;">' 
-					+ newDetails[i] + '</td></tr>');
+			var processedKeys = [];
+			// Extract old and new values as arrays
+			var oldValuesArray = extractKeyValuePairs(details);
+			var newValuesArray = extractKeyValuePairs(newDetails);
+			var oldWalletBalance = null;
+			var newWalletBalance = null;
+			for(var i=0; i<oldValuesArray.length; i++) {
+				if(oldValuesArray[i].includes('MAINWALLETBALANCE')) {
+					oldWalletBalance = oldValuesArray[i];
+					break;
 				}
+			}
+			for(var i=0; i<newValuesArray.length; i++) {
+				if(newValuesArray[i].includes('MAINWALLETBALANCE')) {
+					newWalletBalance = newValuesArray[i];
+					break;
+				}
+			}
+			if(oldWalletBalance && newWalletBalance) {
+				$("#textSummary").append('<tr class="portlet-section-body results-row"><td style="height: 25px;">' 
+				+ oldWalletBalance + '</td><td style="height: 25px;">' 
+				+ newWalletBalance + '</td></tr>');
+				processedKeys.push('MAINWALLETBALANCE');
+			}
+			// Find matching keys and display them together
+			for(var i=0; i<oldValuesArray.length; i++) {
+				var oldKey = oldValuesArray[i].split(/[:=]/)[0].trim();
+				if(processedKeys.includes(oldKey) || oldKey === 'MAINWALLETBALANCE') {
+					continue;
+				}
+				var foundMatch = false;
+				for(var j=0; j<newValuesArray.length; j++) {
+					var newKey = newValuesArray[j].split(/[:=]/)[0].trim();
+					if(oldKey === newKey) {
+						$("#textSummary").append('<tr class="portlet-section-body results-row"><td style="height: 25px;">' 
+						+ oldValuesArray[i] + '</td><td style="height: 25px;">' 
+						+ newValuesArray[j] + '</td></tr>');
+						foundMatch = true;
+						processedKeys.push(oldKey);
+						break;
+					}
+				}
+				if(!foundMatch) {
+					$("#textSummary").append('<tr class="portlet-section-body results-row"><td style="height: 25px;">' 
+					+ oldValuesArray[i] + '</td><td style="height: 25px;"></td></tr>');
+					
+					processedKeys.push(oldKey);
+				}
+			}
+			for(var i=0; i<newValuesArray.length; i++) {
+				var newKey = newValuesArray[i].split(/[:=]/)[0].trim();
+				if(processedKeys.includes(newKey) || newKey === 'MAINWALLETBALANCE') {
+					continue;
+				}
+				$("#textSummary").append('<tr class="portlet-section-body results-row"><td style="height: 25px;"></td><td style="height: 25px;">' 
+				+ newValuesArray[i] + '</td></tr>');
 				
+				processedKeys.push(newKey);
 			}
 		}
 		else if(newDetails != null && newDetails != "")
@@ -91,7 +128,7 @@ if(recId!= null){
 			}
 		}	
 	});
-	
+		
 	function extractKeyValuePairs(str) {
 	    try {
 	        return str.match(/\w+\s*[:=]\s*(?:\[[^\[\]]*?\]|\{[^\}]*?\}|[^,]+)/g) || []; 
@@ -103,7 +140,7 @@ if(recId!= null){
 </script>
 <div class="container-fluid">
 	<div class="row px-1 taglib-search-iterator">
-	<legend><big><liferay-ui:message key="OPERATION_HISTORY_TEXT"/></big></legend>
+	<h4 class="px-2"><liferay-ui:message key="OPERATION_HISTORY_TEXT"/></h4>
 	<br/>
 		<div class="col-sm-12" <%=getDisplay("nasName")%>>
 		<table class="taglib-search-iterator" width="90%" border="1"  id="textSummary" >

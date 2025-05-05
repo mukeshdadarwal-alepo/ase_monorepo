@@ -46,7 +46,7 @@ function returnRenderURL(dataId,textValue)
 	}
 }
 
-function fnFormatOperationHistoryActiveDetails(aData )
+function fnFormatOperationHistoryForDeletedUsers(aData )
 {
 	var sOut = '';
 	sOut += '<table class="taglib-search-iterator" width="100%">';
@@ -83,7 +83,7 @@ $(document).ready(function()
 		} else 
 		{
 			// This row is not yet open - Open this row
-			row.child(fnFormatOperationHistoryActiveDetails(row.data())).show();
+			row.child(fnFormatOperationHistoryForDeletedUsers(row.data())).show();
 			tr.addClass('shown');
 			icon.removeClass('fa-angle-down').addClass('fa-angle-up');
 		}
