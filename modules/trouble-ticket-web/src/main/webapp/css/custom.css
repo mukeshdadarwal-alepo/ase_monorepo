@@ -7,7 +7,7 @@
 .tooltipTT .tooltiptextTT {
   visibility: hidden;
   width: 120px;
-  background-color: black;
+  background-color: var(--alepo-color500) !important;
   color: #fff;
   text-align: center;
   border-radius: 6px;

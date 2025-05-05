@@ -40,6 +40,8 @@
 			  </button>
 			  <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
 			</div>
+			<div class="row pl-9">
+               <label><liferay-ui:message key="TROUBLETICKET_ALLOWED_FILES"/>&nbsp;<%=allowedFileExtensions%></label> 
          </div>
          <div class="col-md-6 pb-2" >
             <div class="row">
@@ -47,11 +49,6 @@
             </div>
             <div class="row">
                <textarea  name="<portlet:namespace/>description" class="required" ></textarea>
-            </div>
-         </div>
-         <div class="col-md-12 pb-2" >
-            <div class="row">
-               <label><liferay-ui:message key="TROUBLETICKET_ALLOWED_FILES"/>&nbsp;<%=allowedFileExtensions%></label> 
             </div>
          </div>
       </div>
