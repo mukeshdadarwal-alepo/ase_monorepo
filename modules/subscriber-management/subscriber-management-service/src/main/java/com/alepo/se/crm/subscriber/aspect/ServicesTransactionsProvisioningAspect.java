@@ -3,6 +3,9 @@ package com.alepo.se.crm.subscriber.aspect;
 import com.alepo.se.crm.subscriber.advice.helper.ProvisioningAdviceHelper;
 import com.alepo.se.crm.subscriber.constants.ProvisioningConstants;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -53,6 +56,9 @@ public class ServicesTransactionsProvisioningAspect
     {
         // SER-4834:Provisioning failure on running purchaseService API on multi thread
         ServicesTransactions servicesTransactions = (ServicesTransactions) objectToLog;
+        DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+        context.setValue(ServicesTransactions.class.getName(), servicesTransactions);
+        context.setValue("event.create.service", StringPoolExt.TRUE);
         ProvisioningAdviceHelper.serviceTransactionProvisioningAdviceWrapper(servicesTransactions, ProvisioningConstants.SERVICESONADDCOMMAND);
     }
 
@@ -82,6 +88,9 @@ public class ServicesTransactionsProvisioningAspect
         String provisioningCommand = servicesTransactions.getState() == 2
                 ? ProvisioningConstants.SERVICESONREMOVECOMMAND
                 : ProvisioningConstants.SERVICESONUPDATECOMMAND;
+        DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+        context.setValue(ServicesTransactions.class.getName(), servicesTransactions);
+        context.setValue("event.update.service", provisioningCommand);
         ProvisioningAdviceHelper.serviceTransactionProvisioningAdviceWrapper(servicesTransactions, provisioningCommand);
     }
 }

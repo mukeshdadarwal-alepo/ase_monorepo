@@ -87,6 +87,7 @@ public class SubscriberProvisioningAspect
         DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
         context.setValue(Subscriber.class.getName(), subscriber);
         context.setValue("detailedCompareResult", detailedCompareResult);
+        context.setValue("event.update", !detailedCompareResult.isEmpty());
         return proceed;
     }
 }
