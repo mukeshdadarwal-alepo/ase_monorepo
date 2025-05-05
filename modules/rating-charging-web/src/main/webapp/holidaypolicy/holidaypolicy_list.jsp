@@ -28,6 +28,7 @@
 	addVisible="true"
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
+	aaSorting="[[ 2, 'asc']]"
 	addMvcPath="/holidaypolicy/holidaypolicy_form.jsp"
 	updateMvcPath="/holidaypolicy/holidaypolicy_form.jsp" 
 	deleteVisible="false" 
