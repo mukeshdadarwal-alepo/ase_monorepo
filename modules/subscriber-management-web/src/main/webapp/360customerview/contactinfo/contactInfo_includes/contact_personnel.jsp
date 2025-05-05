@@ -257,22 +257,33 @@ function dobValidate()
             <alepo-core:div id="test" class="row pb-2" dependson="userIdentificationNo">
                 <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
             </alepo-core:div>
-            <alepo-core:div class="row pb-2 pt-3">
+
+			<% if(subscriberOj.getReferredByUserIndex() == null || subscriberOj.getReferredByUserIndex() == 0) { %>
+			        <alepo-core:div class="row" dependson="referredByUserIndex"><label> <alepo-core:message key="REFERRED_BY_USER" /></label></alepo-core:div>
+			        <alepo-core:div class="row pb-2"><input type="hidden" name="referredByUserIndex" id="userIndex"/>
+			            <portlet:renderURL var="referredByUrl" windowState="pop_up">
+			                <portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
+			                <portlet:param name="CMD" value="referreduser_popup" />
+			            </portlet:renderURL>
+			            <alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
+			        </alepo-core:div>
+			<% } else { %>
+			    <alepo-core:div class="row pt-2" dependson="referredByUserIndex">
+			        <alepo-core:div class="col-md-3 px-0">
+			            <label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER" dependson="referredByUserIndex"/></label>
+			        </alepo-core:div>
+			        <alepo-core:div class="col-md-9 px-0">
+			            <span><%=(subscriberOj.getReferredByUserIndex()!=null && subscriberOj.getReferredByUserIndex()!=0)?SubscriberLocalServiceUtil.getSubscriber(subscriberOj.getReferredByUserIndex().longValue()).getSubscriberId():""%></span>
+			            <input type="hidden" name="referredByUserIndex" value="<%=(subscriberOj.getReferredByUserIndex()!=null)?subscriberOj.getReferredByUserIndex():""%>" />
+			        </alepo-core:div>
+			    </alepo-core:div>
+			<% } %>
+			<alepo-core:div class="row pb-2 pt-3">
         		<alepo-core:div class="col-md-3 px-0">
             		<label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label>
         		</alepo-core:div>
         		<alepo-core:div class="col-md-9 px-0">
             		<span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>
-        		</alepo-core:div>
-    		</alepo-core:div>
-
-			<alepo-core:div class="row pt-2" dependson="referredByUserIndex">
-        		<alepo-core:div class="col-md-3 px-0">
-            		<label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER" dependson="referredByUserIndex"/></label>
-        		</alepo-core:div>
-        		<alepo-core:div class="col-md-9 px-0">
-            		<span><%=(subscriberOj.getReferredByUserIndex()!=null && subscriberOj.getReferredByUserIndex()!=0)?SubscriberLocalServiceUtil.getSubscriber(subscriberOj.getReferredByUserIndex().longValue()).getSubscriberId():""%></span>
-                	<input type="hidden" name="referredByUserIndex"  value="<%=(subscriberOj.getReferredByUserIndex()!=null)?subscriberOj.getReferredByUserIndex():""%>" />
         		</alepo-core:div>
     		</alepo-core:div>
 		</alepo-core:div>
