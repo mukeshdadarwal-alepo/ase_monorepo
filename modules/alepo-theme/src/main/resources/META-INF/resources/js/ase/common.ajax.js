@@ -14,11 +14,16 @@ Liferay = { ...Liferay,
 	}
 
 var customFieldPid;
-//
-//var globalDateFormat = "dd-MMM-yyyy";
-//var globalTimeFormat = "HH:mm:ss";
 var globalServerDateTime;
-//var calendarDateFormat = "dd-M-yy";
+if (typeof globalDateFormat === 'undefined') {
+    var globalDateFormat = "dd-MMM-yyyy";
+}
+if (typeof globalTimeFormat === 'undefined') {
+    var globalTimeFormat = "HH:mm:ss";
+}
+if (typeof calendarDateFormat === 'undefined') {
+    var calendarDateFormat = "dd-M-yy";
+}
 var toastTimeProperty;
 function getSearchDateFormat(){
 	var searchDateFormat ;
