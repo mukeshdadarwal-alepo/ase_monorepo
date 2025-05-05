@@ -135,7 +135,7 @@
 </div>
 <input type="hidden" name="serviceOptions" value="<%=serviceOptionElementName %>"/>
 
-<div id="serviceParameters<%=serviceOptionElementName %>" class="p-3 mb-3 bg-sop">
+<div id="serviceParameters<%=serviceOptionElementName %>" class="px-3 bg-sop">
     <div class="row">
         <%
         for(ServiceParameters serviceParameter : allParametersList){
