@@ -39,6 +39,8 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.CountryLocalServiceUtil;
+import com.liferay.portal.kernel.service.RegionLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.time.LocalDate;
@@ -213,6 +215,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             response.setValue("isPrepaid", subscriber.isPrepaid());
             response.setValue("contractType", subscriber.isPrepaid() ? "PREPAID" : "POSTPAID");
             response.setValue("accountStatus", subscriber.getState().name());
+            response.setValue("mainWalletBalance", String.valueOf(subscriber.fetchWalletBalance()));
             if ("FREEZE".equals(subscriber.getState().name()))
             {
                 List<FreezeRequests> freezeReqList = FreezeRequestsLocalServiceUtil
@@ -331,6 +334,29 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
                 response.setValue("contractDescription", contractObj.getDescription());
                 response.setValue("contractTenure", contractObj.getTenure());
                 response.setValue("timeSpentInContract", String.valueOf(getTimeSpentInContract(subscriber.getPurchaseContractDate())));
+            }
+            String state = subscriberDetail.getState();
+            if (state != null && !state.isEmpty()) {
+                try {
+                    response.setValue("stateName", RegionLocalServiceUtil.getRegion(Long.parseLong(state)).getName());
+                } catch (Exception e) {
+                    logger.warn("Could not retrieve state name for subscriber: " + subscriber.getSubscriberId() + ", state: " + state);
+                    response.setValue("stateName", "");
+                }
+            } else {
+                response.setValue("stateName", "");
+            }
+
+            long country = subscriberDetail.getCountry();
+            if (country > 0) {
+                try {
+                    response.setValue("countryName", CountryLocalServiceUtil.getCountry(country).getNameCurrentValue());
+                } catch (Exception e) {
+                    logger.warn("Could not retrieve country name for subscriber: " + subscriber.getSubscriberId() + ", country: " + country);
+                    response.setValue("countryName", "");
+                }
+            } else {
+                response.setValue("countryName", "");
             }
             checkEsimAssociation(subscriber, response);
             checkPortInIdentifierAssociation(subscriber, response);

@@ -241,7 +241,8 @@ create table customerviewtabs (
 	tabIndex LONG not null primary key,
 	tabName VARCHAR(75) null,
 	portletId VARCHAR(75) null,
-	cmd VARCHAR(75) null
+	cmd VARCHAR(75) null,
+	active BOOLEAN
 );
 
 create table dunningnotificationlogs (
