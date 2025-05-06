@@ -18,8 +18,8 @@ notification/notification-service:notification-service:com.alepo.se.notification
 notification-web:notification-web:notification-web.war:v12.3.2:v12.3.3
 rest-util:rest-util:com.alepo.se.rest.util*.jar:v12.3.1:v12.3.2
 wintersky-theme:wintersky-theme:wintersky-theme.war:v12.3.2:v12.3.3
-config-management/config-management-api:config-management-api:com.alepo.se.config.management.api*.jar:v12.3.1:v12.3.1
-config-management/config-management-service:config-management-service:com.alepo.se.config.management.service*.jar:v12.3.1:v12.3.1
+config-management/config-management-api:config-management-api:com.alepo.se.config.management.api*.jar:v12.3.1:v12.3.2
+config-management/config-management-service:config-management-service:com.alepo.se.config.management.service*.jar:v12.3.1:v12.3.2
 config-management-web:config-management-web:config-management-web.war:v12.3.2:v12.3.3
 portal-extension-web:portal-extension-web:com.alepo.se.liferay.jsp.override*.jar:v12.3.1:v12.3.2
 import-export/import-export-api:import-export-api:com.alepo.se.batchjob.api*.jar:v12.3.1:v12.3.2
@@ -55,8 +55,8 @@ subscriber-activity:subscriber-activity:com.alepo.se.crm.subscriber.activity*.ja
 deleted-history/deleted-history-web:deleted-history-web:deleted-history-web.war:v12.3.2:v12.3.3
 deleted-history/deleted-history-api:deleted-history-api:com.alepo.se.crm.archive.api*.jar:v12.3.2:v12.3.3
 deleted-history/deleted-history-service:deleted-history-service:com.alepo.se.crm.archive.service*.jar:v12.3.2:v12.3.3
-payment-gateway/payment-gateway-api:payment-gateway-api:com.alepo.se.crm.pg.api*.jar:v12.3.1:v12.3.1
-payment-gateway/payment-gateway-service:payment-gateway-service:com.alepo.se.crm.pg.service*.jar:v12.3.1:v12.3.1
+payment-gateway/payment-gateway-api:payment-gateway-api:com.alepo.se.crm.pg.api*.jar:v12.3.1:v12.3.2
+payment-gateway/payment-gateway-service:payment-gateway-service:com.alepo.se.crm.pg.service*.jar:v12.3.1:v12.3.2
 payment-gateway-web:payment-gateway-web:payment-gateway-web.war:v12.3.2:v12.3.3
 trouble-ticket/trouble-ticket-api:trouble-ticket-api:com.alepo.se.crm.tt.api*.jar:v12.3.2:v12.3.3
 trouble-ticket/trouble-ticket-service:trouble-ticket-service:com.alepo.se.crm.tt.service*.jar:v12.3.2:v12.3.3
