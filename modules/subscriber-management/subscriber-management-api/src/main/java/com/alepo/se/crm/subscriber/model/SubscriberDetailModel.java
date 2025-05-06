@@ -1770,4 +1770,21 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>
      * @param userSubCategory the user sub category of this subscriber detail
      */
     public void setUserSubCategory(String userSubCategory);
+
+
+    /**
+     * Returns the tax exemption code of this subscriber detail.
+     *
+     * @return the tax exemption code of this subscriber detail
+     */
+    @AutoEscape
+    public String getTaxExemptionCode();
+
+
+    /**
+     * Sets the tax exemption code of this subscriber detail.
+     *
+     * @param taxExemptionCode the tax exemption code of this subscriber detail
+     */
+    public void setTaxExemptionCode(String taxExemptionCode);
 }
