@@ -818,7 +818,8 @@ create table userdetails (
 	customDate5 DATE null,
 	InvoicePreference LONG,
 	tags VARCHAR(75) null,
-	UserSubCategory VARCHAR(75) null
+	UserSubCategory VARCHAR(75) null,
+	TaxExemptionCode VARCHAR(75) null
 );
 
 create table userdocuments (

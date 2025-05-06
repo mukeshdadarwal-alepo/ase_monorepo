@@ -148,6 +148,7 @@
 		<column name="invoicePreference" type="long" db-name="InvoicePreference" />
 		<column name="tags" type="String" db-name="tags" />
 		<column name="userSubCategory" type="String" db-name="UserSubCategory" />
+		<column name="taxExemptionCode" type="String" db-name="TaxExemptionCode" />
 		<finder return-type="SubscriberDetail" name="Mobile">
 			<finder-column name="mobile" />
 		</finder>
