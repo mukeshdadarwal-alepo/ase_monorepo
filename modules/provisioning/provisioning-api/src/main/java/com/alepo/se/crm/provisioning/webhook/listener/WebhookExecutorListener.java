@@ -78,6 +78,10 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
                 }
                 className = "com.alepo.se.crm.subscriber.model.Service";
             }
+            if (eventName.isBlank())
+            {
+                return;
+            }
             if (className.equalsIgnoreCase(Subscriber.class.getName()))
             {
                 Map<String, Result> detailedCompareResult = (Map<String, Result>) ctx.getValue("detailedCompareResult");
