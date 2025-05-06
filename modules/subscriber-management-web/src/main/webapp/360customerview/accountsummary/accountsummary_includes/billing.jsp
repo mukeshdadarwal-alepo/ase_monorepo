@@ -373,7 +373,7 @@
 				                    <alepo-core:span currencyFormat="true" >${lastPaidAmount}</alepo-core:span>
 				                </c:otherwise>
 				            </c:choose>
-				            &nbsp;<alepo-core:span>( paid on <%=payment.getCreateDateString() %> )</alepo-core:span>
+				            &nbsp;<alepo-core:span><% if(payment != null && payment.getCreateDateString() != null && !payment.getCreateDateString().isEmpty()) { %>( paid on <%=payment.getCreateDateString() %> )<% } %></alepo-core:span>
 				        </label>
 					</div>
 				</alepo-core:div>
