@@ -104,7 +104,6 @@ function fetchProductsAndUpdateList(data){
      var postData ={
 			"CMD": "getProductList",	
 			"planTag": "AFFILIATE",
-		 	"affiliateIndex": affIndex + ",0",
 			"contractType":"1"
 			};
 	// Merge object2 into object1
