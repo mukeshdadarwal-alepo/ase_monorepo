@@ -1,27 +1,16 @@
 <%-- Schema Table Viewer JSP for Webhook Configuration --%>
-<%-- This file should NOT include init.jsp or init_RoleBasedAccess.jsp to avoid duplicate definitions --%>
+<%@ include file="../init.jsp" %>
+<%
+    String eventType = request.getParameter("eventType");
+%>
 
 <style>
-/* Only keeping minimal custom styles needed for schema table functionality */
-.schema-table-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 9999;
-    display: none;
-    overflow-y: auto;
-}
-
 .schema-table-container {
     position: relative;
-    width: 90%;
+    width: 100%;
     max-width: 1200px;
-    margin: 50px auto;
+    margin: 0 auto;
     border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .schema-table-close {
@@ -31,12 +20,6 @@
     position: absolute;
     right: 20px;
     top: 15px;
-}
-
-.schema-table-content {
-    padding: 0 20px 20px 20px;
-    max-height: 70vh;
-    overflow-y: auto;
 }
 
 .schema-tabs {
@@ -95,20 +78,78 @@
     margin-top: 20px;
     text-align: right;
 }
+
+.copy-btn {
+    padding: 2px 8px;
+    font-size: 12px;
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+.copy-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.copy-btn.copied {
+    background-color: #4CAF50;
+    color: white;
+    width: 60px;
+    border: 1px solid #4CAF50;
+}
+
+.copy-icon {
+    cursor: pointer;
+    margin-left: 8px;
+    color: #6c757d;
+    font-size: 14px;
+    padding: 4px;
+}
+
+.copy-icon:hover {
+    color: #495057;
+}
+
+.copy-icon.copied {
+    color: #4CAF50;
+}
+
+.key-container {
+    display: flex;
+    align-items: center;
+}
+
+.key-text {
+    flex-grow: 1;
+    word-break: break-all;
+}
+
+.alert-info {
+    color: #31708f;
+    background-color: #d9edf7;
+    border-color: #bce8f1;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
   
 .moon .schema-table-content table th {
-background-color: var(--alepo-background) !important;
+    background-color: var(--alepo-background) !important;
 } 
+
 .moon .schema-tab-button { 
- 	color: var(--nav-text-color) !important;
+    color: var(--nav-text-color) !important;
 }
+
 .moon .schema-tab-button .active{ 
-	color: var(--nav-text-color) !important;
+    color: var(--nav-text-color) !important;
 }
 </style>
 
 <script type="text/javascript">
-//Schema data - variable definitions and descriptions
 var schemaData = {
     subscriber: [
         { property: "subscriberIndex", param: "{{subscriber.subscriberIndex}}", desc: "Index of the user." },
@@ -432,34 +473,135 @@ var schemaData = {
     ]
 };
 
-// Function to open the schema table
-function openSchemaTable() {
-    // Populate tables if not already populated
-    populateSchemaTable();
-    
-    // Show the first tab by default
-    showSchemaTab('subscriberTab');
-    
-    // Filter tabs based on event type
-    filterTabsByEventType();
-    
-    // Show the schema table viewer
-    document.getElementById('schemaTableViewer').style.display = 'block';
+
+function addCopyEventListeners() {
+    document.querySelectorAll('.copy-icon').forEach(function(icon) {
+        icon.addEventListener('click', function() {
+            var textToCopy = this.getAttribute('data-copy');
+            var icon = this;
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy)
+                    .then(function() {
+                        icon.className = 'fa fa-check copy-icon copied';
+                        setTimeout(function() {
+                            icon.className = 'fa fa-copy copy-icon';
+                        }, 2000);
+                    })
+                    .catch(function() {
+                        var success = fallbackCopyTextToClipboard(textToCopy);
+                        if (success) {
+                            icon.className = 'fa fa-check copy-icon copied';
+                            setTimeout(function() {
+                                icon.className = 'fa fa-copy copy-icon';
+                            }, 2000);
+                        }
+                    });
+            } else {
+                var success = fallbackCopyTextToClipboard(textToCopy);
+                if (success) {
+                    icon.className = 'fa fa-check copy-icon copied';
+                    setTimeout(function() {
+                        icon.className = 'fa fa-copy copy-icon';
+                    }, 2000);
+                }
+            }
+        });
+    });
 }
 
-// Function to filter tabs based on selected event type
-function filterTabsByEventType() {
-    var eventType = document.getElementById('eventType') ? document.getElementById('eventType').value : '';
+function fallbackCopyTextToClipboard(text) {
+    var textArea = document.createElement("textarea");
+    textArea.value = text;
+    
+    textArea.style.position = "fixed";
+    textArea.style.left = "-999999px";
+    textArea.style.top = "-999999px";
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    
+    var successful = false;
+    try {
+        successful = document.execCommand('copy');
+        if (!successful) {
+            console.error('Failed to copy text');
+        }
+    } catch (err) {
+        console.error('Failed to copy: ', err);
+    }
+    
+    document.body.removeChild(textArea);
+    return successful;
+}
+
+function populateTableBody(tableBody, data) {
+    data.forEach(function(item) {
+        var row = document.createElement('tr');
+        
+        var propertyCell = document.createElement('td');
+        propertyCell.textContent = item.property;
+        
+        var keyCell = document.createElement('td');
+        var keyContainer = document.createElement('div');
+        keyContainer.className = 'key-container';
+        
+        var keyText = document.createElement('span');
+        keyText.className = 'key-text';
+        keyText.textContent = item.param;
+        
+        // Replace button with icon
+        var copyIcon = document.createElement('i');
+        copyIcon.className = 'fa fa-copy copy-icon';
+        copyIcon.setAttribute('data-copy', item.param);
+        copyIcon.title = "Copy to clipboard";
+        
+        keyContainer.appendChild(keyText);
+        keyContainer.appendChild(copyIcon);
+        keyCell.appendChild(keyContainer);
+        
+        var descCell = document.createElement('td');
+        descCell.textContent = item.desc;
+        
+        row.appendChild(propertyCell);
+        row.appendChild(keyCell);
+        row.appendChild(descCell);
+        tableBody.appendChild(row);
+    });
+    
+    addCopyEventListeners();
+}
+
+function showSchemaTab(tabId) {
+    var tabContents = document.querySelectorAll('.schema-tab-content');
+    tabContents.forEach(function(tab) {
+        tab.style.display = 'none';
+    });
+    
+    var tabButtons = document.querySelectorAll('.schema-tab-button');
+    tabButtons.forEach(function(button) {
+        button.classList.remove('active');
+    });
+    
+    document.getElementById(tabId).style.display = 'block';
+    
+    var activeButton = document.querySelector('.schema-tab-button[onclick="showSchemaTab(\'' + tabId + '\')"]');
+    if (activeButton) {
+        activeButton.classList.add('active');
+    }
+}
+
+function filterTabsByEventType(eventType) {
+    console.log("Filtering tabs for event type: " + eventType);
     var schemaContent = document.querySelector('.schema-table-content');
     var schemaTabs = document.querySelector('.schema-tabs');
     var noEventMessage = document.getElementById('noEventTypeMessage');
     
-    // Check if event type is selected
-    if (!eventType) {
-        // Hide tabs and show message
+    if (!eventType || eventType === "null" || eventType.trim() === '')  {
         schemaTabs.style.display = 'none';
-        
-        // Create message if it doesn't exist
+        document.querySelectorAll('.schema-tab-content').forEach(function(tab) {
+            tab.style.display = 'none';
+        });
         if (!noEventMessage) {
             noEventMessage = document.createElement('div');
             noEventMessage.id = 'noEventTypeMessage';
@@ -469,65 +611,46 @@ function filterTabsByEventType() {
         } else {
             noEventMessage.style.display = 'block';
         }
-        
-        // Hide all tab contents
-        document.querySelectorAll('.schema-tab-content').forEach(function(tab) {
-            tab.style.display = 'none';
-        });
-        
         return;
     }
-    
-    // Event type is selected, hide message and show tabs
     if (noEventMessage) {
         noEventMessage.style.display = 'none';
     }
     schemaTabs.style.display = 'flex';
-    
-    // Default - show all tabs
     document.querySelectorAll('.schema-tab-button').forEach(function(button) {
         button.style.display = '';
     });
     
-    // Hide all tabs first
     document.querySelectorAll('.schema-tab-button').forEach(function(button) {
         button.style.display = 'none';
     });
     
-    // Show relevant tabs based on event type prefix
     if (eventType.indexOf('subscriber.') === 0) {
-        // Show subscriber and subscriber detail tabs
         document.querySelector('.schema-tab-button[onclick="showSchemaTab(\'subscriberTab\')"]').style.display = '';
         document.querySelector('.schema-tab-button[onclick="showSchemaTab(\'subscriberDetailTab\')"]').style.display = '';
-        showSchemaTab('subscriberTab'); // Select subscriber tab by default
+        showSchemaTab('subscriberTab');
     } 
     else if (eventType.indexOf('servicetransaction.') === 0) {
-        // Show service tab
         document.querySelector('.schema-tab-button[onclick="showSchemaTab(\'serviceTab\')"]').style.display = '';
-        showSchemaTab('serviceTab'); // Select service tab by default
+        showSchemaTab('serviceTab'); 
     }
     else if (eventType.indexOf('payment.') === 0) {
-        // Show payment tab
         document.querySelector('.schema-tab-button[onclick="showSchemaTab(\'paymentTab\')"]').style.display = '';
-        showSchemaTab('paymentTab'); // Select payment tab by default
+        showSchemaTab('paymentTab'); 
     }
     else if (eventType.indexOf('bill.') === 0) {
-        // Show bill tab
         document.querySelector('.schema-tab-button[onclick="showSchemaTab(\'billTab\')"]').style.display = '';
-        showSchemaTab('billTab'); // Select bill tab by default
+        showSchemaTab('billTab'); 
     }
     else {
-        // If event type doesn't match any category, show all tabs
         document.querySelectorAll('.schema-tab-button').forEach(function(button) {
             button.style.display = '';
         });
-        showSchemaTab('subscriberTab'); // Select first tab by default
+        showSchemaTab('subscriberTab'); 
     }
 }
 
-// Function to populate the schema tables
 function populateSchemaTable() {
-    // Populate subscriber table
     var subscriberTableBody = document.getElementById('subscriberTableBody');
     if (subscriberTableBody && subscriberTableBody.children.length === 0) {
         populateTableBody(subscriberTableBody, schemaData.subscriber);
@@ -558,180 +681,112 @@ function populateSchemaTable() {
     }
 }
 
-// Helper function to populate a table body with schema data
-function populateTableBody(tableBody, data) {
-    data.forEach(function(item) {
-        var row = document.createElement('tr');
-        
-        // Property cell - first column
-        var propertyCell = document.createElement('td');
-        propertyCell.textContent = item.property;
-        
-        // Key cell (previously parameter)
-        var keyCell = document.createElement('td');
-        keyCell.textContent = item.param;
-        
-        // Description cell
-        var descCell = document.createElement('td');
-        descCell.textContent = item.desc;
-        
-        row.appendChild(propertyCell);
-        row.appendChild(keyCell);
-        row.appendChild(descCell);
-        tableBody.appendChild(row);
-    });
-}
-
-// Function to switch between schema tabs
-function showSchemaTab(tabId) {
-    // Hide all tabs
-    var tabContents = document.querySelectorAll('.schema-tab-content');
-    tabContents.forEach(function(tab) {
-        tab.style.display = 'none';
-    });
+jQuery(document).ready(function() {
+    populateSchemaTable();
     
-    // Remove active class from all tab buttons
-    var tabButtons = document.querySelectorAll('.schema-tab-button');
-    tabButtons.forEach(function(button) {
-        button.classList.remove('active');
-    });
+    showSchemaTab('subscriberTab');
     
-    // Show the selected tab
-    document.getElementById(tabId).style.display = 'block';
+    filterTabsByEventType('<%= eventType %>');
     
-    // Add active class to the clicked button
-    var activeButton = document.querySelector('.schema-tab-button[onclick="showSchemaTab(\'' + tabId + '\')"]');
-    if (activeButton) {
-        activeButton.classList.add('active');
-    }
-}
-
-// Initialize the schema table controls
-function initSchemaTableViewer() {
-    // Close button in the header
-    var closeBtn = document.querySelector('.schema-table-close');
-    if (closeBtn) {
-        closeBtn.addEventListener('click', function() {
-            document.getElementById('schemaTableViewer').style.display = 'none';
-        });
-    }
-    
-    // Close button in the footer
     var closeSchemaBtn = document.getElementById('closeSchemaBtn');
     if (closeSchemaBtn) {
         closeSchemaBtn.addEventListener('click', function() {
-            document.getElementById('schemaTableViewer').style.display = 'none';
-        });
-    }
-    
-    // Add event listener to event type dropdown to update schema tabs when changed
-    var eventTypeSelect = document.getElementById('eventType');
-    if (eventTypeSelect) {
-        eventTypeSelect.addEventListener('change', function() {
-            // If the schema table is currently visible, update the tabs
-            if (document.getElementById('schemaTableViewer').style.display === 'block') {
-                filterTabsByEventType();
+            var popup = parent.Liferay.Util.getWindow(window.name);
+            if (popup) {
+                popup.hide();
             }
         });
     }
-}
+});
 </script>
 
-<!-- Schema Table Viewer Modal -->
-<alepo-core:div id="schemaTableViewer" class="schema-table-overlay" style="display:none;">
-    <alepo-core:div class="schema-table-container card">
-        <alepo-core:div class="card-body">
-            <h4 class="card-header"><liferay-ui:message key="FIELD_REFERENCE" /></h4>
-            <span class="schema-table-close">&times;</span>
+<alepo-core:div class="schema-table-container card">
+    <alepo-core:div class="schema-table-content card-body">
+        <alepo-core:div class="schema-tabs">
+            <button class="schema-tab-button active" onclick="showSchemaTab('subscriberTab')">Subscriber</button>
+            <button class="schema-tab-button" onclick="showSchemaTab('subscriberDetailTab')">Subscriber Details</button>
+            <button class="schema-tab-button" onclick="showSchemaTab('serviceTab')">Service</button>
+            <button class="schema-tab-button" onclick="showSchemaTab('billTab')">Bill</button>
+            <button class="schema-tab-button" onclick="showSchemaTab('paymentTab')">Payment</button>
         </alepo-core:div>
         
-        <alepo-core:div class="schema-table-content card-body">
-            <alepo-core:div class="schema-tabs">
-                <button class="schema-tab-button active" onclick="showSchemaTab('subscriberTab')">Subscriber</button>
-                <button class="schema-tab-button" onclick="showSchemaTab('subscriberDetailTab')">Subscriber Details</button>
-                <button class="schema-tab-button" onclick="showSchemaTab('serviceTab')">Service</button>
-                <button class="schema-tab-button" onclick="showSchemaTab('billTab')">Bill</button>
-                <button class="schema-tab-button" onclick="showSchemaTab('paymentTab')">Payment</button>
-            </alepo-core:div>
-            
-            <alepo-core:div id="subscriberTab" class="schema-tab-content">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Property</th>
-                            <th>Key</th>
-                            <th>Description</th>
-                        </tr>
-                    </thead>
-                    <tbody id="subscriberTableBody">
-                        <!-- Content populated dynamically -->
-                    </tbody>
-                </table>
-            </alepo-core:div>
-            
-            <alepo-core:div id="subscriberDetailTab" class="schema-tab-content" style="display:none;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Property</th>
-                            <th>Key</th>
-                            <th>Description</th>
-                        </tr>
-                    </thead>
-                    <tbody id="subscriberDetailTableBody">
-                        <!-- Content populated dynamically -->
-                    </tbody>
-                </table>
-            </alepo-core:div>
-            
-            <alepo-core:div id="serviceTab" class="schema-tab-content" style="display:none;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Property</th>
-                            <th>Key</th>
-                            <th>Description</th>
-                        </tr>
-                    </thead>
-                    <tbody id="serviceTableBody">
-                        <!-- Content populated dynamically -->
-                    </tbody>
-                </table>
-            </alepo-core:div>
-            
-            <alepo-core:div id="billTab" class="schema-tab-content" style="display:none;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Property</th>
-                            <th>Key</th>
-                            <th>Description</th>
-                        </tr>
-                    </thead>
-                    <tbody id="billTableBody">
-                        <!-- Content populated dynamically -->
-                    </tbody>
-                </table>
-            </alepo-core:div>
-            
-            <alepo-core:div id="paymentTab" class="schema-tab-content" style="display:none;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Property</th>
-                            <th>Key</th>
-                            <th>Description</th>
-                        </tr>
-                    </thead>
-                    <tbody id="paymentTableBody">
-                        <!-- Content populated dynamically -->
-                    </tbody>
-                </table>
-            </alepo-core:div>
-            
-            <alepo-core:div class="schema-close-btn">
-                <button class="cancel-button" type="button" id="closeSchemaBtn">Close</button>
-            </alepo-core:div>
+        <alepo-core:div id="subscriberTab" class="schema-tab-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Key</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="subscriberTableBody">
+                    <!-- Content populated dynamically -->
+                </tbody>
+            </table>
+        </alepo-core:div>
+        
+        <alepo-core:div id="subscriberDetailTab" class="schema-tab-content" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Key</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="subscriberDetailTableBody">
+                    <!-- Content populated dynamically -->
+                </tbody>
+            </table>
+        </alepo-core:div>
+        
+        <alepo-core:div id="serviceTab" class="schema-tab-content" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Key</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="serviceTableBody">
+                    <!-- Content populated dynamically -->
+                </tbody>
+            </table>
+        </alepo-core:div>
+        
+        <alepo-core:div id="billTab" class="schema-tab-content" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Key</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="billTableBody">
+                    <!-- Content populated dynamically -->
+                </tbody>
+            </table>
+        </alepo-core:div>
+        
+        <alepo-core:div id="paymentTab" class="schema-tab-content" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Key</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentTableBody">
+                    <!-- Content populated dynamically -->
+                </tbody>
+            </table>
+        </alepo-core:div>
+        
+        <alepo-core:div class="schema-close-btn">
+            <button class="cancel-button" type="button" id="closeSchemaBtn">Close</button>
         </alepo-core:div>
     </alepo-core:div>
 </alepo-core:div>

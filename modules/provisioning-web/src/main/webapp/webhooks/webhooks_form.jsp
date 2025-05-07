@@ -26,10 +26,15 @@
     request.setAttribute("actionURL", actionURL);
    // Map<String, String> webHookEventConfigMap = ConfUtil.getInstance().getKeyValues("[WebHookEventConfig]", "");
     String currentTime = String.valueOf(System.currentTimeMillis());
+    
+    String pNameSchemaTab = "webhooks_WAR_provisioning";
+	long plidSchemaTab = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, pNameSchemaTab);
+	PortletURL viewSchemaURL = PortletURLFactoryUtil.create(request, pNameSchemaTab, plidSchemaTab, PortletRequest.RENDER_PHASE);
+	viewSchemaURL.setParameter("mvcPath", "/webhooks/schema_table_viewer.jsp");
+	viewSchemaURL.setParameter("CMD", "view");
+	viewSchemaURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 
-<!-- Include the schema_table_viewer.jsp file -->
-<%@ include file="schema_table_viewer.jsp" %>
 
 <script type="text/javascript">
 //Event payload templates extracted from the SQL insert statements
@@ -344,7 +349,6 @@ jQuery(document).ready(function() {
     const eventTypeSelect = document.getElementById('eventType');
     
     // Initialize the schema table viewer
-    initSchemaTableViewer();
     // Add event listener for the event type selection
     if (eventTypeSelect) {
         eventTypeSelect.addEventListener('change', updateHttpBody);
@@ -364,15 +368,14 @@ function updateHttpBody() {
     const selectedEventType = eventTypeSelect.value;
     
     if (!selectedEventType) {
-        httpBodyTextarea.value = 'There is no event selected for now';
+        httpBodyTextarea.value = '';
         return;
     }
     
     if (eventPayloadTemplates[selectedEventType]) {
-        // Convert the object to a properly formatted JSON string
         httpBodyTextarea.value = JSON.stringify(eventPayloadTemplates[selectedEventType], null, 4);
     } else {
-        httpBodyTextarea.value = 'No template found for this event type';
+        httpBodyTextarea.value = '';
     }
 }
 
@@ -473,6 +476,20 @@ function removeRow(button) {
     } else {
         console.error("Row or parent node not found");
     }
+}
+
+//Replace the openSchemaTable function with one that uses modal popup
+function openSchemaTable() {
+    const eventTypeSelect = document.getElementById('eventType');
+    const selectedEventType = eventTypeSelect ? eventTypeSelect.value : '';
+    
+    // Create URL with the event type as parameter
+    var schemaURL = '<%=viewSchemaURL%>&eventType=' + selectedEventType;
+    
+    // Open the modal popup
+    modalPopup('<liferay-ui:message key="FIELD_REFERENCE" />', schemaURL, 1200, 700);
+    
+    return false;
 }
 </script>
 
