@@ -596,3 +596,8 @@
       </div>
    </form>
 </div>
+<style>
+body.moon .seperator {
+    background: var(--alepo-gray-dark-icon) !important;
+}
+</style>
