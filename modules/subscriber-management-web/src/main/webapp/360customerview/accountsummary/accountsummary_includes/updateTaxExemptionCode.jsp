@@ -2,7 +2,7 @@
 <%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 
 <%
-    String recId = (String) request.getParameter("recId");
+    String recId = request.getParameter("recId");
     PortletURL updateTaxExemptionCodeURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     updateTaxExemptionCodeURL.setParameter("subscriberIndex", recId);
     updateTaxExemptionCodeURL.setParameter("CMD", "UpdateAccountInformation");
@@ -47,7 +47,7 @@
                <label><alepo-core:message key="COMMENTS"/> <font color="red">*</font></label>
             </alepo-core:div>
             <alepo-core:div class="row">
-               <textarea name="operationcomment" class="required operationcomment" maxchars="750"></textarea>
+               <textarea name="operationcomment" class="required operationcomment" maxlength="750"></textarea>
             </alepo-core:div>
          </alepo-core:div>
       </alepo-core:div>

@@ -198,7 +198,7 @@
         					<label><alepo-core:message key="TAX_EXEMPTION_CODE"/></label>
     					</alepo-core:div>
     					<alepo-core:div class="row">
-        					<alepo-core:select name="taxExemptionCode" id="taxExemptionCode" class="form-control">
+        					<alepo-core:select name="taxExemptionCode" id="taxExemptionCode">
             					<option value="00"><alepo-core:message key="NO_EXEMPTION"/></option>
             					<% if(taxExemptionCodesMap != null) {
                 					for(Map.Entry<String, String> entry : taxExemptionCodesMap.entrySet()) {
