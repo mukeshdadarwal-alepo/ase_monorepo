@@ -367,7 +367,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
     	<% if(recordId != 0L){%>
         	<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=affiliates.getUserIndex() %>"/>
         <%}%>
-        <alepo-core:div class="taglib-search-iterator row px-4">
+        <alepo-core:div class="taglib-search-iterator pt-2 row px-4">
             <alepo-core:div class="col-md-6 pb-2">
                 <alepo-core:div class="row">
                     <label><alepo-core:message key="AFFILIATE_NAME"  dependson="affiliateName"/></label>
@@ -433,7 +433,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 	                    <% if(loggedInAffiliateIndex <= 0 && !serviceProviderNameFlag
 	                     ){%>
 						 &nbsp;
-						<i class="fa-solid fa-pen-to-square" id="affiliates_accountStatus" onclick="javascript:modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>','<%=updateAccountStatusRenderURL%>',500,350);"></i>
+						<i class="fa-solid fa-pen-to-square" id="affiliates_accountStatus" onclick="javascript:modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>','<%=updateAccountStatusRenderURL%>',500,290);"></i>
 	                    <% }%>
                </alepo-core:div>
            	 </alepo-core:div>
@@ -592,7 +592,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 					<%=currencySymbol%><alepo-core:span id="afftotalBalance" currencyFormat="true" > <%=userPaymentBalance%></alepo-core:span>&nbsp;
 
                <%if(affiliates.getAffiliateIndex() != loggedInAffiliateIndex){%>
-               <alepo-core:span dependson="PostPayment">
+               <alepo-core:span class="pl-2" dependson="PostPayment">
                   <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="ACCOUNT_ADJUSTMENT"/>', '<%=postPaymentURL %>',500,600);  return false;"><alepo-core:message key="ACCOUNT_ADJUSTMENT"/></a>
                </alepo-core:span>
                <%}%>

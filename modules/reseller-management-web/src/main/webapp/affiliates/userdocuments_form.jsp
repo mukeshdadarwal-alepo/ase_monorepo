@@ -243,7 +243,7 @@
             <alepo-core:submit  id="save-button"  languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save"/>
             <button class="reset-button" type="reset" onclick="removeLabels()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
 			</button>
-		    <button type="button" class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		    <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
 			</button>
         </div>
     </form>

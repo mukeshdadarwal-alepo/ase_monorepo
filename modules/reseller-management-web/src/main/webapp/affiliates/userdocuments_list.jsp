@@ -97,7 +97,7 @@ $(document).ready(function() {
 		
 		
 		function createRenderUrl(documentId){
-			modalPopup("<liferay-ui:message key='USERDOCUMENTS_UPDATE' />",'<%=renderURL%>&documentIndex='+documentId,'900','480');
+			modalPopup("<liferay-ui:message key='USERDOCUMENTS_UPDATE' />",'<%=renderURL%>&documentIndex='+documentId,'900','350');
 			return false;
 		}
 		

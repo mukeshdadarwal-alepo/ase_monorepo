@@ -103,7 +103,8 @@ function fetchProductsAndUpdateList(data){
 	var affIndex = $("#affiliateIndex").val();	
      var postData ={
 			"CMD": "getProductList",	
-			"planTag": "AFFILIATE",	
+			"planTag": "AFFILIATE",
+		 	"affiliateIndex": affIndex + ",0",
 			"contractType":"1"
 			};
 	// Merge object2 into object1
