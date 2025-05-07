@@ -4,6 +4,7 @@
 <%@page import="com.liferay.portal.kernel.service.CompanyLocalServiceUtil"%>
 
 <%
+	String defaultTenantWebId=PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID);
 	Map<Long, String> virtualHostMap = new HashMap<>();
 	for (Company companyItem : CompanyLocalServiceUtil.getCompanies()) {
 		virtualHostMap.put(companyItem.getCompanyId(), companyItem.getVirtualHostname());
@@ -18,6 +19,10 @@
     
     function getVirtualHostName(companyId) {
         return virtualHosts[companyId] || "";
+    }
+    
+    function pushFunction(formId, data){
+    	data['appFilter']= "table.company.webId:<%=defaultTenantWebId%>:!=";
     }
 </script>
 
@@ -52,6 +57,7 @@
     deleteCMD="deleteTenants" 
     deleteVisible="false" 
     showUpdateLink="true"
+    beforecallbackfunction="pushFunction"
     addUpdateWithPopup="false">
     
     <searchColumnCriterias columnName="table.company.active_">           
