@@ -1,3 +1,5 @@
+<%@page import="com.liferay.portal.kernel.util.PropsKeys"%>
+<%@page import="com.liferay.portal.kernel.util.PropsUtil"%>
 <%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.log.LogFactory"%>
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
@@ -12,6 +14,7 @@
 <%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.json.JSONObject"%>
 <%
+	String defaultTenantWebId=PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID);
     JSONObject json = JSONFactoryUtil.createJSONObject();
     String totalCount = "0";
     String filter_clause = GetterUtil.getString(request.getParameter("type"));
@@ -88,13 +91,13 @@
         else if (filter_clause.equalsIgnoreCase("totalTenants"))
         {
             List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
-                    "select count(companyId) from company", null, null, null);
+                    "select count(companyId) from company where webId != '" + defaultTenantWebId + "'", null, null, null);
             totalCount = String.valueOf(obj1.get(0));
         }
         else if (filter_clause.equalsIgnoreCase("totalActiveTenants"))
         {
             List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
-                    "select count(companyId) from company where active_=1", null, null, null);
+                    "select count(companyId) from company where active_=1 and webId != '" + defaultTenantWebId + "'", null, null, null);
             totalCount = String.valueOf(obj1.get(0));
         }
         else if (filter_clause.equalsIgnoreCase("totalBilledAmountForAllTenants"))
