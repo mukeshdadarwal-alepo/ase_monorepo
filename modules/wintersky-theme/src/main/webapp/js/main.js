@@ -33,6 +33,30 @@ Liferay.Portlet.ready(function(_portletId, _node) {
  * page.
  */
 Liferay.on('allPortletsReady', function() {
+
+    // Show loader before AJAX request
+    $(document).ajaxStart(function() {
+        $('#ajaxLoaderBackdrop').fadeIn(200);
+    });
+
+    // Hide loader after AJAX request completes
+    $(document).ajaxStop(function() {
+        $('#ajaxLoaderBackdrop').fadeOut(200);
+    });
+
+    // Override showSuccessAlert to hide loader after showing success
+    var originalShowSuccessAlert = window.showSuccessAlert;
+    window.showSuccessAlert = function(tableId, message) {
+        $('#ajaxLoaderBackdrop').fadeOut(200); // Hide loader
+        originalShowSuccessAlert(tableId, message); // Call original function
+    };
+
+    // Override showErrorAlert to hide loader after showing error
+    var originalShowErrorAlert = window.showErrorAlert;
+    window.showErrorAlert = function(tableId, message) {
+        $('#ajaxLoaderBackdrop').fadeOut(200); // Hide loader
+        originalShowErrorAlert(tableId, message); // Call original function
+    };
 	// Search Panel fields are aligned
 	jQuery('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
 	

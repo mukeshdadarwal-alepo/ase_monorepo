@@ -45,7 +45,9 @@
 </script>
 
 <body class="portal-popup ${css_class}">
-
+<div id="ajaxLoaderBackdrop" style="display: none;">
+    <div class="loader"></div>
+</div>
 <@liferay_util["include"] page=content_include />
 
 <@liferay_util["include"] page=bottom_ext_include />
