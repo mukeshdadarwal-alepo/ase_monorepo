@@ -572,9 +572,9 @@ function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestri
 		conditions = ssearch['SEARCH_CONDITIONS'];
 	}
 	var output = new Object();
-	//AAA-1097 - Incorrect query is executed on date search filter 
-	//The date parsing on line number 398 is causing the . 
-	//And it observerd that this back & forth conversion is not required, which is anyway causing issue. 
+	//AAA-1097 - Incorrect query is executed on date search filter
+	//The date parsing on line number 398 is causing the .
+	//And it observerd that this back & forth conversion is not required, which is anyway causing issue.
 	/*var updated_values = '';
 	var formatter = new SimpleDateFormat('dd-MMM-yyyy HH:mm:ss');
 	values.split(',').forEach(function(element) {
@@ -590,14 +590,14 @@ function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestri
 	output['SEARCH_COLUMNS'] = columns;
 	output['SEARCH_VALUES'] = values;
 	output['SEARCH_CONDITIONS'] = conditions;
-	output['RESTRICT'] = !restrictionResult;	
+	output['RESTRICT'] = !restrictionResult;
 	return output;
 }
 function setDefaultSearchDate(searchFordId, fromField, toField,days){
 	if(typeof days=='undefined'){
 	     days=0;
 	 }
-	var dates = new Object(); 
+	var dates = new Object();
 	var toDate = new Date();
 	toDate.setHours(23, 59, 59, 0);
 	var toFiledDate = $('[searchCondition=' + toField + ']', '#' + searchFordId).val();
@@ -612,27 +612,37 @@ function setDefaultSearchDate(searchFordId, fromField, toField,days){
 		$('[searchCondition=' + fromField + ']', '#' + searchFordId).val(getSearchDateFormat().format(fromDate));
 	}
 }
-function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
-	if(typeof days=='undefined'){
-	     days=10;
-	 }
-	var toFiledDate = $('[searchCondition=' + toField + ']', '#' + searchFordId).val();
-	var toFiledParseDate = Date.parse(toFiledDate);
-	var fromFieldDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
-	var formFieldParesDate=Date.parse(fromFieldDate);
-	var diffDays=Math.floor(((toFiledParseDate-formFieldParesDate)/86400000)+1);
-	 //skip the year diff 
-	 if(diffDays>=335)
-      {
-        	diffDays=diffDays-335;
-      }
-	if(diffDays>days){
-		alert('Date range for search should not exceed '+days + ' days');
-		return false;
-	}else{
-	  return true;
-	}
+function setRestrictionOnDateSerach(searchFordId, fromField, toField, days) {
+    if(typeof days == 'undefined'){
+        days = 10;
+    }
+    var toFiledDate = $('[searchCondition=' + toField + ']', '#' + searchFordId).val();
+    var fromFieldDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
 
+    // Parse dates according to the calendarDateFormat
+    var toFiledParsedDate;
+    var fromFieldParsedDate;
+
+    try {
+        // Use jQuery UI's datepicker parseDate function to parse according to format
+        toFiledParsedDate = $.datepicker.parseDate(calendarDateFormat, toFiledDate);
+        fromFieldParsedDate = $.datepicker.parseDate(calendarDateFormat, fromFieldDate);
+
+        // If parse was successful, calculate difference in days
+        var diffTime = Math.abs(toFiledParsedDate - fromFieldParsedDate);
+        var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // +1 to include the end day
+		
+        if (diffDays > days) {
+            alert('Date range for search should not exceed ' + days + ' days');
+            return false;
+        } else {
+            return true;
+        }
+    } catch (e) {
+        console.error('Error parsing dates:', e);
+        alert('Error parsing dates. Please make sure they are in the correct format: ' + calendarDateFormat);
+        return false;
+    }
 }
 function validateDecimalInput(event) 
 {
