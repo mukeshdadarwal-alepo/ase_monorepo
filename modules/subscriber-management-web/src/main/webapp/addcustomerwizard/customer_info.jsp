@@ -10,6 +10,7 @@
 	Map<String, String> paramPreferredLanguage = ConfUtil.getInstance().getConfiguration("admin", "", "PreferredLanguage");
 	Map<String, String> userSubCategory = ConfUtil.getInstance().getConfiguration("admin","","UserSubCategory");
 	Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin","","UserGender");
+	Map<String, String> taxExemptionCodesMap = ConfUtil.getInstance().getConfiguration("admin","","TaxExemptionCodes");
 	String availableGlobalTags = ConfUtil.getInstance().getMapValuesAsCommaSeparatedString("admin", "", "SubscriberTags");
 	
 	String salutationName = ConfUtil.getInstance().getKeyValue("salutation", "salutationKeys", "Message.properties");
@@ -191,7 +192,25 @@
                             <alepo-core:input type="text" name="email"
                                 class="email"/>
                         </alepo-core:div>
-                    </alepo-core:div>
+                    </alepo-core:div> 
+                    <alepo-core:div class="col-md-6 pb-2">
+    					<alepo-core:div class="row">
+        					<label><alepo-core:message key="TAX_EXEMPTION_CODE"/></label>
+    					</alepo-core:div>
+    					<alepo-core:div class="row">
+        					<alepo-core:select name="taxExemptionCode" id="taxExemptionCode">
+            					<option value="00"><alepo-core:message key="NO_EXEMPTION"/></option>
+            					<% if(taxExemptionCodesMap != null) {
+                					for(Map.Entry<String, String> entry : taxExemptionCodesMap.entrySet()) {
+                   						 String key = entry.getKey();
+                    					 if(!key.equals("00")) { %>
+                        					<option value="<%=key%>"><%= entry.getValue() %></option>
+                    					<%}
+                					}
+            					}%>
+        					</alepo-core:select>
+    					</alepo-core:div>
+					</alepo-core:div>	
                 </div>
             </fieldset>
       		<fieldset><legend><h4><alepo-core:message key="PERSONAL_INFORMATION"/></h4></legend>
