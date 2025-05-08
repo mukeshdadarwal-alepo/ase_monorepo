@@ -367,7 +367,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
     	<% if(recordId != 0L){%>
         	<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=affiliates.getUserIndex() %>"/>
         <%}%>
-        <alepo-core:div class="taglib-search-iterator row px-4">
+        <alepo-core:div class="taglib-search-iterator pt-2 row px-4">
             <alepo-core:div class="col-md-6 pb-2">
                 <alepo-core:div class="row">
                     <label><alepo-core:message key="AFFILIATE_NAME"  dependson="affiliateName"/></label>
@@ -433,7 +433,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 	                    <% if(loggedInAffiliateIndex <= 0 && !serviceProviderNameFlag
 	                     ){%>
 						 &nbsp;
-						<i class="fa-solid fa-pen-to-square" id="affiliates_accountStatus" onclick="javascript:modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>','<%=updateAccountStatusRenderURL%>',500,350);"></i>
+						<i class="fa-solid fa-pen-to-square" id="affiliates_accountStatus" onclick="javascript:modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>','<%=updateAccountStatusRenderURL%>',500,290);"></i>
 	                    <% }%>
                </alepo-core:div>
            	 </alepo-core:div>
@@ -568,7 +568,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                   <%  if (recordId != 0L){
                      if (isAssociateAffiliateWithPlan){%>
                   <alepo-core:div class="col-md-6 pb-2" >
-                     <alepo-core:div class="row" dependson="billingPolicyIndex">
+                     <alepo-core:div class="row ml-1" dependson="billingPolicyIndex">
                         <label style="width:40%"><alepo-core:message key="AFFILIATE_DETAILS_ASSOCIATE_ACCOUNT"/></label>
                         <%=billingPolicyName%>
                      </alepo-core:div>
@@ -587,12 +587,12 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                   <% }%>
          <%  if (recordId != 0L){%>
 		 <alepo-core:div class="col-md-6 pb-2">
-                <alepo-core:div class="row">
+                <alepo-core:div class="row ml-1">
                     <label style="width:40%"><alepo-core:message key="CREDITTRANSFER_PAYMENT_BALANCE" /></label>
 					<%=currencySymbol%><alepo-core:span id="afftotalBalance" currencyFormat="true" > <%=userPaymentBalance%></alepo-core:span>&nbsp;
 
                <%if(affiliates.getAffiliateIndex() != loggedInAffiliateIndex){%>
-               <alepo-core:span dependson="PostPayment">
+               <alepo-core:span class="pl-2" dependson="PostPayment">
                   <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="ACCOUNT_ADJUSTMENT"/>', '<%=postPaymentURL %>',500,600);  return false;"><alepo-core:message key="ACCOUNT_ADJUSTMENT"/></a>
                </alepo-core:span>
                <%}%>
@@ -609,7 +609,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 			<%}%>
 
 			<alepo-core:div class="col-md-6 pb-2">
-                <alepo-core:div class="row">
+                <alepo-core:div class="row ml-1">
                     <label style="width:40%"><alepo-core:message key="ALLOCATED_CREDIT_LIMIT" /></label>
                     <%=currencySymbol%><alepo-core:span  id="affMaxl" currencyFormat="true" ><%=allocatedCreditLimit%> </alepo-core:span>
                 </alepo-core:div>
@@ -624,7 +624,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 			<%}%>
 
 			<alepo-core:div class="col-md-6 pb-4">
-                <alepo-core:div class="row">
+                <alepo-core:div class="row ml-1">
                     <label style="width:40%"><alepo-core:message key="REMAINING_CREDIT_LIMIT" /></label>
                     <%=currencySymbol%><alepo-core:span id="affMaxR"  currencyFormat="true" ><%=remainingCreditLimit%></alepo-core:span>
                 </alepo-core:div>

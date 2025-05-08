@@ -159,8 +159,42 @@ jQuery(document).ready(function(){
 				return $(this).text().includes("Customer ID");
 				}).html("Affiliate ID");   
 			}, 500);
-		})	
-		
+		})
+		// Function to handle accordion toggling
+	    function setupAccordions() {
+	        $('.alepo-list-search.alepo-card-header').each(function() {
+	            var targetId = $(this).attr('data-target');
+	            var $target = $(targetId);
+	            $(this).off('click');
+	            $(this).on('click', function(e) {
+	                e.preventDefault();
+	                e.stopPropagation();
+	                $target.toggleClass('show');
+	                var isExpanded = $target.hasClass('show');
+	                $(this).attr('aria-expanded', isExpanded);
+	                var $icon = $(this).find('.fa-angle-down, .fa-angle-up');
+	                if ($icon.length) {
+	                    $icon.toggleClass('fa-angle-down fa-angle-up');
+	                }
+	            });
+	            $target.off('hide.bs.collapse show.bs.collapse');
+	            $target.on('hide.bs.collapse show.bs.collapse', function(e) {
+	                e.preventDefault();
+	                e.stopPropagation();
+	                return false;
+	            });
+	        });
+	    }
+	    setupAccordions();
+	    $('#alepo-tabs').on('tabsactivate', function(event, ui) {
+	        setTimeout(setupAccordions, 300);
+	    });
+	    $('a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
+	        setTimeout(setupAccordions, 300);
+	    });
+	    $(document).ajaxComplete(function() {
+	        setTimeout(setupAccordions, 300);
+	    });		
 });
 </script>
 <style type="text/css">		
