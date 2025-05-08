@@ -1,6 +1,82 @@
 <%@page import="com.alepo.se.crm.provisioning.webhook.WebhookUtil"%>
 <jsp:directive.include file="../init.jsp" />
+<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
+<%@page import="com.alepo.se.crm.provisioning.service.WebhookConfigLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.provisioning.model.WebhookConfig"%>
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="java.util.HashSet"%>
+<%@page import="java.util.Set"%>
+<%@page import="java.util.Map"%>
+<%@page import="java.util.HashMap"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
+<%@page import="org.apache.commons.lang3.StringUtils"%>
 <%
+    DynamicQuery webhookConfigQuery = WebhookConfigLocalServiceUtil.dynamicQuery();
+    webhookConfigQuery.add(RestrictionsFactoryUtil.isNotNull("eventType"));
+    List<WebhookConfig> webhookConfigs = WebhookConfigLocalServiceUtil.dynamicQuery(webhookConfigQuery);
+
+    // Use a Set to store unique event types and a Map to store formatted event types
+    Set<String> uniqueEventTypes = new HashSet<>();
+    Map<String, String> formattedEventTypes = new HashMap<>();
+
+    // Create a Map to store webhookConfigId to name mapping for display
+    Map<Long, String> webhookConfigNames = new HashMap<>();
+
+    for (WebhookConfig webconfig : webhookConfigs) {
+        if (webconfig.getEventType() != null && !webconfig.getEventType().isEmpty()) {
+            String eventType = webconfig.getEventType();
+            uniqueEventTypes.add(eventType);
+
+            // Store the webhookConfigId -> name mapping
+            webhookConfigNames.put(webconfig.getWebhookConfigId(), webconfig.getName());
+
+            // Format the event type (e.g., "subscriber.created" to "Subscriber Created")
+            String formattedType = eventType;
+            if (eventType.contains(".")) {
+                String[] parts = eventType.split("\\.");
+                StringBuilder formatted = new StringBuilder();
+
+                for (int i = 0; i < parts.length; i++) {
+                    // Capitalize first letter of each part
+                    if (parts[i].length() > 0) {
+                        formatted.append(parts[i].substring(0, 1).toUpperCase())
+                                .append(parts[i].substring(1));
+                    }
+
+                    // Add space instead of dot, except for the last part
+                    if (i < parts.length - 1) {
+                        formatted.append(" ");
+                    }
+                }
+
+                formattedType = formatted.toString();
+            } else {
+                // If no dot, just capitalize the first letter
+                formattedType = StringUtils.capitalize(eventType);
+            }
+
+            formattedEventTypes.put(eventType, formattedType);
+        }
+    }
+
+    // Format for dropdown - with proper formatting
+    StringBuilder eventTypeOptions = new StringBuilder();
+    eventTypeOptions.append("=All");
+
+    for (String eventType : uniqueEventTypes) {
+        eventTypeOptions.append(StringPool.COMMA);
+        eventTypeOptions.append(eventType);
+        eventTypeOptions.append(StringPool.EQUAL);
+        eventTypeOptions.append(formattedEventTypes.get(eventType));
+    }
+
+    // Convert webhookConfigNames map to JSON for use in JavaScript
+    org.json.JSONObject webhookConfigNamesJson = new org.json.JSONObject();
+    for (Map.Entry<Long, String> entry : webhookConfigNames.entrySet()) {
+        webhookConfigNamesJson.put(entry.getKey().toString(), entry.getValue());
+    }
+
     List<KeyValuePair> eventTypes = WebhookUtil.getEventTypes();
     String currentTime = String.valueOf(System.currentTimeMillis());
 
@@ -10,40 +86,6 @@
 
 <!-- Include the external CSS file -->
 <link href="<%=request.getContextPath()%>/css/json_viewer/json_viewer.css?<%=currentTime%>" rel="stylesheet" type="text/css" />
-
-<!-- Backdrop with loader -->
-<div id="ajaxLoaderBackdrop" style="display: none;">
-    <div class="loader"></div>
-</div>
-
-<style>
-    #ajaxLoaderBackdrop {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: 9999;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .loader {
-        border: 8px solid #f3f3f3;
-        border-top: 8px solid var(--alepo-color500);
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-</style>
 
 <!-- Custom JSON Viewer -->
 <div id="customJsonViewer" class="json-viewer-overlay">
@@ -89,6 +131,7 @@
         table.p.errorMessage"
     searchColumns="
     table.p.eventType,
+    table.p.status,
     [d]table.p.createDate"
     queryId="WEBHOOKLOGS.LIST"
     languageKeyPrefix="WEBHOOKLOG"
@@ -99,24 +142,57 @@
     addVisible="false"
     deleteVisible="false"
     aaSorting="[[ 10, 'desc' ]]"
-    hiddenColumnsIndex="1,2,3,5,11,12">
-
+    hiddenColumnsIndex="1,4,5,11,12">
+    <searchColumnCriterias columnName="table.p.eventType">
+    </searchColumnCriterias>
+    <searchColumnCriterias columnName="table.p.status">
+    </searchColumnCriterias>
+    <searchColumnValues columnName="table.p.eventType">
+        <%=eventTypeOptions.toString()%>
+    </searchColumnValues>
+    <searchColumnValues columnName="table.p.status">
+        =All,0=Pending/Failed,1=Success
+    </searchColumnValues>
     <fnrender columnIndex="0">
         var disabled = (row['status'] == '1' || row['status'] == 'true') ? 'disabled' : '';
-        return "<input type='checkbox' class='webhook-checkbox' name='deleteItem' value='" + row['executionLogId'] + 
+        return "<input type='checkbox' class='webhook-checkbox' name='deleteItem' value='" + row['executionLogId'] +
                "' onClick='checkAllWebhookLogs(this);' " + disabled + " />";
+    </fnrender>
+
+    <fnrender columnIndex="2">
+        var configId = row['webhookConfigId'];
+        var webhookConfigNames = <%=webhookConfigNamesJson.toString()%>;
+        var configName = webhookConfigNames[configId] || configId;
+        return configName;
     </fnrender>
 
     <fnrender columnIndex="3">
         var eventTypeCode = row['eventType'];
         var eventTypeName = '';
 
-        var eventTypes = <%=new org.json.JSONArray(eventTypes).toString()%>;
+        if (eventTypeCode && eventTypeCode.indexOf('.') !== -1) {
+            var parts = eventTypeCode.split('.');
+            for (var i = 0; i < parts.length; i++) {
+                if (parts[i].length > 0) {
+                    eventTypeName += parts[i].charAt(0).toUpperCase() + parts[i].slice(1);
+                    if (i < parts.length - 1) {
+                        eventTypeName += ' ';
+                    }
+                }
+            }
+        } else {
+            var eventTypes = <%=new org.json.JSONArray(eventTypes).toString()%>;
+            for(var i=0; i<eventTypes.length; i++) {
+                if(eventTypes[i].key === eventTypeCode) {
+                    eventTypeName = eventTypes[i].value;
+                    break;
+                }
+            }
 
-        for(var i=0; i<eventTypes.length; i++) {
-            if(eventTypes[i].key === eventTypeCode) {
-                eventTypeName = eventTypes[i].value;
-                break;
+            if (!eventTypeName) {
+                eventTypeName = eventTypeCode ?
+                    eventTypeCode.charAt(0).toUpperCase() + eventTypeCode.slice(1) :
+                    '';
             }
         }
 
@@ -180,7 +256,7 @@
         return icons || '<span class="text-muted">No Data</span>';
     </fnrender>
     <actionHTML>
-        <button id="retry-button" class="btn btn-primary float-right" type="button" style="display: none;" 
+        <button id="retry-button" class="btn btn-primary float-right" type="button" style="display: none;"
                 onClick="retryWebhooks();">
             <i class="fa-solid fa-sync-alt btn-icon"></i><liferay-ui:message key="RETRY"/>
         </button>
@@ -189,30 +265,6 @@
 
 <script type="text/javascript">
     $(document).ready(function() {
-        // Show loader before AJAX request
-        $(document).ajaxStart(function() {
-            $('#ajaxLoaderBackdrop').fadeIn(200);
-        });
-
-        // Hide loader after AJAX request completes
-        $(document).ajaxStop(function() {
-            $('#ajaxLoaderBackdrop').fadeOut(200);
-        });
-
-        // Override showSuccessAlert to hide loader after showing success
-        var originalShowSuccessAlert = window.showSuccessAlert;
-        window.showSuccessAlert = function(tableId, message) {
-            $('#ajaxLoaderBackdrop').fadeOut(200); // Hide loader
-            originalShowSuccessAlert(tableId, message); // Call original function
-        };
-
-        // Override showErrorAlert to hide loader after showing error
-        var originalShowErrorAlert = window.showErrorAlert;
-        window.showErrorAlert = function(tableId, message) {
-            $('#ajaxLoaderBackdrop').fadeOut(200); // Hide loader
-            originalShowErrorAlert(tableId, message); // Call original function
-        };
-
         // Function to syntax highlight JSON
         function syntaxHighlight(json) {
             if (typeof json !== 'string') {
@@ -247,16 +299,16 @@
             var status = $(this).data('status');
             var isSuccess = (status == '1' || status == 'true');
             var title;
-            
+
             // Store IDs for submission
             $('#currentExecutionLogId').val(executionLogId);
             $('#currentWebhookConfigId').val(webhookConfigId);
-            
+
             // Always start by making content non-editable and hiding submit button
             $('#jsonViewerContent').attr('contenteditable', 'false');
             $('#jsonViewerContent').css({'user-select': 'text', 'pointer-events': 'auto'});
             $('#submitJsonBtn').hide();
-            
+
              if (type === 'request') {
                 title = 'View Request Body';
             } else if (type === 'response') {
@@ -266,13 +318,13 @@
                 $('#submitJsonBtn').show();
                 $('#jsonViewerContent').attr('contenteditable', 'true');
                 $('#jsonViewerContent').css({'user-select': 'auto', 'pointer-events': 'auto'});
-                
+
             }
 
             try {
                 // Decode the base64 encoded content
                 var jsonString = decodeURIComponent(escape(atob(content)));
-                
+
                 // Try to parse as JSON and format
                 var parsedJson = JSON.parse(jsonString);
                 var formattedJson = JSON.stringify(parsedJson, null, 2);
@@ -297,7 +349,7 @@
         function submitWebhook() {
             var executionLogId = $('#currentExecutionLogId').val();
             var requestBody = $('#jsonViewerContent').text();
-            
+
             // Validate JSON before submitting
             try {
                 JSON.parse(requestBody);
@@ -305,16 +357,16 @@
                 showErrorAlert('oTableWebhookLogs-list', "Invalid JSON format. Please check your input.");
                 return;
             }
-            
-            
+
+
             // Close the popup immediately after submission but before response
             $('#customJsonViewer').fadeOut(200);
-            
+
             $.ajax({
                 type: "POST",
                 url: "<%=actionURL%>",
                 dataType: "json",
-                data: { 
+                data: {
                     "webhooklogId": executionLogId,
                     "body": requestBody
                 },
@@ -326,13 +378,13 @@
                     } else {
                         showErrorAlert('oTableWebhookLogs-list', "" + (jsonResult.message || "Unknown error"));
                     }
-                }, 
+                },
                 error: function(xhr, status, error) {
                     showErrorAlert('oTableWebhookLogs-list', "Failed to submit webhook request: " + error);
                 }
             });
         }
-        
+
         // Submit button handler
         $('#submitJsonBtn').on('click', function() {
             submitWebhook();
@@ -383,12 +435,12 @@
                 $('#customJsonViewer').fadeOut(200);
             }
         });
-        
+
         // Function to handle checkbox selections and show/hide retry button
         function checkAllWebhookLogs(checkbox) {
             // Count checked non-disabled checkboxes
             var checkedCount = $('input.webhook-checkbox:checked:not(:disabled)').length;
-            
+
             // Show/hide retry button based on selection count
             if (checkedCount > 0) {
                 $('#retry-button').show();
@@ -399,49 +451,49 @@
 
         // Expose function to global scope for onClick handler
         window.checkAllWebhookLogs = checkAllWebhookLogs;
-        
+
         // Function to retry selected webhooks
         function retryWebhooks() {
             var selectedIds = [];
-            
+
             // Collect all checked webhook IDs
             $('input.webhook-checkbox:checked:not(:disabled)').each(function() {
                 selectedIds.push($(this).val());
             });
-            
+
             if (selectedIds.length === 0) {
                 showErrorAlert('oTableWebhookLogs-list', "No failed webhooks selected for retry.");
                 return;
             }
-            
+
             // Confirm before proceeding
             if (!confirm("Do you want to retry " + selectedIds.length + " selected webhook(s)?")) {
                 return;
             }
-            
+
             // Counter for completed requests
             var completedCount = 0;
             var successCount = 0;
             var failCount = 0;
-            
+
             // Process each webhook ID
             $.each(selectedIds, function(index, webhooklogId) {
                 $.ajax({
                     type: "POST",
                     url: "<%=actionURL%>",
                     dataType: "json",
-                    data: { 
+                    data: {
                         "webhooklogId": webhooklogId
                     },
                     success: function(jsonResult) {
                         completedCount++;
-                        
+
                         if(jsonResult.statusCode == "0") {
                             successCount++;
                         } else {
                             failCount++;
                         }
-                        
+
                         // Check if all requests are completed
                         if (completedCount === selectedIds.length) {
                             processCompletedRetries(successCount, failCount);
@@ -450,7 +502,7 @@
                     error: function() {
                         completedCount++;
                         failCount++;
-                        
+
                         // Check if all requests are completed
                         if (completedCount === selectedIds.length) {
                             processCompletedRetries(successCount, failCount);
@@ -459,10 +511,10 @@
                 });
             });
         }
-        
+
         // Function to process completed retries
         function processCompletedRetries(successCount, failCount) {
-            
+
             if (successCount > 0 && failCount === 0) {
                 showSuccessAlert('oTableWebhookLogs-list', "All " + successCount + " webhook(s) were successfully retried.");
             } else if (successCount > 0 && failCount > 0) {
@@ -470,16 +522,15 @@
             } else {
                 showErrorAlert('oTableWebhookLogs-list', "Failed to retry webhooks.");
             }
-            
+
             // Refresh the table to show updated status
             oTableWebhookLogs.draw(false);
-            
+
             // Hide retry button
             $('#retry-button').hide();
         }
-        
+
         // Expose the retryWebhooks function to global scope
         window.retryWebhooks = retryWebhooks;
     });
 </script>
-
