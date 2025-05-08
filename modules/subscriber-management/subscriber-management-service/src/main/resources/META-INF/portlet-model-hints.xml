@@ -447,6 +447,9 @@
 		<field name="LastModify" type="Date" />
 		<field name="SubscriptionIndex" type="int" />
 		<field name="ProrateCoefficient" type="float" />
+		<field name="taxExemptionCode" type="String" />
+		<field name="taxSitusRule" type="String" />
+		<field name="regulatoryCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory">
 		<field name="historyIndex" type="long" />
@@ -731,6 +734,7 @@
 		<field name="invoicePreference" type="long" />
 		<field name="tags" type="String" />
 		<field name="userSubCategory" type="String" />
+		<field name="taxExemptionCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberHierarchy">
 		<field name="subscriberIndex" type="long" />

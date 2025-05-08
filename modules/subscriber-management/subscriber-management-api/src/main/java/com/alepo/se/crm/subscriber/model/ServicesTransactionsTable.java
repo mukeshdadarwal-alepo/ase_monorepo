@@ -132,6 +132,12 @@ public class ServicesTransactionsTable extends BaseTable<ServicesTransactionsTab
             Column.FLAG_DEFAULT);
     public final Column<ServicesTransactionsTable, Float> ProrateCoefficient = createColumn("ProrateCoefficient", Float.class, Types.FLOAT,
             Column.FLAG_DEFAULT);
+    public final Column<ServicesTransactionsTable, String> taxExemptionCode = createColumn("TaxExemptionCode", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
+    public final Column<ServicesTransactionsTable, String> taxSitusRule = createColumn("TaxSitusRule", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
+    public final Column<ServicesTransactionsTable, String> regulatoryCode = createColumn("RegulatoryCode", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
 
 
     private ServicesTransactionsTable()

@@ -514,7 +514,10 @@ create table servicestransactions (
 	billingActionPerformed INTEGER,
 	LastModify DATE null,
 	SubscriptionIndex INTEGER,
-	ProrateCoefficient DOUBLE
+	ProrateCoefficient DOUBLE,
+	TaxExemptionCode VARCHAR(75) null,
+	TaxSitusRule VARCHAR(75) null,
+	RegulatoryCode VARCHAR(75) null
 );
 
 create table servicestransupdatehistory (
@@ -818,7 +821,8 @@ create table userdetails (
 	customDate5 DATE null,
 	InvoicePreference LONG,
 	tags VARCHAR(75) null,
-	UserSubCategory VARCHAR(75) null
+	UserSubCategory VARCHAR(75) null,
+	TaxExemptionCode VARCHAR(75) null
 );
 
 create table userdocuments (

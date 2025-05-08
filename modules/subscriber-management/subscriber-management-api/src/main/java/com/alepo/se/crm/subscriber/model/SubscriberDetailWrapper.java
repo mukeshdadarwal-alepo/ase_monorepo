@@ -142,6 +142,7 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
         attributes.put("invoicePreference", getInvoicePreference());
         attributes.put("tags", getTags());
         attributes.put("userSubCategory", getUserSubCategory());
+        attributes.put("taxExemptionCode", getTaxExemptionCode());
         return attributes;
     }
 
@@ -654,6 +655,11 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
         {
             setUserSubCategory(userSubCategory);
         }
+        String taxExemptionCode = (String) attributes.get("taxExemptionCode");
+        if (taxExemptionCode != null)
+        {
+            setTaxExemptionCode(taxExemptionCode);
+        }
     }
 
 
@@ -693,6 +699,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Retrieves the affiliate name of the current subscriber. This method gets the name
+     * of the affiliate associated with the subscriber, if any.
+     *
+     * @return The affiliate name as a string, or null if no affiliate name is
+     *         set. @AIGeneratedComment.
+     */
     @Override
     public String getAffiliateName()
     {
@@ -808,6 +821,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Acquires the name of the user's home country. This information can be used for a
+     * variety of purposes, such as localization, taxation, and shipping.
+     *
+     * @return The name of the user's home country, or an empty string if the country name
+     *         is not recorded. @AIGeneratedComment.
+     */
     @Override
     public String getCountryName()
     {
@@ -827,6 +847,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Provides the creation date of the user's account as a string. This method is useful
+     * for record-keeping and tracking the age of the account.
+     *
+     * @return The account creation date as a string, or an empty string if the creation
+     *         date is not set. @AIGeneratedComment.
+     */
     @Override
     public String getCreateDateString()
     {
@@ -1362,6 +1389,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Retrieves the date of birth of the user as a formatted string. This method may be
+     * used when the date needs to be displayed or processed in a specific string format.
+     *
+     * @return The date of birth as a formatted string, or null if the date of birth is
+     *         not set. @AIGeneratedComment.
+     */
     @Override
     public String getDateOfBirthString()
     {
@@ -1441,6 +1475,12 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Checks if the current date is the birthday of the user associated with this object.
+     * This method can be used to trigger birthday specific promotions or messages.
+     *
+     * @return true if today is the user's birthday; false otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean getIsBirthDay()
     {
@@ -1604,6 +1644,14 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Retrieves the identifier of the parent member subscriber associated with this
+     * object. This identifier is used to link members in a hierarchy or subscription
+     * model.
+     *
+     * @return The parent member subscriber identifier, or null if not
+     *         applicable. @AIGeneratedComment.
+     */
     @Override
     public String getParentMbrSubscriberId()
     {
@@ -1611,6 +1659,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Retrieves the parent user ID associated with the current user. This method returns
+     * the ID of the parent user if such a relationship has been established.
+     *
+     * @return The parent user's ID as a string, or null if no parent user is
+     *         set. @AIGeneratedComment.
+     */
     @Override
     public String getParentUserID()
     {
@@ -1702,6 +1757,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Gets the name of the user's home region. This method is often used for demographic
+     * analysis or regional customization of services.
+     *
+     * @return The name of the user's home region, or an empty string if the region name
+     *         is not available. @AIGeneratedComment.
+     */
     @Override
     public String getRegionName()
     {
@@ -1793,6 +1855,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Retrieves the name of the country to which items are shipped for the user. This
+     * information is important for international commerce and shipping calculations.
+     *
+     * @return The name of the shipping country, or an empty string if the country is not
+     *         specified. @AIGeneratedComment.
+     */
     @Override
     public String getShippingCountryName()
     {
@@ -1800,6 +1869,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Obtains the name of the shipping region for the user. This information is crucial
+     * for determining shipping logistics and costs associated with the user's location.
+     *
+     * @return The name of the shipping region, or an empty string if the region is not
+     *         defined. @AIGeneratedComment.
+     */
     @Override
     public String getShippingRegionName()
     {
@@ -1856,6 +1932,18 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
 
 
     /**
+     * Returns the tax exemption code of this subscriber detail.
+     *
+     * @return the tax exemption code of this subscriber detail
+     */
+    @Override
+    public String getTaxExemptionCode()
+    {
+        return model.getTaxExemptionCode();
+    }
+
+
+    /**
      * Returns the tax type of this subscriber detail.
      *
      * @return the tax type of this subscriber detail
@@ -1879,6 +1967,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Determines the type of user account. This method is essential for distinguishing
+     * between different levels of access or services provided to the user.
+     *
+     * @return The type of user account, typically a string representing the category or
+     *         level of service. @AIGeneratedComment.
+     */
     @Override
     public String getUserAccountType()
     {
@@ -1898,6 +1993,14 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Fetches the category name of the user. This method accesses the user's profile data
+     * to obtain the category name to which the user belongs.
+     *
+     * @return A string representing the user's category name.
+     * @throws SystemException if a system-level error occurs while retrieving the
+     *             category information. @AIGeneratedComment.
+     */
     @Override
     public String getUserCategoryName() throws com.liferay.portal.kernel.exception.SystemException
     {
@@ -1917,6 +2020,14 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Retrieves the gender name of the user. This method fetches the gender information
+     * from the user's profile and translates it into a human-readable format.
+     *
+     * @return A string representing the user's gender name.
+     * @throws SystemException if a system-level error occurs while retrieving the gender
+     *             information. @AIGeneratedComment.
+     */
     @Override
     public String getUserGenderName() throws com.liferay.portal.kernel.exception.SystemException
     {
@@ -1972,6 +2083,14 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Determines if the current subscriber is an affiliate subscriber. This method checks
+     * specific attributes or states within the system to ascertain affiliate status.
+     *
+     * @return true if the subscriber is an affiliate, false otherwise.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
+     */
     @Override
     public boolean isAffiliateSubscriber()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -2049,6 +2168,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Assigns the affiliate name to the current subscriber. This method updates the
+     * subscriber's record with the provided affiliate name.
+     *
+     * @param affiliateName The name of the affiliate to be set for this
+     *            subscriber. @AIGeneratedComment.
+     */
     @Override
     public void setAffiliateName(String affiliateName)
     {
@@ -2933,6 +3059,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Sets the parent user ID for the current user. This method updates the user's record
+     * with the ID of the parent user, establishing a hierarchical relationship.
+     *
+     * @param parentUserID The string representing the parent user's
+     *            ID. @AIGeneratedComment.
+     */
     @Override
     public void setParentUserID(String parentUserID)
     {
@@ -3157,6 +3290,18 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
 
 
     /**
+     * Sets the tax exemption code of this subscriber detail.
+     *
+     * @param taxExemptionCode the tax exemption code of this subscriber detail
+     */
+    @Override
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        model.setTaxExemptionCode(taxExemptionCode);
+    }
+
+
+    /**
      * Sets the tax type of this subscriber detail.
      *
      * @param taxType the tax type of this subscriber detail
@@ -3252,6 +3397,13 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     }
 
 
+    /**
+     * Returns a string representation of the object which includes all the relevant
+     * fields of the class. This method is typically used for logging and debugging
+     * purposes, providing a comprehensive overview of the object's data.
+     *
+     * @return A string representation of the object. @AIGeneratedComment.
+     */
     @Override
     public String toString()
     {

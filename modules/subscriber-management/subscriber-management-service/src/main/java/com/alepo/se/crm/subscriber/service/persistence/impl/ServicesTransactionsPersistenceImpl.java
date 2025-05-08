@@ -7343,6 +7343,9 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         dbColumnNames.put("setupFeeWaiverAmount", "SetupFeeWaiverAmount");
         dbColumnNames.put("item", "Item");
         dbColumnNames.put("billingActionCode", "billingActionPerformed");
+        dbColumnNames.put("taxExemptionCode", "TaxExemptionCode");
+        dbColumnNames.put("taxSitusRule", "TaxSitusRule");
+        dbColumnNames.put("regulatoryCode", "RegulatoryCode");
         setDBColumnNames(dbColumnNames);
         setModelClass(ServicesTransactions.class);
         setModelImplClass(ServicesTransactionsImpl.class);
@@ -8097,7 +8100,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             "serviceCycleCount", "alertsCount", "serviceOptionIndex", "inputData12", "inputData13", "inputData14", "inputData15", "inputData16",
             "inputData17", "inputData18", "inputData19", "inputData20", "inputData21", "inputData22", "inputData23", "inputData24", "inputData25",
             "inputData26", "inputData27", "inputData28", "inputData29", "inputData30", "planIndex", "serviceTokens", "ratingTokens", "priorityTokens",
-            "suspendDate", "deposit", "depositWaiverAmount", "setupFeeWaiverAmount", "item", "billingActionCode"});
+            "suspendDate", "deposit", "depositWaiverAmount", "setupFeeWaiverAmount", "item", "billingActionCode", "taxExemptionCode", "taxSitusRule",
+            "regulatoryCode"});
 
 
     @Override
