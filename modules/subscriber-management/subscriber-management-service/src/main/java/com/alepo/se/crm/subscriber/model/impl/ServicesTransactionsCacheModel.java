@@ -64,7 +64,7 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(121);
+        StringBundler sb = new StringBundler(127);
         sb.append("{serviceTransactionIndex=");
         sb.append(serviceTransactionIndex);
         sb.append(", serviceIndex=");
@@ -185,6 +185,12 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
         sb.append(SubscriptionIndex);
         sb.append(", ProrateCoefficient=");
         sb.append(ProrateCoefficient);
+        sb.append(", taxExemptionCode=");
+        sb.append(taxExemptionCode);
+        sb.append(", taxSitusRule=");
+        sb.append(taxSitusRule);
+        sb.append(", regulatoryCode=");
+        sb.append(regulatoryCode);
         sb.append("}");
         return sb.toString();
     }
@@ -555,6 +561,30 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
         }
         servicesTransactionsImpl.setSubscriptionIndex(SubscriptionIndex);
         servicesTransactionsImpl.setProrateCoefficient(ProrateCoefficient);
+        if (taxExemptionCode == null)
+        {
+            servicesTransactionsImpl.setTaxExemptionCode("");
+        }
+        else
+        {
+            servicesTransactionsImpl.setTaxExemptionCode(taxExemptionCode);
+        }
+        if (taxSitusRule == null)
+        {
+            servicesTransactionsImpl.setTaxSitusRule("");
+        }
+        else
+        {
+            servicesTransactionsImpl.setTaxSitusRule(taxSitusRule);
+        }
+        if (regulatoryCode == null)
+        {
+            servicesTransactionsImpl.setRegulatoryCode("");
+        }
+        else
+        {
+            servicesTransactionsImpl.setRegulatoryCode(regulatoryCode);
+        }
         servicesTransactionsImpl.resetOriginalValues();
         return servicesTransactionsImpl;
     }
@@ -623,6 +653,9 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
         LastModify = objectInput.readLong();
         SubscriptionIndex = objectInput.readInt();
         ProrateCoefficient = objectInput.readFloat();
+        taxExemptionCode = objectInput.readUTF();
+        taxSitusRule = objectInput.readUTF();
+        regulatoryCode = objectInput.readUTF();
     }
 
 
@@ -948,6 +981,30 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
         objectOutput.writeLong(LastModify);
         objectOutput.writeInt(SubscriptionIndex);
         objectOutput.writeFloat(ProrateCoefficient);
+        if (taxExemptionCode == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(taxExemptionCode);
+        }
+        if (taxSitusRule == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(taxSitusRule);
+        }
+        if (regulatoryCode == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(regulatoryCode);
+        }
     }
 
     public long serviceTransactionIndex;
@@ -1010,4 +1067,7 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
     public long LastModify;
     public int SubscriptionIndex;
     public float ProrateCoefficient;
+    public String taxExemptionCode;
+    public String taxSitusRule;
+    public String regulatoryCode;
 }

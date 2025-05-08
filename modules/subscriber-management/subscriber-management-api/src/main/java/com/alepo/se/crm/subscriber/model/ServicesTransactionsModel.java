@@ -1062,4 +1062,55 @@ public interface ServicesTransactionsModel extends BaseModel<ServicesTransaction
      * @param ProrateCoefficient the prorate coefficient of this services transactions
      */
     public void setProrateCoefficient(float ProrateCoefficient);
+
+
+    /**
+     * Returns the tax exemption code of this services transactions.
+     *
+     * @return the tax exemption code of this services transactions
+     */
+    @AutoEscape
+    public String getTaxExemptionCode();
+
+
+    /**
+     * Sets the tax exemption code of this services transactions.
+     *
+     * @param taxExemptionCode the tax exemption code of this services transactions
+     */
+    public void setTaxExemptionCode(String taxExemptionCode);
+
+
+    /**
+     * Returns the tax situs rule of this services transactions.
+     *
+     * @return the tax situs rule of this services transactions
+     */
+    @AutoEscape
+    public String getTaxSitusRule();
+
+
+    /**
+     * Sets the tax situs rule of this services transactions.
+     *
+     * @param taxSitusRule the tax situs rule of this services transactions
+     */
+    public void setTaxSitusRule(String taxSitusRule);
+
+
+    /**
+     * Returns the regulatory code of this services transactions.
+     *
+     * @return the regulatory code of this services transactions
+     */
+    @AutoEscape
+    public String getRegulatoryCode();
+
+
+    /**
+     * Sets the regulatory code of this services transactions.
+     *
+     * @param regulatoryCode the regulatory code of this services transactions
+     */
+    public void setRegulatoryCode(String regulatoryCode);
 }

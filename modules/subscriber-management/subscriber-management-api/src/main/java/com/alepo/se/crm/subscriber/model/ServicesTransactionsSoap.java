@@ -93,6 +93,9 @@ public class ServicesTransactionsSoap implements Serializable
         soapModel.setLastModify(model.getLastModify());
         soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
         soapModel.setProrateCoefficient(model.getProrateCoefficient());
+        soapModel.setTaxExemptionCode(model.getTaxExemptionCode());
+        soapModel.setTaxSitusRule(model.getTaxSitusRule());
+        soapModel.setRegulatoryCode(model.getRegulatoryCode());
         return soapModel;
     }
 
@@ -874,6 +877,42 @@ public class ServicesTransactionsSoap implements Serializable
         _ProrateCoefficient = ProrateCoefficient;
     }
 
+
+    public String getTaxExemptionCode()
+    {
+        return _taxExemptionCode;
+    }
+
+
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        _taxExemptionCode = taxExemptionCode;
+    }
+
+
+    public String getTaxSitusRule()
+    {
+        return _taxSitusRule;
+    }
+
+
+    public void setTaxSitusRule(String taxSitusRule)
+    {
+        _taxSitusRule = taxSitusRule;
+    }
+
+
+    public String getRegulatoryCode()
+    {
+        return _regulatoryCode;
+    }
+
+
+    public void setRegulatoryCode(String regulatoryCode)
+    {
+        _regulatoryCode = regulatoryCode;
+    }
+
     private long _serviceTransactionIndex;
     private int _serviceIndex;
     private long _userIndex;
@@ -934,4 +973,7 @@ public class ServicesTransactionsSoap implements Serializable
     private Date _LastModify;
     private int _SubscriptionIndex;
     private float _ProrateCoefficient;
+    private String _taxExemptionCode;
+    private String _taxSitusRule;
+    private String _regulatoryCode;
 }
