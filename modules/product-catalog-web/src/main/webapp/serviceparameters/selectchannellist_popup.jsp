@@ -95,6 +95,27 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
             return "0.00";
         }
     }
+    function closeCurrentPopupOnly() {
+        try {
+            var currentDialog = Liferay.Util.getWindow();
+            if (currentDialog && typeof currentDialog.hide === 'function') {
+                currentDialog.hide();
+            } else {
+                try {
+                    jQuery(window.document).find('.modal').modal('hide');
+                } catch (err) {
+                    console.warn("Could not close modal with jQuery:", err);
+                }
+            }
+            if (event) {
+                event.preventDefault && event.preventDefault();
+                event.stopPropagation && event.stopPropagation();
+            }
+            return false;
+        } catch (e) {
+            console.error("Error in closeCurrentPopupOnly:", e);
+        }
+    }
 
 	
 function createFeesHTML(amt, identifier) {
@@ -1212,7 +1233,7 @@ input[type="number"]{
         </div>
         <div id="selectChannelsActions" class="actions">
             <alepo-core:button id="add-select-channel" class="add-button  float-right" languageKey="ADD" iconClass="fa-solid fa-plus btn-icon"  onclick="setMultipleChannels();"/>
-            <alepo-core:button id="close-channel" class="cancel-button  float-right" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick='closePopup("listsPopup");'/>
+            <alepo-core:button id="close-channel" class="cancel-button  float-right" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="closeCurrentPopupOnly();"/>
         </div>
 	</div>
 </div>
