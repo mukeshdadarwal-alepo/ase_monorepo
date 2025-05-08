@@ -145,7 +145,7 @@ function overrideReset(datatableName, formId){
                         </a>
                      </div>
                   </div>
-                  <div class="row px-4" id="showAdvancedSearch" style="display: none;">
+                  <div class="row px-4 mb-3" id="showAdvancedSearch" style="display: none;">
                      <div class="col-md-4">
                         <label><liferay-ui:message key="RAISEDFOR" /></label>
                         <br>
