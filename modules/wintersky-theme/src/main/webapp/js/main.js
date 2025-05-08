@@ -216,10 +216,11 @@ document.addEventListener('DOMContentLoaded', function() {
         showButtonPanel: true,
         //buttonImage: "/o/alepo-theme/images/ase/calendar.png",
         dateFormat: calendarDateFormat,
-        changeMonth : true,
-        changeYear : true,
+        changeMonth: true,
+        changeYear: true,
         buttonImageOnly: false,
         yearRange: "1900:2100",
+        closeText: "Clear", // Text for the "Close" button - we'll use it as "Clear"
         onSelect: function(selectedDate) {
             if (selectedDate != "") {
                 const $this = jQuery(this);
@@ -244,22 +245,55 @@ document.addEventListener('DOMContentLoaded', function() {
             const $this = jQuery(this);
             const $row = $this.closest(".row");
 
+            // Check if "Clear" button was clicked
+            if (jQuery(this).datepicker('widget').find('.ui-datepicker-close').is(':focus')) {
+                $this.val(''); // Clear the input field
+                $this.attr('value', '');
+                $this.trigger('change'); // Trigger change event
+            }
+
             // Ensure datepicker closes and input loses focus
             setTimeout(() => {
-                $this.datepicker('hide');      // Force close the datepicker
-                $this.blur();                  // Remove focus from input
-                $row.click();                  // Click on the row
-                jQuery('body').click();        // Click outside to ensure closure
+                $this.datepicker('hide');    // Force close the datepicker
+                $this.blur();                // Remove focus from input
+                $row.click();                // Click on the row
+                jQuery('body').click();      // Click outside to ensure closure
             }, 10);
+        },
+
+        // Enable "Today" button functionality
+        beforeShow: function(input, inst) {
+            // Add custom class to today button for styling if needed
+            setTimeout(function() {
+                jQuery('.ui-datepicker-current').addClass('ui-priority-secondary');
+
+                // Style the Clear button
+                jQuery('.ui-datepicker-close')
+                    .text('Clear')
+                    .addClass('ui-priority-secondary')
+                    .css('float', 'right');
+            }, 1);
         }
     });
     //Following Is The Code For Go to Today Date
-    var old_goToToday = $.datepicker._gotoToday
     $.datepicker._gotoToday = function(id) {
-        old_goToToday.call(this,id)
-        this._selectDate(id)
-        jQuery(jQuery(".dateTime").closest(".row")).focus();
-    }
+        var target = $(id);
+        var inst = this._getInst(target[0]);
+        if (this._get(inst, 'gotoCurrent') && inst.currentDay) {
+            inst.selectedDay = inst.currentDay;
+            inst.drawMonth = inst.selectedMonth = inst.currentMonth;
+            inst.drawYear = inst.selectedYear = inst.currentYear;
+        } else {
+            var date = new Date();
+            inst.selectedDay = date.getDate();
+            inst.drawMonth = inst.selectedMonth = date.getMonth();
+            inst.drawYear = inst.selectedYear = date.getFullYear();
+            this._setDateDatepicker(target, date);
+            this._selectDate(id, this._getDateDatepicker(target));
+        }
+        this._notifyChange(inst);
+        this._adjustDate(target);
+    };
 
     var formid = "#" + jQuery('form').attr('id');
 
