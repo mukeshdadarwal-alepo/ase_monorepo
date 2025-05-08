@@ -33,6 +33,8 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
 
     private static Log logger = LogFactoryUtil.getLog(WebhookExecutorListener.class);
     @Reference
+    private EventMessageProducer eventMessageProducer;
+    @Reference
     private DelegateHandlerService _delegateHandlerService;
 
 
@@ -85,7 +87,10 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             if (className.equalsIgnoreCase(Subscriber.class.getName()))
             {
                 Map<String, Result> detailedCompareResult = (Map<String, Result>) ctx.getValue("detailedCompareResult");
-                modelData.putAll(detailedCompareResult);
+                if (detailedCompareResult != null)
+                {
+                    modelData.putAll(detailedCompareResult);
+                }
             }
             if (ctx.containsKey(ServicesTransactions.class.getName()))
             {
@@ -105,15 +110,6 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
         }
     }
 
-    // @Reference
-    private EventMessageProducer eventMessageProducer;
-
-
-    protected EventMessageProducer getEventMessageProducer()
-    {
-        return new EventMessageProducer();
-    }
-
 
     protected boolean publishEvent(String eventType, String modelName, Map<String, Object> modelData, long companyId)
     {
@@ -126,7 +122,7 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             eventMessage.setModelData(modelData);
             eventMessage.setCompanyId(companyId);
             // Publish to message broker
-            boolean published = getEventMessageProducer().publishMessage(eventMessage);
+            boolean published = eventMessageProducer.publishMessage(eventMessage);
             if (!published)
             {
                 logger.info("Failed to publish " + eventType + " event for model: " + modelName);
