@@ -514,7 +514,10 @@ create table servicestransactions (
 	billingActionPerformed INTEGER,
 	LastModify DATE null,
 	SubscriptionIndex INTEGER,
-	ProrateCoefficient DOUBLE
+	ProrateCoefficient DOUBLE,
+	TaxExemptionCode VARCHAR(75) null,
+	TaxSitusRule VARCHAR(75) null,
+	RegulatoryCode VARCHAR(75) null
 );
 
 create table servicestransupdatehistory (
