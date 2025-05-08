@@ -526,7 +526,7 @@ UPDATE sqlquery SET SQLQUERY = 'SELECT CONCAT(u.userId,"|") as subscriberID, CON
 
 UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM INVENTORYTYPE IT,INVENTORYREPOSITORY IR LEFT JOIN USERS U ON IR.companyId = U.companyId AND IR.USERINDEX = U.USERINDEX WHERE IR.companyId = IT.companyId AND IR.INVENTORYTYPEINDEX = IT.INVENTORYTYPEINDEX AND IR.AVAILABLECAPACITY > 0 AND IR.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY IR.INVENTORYITEM [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETINVENTORYLISTFORSUBSCRIBER';
 
-UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from payments JOIN systemConfigurations ON systemConfigurations.configgroup = "paymentmethods" and systemConfigurations.configKey = payments.paymentmethod WHERE payments.companyId = ${CompanyId} AND 1=1 [WHERE_CLAUSE] order by payments.createDate desc' WHERE QUERYID = 'GETPAYMENTSLIST';
+UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from payments JOIN systemConfigurations ON systemConfigurations.configgroup = "paymentmethods" and systemConfigurations.configKey = payments.paymentmethod and systemConfigurations.companyId = payments.companyId WHERE payments.companyId = ${CompanyId} AND 1=1 [WHERE_CLAUSE] order by payments.createDate desc' WHERE QUERYID = 'GETPAYMENTSLIST';
 
 UPDATE sqlquery SET SQLQUERY = 'SELECT count(*) FROM portletfieldstable p left join portletfieldspermission pf on p.companyId = pf.companyId AND p.ID = pf.PORTLETFIELDID where p.CONTROLLNAME = "Subscriber_SetupFeeWaiverAmount" and p.CONTROLLKEY = "SETUPFEE_WAIVER_AMOUNT" and pf.ROLENAME = "[ROLE_NAME]" AND p.companyId = ${CompanyId}' WHERE QUERYID = 'SETUPFEEWAIVERALLOWEDFORCURRENTROLE.LIST';
 
