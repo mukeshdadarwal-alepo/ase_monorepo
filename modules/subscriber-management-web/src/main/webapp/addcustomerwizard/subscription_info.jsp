@@ -128,7 +128,43 @@ $("input[name=searchCouponCodes]").show();
 							 	</c:forEach>
 							</alepo-core:select>
 				</alepo-core:div>
-
+				
+				<alepo-core:div class="row">
+						<label><alepo-core:message key="DISCOUNT_POLICY_INDEX" /></label>
+				</alepo-core:div>
+				<alepo-core:div class="row pb-2">
+					<alepo-core:select name="discountPolicyIndex" multiple="multiple" id="selMulti" class="">
+						<c:forEach items="${discountPoliciesList}" var="discountPolicy">
+							<c:if test="${discountPolicy.type != '3'}">
+								<c:set var="showPolicy" value="false" />
+								<c:choose>
+									<c:when test="${empty discountPolicy.startDate and empty discountPolicy.endDate}">
+										<c:set var="showPolicy" value="true" />
+									</c:when>
+									<c:when test="${not empty discountPolicy.startDate and empty discountPolicy.endDate}">
+										<c:if test="${currentDate.after(discountPolicy.startDate)}">
+										<c:set var="showPolicy" value="true" />
+										</c:if>
+									</c:when>
+									<c:when test="${empty discountPolicy.startDate and not empty discountPolicy.endDate}">
+										<c:if test="${currentDate.before(discountPolicy.endDate)}">
+											<c:set var="showPolicy" value="true" />
+										</c:if>
+									</c:when>
+									<c:otherwise>
+										<c:if test="${currentDate.after(discountPolicy.startDate) and currentDate.before(discountPolicy.endDate)}">
+											<c:set var="showPolicy" value="true" />
+										</c:if>
+									</c:otherwise>
+								</c:choose>
+								<c:if test="${showPolicy}">
+									<option value="${discountPolicy.discountPolicyIndex}">${discountPolicy.discountPolicyName}</option>
+								</c:if>
+							</c:if>
+						</c:forEach>
+					</alepo-core:select>
+				</alepo-core:div>
+				
 				<alepo-core:div class="row" dependson="isMBR">
 					<label for="isMBR"><alepo-core:message key="Account Type" /></label>
 				</alepo-core:div>
@@ -141,26 +177,25 @@ $("input[name=searchCouponCodes]").show();
 				</alepo-core:div>
 
 				<div id="mbrUserContainer">
-                <div id="parentBlock">
-				<alepo-core:div class="row">
-                    <label><alepo-core:message key="Select Parent" /></label>
-                </alepo-core:div>
-                <alepo-core:div class="row pb-2">
-                    <div class="search-input-container" id="search-container">
-                        <input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
-                        <input type="text" name="mbrUserName" id="mbrUserName" readonly="readonly" class="form-control required" value="">
-                        <portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-                            <portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
-                            <portlet:param name="CMD" value="parent_popup" />
-                        </portlet:renderURL>
-                        <button type="button" name="search" class="search-icon-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();">
-                            <i class="fa-solid fa-magnifying-glass gray-icon"></i>
-                        </button>
-                    </div>
-                    </div>
-                </alepo-core:div>
+	                <div id="parentBlock">
+						<alepo-core:div class="row">
+		                    <label><alepo-core:message key="Select Parent" /></label>
+		                </alepo-core:div>
+		                <alepo-core:div class="row pb-2">
+		                    <div class="search-input-container" id="search-container">
+		                        <input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
+		                        <input type="text" name="mbrUserName" id="mbrUserName" readonly="readonly" class="form-control required" value="">
+		                        <portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+		                            <portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
+		                            <portlet:param name="CMD" value="parent_popup" />
+		                        </portlet:renderURL>
+		                        <button type="button" name="search" class="search-icon-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();">
+		                            <i class="fa-solid fa-magnifying-glass gray-icon"></i>
+		                        </button>
+		                    </div>
+						</alepo-core:div>
+	                </div>
                 </div>
-
 			</alepo-core:div>
 
 			<alepo-core:div class="col-md-6">

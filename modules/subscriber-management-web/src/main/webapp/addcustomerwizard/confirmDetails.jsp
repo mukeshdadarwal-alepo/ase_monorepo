@@ -135,6 +135,14 @@ $(document).ready(function() {
                                         <span class="referredByUser"></span>
                                     </alepo-core:div>
                                 </alepo-core:div>
+                                <alepo-core:div class="row pb-2 mb-3">
+									<alepo-core:div class="col-md-2">
+										<label><liferay-ui:message key="DISCOUNT_POLICY_INDEX"/></label>
+									</alepo-core:div>
+                                    <alepo-core:div class="col-md-2">
+                                        <span class="discountPolicyIndex"></span>
+                                    </alepo-core:div>
+                                </alepo-core:div>
                             </div>
                         </alepo-core:div>
                     </alepo-core:div>
