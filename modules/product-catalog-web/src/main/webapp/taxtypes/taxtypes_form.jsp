@@ -1,4 +1,3 @@
-<%@page import="java.util.stream.Collectors"%>
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@ include file="../init.jsp" %>
 
@@ -21,10 +20,9 @@
 	request.setAttribute("extended", extended);
     Map<String, String> regionMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
     request.setAttribute("stateName", regionMap);
-    List<Region> regions = RegionServiceUtil.getRegions();
-    request.setAttribute("regions", regions.stream()
-    	    .filter(r -> (r.getCompanyId() == CompanyThreadLocal.getCompanyId()))
-    	    .collect(Collectors.toList()));
+    Country country=CountryLocalServiceUtil.getCountryByA2(CompanyThreadLocal.getCompanyId(), "US");
+    List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId());
+    request.setAttribute("regions", regions);
     Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");
     request.setAttribute("GLCodes", GLCodes);
 	request.setAttribute("fromInventorySales", request.getParameter("fromInventorySales"));
