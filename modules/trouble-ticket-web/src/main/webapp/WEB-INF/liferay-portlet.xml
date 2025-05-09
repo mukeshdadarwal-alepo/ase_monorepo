@@ -25,14 +25,6 @@
         <css-class-wrapper>troubleticketsummary aleposewrapper</css-class-wrapper>
     </portlet>
     <portlet>
-        <portlet-name>troubleticketutils</portlet-name>
-        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
-        <instanceable>false</instanceable>
-        <requires-namespaced-parameters>false</requires-namespaced-parameters>
-        <header-portal-css>/css/main.css</header-portal-css>
-        <css-class-wrapper>troubleticketutils aleposewrapper</css-class-wrapper>
-    </portlet>
-    <portlet>
         <portlet-name>troubleticketcategory</portlet-name>
         <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
         <instanceable>false</instanceable>
