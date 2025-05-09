@@ -121,4 +121,8 @@ UPDATE systemconfigurations SET CONFIGVALUE = '' WHERE CONFIGKEY = 'admin.time.f
 
 UPDATE systemconfigurations SET CONFIGVALUE = 'false' WHERE (CONFIGKEY = 'IsServiceOrderShowable') and (CONFIGGROUP = 'ExternalSystems') ;
 
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('users', 'subscriber', 'text', 1, 'schema', NULL, NULL, '0', '0');
+
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('userdetails', 'subscriberDetails', 'text', 1, 'schema', NULL, NULL, '0', '0');
+
 set FOREIGN_KEY_CHECKS = 1;
