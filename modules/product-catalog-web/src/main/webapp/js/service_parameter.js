@@ -332,12 +332,15 @@ function dataSourceColumnChange(){
 			if($('#externalProcessor').val().toLowerCase()=='Services'.toLowerCase()){
 				hideFewThing();
 			}else{
-				if($('#dataSourceColumn').val().indexOf('INPUTDATA')!=-1 || $('#dataSourceColumn').val().indexOf('ITEM')!=-1){
+				const dataSourceValue = $('#dataSourceColumn').val();
+				const keysToCheck = ['INPUTDATA', 'ITEM', 'TaxExemptionCode', 'TaxSitusRule', 'RegulatoryCode'];
+				if (keysToCheck.some(key => dataSourceValue.indexOf(key) !== -1)) {
 					showFewThing();
 					if($('#externalProcessor').val()=='inventorylist'){
 						$('#inventoryTypeIndexTR').css('display','');
 					}
-				}else{
+				}
+				else{
 					hideAndResetEveryThing();
 					//set it hidden
 					$('input[name=displayType][value=4]').attr('checked','checked');
