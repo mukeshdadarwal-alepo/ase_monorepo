@@ -10,7 +10,7 @@
 	Map<String, String> paramPreferredLanguage = ConfUtil.getInstance().getConfiguration("admin", "", "PreferredLanguage");
 	Map<String, String> userSubCategory = ConfUtil.getInstance().getConfiguration("admin","","UserSubCategory");
 	Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin","","UserGender");
-	Map<String, String> taxExemptionCodesMap = ConfUtil.getInstance().getConfiguration("admin","","TaxExemptionCodes");
+	Map<String, String> taxExemptionCodesMap = ConfUtil.getInstance().getConfiguration("admin","","TaxExemptionCodesForSubscriber");
 	String availableGlobalTags = ConfUtil.getInstance().getMapValuesAsCommaSeparatedString("admin", "", "SubscriberTags");
 	
 	String salutationName = ConfUtil.getInstance().getKeyValue("salutation", "salutationKeys", "Message.properties");
