@@ -3081,3 +3081,8 @@ JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookProcessor@|@{"ent
 [RetryWebhook]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@webhooklogId
 JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookDeadLetterProcessor@|@
+
+[getSchemaDetails]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@tableName
+JavaProcessor@|@com.alepo.se.crm.provisioning.processor.DatabaseSchemaProcessor@|@
+
