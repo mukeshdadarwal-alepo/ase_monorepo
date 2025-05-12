@@ -2176,6 +2176,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         dbColumnNames.put("gender", "Gender");
         dbColumnNames.put("invoicePreference", "InvoicePreference");
         dbColumnNames.put("userSubCategory", "UserSubCategory");
+        dbColumnNames.put("taxExemptionCode", "TaxExemptionCode");
         setDBColumnNames(dbColumnNames);
         setModelClass(SubscriberDetail.class);
         setModelImplClass(SubscriberDetailImpl.class);
@@ -2820,7 +2821,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
             "customInfo29", "customInfo30", "comments", "onExpireAction", "newUserBill", "mbrUserIndex", "isMbr", "affiliateIndex", "paymentMethod",
             "bankName", "bankAddress", "bankAccountName", "bankAccountNumber", "transferCurrencyType", "newPlanIndex", "language",
             "preferredCurrency", "userCategory", "userIdentificationNo", "mobile", "securityQuestion", "securityAnswer", "faxHome", "salutation",
-            "dateOfBirth", "gender", "invoicePreference", "userSubCategory"});
+            "dateOfBirth", "gender", "invoicePreference", "userSubCategory", "taxExemptionCode"});
 
 
     @Override

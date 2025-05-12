@@ -164,6 +164,8 @@ public class SubscriberDetailTable extends BaseTable<SubscriberDetailTable>
     public final Column<SubscriberDetailTable, String> tags = createColumn("tags", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailTable, String> userSubCategory = createColumn("UserSubCategory", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailTable, String> taxExemptionCode = createColumn("TaxExemptionCode", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
 
 
     private SubscriberDetailTable()
