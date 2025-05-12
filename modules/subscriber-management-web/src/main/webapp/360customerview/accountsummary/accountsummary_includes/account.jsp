@@ -46,7 +46,7 @@
 
 	double lastBillTotal = BillsLocalServiceUtil.getLastBill(subscriberObj.getSubscriberIndex()).getTotal();
 
-	Map<String, String> taxExemptionCodesMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TaxExemptionCodes");		
+	Map<String, String> taxExemptionCodesMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TaxExemptionCodesForSubscriber");		
 	String CurrencyName = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencyName");
 	String preferredCurrencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PreferredCurrency", subscriberDetail.getPreferredCurrency());
 	double exchangeRate=1f;

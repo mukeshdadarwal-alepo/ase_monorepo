@@ -10,7 +10,7 @@
     
     SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(recId));
 
-    Map<String, String> taxExemptionCodesMap = ConfUtil.getInstance().getConfiguration("admin","","TaxExemptionCodes");
+    Map<String, String> taxExemptionCodesMap = ConfUtil.getInstance().getConfiguration("admin","","TaxExemptionCodesForSubscriber");
 %>
 <script type="text/javascript">
 	jQuery(document).ready(function() {
