@@ -1522,27 +1522,45 @@ $.validator.addMethod( "ipAddress", function( value, element ) {
 	return this.optional( element ) || /^(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$/i.test( value );
 }, "Please enter a valid IP v4 address." );
 
-$.validator.addMethod("notPastDate", function(value, element) {	
-	 if(value!=""){
-		 var date = $.datepicker.parseDate('d-M-yy', value.split(" ")[0]);	
-		 var timestamp = (value.split(" ")[1]).split(":");	
-		 var hour = timestamp[0];
-		 var min = timestamp[1];
-		 var sec = timestamp[2];
-		 date.setHours(hour,min,sec,'00');	
-	 }
-	  return this.optional(element) || (new Date().getTime() - date.getTime()) < 0;
+$.validator.addMethod("notPastDate", function(value, element) {
+    if (value == "") {
+        return true; 
+    }
+    try {
+        var format = calendarDateFormat || "dd-M-yy"; 
+        var dateParts = value.split(" ");
+        var date = $.datepicker.parseDate(format, dateParts[0]);
+        if (dateParts.length > 1) {
+            var timestamp = dateParts[1].split(":");
+            var hour = parseInt(timestamp[0] || 0);
+            var min = parseInt(timestamp[1] || 0);
+            var sec = parseInt(timestamp[2] || 0);
+            date.setHours(hour, min, sec, 0);
+        } else {
+            date.setHours(23, 59, 59, 999);
+        }
+        return (new Date().getTime() - date.getTime()) < 0;
+    } catch (e) {
+        console.error('Date validation error:', e);
+        return false;
+    }
 }, "Date should not be in past");
 
-$.validator.addMethod("notFutureDate", function(value, element) {	
-	 if(value!=""){
-		 var date = $.datepicker.parseDate('d-M-yy', value);	
-		 var hour = 0;
-		 var min = 0;
-		 var sec = 0;
-		 date.setHours(0,min,sec,'00');	
-	 }
-	  return this.optional(element) || (new Date().getTime() - date.getTime()) > 0;
+$.validator.addMethod("notFutureDate", function(value, element) {
+    if (value == "") {
+        return true; 
+    }
+    try {
+        var format = calendarDateFormat || "dd-M-yy"; 
+        var date = $.datepicker.parseDate(format, value);
+
+        date.setHours(0, 0, 0, 0);
+
+        return (new Date().getTime() - date.getTime()) > 0;
+    } catch (e) {
+        console.error('Date validation error:', e);
+        return false;
+    }
 }, "Date should be in past");
 
 jQuery.validator.addMethod("regex", function(value, element, regexval) {
