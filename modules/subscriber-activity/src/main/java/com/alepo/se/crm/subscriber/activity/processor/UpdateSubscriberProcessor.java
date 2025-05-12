@@ -20,6 +20,7 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -124,6 +125,10 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
                 {
                     return response;
                 }
+            }
+            if (ctx.containsKey("taxExemptionCode"))
+            {
+                validateTaxExemptionCode(ctx.getStringValue("taxExemptionCode"));
             }
             if (!ctx.containsKey("ENTITY"))
             {
@@ -570,5 +575,15 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
             logger_.error("Error occurred: " + e.getMessage());
         }
         return null;
+    }
+
+
+    private void validateTaxExemptionCode(String taxExemptionCode)
+    {
+        Map<String, String> taxExemptionCodeMap = ConfUtil.getInstance().getConfiguration("admin", "", "TaxExemptionCodesForSubscriber");
+        if (!taxExemptionCodeMap.containsKey(taxExemptionCode))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, taxExemptionCode, "taxExemptionCode");
+        }
     }
 }
