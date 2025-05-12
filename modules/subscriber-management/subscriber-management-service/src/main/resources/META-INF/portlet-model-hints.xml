@@ -763,6 +763,7 @@
 		<field name="invoicePreference" type="long" />
 		<field name="tags" type="String" />
 		<field name="userSubCategory" type="String" />
+		<field name="taxExemptionCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberHierarchy">
 		<field name="companyId" type="long" />
