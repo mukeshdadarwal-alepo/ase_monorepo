@@ -253,7 +253,10 @@ function dobValidate()
 				<alepo-core:input type="text" name="dateOfBirth" readonly="readonly"  id="dateOfBirth"  class="dateTime notFutureDate" value="<%=hiddenDOB%>"></alepo-core:input> 
             </alepo-core:div>
             </alepo-core:div>
-
+            <alepo-core:div class="row"><label for="userIdentificationNo"><alepo-core:message key="NATIONALID_PASSPORT" dependson="userIdentificationNo"/></label></alepo-core:div>
+                <alepo-core:div id="test" class="row pb-2" dependson="userIdentificationNo">
+                    <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
+                </alepo-core:div>
             <alepo-core:div class="row"><label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label></alepo-core:div>
             <alepo-core:div class="row pb-2">
                 <span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>
@@ -292,6 +295,22 @@ function dobValidate()
             <alepo-core:div class="row pb-2" dependson="securityAnswer">
                 <alepo-core:input type="text" maxchars="150" id="securityAnswer" name="securityAnswer" value="${subscriberDetailOj.securityAnswer}"> </alepo-core:input>
             </alepo-core:div>
+            <alepo-core:div class="row"><label for="userCategory"><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory"/></label></alepo-core:div>
+            <alepo-core:div class="row pb-2" dependson="userCategory">
+                <alepo-core:select name="userCategory" onchange="populateSubType(this)">
+                    <c:forEach items="${userCategoryMap}" var="userCategoryEntry">
+                        <option systemKey="${userCategoryEntry.key}" value="${userCategoryEntry.key}" <c:out value="${subscriberDetailOj.userCategory==userCategoryEntry.key?'selected':''}"/>>${userCategoryEntry.value}</option>
+                    </c:forEach>
+                </alepo-core:select>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+                <label><alepo-core:message key="SUB_TYPE" dependson="userSubCategory"/></label>
+            </alepo-core:div>
+            <alepo-core:div class="row pb-2">
+                <alepo-core:select class="alepo-customtag-element" name="userSubCategory" id="userSubCategory">
+                    <option value=""><liferay-ui:message key="--None--"/></option>
+                </alepo-core:select>
+            </alepo-core:div>
             <alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
 			<alepo-core:div class="row pb-2" dependson="tags">
 				<div class="scrollContainer">
@@ -301,10 +320,6 @@ function dobValidate()
 				</div>
 				<input type="hidden" id="tags" name="tags" value="${subscriberDetailOj.tags}"/>
 			</alepo-core:div>
-			 <alepo-core:div class="row"><label for="userIdentificationNo"><alepo-core:message key="NATIONALID_PASSPORT" dependson="userIdentificationNo"/></label></alepo-core:div>
-                <alepo-core:div id="test" class="row pb-2" dependson="userIdentificationNo">
-                    <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
-                </alepo-core:div>
         </alepo-core:div>
 	</div>
 	<br/>
