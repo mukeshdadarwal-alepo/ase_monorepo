@@ -807,6 +807,7 @@ public class TaxTypesPersistenceImpl extends BasePersistenceImpl<TaxTypes> imple
         dbColumnNames.put("taxOneGlCode", "Tax1GLCode");
         dbColumnNames.put("taxTwoGlCode", "Tax2GLCode");
         dbColumnNames.put("taxThreeGlCode", "Tax3GLCode");
+        dbColumnNames.put("useExternalTaxService", "UseExternalTaxService");
         setDBColumnNames(dbColumnNames);
         setModelClass(TaxTypes.class);
         setModelImplClass(TaxTypesImpl.class);
@@ -1418,9 +1419,9 @@ public class TaxTypesPersistenceImpl extends BasePersistenceImpl<TaxTypes> imple
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No TaxTypes exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No TaxTypes exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(TaxTypesPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil
-            .fromArray(new String[]{"taxTypeIndex", "name", "state", "taxOneDesc", "taxOneRate", "taxOneApplyState", "taxTwoDesc", "taxTwoRate",
-                    "taxTwoApplyState", "taxThreeDesc", "taxThreeRate", "taxThreeApplyState", "taxOneGlCode", "taxTwoGlCode", "taxThreeGlCode"});
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"taxTypeIndex", "name", "state", "taxOneDesc", "taxOneRate",
+            "taxOneApplyState", "taxTwoDesc", "taxTwoRate", "taxTwoApplyState", "taxThreeDesc", "taxThreeRate", "taxThreeApplyState", "taxOneGlCode",
+            "taxTwoGlCode", "taxThreeGlCode", "useExternalTaxService"});
 
 
     @Override

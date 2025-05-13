@@ -560,7 +560,8 @@ create table taxtypes (
 	Tax1GLCode INTEGER,
 	Tax2GLCode INTEGER,
 	Tax3GLCode INTEGER,
-	inclusive BOOLEAN
+	inclusive BOOLEAN,
+	UseExternalTaxService BOOLEAN
 );
 
 create table taxtypesextended (

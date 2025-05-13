@@ -529,6 +529,7 @@
 		<field name="taxTwoGlCode" type="int" />
 		<field name="taxThreeGlCode" type="int" />
 		<field name="inclusive" type="boolean" />
+		<field name="useExternalTaxService" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.TaxTypesExtended">
 		<field name="companyId" type="long" />

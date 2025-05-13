@@ -637,6 +637,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Tax2GLCode" name="taxTwoGlCode" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Tax3GLCode" name="taxThreeGlCode" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="inclusive" type="com.liferay.portal.dao.orm.hibernate.BooleanType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="UseExternalTaxService" name="useExternalTaxService" type="com.liferay.portal.dao.orm.hibernate.BooleanType" />
 	</class>
 	<class name="com.alepo.se.crm.pc.model.impl.TaxTypesExtendedImpl" table="taxtypesextended">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="TAXTYPEEXTENDEDINDEX" name="taxTypeExtendedIndex" type="long">

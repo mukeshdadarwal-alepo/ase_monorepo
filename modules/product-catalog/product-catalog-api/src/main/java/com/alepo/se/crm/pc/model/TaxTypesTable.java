@@ -46,6 +46,8 @@ public class TaxTypesTable extends BaseTable<TaxTypesTable>
     public final Column<TaxTypesTable, Integer> taxTwoGlCode = createColumn("Tax2GLCode", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<TaxTypesTable, Integer> taxThreeGlCode = createColumn("Tax3GLCode", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<TaxTypesTable, Boolean> inclusive = createColumn("inclusive", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+    public final Column<TaxTypesTable, Boolean> useExternalTaxService = createColumn("UseExternalTaxService", Boolean.class, Types.BOOLEAN,
+            Column.FLAG_DEFAULT);
 
 
     private TaxTypesTable()
