@@ -46,6 +46,7 @@
 
 	double lastBillTotal = BillsLocalServiceUtil.getLastBill(subscriberObj.getSubscriberIndex()).getTotal();
 
+	Map<String, String> taxExemptionCodesMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TaxExemptionCodesForSubscriber");
 	String CurrencyName = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencyName");
 	String preferredCurrencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PreferredCurrency", subscriberDetail.getPreferredCurrency());
 	double exchangeRate=1f;
@@ -70,6 +71,7 @@
     request.setAttribute("outstandingBalanceBasedOnPreferredCurrency", subscriberObj.getUserPaymentBalance()*exchangeRate);
     request.setAttribute("maxdebitBalanceBasedOnPreferredCurrency", subscriberObj.getMaxDebt()*exchangeRate);
     request.setAttribute("lastBillTotalBasedOnPreferredCurrency", lastBillTotal*exchangeRate);
+	request.setAttribute("taxExemptionCodesMap", taxExemptionCodesMap);
 
     String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
     String subscriberAccountStatus = "";
@@ -624,6 +626,21 @@
 						</div>
 					</alepo-core:div>
 				</c:if>
+				<alepo-core:div id="taxExemptionCode">
+                    <div class="row nowrap pb-2 mb-1"  id="block1_taxExemptionCode">
+                        <div class="col-lg-6 col-md-6 col-xs-6 ">
+                            <label class="pull-text-right"><liferay-ui:message key="TAX_EXEMPTION_CODE" /></label>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-xs-6  <portlet:namespace/>taxExemptionCode" >
+							${taxExemptionCodesMap[cusPojo.subscriberDetail.taxExemptionCode]}
+                            <alepo-core:span>
+                                <a href="javascript: void(0);" onclick="modalPopup('<liferay-ui:message key="TAX_EXEMPTION_CODE"/>', '${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/updateTaxExemptionCode.jsp', 390, 275);">
+                                    <i id="block1-taxExemptionCode-edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
+                                </a>
+                            </alepo-core:span>
+                        </div>
+                    </div>
+                </alepo-core:div>
 
                 <div class="h-line"></div>
                 <alepo-core:div  dependson="startDate" id="startDate">
