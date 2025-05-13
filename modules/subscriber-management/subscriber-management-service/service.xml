@@ -349,7 +349,10 @@
 		<column name="billingActionCode" type="int" db-name="billingActionPerformed" />
 		<column name="LastModify" type="Date" db-name="LastModify" />
 		<column name="SubscriptionIndex" type="int" db-name="SubscriptionIndex" />
-		<column name="ProrateCoefficient" type="float" db-name="ProrateCoefficient" />		
+		<column name="ProrateCoefficient" type="float" db-name="ProrateCoefficient" />
+		<column name="taxExemptionCode" type="String" db-name="TaxExemptionCode" />
+		<column name="taxSitusRule" type="String" db-name="TaxSitusRule" />
+		<column name="regulatoryCode" type="String" db-name="RegulatoryCode" />	
 		<!-- end of service Identifers -->
 		<finder return-type="ServicesTransactions" name="FixedDateServiceTransaction">
 			<finder-column name="userIndex" />

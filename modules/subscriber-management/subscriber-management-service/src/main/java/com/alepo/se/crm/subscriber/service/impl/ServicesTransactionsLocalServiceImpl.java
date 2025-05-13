@@ -1296,7 +1296,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         String[] values = storeValueIn.split("\\.");
         String tableName = values[0];
         String columnName = values[1];
-        if (columnName != null && columnName.toUpperCase().startsWith("INPUTDATA"))
+        Set<String> columnNames = new HashSet<>(Arrays.asList("TAXEXEMPTIONCODE", "TAXSITUSRULE", "REGULATORYCODE"));
+        if (columnName != null && (columnName.toUpperCase().startsWith("INPUTDATA") || columnNames.contains(columnName.toUpperCase())))
         {
             logger.info("service parameter value :" + inputData + " mapped with : " + storeValueIn);
             storeParameterValue(inputData, columnName, tableName, servicesTransaction);
