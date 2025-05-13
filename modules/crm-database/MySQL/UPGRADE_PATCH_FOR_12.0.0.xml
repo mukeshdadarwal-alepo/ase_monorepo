@@ -3594,4 +3594,22 @@
     <changeSet author='shubham.mahajan' id='12May2025_17:00:00_tag'>
         <tagDatabase tag='12.3.4_12May2025_17:00:00' />
     </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_17:15:00'>
+        <comment>SER-13185 : Increasing size of SERVICETRANSACTIONCOLUMN from VARCHAR(15) to VARCHAR(75)</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE serviceparameters CHANGE COLUMN SERVICETRANSACTIONCOLUMN SERVICETRANSACTIONCOLUMN VARCHAR(75) NULL DEFAULT NULL COMMENT 'This column is being used to map a service parameter value with ServiceTransactions.InputData (1-30) columns. ' ;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE serviceparameters CHANGE COLUMN SERVICETRANSACTIONCOLUMN SERVICETRANSACTIONCOLUMN VARCHAR(15) NULL DEFAULT NULL COMMENT 'This column is being used to map a service parameter value with ServiceTransactions.InputData (1-30) columns. ' ;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_17:15:00_tag'>
+        <tagDatabase tag='12.3.4_12May2025_17:15:00' />
+    </changeSet>
 </databaseChangeLog>
