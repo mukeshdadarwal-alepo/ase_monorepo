@@ -123,6 +123,15 @@
 			addNewTaxPolicy(0,0);	
 		}
 	});
+	$(document).ready(function() {
+		  $.validator.addMethod("notEqualToZero", function(value, element) {
+		    return value !== "0" && value !== "";
+		  }, "This field is required.");
+		  
+		  $("#discountPolicyIndex").rules("add", {
+		    notEqualToZero: true
+		  });
+		});
 	
 	function populateTaxPolicy(children,taxTypeIndex)
 	{
@@ -215,8 +224,9 @@
             </div>
             <alepo-core:div class="actions alepo-card-footer mx-2"><%if(recordId == 0L){ %>
                 <alepo-core:submit id="save-button" languageKey="Save" dependson="invSalesConfigSaveButton"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateUniqueLocation()"/>
-                <input name="reset-button" id="reset-button" type="reset" /><%}else{ %>
-                <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="invSalesConfigUpdateButton" iconClass="fa-solid fa-floppy-disk btn-outline-icon" onclick="return validateUniqueLocation()"/><%} %>
+                <alepo-core:button id="reset-button" type="reset" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon"/>
+                <%}else{ %>
+                <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="invSalesConfigUpdateButton" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateUniqueLocation()"/><%} %>
                 <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="goInventoryConfigListPage()" />
             </alepo-core:div>
         </div>
@@ -264,13 +274,16 @@ $(document).ready(function() {
     				"		</select>" +
     				"	</td>" +
     				"	<td>" +
+    				"		<label style='width: 35px; display:block; text-align:left;' /> </label>" + 
+    				"	</td>" +    				
+    				"	<td>" +
     				"		<label id='taxOneRate-" + children + "' style='width: 100px; display:block; text-align:left;' /> </label>" + 
     				"	</td>" +
     				"	<td>" +
-    				"		<label id='taxTwoRate-" + children + "'  style='width: 100px; display:block; text-align:left;' /> </label>" + 		
+    				"		<label id='taxTwoRate-" + children + "'  style='width: 100px; display:block; text-align:left;' class='pl-1'/> </label>" + 		
     				"	</td>" +
     				"	<td>" +
-    				"		<label id='taxThreeRate-" + children + "'  style='width: 100px;display:block; text-align:left;' /> </label>" + 
+    				"		<label id='taxThreeRate-" + children + "'  style='width: 100px;display:block; text-align:left;' class='pl-1'/> </label>" + 
     				"	</td>" +
     				"	<td >" +
     				"		<i id='buttonAddtaxPolicy-" + children + "' class='fa-solid fa-circle-plus' name='addNewRow' onclick='addNewTaxPolicy(0,0)'></i>" +
@@ -384,3 +397,8 @@ $(document).ready(function() {
     		return flag;
     	}
 </script>
+<style>
+.moon .table thead td, .moon .table thead th {
+    color: var(--nav-text-color) 
+}    
+</style>
