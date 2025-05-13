@@ -105,6 +105,9 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
         attributes.put("LastModify", getLastModify());
         attributes.put("SubscriptionIndex", getSubscriptionIndex());
         attributes.put("ProrateCoefficient", getProrateCoefficient());
+        attributes.put("taxExemptionCode", getTaxExemptionCode());
+        attributes.put("taxSitusRule", getTaxSitusRule());
+        attributes.put("regulatoryCode", getRegulatoryCode());
         return attributes;
     }
 
@@ -416,6 +419,21 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
         if (ProrateCoefficient != null)
         {
             setProrateCoefficient(ProrateCoefficient);
+        }
+        String taxExemptionCode = (String) attributes.get("taxExemptionCode");
+        if (taxExemptionCode != null)
+        {
+            setTaxExemptionCode(taxExemptionCode);
+        }
+        String taxSitusRule = (String) attributes.get("taxSitusRule");
+        if (taxSitusRule != null)
+        {
+            setTaxSitusRule(taxSitusRule);
+        }
+        String regulatoryCode = (String) attributes.get("regulatoryCode");
+        if (regulatoryCode != null)
+        {
+            setRegulatoryCode(regulatoryCode);
         }
     }
 
@@ -1105,6 +1123,18 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
 
 
     /**
+     * Returns the regulatory code of this services transactions.
+     *
+     * @return the regulatory code of this services transactions
+     */
+    @Override
+    public String getRegulatoryCode()
+    {
+        return model.getRegulatoryCode();
+    }
+
+
+    /**
      * Returns the renewal options of this services transactions.
      *
      * @return the renewal options of this services transactions
@@ -1288,6 +1318,30 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     public Date getSuspendDate()
     {
         return model.getSuspendDate();
+    }
+
+
+    /**
+     * Returns the tax exemption code of this services transactions.
+     *
+     * @return the tax exemption code of this services transactions
+     */
+    @Override
+    public String getTaxExemptionCode()
+    {
+        return model.getTaxExemptionCode();
+    }
+
+
+    /**
+     * Returns the tax situs rule of this services transactions.
+     *
+     * @return the tax situs rule of this services transactions
+     */
+    @Override
+    public String getTaxSitusRule()
+    {
+        return model.getTaxSitusRule();
     }
 
 
@@ -1920,6 +1974,18 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
 
 
     /**
+     * Sets the regulatory code of this services transactions.
+     *
+     * @param regulatoryCode the regulatory code of this services transactions
+     */
+    @Override
+    public void setRegulatoryCode(String regulatoryCode)
+    {
+        model.setRegulatoryCode(regulatoryCode);
+    }
+
+
+    /**
      * Sets the renewal options of this services transactions.
      *
      * @param renewalOptions the renewal options of this services transactions
@@ -2100,6 +2166,30 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     public void setSuspendDate(Date suspendDate)
     {
         model.setSuspendDate(suspendDate);
+    }
+
+
+    /**
+     * Sets the tax exemption code of this services transactions.
+     *
+     * @param taxExemptionCode the tax exemption code of this services transactions
+     */
+    @Override
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        model.setTaxExemptionCode(taxExemptionCode);
+    }
+
+
+    /**
+     * Sets the tax situs rule of this services transactions.
+     *
+     * @param taxSitusRule the tax situs rule of this services transactions
+     */
+    @Override
+    public void setTaxSitusRule(String taxSitusRule)
+    {
+        model.setTaxSitusRule(taxSitusRule);
     }
 
 

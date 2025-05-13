@@ -64,7 +64,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(205);
+        StringBundler sb = new StringBundler(207);
         sb.append("{companyId=");
         sb.append(companyId);
         sb.append(", userIndex=");
@@ -269,6 +269,8 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         sb.append(tags);
         sb.append(", userSubCategory=");
         sb.append(userSubCategory);
+        sb.append(", taxExemptionCode=");
+        sb.append(taxExemptionCode);
         sb.append("}");
         return sb.toString();
     }
@@ -968,6 +970,14 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             subscriberDetailImpl.setUserSubCategory(userSubCategory);
         }
+        if (taxExemptionCode == null)
+        {
+            subscriberDetailImpl.setTaxExemptionCode("");
+        }
+        else
+        {
+            subscriberDetailImpl.setTaxExemptionCode(taxExemptionCode);
+        }
         subscriberDetailImpl.resetOriginalValues();
         return subscriberDetailImpl;
     }
@@ -1078,6 +1088,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         invoicePreference = objectInput.readLong();
         tags = objectInput.readUTF();
         userSubCategory = objectInput.readUTF();
+        taxExemptionCode = objectInput.readUTF();
     }
 
 
@@ -1704,6 +1715,14 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             objectOutput.writeUTF(userSubCategory);
         }
+        if (taxExemptionCode == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(taxExemptionCode);
+        }
     }
 
     public long companyId;
@@ -1808,4 +1827,5 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     public long invoicePreference;
     public String tags;
     public String userSubCategory;
+    public String taxExemptionCode;
 }

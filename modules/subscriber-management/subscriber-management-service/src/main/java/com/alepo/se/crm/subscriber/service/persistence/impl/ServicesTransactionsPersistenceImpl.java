@@ -48,6 +48,7 @@ import java.lang.reflect.InvocationHandler;
 
 import java.sql.Timestamp;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -8218,6 +8219,9 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         dbColumnNames.put("setupFeeWaiverAmount", "SetupFeeWaiverAmount");
         dbColumnNames.put("item", "Item");
         dbColumnNames.put("billingActionCode", "billingActionPerformed");
+        dbColumnNames.put("taxExemptionCode", "TaxExemptionCode");
+        dbColumnNames.put("taxSitusRule", "TaxSitusRule");
+        dbColumnNames.put("regulatoryCode", "RegulatoryCode");
         setDBColumnNames(dbColumnNames);
         setModelClass(ServicesTransactions.class);
         setModelImplClass(ServicesTransactionsImpl.class);
@@ -8998,7 +9002,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             "serviceCycleCount", "alertsCount", "serviceOptionIndex", "inputData12", "inputData13", "inputData14", "inputData15", "inputData16",
             "inputData17", "inputData18", "inputData19", "inputData20", "inputData21", "inputData22", "inputData23", "inputData24", "inputData25",
             "inputData26", "inputData27", "inputData28", "inputData29", "inputData30", "planIndex", "serviceTokens", "ratingTokens", "priorityTokens",
-            "suspendDate", "deposit", "depositWaiverAmount", "setupFeeWaiverAmount", "item", "billingActionCode"});
+            "suspendDate", "deposit", "depositWaiverAmount", "setupFeeWaiverAmount", "item", "billingActionCode", "taxExemptionCode", "taxSitusRule",
+            "regulatoryCode"});
 
 
     @Override
@@ -9025,24 +9030,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 return null;
             }
             ServicesTransactionsModelImpl servicesTransactionsModelImpl = (ServicesTransactionsModelImpl) baseModel;
-            long columnBitmask = servicesTransactionsModelImpl.getColumnBitmask();
-            if (!checkColumn || (columnBitmask == 0))
+            Object[] values = _getValue(servicesTransactionsModelImpl, columnNames, original);
+            if (!checkColumn || !Arrays.equals(values, _getValue(servicesTransactionsModelImpl, columnNames, !original)))
             {
-                return _getValue(servicesTransactionsModelImpl, columnNames, original);
-            }
-            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
-            if (finderPathColumnBitmask == null)
-            {
-                finderPathColumnBitmask = 0L;
-                for (String columnName : columnNames)
-                {
-                    finderPathColumnBitmask |= servicesTransactionsModelImpl.getColumnBitmask(columnName);
-                }
-                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
-            }
-            if ((columnBitmask & finderPathColumnBitmask) != 0)
-            {
-                return _getValue(servicesTransactionsModelImpl, columnNames, original);
+                return values;
             }
             return null;
         }

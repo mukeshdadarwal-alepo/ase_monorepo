@@ -572,6 +572,9 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="LastModify" type="org.hibernate.type.TimestampType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="SubscriptionIndex" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="ProrateCoefficient" type="com.liferay.portal.dao.orm.hibernate.FloatType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="TaxExemptionCode" name="taxExemptionCode" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="TaxSitusRule" name="taxSitusRule" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="RegulatoryCode" name="regulatoryCode" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 	</class>
 	<class name="com.alepo.se.crm.subscriber.model.impl.ServicesTransactionsUpdateHistoryImpl" table="servicestransupdatehistory">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="historyIndex" type="long">
@@ -874,6 +877,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="InvoicePreference" name="invoicePreference" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="tags" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="UserSubCategory" name="userSubCategory" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="TaxExemptionCode" name="taxExemptionCode" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 	</class>
 	<class name="com.alepo.se.crm.subscriber.model.impl.SubscriberHierarchyImpl" table="userhierarchy">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="subscriberindex" name="subscriberIndex" type="long">

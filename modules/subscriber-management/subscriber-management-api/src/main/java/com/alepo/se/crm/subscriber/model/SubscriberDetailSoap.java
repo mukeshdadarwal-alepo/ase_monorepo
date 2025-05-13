@@ -135,6 +135,7 @@ public class SubscriberDetailSoap implements Serializable
         soapModel.setInvoicePreference(model.getInvoicePreference());
         soapModel.setTags(model.getTags());
         soapModel.setUserSubCategory(model.getUserSubCategory());
+        soapModel.setTaxExemptionCode(model.getTaxExemptionCode());
         return soapModel;
     }
 
@@ -1432,6 +1433,18 @@ public class SubscriberDetailSoap implements Serializable
         _userSubCategory = userSubCategory;
     }
 
+
+    public String getTaxExemptionCode()
+    {
+        return _taxExemptionCode;
+    }
+
+
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        _taxExemptionCode = taxExemptionCode;
+    }
+
     private long _companyId;
     private long _userIndex;
     private String _firstName;
@@ -1534,4 +1547,5 @@ public class SubscriberDetailSoap implements Serializable
     private long _invoicePreference;
     private String _tags;
     private String _userSubCategory;
+    private String _taxExemptionCode;
 }

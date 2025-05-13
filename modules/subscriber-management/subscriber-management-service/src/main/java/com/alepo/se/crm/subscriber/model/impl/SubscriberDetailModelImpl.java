@@ -100,7 +100,7 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
             {"Gender", Types.INTEGER}, {"userFieldsUpdateFor", Types.VARCHAR}, {"lastselfcarelogin", Types.TIMESTAMP},
             {"paymentResponsible", Types.BOOLEAN}, {"lastRenewalDate", Types.TIMESTAMP}, {"customDate1", Types.TIMESTAMP},
             {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP},
-            {"InvoicePreference", Types.BIGINT}, {"tags", Types.VARCHAR}, {"UserSubCategory", Types.VARCHAR}};
+            {"InvoicePreference", Types.BIGINT}, {"tags", Types.VARCHAR}, {"UserSubCategory", Types.VARCHAR}, {"TaxExemptionCode", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -206,8 +206,9 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
         TABLE_COLUMNS_MAP.put("InvoicePreference", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("tags", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("UserSubCategory", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("TaxExemptionCode", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table userdetails (companyId LONG,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country LONG,Zip VARCHAR(75) null,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod INTEGER,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,Gender INTEGER,userFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible BOOLEAN,lastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,InvoicePreference LONG,tags VARCHAR(75) null,UserSubCategory VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table userdetails (companyId LONG,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country LONG,Zip VARCHAR(75) null,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod INTEGER,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,Gender INTEGER,userFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible BOOLEAN,lastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,InvoicePreference LONG,tags VARCHAR(75) null,UserSubCategory VARCHAR(75) null,TaxExemptionCode VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table userdetails";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberDetail.userIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY userdetails.UserIndex ASC";
@@ -351,6 +352,7 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
         model.setInvoicePreference(soapModel.getInvoicePreference());
         model.setTags(soapModel.getTags());
         model.setUserSubCategory(soapModel.getUserSubCategory());
+        model.setTaxExemptionCode(soapModel.getTaxExemptionCode());
         return model;
     }
 
@@ -702,6 +704,8 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
         attributeSetterBiConsumers.put("tags", (BiConsumer<SubscriberDetail, String>) SubscriberDetail::setTags);
         attributeGetterFunctions.put("userSubCategory", SubscriberDetail::getUserSubCategory);
         attributeSetterBiConsumers.put("userSubCategory", (BiConsumer<SubscriberDetail, String>) SubscriberDetail::setUserSubCategory);
+        attributeGetterFunctions.put("taxExemptionCode", SubscriberDetail::getTaxExemptionCode);
+        attributeSetterBiConsumers.put("taxExemptionCode", (BiConsumer<SubscriberDetail, String>) SubscriberDetail::setTaxExemptionCode);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -3234,6 +3238,32 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
     }
 
 
+    @JSON
+    @Override
+    public String getTaxExemptionCode()
+    {
+        if (_taxExemptionCode == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _taxExemptionCode;
+        }
+    }
+
+
+    @Override
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _taxExemptionCode = taxExemptionCode;
+    }
+
+
     @Override
     public ExpandoBridge getExpandoBridge()
     {
@@ -3367,6 +3397,7 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
         subscriberDetailImpl.setInvoicePreference(getInvoicePreference());
         subscriberDetailImpl.setTags(getTags());
         subscriberDetailImpl.setUserSubCategory(getUserSubCategory());
+        subscriberDetailImpl.setTaxExemptionCode(getTaxExemptionCode());
         subscriberDetailImpl.resetOriginalValues();
         return subscriberDetailImpl;
     }
@@ -4007,6 +4038,12 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
         {
             subscriberDetailCacheModel.userSubCategory = null;
         }
+        subscriberDetailCacheModel.taxExemptionCode = getTaxExemptionCode();
+        String taxExemptionCode = subscriberDetailCacheModel.taxExemptionCode;
+        if ((taxExemptionCode != null) && (taxExemptionCode.length() == 0))
+        {
+            subscriberDetailCacheModel.taxExemptionCode = null;
+        }
         return subscriberDetailCacheModel;
     }
 
@@ -4165,6 +4202,7 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
     private long _invoicePreference;
     private String _tags;
     private String _userSubCategory;
+    private String _taxExemptionCode;
 
 
     public <T> T getColumnValue(String columnName)
@@ -4298,6 +4336,7 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
         _columnOriginalValues.put("InvoicePreference", _invoicePreference);
         _columnOriginalValues.put("tags", _tags);
         _columnOriginalValues.put("UserSubCategory", _userSubCategory);
+        _columnOriginalValues.put("TaxExemptionCode", _taxExemptionCode);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -4395,6 +4434,7 @@ public class SubscriberDetailModelImpl extends BaseModelImpl<SubscriberDetail> i
         attributeNames.put("Gender", "gender");
         attributeNames.put("InvoicePreference", "invoicePreference");
         attributeNames.put("UserSubCategory", "userSubCategory");
+        attributeNames.put("TaxExemptionCode", "taxExemptionCode");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;

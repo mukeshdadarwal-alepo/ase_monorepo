@@ -641,6 +641,8 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         sb.append(getAffiliateName());
         sb.append(",userSubCategory=");
         sb.append(getUserSubCategory());
+        sb.append(",taxExemptionCode=");
+        sb.append(getTaxExemptionCode());
         sb.append("}");
         return sb.toString();
     }
