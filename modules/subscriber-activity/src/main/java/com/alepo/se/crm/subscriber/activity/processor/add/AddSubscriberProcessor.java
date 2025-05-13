@@ -15,6 +15,7 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberDetailImpl;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberImpl;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -128,6 +129,10 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             if (ctx.containsKey("gender") && !StringPoolExt.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
             {
                 validateGender(ctx.getStringValue("gender"), subscriberDetail);
+            }
+            if (ctx.containsKey("taxExemptionCode"))
+            {
+                validateTaxExemptionCode(ctx.getStringValue("taxExemptionCode"));
             }
             // SubscriberDetailLocalServiceUtil.addSubscriberDetail(subscriberDetail);
             logger_.info("Subscriber added with subscriber ID  " + subscriber.getSubscriberId() + " and subscriber index "
@@ -331,6 +336,16 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             {
                 userDetail.setGender(Integer.valueOf(key));
             }
+        }
+    }
+
+
+    private void validateTaxExemptionCode(String taxExemptionCode)
+    {
+        Map<String, String> taxExemptionCodeMap = ConfUtil.getInstance().getConfiguration("admin", "", "TaxExemptionCodesForSubscriber");
+        if (!taxExemptionCodeMap.containsKey(taxExemptionCode))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, taxExemptionCode, "taxExemptionCode");
         }
     }
 }
