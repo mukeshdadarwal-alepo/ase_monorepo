@@ -1690,9 +1690,12 @@
     top: 50% !important;
     transform: translateY(-50%) !important;
     border: none !important;
+    background-color: white !important;
     padding: 6px !important;
     cursor: pointer !important;
     min-width: 36px !important; /* Ensure minimum clickable area */
 }
-
+.moon .search-input-container .search-icon-button {
+	background-color: var(--alepo-dark700) !important;
+}
 </style>
