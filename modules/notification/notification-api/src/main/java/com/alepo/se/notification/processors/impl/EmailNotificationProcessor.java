@@ -107,6 +107,11 @@ public class EmailNotificationProcessor extends Notification
                 mailMessage.setCC(ccAdresses.toArray(new InternetAddress[ccAdresses.size()]));
                 mailMessage.setBCC(bccAdresses.toArray(new InternetAddress[bccAdresses.size()]));
                 mailMessage.setBody(contents);
+                // Set HTML format flag if content appears to be HTML
+                if (isHtmlContent(contents)) {
+                    mailMessage.setHTMLFormat(true);
+                    logger.debug("Setting email format to HTML");
+                }
                 mailMessage = getMailattachemeht(varList, mailMessage);
                 response = processResponse(response, mailMessage);
             }
@@ -672,6 +677,31 @@ public class EmailNotificationProcessor extends Notification
         // Create a matcher object for the given HTML content
         Matcher matcher = pattern.matcher(htmlContent);
         return matcher.find();
+    }
+
+
+    /**
+     * Checks if the provided content appears to be HTML.
+     *
+     * @param content The content to check
+     * @return True if the content appears to be HTML, false otherwise
+     */
+    private boolean isHtmlContent(String content) {
+        if (content == null || content.trim().isEmpty()) {
+            return false;
+        }
+
+        // Check for common HTML tags
+        String lowerContent = content.toLowerCase();
+        return lowerContent.contains("<html") ||
+               lowerContent.contains("<body") ||
+               lowerContent.contains("<div") ||
+               lowerContent.contains("<p>") ||
+               lowerContent.contains("<br") ||
+               lowerContent.contains("<table") ||
+               lowerContent.contains("<a href=") ||
+               lowerContent.contains("<img") ||
+               hasInlineAttachment(content);
     }
 
 
