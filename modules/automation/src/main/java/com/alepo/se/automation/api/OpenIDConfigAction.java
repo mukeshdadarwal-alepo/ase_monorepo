@@ -39,7 +39,6 @@ public class OpenIDConfigAction implements LifecycleAction
     public static Log _logger = LogFactoryUtil.getLog(OpenIDConfigAction.class);
     private static final String PROVIDER_KEYCLOAK = "keycloak";
     private static final String PROVIDER_OKTA = "okta";
-    
     //
     @Reference(target = "(!(filter.visibility=*))")
     private ConfigurationModelRetriever _configurationModelRetriever;
@@ -177,7 +176,8 @@ public class OpenIDConfigAction implements LifecycleAction
             String openIdConnectClientSecret = GetterUtil.getString(PropsUtil.get("alepo.sso.openIdConnectClientSecret"), StringPool.BLANK);
             String providerName = GetterUtil.getString(PropsUtil.get("alepo.sso.providerName"), StringPool.BLANK);
             String provider = GetterUtil.getString(PropsUtil.get("alepo.sso.provider"), StringPool.BLANK);
-            if (issuerURL.isBlank() || openIdConnectClientId.isBlank() || openIdConnectClientId.isBlank() || providerName.isBlank() || provider.isBlank())
+            if (issuerURL.isBlank() || openIdConnectClientId.isBlank() || openIdConnectClientId.isBlank() || providerName.isBlank()
+                    || provider.isBlank())
             {
                 _logger.error("Please check the following configuration properties in portal-ext.properties");
                 _logger.error(" alepo.sso.issuerURL                 = " + issuerURL);
@@ -193,30 +193,32 @@ public class OpenIDConfigAction implements LifecycleAction
             dictionary.put("providerName", providerName);
             dictionary.put("issuerURL", issuerURL);
             /**
-             * Added "offline_access" scope to request refresh tokens from the OpenID provider.
-             * Without this scope, the authentication flow will not return refresh tokens,
-             * which are necessary for maintaining user sessions without requiring re-authentication
-             * when access tokens expire.
+             * Added "offline_access" scope to request refresh tokens from the OpenID
+             * provider. Without this scope, the authentication flow will not return
+             * refresh tokens, which are necessary for maintaining user sessions without
+             * requiring re-authentication when access tokens expire.
              */
-            dictionary.put("scopes", "openid email profile offline_access");
+            dictionary.put("scopes", "openid email profile");
             dictionary.put("subjectTypes", new String[]{"public"});
             dictionary.put("tokenConnectionTimeout", 1000);
             dictionary.put("idTokenSigningAlgValues", new String[]{"RS256"});
             dictionary.put("discoveryEndPointCacheInMillis", 360000);
-           
-			if (PROVIDER_KEYCLOAK.equals(provider.toLowerCase())) {
-				dictionary.put("authorizationEndPoint", issuerURL + "/protocol/openid-connect/auth");
-				dictionary.put("jwksURI", issuerURL + "/protocol/openid-connect/certs");
-				dictionary.put("tokenEndPoint", issuerURL + "/protocol/openid-connect/token");
-				dictionary.put("userInfoEndPoint", issuerURL + "/protocol/openid-connect/userinfo");
-				dictionary.put("discoveryEndPoint", "");
-			} else if (PROVIDER_OKTA.equals(provider.toLowerCase())) {
-				dictionary.put("authorizationEndPoint", issuerURL + "/oauth2/v1/authorize");
-		        dictionary.put("jwksURI", issuerURL + "/oauth2/v1/keys");
-		        dictionary.put("tokenEndPoint", issuerURL + "/oauth2/v1/token");
-		        dictionary.put("userInfoEndPoint", issuerURL + "/oauth2/v1/userinfo");
-		        dictionary.put("discoveryEndPoint", issuerURL + "/.well-known/openid-configuration");
-			}
+            if (PROVIDER_KEYCLOAK.equals(provider.toLowerCase()))
+            {
+                dictionary.put("authorizationEndPoint", issuerURL + "/protocol/openid-connect/auth");
+                dictionary.put("jwksURI", issuerURL + "/protocol/openid-connect/certs");
+                dictionary.put("tokenEndPoint", issuerURL + "/protocol/openid-connect/token");
+                dictionary.put("userInfoEndPoint", issuerURL + "/protocol/openid-connect/userinfo");
+                dictionary.put("discoveryEndPoint", "");
+            }
+            else if (PROVIDER_OKTA.equals(provider.toLowerCase()))
+            {
+                dictionary.put("authorizationEndPoint", issuerURL + "/oauth2/v1/authorize");
+                dictionary.put("jwksURI", issuerURL + "/oauth2/v1/keys");
+                dictionary.put("tokenEndPoint", issuerURL + "/oauth2/v1/token");
+                dictionary.put("userInfoEndPoint", issuerURL + "/oauth2/v1/userinfo");
+                dictionary.put("discoveryEndPoint", issuerURL + "/.well-known/openid-configuration");
+            }
         }
         catch (Exception e)
         {
