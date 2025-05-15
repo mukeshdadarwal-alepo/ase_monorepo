@@ -41,6 +41,7 @@ import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserGroupRole;
 import com.liferay.portal.kernel.model.Website;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.PasswordPolicyLocalServiceUtil;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.ServiceContext;
@@ -341,7 +342,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         if (!StringUtils.isEmpty(oldPassword))
         {
             User user1 = UserLocalServiceUtil.getUser(userId);
-            long authticatedUserId = UserLocalServiceUtil.authenticateForBasic(PortalUtil.getDefaultCompanyId(), CompanyConstants.AUTH_TYPE_SN,
+            long authticatedUserId = UserLocalServiceUtil.authenticateForBasic(CompanyThreadLocal.getCompanyId(), CompanyConstants.AUTH_TYPE_SN,
                     user1.getScreenName(), oldPassword);
             if (authticatedUserId == 0)
                 throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_PASSWORDS_DO_NOT_MATCH_ERROR);
