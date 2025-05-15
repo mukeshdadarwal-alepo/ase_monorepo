@@ -1,22 +1,17 @@
 package com.alepo.se.crm.provisioning.executor.factory;
 
 import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
-import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import org.apache.log4j.MDC;
 
 
 /**
@@ -34,8 +29,12 @@ public class AsyncExecutor implements IExecutor
 {
 
     private static Log logger = LogFactoryUtil.getLog(AsyncExecutor.class);
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Provision", "ProvisioningThread", "admin.conf"), 20);
-    private static ExecutorService executor = Executors.newFixedThreadPool(threadCount, new AsyncProvisioningThreadFactory());
+    private static ExecutorService executor = Executors.newFixedThreadPool(16, new AsyncProvisioningThreadFactory());
+    // To-Do : Manage the thread pool effectively, or configure it in the system settings
+    // to align with multitenancy support requirements.
+    // private static int threadCount =
+    // GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Provision",
+    // "ProvisioningThread", "admin.conf"), 20);
 
 
     /**
@@ -53,7 +52,7 @@ public class AsyncExecutor implements IExecutor
     {
         try
         {
-            String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+            String requestId = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
             AsyncProvisioningThreadExecutor execturorThread = new AsyncProvisioningThreadExecutor(commandList, requestId,
                     TokenObjectThreadLocal.getObject(), UserObjectThreadLocal.getObject(), ServiceContextThreadLocal.getServiceContext());
             executor.execute(execturorThread);
@@ -82,19 +81,6 @@ public class AsyncExecutor implements IExecutor
          * @AIGeneratedComment.
          */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
-        /**
-         * Constructor for AsyncProvisioningThreadFactory. Initializes a new instance of
-         * the thread factory used for creating threads for asynchronous provisioning
-         * tasks.
-         *
-         * @AIGeneratedComment.
-         */
-        public AsyncProvisioningThreadFactory()
-        {
-            logger.info("Initialized Provisioning ExecutorService with [" + threadCount + "] threads");
-        }
 
 
         /**

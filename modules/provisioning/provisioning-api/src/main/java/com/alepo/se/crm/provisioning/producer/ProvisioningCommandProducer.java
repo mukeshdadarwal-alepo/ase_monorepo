@@ -18,6 +18,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 import java.util.Map;
@@ -294,8 +295,10 @@ public class ProvisioningCommandProducer
      */
     private ProvisioningCommandVO createProvisionigCommandVo(Map<String, String> provisioningParameterMap, String scriptFilePath)
     {
+        long companyId = CompanyThreadLocal.getCompanyId();
+        logger.info("creating Provisioning CommandVO For Retry For CompanyId " + companyId);
         ProvisioningCommandVO ProvisioningCommandVO = new ProvisioningCommandVO(subscriberIndex, provisioningHook, serviceTransactionIndex,
-                operationName, provisioningTargets.getProvisioningTargetIndex(), provisioningTargets.getProvisioningTargetName());
+                operationName, provisioningTargets.getProvisioningTargetIndex(), provisioningTargets.getProvisioningTargetName(), companyId);
         ProvisioningCommandVO.setAsync(provisioningTargets.getAsync());
         ProvisioningCommandVO.setProvisioningParameterMap(provisioningParameterMap);
         ProvisioningCommandVO.setProvisioningTransactionID(UUID.randomUUID().toString());
@@ -305,6 +308,7 @@ public class ProvisioningCommandProducer
         ProvisioningCommandVO.setBasicAuth(provisioningTargets.getBasicAuth());
         ProvisioningCommandVO.setTargetServerURL(provisioningTargets.getWebServiceEndPoint());
         ProvisioningCommandVO.setScriptFilePath(scriptFilePath);
+        ProvisioningCommandVO.setCompanyId(companyId);
         return ProvisioningCommandVO;
     }
 }

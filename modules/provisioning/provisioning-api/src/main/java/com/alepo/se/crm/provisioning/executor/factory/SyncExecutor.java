@@ -3,12 +3,11 @@ package com.alepo.se.crm.provisioning.executor.factory;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
 import com.alepo.se.crm.provisioning.executor.ScriptExecutor;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-import org.apache.log4j.MDC;
 
 
 /**
@@ -73,10 +72,10 @@ public class SyncExecutor implements IExecutor
             try
             {
                 ProvisioningCommandVO provisioningCommandVO = commandList.poll();
-                MDC.put("instanceId", Subsystem.INSTANCE_ID + StringPool.DASH + provisioningCommandVO.getProvisioningTargetName());
+                MDCHelper.put("instanceId", Subsystem.INSTANCE_ID + StringPool.DASH + provisioningCommandVO.getProvisioningTargetName());
                 logger.debug("Triggering script for command, provisioningCommandVO :" + provisioningCommandVO);
                 ScriptExecutor.getInstance(provisioningCommandVO.getScriptFilePath()).executeProvisioning(provisioningCommandVO);
-                MDC.put("instanceId", Subsystem.INSTANCE_ID);
+                MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
             }
             catch (RuntimeException e)
             {
