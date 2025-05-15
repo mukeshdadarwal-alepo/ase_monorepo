@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.reseller.service.base;
 
-import com.alepo.se.crm.reseller.exception.*;
 import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyService;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyServiceUtil;

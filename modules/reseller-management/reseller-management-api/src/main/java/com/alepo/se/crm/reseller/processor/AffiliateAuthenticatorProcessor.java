@@ -11,11 +11,11 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
+
 import org.osgi.service.component.annotations.Component;
 
 
@@ -82,7 +82,7 @@ public class AffiliateAuthenticatorProcessor extends RequestProcessorAbstract
             // Authenticate with Keycloak and get tokens
             JSONObject accessTokenResponse = KeycloakUtil.getInstance().getAuthTokenObject(username, password);
             // Retrieve user information from Liferay
-            User user = UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), username);
+            User user = UserLocalServiceUtil.getUserByScreenName(CompanyThreadLocal.getCompanyId(), username);
             SystemUserExtended userExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
             // Get affiliate details
             Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(userExtended.getAffiliateIndex());

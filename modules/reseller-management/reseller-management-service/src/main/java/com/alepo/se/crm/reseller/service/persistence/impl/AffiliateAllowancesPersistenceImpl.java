@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -95,27 +96,31 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
     /**
      * Returns the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; or throws a <code>NoSuchAffiliateAllowancesException</code> if it could not
-     * be found.
+     * &#63; and companyId = &#63; or throws a
+     * <code>NoSuchAffiliateAllowancesException</code> if it could not be found.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching affiliate allowances
      * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
      *             not be found
      */
     @Override
-    public AffiliateAllowances findByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex) throws NoSuchAffiliateAllowancesException
+    public AffiliateAllowances findByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
+            throws NoSuchAffiliateAllowancesException
     {
-        AffiliateAllowances affiliateAllowances = fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+        AffiliateAllowances affiliateAllowances = fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, companyId);
         if (affiliateAllowances == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("affiliateIndex=");
             sb.append(affiliateIndex);
             sb.append(", bankTypeIndex=");
             sb.append(bankTypeIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -129,38 +134,41 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
     /**
      * Returns the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found.
+     * Uses the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
     @Override
-    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex)
+    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
     {
-        return fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, true);
+        return fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, companyId, true);
     }
 
 
     /**
      * Returns the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
     @Override
-    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, boolean useFinderCache)
+    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{affiliateIndex, bankTypeIndex};
+            finderArgs = new Object[]{affiliateIndex, bankTypeIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -171,17 +179,18 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
         {
             AffiliateAllowances affiliateAllowances = (AffiliateAllowances) result;
             if (!Objects.equals(affiliateIndex, affiliateAllowances.getAffiliateIndex())
-                    || !Objects.equals(bankTypeIndex, affiliateAllowances.getBankTypeIndex()))
+                    || !Objects.equals(bankTypeIndex, affiliateAllowances.getBankTypeIndex()) || (companyId != affiliateAllowances.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_AFFILIATEALLOWANCES_WHERE);
             sb.append(_FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_AFFILIATEINDEX_2);
             sb.append(_FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_BANKTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -191,6 +200,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex.longValue());
                 queryPos.add(bankTypeIndex.longValue());
+                queryPos.add(companyId);
                 List<AffiliateAllowances> list = query.list();
                 if (list.isEmpty())
                 {
@@ -208,10 +218,10 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{affiliateIndex, bankTypeIndex};
+                                finderArgs = new Object[]{affiliateIndex, bankTypeIndex, companyId};
                             }
                             _log.warn(
-                                    "AffiliateAllowancesPersistenceImpl.fetchByAffiliateIndexAndBankTypeIndex(Long, Long, boolean) with parameters ("
+                                    "AffiliateAllowancesPersistenceImpl.fetchByAffiliateIndexAndBankTypeIndex(Long, Long, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -243,41 +253,44 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
     /**
      * Removes the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the affiliate allowances that was removed
      */
     @Override
-    public AffiliateAllowances removeByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex)
+    public AffiliateAllowances removeByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
             throws NoSuchAffiliateAllowancesException
     {
-        AffiliateAllowances affiliateAllowances = findByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+        AffiliateAllowances affiliateAllowances = findByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, companyId);
         return remove(affiliateAllowances);
     }
 
 
     /**
      * Returns the number of affiliate allowanceses where affiliateIndex = &#63; and
-     * bankTypeIndex = &#63;.
+     * bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the number of matching affiliate allowanceses
      */
     @Override
-    public int countByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex)
+    public int countByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByAffiliateIndexAndBankTypeIndex;
-        Object[] finderArgs = new Object[]{affiliateIndex, bankTypeIndex};
+        Object[] finderArgs = new Object[]{affiliateIndex, bankTypeIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_AFFILIATEALLOWANCES_WHERE);
             sb.append(_FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_AFFILIATEINDEX_2);
             sb.append(_FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_BANKTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -287,6 +300,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex.longValue());
                 queryPos.add(bankTypeIndex.longValue());
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -303,27 +317,31 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
     }
 
     private static final String _FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_AFFILIATEINDEX_2 = "affiliateAllowances.affiliateIndex = ? AND ";
-    private static final String _FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_BANKTYPEINDEX_2 = "affiliateAllowances.bankTypeIndex = ?";
+    private static final String _FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_BANKTYPEINDEX_2 = "affiliateAllowances.bankTypeIndex = ? AND ";
+    private static final String _FINDER_COLUMN_AFFILIATEINDEXANDBANKTYPEINDEX_COMPANYID_2 = "affiliateAllowances.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByAffiliateIndex;
     private FinderPath _finderPathWithoutPaginationFindByAffiliateIndex;
     private FinderPath _finderPathCountByAffiliateIndex;
 
 
     /**
-     * Returns all the affiliate allowanceses where affiliateIndex = &#63;.
+     * Returns all the affiliate allowanceses where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching affiliate allowanceses
      */
     @Override
-    public List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex)
+    public List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId)
     {
-        return findByAffiliateIndex(affiliateIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByAffiliateIndex(affiliateIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the affiliate allowanceses where affiliateIndex = &#63;.
+     * Returns a range of all the affiliate allowanceses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -337,20 +355,21 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate allowanceses
      * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
      * @return the range of matching affiliate allowanceses
      */
     @Override
-    public List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, int start, int end)
+    public List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId, int start, int end)
     {
-        return findByAffiliateIndex(affiliateIndex, start, end, null);
+        return findByAffiliateIndex(affiliateIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate allowanceses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -364,6 +383,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate allowanceses
      * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -371,16 +391,16 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
      * @return the ordered range of matching affiliate allowanceses
      */
     @Override
-    public List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, int start, int end,
+    public List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<AffiliateAllowances> orderByComparator)
     {
-        return findByAffiliateIndex(affiliateIndex, start, end, orderByComparator, true);
+        return findByAffiliateIndex(affiliateIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate allowanceses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -394,6 +414,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate allowanceses
      * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -402,7 +423,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
      * @return the ordered range of matching affiliate allowanceses
      */
     @Override
-    public List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, int start, int end,
+    public List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<AffiliateAllowances> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -412,13 +433,13 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByAffiliateIndex;
-                finderArgs = new Object[]{affiliateIndex};
+                finderArgs = new Object[]{affiliateIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByAffiliateIndex;
-            finderArgs = new Object[]{affiliateIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{affiliateIndex, companyId, start, end, orderByComparator};
         }
         List<AffiliateAllowances> list = null;
         if (useFinderCache)
@@ -428,7 +449,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
             {
                 for (AffiliateAllowances affiliateAllowances : list)
                 {
-                    if (!Objects.equals(affiliateIndex, affiliateAllowances.getAffiliateIndex()))
+                    if (!Objects.equals(affiliateIndex, affiliateAllowances.getAffiliateIndex()) || (companyId != affiliateAllowances.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -441,14 +462,15 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_AFFILIATEALLOWANCES_WHERE);
             sb.append(_FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2);
+            sb.append(_FINDER_COLUMN_AFFILIATEINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -465,6 +487,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex.longValue());
+                queryPos.add(companyId);
                 list = (List<AffiliateAllowances>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -487,9 +510,10 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
     /**
      * Returns the first affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate allowances
@@ -497,18 +521,20 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
      *             not be found
      */
     @Override
-    public AffiliateAllowances findByAffiliateIndex_First(Long affiliateIndex, OrderByComparator<AffiliateAllowances> orderByComparator)
-            throws NoSuchAffiliateAllowancesException
+    public AffiliateAllowances findByAffiliateIndex_First(Long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException
     {
-        AffiliateAllowances affiliateAllowances = fetchByAffiliateIndex_First(affiliateIndex, orderByComparator);
+        AffiliateAllowances affiliateAllowances = fetchByAffiliateIndex_First(affiliateIndex, companyId, orderByComparator);
         if (affiliateAllowances != null)
         {
             return affiliateAllowances;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("affiliateIndex=");
         sb.append(affiliateIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateAllowancesException(sb.toString());
     }
@@ -516,18 +542,20 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
     /**
      * Returns the first affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
     @Override
-    public AffiliateAllowances fetchByAffiliateIndex_First(Long affiliateIndex, OrderByComparator<AffiliateAllowances> orderByComparator)
+    public AffiliateAllowances fetchByAffiliateIndex_First(Long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator)
     {
-        List<AffiliateAllowances> list = findByAffiliateIndex(affiliateIndex, 0, 1, orderByComparator);
+        List<AffiliateAllowances> list = findByAffiliateIndex(affiliateIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -538,9 +566,10 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
     /**
      * Returns the last affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate allowances
@@ -548,18 +577,20 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
      *             not be found
      */
     @Override
-    public AffiliateAllowances findByAffiliateIndex_Last(Long affiliateIndex, OrderByComparator<AffiliateAllowances> orderByComparator)
-            throws NoSuchAffiliateAllowancesException
+    public AffiliateAllowances findByAffiliateIndex_Last(Long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException
     {
-        AffiliateAllowances affiliateAllowances = fetchByAffiliateIndex_Last(affiliateIndex, orderByComparator);
+        AffiliateAllowances affiliateAllowances = fetchByAffiliateIndex_Last(affiliateIndex, companyId, orderByComparator);
         if (affiliateAllowances != null)
         {
             return affiliateAllowances;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("affiliateIndex=");
         sb.append(affiliateIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateAllowancesException(sb.toString());
     }
@@ -567,23 +598,25 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
     /**
      * Returns the last affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
     @Override
-    public AffiliateAllowances fetchByAffiliateIndex_Last(Long affiliateIndex, OrderByComparator<AffiliateAllowances> orderByComparator)
+    public AffiliateAllowances fetchByAffiliateIndex_Last(Long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator)
     {
-        int count = countByAffiliateIndex(affiliateIndex);
+        int count = countByAffiliateIndex(affiliateIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<AffiliateAllowances> list = findByAffiliateIndex(affiliateIndex, count - 1, count, orderByComparator);
+        List<AffiliateAllowances> list = findByAffiliateIndex(affiliateIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -594,10 +627,11 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
     /**
      * Returns the affiliate allowanceses before and after the current affiliate
-     * allowances in the ordered set where affiliateIndex = &#63;.
+     * allowances in the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param bankInstanceIndex the primary key of the current affiliate allowances
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate allowances
@@ -605,7 +639,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
      *             primary key could not be found
      */
     @Override
-    public AffiliateAllowances[] findByAffiliateIndex_PrevAndNext(long bankInstanceIndex, Long affiliateIndex,
+    public AffiliateAllowances[] findByAffiliateIndex_PrevAndNext(long bankInstanceIndex, Long affiliateIndex, long companyId,
             OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException
     {
         AffiliateAllowances affiliateAllowances = findByPrimaryKey(bankInstanceIndex);
@@ -614,9 +648,9 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
         {
             session = openSession();
             AffiliateAllowances[] array = new AffiliateAllowancesImpl[3];
-            array[0] = getByAffiliateIndex_PrevAndNext(session, affiliateAllowances, affiliateIndex, orderByComparator, true);
+            array[0] = getByAffiliateIndex_PrevAndNext(session, affiliateAllowances, affiliateIndex, companyId, orderByComparator, true);
             array[1] = affiliateAllowances;
-            array[2] = getByAffiliateIndex_PrevAndNext(session, affiliateAllowances, affiliateIndex, orderByComparator, false);
+            array[2] = getByAffiliateIndex_PrevAndNext(session, affiliateAllowances, affiliateIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -631,20 +665,21 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
 
     protected AffiliateAllowances getByAffiliateIndex_PrevAndNext(Session session, AffiliateAllowances affiliateAllowances, Long affiliateIndex,
-            OrderByComparator<AffiliateAllowances> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<AffiliateAllowances> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_AFFILIATEALLOWANCES_WHERE);
         sb.append(_FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2);
+        sb.append(_FINDER_COLUMN_AFFILIATEINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -719,6 +754,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(affiliateIndex.longValue());
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(affiliateAllowances))
@@ -739,15 +775,16 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
 
     /**
-     * Removes all the affiliate allowanceses where affiliateIndex = &#63; from the
-     * database.
+     * Removes all the affiliate allowanceses where affiliateIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByAffiliateIndex(Long affiliateIndex)
+    public void removeByAffiliateIndex(Long affiliateIndex, long companyId)
     {
-        for (AffiliateAllowances affiliateAllowances : findByAffiliateIndex(affiliateIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (AffiliateAllowances affiliateAllowances : findByAffiliateIndex(affiliateIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(affiliateAllowances);
         }
@@ -755,22 +792,25 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
 
     /**
-     * Returns the number of affiliate allowanceses where affiliateIndex = &#63;.
+     * Returns the number of affiliate allowanceses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching affiliate allowanceses
      */
     @Override
-    public int countByAffiliateIndex(Long affiliateIndex)
+    public int countByAffiliateIndex(Long affiliateIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByAffiliateIndex;
-        Object[] finderArgs = new Object[]{affiliateIndex};
+        Object[] finderArgs = new Object[]{affiliateIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_AFFILIATEALLOWANCES_WHERE);
             sb.append(_FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2);
+            sb.append(_FINDER_COLUMN_AFFILIATEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -779,6 +819,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex.longValue());
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -794,7 +835,491 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2 = "affiliateAllowances.affiliateIndex = ?";
+    private static final String _FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2 = "affiliateAllowances.affiliateIndex = ? AND ";
+    private static final String _FINDER_COLUMN_AFFILIATEINDEX_COMPANYID_2 = "affiliateAllowances.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the affiliate allowanceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliate allowanceses
+     */
+    @Override
+    public List<AffiliateAllowances> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate allowanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @return the range of matching affiliate allowanceses
+     */
+    @Override
+    public List<AffiliateAllowances> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate allowanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate allowanceses
+     */
+    @Override
+    public List<AffiliateAllowances> findByCompanyId(long companyId, int start, int end, OrderByComparator<AffiliateAllowances> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate allowanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate allowanceses
+     */
+    @Override
+    public List<AffiliateAllowances> findByCompanyId(long companyId, int start, int end, OrderByComparator<AffiliateAllowances> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<AffiliateAllowances> list = null;
+        if (useFinderCache)
+        {
+            list = (List<AffiliateAllowances>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (AffiliateAllowances affiliateAllowances : list)
+                {
+                    if (companyId != affiliateAllowances.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_AFFILIATEALLOWANCES_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(AffiliateAllowancesModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<AffiliateAllowances>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate allowances
+     * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
+     *             not be found
+     */
+    @Override
+    public AffiliateAllowances findByCompanyId_First(long companyId, OrderByComparator<AffiliateAllowances> orderByComparator)
+            throws NoSuchAffiliateAllowancesException
+    {
+        AffiliateAllowances affiliateAllowances = fetchByCompanyId_First(companyId, orderByComparator);
+        if (affiliateAllowances != null)
+        {
+            return affiliateAllowances;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchAffiliateAllowancesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate allowances, or <code>null</code> if a matching
+     *         affiliate allowances could not be found
+     */
+    @Override
+    public AffiliateAllowances fetchByCompanyId_First(long companyId, OrderByComparator<AffiliateAllowances> orderByComparator)
+    {
+        List<AffiliateAllowances> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate allowances
+     * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
+     *             not be found
+     */
+    @Override
+    public AffiliateAllowances findByCompanyId_Last(long companyId, OrderByComparator<AffiliateAllowances> orderByComparator)
+            throws NoSuchAffiliateAllowancesException
+    {
+        AffiliateAllowances affiliateAllowances = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (affiliateAllowances != null)
+        {
+            return affiliateAllowances;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchAffiliateAllowancesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate allowances, or <code>null</code> if a matching
+     *         affiliate allowances could not be found
+     */
+    @Override
+    public AffiliateAllowances fetchByCompanyId_Last(long companyId, OrderByComparator<AffiliateAllowances> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<AffiliateAllowances> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the affiliate allowanceses before and after the current affiliate
+     * allowances in the ordered set where companyId = &#63;.
+     *
+     * @param bankInstanceIndex the primary key of the current affiliate allowances
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate allowances
+     * @throws NoSuchAffiliateAllowancesException if a affiliate allowances with the
+     *             primary key could not be found
+     */
+    @Override
+    public AffiliateAllowances[] findByCompanyId_PrevAndNext(long bankInstanceIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException
+    {
+        AffiliateAllowances affiliateAllowances = findByPrimaryKey(bankInstanceIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            AffiliateAllowances[] array = new AffiliateAllowancesImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, affiliateAllowances, companyId, orderByComparator, true);
+            array[1] = affiliateAllowances;
+            array[2] = getByCompanyId_PrevAndNext(session, affiliateAllowances, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected AffiliateAllowances getByCompanyId_PrevAndNext(Session session, AffiliateAllowances affiliateAllowances, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_AFFILIATEALLOWANCES_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(AffiliateAllowancesModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(affiliateAllowances))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<AffiliateAllowances> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the affiliate allowanceses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (AffiliateAllowances affiliateAllowances : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(affiliateAllowances);
+        }
+    }
+
+
+    /**
+     * Returns the number of affiliate allowanceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliate allowanceses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_AFFILIATEALLOWANCES_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "affiliateAllowances.companyId = ?";
 
 
     public AffiliateAllowancesPersistenceImpl()
@@ -816,7 +1341,8 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
     {
         dummyEntityCache.putResult(AffiliateAllowancesImpl.class, affiliateAllowances.getPrimaryKey(), affiliateAllowances);
         dummyFinderCache.putResult(_finderPathFetchByAffiliateIndexAndBankTypeIndex,
-                new Object[]{affiliateAllowances.getAffiliateIndex(), affiliateAllowances.getBankTypeIndex()}, affiliateAllowances);
+                new Object[]{affiliateAllowances.getAffiliateIndex(), affiliateAllowances.getBankTypeIndex(), affiliateAllowances.getCompanyId()},
+                affiliateAllowances);
     }
 
 
@@ -892,7 +1418,8 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
 
     protected void cacheUniqueFindersCache(AffiliateAllowancesModelImpl affiliateAllowancesModelImpl)
     {
-        Object[] args = new Object[]{affiliateAllowancesModelImpl.getAffiliateIndex(), affiliateAllowancesModelImpl.getBankTypeIndex()};
+        Object[] args = new Object[]{affiliateAllowancesModelImpl.getAffiliateIndex(), affiliateAllowancesModelImpl.getBankTypeIndex(),
+                affiliateAllowancesModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByAffiliateIndexAndBankTypeIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByAffiliateIndexAndBankTypeIndex, args, affiliateAllowancesModelImpl);
     }
@@ -911,6 +1438,7 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
         AffiliateAllowances affiliateAllowances = new AffiliateAllowancesImpl();
         affiliateAllowances.setNew(true);
         affiliateAllowances.setPrimaryKey(bankInstanceIndex);
+        affiliateAllowances.setCompanyId(CompanyThreadLocal.getCompanyId());
         return affiliateAllowances;
     }
 
@@ -1347,17 +1875,26 @@ public class AffiliateAllowancesPersistenceImpl extends BasePersistenceImpl<Affi
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathFetchByAffiliateIndexAndBankTypeIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByAffiliateIndexAndBankTypeIndex",
-                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"affiliateIndex", "bankTypeIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"affiliateIndex", "bankTypeIndex", "companyId"}, true);
         _finderPathCountByAffiliateIndexAndBankTypeIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByAffiliateIndexAndBankTypeIndex", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"affiliateIndex", "bankTypeIndex"}, false);
-        _finderPathWithPaginationFindByAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByAffiliateIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"affiliateIndex"}, true);
+                "countByAffiliateIndexAndBankTypeIndex", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"affiliateIndex", "bankTypeIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByAffiliateIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByAffiliateIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"affiliateIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByAffiliateIndex",
-                new String[]{Long.class.getName()}, new String[]{"affiliateIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"affiliateIndex", "companyId"}, true);
         _finderPathCountByAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByAffiliateIndex",
-                new String[]{Long.class.getName()}, new String[]{"affiliateIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"affiliateIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

@@ -138,1060 +138,22 @@ public class AffiliateHierarchyUtil
 
 
     /**
-     * Returns all the affiliate hierarchies where parentAffiliateIndex = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @return the matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex)
-    {
-        return getPersistence().findByParentAffiliateIndex(parentAffiliateIndex);
-    }
-
-
-    /**
-     * Returns a range of all the affiliate hierarchies where parentAffiliateIndex =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @return the range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, int start, int end)
-    {
-        return getPersistence().findByParentAffiliateIndex(parentAffiliateIndex, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, int start, int end,
-            OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().findByParentAffiliateIndex(parentAffiliateIndex, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, int start, int end,
-            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
-    {
-        return getPersistence().findByParentAffiliateIndex(parentAffiliateIndex, start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByParentAffiliateIndex_First(Long parentAffiliateIndex,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByParentAffiliateIndex_First(parentAffiliateIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByParentAffiliateIndex_First(Long parentAffiliateIndex,
-            OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByParentAffiliateIndex_First(parentAffiliateIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByParentAffiliateIndex_Last(Long parentAffiliateIndex,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByParentAffiliateIndex_Last(parentAffiliateIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByParentAffiliateIndex_Last(Long parentAffiliateIndex,
-            OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByParentAffiliateIndex_Last(parentAffiliateIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where parentAffiliateIndex = &#63;.
-     *
-     * @param affiliateIndex the primary key of the current affiliate hierarchy
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
-     *             key could not be found
-     */
-    public static AffiliateHierarchy[] findByParentAffiliateIndex_PrevAndNext(long affiliateIndex, Long parentAffiliateIndex,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByParentAffiliateIndex_PrevAndNext(affiliateIndex, parentAffiliateIndex, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the affiliate hierarchies where parentAffiliateIndex = &#63; from the
-     * database.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     */
-    public static void removeByParentAffiliateIndex(Long parentAffiliateIndex)
-    {
-        getPersistence().removeByParentAffiliateIndex(parentAffiliateIndex);
-    }
-
-
-    /**
-     * Returns the number of affiliate hierarchies where parentAffiliateIndex = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @return the number of matching affiliate hierarchies
-     */
-    public static int countByParentAffiliateIndex(Long parentAffiliateIndex)
-    {
-        return getPersistence().countByParentAffiliateIndex(parentAffiliateIndex);
-    }
-
-
-    /**
-     * Returns all the affiliate hierarchies where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @return the matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByIsRoot(Boolean isRoot)
-    {
-        return getPersistence().findByIsRoot(isRoot);
-    }
-
-
-    /**
-     * Returns a range of all the affiliate hierarchies where isRoot = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param isRoot the is root
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @return the range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, int start, int end)
-    {
-        return getPersistence().findByIsRoot(isRoot, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param isRoot the is root
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, int start, int end, OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().findByIsRoot(isRoot, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param isRoot the is root
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, int start, int end, OrderByComparator<AffiliateHierarchy> orderByComparator,
-            boolean useFinderCache)
-    {
-        return getPersistence().findByIsRoot(isRoot, start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByIsRoot_First(Boolean isRoot, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByIsRoot_First(isRoot, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByIsRoot_First(Boolean isRoot, OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByIsRoot_First(isRoot, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByIsRoot_Last(Boolean isRoot, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByIsRoot_Last(isRoot, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByIsRoot_Last(Boolean isRoot, OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByIsRoot_Last(isRoot, orderByComparator);
-    }
-
-
-    /**
-     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where isRoot = &#63;.
-     *
-     * @param affiliateIndex the primary key of the current affiliate hierarchy
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
-     *             key could not be found
-     */
-    public static AffiliateHierarchy[] findByIsRoot_PrevAndNext(long affiliateIndex, Boolean isRoot,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByIsRoot_PrevAndNext(affiliateIndex, isRoot, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the affiliate hierarchies where isRoot = &#63; from the database.
-     *
-     * @param isRoot the is root
-     */
-    public static void removeByIsRoot(Boolean isRoot)
-    {
-        getPersistence().removeByIsRoot(isRoot);
-    }
-
-
-    /**
-     * Returns the number of affiliate hierarchies where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @return the number of matching affiliate hierarchies
-     */
-    public static int countByIsRoot(Boolean isRoot)
-    {
-        return getPersistence().countByIsRoot(isRoot);
-    }
-
-
-    /**
-     * Returns all the affiliate hierarchies where rootParent = &#63; and level = &#63;.
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     * @return the matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level)
-    {
-        return getPersistence().findByRootParentAndLevel(rootParent, level);
-    }
-
-
-    /**
-     * Returns a range of all the affiliate hierarchies where rootParent = &#63; and level
-     * = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @return the range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, int start, int end)
-    {
-        return getPersistence().findByRootParentAndLevel(rootParent, level, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
-     * and level = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, int start, int end,
-            OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().findByRootParentAndLevel(rootParent, level, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
-     * and level = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, int start, int end,
-            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
-    {
-        return getPersistence().findByRootParentAndLevel(rootParent, level, start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByRootParentAndLevel_First(Long rootParent, int level,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByRootParentAndLevel_First(rootParent, level, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByRootParentAndLevel_First(Long rootParent, int level,
-            OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByRootParentAndLevel_First(rootParent, level, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByRootParentAndLevel_Last(Long rootParent, int level,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByRootParentAndLevel_Last(rootParent, level, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByRootParentAndLevel_Last(Long rootParent, int level,
-            OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByRootParentAndLevel_Last(rootParent, level, orderByComparator);
-    }
-
-
-    /**
-     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where rootParent = &#63; and level = &#63;.
-     *
-     * @param affiliateIndex the primary key of the current affiliate hierarchy
-     * @param rootParent the root parent
-     * @param level the level
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
-     *             key could not be found
-     */
-    public static AffiliateHierarchy[] findByRootParentAndLevel_PrevAndNext(long affiliateIndex, Long rootParent, int level,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByRootParentAndLevel_PrevAndNext(affiliateIndex, rootParent, level, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the affiliate hierarchies where rootParent = &#63; and level = &#63;
-     * from the database.
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     */
-    public static void removeByRootParentAndLevel(Long rootParent, int level)
-    {
-        getPersistence().removeByRootParentAndLevel(rootParent, level);
-    }
-
-
-    /**
-     * Returns the number of affiliate hierarchies where rootParent = &#63; and level =
-     * &#63;.
-     *
-     * @param rootParent the root parent
-     * @param level the level
-     * @return the number of matching affiliate hierarchies
-     */
-    public static int countByRootParentAndLevel(Long rootParent, int level)
-    {
-        return getPersistence().countByRootParentAndLevel(rootParent, level);
-    }
-
-
-    /**
-     * Returns all the affiliate hierarchies where rootParent = &#63;.
-     *
-     * @param rootParent the root parent
-     * @return the matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByRootParent(Long rootParent)
-    {
-        return getPersistence().findByRootParent(rootParent);
-    }
-
-
-    /**
-     * Returns a range of all the affiliate hierarchies where rootParent = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param rootParent the root parent
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @return the range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByRootParent(Long rootParent, int start, int end)
-    {
-        return getPersistence().findByRootParent(rootParent, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param rootParent the root parent
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByRootParent(Long rootParent, int start, int end,
-            OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().findByRootParent(rootParent, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param rootParent the root parent
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByRootParent(Long rootParent, int start, int end,
-            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
-    {
-        return getPersistence().findByRootParent(rootParent, start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;.
-     *
-     * @param rootParent the root parent
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByRootParent_First(Long rootParent, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByRootParent_First(rootParent, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;.
-     *
-     * @param rootParent the root parent
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByRootParent_First(Long rootParent, OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByRootParent_First(rootParent, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;.
-     *
-     * @param rootParent the root parent
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByRootParent_Last(Long rootParent, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByRootParent_Last(rootParent, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;.
-     *
-     * @param rootParent the root parent
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByRootParent_Last(Long rootParent, OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByRootParent_Last(rootParent, orderByComparator);
-    }
-
-
-    /**
-     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where rootParent = &#63;.
-     *
-     * @param affiliateIndex the primary key of the current affiliate hierarchy
-     * @param rootParent the root parent
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
-     *             key could not be found
-     */
-    public static AffiliateHierarchy[] findByRootParent_PrevAndNext(long affiliateIndex, Long rootParent,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByRootParent_PrevAndNext(affiliateIndex, rootParent, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the affiliate hierarchies where rootParent = &#63; from the database.
-     *
-     * @param rootParent the root parent
-     */
-    public static void removeByRootParent(Long rootParent)
-    {
-        getPersistence().removeByRootParent(rootParent);
-    }
-
-
-    /**
-     * Returns the number of affiliate hierarchies where rootParent = &#63;.
-     *
-     * @param rootParent the root parent
-     * @return the number of matching affiliate hierarchies
-     */
-    public static int countByRootParent(Long rootParent)
-    {
-        return getPersistence().countByRootParent(rootParent);
-    }
-
-
-    /**
-     * Returns all the affiliate hierarchies where noOfChildAllowed &gt; &#63;.
-     *
-     * @param noOfChildAllowed the no of child allowed
-     * @return the matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed)
-    {
-        return getPersistence().findByNoOfChildAllowed(noOfChildAllowed);
-    }
-
-
-    /**
-     * Returns a range of all the affiliate hierarchies where noOfChildAllowed &gt; &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param noOfChildAllowed the no of child allowed
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @return the range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, int start, int end)
-    {
-        return getPersistence().findByNoOfChildAllowed(noOfChildAllowed, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where noOfChildAllowed
-     * &gt; &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param noOfChildAllowed the no of child allowed
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, int start, int end,
-            OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().findByNoOfChildAllowed(noOfChildAllowed, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where noOfChildAllowed
-     * &gt; &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param noOfChildAllowed the no of child allowed
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public static List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, int start, int end,
-            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
-    {
-        return getPersistence().findByNoOfChildAllowed(noOfChildAllowed, start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where noOfChildAllowed
-     * &gt; &#63;.
-     *
-     * @param noOfChildAllowed the no of child allowed
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByNoOfChildAllowed_First(int noOfChildAllowed, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByNoOfChildAllowed_First(noOfChildAllowed, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where noOfChildAllowed
-     * &gt; &#63;.
-     *
-     * @param noOfChildAllowed the no of child allowed
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByNoOfChildAllowed_First(int noOfChildAllowed, OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByNoOfChildAllowed_First(noOfChildAllowed, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where noOfChildAllowed &gt;
-     * &#63;.
-     *
-     * @param noOfChildAllowed the no of child allowed
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public static AffiliateHierarchy findByNoOfChildAllowed_Last(int noOfChildAllowed, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByNoOfChildAllowed_Last(noOfChildAllowed, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where noOfChildAllowed &gt;
-     * &#63;.
-     *
-     * @param noOfChildAllowed the no of child allowed
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public static AffiliateHierarchy fetchByNoOfChildAllowed_Last(int noOfChildAllowed, OrderByComparator<AffiliateHierarchy> orderByComparator)
-    {
-        return getPersistence().fetchByNoOfChildAllowed_Last(noOfChildAllowed, orderByComparator);
-    }
-
-
-    /**
-     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where noOfChildAllowed &gt; &#63;.
-     *
-     * @param affiliateIndex the primary key of the current affiliate hierarchy
-     * @param noOfChildAllowed the no of child allowed
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
-     *             key could not be found
-     */
-    public static AffiliateHierarchy[] findByNoOfChildAllowed_PrevAndNext(long affiliateIndex, int noOfChildAllowed,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
-    {
-        return getPersistence().findByNoOfChildAllowed_PrevAndNext(affiliateIndex, noOfChildAllowed, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the affiliate hierarchies where noOfChildAllowed &gt; &#63; from the
-     * database.
-     *
-     * @param noOfChildAllowed the no of child allowed
-     */
-    public static void removeByNoOfChildAllowed(int noOfChildAllowed)
-    {
-        getPersistence().removeByNoOfChildAllowed(noOfChildAllowed);
-    }
-
-
-    /**
-     * Returns the number of affiliate hierarchies where noOfChildAllowed &gt; &#63;.
-     *
-     * @param noOfChildAllowed the no of child allowed
-     * @return the number of matching affiliate hierarchies
-     */
-    public static int countByNoOfChildAllowed(int noOfChildAllowed)
-    {
-        return getPersistence().countByNoOfChildAllowed(noOfChildAllowed);
-    }
-
-
-    /**
      * Returns all the affiliate hierarchies where parentAffiliateIndex = &#63; and
-     * noOfChildAllowed &gt; &#63;.
+     * companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
-     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
-    public static List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed)
+    public static List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId)
     {
-        return getPersistence().findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed);
+        return getPersistence().findByParentAffiliateIndex(parentAffiliateIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the affiliate hierarchies where parentAffiliateIndex = &#63;
-     * and noOfChildAllowed &gt; &#63;.
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1205,20 +167,20 @@ public class AffiliateHierarchyUtil
      * </p>
      *
      * @param parentAffiliateIndex the parent affiliate index
-     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
-    public static List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, int start, int end)
+    public static List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, start, end);
+        return getPersistence().findByParentAffiliateIndex(parentAffiliateIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63;.
+     * parentAffiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1232,23 +194,23 @@ public class AffiliateHierarchyUtil
      * </p>
      *
      * @param parentAffiliateIndex the parent affiliate index
-     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliate hierarchies
      */
-    public static List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, int start, int end,
+    public static List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        return getPersistence().findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, start, end, orderByComparator);
+        return getPersistence().findByParentAffiliateIndex(parentAffiliateIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63;.
+     * parentAffiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1262,7 +224,7 @@ public class AffiliateHierarchyUtil
      * </p>
      *
      * @param parentAffiliateIndex the parent affiliate index
-     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1270,95 +232,1228 @@ public class AffiliateHierarchyUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliate hierarchies
      */
-    public static List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, int start, int end,
+    public static List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByParentAffiliateIndex(parentAffiliateIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
-     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public static AffiliateHierarchy findByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed,
+    public static AffiliateHierarchy findByParentAffiliateIndex_First(Long parentAffiliateIndex, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
     {
-        return getPersistence().findByParentAndChildAllowed_First(parentAffiliateIndex, noOfChildAllowed, orderByComparator);
+        return getPersistence().findByParentAffiliateIndex_First(parentAffiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
-     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public static AffiliateHierarchy fetchByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed,
+    public static AffiliateHierarchy fetchByParentAffiliateIndex_First(Long parentAffiliateIndex, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        return getPersistence().fetchByParentAndChildAllowed_First(parentAffiliateIndex, noOfChildAllowed, orderByComparator);
+        return getPersistence().fetchByParentAffiliateIndex_First(parentAffiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
-     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public static AffiliateHierarchy findByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed,
+    public static AffiliateHierarchy findByParentAffiliateIndex_Last(Long parentAffiliateIndex, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
     {
-        return getPersistence().findByParentAndChildAllowed_Last(parentAffiliateIndex, noOfChildAllowed, orderByComparator);
+        return getPersistence().findByParentAffiliateIndex_Last(parentAffiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
-     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public static AffiliateHierarchy fetchByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed,
+    public static AffiliateHierarchy fetchByParentAffiliateIndex_Last(Long parentAffiliateIndex, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        return getPersistence().fetchByParentAndChildAllowed_Last(parentAffiliateIndex, noOfChildAllowed, orderByComparator);
+        return getPersistence().fetchByParentAffiliateIndex_Last(parentAffiliateIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where parentAffiliateIndex = &#63; and companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    public static AffiliateHierarchy[] findByParentAffiliateIndex_PrevAndNext(long affiliateIndex, Long parentAffiliateIndex, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByParentAffiliateIndex_PrevAndNext(affiliateIndex, parentAffiliateIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the affiliate hierarchies where parentAffiliateIndex = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     */
+    public static void removeByParentAffiliateIndex(Long parentAffiliateIndex, long companyId)
+    {
+        getPersistence().removeByParentAffiliateIndex(parentAffiliateIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of affiliate hierarchies where parentAffiliateIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @return the number of matching affiliate hierarchies
+     */
+    public static int countByParentAffiliateIndex(Long parentAffiliateIndex, long companyId)
+    {
+        return getPersistence().countByParentAffiliateIndex(parentAffiliateIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the affiliate hierarchies where isRoot = &#63; and companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @return the matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId)
+    {
+        return getPersistence().findByIsRoot(isRoot, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate hierarchies where isRoot = &#63; and companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId, int start, int end)
+    {
+        return getPersistence().findByIsRoot(isRoot, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().findByIsRoot(isRoot, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByIsRoot(isRoot, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByIsRoot_First(Boolean isRoot, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByIsRoot_First(isRoot, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByIsRoot_First(Boolean isRoot, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByIsRoot_First(isRoot, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByIsRoot_Last(Boolean isRoot, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByIsRoot_Last(isRoot, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByIsRoot_Last(Boolean isRoot, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByIsRoot_Last(isRoot, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where isRoot = &#63; and companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    public static AffiliateHierarchy[] findByIsRoot_PrevAndNext(long affiliateIndex, Boolean isRoot, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByIsRoot_PrevAndNext(affiliateIndex, isRoot, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the affiliate hierarchies where isRoot = &#63; and companyId = &#63;
+     * from the database.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     */
+    public static void removeByIsRoot(Boolean isRoot, long companyId)
+    {
+        getPersistence().removeByIsRoot(isRoot, companyId);
+    }
+
+
+    /**
+     * Returns the number of affiliate hierarchies where isRoot = &#63; and companyId =
+     * &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @return the number of matching affiliate hierarchies
+     */
+    public static int countByIsRoot(Boolean isRoot, long companyId)
+    {
+        return getPersistence().countByIsRoot(isRoot, companyId);
+    }
+
+
+    /**
+     * Returns all the affiliate hierarchies where rootParent = &#63; and level = &#63;
+     * and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @return the matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId)
+    {
+        return getPersistence().findByRootParentAndLevel(rootParent, level, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate hierarchies where rootParent = &#63; and level
+     * = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId, int start, int end)
+    {
+        return getPersistence().findByRootParentAndLevel(rootParent, level, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
+     * and level = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().findByRootParentAndLevel(rootParent, level, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
+     * and level = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByRootParentAndLevel(rootParent, level, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and level = &#63; and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByRootParentAndLevel_First(Long rootParent, int level, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByRootParentAndLevel_First(rootParent, level, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and level = &#63; and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByRootParentAndLevel_First(Long rootParent, int level, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByRootParentAndLevel_First(rootParent, level, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and level = &#63; and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByRootParentAndLevel_Last(Long rootParent, int level, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByRootParentAndLevel_Last(rootParent, level, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and level = &#63; and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByRootParentAndLevel_Last(Long rootParent, int level, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByRootParentAndLevel_Last(rootParent, level, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where rootParent = &#63; and level = &#63; and companyId =
+     * &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    public static AffiliateHierarchy[] findByRootParentAndLevel_PrevAndNext(long affiliateIndex, Long rootParent, int level, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByRootParentAndLevel_PrevAndNext(affiliateIndex, rootParent, level, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the affiliate hierarchies where rootParent = &#63; and level = &#63;
+     * and companyId = &#63; from the database.
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     */
+    public static void removeByRootParentAndLevel(Long rootParent, int level, long companyId)
+    {
+        getPersistence().removeByRootParentAndLevel(rootParent, level, companyId);
+    }
+
+
+    /**
+     * Returns the number of affiliate hierarchies where rootParent = &#63; and level =
+     * &#63; and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param level the level
+     * @param companyId the company ID
+     * @return the number of matching affiliate hierarchies
+     */
+    public static int countByRootParentAndLevel(Long rootParent, int level, long companyId)
+    {
+        return getPersistence().countByRootParentAndLevel(rootParent, level, companyId);
+    }
+
+
+    /**
+     * Returns all the affiliate hierarchies where rootParent = &#63; and companyId =
+     * &#63;.
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @return the matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId)
+    {
+        return getPersistence().findByRootParent(rootParent, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate hierarchies where rootParent = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId, int start, int end)
+    {
+        return getPersistence().findByRootParent(rootParent, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
+     * and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().findByRootParent(rootParent, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
+     * and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByRootParent(rootParent, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByRootParent_First(Long rootParent, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByRootParent_First(rootParent, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByRootParent_First(Long rootParent, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByRootParent_First(rootParent, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByRootParent_Last(Long rootParent, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByRootParent_Last(rootParent, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByRootParent_Last(Long rootParent, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByRootParent_Last(rootParent, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where rootParent = &#63; and companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    public static AffiliateHierarchy[] findByRootParent_PrevAndNext(long affiliateIndex, Long rootParent, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByRootParent_PrevAndNext(affiliateIndex, rootParent, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the affiliate hierarchies where rootParent = &#63; and companyId =
+     * &#63; from the database.
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     */
+    public static void removeByRootParent(Long rootParent, long companyId)
+    {
+        getPersistence().removeByRootParent(rootParent, companyId);
+    }
+
+
+    /**
+     * Returns the number of affiliate hierarchies where rootParent = &#63; and companyId
+     * = &#63;.
+     *
+     * @param rootParent the root parent
+     * @param companyId the company ID
+     * @return the number of matching affiliate hierarchies
+     */
+    public static int countByRootParent(Long rootParent, long companyId)
+    {
+        return getPersistence().countByRootParent(rootParent, companyId);
+    }
+
+
+    /**
+     * Returns all the affiliate hierarchies where noOfChildAllowed &gt; &#63; and
+     * companyId = &#63;.
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @return the matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId)
+    {
+        return getPersistence().findByNoOfChildAllowed(noOfChildAllowed, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate hierarchies where noOfChildAllowed &gt; &#63;
+     * and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId, int start, int end)
+    {
+        return getPersistence().findByNoOfChildAllowed(noOfChildAllowed, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where noOfChildAllowed
+     * &gt; &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().findByNoOfChildAllowed(noOfChildAllowed, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where noOfChildAllowed
+     * &gt; &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByNoOfChildAllowed(noOfChildAllowed, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where noOfChildAllowed
+     * &gt; &#63; and companyId = &#63;.
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByNoOfChildAllowed_First(int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByNoOfChildAllowed_First(noOfChildAllowed, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where noOfChildAllowed
+     * &gt; &#63; and companyId = &#63;.
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByNoOfChildAllowed_First(int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByNoOfChildAllowed_First(noOfChildAllowed, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where noOfChildAllowed &gt;
+     * &#63; and companyId = &#63;.
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByNoOfChildAllowed_Last(int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByNoOfChildAllowed_Last(noOfChildAllowed, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where noOfChildAllowed &gt;
+     * &#63; and companyId = &#63;.
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByNoOfChildAllowed_Last(int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByNoOfChildAllowed_Last(noOfChildAllowed, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where noOfChildAllowed &gt; &#63; and companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    public static AffiliateHierarchy[] findByNoOfChildAllowed_PrevAndNext(long affiliateIndex, int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByNoOfChildAllowed_PrevAndNext(affiliateIndex, noOfChildAllowed, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the affiliate hierarchies where noOfChildAllowed &gt; &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     */
+    public static void removeByNoOfChildAllowed(int noOfChildAllowed, long companyId)
+    {
+        getPersistence().removeByNoOfChildAllowed(noOfChildAllowed, companyId);
+    }
+
+
+    /**
+     * Returns the number of affiliate hierarchies where noOfChildAllowed &gt; &#63; and
+     * companyId = &#63;.
+     *
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @return the number of matching affiliate hierarchies
+     */
+    public static int countByNoOfChildAllowed(int noOfChildAllowed, long companyId)
+    {
+        return getPersistence().countByNoOfChildAllowed(noOfChildAllowed, companyId);
+    }
+
+
+    /**
+     * Returns all the affiliate hierarchies where parentAffiliateIndex = &#63; and
+     * noOfChildAllowed &gt; &#63; and companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @return the matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId)
+    {
+        return getPersistence().findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate hierarchies where parentAffiliateIndex = &#63;
+     * and noOfChildAllowed &gt; &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId, int start,
+            int end)
+    {
+        return getPersistence().findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where
+     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId, int start,
+            int end, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where
+     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId, int start,
+            int end, OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId, start, end, orderByComparator,
+                useFinderCache);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByParentAndChildAllowed_First(parentAffiliateIndex, noOfChildAllowed, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByParentAndChildAllowed_First(parentAffiliateIndex, noOfChildAllowed, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByParentAndChildAllowed_Last(parentAffiliateIndex, noOfChildAllowed, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByParentAndChildAllowed_Last(parentAffiliateIndex, noOfChildAllowed, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
      * in the ordered set where parentAffiliateIndex = &#63; and noOfChildAllowed &gt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
@@ -1366,36 +1461,240 @@ public class AffiliateHierarchyUtil
      *             key could not be found
      */
     public static AffiliateHierarchy[] findByParentAndChildAllowed_PrevAndNext(long affiliateIndex, Long parentAffiliateIndex, int noOfChildAllowed,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+            long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
     {
-        return getPersistence().findByParentAndChildAllowed_PrevAndNext(affiliateIndex, parentAffiliateIndex, noOfChildAllowed, orderByComparator);
+        return getPersistence().findByParentAndChildAllowed_PrevAndNext(affiliateIndex, parentAffiliateIndex, noOfChildAllowed, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Removes all the affiliate hierarchies where parentAffiliateIndex = &#63; and
-     * noOfChildAllowed &gt; &#63; from the database.
+     * noOfChildAllowed &gt; &#63; and companyId = &#63; from the database.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      */
-    public static void removeByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed)
+    public static void removeByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId)
     {
-        getPersistence().removeByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed);
+        getPersistence().removeByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId);
     }
 
 
     /**
      * Returns the number of affiliate hierarchies where parentAffiliateIndex = &#63; and
-     * noOfChildAllowed &gt; &#63;.
+     * noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
-    public static int countByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed)
+    public static int countByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId)
     {
-        return getPersistence().countByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed);
+        return getPersistence().countByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId);
+    }
+
+
+    /**
+     * Returns all the affiliate hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public static List<AffiliateHierarchy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByCompanyId_First(long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByCompanyId_First(long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public static AffiliateHierarchy findByCompanyId_Last(long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public static AffiliateHierarchy fetchByCompanyId_Last(long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    public static AffiliateHierarchy[] findByCompanyId_PrevAndNext(long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(affiliateIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the affiliate hierarchies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of affiliate hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliate hierarchies
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

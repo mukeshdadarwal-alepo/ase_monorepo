@@ -33,6 +33,7 @@ public class AffiliateCommissionSoap implements Serializable
     public static AffiliateCommissionSoap toSoapModel(AffiliateCommission model)
     {
         AffiliateCommissionSoap soapModel = new AffiliateCommissionSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAffiliateCommissionIndex(model.getAffiliateCommissionIndex());
         soapModel.setAffiliateUserIndex(model.getAffiliateUserIndex());
         soapModel.setBillIndex(model.getBillIndex());
@@ -100,6 +101,18 @@ public class AffiliateCommissionSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAffiliateCommissionIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -198,6 +211,7 @@ public class AffiliateCommissionSoap implements Serializable
         _locationId = locationId;
     }
 
+    private long _companyId;
     private long _affiliateCommissionIndex;
     private int _affiliateUserIndex;
     private int _billIndex;

@@ -138,86 +138,97 @@ public class AffiliatesUtil
 
 
     /**
-     * Returns the affiliates where affiliateName = &#63; or throws a
-     * <code>NoSuchAffiliatesException</code> if it could not be found.
+     * Returns the affiliates where affiliateName = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchAffiliatesException</code> if it could not be found.
      *
      * @param affiliateName the affiliate name
+     * @param companyId the company ID
      * @return the matching affiliates
      * @throws NoSuchAffiliatesException if a matching affiliates could not be found
      */
-    public static Affiliates findByAffiliateName(String affiliateName) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
+    public static Affiliates findByAffiliateName(String affiliateName, long companyId)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().findByAffiliateName(affiliateName);
+        return getPersistence().findByAffiliateName(affiliateName, companyId);
     }
 
 
     /**
-     * Returns the affiliates where affiliateName = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the affiliates where affiliateName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param affiliateName the affiliate name
+     * @param companyId the company ID
      * @return the matching affiliates, or <code>null</code> if a matching affiliates
      *         could not be found
      */
-    public static Affiliates fetchByAffiliateName(String affiliateName)
+    public static Affiliates fetchByAffiliateName(String affiliateName, long companyId)
     {
-        return getPersistence().fetchByAffiliateName(affiliateName);
+        return getPersistence().fetchByAffiliateName(affiliateName, companyId);
     }
 
 
     /**
-     * Returns the affiliates where affiliateName = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the affiliates where affiliateName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param affiliateName the affiliate name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching affiliates, or <code>null</code> if a matching affiliates
      *         could not be found
      */
-    public static Affiliates fetchByAffiliateName(String affiliateName, boolean useFinderCache)
+    public static Affiliates fetchByAffiliateName(String affiliateName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByAffiliateName(affiliateName, useFinderCache);
+        return getPersistence().fetchByAffiliateName(affiliateName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the affiliates where affiliateName = &#63; from the database.
+     * Removes the affiliates where affiliateName = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param affiliateName the affiliate name
+     * @param companyId the company ID
      * @return the affiliates that was removed
      */
-    public static Affiliates removeByAffiliateName(String affiliateName) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
+    public static Affiliates removeByAffiliateName(String affiliateName, long companyId)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().removeByAffiliateName(affiliateName);
+        return getPersistence().removeByAffiliateName(affiliateName, companyId);
     }
 
 
     /**
-     * Returns the number of affiliateses where affiliateName = &#63;.
+     * Returns the number of affiliateses where affiliateName = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateName the affiliate name
+     * @param companyId the company ID
      * @return the number of matching affiliateses
      */
-    public static int countByAffiliateName(String affiliateName)
+    public static int countByAffiliateName(String affiliateName, long companyId)
     {
-        return getPersistence().countByAffiliateName(affiliateName);
+        return getPersistence().countByAffiliateName(affiliateName, companyId);
     }
 
 
     /**
-     * Returns all the affiliateses where accountStatus = &#63;.
+     * Returns all the affiliateses where accountStatus = &#63; and companyId = &#63;.
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @return the matching affiliateses
      */
-    public static List<Affiliates> findByAccountStatus(int accountStatus)
+    public static List<Affiliates> findByAccountStatus(int accountStatus, long companyId)
     {
-        return getPersistence().findByAccountStatus(accountStatus);
+        return getPersistence().findByAccountStatus(accountStatus, companyId);
     }
 
 
     /**
-     * Returns a range of all the affiliateses where accountStatus = &#63;.
+     * Returns a range of all the affiliateses where accountStatus = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -231,18 +242,20 @@ public class AffiliatesUtil
      * </p>
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliateses
      * @param end the upper bound of the range of affiliateses (not inclusive)
      * @return the range of matching affiliateses
      */
-    public static List<Affiliates> findByAccountStatus(int accountStatus, int start, int end)
+    public static List<Affiliates> findByAccountStatus(int accountStatus, long companyId, int start, int end)
     {
-        return getPersistence().findByAccountStatus(accountStatus, start, end);
+        return getPersistence().findByAccountStatus(accountStatus, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the affiliateses where accountStatus = &#63;.
+     * Returns an ordered range of all the affiliateses where accountStatus = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -256,20 +269,23 @@ public class AffiliatesUtil
      * </p>
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliateses
      * @param end the upper bound of the range of affiliateses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliateses
      */
-    public static List<Affiliates> findByAccountStatus(int accountStatus, int start, int end, OrderByComparator<Affiliates> orderByComparator)
+    public static List<Affiliates> findByAccountStatus(int accountStatus, long companyId, int start, int end,
+            OrderByComparator<Affiliates> orderByComparator)
     {
-        return getPersistence().findByAccountStatus(accountStatus, start, end, orderByComparator);
+        return getPersistence().findByAccountStatus(accountStatus, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the affiliateses where accountStatus = &#63;.
+     * Returns an ordered range of all the affiliateses where accountStatus = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -283,6 +299,7 @@ public class AffiliatesUtil
      * </p>
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliateses
      * @param end the upper bound of the range of affiliateses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -290,133 +307,148 @@ public class AffiliatesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliateses
      */
-    public static List<Affiliates> findByAccountStatus(int accountStatus, int start, int end, OrderByComparator<Affiliates> orderByComparator,
-            boolean useFinderCache)
+    public static List<Affiliates> findByAccountStatus(int accountStatus, long companyId, int start, int end,
+            OrderByComparator<Affiliates> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByAccountStatus(accountStatus, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByAccountStatus(accountStatus, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first affiliates in the ordered set where accountStatus = &#63;.
+     * Returns the first affiliates in the ordered set where accountStatus = &#63; and
+     * companyId = &#63;.
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliates
      * @throws NoSuchAffiliatesException if a matching affiliates could not be found
      */
-    public static Affiliates findByAccountStatus_First(int accountStatus, OrderByComparator<Affiliates> orderByComparator)
+    public static Affiliates findByAccountStatus_First(int accountStatus, long companyId, OrderByComparator<Affiliates> orderByComparator)
             throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().findByAccountStatus_First(accountStatus, orderByComparator);
+        return getPersistence().findByAccountStatus_First(accountStatus, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first affiliates in the ordered set where accountStatus = &#63;.
+     * Returns the first affiliates in the ordered set where accountStatus = &#63; and
+     * companyId = &#63;.
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliates, or <code>null</code> if a matching
      *         affiliates could not be found
      */
-    public static Affiliates fetchByAccountStatus_First(int accountStatus, OrderByComparator<Affiliates> orderByComparator)
+    public static Affiliates fetchByAccountStatus_First(int accountStatus, long companyId, OrderByComparator<Affiliates> orderByComparator)
     {
-        return getPersistence().fetchByAccountStatus_First(accountStatus, orderByComparator);
+        return getPersistence().fetchByAccountStatus_First(accountStatus, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last affiliates in the ordered set where accountStatus = &#63;.
+     * Returns the last affiliates in the ordered set where accountStatus = &#63; and
+     * companyId = &#63;.
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliates
      * @throws NoSuchAffiliatesException if a matching affiliates could not be found
      */
-    public static Affiliates findByAccountStatus_Last(int accountStatus, OrderByComparator<Affiliates> orderByComparator)
+    public static Affiliates findByAccountStatus_Last(int accountStatus, long companyId, OrderByComparator<Affiliates> orderByComparator)
             throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().findByAccountStatus_Last(accountStatus, orderByComparator);
+        return getPersistence().findByAccountStatus_Last(accountStatus, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last affiliates in the ordered set where accountStatus = &#63;.
+     * Returns the last affiliates in the ordered set where accountStatus = &#63; and
+     * companyId = &#63;.
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliates, or <code>null</code> if a matching affiliates
      *         could not be found
      */
-    public static Affiliates fetchByAccountStatus_Last(int accountStatus, OrderByComparator<Affiliates> orderByComparator)
+    public static Affiliates fetchByAccountStatus_Last(int accountStatus, long companyId, OrderByComparator<Affiliates> orderByComparator)
     {
-        return getPersistence().fetchByAccountStatus_Last(accountStatus, orderByComparator);
+        return getPersistence().fetchByAccountStatus_Last(accountStatus, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the affiliateses before and after the current affiliates in the ordered set
-     * where accountStatus = &#63;.
+     * where accountStatus = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliates
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliates
      * @throws NoSuchAffiliatesException if a affiliates with the primary key could not be
      *             found
      */
-    public static Affiliates[] findByAccountStatus_PrevAndNext(long affiliateIndex, int accountStatus,
+    public static Affiliates[] findByAccountStatus_PrevAndNext(long affiliateIndex, int accountStatus, long companyId,
             OrderByComparator<Affiliates> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().findByAccountStatus_PrevAndNext(affiliateIndex, accountStatus, orderByComparator);
+        return getPersistence().findByAccountStatus_PrevAndNext(affiliateIndex, accountStatus, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the affiliateses where accountStatus = &#63; from the database.
+     * Removes all the affiliateses where accountStatus = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      */
-    public static void removeByAccountStatus(int accountStatus)
+    public static void removeByAccountStatus(int accountStatus, long companyId)
     {
-        getPersistence().removeByAccountStatus(accountStatus);
+        getPersistence().removeByAccountStatus(accountStatus, companyId);
     }
 
 
     /**
-     * Returns the number of affiliateses where accountStatus = &#63;.
+     * Returns the number of affiliateses where accountStatus = &#63; and companyId =
+     * &#63;.
      *
      * @param accountStatus the account status
+     * @param companyId the company ID
      * @return the number of matching affiliateses
      */
-    public static int countByAccountStatus(int accountStatus)
+    public static int countByAccountStatus(int accountStatus, long companyId)
     {
-        return getPersistence().countByAccountStatus(accountStatus);
+        return getPersistence().countByAccountStatus(accountStatus, companyId);
     }
 
 
     /**
-     * Returns all the affiliateses where accountStatus = &#63; and partnerType = &#63;.
+     * Returns all the affiliateses where accountStatus = &#63; and partnerType = &#63;
+     * and companyId = &#63;.
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @return the matching affiliateses
      */
-    public static List<Affiliates> findByAccountStatusAndPartnerType(int accountStatus, int partnerType)
+    public static List<Affiliates> findByAccountStatusAndPartnerType(int accountStatus, int partnerType, long companyId)
     {
-        return getPersistence().findByAccountStatusAndPartnerType(accountStatus, partnerType);
+        return getPersistence().findByAccountStatusAndPartnerType(accountStatus, partnerType, companyId);
     }
 
 
     /**
      * Returns a range of all the affiliateses where accountStatus = &#63; and partnerType
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -431,19 +463,20 @@ public class AffiliatesUtil
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliateses
      * @param end the upper bound of the range of affiliateses (not inclusive)
      * @return the range of matching affiliateses
      */
-    public static List<Affiliates> findByAccountStatusAndPartnerType(int accountStatus, int partnerType, int start, int end)
+    public static List<Affiliates> findByAccountStatusAndPartnerType(int accountStatus, int partnerType, long companyId, int start, int end)
     {
-        return getPersistence().findByAccountStatusAndPartnerType(accountStatus, partnerType, start, end);
+        return getPersistence().findByAccountStatusAndPartnerType(accountStatus, partnerType, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the affiliateses where accountStatus = &#63; and
-     * partnerType = &#63;.
+     * partnerType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -458,22 +491,23 @@ public class AffiliatesUtil
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliateses
      * @param end the upper bound of the range of affiliateses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliateses
      */
-    public static List<Affiliates> findByAccountStatusAndPartnerType(int accountStatus, int partnerType, int start, int end,
+    public static List<Affiliates> findByAccountStatusAndPartnerType(int accountStatus, int partnerType, long companyId, int start, int end,
             OrderByComparator<Affiliates> orderByComparator)
     {
-        return getPersistence().findByAccountStatusAndPartnerType(accountStatus, partnerType, start, end, orderByComparator);
+        return getPersistence().findByAccountStatusAndPartnerType(accountStatus, partnerType, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the affiliateses where accountStatus = &#63; and
-     * partnerType = &#63;.
+     * partnerType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -488,6 +522,7 @@ public class AffiliatesUtil
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliateses
      * @param end the upper bound of the range of affiliateses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -495,196 +530,407 @@ public class AffiliatesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliateses
      */
-    public static List<Affiliates> findByAccountStatusAndPartnerType(int accountStatus, int partnerType, int start, int end,
+    public static List<Affiliates> findByAccountStatusAndPartnerType(int accountStatus, int partnerType, long companyId, int start, int end,
             OrderByComparator<Affiliates> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByAccountStatusAndPartnerType(accountStatus, partnerType, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByAccountStatusAndPartnerType(accountStatus, partnerType, companyId, start, end, orderByComparator,
+                useFinderCache);
     }
 
 
     /**
      * Returns the first affiliates in the ordered set where accountStatus = &#63; and
-     * partnerType = &#63;.
+     * partnerType = &#63; and companyId = &#63;.
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliates
      * @throws NoSuchAffiliatesException if a matching affiliates could not be found
      */
-    public static Affiliates findByAccountStatusAndPartnerType_First(int accountStatus, int partnerType,
+    public static Affiliates findByAccountStatusAndPartnerType_First(int accountStatus, int partnerType, long companyId,
             OrderByComparator<Affiliates> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().findByAccountStatusAndPartnerType_First(accountStatus, partnerType, orderByComparator);
+        return getPersistence().findByAccountStatusAndPartnerType_First(accountStatus, partnerType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first affiliates in the ordered set where accountStatus = &#63; and
-     * partnerType = &#63;.
+     * partnerType = &#63; and companyId = &#63;.
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliates, or <code>null</code> if a matching
      *         affiliates could not be found
      */
-    public static Affiliates fetchByAccountStatusAndPartnerType_First(int accountStatus, int partnerType,
+    public static Affiliates fetchByAccountStatusAndPartnerType_First(int accountStatus, int partnerType, long companyId,
             OrderByComparator<Affiliates> orderByComparator)
     {
-        return getPersistence().fetchByAccountStatusAndPartnerType_First(accountStatus, partnerType, orderByComparator);
+        return getPersistence().fetchByAccountStatusAndPartnerType_First(accountStatus, partnerType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last affiliates in the ordered set where accountStatus = &#63; and
-     * partnerType = &#63;.
+     * partnerType = &#63; and companyId = &#63;.
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliates
      * @throws NoSuchAffiliatesException if a matching affiliates could not be found
      */
-    public static Affiliates findByAccountStatusAndPartnerType_Last(int accountStatus, int partnerType,
+    public static Affiliates findByAccountStatusAndPartnerType_Last(int accountStatus, int partnerType, long companyId,
             OrderByComparator<Affiliates> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().findByAccountStatusAndPartnerType_Last(accountStatus, partnerType, orderByComparator);
+        return getPersistence().findByAccountStatusAndPartnerType_Last(accountStatus, partnerType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last affiliates in the ordered set where accountStatus = &#63; and
-     * partnerType = &#63;.
+     * partnerType = &#63; and companyId = &#63;.
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliates, or <code>null</code> if a matching affiliates
      *         could not be found
      */
-    public static Affiliates fetchByAccountStatusAndPartnerType_Last(int accountStatus, int partnerType,
+    public static Affiliates fetchByAccountStatusAndPartnerType_Last(int accountStatus, int partnerType, long companyId,
             OrderByComparator<Affiliates> orderByComparator)
     {
-        return getPersistence().fetchByAccountStatusAndPartnerType_Last(accountStatus, partnerType, orderByComparator);
+        return getPersistence().fetchByAccountStatusAndPartnerType_Last(accountStatus, partnerType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the affiliateses before and after the current affiliates in the ordered set
-     * where accountStatus = &#63; and partnerType = &#63;.
+     * where accountStatus = &#63; and partnerType = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliates
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliates
      * @throws NoSuchAffiliatesException if a affiliates with the primary key could not be
      *             found
      */
-    public static Affiliates[] findByAccountStatusAndPartnerType_PrevAndNext(long affiliateIndex, int accountStatus, int partnerType,
+    public static Affiliates[] findByAccountStatusAndPartnerType_PrevAndNext(long affiliateIndex, int accountStatus, int partnerType, long companyId,
             OrderByComparator<Affiliates> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().findByAccountStatusAndPartnerType_PrevAndNext(affiliateIndex, accountStatus, partnerType, orderByComparator);
+        return getPersistence().findByAccountStatusAndPartnerType_PrevAndNext(affiliateIndex, accountStatus, partnerType, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Removes all the affiliateses where accountStatus = &#63; and partnerType = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      */
-    public static void removeByAccountStatusAndPartnerType(int accountStatus, int partnerType)
+    public static void removeByAccountStatusAndPartnerType(int accountStatus, int partnerType, long companyId)
     {
-        getPersistence().removeByAccountStatusAndPartnerType(accountStatus, partnerType);
+        getPersistence().removeByAccountStatusAndPartnerType(accountStatus, partnerType, companyId);
     }
 
 
     /**
      * Returns the number of affiliateses where accountStatus = &#63; and partnerType =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param accountStatus the account status
      * @param partnerType the partner type
+     * @param companyId the company ID
      * @return the number of matching affiliateses
      */
-    public static int countByAccountStatusAndPartnerType(int accountStatus, int partnerType)
+    public static int countByAccountStatusAndPartnerType(int accountStatus, int partnerType, long companyId)
     {
-        return getPersistence().countByAccountStatusAndPartnerType(accountStatus, partnerType);
+        return getPersistence().countByAccountStatusAndPartnerType(accountStatus, partnerType, companyId);
     }
 
 
     /**
-     * Returns the affiliates where phone = &#63; or throws a
+     * Returns the affiliates where phone = &#63; and companyId = &#63; or throws a
      * <code>NoSuchAffiliatesException</code> if it could not be found.
      *
      * @param phone the phone
+     * @param companyId the company ID
      * @return the matching affiliates
      * @throws NoSuchAffiliatesException if a matching affiliates could not be found
      */
-    public static Affiliates findByMobileNumber(String phone) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
+    public static Affiliates findByMobileNumber(String phone, long companyId) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().findByMobileNumber(phone);
+        return getPersistence().findByMobileNumber(phone, companyId);
     }
 
 
     /**
-     * Returns the affiliates where phone = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the affiliates where phone = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param phone the phone
+     * @param companyId the company ID
      * @return the matching affiliates, or <code>null</code> if a matching affiliates
      *         could not be found
      */
-    public static Affiliates fetchByMobileNumber(String phone)
+    public static Affiliates fetchByMobileNumber(String phone, long companyId)
     {
-        return getPersistence().fetchByMobileNumber(phone);
+        return getPersistence().fetchByMobileNumber(phone, companyId);
     }
 
 
     /**
-     * Returns the affiliates where phone = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the affiliates where phone = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param phone the phone
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching affiliates, or <code>null</code> if a matching affiliates
      *         could not be found
      */
-    public static Affiliates fetchByMobileNumber(String phone, boolean useFinderCache)
+    public static Affiliates fetchByMobileNumber(String phone, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByMobileNumber(phone, useFinderCache);
+        return getPersistence().fetchByMobileNumber(phone, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the affiliates where phone = &#63; from the database.
+     * Removes the affiliates where phone = &#63; and companyId = &#63; from the database.
      *
      * @param phone the phone
+     * @param companyId the company ID
      * @return the affiliates that was removed
      */
-    public static Affiliates removeByMobileNumber(String phone) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
+    public static Affiliates removeByMobileNumber(String phone, long companyId) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
     {
-        return getPersistence().removeByMobileNumber(phone);
+        return getPersistence().removeByMobileNumber(phone, companyId);
     }
 
 
     /**
-     * Returns the number of affiliateses where phone = &#63;.
+     * Returns the number of affiliateses where phone = &#63; and companyId = &#63;.
      *
      * @param phone the phone
+     * @param companyId the company ID
      * @return the number of matching affiliateses
      */
-    public static int countByMobileNumber(String phone)
+    public static int countByMobileNumber(String phone, long companyId)
     {
-        return getPersistence().countByMobileNumber(phone);
+        return getPersistence().countByMobileNumber(phone, companyId);
+    }
+
+
+    /**
+     * Returns all the affiliateses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliateses
+     */
+    public static List<Affiliates> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the affiliateses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliatesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliateses
+     * @param end the upper bound of the range of affiliateses (not inclusive)
+     * @return the range of matching affiliateses
+     */
+    public static List<Affiliates> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliateses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliatesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliateses
+     * @param end the upper bound of the range of affiliateses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliateses
+     */
+    public static List<Affiliates> findByCompanyId(long companyId, int start, int end, OrderByComparator<Affiliates> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliateses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliatesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliateses
+     * @param end the upper bound of the range of affiliateses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliateses
+     */
+    public static List<Affiliates> findByCompanyId(long companyId, int start, int end, OrderByComparator<Affiliates> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first affiliates in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliates
+     * @throws NoSuchAffiliatesException if a matching affiliates could not be found
+     */
+    public static Affiliates findByCompanyId_First(long companyId, OrderByComparator<Affiliates> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first affiliates in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliates, or <code>null</code> if a matching
+     *         affiliates could not be found
+     */
+    public static Affiliates fetchByCompanyId_First(long companyId, OrderByComparator<Affiliates> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliates in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliates
+     * @throws NoSuchAffiliatesException if a matching affiliates could not be found
+     */
+    public static Affiliates findByCompanyId_Last(long companyId, OrderByComparator<Affiliates> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliates in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliates, or <code>null</code> if a matching affiliates
+     *         could not be found
+     */
+    public static Affiliates fetchByCompanyId_Last(long companyId, OrderByComparator<Affiliates> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the affiliateses before and after the current affiliates in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliates
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliates
+     * @throws NoSuchAffiliatesException if a affiliates with the primary key could not be
+     *             found
+     */
+    public static Affiliates[] findByCompanyId_PrevAndNext(long affiliateIndex, long companyId, OrderByComparator<Affiliates> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(affiliateIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the affiliateses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of affiliateses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliateses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

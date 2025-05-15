@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.reseller.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.reseller.model.AffiliateAllowances;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface AffiliateAllowancesLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -233,10 +234,27 @@ public interface AffiliateAllowancesLocalService extends BaseLocalService, Persi
     public AffiliateAllowances fetchAffiliateAllowances(long bankInstanceIndex);
 
 
+    /**
+     * Fetches a single AffiliateAllowances entry based on the affiliate index and bank
+     * type index.
+     *
+     * @param affiliateIndex The index of the affiliate.
+     * @param bankTypeIndex The index of the bank type.
+     * @return The AffiliateAllowances object if found, or null if not
+     *         found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex);
 
 
+    /**
+     * Retrieves a list of AffiliateAllowances for a given affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate for which allowances are to be
+     *            retrieved.
+     * @return A list of AffiliateAllowances associated with the specified affiliate
+     *         index. @AIGeneratedComment.
+     */
     public List<AffiliateAllowances> findByAffiliateIndex(long affiliateIndex);
 
 

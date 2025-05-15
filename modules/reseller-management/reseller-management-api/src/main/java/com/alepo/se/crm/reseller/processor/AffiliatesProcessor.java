@@ -52,6 +52,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
 
     private static Log logger = LogFactoryUtil.getLog(AffiliatesProcessor.class);
 
+
     /**
      * Constructs a new AffiliatesProcessor with the specified configuration parameter.
      * This constructor initializes the processor with necessary configurations that

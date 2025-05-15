@@ -246,12 +246,29 @@ public class AffiliateAllowancesLocalServiceUtil
     }
 
 
+    /**
+     * Fetches a single AffiliateAllowances entry based on the affiliate index and bank
+     * type index.
+     *
+     * @param affiliateIndex The index of the affiliate.
+     * @param bankTypeIndex The index of the bank type.
+     * @return The AffiliateAllowances object if found, or null if not
+     *         found. @AIGeneratedComment.
+     */
     public static AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex)
     {
         return getService().fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
     }
 
 
+    /**
+     * Retrieves a list of AffiliateAllowances for a given affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate for which allowances are to be
+     *            retrieved.
+     * @return A list of AffiliateAllowances associated with the specified affiliate
+     *         index. @AIGeneratedComment.
+     */
     public static List<AffiliateAllowances> findByAffiliateIndex(long affiliateIndex)
     {
         return getService().findByAffiliateIndex(affiliateIndex);

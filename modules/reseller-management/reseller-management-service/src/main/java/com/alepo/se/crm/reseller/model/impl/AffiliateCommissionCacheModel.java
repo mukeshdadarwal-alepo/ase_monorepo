@@ -64,8 +64,10 @@ public class AffiliateCommissionCacheModel implements CacheModel<AffiliateCommis
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{affiliateCommissionIndex=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", affiliateCommissionIndex=");
         sb.append(affiliateCommissionIndex);
         sb.append(", affiliateUserIndex=");
         sb.append(affiliateUserIndex);
@@ -90,6 +92,7 @@ public class AffiliateCommissionCacheModel implements CacheModel<AffiliateCommis
     public AffiliateCommission toEntityModel()
     {
         AffiliateCommissionImpl affiliateCommissionImpl = new AffiliateCommissionImpl();
+        affiliateCommissionImpl.setCompanyId(companyId);
         affiliateCommissionImpl.setAffiliateCommissionIndex(affiliateCommissionIndex);
         affiliateCommissionImpl.setAffiliateUserIndex(affiliateUserIndex);
         affiliateCommissionImpl.setBillIndex(billIndex);
@@ -113,6 +116,7 @@ public class AffiliateCommissionCacheModel implements CacheModel<AffiliateCommis
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         affiliateCommissionIndex = objectInput.readLong();
         affiliateUserIndex = objectInput.readInt();
         billIndex = objectInput.readInt();
@@ -127,6 +131,7 @@ public class AffiliateCommissionCacheModel implements CacheModel<AffiliateCommis
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(affiliateCommissionIndex);
         objectOutput.writeInt(affiliateUserIndex);
         objectOutput.writeInt(billIndex);
@@ -137,6 +142,7 @@ public class AffiliateCommissionCacheModel implements CacheModel<AffiliateCommis
         objectOutput.writeInt(locationId);
     }
 
+    public long companyId;
     public long affiliateCommissionIndex;
     public int affiliateUserIndex;
     public int billIndex;
