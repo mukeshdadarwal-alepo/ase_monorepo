@@ -40,6 +40,7 @@ public class TTReplyDeptWrapper extends BaseModelWrapper<TTReplyDept> implements
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ttReplyDeptIndex", getTtReplyDeptIndex());
         attributes.put("ttStandardReplyIndex", getTtStandardReplyIndex());
         attributes.put("userGroupIndex", getUserGroupIndex());
@@ -50,6 +51,11 @@ public class TTReplyDeptWrapper extends BaseModelWrapper<TTReplyDept> implements
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long ttReplyDeptIndex = (Long) attributes.get("ttReplyDeptIndex");
         if (ttReplyDeptIndex != null)
         {
@@ -65,6 +71,18 @@ public class TTReplyDeptWrapper extends BaseModelWrapper<TTReplyDept> implements
         {
             setUserGroupIndex(userGroupIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this tt reply dept.
+     *
+     * @return the company ID of this tt reply dept
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -120,6 +138,18 @@ public class TTReplyDeptWrapper extends BaseModelWrapper<TTReplyDept> implements
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this tt reply dept.
+     *
+     * @param companyId the company ID of this tt reply dept
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

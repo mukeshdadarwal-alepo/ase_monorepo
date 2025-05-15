@@ -138,19 +138,22 @@ public class TTSubcategoryDeptUtil
 
 
     /**
-     * Returns all the tt subcategory depts where ttSubcategoryIndex = &#63;.
+     * Returns all the tt subcategory depts where ttSubcategoryIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @return the matching tt subcategory depts
      */
-    public static List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex)
+    public static List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId)
     {
-        return getPersistence().findBySubCategoryDepartment(ttSubcategoryIndex);
+        return getPersistence().findBySubCategoryDepartment(ttSubcategoryIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the tt subcategory depts where ttSubcategoryIndex = &#63;.
+     * Returns a range of all the tt subcategory depts where ttSubcategoryIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class TTSubcategoryDeptUtil
      * </p>
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @return the range of matching tt subcategory depts
      */
-    public static List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, int start, int end)
+    public static List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId, int start, int end)
     {
-        return getPersistence().findBySubCategoryDepartment(ttSubcategoryIndex, start, end);
+        return getPersistence().findBySubCategoryDepartment(ttSubcategoryIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class TTSubcategoryDeptUtil
      * </p>
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching tt subcategory depts
      */
-    public static List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, int start, int end,
+    public static List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId, int start, int end,
             OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        return getPersistence().findBySubCategoryDepartment(ttSubcategoryIndex, start, end, orderByComparator);
+        return getPersistence().findBySubCategoryDepartment(ttSubcategoryIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class TTSubcategoryDeptUtil
      * </p>
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,139 +232,151 @@ public class TTSubcategoryDeptUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching tt subcategory depts
      */
-    public static List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, int start, int end,
+    public static List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId, int start, int end,
             OrderByComparator<TTSubcategoryDept> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubCategoryDepartment(ttSubcategoryIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubCategoryDepartment(ttSubcategoryIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
      *             not be found
      */
-    public static TTSubcategoryDept findBySubCategoryDepartment_First(long ttSubcategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
-            throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
+    public static TTSubcategoryDept findBySubCategoryDepartment_First(long ttSubcategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
     {
-        return getPersistence().findBySubCategoryDepartment_First(ttSubcategoryIndex, orderByComparator);
+        return getPersistence().findBySubCategoryDepartment_First(ttSubcategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
-    public static TTSubcategoryDept fetchBySubCategoryDepartment_First(long ttSubcategoryIndex,
+    public static TTSubcategoryDept fetchBySubCategoryDepartment_First(long ttSubcategoryIndex, long companyId,
             OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        return getPersistence().fetchBySubCategoryDepartment_First(ttSubcategoryIndex, orderByComparator);
+        return getPersistence().fetchBySubCategoryDepartment_First(ttSubcategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
      *             not be found
      */
-    public static TTSubcategoryDept findBySubCategoryDepartment_Last(long ttSubcategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
-            throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
+    public static TTSubcategoryDept findBySubCategoryDepartment_Last(long ttSubcategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
     {
-        return getPersistence().findBySubCategoryDepartment_Last(ttSubcategoryIndex, orderByComparator);
+        return getPersistence().findBySubCategoryDepartment_Last(ttSubcategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
-    public static TTSubcategoryDept fetchBySubCategoryDepartment_Last(long ttSubcategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    public static TTSubcategoryDept fetchBySubCategoryDepartment_Last(long ttSubcategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        return getPersistence().fetchBySubCategoryDepartment_Last(ttSubcategoryIndex, orderByComparator);
+        return getPersistence().fetchBySubCategoryDepartment_Last(ttSubcategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the tt subcategory depts before and after the current tt subcategory dept
-     * in the ordered set where ttSubcategoryIndex = &#63;.
+     * in the ordered set where ttSubcategoryIndex = &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryDeptIndex the primary key of the current tt subcategory dept
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a tt subcategory dept with the primary
      *             key could not be found
      */
-    public static TTSubcategoryDept[] findBySubCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttSubcategoryIndex,
+    public static TTSubcategoryDept[] findBySubCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttSubcategoryIndex, long companyId,
             OrderByComparator<TTSubcategoryDept> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
     {
-        return getPersistence().findBySubCategoryDepartment_PrevAndNext(ttSubcategoryDeptIndex, ttSubcategoryIndex, orderByComparator);
+        return getPersistence().findBySubCategoryDepartment_PrevAndNext(ttSubcategoryDeptIndex, ttSubcategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the tt subcategory depts where ttSubcategoryIndex = &#63; from the
-     * database.
+     * Removes all the tt subcategory depts where ttSubcategoryIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      */
-    public static void removeBySubCategoryDepartment(long ttSubcategoryIndex)
+    public static void removeBySubCategoryDepartment(long ttSubcategoryIndex, long companyId)
     {
-        getPersistence().removeBySubCategoryDepartment(ttSubcategoryIndex);
+        getPersistence().removeBySubCategoryDepartment(ttSubcategoryIndex, companyId);
     }
 
 
     /**
-     * Returns the number of tt subcategory depts where ttSubcategoryIndex = &#63;.
+     * Returns the number of tt subcategory depts where ttSubcategoryIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @return the number of matching tt subcategory depts
      */
-    public static int countBySubCategoryDepartment(long ttSubcategoryIndex)
+    public static int countBySubCategoryDepartment(long ttSubcategoryIndex, long companyId)
     {
-        return getPersistence().countBySubCategoryDepartment(ttSubcategoryIndex);
+        return getPersistence().countBySubCategoryDepartment(ttSubcategoryIndex, companyId);
     }
 
 
     /**
-     * Returns all the tt subcategory depts where ttCategoryIndex = &#63;.
+     * Returns all the tt subcategory depts where ttCategoryIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the matching tt subcategory depts
      */
-    public static List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex)
+    public static List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId)
     {
-        return getPersistence().findByCategoryDepartment(ttCategoryIndex);
+        return getPersistence().findByCategoryDepartment(ttCategoryIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the tt subcategory depts where ttCategoryIndex = &#63;.
+     * Returns a range of all the tt subcategory depts where ttCategoryIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -372,19 +390,20 @@ public class TTSubcategoryDeptUtil
      * </p>
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @return the range of matching tt subcategory depts
      */
-    public static List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, int start, int end)
+    public static List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByCategoryDepartment(ttCategoryIndex, start, end);
+        return getPersistence().findByCategoryDepartment(ttCategoryIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -398,22 +417,23 @@ public class TTSubcategoryDeptUtil
      * </p>
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching tt subcategory depts
      */
-    public static List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, int start, int end,
+    public static List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId, int start, int end,
             OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        return getPersistence().findByCategoryDepartment(ttCategoryIndex, start, end, orderByComparator);
+        return getPersistence().findByCategoryDepartment(ttCategoryIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -427,6 +447,7 @@ public class TTSubcategoryDeptUtil
      * </p>
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -434,121 +455,330 @@ public class TTSubcategoryDeptUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching tt subcategory depts
      */
-    public static List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, int start, int end,
+    public static List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId, int start, int end,
             OrderByComparator<TTSubcategoryDept> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByCategoryDepartment(ttCategoryIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCategoryDepartment(ttCategoryIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
      *             not be found
      */
-    public static TTSubcategoryDept findByCategoryDepartment_First(long ttCategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
-            throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
+    public static TTSubcategoryDept findByCategoryDepartment_First(long ttCategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
     {
-        return getPersistence().findByCategoryDepartment_First(ttCategoryIndex, orderByComparator);
+        return getPersistence().findByCategoryDepartment_First(ttCategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
-    public static TTSubcategoryDept fetchByCategoryDepartment_First(long ttCategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    public static TTSubcategoryDept fetchByCategoryDepartment_First(long ttCategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        return getPersistence().fetchByCategoryDepartment_First(ttCategoryIndex, orderByComparator);
+        return getPersistence().fetchByCategoryDepartment_First(ttCategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
      *             not be found
      */
-    public static TTSubcategoryDept findByCategoryDepartment_Last(long ttCategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
-            throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
+    public static TTSubcategoryDept findByCategoryDepartment_Last(long ttCategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
     {
-        return getPersistence().findByCategoryDepartment_Last(ttCategoryIndex, orderByComparator);
+        return getPersistence().findByCategoryDepartment_Last(ttCategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
-    public static TTSubcategoryDept fetchByCategoryDepartment_Last(long ttCategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    public static TTSubcategoryDept fetchByCategoryDepartment_Last(long ttCategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        return getPersistence().fetchByCategoryDepartment_Last(ttCategoryIndex, orderByComparator);
+        return getPersistence().fetchByCategoryDepartment_Last(ttCategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the tt subcategory depts before and after the current tt subcategory dept
-     * in the ordered set where ttCategoryIndex = &#63;.
+     * in the ordered set where ttCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryDeptIndex the primary key of the current tt subcategory dept
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a tt subcategory dept with the primary
      *             key could not be found
      */
-    public static TTSubcategoryDept[] findByCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttCategoryIndex,
+    public static TTSubcategoryDept[] findByCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttCategoryIndex, long companyId,
             OrderByComparator<TTSubcategoryDept> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
     {
-        return getPersistence().findByCategoryDepartment_PrevAndNext(ttSubcategoryDeptIndex, ttCategoryIndex, orderByComparator);
+        return getPersistence().findByCategoryDepartment_PrevAndNext(ttSubcategoryDeptIndex, ttCategoryIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the tt subcategory depts where ttCategoryIndex = &#63; from the
-     * database.
+     * Removes all the tt subcategory depts where ttCategoryIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      */
-    public static void removeByCategoryDepartment(long ttCategoryIndex)
+    public static void removeByCategoryDepartment(long ttCategoryIndex, long companyId)
     {
-        getPersistence().removeByCategoryDepartment(ttCategoryIndex);
+        getPersistence().removeByCategoryDepartment(ttCategoryIndex, companyId);
     }
 
 
     /**
-     * Returns the number of tt subcategory depts where ttCategoryIndex = &#63;.
+     * Returns the number of tt subcategory depts where ttCategoryIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the number of matching tt subcategory depts
      */
-    public static int countByCategoryDepartment(long ttCategoryIndex)
+    public static int countByCategoryDepartment(long ttCategoryIndex, long companyId)
     {
-        return getPersistence().countByCategoryDepartment(ttCategoryIndex);
+        return getPersistence().countByCategoryDepartment(ttCategoryIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the tt subcategory depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tt subcategory depts
+     */
+    public static List<TTSubcategoryDept> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the tt subcategory depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTSubcategoryDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt subcategory depts
+     * @param end the upper bound of the range of tt subcategory depts (not inclusive)
+     * @return the range of matching tt subcategory depts
+     */
+    public static List<TTSubcategoryDept> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tt subcategory depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTSubcategoryDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt subcategory depts
+     * @param end the upper bound of the range of tt subcategory depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tt subcategory depts
+     */
+    public static List<TTSubcategoryDept> findByCompanyId(long companyId, int start, int end, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tt subcategory depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTSubcategoryDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt subcategory depts
+     * @param end the upper bound of the range of tt subcategory depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tt subcategory depts
+     */
+    public static List<TTSubcategoryDept> findByCompanyId(long companyId, int start, int end, OrderByComparator<TTSubcategoryDept> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt subcategory dept
+     * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
+     *             not be found
+     */
+    public static TTSubcategoryDept findByCompanyId_First(long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt subcategory dept, or <code>null</code> if a matching
+     *         tt subcategory dept could not be found
+     */
+    public static TTSubcategoryDept fetchByCompanyId_First(long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt subcategory dept
+     * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
+     *             not be found
+     */
+    public static TTSubcategoryDept findByCompanyId_Last(long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt subcategory dept, or <code>null</code> if a matching
+     *         tt subcategory dept could not be found
+     */
+    public static TTSubcategoryDept fetchByCompanyId_Last(long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the tt subcategory depts before and after the current tt subcategory dept
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param ttSubcategoryDeptIndex the primary key of the current tt subcategory dept
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tt subcategory dept
+     * @throws NoSuchTTSubcategoryDeptException if a tt subcategory dept with the primary
+     *             key could not be found
+     */
+    public static TTSubcategoryDept[] findByCompanyId_PrevAndNext(long ttSubcategoryDeptIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTTSubcategoryDeptException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(ttSubcategoryDeptIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the tt subcategory depts where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of tt subcategory depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tt subcategory depts
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

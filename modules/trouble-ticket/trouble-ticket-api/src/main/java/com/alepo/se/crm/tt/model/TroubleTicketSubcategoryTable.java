@@ -28,6 +28,7 @@ public class TroubleTicketSubcategoryTable extends BaseTable<TroubleTicketSubcat
 {
 
     public static final TroubleTicketSubcategoryTable INSTANCE = new TroubleTicketSubcategoryTable();
+    public final Column<TroubleTicketSubcategoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TroubleTicketSubcategoryTable, Long> ttSubcategoryIndex = createColumn("ttSubcategoryIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<TroubleTicketSubcategoryTable, String> ttSubcategoryName = createColumn("ttSubcategoryName", String.class, Types.VARCHAR,

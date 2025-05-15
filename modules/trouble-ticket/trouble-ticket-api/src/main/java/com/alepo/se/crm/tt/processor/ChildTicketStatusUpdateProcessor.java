@@ -21,6 +21,7 @@ import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -257,7 +258,8 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
             TicketHierarchy hierarchy = TicketHierarchyLocalServiceUtil.getTicketHierarchy(parent.getTroubleTicketIndex());
             if (hierarchy.getIsParent() == 1)
             {
-                List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(parent.getTroubleTicketIndex());
+                List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(parent.getTroubleTicketIndex(),
+                        CompanyThreadLocal.getCompanyId());
                 for (TicketHierarchy childTicketHierarchy : childTicketHierarchyList)
                 {
                     TroubleTickets child = TroubleTicketsLocalServiceUtil.getTroubleTickets(childTicketHierarchy.getTicketIndex());

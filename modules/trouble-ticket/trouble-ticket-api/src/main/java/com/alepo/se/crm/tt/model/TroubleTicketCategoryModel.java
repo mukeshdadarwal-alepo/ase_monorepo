@@ -13,6 +13,7 @@ package com.alepo.se.crm.tt.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface TroubleTicketCategoryModel extends BaseModel<TroubleTicketCategory>
+public interface TroubleTicketCategoryModel extends BaseModel<TroubleTicketCategory>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface TroubleTicketCategoryModel extends BaseModel<TroubleTicketCateg
      * @param primaryKey the primary key of this trouble ticket category
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this trouble ticket category.
+     *
+     * @return the company ID of this trouble ticket category
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this trouble ticket category.
+     *
+     * @param companyId the company ID of this trouble ticket category
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

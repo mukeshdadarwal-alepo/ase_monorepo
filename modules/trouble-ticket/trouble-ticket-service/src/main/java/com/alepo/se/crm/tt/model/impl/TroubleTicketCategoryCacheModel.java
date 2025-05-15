@@ -62,8 +62,10 @@ public class TroubleTicketCategoryCacheModel implements CacheModel<TroubleTicket
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{ttCategoryIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ttCategoryIndex=");
         sb.append(ttCategoryIndex);
         sb.append(", ttType=");
         sb.append(ttType);
@@ -82,6 +84,7 @@ public class TroubleTicketCategoryCacheModel implements CacheModel<TroubleTicket
     public TroubleTicketCategory toEntityModel()
     {
         TroubleTicketCategoryImpl troubleTicketCategoryImpl = new TroubleTicketCategoryImpl();
+        troubleTicketCategoryImpl.setCompanyId(companyId);
         troubleTicketCategoryImpl.setTtCategoryIndex(ttCategoryIndex);
         if (ttType == null)
         {
@@ -123,6 +126,7 @@ public class TroubleTicketCategoryCacheModel implements CacheModel<TroubleTicket
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ttCategoryIndex = objectInput.readLong();
         ttType = objectInput.readUTF();
         ttCategoryName = objectInput.readUTF();
@@ -134,6 +138,7 @@ public class TroubleTicketCategoryCacheModel implements CacheModel<TroubleTicket
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ttCategoryIndex);
         if (ttType == null)
         {
@@ -169,6 +174,7 @@ public class TroubleTicketCategoryCacheModel implements CacheModel<TroubleTicket
         }
     }
 
+    public long companyId;
     public long ttCategoryIndex;
     public String ttType;
     public String ttCategoryName;

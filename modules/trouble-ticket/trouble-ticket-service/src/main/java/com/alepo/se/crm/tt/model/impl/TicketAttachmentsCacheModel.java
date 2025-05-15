@@ -64,8 +64,10 @@ public class TicketAttachmentsCacheModel implements CacheModel<TicketAttachments
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
-        sb.append("{attachmentIndex=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", attachmentIndex=");
         sb.append(attachmentIndex);
         sb.append(", description=");
         sb.append(description);
@@ -92,6 +94,7 @@ public class TicketAttachmentsCacheModel implements CacheModel<TicketAttachments
     public TicketAttachments toEntityModel()
     {
         TicketAttachmentsImpl ticketAttachmentsImpl = new TicketAttachmentsImpl();
+        ticketAttachmentsImpl.setCompanyId(companyId);
         ticketAttachmentsImpl.setAttachmentIndex(attachmentIndex);
         if (description == null)
         {
@@ -151,6 +154,7 @@ public class TicketAttachmentsCacheModel implements CacheModel<TicketAttachments
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         attachmentIndex = objectInput.readLong();
         description = objectInput.readUTF();
         contents = objectInput.readUTF();
@@ -166,6 +170,7 @@ public class TicketAttachmentsCacheModel implements CacheModel<TicketAttachments
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(attachmentIndex);
         if (description == null)
         {
@@ -212,6 +217,7 @@ public class TicketAttachmentsCacheModel implements CacheModel<TicketAttachments
         }
     }
 
+    public long companyId;
     public long attachmentIndex;
     public String description;
     public String contents;

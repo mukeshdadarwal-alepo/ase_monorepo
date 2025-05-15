@@ -138,70 +138,276 @@ public class TTStandardReplyUtil
 
 
     /**
-     * Returns the tt standard reply where title = &#63; or throws a
+     * Returns the tt standard reply where title = &#63; and companyId = &#63; or throws a
      * <code>NoSuchTTStandardReplyException</code> if it could not be found.
      *
      * @param title the title
+     * @param companyId the company ID
      * @return the matching tt standard reply
      * @throws NoSuchTTStandardReplyException if a matching tt standard reply could not be
      *             found
      */
-    public static TTStandardReply findByTitle(String title) throws com.alepo.se.crm.tt.exception.NoSuchTTStandardReplyException
+    public static TTStandardReply findByTitle(String title, long companyId) throws com.alepo.se.crm.tt.exception.NoSuchTTStandardReplyException
     {
-        return getPersistence().findByTitle(title);
+        return getPersistence().findByTitle(title, companyId);
     }
 
 
     /**
-     * Returns the tt standard reply where title = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the tt standard reply where title = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param title the title
+     * @param companyId the company ID
      * @return the matching tt standard reply, or <code>null</code> if a matching tt
      *         standard reply could not be found
      */
-    public static TTStandardReply fetchByTitle(String title)
+    public static TTStandardReply fetchByTitle(String title, long companyId)
     {
-        return getPersistence().fetchByTitle(title);
+        return getPersistence().fetchByTitle(title, companyId);
     }
 
 
     /**
-     * Returns the tt standard reply where title = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the tt standard reply where title = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param title the title
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching tt standard reply, or <code>null</code> if a matching tt
      *         standard reply could not be found
      */
-    public static TTStandardReply fetchByTitle(String title, boolean useFinderCache)
+    public static TTStandardReply fetchByTitle(String title, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByTitle(title, useFinderCache);
+        return getPersistence().fetchByTitle(title, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the tt standard reply where title = &#63; from the database.
+     * Removes the tt standard reply where title = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param title the title
+     * @param companyId the company ID
      * @return the tt standard reply that was removed
      */
-    public static TTStandardReply removeByTitle(String title) throws com.alepo.se.crm.tt.exception.NoSuchTTStandardReplyException
+    public static TTStandardReply removeByTitle(String title, long companyId) throws com.alepo.se.crm.tt.exception.NoSuchTTStandardReplyException
     {
-        return getPersistence().removeByTitle(title);
+        return getPersistence().removeByTitle(title, companyId);
     }
 
 
     /**
-     * Returns the number of tt standard replies where title = &#63;.
+     * Returns the number of tt standard replies where title = &#63; and companyId =
+     * &#63;.
      *
      * @param title the title
+     * @param companyId the company ID
      * @return the number of matching tt standard replies
      */
-    public static int countByTitle(String title)
+    public static int countByTitle(String title, long companyId)
     {
-        return getPersistence().countByTitle(title);
+        return getPersistence().countByTitle(title, companyId);
+    }
+
+
+    /**
+     * Returns all the tt standard replies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tt standard replies
+     */
+    public static List<TTStandardReply> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the tt standard replies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTStandardReplyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt standard replies
+     * @param end the upper bound of the range of tt standard replies (not inclusive)
+     * @return the range of matching tt standard replies
+     */
+    public static List<TTStandardReply> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tt standard replies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTStandardReplyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt standard replies
+     * @param end the upper bound of the range of tt standard replies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tt standard replies
+     */
+    public static List<TTStandardReply> findByCompanyId(long companyId, int start, int end, OrderByComparator<TTStandardReply> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tt standard replies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTStandardReplyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt standard replies
+     * @param end the upper bound of the range of tt standard replies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tt standard replies
+     */
+    public static List<TTStandardReply> findByCompanyId(long companyId, int start, int end, OrderByComparator<TTStandardReply> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first tt standard reply in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt standard reply
+     * @throws NoSuchTTStandardReplyException if a matching tt standard reply could not be
+     *             found
+     */
+    public static TTStandardReply findByCompanyId_First(long companyId, OrderByComparator<TTStandardReply> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTTStandardReplyException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first tt standard reply in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt standard reply, or <code>null</code> if a matching tt
+     *         standard reply could not be found
+     */
+    public static TTStandardReply fetchByCompanyId_First(long companyId, OrderByComparator<TTStandardReply> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tt standard reply in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt standard reply
+     * @throws NoSuchTTStandardReplyException if a matching tt standard reply could not be
+     *             found
+     */
+    public static TTStandardReply findByCompanyId_Last(long companyId, OrderByComparator<TTStandardReply> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTTStandardReplyException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tt standard reply in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt standard reply, or <code>null</code> if a matching tt
+     *         standard reply could not be found
+     */
+    public static TTStandardReply fetchByCompanyId_Last(long companyId, OrderByComparator<TTStandardReply> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the tt standard replies before and after the current tt standard reply in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param ttStandardReplyIndex the primary key of the current tt standard reply
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tt standard reply
+     * @throws NoSuchTTStandardReplyException if a tt standard reply with the primary key
+     *             could not be found
+     */
+    public static TTStandardReply[] findByCompanyId_PrevAndNext(long ttStandardReplyIndex, long companyId,
+            OrderByComparator<TTStandardReply> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTTStandardReplyException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(ttStandardReplyIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the tt standard replies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of tt standard replies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tt standard replies
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

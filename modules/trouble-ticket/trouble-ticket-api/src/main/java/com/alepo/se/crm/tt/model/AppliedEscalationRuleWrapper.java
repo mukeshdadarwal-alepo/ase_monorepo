@@ -43,6 +43,7 @@ public class AppliedEscalationRuleWrapper extends BaseModelWrapper<AppliedEscala
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("appliedEscalationRuleIndex", getAppliedEscalationRuleIndex());
         attributes.put("troubleTicketIndex", getTroubleTicketIndex());
         attributes.put("escalationRuleIndex", getEscalationRuleIndex());
@@ -53,6 +54,11 @@ public class AppliedEscalationRuleWrapper extends BaseModelWrapper<AppliedEscala
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long appliedEscalationRuleIndex = (Long) attributes.get("appliedEscalationRuleIndex");
         if (appliedEscalationRuleIndex != null)
         {
@@ -80,6 +86,18 @@ public class AppliedEscalationRuleWrapper extends BaseModelWrapper<AppliedEscala
     public long getAppliedEscalationRuleIndex()
     {
         return model.getAppliedEscalationRuleIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this applied escalation rule.
+     *
+     * @return the company ID of this applied escalation rule
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -136,6 +154,18 @@ public class AppliedEscalationRuleWrapper extends BaseModelWrapper<AppliedEscala
     public void setAppliedEscalationRuleIndex(long appliedEscalationRuleIndex)
     {
         model.setAppliedEscalationRuleIndex(appliedEscalationRuleIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this applied escalation rule.
+     *
+     * @param companyId the company ID of this applied escalation rule
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

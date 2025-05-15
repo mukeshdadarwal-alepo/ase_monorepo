@@ -33,6 +33,7 @@ public class TroubleTicketsHistorySoap implements Serializable
     public static TroubleTicketsHistorySoap toSoapModel(TroubleTicketsHistory model)
     {
         TroubleTicketsHistorySoap soapModel = new TroubleTicketsHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTroubleTicketIndex(model.getTroubleTicketIndex());
         soapModel.setTroubleTicketType(model.getTroubleTicketType());
         soapModel.setHistoryDate(model.getHistoryDate());
@@ -142,6 +143,18 @@ public class TroubleTicketsHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTroubleTicketIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -744,6 +757,7 @@ public class TroubleTicketsHistorySoap implements Serializable
         _customField20 = customField20;
     }
 
+    private long _companyId;
     private long _troubleTicketIndex;
     private String _troubleTicketType;
     private Date _historyDate;

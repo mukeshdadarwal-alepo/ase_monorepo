@@ -28,6 +28,7 @@ public class TicketHierarchyTable extends BaseTable<TicketHierarchyTable>
 {
 
     public static final TicketHierarchyTable INSTANCE = new TicketHierarchyTable();
+    public final Column<TicketHierarchyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TicketHierarchyTable, Long> ticketIndex = createColumn("ticketIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<TicketHierarchyTable, Long> parentTicketIndex = createColumn("parentTicketIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

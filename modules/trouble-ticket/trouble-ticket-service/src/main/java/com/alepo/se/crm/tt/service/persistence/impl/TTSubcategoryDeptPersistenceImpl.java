@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -91,20 +92,23 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
 
     /**
-     * Returns all the tt subcategory depts where ttSubcategoryIndex = &#63;.
+     * Returns all the tt subcategory depts where ttSubcategoryIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @return the matching tt subcategory depts
      */
     @Override
-    public List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex)
+    public List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId)
     {
-        return findBySubCategoryDepartment(ttSubcategoryIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubCategoryDepartment(ttSubcategoryIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the tt subcategory depts where ttSubcategoryIndex = &#63;.
+     * Returns a range of all the tt subcategory depts where ttSubcategoryIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -118,20 +122,21 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * </p>
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @return the range of matching tt subcategory depts
      */
     @Override
-    public List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, int start, int end)
+    public List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId, int start, int end)
     {
-        return findBySubCategoryDepartment(ttSubcategoryIndex, start, end, null);
+        return findBySubCategoryDepartment(ttSubcategoryIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -145,6 +150,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * </p>
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -152,16 +158,16 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * @return the ordered range of matching tt subcategory depts
      */
     @Override
-    public List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, int start, int end,
+    public List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId, int start, int end,
             OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        return findBySubCategoryDepartment(ttSubcategoryIndex, start, end, orderByComparator, true);
+        return findBySubCategoryDepartment(ttSubcategoryIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -175,6 +181,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * </p>
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -183,7 +190,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * @return the ordered range of matching tt subcategory depts
      */
     @Override
-    public List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, int start, int end,
+    public List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId, int start, int end,
             OrderByComparator<TTSubcategoryDept> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -193,13 +200,13 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubCategoryDepartment;
-                finderArgs = new Object[]{ttSubcategoryIndex};
+                finderArgs = new Object[]{ttSubcategoryIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubCategoryDepartment;
-            finderArgs = new Object[]{ttSubcategoryIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{ttSubcategoryIndex, companyId, start, end, orderByComparator};
         }
         List<TTSubcategoryDept> list = null;
         if (useFinderCache)
@@ -209,7 +216,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
             {
                 for (TTSubcategoryDept ttSubcategoryDept : list)
                 {
-                    if (ttSubcategoryIndex != ttSubcategoryDept.getTtSubcategoryIndex())
+                    if ((ttSubcategoryIndex != ttSubcategoryDept.getTtSubcategoryIndex()) || (companyId != ttSubcategoryDept.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -222,14 +229,15 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_TTSUBCATEGORYDEPT_WHERE);
             sb.append(_FINDER_COLUMN_SUBCATEGORYDEPARTMENT_TTSUBCATEGORYINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBCATEGORYDEPARTMENT_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -246,6 +254,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(ttSubcategoryIndex);
+                queryPos.add(companyId);
                 list = (List<TTSubcategoryDept>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -268,9 +277,10 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept
@@ -278,18 +288,20 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      *             not be found
      */
     @Override
-    public TTSubcategoryDept findBySubCategoryDepartment_First(long ttSubcategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
-            throws NoSuchTTSubcategoryDeptException
+    public TTSubcategoryDept findBySubCategoryDepartment_First(long ttSubcategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException
     {
-        TTSubcategoryDept ttSubcategoryDept = fetchBySubCategoryDepartment_First(ttSubcategoryIndex, orderByComparator);
+        TTSubcategoryDept ttSubcategoryDept = fetchBySubCategoryDepartment_First(ttSubcategoryIndex, companyId, orderByComparator);
         if (ttSubcategoryDept != null)
         {
             return ttSubcategoryDept;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ttSubcategoryIndex=");
         sb.append(ttSubcategoryIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTTSubcategoryDeptException(sb.toString());
     }
@@ -297,18 +309,20 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
     @Override
-    public TTSubcategoryDept fetchBySubCategoryDepartment_First(long ttSubcategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    public TTSubcategoryDept fetchBySubCategoryDepartment_First(long ttSubcategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        List<TTSubcategoryDept> list = findBySubCategoryDepartment(ttSubcategoryIndex, 0, 1, orderByComparator);
+        List<TTSubcategoryDept> list = findBySubCategoryDepartment(ttSubcategoryIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -319,9 +333,10 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept
@@ -329,18 +344,20 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      *             not be found
      */
     @Override
-    public TTSubcategoryDept findBySubCategoryDepartment_Last(long ttSubcategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
-            throws NoSuchTTSubcategoryDeptException
+    public TTSubcategoryDept findBySubCategoryDepartment_Last(long ttSubcategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException
     {
-        TTSubcategoryDept ttSubcategoryDept = fetchBySubCategoryDepartment_Last(ttSubcategoryIndex, orderByComparator);
+        TTSubcategoryDept ttSubcategoryDept = fetchBySubCategoryDepartment_Last(ttSubcategoryIndex, companyId, orderByComparator);
         if (ttSubcategoryDept != null)
         {
             return ttSubcategoryDept;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ttSubcategoryIndex=");
         sb.append(ttSubcategoryIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTTSubcategoryDeptException(sb.toString());
     }
@@ -348,23 +365,25 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
     @Override
-    public TTSubcategoryDept fetchBySubCategoryDepartment_Last(long ttSubcategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    public TTSubcategoryDept fetchBySubCategoryDepartment_Last(long ttSubcategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        int count = countBySubCategoryDepartment(ttSubcategoryIndex);
+        int count = countBySubCategoryDepartment(ttSubcategoryIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<TTSubcategoryDept> list = findBySubCategoryDepartment(ttSubcategoryIndex, count - 1, count, orderByComparator);
+        List<TTSubcategoryDept> list = findBySubCategoryDepartment(ttSubcategoryIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -375,10 +394,11 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the tt subcategory depts before and after the current tt subcategory dept
-     * in the ordered set where ttSubcategoryIndex = &#63;.
+     * in the ordered set where ttSubcategoryIndex = &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryDeptIndex the primary key of the current tt subcategory dept
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tt subcategory dept
@@ -386,7 +406,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      *             key could not be found
      */
     @Override
-    public TTSubcategoryDept[] findBySubCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttSubcategoryIndex,
+    public TTSubcategoryDept[] findBySubCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttSubcategoryIndex, long companyId,
             OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException
     {
         TTSubcategoryDept ttSubcategoryDept = findByPrimaryKey(ttSubcategoryDeptIndex);
@@ -395,9 +415,9 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
         {
             session = openSession();
             TTSubcategoryDept[] array = new TTSubcategoryDeptImpl[3];
-            array[0] = getBySubCategoryDepartment_PrevAndNext(session, ttSubcategoryDept, ttSubcategoryIndex, orderByComparator, true);
+            array[0] = getBySubCategoryDepartment_PrevAndNext(session, ttSubcategoryDept, ttSubcategoryIndex, companyId, orderByComparator, true);
             array[1] = ttSubcategoryDept;
-            array[2] = getBySubCategoryDepartment_PrevAndNext(session, ttSubcategoryDept, ttSubcategoryIndex, orderByComparator, false);
+            array[2] = getBySubCategoryDepartment_PrevAndNext(session, ttSubcategoryDept, ttSubcategoryIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -412,20 +432,21 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
 
     protected TTSubcategoryDept getBySubCategoryDepartment_PrevAndNext(Session session, TTSubcategoryDept ttSubcategoryDept, long ttSubcategoryIndex,
-            OrderByComparator<TTSubcategoryDept> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_TTSUBCATEGORYDEPT_WHERE);
         sb.append(_FINDER_COLUMN_SUBCATEGORYDEPARTMENT_TTSUBCATEGORYINDEX_2);
+        sb.append(_FINDER_COLUMN_SUBCATEGORYDEPARTMENT_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -500,6 +521,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(ttSubcategoryIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(ttSubcategoryDept))
@@ -520,15 +542,17 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
 
     /**
-     * Removes all the tt subcategory depts where ttSubcategoryIndex = &#63; from the
-     * database.
+     * Removes all the tt subcategory depts where ttSubcategoryIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubCategoryDepartment(long ttSubcategoryIndex)
+    public void removeBySubCategoryDepartment(long ttSubcategoryIndex, long companyId)
     {
-        for (TTSubcategoryDept ttSubcategoryDept : findBySubCategoryDepartment(ttSubcategoryIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (TTSubcategoryDept ttSubcategoryDept : findBySubCategoryDepartment(ttSubcategoryIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null))
         {
             remove(ttSubcategoryDept);
         }
@@ -536,22 +560,25 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
 
     /**
-     * Returns the number of tt subcategory depts where ttSubcategoryIndex = &#63;.
+     * Returns the number of tt subcategory depts where ttSubcategoryIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @return the number of matching tt subcategory depts
      */
     @Override
-    public int countBySubCategoryDepartment(long ttSubcategoryIndex)
+    public int countBySubCategoryDepartment(long ttSubcategoryIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubCategoryDepartment;
-        Object[] finderArgs = new Object[]{ttSubcategoryIndex};
+        Object[] finderArgs = new Object[]{ttSubcategoryIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_TTSUBCATEGORYDEPT_WHERE);
             sb.append(_FINDER_COLUMN_SUBCATEGORYDEPARTMENT_TTSUBCATEGORYINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBCATEGORYDEPARTMENT_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -560,6 +587,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(ttSubcategoryIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -575,27 +603,31 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBCATEGORYDEPARTMENT_TTSUBCATEGORYINDEX_2 = "ttSubcategoryDept.ttSubcategoryIndex = ?";
+    private static final String _FINDER_COLUMN_SUBCATEGORYDEPARTMENT_TTSUBCATEGORYINDEX_2 = "ttSubcategoryDept.ttSubcategoryIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBCATEGORYDEPARTMENT_COMPANYID_2 = "ttSubcategoryDept.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCategoryDepartment;
     private FinderPath _finderPathWithoutPaginationFindByCategoryDepartment;
     private FinderPath _finderPathCountByCategoryDepartment;
 
 
     /**
-     * Returns all the tt subcategory depts where ttCategoryIndex = &#63;.
+     * Returns all the tt subcategory depts where ttCategoryIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the matching tt subcategory depts
      */
     @Override
-    public List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex)
+    public List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId)
     {
-        return findByCategoryDepartment(ttCategoryIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByCategoryDepartment(ttCategoryIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the tt subcategory depts where ttCategoryIndex = &#63;.
+     * Returns a range of all the tt subcategory depts where ttCategoryIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -609,20 +641,21 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * </p>
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @return the range of matching tt subcategory depts
      */
     @Override
-    public List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, int start, int end)
+    public List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId, int start, int end)
     {
-        return findByCategoryDepartment(ttCategoryIndex, start, end, null);
+        return findByCategoryDepartment(ttCategoryIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -636,6 +669,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * </p>
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -643,16 +677,16 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * @return the ordered range of matching tt subcategory depts
      */
     @Override
-    public List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, int start, int end,
+    public List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId, int start, int end,
             OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        return findByCategoryDepartment(ttCategoryIndex, start, end, orderByComparator, true);
+        return findByCategoryDepartment(ttCategoryIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -666,6 +700,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * </p>
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -674,7 +709,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      * @return the ordered range of matching tt subcategory depts
      */
     @Override
-    public List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, int start, int end,
+    public List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId, int start, int end,
             OrderByComparator<TTSubcategoryDept> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -684,13 +719,13 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByCategoryDepartment;
-                finderArgs = new Object[]{ttCategoryIndex};
+                finderArgs = new Object[]{ttCategoryIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByCategoryDepartment;
-            finderArgs = new Object[]{ttCategoryIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{ttCategoryIndex, companyId, start, end, orderByComparator};
         }
         List<TTSubcategoryDept> list = null;
         if (useFinderCache)
@@ -700,7 +735,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
             {
                 for (TTSubcategoryDept ttSubcategoryDept : list)
                 {
-                    if (ttCategoryIndex != ttSubcategoryDept.getTtCategoryIndex())
+                    if ((ttCategoryIndex != ttSubcategoryDept.getTtCategoryIndex()) || (companyId != ttSubcategoryDept.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -713,14 +748,15 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_TTSUBCATEGORYDEPT_WHERE);
             sb.append(_FINDER_COLUMN_CATEGORYDEPARTMENT_TTCATEGORYINDEX_2);
+            sb.append(_FINDER_COLUMN_CATEGORYDEPARTMENT_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -737,6 +773,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(ttCategoryIndex);
+                queryPos.add(companyId);
                 list = (List<TTSubcategoryDept>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -759,9 +796,10 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept
@@ -769,18 +807,20 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      *             not be found
      */
     @Override
-    public TTSubcategoryDept findByCategoryDepartment_First(long ttCategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
-            throws NoSuchTTSubcategoryDeptException
+    public TTSubcategoryDept findByCategoryDepartment_First(long ttCategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException
     {
-        TTSubcategoryDept ttSubcategoryDept = fetchByCategoryDepartment_First(ttCategoryIndex, orderByComparator);
+        TTSubcategoryDept ttSubcategoryDept = fetchByCategoryDepartment_First(ttCategoryIndex, companyId, orderByComparator);
         if (ttSubcategoryDept != null)
         {
             return ttSubcategoryDept;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ttCategoryIndex=");
         sb.append(ttCategoryIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTTSubcategoryDeptException(sb.toString());
     }
@@ -788,18 +828,20 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
     @Override
-    public TTSubcategoryDept fetchByCategoryDepartment_First(long ttCategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    public TTSubcategoryDept fetchByCategoryDepartment_First(long ttCategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        List<TTSubcategoryDept> list = findByCategoryDepartment(ttCategoryIndex, 0, 1, orderByComparator);
+        List<TTSubcategoryDept> list = findByCategoryDepartment(ttCategoryIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -810,9 +852,10 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept
@@ -820,18 +863,20 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      *             not be found
      */
     @Override
-    public TTSubcategoryDept findByCategoryDepartment_Last(long ttCategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
-            throws NoSuchTTSubcategoryDeptException
+    public TTSubcategoryDept findByCategoryDepartment_Last(long ttCategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException
     {
-        TTSubcategoryDept ttSubcategoryDept = fetchByCategoryDepartment_Last(ttCategoryIndex, orderByComparator);
+        TTSubcategoryDept ttSubcategoryDept = fetchByCategoryDepartment_Last(ttCategoryIndex, companyId, orderByComparator);
         if (ttSubcategoryDept != null)
         {
             return ttSubcategoryDept;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ttCategoryIndex=");
         sb.append(ttCategoryIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTTSubcategoryDeptException(sb.toString());
     }
@@ -839,23 +884,25 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
     @Override
-    public TTSubcategoryDept fetchByCategoryDepartment_Last(long ttCategoryIndex, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    public TTSubcategoryDept fetchByCategoryDepartment_Last(long ttCategoryIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator)
     {
-        int count = countByCategoryDepartment(ttCategoryIndex);
+        int count = countByCategoryDepartment(ttCategoryIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<TTSubcategoryDept> list = findByCategoryDepartment(ttCategoryIndex, count - 1, count, orderByComparator);
+        List<TTSubcategoryDept> list = findByCategoryDepartment(ttCategoryIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -866,10 +913,11 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
     /**
      * Returns the tt subcategory depts before and after the current tt subcategory dept
-     * in the ordered set where ttCategoryIndex = &#63;.
+     * in the ordered set where ttCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryDeptIndex the primary key of the current tt subcategory dept
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tt subcategory dept
@@ -877,7 +925,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
      *             key could not be found
      */
     @Override
-    public TTSubcategoryDept[] findByCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttCategoryIndex,
+    public TTSubcategoryDept[] findByCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttCategoryIndex, long companyId,
             OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException
     {
         TTSubcategoryDept ttSubcategoryDept = findByPrimaryKey(ttSubcategoryDeptIndex);
@@ -886,9 +934,9 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
         {
             session = openSession();
             TTSubcategoryDept[] array = new TTSubcategoryDeptImpl[3];
-            array[0] = getByCategoryDepartment_PrevAndNext(session, ttSubcategoryDept, ttCategoryIndex, orderByComparator, true);
+            array[0] = getByCategoryDepartment_PrevAndNext(session, ttSubcategoryDept, ttCategoryIndex, companyId, orderByComparator, true);
             array[1] = ttSubcategoryDept;
-            array[2] = getByCategoryDepartment_PrevAndNext(session, ttSubcategoryDept, ttCategoryIndex, orderByComparator, false);
+            array[2] = getByCategoryDepartment_PrevAndNext(session, ttSubcategoryDept, ttCategoryIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -903,20 +951,21 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
 
     protected TTSubcategoryDept getByCategoryDepartment_PrevAndNext(Session session, TTSubcategoryDept ttSubcategoryDept, long ttCategoryIndex,
-            OrderByComparator<TTSubcategoryDept> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_TTSUBCATEGORYDEPT_WHERE);
         sb.append(_FINDER_COLUMN_CATEGORYDEPARTMENT_TTCATEGORYINDEX_2);
+        sb.append(_FINDER_COLUMN_CATEGORYDEPARTMENT_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -991,6 +1040,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(ttCategoryIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(ttSubcategoryDept))
@@ -1011,15 +1061,16 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
 
     /**
-     * Removes all the tt subcategory depts where ttCategoryIndex = &#63; from the
-     * database.
+     * Removes all the tt subcategory depts where ttCategoryIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByCategoryDepartment(long ttCategoryIndex)
+    public void removeByCategoryDepartment(long ttCategoryIndex, long companyId)
     {
-        for (TTSubcategoryDept ttSubcategoryDept : findByCategoryDepartment(ttCategoryIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (TTSubcategoryDept ttSubcategoryDept : findByCategoryDepartment(ttCategoryIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(ttSubcategoryDept);
         }
@@ -1027,22 +1078,25 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
 
 
     /**
-     * Returns the number of tt subcategory depts where ttCategoryIndex = &#63;.
+     * Returns the number of tt subcategory depts where ttCategoryIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the number of matching tt subcategory depts
      */
     @Override
-    public int countByCategoryDepartment(long ttCategoryIndex)
+    public int countByCategoryDepartment(long ttCategoryIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByCategoryDepartment;
-        Object[] finderArgs = new Object[]{ttCategoryIndex};
+        Object[] finderArgs = new Object[]{ttCategoryIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_TTSUBCATEGORYDEPT_WHERE);
             sb.append(_FINDER_COLUMN_CATEGORYDEPARTMENT_TTCATEGORYINDEX_2);
+            sb.append(_FINDER_COLUMN_CATEGORYDEPARTMENT_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1051,6 +1105,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(ttCategoryIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1066,7 +1121,491 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_CATEGORYDEPARTMENT_TTCATEGORYINDEX_2 = "ttSubcategoryDept.ttCategoryIndex = ?";
+    private static final String _FINDER_COLUMN_CATEGORYDEPARTMENT_TTCATEGORYINDEX_2 = "ttSubcategoryDept.ttCategoryIndex = ? AND ";
+    private static final String _FINDER_COLUMN_CATEGORYDEPARTMENT_COMPANYID_2 = "ttSubcategoryDept.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the tt subcategory depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tt subcategory depts
+     */
+    @Override
+    public List<TTSubcategoryDept> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the tt subcategory depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTSubcategoryDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt subcategory depts
+     * @param end the upper bound of the range of tt subcategory depts (not inclusive)
+     * @return the range of matching tt subcategory depts
+     */
+    @Override
+    public List<TTSubcategoryDept> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tt subcategory depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTSubcategoryDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt subcategory depts
+     * @param end the upper bound of the range of tt subcategory depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tt subcategory depts
+     */
+    @Override
+    public List<TTSubcategoryDept> findByCompanyId(long companyId, int start, int end, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tt subcategory depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTSubcategoryDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt subcategory depts
+     * @param end the upper bound of the range of tt subcategory depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tt subcategory depts
+     */
+    @Override
+    public List<TTSubcategoryDept> findByCompanyId(long companyId, int start, int end, OrderByComparator<TTSubcategoryDept> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<TTSubcategoryDept> list = null;
+        if (useFinderCache)
+        {
+            list = (List<TTSubcategoryDept>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (TTSubcategoryDept ttSubcategoryDept : list)
+                {
+                    if (companyId != ttSubcategoryDept.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_TTSUBCATEGORYDEPT_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(TTSubcategoryDeptModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<TTSubcategoryDept>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt subcategory dept
+     * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
+     *             not be found
+     */
+    @Override
+    public TTSubcategoryDept findByCompanyId_First(long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator)
+            throws NoSuchTTSubcategoryDeptException
+    {
+        TTSubcategoryDept ttSubcategoryDept = fetchByCompanyId_First(companyId, orderByComparator);
+        if (ttSubcategoryDept != null)
+        {
+            return ttSubcategoryDept;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTTSubcategoryDeptException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt subcategory dept, or <code>null</code> if a matching
+     *         tt subcategory dept could not be found
+     */
+    @Override
+    public TTSubcategoryDept fetchByCompanyId_First(long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    {
+        List<TTSubcategoryDept> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt subcategory dept
+     * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
+     *             not be found
+     */
+    @Override
+    public TTSubcategoryDept findByCompanyId_Last(long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator)
+            throws NoSuchTTSubcategoryDeptException
+    {
+        TTSubcategoryDept ttSubcategoryDept = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (ttSubcategoryDept != null)
+        {
+            return ttSubcategoryDept;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTTSubcategoryDeptException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt subcategory dept, or <code>null</code> if a matching
+     *         tt subcategory dept could not be found
+     */
+    @Override
+    public TTSubcategoryDept fetchByCompanyId_Last(long companyId, OrderByComparator<TTSubcategoryDept> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<TTSubcategoryDept> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the tt subcategory depts before and after the current tt subcategory dept
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param ttSubcategoryDeptIndex the primary key of the current tt subcategory dept
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tt subcategory dept
+     * @throws NoSuchTTSubcategoryDeptException if a tt subcategory dept with the primary
+     *             key could not be found
+     */
+    @Override
+    public TTSubcategoryDept[] findByCompanyId_PrevAndNext(long ttSubcategoryDeptIndex, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException
+    {
+        TTSubcategoryDept ttSubcategoryDept = findByPrimaryKey(ttSubcategoryDeptIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            TTSubcategoryDept[] array = new TTSubcategoryDeptImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, ttSubcategoryDept, companyId, orderByComparator, true);
+            array[1] = ttSubcategoryDept;
+            array[2] = getByCompanyId_PrevAndNext(session, ttSubcategoryDept, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected TTSubcategoryDept getByCompanyId_PrevAndNext(Session session, TTSubcategoryDept ttSubcategoryDept, long companyId,
+            OrderByComparator<TTSubcategoryDept> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_TTSUBCATEGORYDEPT_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(TTSubcategoryDeptModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(ttSubcategoryDept))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<TTSubcategoryDept> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the tt subcategory depts where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (TTSubcategoryDept ttSubcategoryDept : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(ttSubcategoryDept);
+        }
+    }
+
+
+    /**
+     * Returns the number of tt subcategory depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tt subcategory depts
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_TTSUBCATEGORYDEPT_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "ttSubcategoryDept.companyId = ?";
 
 
     public TTSubcategoryDeptPersistenceImpl()
@@ -1173,6 +1712,7 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
         TTSubcategoryDept ttSubcategoryDept = new TTSubcategoryDeptImpl();
         ttSubcategoryDept.setNew(true);
         ttSubcategoryDept.setPrimaryKey(ttSubcategoryDeptIndex);
+        ttSubcategoryDept.setCompanyId(CompanyThreadLocal.getCompanyId());
         return ttSubcategoryDept;
     }
 
@@ -1606,20 +2146,30 @@ public class TTSubcategoryDeptPersistenceImpl extends BasePersistenceImpl<TTSubc
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindBySubCategoryDepartment = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubCategoryDepartment",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ttSubcategoryIndex"}, true);
+        _finderPathWithPaginationFindBySubCategoryDepartment = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubCategoryDepartment", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"ttSubcategoryIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubCategoryDepartment = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findBySubCategoryDepartment", new String[]{Long.class.getName()}, new String[]{"ttSubcategoryIndex"}, true);
+                "findBySubCategoryDepartment", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"ttSubcategoryIndex", "companyId"}, true);
         _finderPathCountBySubCategoryDepartment = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubCategoryDepartment",
-                new String[]{Long.class.getName()}, new String[]{"ttSubcategoryIndex"}, false);
-        _finderPathWithPaginationFindByCategoryDepartment = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCategoryDepartment",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ttCategoryIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"ttSubcategoryIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCategoryDepartment = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCategoryDepartment", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"ttCategoryIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByCategoryDepartment = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCategoryDepartment",
-                new String[]{Long.class.getName()}, new String[]{"ttCategoryIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"ttCategoryIndex", "companyId"}, true);
         _finderPathCountByCategoryDepartment = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCategoryDepartment",
-                new String[]{Long.class.getName()}, new String[]{"ttCategoryIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"ttCategoryIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

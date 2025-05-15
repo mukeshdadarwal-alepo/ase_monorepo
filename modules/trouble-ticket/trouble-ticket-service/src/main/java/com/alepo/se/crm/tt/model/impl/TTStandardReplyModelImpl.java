@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,11 +72,12 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
      * instead.
      */
     public static final String TABLE_NAME = "ttstandardreply";
-    public static final Object[][] TABLE_COLUMNS = {{"ttStandardReplyIndex", Types.BIGINT}, {"title", Types.VARCHAR}, {"status", Types.INTEGER},
-            {"ForAffiliates", Types.BOOLEAN}, {"replyText", Types.VARCHAR}, {"visibility", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ttStandardReplyIndex", Types.BIGINT}, {"title", Types.VARCHAR},
+            {"status", Types.INTEGER}, {"ForAffiliates", Types.BOOLEAN}, {"replyText", Types.VARCHAR}, {"visibility", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttStandardReplyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("title", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("status", Types.INTEGER);
@@ -83,7 +85,7 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
         TABLE_COLUMNS_MAP.put("replyText", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("visibility", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table ttstandardreply (ttStandardReplyIndex LONG not null primary key,title VARCHAR(75) null,status INTEGER,ForAffiliates BOOLEAN,replyText VARCHAR(75) null,visibility INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table ttstandardreply (companyId LONG,ttStandardReplyIndex LONG not null primary key,title VARCHAR(75) null,status INTEGER,ForAffiliates BOOLEAN,replyText VARCHAR(75) null,visibility INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table ttstandardreply";
     public static final String ORDER_BY_JPQL = " ORDER BY ttStandardReply.ttStandardReplyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ttstandardreply.ttStandardReplyIndex ASC";
@@ -94,12 +96,17 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TITLE_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTSTANDARDREPLYINDEX_COLUMN_BITMASK = 2L;
+    public static final long TITLE_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TTSTANDARDREPLYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -135,6 +142,7 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
             return null;
         }
         TTStandardReply model = new TTStandardReplyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTtStandardReplyIndex(soapModel.getTtStandardReplyIndex());
         model.setTitle(soapModel.getTitle());
         model.setStatus(soapModel.getStatus());
@@ -287,6 +295,8 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
     {
         Map<String, Function<TTStandardReply, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TTStandardReply, Object>>();
         Map<String, BiConsumer<TTStandardReply, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TTStandardReply, ?>>();
+        attributeGetterFunctions.put("companyId", TTStandardReply::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TTStandardReply, Long>) TTStandardReply::setCompanyId);
         attributeGetterFunctions.put("ttStandardReplyIndex", TTStandardReply::getTtStandardReplyIndex);
         attributeSetterBiConsumers.put("ttStandardReplyIndex", (BiConsumer<TTStandardReply, Long>) TTStandardReply::setTtStandardReplyIndex);
         attributeGetterFunctions.put("title", TTStandardReply::getTitle);
@@ -301,6 +311,36 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
         attributeSetterBiConsumers.put("visibility", (BiConsumer<TTStandardReply, Integer>) TTStandardReply::setVisibility);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -475,7 +515,7 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TTStandardReply.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TTStandardReply.class.getName(), getPrimaryKey());
     }
 
 
@@ -503,6 +543,7 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
     public Object clone()
     {
         TTStandardReplyImpl ttStandardReplyImpl = new TTStandardReplyImpl();
+        ttStandardReplyImpl.setCompanyId(getCompanyId());
         ttStandardReplyImpl.setTtStandardReplyIndex(getTtStandardReplyIndex());
         ttStandardReplyImpl.setTitle(getTitle());
         ttStandardReplyImpl.setStatus(getStatus());
@@ -598,6 +639,7 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
     public CacheModel<TTStandardReply> toCacheModel()
     {
         TTStandardReplyCacheModel ttStandardReplyCacheModel = new TTStandardReplyCacheModel();
+        ttStandardReplyCacheModel.companyId = getCompanyId();
         ttStandardReplyCacheModel.ttStandardReplyIndex = getTtStandardReplyIndex();
         ttStandardReplyCacheModel.title = getTitle();
         String title = ttStandardReplyCacheModel.title;
@@ -670,6 +712,7 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
         private static final Function<InvocationHandler, TTStandardReply> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ttStandardReplyIndex;
     private String _title;
     private int _status;
@@ -707,6 +750,7 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ttStandardReplyIndex", _ttStandardReplyIndex);
         _columnOriginalValues.put("title", _title);
         _columnOriginalValues.put("status", _status);
@@ -734,12 +778,13 @@ public class TTStandardReplyModelImpl extends BaseModelImpl<TTStandardReply> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ttStandardReplyIndex", 1L);
-        columnBitmasks.put("title", 2L);
-        columnBitmasks.put("status", 4L);
-        columnBitmasks.put("ForAffiliates", 8L);
-        columnBitmasks.put("replyText", 16L);
-        columnBitmasks.put("visibility", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ttStandardReplyIndex", 2L);
+        columnBitmasks.put("title", 4L);
+        columnBitmasks.put("status", 8L);
+        columnBitmasks.put("ForAffiliates", 16L);
+        columnBitmasks.put("replyText", 32L);
+        columnBitmasks.put("visibility", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

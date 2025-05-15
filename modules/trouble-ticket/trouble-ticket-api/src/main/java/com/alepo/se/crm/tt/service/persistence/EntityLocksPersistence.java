@@ -42,6 +42,171 @@ public interface EntityLocksPersistence extends BasePersistence<EntityLocks>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the entity lockses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching entity lockses
+     */
+    public java.util.List<EntityLocks> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the entity lockses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EntityLocksModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of entity lockses
+     * @param end the upper bound of the range of entity lockses (not inclusive)
+     * @return the range of matching entity lockses
+     */
+    public java.util.List<EntityLocks> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the entity lockses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EntityLocksModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of entity lockses
+     * @param end the upper bound of the range of entity lockses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching entity lockses
+     */
+    public java.util.List<EntityLocks> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<EntityLocks> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the entity lockses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EntityLocksModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of entity lockses
+     * @param end the upper bound of the range of entity lockses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching entity lockses
+     */
+    public java.util.List<EntityLocks> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<EntityLocks> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first entity locks in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching entity locks
+     * @throws NoSuchEntityLocksException if a matching entity locks could not be found
+     */
+    public EntityLocks findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EntityLocks> orderByComparator)
+            throws NoSuchEntityLocksException;
+
+
+    /**
+     * Returns the first entity locks in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching entity locks, or <code>null</code> if a matching entity
+     *         locks could not be found
+     */
+    public EntityLocks fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EntityLocks> orderByComparator);
+
+
+    /**
+     * Returns the last entity locks in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching entity locks
+     * @throws NoSuchEntityLocksException if a matching entity locks could not be found
+     */
+    public EntityLocks findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EntityLocks> orderByComparator)
+            throws NoSuchEntityLocksException;
+
+
+    /**
+     * Returns the last entity locks in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching entity locks, or <code>null</code> if a matching entity
+     *         locks could not be found
+     */
+    public EntityLocks fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EntityLocks> orderByComparator);
+
+
+    /**
+     * Returns the entity lockses before and after the current entity locks in the ordered
+     * set where companyId = &#63;.
+     *
+     * @param lockIndex the primary key of the current entity locks
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next entity locks
+     * @throws NoSuchEntityLocksException if a entity locks with the primary key could not
+     *             be found
+     */
+    public EntityLocks[] findByCompanyId_PrevAndNext(long lockIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<EntityLocks> orderByComparator) throws NoSuchEntityLocksException;
+
+
+    /**
+     * Removes all the entity lockses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of entity lockses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching entity lockses
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the entity locks in the entity cache if it is enabled.
      *
      * @param entityLocks the entity locks

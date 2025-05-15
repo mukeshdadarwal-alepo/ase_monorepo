@@ -30,6 +30,7 @@ public class TicketAttachmentsTable extends BaseTable<TicketAttachmentsTable>
 {
 
     public static final TicketAttachmentsTable INSTANCE = new TicketAttachmentsTable();
+    public final Column<TicketAttachmentsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TicketAttachmentsTable, Long> attachmentIndex = createColumn("attachmentIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<TicketAttachmentsTable, String> description = createColumn("Description", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

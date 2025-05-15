@@ -40,6 +40,7 @@ public class TTStandardReplyWrapper extends BaseModelWrapper<TTStandardReply> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ttStandardReplyIndex", getTtStandardReplyIndex());
         attributes.put("title", getTitle());
         attributes.put("status", getStatus());
@@ -53,6 +54,11 @@ public class TTStandardReplyWrapper extends BaseModelWrapper<TTStandardReply> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long ttStandardReplyIndex = (Long) attributes.get("ttStandardReplyIndex");
         if (ttStandardReplyIndex != null)
         {
@@ -83,6 +89,18 @@ public class TTStandardReplyWrapper extends BaseModelWrapper<TTStandardReply> im
         {
             setVisibility(visibility);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this tt standard reply.
+     *
+     * @return the company ID of this tt standard reply
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -187,6 +205,18 @@ public class TTStandardReplyWrapper extends BaseModelWrapper<TTStandardReply> im
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this tt standard reply.
+     *
+     * @param companyId the company ID of this tt standard reply
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

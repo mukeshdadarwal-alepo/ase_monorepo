@@ -28,6 +28,7 @@ public class TTStandardReplyTable extends BaseTable<TTStandardReplyTable>
 {
 
     public static final TTStandardReplyTable INSTANCE = new TTStandardReplyTable();
+    public final Column<TTStandardReplyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TTStandardReplyTable, Long> ttStandardReplyIndex = createColumn("ttStandardReplyIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<TTStandardReplyTable, String> title = createColumn("title", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

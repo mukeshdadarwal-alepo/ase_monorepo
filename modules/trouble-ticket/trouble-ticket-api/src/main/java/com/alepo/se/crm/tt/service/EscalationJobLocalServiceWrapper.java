@@ -248,6 +248,16 @@ public class EscalationJobLocalServiceWrapper implements EscalationJobLocalServi
     }
 
 
+    /**
+     * Retrieves the EscalationJob associated with the given trouble ticket index.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket.
+     * @return The EscalationJob corresponding to the specified trouble ticket index.
+     * @throws NoSuchEscalationJobException if no EscalationJob is found for the given
+     *             index.
+     * @throws SystemException if a system-level error occurs during the
+     *             operation. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.tt.model.EscalationJob findByTrroubleTicket(long troubleTicketIndex)
             throws com.alepo.se.crm.tt.exception.NoSuchEscalationJobException, com.liferay.portal.kernel.exception.SystemException

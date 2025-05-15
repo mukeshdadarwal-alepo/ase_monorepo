@@ -28,6 +28,7 @@ public class TTReplyDeptTable extends BaseTable<TTReplyDeptTable>
 {
 
     public static final TTReplyDeptTable INSTANCE = new TTReplyDeptTable();
+    public final Column<TTReplyDeptTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TTReplyDeptTable, Long> ttReplyDeptIndex = createColumn("ttReplyDeptIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<TTReplyDeptTable, Long> ttStandardReplyIndex = createColumn("ttStandardReplyIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

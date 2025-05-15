@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -341,7 +342,7 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
      */
     private void updateChildrenRootAndLevel(long ticketIndex, long rootTicketIndex, int difference) throws SystemException
     {
-        List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(ticketIndex);
+        List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(ticketIndex, CompanyThreadLocal.getCompanyId());
         for (TicketHierarchy child : childTicketHierarchyList)
         {
             child.setRootTicketIndex(rootTicketIndex);
@@ -365,7 +366,8 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
      */
     private void updateOldParentFlag(long oldParentIndex) throws SystemException, PortalException
     {
-        List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(oldParentIndex);
+        List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(oldParentIndex,
+                CompanyThreadLocal.getCompanyId());
         logger.info("Children:" + childTicketHierarchyList.size());
         if (childTicketHierarchyList.size() == 0)
         {
@@ -398,14 +400,16 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
             {
                 // if current Ticket is marked as parent and has children under it, cannot
                 // delete
-                List<TicketHierarchy> listOfChild = TicketHierarchyUtil.findByParentTicketIndex(troubleTicketIndexFromCtx);
+                List<TicketHierarchy> listOfChild = TicketHierarchyUtil.findByParentTicketIndex(troubleTicketIndexFromCtx,
+                        CompanyThreadLocal.getCompanyId());
                 if (ticketHierarchy.getIsRoot() == 0)
                 {
                     // if current Ticket is not a root
                     // check the count of children under this Ticket
                     // parent, if its empty set
                     // parents isParent to 0
-                    List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(troubleTicketIndexFromCtx);
+                    List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(troubleTicketIndexFromCtx,
+                            CompanyThreadLocal.getCompanyId());
                     logger.info("Children:" + childTicketHierarchyList.size());
                     if (childTicketHierarchyList.size() >= 0)
                     {
@@ -451,7 +455,8 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
         JSONArray childArray = new JSONArray();
         try
         {
-            List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(ticketIndexFromCtx);
+            List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil.findByParentTicketIndex(ticketIndexFromCtx,
+                    CompanyThreadLocal.getCompanyId());
             if (CollectionUtils.isEmpty(childTicketHierarchyList))
             {
                 return;

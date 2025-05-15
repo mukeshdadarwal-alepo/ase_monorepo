@@ -32,6 +32,7 @@ public class TTReplyDeptSoap implements Serializable
     public static TTReplyDeptSoap toSoapModel(TTReplyDept model)
     {
         TTReplyDeptSoap soapModel = new TTReplyDeptSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTtReplyDeptIndex(model.getTtReplyDeptIndex());
         soapModel.setTtStandardReplyIndex(model.getTtStandardReplyIndex());
         soapModel.setUserGroupIndex(model.getUserGroupIndex());
@@ -97,6 +98,18 @@ public class TTReplyDeptSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getTtReplyDeptIndex()
     {
         return _ttReplyDeptIndex;
@@ -132,6 +145,7 @@ public class TTReplyDeptSoap implements Serializable
         _userGroupIndex = userGroupIndex;
     }
 
+    private long _companyId;
     private long _ttReplyDeptIndex;
     private long _ttStandardReplyIndex;
     private long _userGroupIndex;

@@ -62,8 +62,10 @@ public class AppliedEscalationRuleCacheModel implements CacheModel<AppliedEscala
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{appliedEscalationRuleIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", appliedEscalationRuleIndex=");
         sb.append(appliedEscalationRuleIndex);
         sb.append(", troubleTicketIndex=");
         sb.append(troubleTicketIndex);
@@ -78,6 +80,7 @@ public class AppliedEscalationRuleCacheModel implements CacheModel<AppliedEscala
     public AppliedEscalationRule toEntityModel()
     {
         AppliedEscalationRuleImpl appliedEscalationRuleImpl = new AppliedEscalationRuleImpl();
+        appliedEscalationRuleImpl.setCompanyId(companyId);
         appliedEscalationRuleImpl.setAppliedEscalationRuleIndex(appliedEscalationRuleIndex);
         appliedEscalationRuleImpl.setTroubleTicketIndex(troubleTicketIndex);
         appliedEscalationRuleImpl.setEscalationRuleIndex(escalationRuleIndex);
@@ -89,6 +92,7 @@ public class AppliedEscalationRuleCacheModel implements CacheModel<AppliedEscala
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         appliedEscalationRuleIndex = objectInput.readLong();
         troubleTicketIndex = objectInput.readLong();
         escalationRuleIndex = objectInput.readLong();
@@ -98,11 +102,13 @@ public class AppliedEscalationRuleCacheModel implements CacheModel<AppliedEscala
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(appliedEscalationRuleIndex);
         objectOutput.writeLong(troubleTicketIndex);
         objectOutput.writeLong(escalationRuleIndex);
     }
 
+    public long companyId;
     public long appliedEscalationRuleIndex;
     public long troubleTicketIndex;
     public long escalationRuleIndex;

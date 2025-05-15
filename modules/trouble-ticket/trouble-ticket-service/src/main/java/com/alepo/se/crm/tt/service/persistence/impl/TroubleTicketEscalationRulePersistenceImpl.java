@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -97,22 +98,23 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
 
     /**
      * Returns all the trouble ticket escalation rules where categoryIndex = &#63; and
-     * subCategoryIndex = &#63;.
+     * subCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @return the matching trouble ticket escalation rules
      */
     @Override
-    public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex)
+    public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex, long companyId)
     {
-        return findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the trouble ticket escalation rules where categoryIndex =
-     * &#63; and subCategoryIndex = &#63;.
+     * &#63; and subCategoryIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -128,22 +130,23 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of trouble ticket escalation rules
      * @param end the upper bound of the range of trouble ticket escalation rules (not
      *            inclusive)
      * @return the range of matching trouble ticket escalation rules
      */
     @Override
-    public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex, int start,
-            int end)
+    public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex, long companyId,
+            int start, int end)
     {
-        return findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, start, end, null);
+        return findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the trouble ticket escalation rules where
-     * categoryIndex = &#63; and subCategoryIndex = &#63;.
+     * categoryIndex = &#63; and subCategoryIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -159,6 +162,7 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of trouble ticket escalation rules
      * @param end the upper bound of the range of trouble ticket escalation rules (not
      *            inclusive)
@@ -167,16 +171,16 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
      * @return the ordered range of matching trouble ticket escalation rules
      */
     @Override
-    public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex, int start,
-            int end, OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
+    public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex, long companyId,
+            int start, int end, OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
     {
-        return findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, start, end, orderByComparator, true);
+        return findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the trouble ticket escalation rules where
-     * categoryIndex = &#63; and subCategoryIndex = &#63;.
+     * categoryIndex = &#63; and subCategoryIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -192,6 +196,7 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of trouble ticket escalation rules
      * @param end the upper bound of the range of trouble ticket escalation rules (not
      *            inclusive)
@@ -201,8 +206,8 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
      * @return the ordered range of matching trouble ticket escalation rules
      */
     @Override
-    public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex, int start,
-            int end, OrderByComparator<TroubleTicketEscalationRule> orderByComparator, boolean useFinderCache)
+    public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex, long companyId,
+            int start, int end, OrderByComparator<TroubleTicketEscalationRule> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -211,13 +216,13 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByEscalationRuleByCategoryAndSubCategory;
-                finderArgs = new Object[]{categoryIndex, subCategoryIndex};
+                finderArgs = new Object[]{categoryIndex, subCategoryIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByEscalationRuleByCategoryAndSubCategory;
-            finderArgs = new Object[]{categoryIndex, subCategoryIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{categoryIndex, subCategoryIndex, companyId, start, end, orderByComparator};
         }
         List<TroubleTicketEscalationRule> list = null;
         if (useFinderCache)
@@ -228,7 +233,8 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
                 for (TroubleTicketEscalationRule troubleTicketEscalationRule : list)
                 {
                     if ((categoryIndex != troubleTicketEscalationRule.getCategoryIndex())
-                            || (subCategoryIndex != troubleTicketEscalationRule.getSubCategoryIndex()))
+                            || (subCategoryIndex != troubleTicketEscalationRule.getSubCategoryIndex())
+                            || (companyId != troubleTicketEscalationRule.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -241,15 +247,16 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_TROUBLETICKETESCALATIONRULE_WHERE);
             sb.append(_FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_CATEGORYINDEX_2);
             sb.append(_FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_SUBCATEGORYINDEX_2);
+            sb.append(_FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -267,6 +274,7 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(categoryIndex);
                 queryPos.add(subCategoryIndex);
+                queryPos.add(companyId);
                 list = (List<TroubleTicketEscalationRule>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -289,10 +297,11 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the first trouble ticket escalation rule in the ordered set where
-     * categoryIndex = &#63; and subCategoryIndex = &#63;.
+     * categoryIndex = &#63; and subCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching trouble ticket escalation rule
@@ -300,21 +309,23 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
      *             escalation rule could not be found
      */
     @Override
-    public TroubleTicketEscalationRule findByEscalationRuleByCategoryAndSubCategory_First(long categoryIndex, long subCategoryIndex,
+    public TroubleTicketEscalationRule findByEscalationRuleByCategoryAndSubCategory_First(long categoryIndex, long subCategoryIndex, long companyId,
             OrderByComparator<TroubleTicketEscalationRule> orderByComparator) throws NoSuchTroubleTicketEscalationRuleException
     {
         TroubleTicketEscalationRule troubleTicketEscalationRule = fetchByEscalationRuleByCategoryAndSubCategory_First(categoryIndex, subCategoryIndex,
-                orderByComparator);
+                companyId, orderByComparator);
         if (troubleTicketEscalationRule != null)
         {
             return troubleTicketEscalationRule;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("categoryIndex=");
         sb.append(categoryIndex);
         sb.append(", subCategoryIndex=");
         sb.append(subCategoryIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTroubleTicketEscalationRuleException(sb.toString());
     }
@@ -322,20 +333,21 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the first trouble ticket escalation rule in the ordered set where
-     * categoryIndex = &#63; and subCategoryIndex = &#63;.
+     * categoryIndex = &#63; and subCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching trouble ticket escalation rule, or <code>null</code> if
      *         a matching trouble ticket escalation rule could not be found
      */
     @Override
-    public TroubleTicketEscalationRule fetchByEscalationRuleByCategoryAndSubCategory_First(long categoryIndex, long subCategoryIndex,
+    public TroubleTicketEscalationRule fetchByEscalationRuleByCategoryAndSubCategory_First(long categoryIndex, long subCategoryIndex, long companyId,
             OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
     {
-        List<TroubleTicketEscalationRule> list = findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, 0, 1,
+        List<TroubleTicketEscalationRule> list = findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, companyId, 0, 1,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -347,10 +359,11 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the last trouble ticket escalation rule in the ordered set where
-     * categoryIndex = &#63; and subCategoryIndex = &#63;.
+     * categoryIndex = &#63; and subCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching trouble ticket escalation rule
@@ -358,21 +371,23 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
      *             escalation rule could not be found
      */
     @Override
-    public TroubleTicketEscalationRule findByEscalationRuleByCategoryAndSubCategory_Last(long categoryIndex, long subCategoryIndex,
+    public TroubleTicketEscalationRule findByEscalationRuleByCategoryAndSubCategory_Last(long categoryIndex, long subCategoryIndex, long companyId,
             OrderByComparator<TroubleTicketEscalationRule> orderByComparator) throws NoSuchTroubleTicketEscalationRuleException
     {
         TroubleTicketEscalationRule troubleTicketEscalationRule = fetchByEscalationRuleByCategoryAndSubCategory_Last(categoryIndex, subCategoryIndex,
-                orderByComparator);
+                companyId, orderByComparator);
         if (troubleTicketEscalationRule != null)
         {
             return troubleTicketEscalationRule;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("categoryIndex=");
         sb.append(categoryIndex);
         sb.append(", subCategoryIndex=");
         sb.append(subCategoryIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTroubleTicketEscalationRuleException(sb.toString());
     }
@@ -380,26 +395,27 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the last trouble ticket escalation rule in the ordered set where
-     * categoryIndex = &#63; and subCategoryIndex = &#63;.
+     * categoryIndex = &#63; and subCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching trouble ticket escalation rule, or <code>null</code> if a
      *         matching trouble ticket escalation rule could not be found
      */
     @Override
-    public TroubleTicketEscalationRule fetchByEscalationRuleByCategoryAndSubCategory_Last(long categoryIndex, long subCategoryIndex,
+    public TroubleTicketEscalationRule fetchByEscalationRuleByCategoryAndSubCategory_Last(long categoryIndex, long subCategoryIndex, long companyId,
             OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
     {
-        int count = countByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex);
+        int count = countByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<TroubleTicketEscalationRule> list = findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, count - 1, count,
-                orderByComparator);
+        List<TroubleTicketEscalationRule> list = findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex, companyId, count - 1,
+                count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -411,12 +427,13 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
     /**
      * Returns the trouble ticket escalation rules before and after the current trouble
      * ticket escalation rule in the ordered set where categoryIndex = &#63; and
-     * subCategoryIndex = &#63;.
+     * subCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param troubleTicketEscalationRuleIndex the primary key of the current trouble
      *            ticket escalation rule
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next trouble ticket escalation rule
@@ -425,7 +442,7 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
      */
     @Override
     public TroubleTicketEscalationRule[] findByEscalationRuleByCategoryAndSubCategory_PrevAndNext(long troubleTicketEscalationRuleIndex,
-            long categoryIndex, long subCategoryIndex, OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
+            long categoryIndex, long subCategoryIndex, long companyId, OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
             throws NoSuchTroubleTicketEscalationRuleException
     {
         TroubleTicketEscalationRule troubleTicketEscalationRule = findByPrimaryKey(troubleTicketEscalationRuleIndex);
@@ -435,10 +452,10 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
             session = openSession();
             TroubleTicketEscalationRule[] array = new TroubleTicketEscalationRuleImpl[3];
             array[0] = getByEscalationRuleByCategoryAndSubCategory_PrevAndNext(session, troubleTicketEscalationRule, categoryIndex, subCategoryIndex,
-                    orderByComparator, true);
+                    companyId, orderByComparator, true);
             array[1] = troubleTicketEscalationRule;
             array[2] = getByEscalationRuleByCategoryAndSubCategory_PrevAndNext(session, troubleTicketEscalationRule, categoryIndex, subCategoryIndex,
-                    orderByComparator, false);
+                    companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -453,22 +470,23 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
 
 
     protected TroubleTicketEscalationRule getByEscalationRuleByCategoryAndSubCategory_PrevAndNext(Session session,
-            TroubleTicketEscalationRule troubleTicketEscalationRule, long categoryIndex, long subCategoryIndex,
+            TroubleTicketEscalationRule troubleTicketEscalationRule, long categoryIndex, long subCategoryIndex, long companyId,
             OrderByComparator<TroubleTicketEscalationRule> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_TROUBLETICKETESCALATIONRULE_WHERE);
         sb.append(_FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_CATEGORYINDEX_2);
         sb.append(_FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_SUBCATEGORYINDEX_2);
+        sb.append(_FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -544,6 +562,7 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(categoryIndex);
         queryPos.add(subCategoryIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(troubleTicketEscalationRule))
@@ -565,16 +584,17 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
 
     /**
      * Removes all the trouble ticket escalation rules where categoryIndex = &#63; and
-     * subCategoryIndex = &#63; from the database.
+     * subCategoryIndex = &#63; and companyId = &#63; from the database.
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex)
+    public void removeByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex, long companyId)
     {
         for (TroubleTicketEscalationRule troubleTicketEscalationRule : findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex,
-                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+                companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(troubleTicketEscalationRule);
         }
@@ -583,24 +603,26 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the number of trouble ticket escalation rules where categoryIndex = &#63;
-     * and subCategoryIndex = &#63;.
+     * and subCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param categoryIndex the category index
      * @param subCategoryIndex the sub category index
+     * @param companyId the company ID
      * @return the number of matching trouble ticket escalation rules
      */
     @Override
-    public int countByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex)
+    public int countByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByEscalationRuleByCategoryAndSubCategory;
-        Object[] finderArgs = new Object[]{categoryIndex, subCategoryIndex};
+        Object[] finderArgs = new Object[]{categoryIndex, subCategoryIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_TROUBLETICKETESCALATIONRULE_WHERE);
             sb.append(_FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_CATEGORYINDEX_2);
             sb.append(_FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_SUBCATEGORYINDEX_2);
+            sb.append(_FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -610,6 +632,7 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(categoryIndex);
                 queryPos.add(subCategoryIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -626,7 +649,506 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
     }
 
     private static final String _FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_CATEGORYINDEX_2 = "troubleTicketEscalationRule.categoryIndex = ? AND ";
-    private static final String _FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_SUBCATEGORYINDEX_2 = "troubleTicketEscalationRule.subCategoryIndex = ?";
+    private static final String _FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_SUBCATEGORYINDEX_2 = "troubleTicketEscalationRule.subCategoryIndex = ? AND ";
+    private static final String _FINDER_COLUMN_ESCALATIONRULEBYCATEGORYANDSUBCATEGORY_COMPANYID_2 = "troubleTicketEscalationRule.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the trouble ticket escalation rules where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching trouble ticket escalation rules
+     */
+    @Override
+    public List<TroubleTicketEscalationRule> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the trouble ticket escalation rules where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket escalation rules
+     * @param end the upper bound of the range of trouble ticket escalation rules (not
+     *            inclusive)
+     * @return the range of matching trouble ticket escalation rules
+     */
+    @Override
+    public List<TroubleTicketEscalationRule> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the trouble ticket escalation rules where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket escalation rules
+     * @param end the upper bound of the range of trouble ticket escalation rules (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching trouble ticket escalation rules
+     */
+    @Override
+    public List<TroubleTicketEscalationRule> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the trouble ticket escalation rules where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket escalation rules
+     * @param end the upper bound of the range of trouble ticket escalation rules (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching trouble ticket escalation rules
+     */
+    @Override
+    public List<TroubleTicketEscalationRule> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<TroubleTicketEscalationRule> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<TroubleTicketEscalationRule> list = null;
+        if (useFinderCache)
+        {
+            list = (List<TroubleTicketEscalationRule>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (TroubleTicketEscalationRule troubleTicketEscalationRule : list)
+                {
+                    if (companyId != troubleTicketEscalationRule.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_TROUBLETICKETESCALATIONRULE_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(TroubleTicketEscalationRuleModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<TroubleTicketEscalationRule>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first trouble ticket escalation rule in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trouble ticket escalation rule
+     * @throws NoSuchTroubleTicketEscalationRuleException if a matching trouble ticket
+     *             escalation rule could not be found
+     */
+    @Override
+    public TroubleTicketEscalationRule findByCompanyId_First(long companyId, OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
+            throws NoSuchTroubleTicketEscalationRuleException
+    {
+        TroubleTicketEscalationRule troubleTicketEscalationRule = fetchByCompanyId_First(companyId, orderByComparator);
+        if (troubleTicketEscalationRule != null)
+        {
+            return troubleTicketEscalationRule;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTroubleTicketEscalationRuleException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first trouble ticket escalation rule in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trouble ticket escalation rule, or <code>null</code> if
+     *         a matching trouble ticket escalation rule could not be found
+     */
+    @Override
+    public TroubleTicketEscalationRule fetchByCompanyId_First(long companyId, OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
+    {
+        List<TroubleTicketEscalationRule> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last trouble ticket escalation rule in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trouble ticket escalation rule
+     * @throws NoSuchTroubleTicketEscalationRuleException if a matching trouble ticket
+     *             escalation rule could not be found
+     */
+    @Override
+    public TroubleTicketEscalationRule findByCompanyId_Last(long companyId, OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
+            throws NoSuchTroubleTicketEscalationRuleException
+    {
+        TroubleTicketEscalationRule troubleTicketEscalationRule = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (troubleTicketEscalationRule != null)
+        {
+            return troubleTicketEscalationRule;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTroubleTicketEscalationRuleException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last trouble ticket escalation rule in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trouble ticket escalation rule, or <code>null</code> if a
+     *         matching trouble ticket escalation rule could not be found
+     */
+    @Override
+    public TroubleTicketEscalationRule fetchByCompanyId_Last(long companyId, OrderByComparator<TroubleTicketEscalationRule> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<TroubleTicketEscalationRule> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the trouble ticket escalation rules before and after the current trouble
+     * ticket escalation rule in the ordered set where companyId = &#63;.
+     *
+     * @param troubleTicketEscalationRuleIndex the primary key of the current trouble
+     *            ticket escalation rule
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next trouble ticket escalation rule
+     * @throws NoSuchTroubleTicketEscalationRuleException if a trouble ticket escalation
+     *             rule with the primary key could not be found
+     */
+    @Override
+    public TroubleTicketEscalationRule[] findByCompanyId_PrevAndNext(long troubleTicketEscalationRuleIndex, long companyId,
+            OrderByComparator<TroubleTicketEscalationRule> orderByComparator) throws NoSuchTroubleTicketEscalationRuleException
+    {
+        TroubleTicketEscalationRule troubleTicketEscalationRule = findByPrimaryKey(troubleTicketEscalationRuleIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            TroubleTicketEscalationRule[] array = new TroubleTicketEscalationRuleImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, troubleTicketEscalationRule, companyId, orderByComparator, true);
+            array[1] = troubleTicketEscalationRule;
+            array[2] = getByCompanyId_PrevAndNext(session, troubleTicketEscalationRule, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected TroubleTicketEscalationRule getByCompanyId_PrevAndNext(Session session, TroubleTicketEscalationRule troubleTicketEscalationRule,
+            long companyId, OrderByComparator<TroubleTicketEscalationRule> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_TROUBLETICKETESCALATIONRULE_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(TroubleTicketEscalationRuleModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(troubleTicketEscalationRule))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<TroubleTicketEscalationRule> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the trouble ticket escalation rules where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (TroubleTicketEscalationRule troubleTicketEscalationRule : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(troubleTicketEscalationRule);
+        }
+    }
+
+
+    /**
+     * Returns the number of trouble ticket escalation rules where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching trouble ticket escalation rules
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_TROUBLETICKETESCALATIONRULE_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "troubleTicketEscalationRule.companyId = ?";
 
 
     public TroubleTicketEscalationRulePersistenceImpl()
@@ -755,6 +1277,7 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
         TroubleTicketEscalationRule troubleTicketEscalationRule = new TroubleTicketEscalationRuleImpl();
         troubleTicketEscalationRule.setNew(true);
         troubleTicketEscalationRule.setPrimaryKey(troubleTicketEscalationRuleIndex);
+        troubleTicketEscalationRule.setCompanyId(CompanyThreadLocal.getCompanyId());
         return troubleTicketEscalationRule;
     }
 
@@ -1208,16 +1731,23 @@ public class TroubleTicketEscalationRulePersistenceImpl extends BasePersistenceI
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByEscalationRuleByCategoryAndSubCategory = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByEscalationRuleByCategoryAndSubCategory", new String[]{Long.class.getName(),
-                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"CategoryIndex", "SubCategoryIndex"}, true);
+        _finderPathWithPaginationFindByEscalationRuleByCategoryAndSubCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+                "findByEscalationRuleByCategoryAndSubCategory", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"CategoryIndex", "SubCategoryIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByEscalationRuleByCategoryAndSubCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByEscalationRuleByCategoryAndSubCategory", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"CategoryIndex", "SubCategoryIndex"}, true);
+                "findByEscalationRuleByCategoryAndSubCategory", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"CategoryIndex", "SubCategoryIndex", "companyId"}, true);
         _finderPathCountByEscalationRuleByCategoryAndSubCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByEscalationRuleByCategoryAndSubCategory", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"CategoryIndex", "SubCategoryIndex"}, false);
+                "countByEscalationRuleByCategoryAndSubCategory", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"CategoryIndex", "SubCategoryIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

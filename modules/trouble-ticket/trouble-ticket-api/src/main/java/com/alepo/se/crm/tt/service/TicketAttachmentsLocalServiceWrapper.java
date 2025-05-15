@@ -302,6 +302,15 @@ public class TicketAttachmentsLocalServiceWrapper implements ServiceWrapper<Tick
     }
 
 
+    /**
+     * Retrieves a list of TicketAttachments associated with a given ticket index.
+     *
+     * @param ticketIndex The index of the ticket for which attachments are to be
+     *            retrieved.
+     * @return A list of TicketAttachments corresponding to the specified ticket index.
+     * @throws SystemException If there is an issue accessing the data
+     *             source. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.TicketAttachments> getTicketAttachmentsByTicketIndex(long ticketIndex)
             throws com.liferay.portal.kernel.exception.SystemException

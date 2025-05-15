@@ -331,11 +331,13 @@ public class TroubleTicketSubcategoryLocalServiceUtil
 
 
     /**
-     * Returns the TroubleTicketSubcategory .
+     * Retrieves the TroubleTicketSubcategory object associated with the given subcategory
+     * name.
      *
-     * @param ttSubcategoryName the TroubleTicketSubcategory name
-     * @return TroubleTicketSubcategory Object
-     * @throws SystemException the system exception
+     * @param ttSubcategoryName The name of the trouble ticket subcategory to retrieve.
+     * @return The TroubleTicketSubcategory object if found, otherwise null.
+     * @throws SystemException if there is an error accessing the data
+     *             source. @AIGeneratedComment.
      */
     public static TroubleTicketSubcategory getTroubleTicketSubcategory(String ttSubcategoryName) throws SystemException
     {

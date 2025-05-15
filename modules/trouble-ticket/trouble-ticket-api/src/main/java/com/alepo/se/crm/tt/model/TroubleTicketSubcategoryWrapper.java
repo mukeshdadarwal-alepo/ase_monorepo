@@ -43,6 +43,7 @@ public class TroubleTicketSubcategoryWrapper extends BaseModelWrapper<TroubleTic
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ttSubcategoryIndex", getTtSubcategoryIndex());
         attributes.put("ttSubcategoryName", getTtSubcategoryName());
         attributes.put("ttSubcategoryDescription", getTtSubcategoryDescription());
@@ -61,6 +62,11 @@ public class TroubleTicketSubcategoryWrapper extends BaseModelWrapper<TroubleTic
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long ttSubcategoryIndex = (Long) attributes.get("ttSubcategoryIndex");
         if (ttSubcategoryIndex != null)
         {
@@ -152,6 +158,18 @@ public class TroubleTicketSubcategoryWrapper extends BaseModelWrapper<TroubleTic
     public String getAvailableFor()
     {
         return model.getAvailableFor();
+    }
+
+
+    /**
+     * Returns the company ID of this trouble ticket subcategory.
+     *
+     * @return the company ID of this trouble ticket subcategory
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -317,6 +335,18 @@ public class TroubleTicketSubcategoryWrapper extends BaseModelWrapper<TroubleTic
     public void setAvailableFor(String availableFor)
     {
         model.setAvailableFor(availableFor);
+    }
+
+
+    /**
+     * Sets the company ID of this trouble ticket subcategory.
+     *
+     * @param companyId the company ID of this trouble ticket subcategory
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

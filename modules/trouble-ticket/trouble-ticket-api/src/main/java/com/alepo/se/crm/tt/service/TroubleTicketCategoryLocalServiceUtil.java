@@ -331,11 +331,15 @@ public class TroubleTicketCategoryLocalServiceUtil
 
 
     /**
-     * Returns the TroubleTicketCategory .
+     * Retrieves the TroubleTicketCategory object based on the trouble ticket category
+     * name provided. If the category name does not exist in the system, a SystemException
+     * is thrown.
      *
-     * @param ttCategoryName the TroubleTicketCategory name
-     * @return TroubleTicketCategory Object
-     * @throws SystemException the system exception
+     * @param ttCategoryName The name of the trouble ticket category to retrieve.
+     * @return The TroubleTicketCategory object corresponding to the provided category
+     *         name.
+     * @throws SystemException if the trouble ticket category name is not found or if
+     *             there is a database access error. @AIGeneratedComment.
      */
     public static TroubleTicketCategory getTroubleTicketCategory(String ttCategoryName) throws SystemException
     {

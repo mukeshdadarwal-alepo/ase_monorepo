@@ -12,6 +12,7 @@
 package com.alepo.se.crm.tt.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface TicketHierarchyModel extends BaseModel<TicketHierarchy>
+public interface TicketHierarchyModel extends BaseModel<TicketHierarchy>, ShardedModel
 {
 
     /*
@@ -57,6 +58,24 @@ public interface TicketHierarchyModel extends BaseModel<TicketHierarchy>
      * @param primaryKey the primary key of this ticket hierarchy
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this ticket hierarchy.
+     *
+     * @return the company ID of this ticket hierarchy
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this ticket hierarchy.
+     *
+     * @param companyId the company ID of this ticket hierarchy
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

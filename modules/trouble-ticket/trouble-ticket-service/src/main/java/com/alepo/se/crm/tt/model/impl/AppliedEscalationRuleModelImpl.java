@@ -72,16 +72,17 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
      * interface instead.
      */
     public static final String TABLE_NAME = "ttappliedescalationrule";
-    public static final Object[][] TABLE_COLUMNS = {{"AppliedEscalationRuleIndex", Types.BIGINT}, {"TroubleTicketIndex", Types.BIGINT},
-            {"EscalationRuleIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"AppliedEscalationRuleIndex", Types.BIGINT},
+            {"TroubleTicketIndex", Types.BIGINT}, {"EscalationRuleIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("AppliedEscalationRuleIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TroubleTicketIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("EscalationRuleIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table ttappliedescalationrule (AppliedEscalationRuleIndex LONG not null primary key,TroubleTicketIndex LONG,EscalationRuleIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table ttappliedescalationrule (companyId LONG,AppliedEscalationRuleIndex LONG not null primary key,TroubleTicketIndex LONG,EscalationRuleIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table ttappliedescalationrule";
     public static final String ORDER_BY_JPQL = " ORDER BY appliedEscalationRule.appliedEscalationRuleIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ttappliedescalationrule.AppliedEscalationRuleIndex ASC";
@@ -92,12 +93,17 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TROUBLETICKETINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long APPLIEDESCALATIONRULEINDEX_COLUMN_BITMASK = 2L;
+    public static final long TROUBLETICKETINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long APPLIEDESCALATIONRULEINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -133,6 +139,7 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
             return null;
         }
         AppliedEscalationRule model = new AppliedEscalationRuleImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAppliedEscalationRuleIndex(soapModel.getAppliedEscalationRuleIndex());
         model.setTroubleTicketIndex(soapModel.getTroubleTicketIndex());
         model.setEscalationRuleIndex(soapModel.getEscalationRuleIndex());
@@ -282,6 +289,8 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
     {
         Map<String, Function<AppliedEscalationRule, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AppliedEscalationRule, Object>>();
         Map<String, BiConsumer<AppliedEscalationRule, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AppliedEscalationRule, ?>>();
+        attributeGetterFunctions.put("companyId", AppliedEscalationRule::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AppliedEscalationRule, Long>) AppliedEscalationRule::setCompanyId);
         attributeGetterFunctions.put("appliedEscalationRuleIndex", AppliedEscalationRule::getAppliedEscalationRuleIndex);
         attributeSetterBiConsumers.put("appliedEscalationRuleIndex",
                 (BiConsumer<AppliedEscalationRule, Long>) AppliedEscalationRule::setAppliedEscalationRuleIndex);
@@ -292,6 +301,36 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
                 (BiConsumer<AppliedEscalationRule, Long>) AppliedEscalationRule::setEscalationRuleIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -387,7 +426,7 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AppliedEscalationRule.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AppliedEscalationRule.class.getName(), getPrimaryKey());
     }
 
 
@@ -415,6 +454,7 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
     public Object clone()
     {
         AppliedEscalationRuleImpl appliedEscalationRuleImpl = new AppliedEscalationRuleImpl();
+        appliedEscalationRuleImpl.setCompanyId(getCompanyId());
         appliedEscalationRuleImpl.setAppliedEscalationRuleIndex(getAppliedEscalationRuleIndex());
         appliedEscalationRuleImpl.setTroubleTicketIndex(getTroubleTicketIndex());
         appliedEscalationRuleImpl.setEscalationRuleIndex(getEscalationRuleIndex());
@@ -507,6 +547,7 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
     public CacheModel<AppliedEscalationRule> toCacheModel()
     {
         AppliedEscalationRuleCacheModel appliedEscalationRuleCacheModel = new AppliedEscalationRuleCacheModel();
+        appliedEscalationRuleCacheModel.companyId = getCompanyId();
         appliedEscalationRuleCacheModel.appliedEscalationRuleIndex = getAppliedEscalationRuleIndex();
         appliedEscalationRuleCacheModel.troubleTicketIndex = getTroubleTicketIndex();
         appliedEscalationRuleCacheModel.escalationRuleIndex = getEscalationRuleIndex();
@@ -566,6 +607,7 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
         private static final Function<InvocationHandler, AppliedEscalationRule> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _appliedEscalationRuleIndex;
     private long _troubleTicketIndex;
     private long _escalationRuleIndex;
@@ -600,6 +642,7 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("AppliedEscalationRuleIndex", _appliedEscalationRuleIndex);
         _columnOriginalValues.put("TroubleTicketIndex", _troubleTicketIndex);
         _columnOriginalValues.put("EscalationRuleIndex", _escalationRuleIndex);
@@ -626,9 +669,10 @@ public class AppliedEscalationRuleModelImpl extends BaseModelImpl<AppliedEscalat
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("AppliedEscalationRuleIndex", 1L);
-        columnBitmasks.put("TroubleTicketIndex", 2L);
-        columnBitmasks.put("EscalationRuleIndex", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("AppliedEscalationRuleIndex", 2L);
+        columnBitmasks.put("TroubleTicketIndex", 4L);
+        columnBitmasks.put("EscalationRuleIndex", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

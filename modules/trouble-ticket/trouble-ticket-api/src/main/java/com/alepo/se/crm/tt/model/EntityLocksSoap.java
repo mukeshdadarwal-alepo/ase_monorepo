@@ -33,6 +33,7 @@ public class EntityLocksSoap implements Serializable
     public static EntityLocksSoap toSoapModel(EntityLocks model)
     {
         EntityLocksSoap soapModel = new EntityLocksSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setLockIndex(model.getLockIndex());
         soapModel.setEntity(model.getEntity());
         soapModel.setLockID(model.getLockID());
@@ -99,6 +100,18 @@ public class EntityLocksSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setLockIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -185,6 +198,7 @@ public class EntityLocksSoap implements Serializable
         _unlockTime = unlockTime;
     }
 
+    private long _companyId;
     private long _lockIndex;
     private String _entity;
     private long _lockID;

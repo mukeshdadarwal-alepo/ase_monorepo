@@ -2,11 +2,13 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.tt.model.AppliedEscalationRule">
+		<field name="companyId" type="long" />
 		<field name="appliedEscalationRuleIndex" type="long" />
 		<field name="troubleTicketIndex" type="long" />
 		<field name="escalationRuleIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.EntityLocks">
+		<field name="companyId" type="long" />
 		<field name="lockIndex" type="long" />
 		<field name="entity" type="String" />
 		<field name="lockID" type="long" />
@@ -16,6 +18,7 @@
 		<field name="unlockTime" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.EscalationJob">
+		<field name="companyId" type="long" />
 		<field name="escalationJobIndex" type="long" />
 		<field name="troubleTicketIndex" type="long" />
 		<field name="createDate" type="Date" />
@@ -25,6 +28,7 @@
 		<field name="troubleTicketEscalationRuleIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TicketAttachments">
+		<field name="companyId" type="long" />
 		<field name="attachmentIndex" type="long" />
 		<field name="description" type="String" />
 		<field name="contents" type="String" />
@@ -36,6 +40,7 @@
 		<field name="createdBy" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TicketHierarchy">
+		<field name="companyId" type="long" />
 		<field name="ticketIndex" type="long" />
 		<field name="parentTicketIndex" type="long" />
 		<field name="rootTicketIndex" type="long" />
@@ -44,6 +49,7 @@
 		<field name="level" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TroubleTicketCategory">
+		<field name="companyId" type="long" />
 		<field name="ttCategoryIndex" type="long" />
 		<field name="ttType" type="String" />
 		<field name="ttCategoryName" type="String" />
@@ -51,6 +57,7 @@
 		<field name="ttApplicableFor" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TroubleTicketEscalationRule">
+		<field name="companyId" type="long" />
 		<field name="troubleTicketEscalationRuleIndex" type="long" />
 		<field name="categoryIndex" type="long" />
 		<field name="subCategoryIndex" type="long" />
@@ -77,6 +84,7 @@
 		<field name="assignedTo" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TroubleTickets">
+		<field name="companyId" type="long" />
 		<field name="troubleTicketIndex" type="long" />
 		<field name="troubleTicketType" type="String" />
 		<field name="problemDescription" type="String" />
@@ -129,6 +137,7 @@
 		<field name="customField20" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TroubleTicketsHistory">
+		<field name="companyId" type="long" />
 		<field name="troubleTicketIndex" type="long" />
 		<field name="troubleTicketType" type="String" />
 		<field name="historyDate" type="Date" />
@@ -181,6 +190,7 @@
 		<field name="customField20" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TroubleTicketSubcategory">
+		<field name="companyId" type="long" />
 		<field name="ttSubcategoryIndex" type="long" />
 		<field name="ttSubcategoryName" type="String" />
 		<field name="ttSubcategoryDescription" type="String" />
@@ -194,11 +204,13 @@
 		<field name="ttApplicableFor" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TTReplyDept">
+		<field name="companyId" type="long" />
 		<field name="ttReplyDeptIndex" type="long" />
 		<field name="ttStandardReplyIndex" type="long" />
 		<field name="userGroupIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TTStandardReply">
+		<field name="companyId" type="long" />
 		<field name="ttStandardReplyIndex" type="long" />
 		<field name="title" type="String" />
 		<field name="status" type="int" />
@@ -207,6 +219,7 @@
 		<field name="visibility" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TTSubcategoryDept">
+		<field name="companyId" type="long" />
 		<field name="ttSubcategoryDeptIndex" type="long" />
 		<field name="ttCategoryIndex" type="long" />
 		<field name="ttSubcategoryIndex" type="long" />

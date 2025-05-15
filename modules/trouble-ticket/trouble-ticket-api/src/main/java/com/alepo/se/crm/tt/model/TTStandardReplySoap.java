@@ -32,6 +32,7 @@ public class TTStandardReplySoap implements Serializable
     public static TTStandardReplySoap toSoapModel(TTStandardReply model)
     {
         TTStandardReplySoap soapModel = new TTStandardReplySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTtStandardReplyIndex(model.getTtStandardReplyIndex());
         soapModel.setTitle(model.getTitle());
         soapModel.setStatus(model.getStatus());
@@ -97,6 +98,18 @@ public class TTStandardReplySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTtStandardReplyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -177,6 +190,7 @@ public class TTStandardReplySoap implements Serializable
         _visibility = visibility;
     }
 
+    private long _companyId;
     private long _ttStandardReplyIndex;
     private String _title;
     private int _status;

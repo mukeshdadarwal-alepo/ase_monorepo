@@ -249,6 +249,16 @@ public class TTSubcategoryDeptLocalServiceWrapper implements ServiceWrapper<TTSu
     }
 
 
+    /**
+     * Retrieves a list of TTSubcategoryDept entities associated with a specific category
+     * department.
+     *
+     * @param categoryIndex The index of the category department to search for.
+     * @return A list of TTSubcategoryDept entities that belong to the specified category
+     *         department.
+     * @throws SystemException if there is an error accessing the data
+     *             source. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.TTSubcategoryDept> findByCategoryDepartment(long categoryIndex)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -294,6 +304,17 @@ public class TTSubcategoryDeptLocalServiceWrapper implements ServiceWrapper<TTSu
     }
 
 
+    /**
+     * Fetches a list of TTSubcategoryDept entities based on the subcategory index
+     * provided.
+     *
+     * @param subcategoryIndex The index of the subcategory for which departments are to
+     *            be retrieved.
+     * @return A list of TTSubcategoryDept entities related to the given subcategory
+     *         index.
+     * @throws SystemException if there is a problem with the data access
+     *             layer. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.TTSubcategoryDept> getSubcategoryDept(long subcategoryIndex)
             throws com.liferay.portal.kernel.exception.SystemException

@@ -43,16 +43,235 @@ public interface AppliedEscalationRulePersistence extends BasePersistence<Applie
      * interface.
      */
     /**
-     * Returns all the applied escalation rules where troubleTicketIndex = &#63;.
+     * Returns all the applied escalation rules where troubleTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the matching applied escalation rules
      */
-    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex);
+    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, long companyId);
 
 
     /**
      * Returns a range of all the applied escalation rules where troubleTicketIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @return the range of matching applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the applied escalation rules where
+     * troubleTicketIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the applied escalation rules where
+     * troubleTicketIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first applied escalation rule in the ordered set where
+     * troubleTicketIndex = &#63; and companyId = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching applied escalation rule
+     * @throws NoSuchAppliedEscalationRuleException if a matching applied escalation rule
+     *             could not be found
+     */
+    public AppliedEscalationRule findByEscalationByTroubleTicket_First(long troubleTicketIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator) throws NoSuchAppliedEscalationRuleException;
+
+
+    /**
+     * Returns the first applied escalation rule in the ordered set where
+     * troubleTicketIndex = &#63; and companyId = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching applied escalation rule, or <code>null</code> if a
+     *         matching applied escalation rule could not be found
+     */
+    public AppliedEscalationRule fetchByEscalationByTroubleTicket_First(long troubleTicketIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
+
+
+    /**
+     * Returns the last applied escalation rule in the ordered set where
+     * troubleTicketIndex = &#63; and companyId = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching applied escalation rule
+     * @throws NoSuchAppliedEscalationRuleException if a matching applied escalation rule
+     *             could not be found
+     */
+    public AppliedEscalationRule findByEscalationByTroubleTicket_Last(long troubleTicketIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator) throws NoSuchAppliedEscalationRuleException;
+
+
+    /**
+     * Returns the last applied escalation rule in the ordered set where
+     * troubleTicketIndex = &#63; and companyId = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching applied escalation rule, or <code>null</code> if a
+     *         matching applied escalation rule could not be found
+     */
+    public AppliedEscalationRule fetchByEscalationByTroubleTicket_Last(long troubleTicketIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
+
+
+    /**
+     * Returns the applied escalation rules before and after the current applied
+     * escalation rule in the ordered set where troubleTicketIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param appliedEscalationRuleIndex the primary key of the current applied escalation
+     *            rule
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next applied escalation rule
+     * @throws NoSuchAppliedEscalationRuleException if a applied escalation rule with the
+     *             primary key could not be found
+     */
+    public AppliedEscalationRule[] findByEscalationByTroubleTicket_PrevAndNext(long appliedEscalationRuleIndex, long troubleTicketIndex,
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator)
+            throws NoSuchAppliedEscalationRuleException;
+
+
+    /**
+     * Removes all the applied escalation rules where troubleTicketIndex = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     */
+    public void removeByEscalationByTroubleTicket(long troubleTicketIndex, long companyId);
+
+
+    /**
+     * Returns the number of applied escalation rules where troubleTicketIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
+     * @return the number of matching applied escalation rules
+     */
+    public int countByEscalationByTroubleTicket(long troubleTicketIndex, long companyId);
+
+
+    /**
+     * Returns all the applied escalation rules where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the applied escalation rules where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @return the range of matching applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the applied escalation rules where companyId =
      * &#63;.
      *
      * <p>
@@ -67,44 +286,20 @@ public interface AppliedEscalationRulePersistence extends BasePersistence<Applie
      * <code>AppliedEscalationRuleModelImpl</code>.
      * </p>
      *
-     * @param troubleTicketIndex the trouble ticket index
-     * @param start the lower bound of the range of applied escalation rules
-     * @param end the upper bound of the range of applied escalation rules (not inclusive)
-     * @return the range of matching applied escalation rules
-     */
-    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, int start, int end);
-
-
-    /**
-     * Returns an ordered range of all the applied escalation rules where
-     * troubleTicketIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>AppliedEscalationRuleModelImpl</code>.
-     * </p>
-     *
-     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of applied escalation rules
      * @param end the upper bound of the range of applied escalation rules (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching applied escalation rules
      */
-    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, int start, int end,
+    public java.util.List<AppliedEscalationRule> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the applied escalation rules where
-     * troubleTicketIndex = &#63;.
+     * Returns an ordered range of all the applied escalation rules where companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -118,7 +313,7 @@ public interface AppliedEscalationRulePersistence extends BasePersistence<Applie
      * <code>AppliedEscalationRuleModelImpl</code>.
      * </p>
      *
-     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of applied escalation rules
      * @param end the upper bound of the range of applied escalation rules (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -126,101 +321,100 @@ public interface AppliedEscalationRulePersistence extends BasePersistence<Applie
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching applied escalation rules
      */
-    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, int start, int end,
+    public java.util.List<AppliedEscalationRule> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first applied escalation rule in the ordered set where
-     * troubleTicketIndex = &#63;.
+     * Returns the first applied escalation rule in the ordered set where companyId =
+     * &#63;.
      *
-     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching applied escalation rule
      * @throws NoSuchAppliedEscalationRuleException if a matching applied escalation rule
      *             could not be found
      */
-    public AppliedEscalationRule findByEscalationByTroubleTicket_First(long troubleTicketIndex,
+    public AppliedEscalationRule findByCompanyId_First(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator) throws NoSuchAppliedEscalationRuleException;
 
 
     /**
-     * Returns the first applied escalation rule in the ordered set where
-     * troubleTicketIndex = &#63;.
+     * Returns the first applied escalation rule in the ordered set where companyId =
+     * &#63;.
      *
-     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching applied escalation rule, or <code>null</code> if a
      *         matching applied escalation rule could not be found
      */
-    public AppliedEscalationRule fetchByEscalationByTroubleTicket_First(long troubleTicketIndex,
+    public AppliedEscalationRule fetchByCompanyId_First(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
 
 
     /**
-     * Returns the last applied escalation rule in the ordered set where
-     * troubleTicketIndex = &#63;.
+     * Returns the last applied escalation rule in the ordered set where companyId =
+     * &#63;.
      *
-     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching applied escalation rule
      * @throws NoSuchAppliedEscalationRuleException if a matching applied escalation rule
      *             could not be found
      */
-    public AppliedEscalationRule findByEscalationByTroubleTicket_Last(long troubleTicketIndex,
+    public AppliedEscalationRule findByCompanyId_Last(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator) throws NoSuchAppliedEscalationRuleException;
 
 
     /**
-     * Returns the last applied escalation rule in the ordered set where
-     * troubleTicketIndex = &#63;.
+     * Returns the last applied escalation rule in the ordered set where companyId =
+     * &#63;.
      *
-     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching applied escalation rule, or <code>null</code> if a
      *         matching applied escalation rule could not be found
      */
-    public AppliedEscalationRule fetchByEscalationByTroubleTicket_Last(long troubleTicketIndex,
+    public AppliedEscalationRule fetchByCompanyId_Last(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
 
 
     /**
      * Returns the applied escalation rules before and after the current applied
-     * escalation rule in the ordered set where troubleTicketIndex = &#63;.
+     * escalation rule in the ordered set where companyId = &#63;.
      *
      * @param appliedEscalationRuleIndex the primary key of the current applied escalation
      *            rule
-     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next applied escalation rule
      * @throws NoSuchAppliedEscalationRuleException if a applied escalation rule with the
      *             primary key could not be found
      */
-    public AppliedEscalationRule[] findByEscalationByTroubleTicket_PrevAndNext(long appliedEscalationRuleIndex, long troubleTicketIndex,
+    public AppliedEscalationRule[] findByCompanyId_PrevAndNext(long appliedEscalationRuleIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator) throws NoSuchAppliedEscalationRuleException;
 
 
     /**
-     * Removes all the applied escalation rules where troubleTicketIndex = &#63; from the
-     * database.
+     * Removes all the applied escalation rules where companyId = &#63; from the database.
      *
-     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      */
-    public void removeByEscalationByTroubleTicket(long troubleTicketIndex);
+    public void removeByCompanyId(long companyId);
 
 
     /**
-     * Returns the number of applied escalation rules where troubleTicketIndex = &#63;.
+     * Returns the number of applied escalation rules where companyId = &#63;.
      *
-     * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the number of matching applied escalation rules
      */
-    public int countByEscalationByTroubleTicket(long troubleTicketIndex);
+    public int countByCompanyId(long companyId);
 
 
     /**
