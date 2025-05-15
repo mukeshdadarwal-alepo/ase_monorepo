@@ -44,6 +44,7 @@ public class BankInstancesHistoryWrapper extends BaseModelWrapper<BankInstancesH
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("bankInstanceIndex", getBankInstanceIndex());
         attributes.put("subscriptionIndex", getSubscriptionIndex());
         attributes.put("bankTypeIndex", getBankTypeIndex());
@@ -69,6 +70,11 @@ public class BankInstancesHistoryWrapper extends BaseModelWrapper<BankInstancesH
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long bankInstanceIndex = (Long) attributes.get("bankInstanceIndex");
         if (bankInstanceIndex != null)
         {
@@ -219,6 +225,18 @@ public class BankInstancesHistoryWrapper extends BaseModelWrapper<BankInstancesH
     public long getBankTypeIndex()
     {
         return model.getBankTypeIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this bank instances history.
+     *
+     * @return the company ID of this bank instances history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -454,6 +472,18 @@ public class BankInstancesHistoryWrapper extends BaseModelWrapper<BankInstancesH
     public void setBankTypeIndex(long bankTypeIndex)
     {
         model.setBankTypeIndex(bankTypeIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this bank instances history.
+     *
+     * @param companyId the company ID of this bank instances history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

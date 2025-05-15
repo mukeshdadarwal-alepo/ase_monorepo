@@ -30,6 +30,7 @@ public class SubscriberDetailHistoryTable extends BaseTable<SubscriberDetailHist
 {
 
     public static final SubscriberDetailHistoryTable INSTANCE = new SubscriberDetailHistoryTable();
+    public final Column<SubscriberDetailHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, Date> historyDate = createColumn("HistoryDate", Date.class, Types.TIMESTAMP,
             Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, Long> userIndex = createColumn("UserIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);

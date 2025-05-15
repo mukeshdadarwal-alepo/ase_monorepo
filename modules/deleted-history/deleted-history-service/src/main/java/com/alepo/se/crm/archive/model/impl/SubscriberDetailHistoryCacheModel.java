@@ -64,8 +64,10 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(207);
-        sb.append("{historyDate=");
+        StringBundler sb = new StringBundler(209);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", historyDate=");
         sb.append(historyDate);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -280,6 +282,7 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     public SubscriberDetailHistory toEntityModel()
     {
         SubscriberDetailHistoryImpl subscriberDetailHistoryImpl = new SubscriberDetailHistoryImpl();
+        subscriberDetailHistoryImpl.setCompanyId(companyId);
         if (historyDate == Long.MIN_VALUE)
         {
             subscriberDetailHistoryImpl.setHistoryDate(null);
@@ -1000,6 +1003,7 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         historyDate = objectInput.readLong();
         userIndex = objectInput.readLong();
         firstName = objectInput.readUTF();
@@ -1109,6 +1113,7 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(historyDate);
         objectOutput.writeLong(userIndex);
         if (firstName == null)
@@ -1746,6 +1751,7 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
         }
     }
 
+    public long companyId;
     public long historyDate;
     public long userIndex;
     public String firstName;

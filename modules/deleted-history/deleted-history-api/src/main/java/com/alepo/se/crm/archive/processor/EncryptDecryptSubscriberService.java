@@ -5,6 +5,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -92,7 +93,7 @@ public class EncryptDecryptSubscriberService
             {
                 for (int i = 0; i < maxCount; i += perThreadRecords)
                 {
-                    executor.execute(new EncryptDecryptSubscriberInfoServiceExecutor(i, perThreadRecords, column));
+                    executor.execute(new EncryptDecryptSubscriberInfoServiceExecutor(i, perThreadRecords, column, CompanyThreadLocal.getCompanyId()));
                 }
             }
             executor.shutdown();

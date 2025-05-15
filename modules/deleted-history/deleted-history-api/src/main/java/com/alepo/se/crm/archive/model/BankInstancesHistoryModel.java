@@ -13,6 +13,7 @@ package com.alepo.se.crm.archive.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface BankInstancesHistoryModel extends BaseModel<BankInstancesHistory>
+public interface BankInstancesHistoryModel extends BaseModel<BankInstancesHistory>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface BankInstancesHistoryModel extends BaseModel<BankInstancesHistor
      * @param primaryKey the primary key of this bank instances history
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this bank instances history.
+     *
+     * @return the company ID of this bank instances history
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this bank instances history.
+     *
+     * @param companyId the company ID of this bank instances history
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

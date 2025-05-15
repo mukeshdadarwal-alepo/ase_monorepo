@@ -8,6 +8,7 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.lang.reflect.Method;
 import java.util.List;
@@ -21,6 +22,7 @@ public class EncryptDecryptSubscriberInfoServiceExecutor implements Runnable
     private int limit;
     private int offset;
     private String column;
+    private long companyId;
 
 
     /**
@@ -28,11 +30,12 @@ public class EncryptDecryptSubscriberInfoServiceExecutor implements Runnable
      * @param endIndex
      * @param column
      */
-    public EncryptDecryptSubscriberInfoServiceExecutor(int startIndex, int endIndex, String column)
+    public EncryptDecryptSubscriberInfoServiceExecutor(int startIndex, int endIndex, String column, long companyId)
     {
         this.offset = startIndex;
         this.limit = endIndex;
         this.column = column;
+        this.companyId = companyId;
     }
 
 
@@ -41,6 +44,7 @@ public class EncryptDecryptSubscriberInfoServiceExecutor implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             if (offset < SubscriberDetailLocalServiceUtil.getSubscriberDetailsCount())
             {
                 updateSubscriberDetailsFacade();
@@ -53,6 +57,14 @@ public class EncryptDecryptSubscriberInfoServiceExecutor implements Runnable
         catch (SystemException e)
         {
             logger.error("Error occurred: " + e.getMessage());
+        }
+        finally
+        {
+            this.offset = 0;
+            this.limit = 0;
+            this.column = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 
