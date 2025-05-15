@@ -374,4 +374,29 @@ public interface TaxTypesModel extends BaseModel<TaxTypes>, ShardedModel
      * @param inclusive the inclusive of this tax types
      */
     public void setInclusive(boolean inclusive);
+
+
+    /**
+     * Returns the use external tax service of this tax types.
+     *
+     * @return the use external tax service of this tax types
+     */
+    public boolean getUseExternalTaxService();
+
+
+    /**
+     * Returns <code>true</code> if this tax types is use external tax service.
+     *
+     * @return <code>true</code> if this tax types is use external tax service;
+     *         <code>false</code> otherwise
+     */
+    public boolean isUseExternalTaxService();
+
+
+    /**
+     * Sets whether this tax types is use external tax service.
+     *
+     * @param useExternalTaxService the use external tax service of this tax types
+     */
+    public void setUseExternalTaxService(boolean useExternalTaxService);
 }

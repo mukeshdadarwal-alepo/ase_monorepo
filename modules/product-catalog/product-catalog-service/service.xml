@@ -61,6 +61,7 @@
 		<column name="taxTwoGlCode" type="int" db-name="Tax2GLCode" /> <!--Not Null -->
 		<column name="taxThreeGlCode" type="int" db-name="Tax3GLCode" /> <!--Not Null -->
 		<column name="inclusive" type="boolean" db-name="inclusive" />
+		<column name="useExternalTaxService" type="boolean" db-name="UseExternalTaxService" />
 		<finder name="Name" return-type="TaxTypes" unique="true">
 			<finder-column name="name" />
 			<finder-column name="companyId" />

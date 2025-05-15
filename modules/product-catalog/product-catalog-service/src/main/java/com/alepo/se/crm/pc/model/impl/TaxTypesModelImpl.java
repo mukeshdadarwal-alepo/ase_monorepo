@@ -74,7 +74,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
             {"State", Types.VARCHAR}, {"Tax1Desc", Types.VARCHAR}, {"Tax1Rate", Types.FLOAT}, {"Tax1ApplyState", Types.BOOLEAN},
             {"Tax2Desc", Types.VARCHAR}, {"Tax2Rate", Types.FLOAT}, {"Tax2ApplyState", Types.BOOLEAN}, {"Tax3Desc", Types.VARCHAR},
             {"Tax3Rate", Types.FLOAT}, {"Tax3ApplyState", Types.BOOLEAN}, {"Tax1GLCode", Types.INTEGER}, {"Tax2GLCode", Types.INTEGER},
-            {"Tax3GLCode", Types.INTEGER}, {"inclusive", Types.BOOLEAN}};
+            {"Tax3GLCode", Types.INTEGER}, {"inclusive", Types.BOOLEAN}, {"UseExternalTaxService", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -95,8 +95,9 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         TABLE_COLUMNS_MAP.put("Tax2GLCode", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("Tax3GLCode", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("inclusive", Types.BOOLEAN);
+        TABLE_COLUMNS_MAP.put("UseExternalTaxService", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table taxtypes (companyId LONG,TaxTypeIndex LONG not null primary key,Name VARCHAR(75) null,State VARCHAR(75) null,Tax1Desc VARCHAR(75) null,Tax1Rate DOUBLE,Tax1ApplyState BOOLEAN,Tax2Desc VARCHAR(75) null,Tax2Rate DOUBLE,Tax2ApplyState BOOLEAN,Tax3Desc VARCHAR(75) null,Tax3Rate DOUBLE,Tax3ApplyState BOOLEAN,Tax1GLCode INTEGER,Tax2GLCode INTEGER,Tax3GLCode INTEGER,inclusive BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table taxtypes (companyId LONG,TaxTypeIndex LONG not null primary key,Name VARCHAR(75) null,State VARCHAR(75) null,Tax1Desc VARCHAR(75) null,Tax1Rate DOUBLE,Tax1ApplyState BOOLEAN,Tax2Desc VARCHAR(75) null,Tax2Rate DOUBLE,Tax2ApplyState BOOLEAN,Tax3Desc VARCHAR(75) null,Tax3Rate DOUBLE,Tax3ApplyState BOOLEAN,Tax1GLCode INTEGER,Tax2GLCode INTEGER,Tax3GLCode INTEGER,inclusive BOOLEAN,UseExternalTaxService BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table taxtypes";
     public static final String ORDER_BY_JPQL = " ORDER BY taxTypes.taxTypeIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY taxtypes.TaxTypeIndex ASC";
@@ -170,6 +171,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         model.setTaxTwoGlCode(soapModel.getTaxTwoGlCode());
         model.setTaxThreeGlCode(soapModel.getTaxThreeGlCode());
         model.setInclusive(soapModel.isInclusive());
+        model.setUseExternalTaxService(soapModel.isUseExternalTaxService());
         return model;
     }
 
@@ -350,6 +352,8 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         attributeSetterBiConsumers.put("taxThreeGlCode", (BiConsumer<TaxTypes, Integer>) TaxTypes::setTaxThreeGlCode);
         attributeGetterFunctions.put("inclusive", TaxTypes::getInclusive);
         attributeSetterBiConsumers.put("inclusive", (BiConsumer<TaxTypes, Boolean>) TaxTypes::setInclusive);
+        attributeGetterFunctions.put("useExternalTaxService", TaxTypes::getUseExternalTaxService);
+        attributeSetterBiConsumers.put("useExternalTaxService", (BiConsumer<TaxTypes, Boolean>) TaxTypes::setUseExternalTaxService);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -767,6 +771,33 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
     }
 
 
+    @JSON
+    @Override
+    public boolean getUseExternalTaxService()
+    {
+        return _useExternalTaxService;
+    }
+
+
+    @JSON
+    @Override
+    public boolean isUseExternalTaxService()
+    {
+        return _useExternalTaxService;
+    }
+
+
+    @Override
+    public void setUseExternalTaxService(boolean useExternalTaxService)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _useExternalTaxService = useExternalTaxService;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -836,6 +867,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         taxTypesImpl.setTaxTwoGlCode(getTaxTwoGlCode());
         taxTypesImpl.setTaxThreeGlCode(getTaxThreeGlCode());
         taxTypesImpl.setInclusive(isInclusive());
+        taxTypesImpl.setUseExternalTaxService(isUseExternalTaxService());
         taxTypesImpl.resetOriginalValues();
         return taxTypesImpl;
     }
@@ -967,6 +999,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         taxTypesCacheModel.taxTwoGlCode = getTaxTwoGlCode();
         taxTypesCacheModel.taxThreeGlCode = getTaxThreeGlCode();
         taxTypesCacheModel.inclusive = isInclusive();
+        taxTypesCacheModel.useExternalTaxService = isUseExternalTaxService();
         return taxTypesCacheModel;
     }
 
@@ -1040,6 +1073,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
     private int _taxTwoGlCode;
     private int _taxThreeGlCode;
     private boolean _inclusive;
+    private boolean _useExternalTaxService;
 
 
     public <T> T getColumnValue(String columnName)
@@ -1088,6 +1122,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         _columnOriginalValues.put("Tax2GLCode", _taxTwoGlCode);
         _columnOriginalValues.put("Tax3GLCode", _taxThreeGlCode);
         _columnOriginalValues.put("inclusive", _inclusive);
+        _columnOriginalValues.put("UseExternalTaxService", _useExternalTaxService);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -1109,6 +1144,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         attributeNames.put("Tax1GLCode", "taxOneGlCode");
         attributeNames.put("Tax2GLCode", "taxTwoGlCode");
         attributeNames.put("Tax3GLCode", "taxThreeGlCode");
+        attributeNames.put("UseExternalTaxService", "useExternalTaxService");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -1140,6 +1176,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         columnBitmasks.put("Tax2GLCode", 16384L);
         columnBitmasks.put("Tax3GLCode", 32768L);
         columnBitmasks.put("inclusive", 65536L);
+        columnBitmasks.put("UseExternalTaxService", 131072L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

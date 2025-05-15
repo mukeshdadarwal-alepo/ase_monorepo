@@ -57,6 +57,7 @@ public class TaxTypesWrapper extends BaseModelWrapper<TaxTypes> implements Model
         attributes.put("taxTwoGlCode", getTaxTwoGlCode());
         attributes.put("taxThreeGlCode", getTaxThreeGlCode());
         attributes.put("inclusive", isInclusive());
+        attributes.put("useExternalTaxService", isUseExternalTaxService());
         return attributes;
     }
 
@@ -148,6 +149,11 @@ public class TaxTypesWrapper extends BaseModelWrapper<TaxTypes> implements Model
         if (inclusive != null)
         {
             setInclusive(inclusive);
+        }
+        Boolean useExternalTaxService = (Boolean) attributes.get("useExternalTaxService");
+        if (useExternalTaxService != null)
+        {
+            setUseExternalTaxService(useExternalTaxService);
         }
     }
 
@@ -369,6 +375,18 @@ public class TaxTypesWrapper extends BaseModelWrapper<TaxTypes> implements Model
 
 
     /**
+     * Returns the use external tax service of this tax types.
+     *
+     * @return the use external tax service of this tax types
+     */
+    @Override
+    public boolean getUseExternalTaxService()
+    {
+        return model.getUseExternalTaxService();
+    }
+
+
+    /**
      * Returns <code>true</code> if this tax types is inclusive.
      *
      * @return <code>true</code> if this tax types is inclusive; <code>false</code>
@@ -417,6 +435,19 @@ public class TaxTypesWrapper extends BaseModelWrapper<TaxTypes> implements Model
     public boolean isTaxTwoApplyState()
     {
         return model.isTaxTwoApplyState();
+    }
+
+
+    /**
+     * Returns <code>true</code> if this tax types is use external tax service.
+     *
+     * @return <code>true</code> if this tax types is use external tax service;
+     *         <code>false</code> otherwise
+     */
+    @Override
+    public boolean isUseExternalTaxService()
+    {
+        return model.isUseExternalTaxService();
     }
 
 
@@ -640,6 +671,18 @@ public class TaxTypesWrapper extends BaseModelWrapper<TaxTypes> implements Model
     public void setTaxTypeIndex(long taxTypeIndex)
     {
         model.setTaxTypeIndex(taxTypeIndex);
+    }
+
+
+    /**
+     * Sets whether this tax types is use external tax service.
+     *
+     * @param useExternalTaxService the use external tax service of this tax types
+     */
+    @Override
+    public void setUseExternalTaxService(boolean useExternalTaxService)
+    {
+        model.setUseExternalTaxService(useExternalTaxService);
     }
 
 
