@@ -1,18 +1,20 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.rc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
-
 
 /**
  * Provides a wrapper for {@link SessionsService}.
@@ -21,39 +23,33 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see SessionsService
  * @generated
  */
-public class SessionsServiceWrapper implements ServiceWrapper<SessionsService>, SessionsService
-{
+public class SessionsServiceWrapper
+	implements ServiceWrapper<SessionsService>, SessionsService {
 
-    public SessionsServiceWrapper(SessionsService sessionsService)
-    {
-        _sessionsService = sessionsService;
-    }
+	public SessionsServiceWrapper(SessionsService sessionsService) {
+		_sessionsService = sessionsService;
+	}
 
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	@Override
+	public String getOSGiServiceIdentifier() {
+		return _sessionsService.getOSGiServiceIdentifier();
+	}
 
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    @Override
-    public String getOSGiServiceIdentifier()
-    {
-        return _sessionsService.getOSGiServiceIdentifier();
-    }
+	@Override
+	public SessionsService getWrappedService() {
+		return _sessionsService;
+	}
 
+	@Override
+	public void setWrappedService(SessionsService sessionsService) {
+		_sessionsService = sessionsService;
+	}
 
-    @Override
-    public SessionsService getWrappedService()
-    {
-        return _sessionsService;
-    }
+	private SessionsService _sessionsService;
 
-
-    @Override
-    public void setWrappedService(SessionsService sessionsService)
-    {
-        _sessionsService = sessionsService;
-    }
-
-    private SessionsService _sessionsService;
 }

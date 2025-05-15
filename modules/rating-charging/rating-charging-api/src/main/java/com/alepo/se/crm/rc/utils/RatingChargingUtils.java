@@ -85,9 +85,8 @@ public final class RatingChargingUtils
     {
         try
         {
-            String query = "select RATINGTOKENS from serviceoptions where ratingtokens != ''";
-            List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
-            for (Object ratingTokens : items)
+            String query = "select RATINGTOKENS from serviceoptions where companyId=${CompanyId} and  ratingtokens != ''";
+            for (Object token : CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null))
             {
                 String tokenStr = String.valueOf(ratingTokens);
                 boolean isMatch = false;

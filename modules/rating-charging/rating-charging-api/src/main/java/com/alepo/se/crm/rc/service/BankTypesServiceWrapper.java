@@ -1,18 +1,20 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.rc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
-
 
 /**
  * Provides a wrapper for {@link BankTypesService}.
@@ -21,39 +23,33 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see BankTypesService
  * @generated
  */
-public class BankTypesServiceWrapper implements BankTypesService, ServiceWrapper<BankTypesService>
-{
+public class BankTypesServiceWrapper
+	implements BankTypesService, ServiceWrapper<BankTypesService> {
 
-    public BankTypesServiceWrapper(BankTypesService bankTypesService)
-    {
-        _bankTypesService = bankTypesService;
-    }
+	public BankTypesServiceWrapper(BankTypesService bankTypesService) {
+		_bankTypesService = bankTypesService;
+	}
 
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	@Override
+	public String getOSGiServiceIdentifier() {
+		return _bankTypesService.getOSGiServiceIdentifier();
+	}
 
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    @Override
-    public String getOSGiServiceIdentifier()
-    {
-        return _bankTypesService.getOSGiServiceIdentifier();
-    }
+	@Override
+	public BankTypesService getWrappedService() {
+		return _bankTypesService;
+	}
 
+	@Override
+	public void setWrappedService(BankTypesService bankTypesService) {
+		_bankTypesService = bankTypesService;
+	}
 
-    @Override
-    public BankTypesService getWrappedService()
-    {
-        return _bankTypesService;
-    }
+	private BankTypesService _bankTypesService;
 
-
-    @Override
-    public void setWrappedService(BankTypesService bankTypesService)
-    {
-        _bankTypesService = bankTypesService;
-    }
-
-    private BankTypesService _bankTypesService;
 }

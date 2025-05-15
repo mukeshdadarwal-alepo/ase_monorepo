@@ -5,6 +5,7 @@ import com.alepo.se.crm.rc.service.base.RatePlanPeriodLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -47,6 +48,7 @@ public class RatePlanPeriodLocalServiceImpl extends RatePlanPeriodLocalServiceBa
      */
     public List<RatePlanPeriod> getRatePlanPeriodByRatePlanIndex(int ratePlanIndex) throws PortalException, SystemException
     {
-        return (List<RatePlanPeriod>) this.ratePlanPeriodPersistence.findByRatePlanPeriodByRatePlanIndex(ratePlanIndex);
+        return (List<RatePlanPeriod>) this.ratePlanPeriodPersistence.findByRatePlanPeriodByRatePlanIndex(ratePlanIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 }

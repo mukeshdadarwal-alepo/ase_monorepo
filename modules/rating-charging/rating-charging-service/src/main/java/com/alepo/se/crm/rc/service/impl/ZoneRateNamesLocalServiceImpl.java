@@ -7,6 +7,7 @@ import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -63,6 +64,6 @@ public class ZoneRateNamesLocalServiceImpl extends ZoneRateNamesLocalServiceBase
      */
     public ZoneRateNames getByZoneRateName(String zoneRateName) throws NoSuchZoneRateNamesException, SystemException
     {
-        return zoneRateNamesPersistence.findByZoneRateName(zoneRateName);
+        return zoneRateNamesPersistence.findByZoneRateName(zoneRateName, CompanyThreadLocal.getCompanyId());
     }
 }

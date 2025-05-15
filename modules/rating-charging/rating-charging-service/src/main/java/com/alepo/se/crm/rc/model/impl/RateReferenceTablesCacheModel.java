@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.rc.model.impl;
 
 import com.alepo.se.crm.rc.model.RateReferenceTables;
@@ -22,116 +25,120 @@ import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
-
 /**
  * The cache model class for representing RateReferenceTables in entity cache.
  *
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class RateReferenceTablesCacheModel implements CacheModel<RateReferenceTables>, Externalizable
-{
+public class RateReferenceTablesCacheModel
+	implements CacheModel<RateReferenceTables>, Externalizable {
 
-    @Override
-    public boolean equals(Object object)
-    {
-        if (this == object)
-        {
-            return true;
-        }
-        if (!(object instanceof RateReferenceTablesCacheModel))
-        {
-            return false;
-        }
-        RateReferenceTablesCacheModel rateReferenceTablesCacheModel = (RateReferenceTablesCacheModel) object;
-        if (rateReferenceTableIndex == rateReferenceTablesCacheModel.rateReferenceTableIndex)
-        {
-            return true;
-        }
-        return false;
-    }
+	@Override
+	public boolean equals(Object object) {
+		if (this == object) {
+			return true;
+		}
 
+		if (!(object instanceof RateReferenceTablesCacheModel)) {
+			return false;
+		}
 
-    @Override
-    public int hashCode()
-    {
-        return HashUtil.hash(0, rateReferenceTableIndex);
-    }
+		RateReferenceTablesCacheModel rateReferenceTablesCacheModel =
+			(RateReferenceTablesCacheModel)object;
 
+		if (rateReferenceTableIndex ==
+				rateReferenceTablesCacheModel.rateReferenceTableIndex) {
 
-    @Override
-    public String toString()
-    {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{rateReferenceTableIndex=");
-        sb.append(rateReferenceTableIndex);
-        sb.append(", referenceTableName=");
-        sb.append(referenceTableName);
-        sb.append(", description=");
-        sb.append(description);
-        sb.append("}");
-        return sb.toString();
-    }
+			return true;
+		}
 
+		return false;
+	}
 
-    @Override
-    public RateReferenceTables toEntityModel()
-    {
-        RateReferenceTablesImpl rateReferenceTablesImpl = new RateReferenceTablesImpl();
-        rateReferenceTablesImpl.setRateReferenceTableIndex(rateReferenceTableIndex);
-        if (referenceTableName == null)
-        {
-            rateReferenceTablesImpl.setReferenceTableName("");
-        }
-        else
-        {
-            rateReferenceTablesImpl.setReferenceTableName(referenceTableName);
-        }
-        if (description == null)
-        {
-            rateReferenceTablesImpl.setDescription("");
-        }
-        else
-        {
-            rateReferenceTablesImpl.setDescription(description);
-        }
-        rateReferenceTablesImpl.resetOriginalValues();
-        return rateReferenceTablesImpl;
-    }
+	@Override
+	public int hashCode() {
+		return HashUtil.hash(0, rateReferenceTableIndex);
+	}
 
+	@Override
+	public String toString() {
+		StringBundler sb = new StringBundler(9);
 
-    @Override
-    public void readExternal(ObjectInput objectInput) throws IOException
-    {
-        rateReferenceTableIndex = objectInput.readLong();
-        referenceTableName = objectInput.readUTF();
-        description = objectInput.readUTF();
-    }
+		sb.append("{companyId=");
+		sb.append(companyId);
+		sb.append(", rateReferenceTableIndex=");
+		sb.append(rateReferenceTableIndex);
+		sb.append(", referenceTableName=");
+		sb.append(referenceTableName);
+		sb.append(", description=");
+		sb.append(description);
+		sb.append("}");
 
+		return sb.toString();
+	}
 
-    @Override
-    public void writeExternal(ObjectOutput objectOutput) throws IOException
-    {
-        objectOutput.writeLong(rateReferenceTableIndex);
-        if (referenceTableName == null)
-        {
-            objectOutput.writeUTF("");
-        }
-        else
-        {
-            objectOutput.writeUTF(referenceTableName);
-        }
-        if (description == null)
-        {
-            objectOutput.writeUTF("");
-        }
-        else
-        {
-            objectOutput.writeUTF(description);
-        }
-    }
+	@Override
+	public RateReferenceTables toEntityModel() {
+		RateReferenceTablesImpl rateReferenceTablesImpl =
+			new RateReferenceTablesImpl();
 
-    public long rateReferenceTableIndex;
-    public String referenceTableName;
-    public String description;
+		rateReferenceTablesImpl.setCompanyId(companyId);
+		rateReferenceTablesImpl.setRateReferenceTableIndex(
+			rateReferenceTableIndex);
+
+		if (referenceTableName == null) {
+			rateReferenceTablesImpl.setReferenceTableName("");
+		}
+		else {
+			rateReferenceTablesImpl.setReferenceTableName(referenceTableName);
+		}
+
+		if (description == null) {
+			rateReferenceTablesImpl.setDescription("");
+		}
+		else {
+			rateReferenceTablesImpl.setDescription(description);
+		}
+
+		rateReferenceTablesImpl.resetOriginalValues();
+
+		return rateReferenceTablesImpl;
+	}
+
+	@Override
+	public void readExternal(ObjectInput objectInput) throws IOException {
+		companyId = objectInput.readLong();
+
+		rateReferenceTableIndex = objectInput.readLong();
+		referenceTableName = objectInput.readUTF();
+		description = objectInput.readUTF();
+	}
+
+	@Override
+	public void writeExternal(ObjectOutput objectOutput) throws IOException {
+		objectOutput.writeLong(companyId);
+
+		objectOutput.writeLong(rateReferenceTableIndex);
+
+		if (referenceTableName == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(referenceTableName);
+		}
+
+		if (description == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(description);
+		}
+	}
+
+	public long companyId;
+	public long rateReferenceTableIndex;
+	public String referenceTableName;
+	public String description;
+
 }

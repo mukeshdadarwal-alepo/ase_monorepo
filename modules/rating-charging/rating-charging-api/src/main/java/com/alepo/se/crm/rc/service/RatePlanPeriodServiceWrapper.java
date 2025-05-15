@@ -1,18 +1,20 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.rc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
-
 
 /**
  * Provides a wrapper for {@link RatePlanPeriodService}.
@@ -21,39 +23,35 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see RatePlanPeriodService
  * @generated
  */
-public class RatePlanPeriodServiceWrapper implements RatePlanPeriodService, ServiceWrapper<RatePlanPeriodService>
-{
+public class RatePlanPeriodServiceWrapper
+	implements RatePlanPeriodService, ServiceWrapper<RatePlanPeriodService> {
 
-    public RatePlanPeriodServiceWrapper(RatePlanPeriodService ratePlanPeriodService)
-    {
-        _ratePlanPeriodService = ratePlanPeriodService;
-    }
+	public RatePlanPeriodServiceWrapper(
+		RatePlanPeriodService ratePlanPeriodService) {
 
+		_ratePlanPeriodService = ratePlanPeriodService;
+	}
 
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    @Override
-    public String getOSGiServiceIdentifier()
-    {
-        return _ratePlanPeriodService.getOSGiServiceIdentifier();
-    }
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	@Override
+	public String getOSGiServiceIdentifier() {
+		return _ratePlanPeriodService.getOSGiServiceIdentifier();
+	}
 
+	@Override
+	public RatePlanPeriodService getWrappedService() {
+		return _ratePlanPeriodService;
+	}
 
-    @Override
-    public RatePlanPeriodService getWrappedService()
-    {
-        return _ratePlanPeriodService;
-    }
+	@Override
+	public void setWrappedService(RatePlanPeriodService ratePlanPeriodService) {
+		_ratePlanPeriodService = ratePlanPeriodService;
+	}
 
+	private RatePlanPeriodService _ratePlanPeriodService;
 
-    @Override
-    public void setWrappedService(RatePlanPeriodService ratePlanPeriodService)
-    {
-        _ratePlanPeriodService = ratePlanPeriodService;
-    }
-
-    private RatePlanPeriodService _ratePlanPeriodService;
 }

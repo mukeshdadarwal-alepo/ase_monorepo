@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.rc.model.BankTypes">
+		<field name="companyId" type="long" />
 		<field name="bankTypeIndex" type="long" />
 		<field name="bankName" type="String" />
 		<field name="bankDescription" type="String" />
@@ -15,6 +16,7 @@
 		<field name="isExternalBank" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.ChargeableEvent">
+		<field name="companyId" type="long" />
 		<field name="chargeableEventIndex" type="long" />
 		<field name="eventName" type="String" />
 		<field name="applicationInterface" type="int" />
@@ -41,6 +43,7 @@
 		<field name="lastUpdatedBy" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.CUG">
+		<field name="companyId" type="long" />
 		<field name="cugIndex" type="long" />
 		<field name="cugId" type="String" />
 		<field name="ratingIdentifier" type="String" />
@@ -48,15 +51,18 @@
 		<field name="cugDescription" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.CUGMembers">
+		<field name="companyId" type="long" />
 		<field name="cugId" type="String" />
 		<field name="msisdnNumber" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.HolidayPolicy">
+		<field name="companyId" type="long" />
 		<field name="holidayPolicyIndex" type="long" />
 		<field name="holidayPolicyName" type="String" />
 		<field name="description" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.MessageAttributes">
+		<field name="companyId" type="long" />
 		<field name="messageAttributeIndex" type="long" />
 		<field name="applicationInterface" type="String" />
 		<field name="attributeName" type="String" />
@@ -69,18 +75,21 @@
 		<field name="valueInputControl" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.PLPMembers">
+		<field name="companyId" type="long" />
 		<field name="subscriptionIndex" type="long" />
 		<field name="plpMember" type="String" />
 		<field name="plpMemberExpiry" type="Date" />
 		<field name="serviceTransactionIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.PublicHolidays">
+		<field name="companyId" type="long" />
 		<field name="publicHolidayIndex" type="long" />
 		<field name="holidayTitle" type="String" />
 		<field name="holidayDate" type="Date" />
 		<field name="holidayPolicyIndex" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.RatePlan">
+		<field name="companyId" type="long" />
 		<field name="ratePlanIndex" type="long" />
 		<field name="name" type="String" />
 		<field name="ratingGroupIdentifier" type="Integer" />
@@ -108,6 +117,7 @@
 		<field name="isPcrf" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.RatePlanPeriod">
+		<field name="companyId" type="long" />
 		<field name="ratePlanIndex" type="int" />
 		<field name="daysInWeek" type="int" />
 		<field name="startTime" type="int" />
@@ -135,11 +145,13 @@
 		<field name="ratePlanPeriodIndex" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.RateReferenceTables">
+		<field name="companyId" type="long" />
 		<field name="rateReferenceTableIndex" type="long" />
 		<field name="referenceTableName" type="String" />
 		<field name="description" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.Sessions">
+		<field name="companyId" type="long" />
 		<field name="sessionId" type="String" />
 		<field name="originHost" type="String" />
 		<field name="destinationHost" type="String" />
@@ -154,6 +166,7 @@
 		<field name="acculumulatedBanks" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.Subscriptions">
+		<field name="companyId" type="long" />
 		<field name="subscriptionIndex" type="long" />
 		<field name="msisdn" type="String" />
 		<field name="imsi" type="String" />
@@ -195,6 +208,7 @@
 		<field name="subscriptionActive" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.TieredTariff">
+		<field name="companyId" type="long" />
 		<field name="tieredTariffIndex" type="long" />
 		<field name="tieredTariffPolicyIndex" type="int" />
 		<field name="timeOnline" type="int" />
@@ -205,6 +219,7 @@
 		<field name="bankForFixedCharge" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.TieredTariffPolicy">
+		<field name="companyId" type="long" />
 		<field name="tieredTariffPolicyIndex" type="long" />
 		<field name="name" type="String" />
 		<field name="description" type="String" />
@@ -220,6 +235,7 @@
 		<field name="isPcrf" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.ZoneRateNames">
+		<field name="companyId" type="long" />
 		<field name="zoneRateID" type="long" />
 		<field name="zoneRateName" type="String" />
 		<field name="zoneRateDescription" type="String" />
@@ -227,6 +243,7 @@
 		<field name="isRoute" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.ZoneRates">
+		<field name="companyId" type="long" />
 		<field name="zoneRateID" type="long" />
 		<field name="numberPrefix" type="String" />
 		<field name="connectFee" type="float" />

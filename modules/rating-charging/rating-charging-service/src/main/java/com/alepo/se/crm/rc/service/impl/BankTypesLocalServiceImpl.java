@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -79,7 +80,7 @@ public class BankTypesLocalServiceImpl extends BankTypesLocalServiceBaseImpl
      */
     public int getBankCategory(Long bankTypeIndex) throws PortalException, SystemException
     {
-        return this.bankTypesPersistence.findByBankCategory(bankTypeIndex).getBankCategory();
+        return this.bankTypesPersistence.findByBankCategory(bankTypeIndex, CompanyThreadLocal.getCompanyId()).getBankCategory();
     }
 
 
@@ -146,7 +147,7 @@ public class BankTypesLocalServiceImpl extends BankTypesLocalServiceBaseImpl
      */
     public List<BankTypes> getActiveBanks() throws SystemException
     {
-        List<BankTypes> bankTypesList = bankTypesPersistence.findByStatus(1);
+        List<BankTypes> bankTypesList = bankTypesPersistence.findByStatus(1, CompanyThreadLocal.getCompanyId());
         return bankTypesList;
     }
 
@@ -269,6 +270,6 @@ public class BankTypesLocalServiceImpl extends BankTypesLocalServiceBaseImpl
      */
     public List<BankTypes> findByBankTypesByCategory(int bankCategory) throws PortalException, SystemException
     {
-        return this.bankTypesPersistence.findByBankTypesByCategory(bankCategory);
+        return this.bankTypesPersistence.findByBankTypesByCategory(bankCategory, CompanyThreadLocal.getCompanyId());
     }
 }
