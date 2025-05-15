@@ -127,7 +127,7 @@ public class ServiceParameterAction extends GenericPortlet
      * @AIGeneratedComment.
      */
     @Override
-    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws PortletException, IOException 
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws PortletException, IOException
     {
         String cmd = renderRequest.getParameter("CMD");
         if ("selectchannellist".equals(cmd))
@@ -159,7 +159,7 @@ public class ServiceParameterAction extends GenericPortlet
                 logger.error("unable to set pc channels params" + e.getMessage());
             }
         }
-        super.renderSpecific(renderRequest,renderResponse);
+        super.renderSpecific(renderRequest, renderResponse);
     }
 
 
@@ -251,7 +251,8 @@ public class ServiceParameterAction extends GenericPortlet
          * @AIGeneratedComment.
          */
         List<String> tagsGroupList = new ArrayList<String>();
-        String tagsQuery = "select CATEGORY from " + referenceTableName;
+        String companyIdClause = " where companyId=${CompanyId} ";
+        String tagsQuery = "select CATEGORY from " + referenceTableName + companyIdClause;
         tagsGroupList = (List) CustomQueryLocalServiceUtil.queryResultSet(tagsQuery, null, null, null);
         /**
          * Initializes a concurrent hash map to store unique tags with their corresponding
@@ -289,7 +290,6 @@ public class ServiceParameterAction extends GenericPortlet
             feesArr[1] = "0.0";
             return feesArr;
         }
-
         String refColumn = Fee.getReferenceColumn();
         String[] splitRef = refColumn.split("\\$");
         if (splitRef.length < 2)

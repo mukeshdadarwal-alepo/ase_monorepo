@@ -4,7 +4,7 @@
 <%@page import="com.liferay.portal.plugin.PluginPackageUtil" %>
 <%
 	Log logger=LogFactoryUtil.getLog(BillingPolicy.class.getName());
-	
+	String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
 	List<TaxTypes> taxTypes = TaxTypesLocalServiceUtil.getTaxTypeses(0, TaxTypesLocalServiceUtil.getTaxTypesesCount());
 	request.setAttribute("taxTypes", taxTypes);
 		
@@ -77,9 +77,12 @@ max-height:110px !important;
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="MAX_PAYMENT_DEBT" /></label>
 					</alepo-core:div>
-					<alepo-core:div class="row">
-						<alepo-core:input type="text" name="maxPaymentDebt" id="maxPaymentDebt"  maxlength="11" class="" value="${accountType.maxPaymentDebt}"></alepo-core:input>
-					</alepo-core:div>
+					<div class="input-group row inputgroupwidth mb-3">
+						<div class="input-group-prepend">
+                            <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                          </div>
+						<alepo-core:input type="text" name="maxPaymentDebt" id="maxPaymentDebt"  maxlength="11" class="digits mx-0 prepend-left" value="${accountType.maxPaymentDebt}"></alepo-core:input>
+					</div>
 				</alepo-core:div>
 
                 <alepo-core:div class="col-md-6 pb-2" dependson="startOnFirstConnect">

@@ -118,7 +118,7 @@
 									<label><alepo-core:message key="NO_REFUND_ON_SWITCH" dependson="noRefundOnSwitch"/></label>
 								</alepo-core:div>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2" dependson="carryOverBank">
+							<alepo-core:div class="col-md-6 pb-2 d-none" dependson="carryOverBank">
 								<alepo-core:div class="row">
 									<alepo-core:check name="carryOverBank" checked="${accountSwitchfees.carryOverBank eq true}" />&nbsp;&nbsp;&nbsp;&nbsp;
 									<label><alepo-core:message key="ACCOUNTSSWITCHFEES_ACCOUNT_RESET_REMAIN_BANK" dependson="carryOverBank"/></label>
