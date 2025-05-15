@@ -139,19 +139,547 @@ public class ServiceOptionContractFeesUtil
 
 
     /**
-     * Returns all the service option contract feeses where serviceOptionIndex = &#63;.
+     * Returns all the service option contract feeses where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service option contract feeses
      */
-    public static List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex)
+    public static List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, long companyId)
     {
-        return getPersistence().findByServiceOption(serviceOptionIndex);
+        return getPersistence().findByServiceOption(serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the service option contract feeses where serviceOptionIndex
+     * = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @return the range of matching service option contract feeses
+     */
+    public static List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, long companyId, int start, int end)
+    {
+        return getPersistence().findByServiceOption(serviceOptionIndex, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service option contract feeses where
+     * serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching service option contract feeses
+     */
+    public static List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, long companyId, int start, int end,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    {
+        return getPersistence().findByServiceOption(serviceOptionIndex, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service option contract feeses where
+     * serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching service option contract feeses
+     */
+    public static List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, long companyId, int start, int end,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByServiceOption(serviceOptionIndex, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first service option contract fees in the ordered set where
+     * serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service option contract fees
+     * @throws NoSuchServiceOptionContractFeesException if a matching service option
+     *             contract fees could not be found
+     */
+    public static ServiceOptionContractFees findByServiceOption_First(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
+    {
+        return getPersistence().findByServiceOption_First(serviceOptionIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first service option contract fees in the ordered set where
+     * serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service option contract fees, or <code>null</code> if a
+     *         matching service option contract fees could not be found
+     */
+    public static ServiceOptionContractFees fetchByServiceOption_First(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    {
+        return getPersistence().fetchByServiceOption_First(serviceOptionIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service option contract fees in the ordered set where
+     * serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service option contract fees
+     * @throws NoSuchServiceOptionContractFeesException if a matching service option
+     *             contract fees could not be found
+     */
+    public static ServiceOptionContractFees findByServiceOption_Last(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
+    {
+        return getPersistence().findByServiceOption_Last(serviceOptionIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service option contract fees in the ordered set where
+     * serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service option contract fees, or <code>null</code> if a
+     *         matching service option contract fees could not be found
+     */
+    public static ServiceOptionContractFees fetchByServiceOption_Last(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    {
+        return getPersistence().fetchByServiceOption_Last(serviceOptionIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the service option contract feeses before and after the current service
+     * option contract fees in the ordered set where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param serviceOptionContractFeeIndex the primary key of the current service option
+     *            contract fees
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next service option contract fees
+     * @throws NoSuchServiceOptionContractFeesException if a service option contract fees
+     *             with the primary key could not be found
+     */
+    public static ServiceOptionContractFees[] findByServiceOption_PrevAndNext(long serviceOptionContractFeeIndex, long serviceOptionIndex,
+            long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
+    {
+        return getPersistence().findByServiceOption_PrevAndNext(serviceOptionContractFeeIndex, serviceOptionIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the service option contract feeses where serviceOptionIndex = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     */
+    public static void removeByServiceOption(long serviceOptionIndex, long companyId)
+    {
+        getPersistence().removeByServiceOption(serviceOptionIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of service option contract feeses where serviceOptionIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @return the number of matching service option contract feeses
+     */
+    public static int countByServiceOption(long serviceOptionIndex, long companyId)
+    {
+        return getPersistence().countByServiceOption(serviceOptionIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the service option contract feeses where serviceOptionIndex = &#63; and
+     * feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @return the matching service option contract feeses
+     */
+    public static List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+            long companyId)
+    {
+        return getPersistence().findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the service option contract feeses where serviceOptionIndex
+     * = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @return the range of matching service option contract feeses
+     */
+    public static List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+            long companyId, int start, int end)
+    {
+        return getPersistence().findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service option contract feeses where
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching service option contract feeses
+     */
+    public static List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+            long companyId, int start, int end, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    {
+        return getPersistence().findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service option contract feeses where
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching service option contract feeses
+     */
+    public static List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+            long companyId, int start, int end, OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, start, end, orderByComparator,
+                useFinderCache);
+    }
+
+
+    /**
+     * Returns the first service option contract fees in the ordered set where
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service option contract fees
+     * @throws NoSuchServiceOptionContractFeesException if a matching service option
+     *             contract fees could not be found
+     */
+    public static ServiceOptionContractFees findByContractSpecificFee_First(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+            long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
+    {
+        return getPersistence().findByContractSpecificFee_First(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first service option contract fees in the ordered set where
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service option contract fees, or <code>null</code> if a
+     *         matching service option contract fees could not be found
+     */
+    public static ServiceOptionContractFees fetchByContractSpecificFee_First(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+            long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    {
+        return getPersistence().fetchByContractSpecificFee_First(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service option contract fees in the ordered set where
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service option contract fees
+     * @throws NoSuchServiceOptionContractFeesException if a matching service option
+     *             contract fees could not be found
+     */
+    public static ServiceOptionContractFees findByContractSpecificFee_Last(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+            long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
+    {
+        return getPersistence().findByContractSpecificFee_Last(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service option contract fees in the ordered set where
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service option contract fees, or <code>null</code> if a
+     *         matching service option contract fees could not be found
+     */
+    public static ServiceOptionContractFees fetchByContractSpecificFee_Last(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+            long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    {
+        return getPersistence().fetchByContractSpecificFee_Last(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the service option contract feeses before and after the current service
+     * option contract fees in the ordered set where serviceOptionIndex = &#63; and
+     * feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceOptionContractFeeIndex the primary key of the current service option
+     *            contract fees
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next service option contract fees
+     * @throws NoSuchServiceOptionContractFeesException if a service option contract fees
+     *             with the primary key could not be found
+     */
+    public static ServiceOptionContractFees[] findByContractSpecificFee_PrevAndNext(long serviceOptionContractFeeIndex, long serviceOptionIndex,
+            long feeTypeIndex, long contractIndex, long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
+    {
+        return getPersistence().findByContractSpecificFee_PrevAndNext(serviceOptionContractFeeIndex, serviceOptionIndex, feeTypeIndex, contractIndex,
+                companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the service option contract feeses where serviceOptionIndex = &#63; and
+     * feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     */
+    public static void removeByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId)
+    {
+        getPersistence().removeByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of service option contract feeses where serviceOptionIndex =
+     * &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceOptionIndex the service option index
+     * @param feeTypeIndex the fee type index
+     * @param contractIndex the contract index
+     * @param companyId the company ID
+     * @return the number of matching service option contract feeses
+     */
+    public static int countByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId)
+    {
+        return getPersistence().countByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the service option contract feeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching service option contract feeses
+     */
+    public static List<ServiceOptionContractFees> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the service option contract feeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @return the range of matching service option contract feeses
+     */
+    public static List<ServiceOptionContractFees> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service option contract feeses where companyId
      * = &#63;.
      *
      * <p>
@@ -166,35 +694,7 @@ public class ServiceOptionContractFeesUtil
      * <code>ServiceOptionContractFeesModelImpl</code>.
      * </p>
      *
-     * @param serviceOptionIndex the service option index
-     * @param start the lower bound of the range of service option contract feeses
-     * @param end the upper bound of the range of service option contract feeses (not
-     *            inclusive)
-     * @return the range of matching service option contract feeses
-     */
-    public static List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, int start, int end)
-    {
-        return getPersistence().findByServiceOption(serviceOptionIndex, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the service option contract feeses where
-     * serviceOptionIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>ServiceOptionContractFeesModelImpl</code>.
-     * </p>
-     *
-     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service option contract feeses
      * @param end the upper bound of the range of service option contract feeses (not
      *            inclusive)
@@ -202,16 +702,16 @@ public class ServiceOptionContractFeesUtil
      *            <code>null</code>)
      * @return the ordered range of matching service option contract feeses
      */
-    public static List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, int start, int end,
+    public static List<ServiceOptionContractFees> findByCompanyId(long companyId, int start, int end,
             OrderByComparator<ServiceOptionContractFees> orderByComparator)
     {
-        return getPersistence().findByServiceOption(serviceOptionIndex, start, end, orderByComparator);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the service option contract feeses where
-     * serviceOptionIndex = &#63;.
+     * Returns an ordered range of all the service option contract feeses where companyId
+     * = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -225,7 +725,7 @@ public class ServiceOptionContractFeesUtil
      * <code>ServiceOptionContractFeesModelImpl</code>.
      * </p>
      *
-     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service option contract feeses
      * @param end the upper bound of the range of service option contract feeses (not
      *            inclusive)
@@ -234,376 +734,123 @@ public class ServiceOptionContractFeesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service option contract feeses
      */
-    public static List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, int start, int end,
+    public static List<ServiceOptionContractFees> findByCompanyId(long companyId, int start, int end,
             OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByServiceOption(serviceOptionIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63;.
-     *
-     * @param serviceOptionIndex the service option index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching service option contract fees
-     * @throws NoSuchServiceOptionContractFeesException if a matching service option
-     *             contract fees could not be found
-     */
-    public static ServiceOptionContractFees findByServiceOption_First(long serviceOptionIndex,
-            OrderByComparator<ServiceOptionContractFees> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
-    {
-        return getPersistence().findByServiceOption_First(serviceOptionIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63;.
-     *
-     * @param serviceOptionIndex the service option index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching service option contract fees, or <code>null</code> if a
-     *         matching service option contract fees could not be found
-     */
-    public static ServiceOptionContractFees fetchByServiceOption_First(long serviceOptionIndex,
-            OrderByComparator<ServiceOptionContractFees> orderByComparator)
-    {
-        return getPersistence().fetchByServiceOption_First(serviceOptionIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63;.
-     *
-     * @param serviceOptionIndex the service option index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching service option contract fees
-     * @throws NoSuchServiceOptionContractFeesException if a matching service option
-     *             contract fees could not be found
-     */
-    public static ServiceOptionContractFees findByServiceOption_Last(long serviceOptionIndex,
-            OrderByComparator<ServiceOptionContractFees> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
-    {
-        return getPersistence().findByServiceOption_Last(serviceOptionIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63;.
-     *
-     * @param serviceOptionIndex the service option index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching service option contract fees, or <code>null</code> if a
-     *         matching service option contract fees could not be found
-     */
-    public static ServiceOptionContractFees fetchByServiceOption_Last(long serviceOptionIndex,
-            OrderByComparator<ServiceOptionContractFees> orderByComparator)
-    {
-        return getPersistence().fetchByServiceOption_Last(serviceOptionIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the service option contract feeses before and after the current service
-     * option contract fees in the ordered set where serviceOptionIndex = &#63;.
-     *
-     * @param serviceOptionContractFeeIndex the primary key of the current service option
-     *            contract fees
-     * @param serviceOptionIndex the service option index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next service option contract fees
-     * @throws NoSuchServiceOptionContractFeesException if a service option contract fees
-     *             with the primary key could not be found
-     */
-    public static ServiceOptionContractFees[] findByServiceOption_PrevAndNext(long serviceOptionContractFeeIndex, long serviceOptionIndex,
-            OrderByComparator<ServiceOptionContractFees> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
-    {
-        return getPersistence().findByServiceOption_PrevAndNext(serviceOptionContractFeeIndex, serviceOptionIndex, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the service option contract feeses where serviceOptionIndex = &#63;
-     * from the database.
-     *
-     * @param serviceOptionIndex the service option index
-     */
-    public static void removeByServiceOption(long serviceOptionIndex)
-    {
-        getPersistence().removeByServiceOption(serviceOptionIndex);
-    }
-
-
-    /**
-     * Returns the number of service option contract feeses where serviceOptionIndex =
+     * Returns the first service option contract fees in the ordered set where companyId =
      * &#63;.
      *
-     * @param serviceOptionIndex the service option index
-     * @return the number of matching service option contract feeses
-     */
-    public static int countByServiceOption(long serviceOptionIndex)
-    {
-        return getPersistence().countByServiceOption(serviceOptionIndex);
-    }
-
-
-    /**
-     * Returns all the service option contract feeses where serviceOptionIndex = &#63; and
-     * feeTypeIndex = &#63; and contractIndex = &#63;.
-     *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
-     * @return the matching service option contract feeses
-     */
-    public static List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex)
-    {
-        return getPersistence().findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex);
-    }
-
-
-    /**
-     * Returns a range of all the service option contract feeses where serviceOptionIndex
-     * = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>ServiceOptionContractFeesModelImpl</code>.
-     * </p>
-     *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
-     * @param start the lower bound of the range of service option contract feeses
-     * @param end the upper bound of the range of service option contract feeses (not
-     *            inclusive)
-     * @return the range of matching service option contract feeses
-     */
-    public static List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, int start,
-            int end)
-    {
-        return getPersistence().findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the service option contract feeses where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>ServiceOptionContractFeesModelImpl</code>.
-     * </p>
-     *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
-     * @param start the lower bound of the range of service option contract feeses
-     * @param end the upper bound of the range of service option contract feeses (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching service option contract feeses
-     */
-    public static List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, int start,
-            int end, OrderByComparator<ServiceOptionContractFees> orderByComparator)
-    {
-        return getPersistence().findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the service option contract feeses where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>ServiceOptionContractFeesModelImpl</code>.
-     * </p>
-     *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
-     * @param start the lower bound of the range of service option contract feeses
-     * @param end the upper bound of the range of service option contract feeses (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching service option contract feeses
-     */
-    public static List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, int start,
-            int end, OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean useFinderCache)
-    {
-        return getPersistence().findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, start, end, orderByComparator,
-                useFinderCache);
-    }
-
-
-    /**
-     * Returns the first service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
-     *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service option contract fees
      * @throws NoSuchServiceOptionContractFeesException if a matching service option
      *             contract fees could not be found
      */
-    public static ServiceOptionContractFees findByContractSpecificFee_First(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
-            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    public static ServiceOptionContractFees findByCompanyId_First(long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
     {
-        return getPersistence().findByContractSpecificFee_First(serviceOptionIndex, feeTypeIndex, contractIndex, orderByComparator);
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * Returns the first service option contract fees in the ordered set where companyId =
+     * &#63;.
      *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service option contract fees, or <code>null</code> if a
      *         matching service option contract fees could not be found
      */
-    public static ServiceOptionContractFees fetchByContractSpecificFee_First(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
-            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    public static ServiceOptionContractFees fetchByCompanyId_First(long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
     {
-        return getPersistence().fetchByContractSpecificFee_First(serviceOptionIndex, feeTypeIndex, contractIndex, orderByComparator);
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * Returns the last service option contract fees in the ordered set where companyId =
+     * &#63;.
      *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service option contract fees
      * @throws NoSuchServiceOptionContractFeesException if a matching service option
      *             contract fees could not be found
      */
-    public static ServiceOptionContractFees findByContractSpecificFee_Last(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
-            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    public static ServiceOptionContractFees findByCompanyId_Last(long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
     {
-        return getPersistence().findByContractSpecificFee_Last(serviceOptionIndex, feeTypeIndex, contractIndex, orderByComparator);
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * Returns the last service option contract fees in the ordered set where companyId =
+     * &#63;.
      *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service option contract fees, or <code>null</code> if a
      *         matching service option contract fees could not be found
      */
-    public static ServiceOptionContractFees fetchByContractSpecificFee_Last(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
-            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    public static ServiceOptionContractFees fetchByCompanyId_Last(long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
     {
-        return getPersistence().fetchByContractSpecificFee_Last(serviceOptionIndex, feeTypeIndex, contractIndex, orderByComparator);
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
      * Returns the service option contract feeses before and after the current service
-     * option contract fees in the ordered set where serviceOptionIndex = &#63; and
-     * feeTypeIndex = &#63; and contractIndex = &#63;.
+     * option contract fees in the ordered set where companyId = &#63;.
      *
      * @param serviceOptionContractFeeIndex the primary key of the current service option
      *            contract fees
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service option contract fees
      * @throws NoSuchServiceOptionContractFeesException if a service option contract fees
      *             with the primary key could not be found
      */
-    public static ServiceOptionContractFees[] findByContractSpecificFee_PrevAndNext(long serviceOptionContractFeeIndex, long serviceOptionIndex,
-            long feeTypeIndex, long contractIndex, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    public static ServiceOptionContractFees[] findByCompanyId_PrevAndNext(long serviceOptionContractFeeIndex, long companyId,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionContractFeesException
     {
-        return getPersistence().findByContractSpecificFee_PrevAndNext(serviceOptionContractFeeIndex, serviceOptionIndex, feeTypeIndex, contractIndex,
-                orderByComparator);
+        return getPersistence().findByCompanyId_PrevAndNext(serviceOptionContractFeeIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the service option contract feeses where serviceOptionIndex = &#63; and
-     * feeTypeIndex = &#63; and contractIndex = &#63; from the database.
+     * Removes all the service option contract feeses where companyId = &#63; from the
+     * database.
      *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
+     * @param companyId the company ID
      */
-    public static void removeByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex)
+    public static void removeByCompanyId(long companyId)
     {
-        getPersistence().removeByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex);
+        getPersistence().removeByCompanyId(companyId);
     }
 
 
     /**
-     * Returns the number of service option contract feeses where serviceOptionIndex =
-     * &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * Returns the number of service option contract feeses where companyId = &#63;.
      *
-     * @param serviceOptionIndex the service option index
-     * @param feeTypeIndex the fee type index
-     * @param contractIndex the contract index
+     * @param companyId the company ID
      * @return the number of matching service option contract feeses
      */
-    public static int countByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex)
+    public static int countByCompanyId(long companyId)
     {
-        return getPersistence().countByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex);
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

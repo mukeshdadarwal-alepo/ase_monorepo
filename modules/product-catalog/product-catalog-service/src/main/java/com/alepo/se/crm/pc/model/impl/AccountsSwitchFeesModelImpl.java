@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,17 +72,18 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
      * instead.
      */
     public static final String TABLE_NAME = "accountsswitchfees";
-    public static final Object[][] TABLE_COLUMNS = {{"AccountsSwitchFeesIndex", Types.BIGINT}, {"OrigAccountIndex", Types.INTEGER},
-            {"DestAccountIndex", Types.INTEGER}, {"Charge", Types.FLOAT}, {"AdminImmediate", Types.BOOLEAN}, {"AdminPeriodEnd", Types.BOOLEAN},
-            {"UserImmediate", Types.BOOLEAN}, {"UserPeriodEnd", Types.BOOLEAN}, {"ServicesSetupFee", Types.BOOLEAN}, {"SwitchGLCode", Types.INTEGER},
-            {"ResetCycleCountonSwitch", Types.BOOLEAN}, {"NoRefundOnSwitch", Types.BOOLEAN}, {"carryOverBank", Types.BOOLEAN},
-            {"AccountResetRemainBank", Types.INTEGER}, {"CustomField1", Types.VARCHAR}, {"customField2", Types.VARCHAR},
-            {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.INTEGER},
-            {"CustomNumField2", Types.INTEGER}, {"CustomNumField3", Types.INTEGER}, {"CustomNumField4", Types.INTEGER},
-            {"CustomNumField5", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"AccountsSwitchFeesIndex", Types.BIGINT},
+            {"OrigAccountIndex", Types.INTEGER}, {"DestAccountIndex", Types.INTEGER}, {"Charge", Types.FLOAT}, {"AdminImmediate", Types.BOOLEAN},
+            {"AdminPeriodEnd", Types.BOOLEAN}, {"UserImmediate", Types.BOOLEAN}, {"UserPeriodEnd", Types.BOOLEAN},
+            {"ServicesSetupFee", Types.BOOLEAN}, {"SwitchGLCode", Types.INTEGER}, {"ResetCycleCountonSwitch", Types.BOOLEAN},
+            {"NoRefundOnSwitch", Types.BOOLEAN}, {"carryOverBank", Types.BOOLEAN}, {"AccountResetRemainBank", Types.INTEGER},
+            {"CustomField1", Types.VARCHAR}, {"customField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
+            {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.INTEGER}, {"CustomNumField2", Types.INTEGER},
+            {"CustomNumField3", Types.INTEGER}, {"CustomNumField4", Types.INTEGER}, {"CustomNumField5", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("AccountsSwitchFeesIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("OrigAccountIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("DestAccountIndex", Types.INTEGER);
@@ -107,7 +109,7 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
         TABLE_COLUMNS_MAP.put("CustomNumField4", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("CustomNumField5", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table accountsswitchfees (AccountsSwitchFeesIndex LONG not null primary key,OrigAccountIndex INTEGER,DestAccountIndex INTEGER,Charge DOUBLE,AdminImmediate BOOLEAN,AdminPeriodEnd BOOLEAN,UserImmediate BOOLEAN,UserPeriodEnd BOOLEAN,ServicesSetupFee BOOLEAN,SwitchGLCode INTEGER,ResetCycleCountonSwitch BOOLEAN,NoRefundOnSwitch BOOLEAN,carryOverBank BOOLEAN,AccountResetRemainBank INTEGER,CustomField1 VARCHAR(75) null,customField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table accountsswitchfees (companyId LONG,AccountsSwitchFeesIndex LONG not null primary key,OrigAccountIndex INTEGER,DestAccountIndex INTEGER,Charge DOUBLE,AdminImmediate BOOLEAN,AdminPeriodEnd BOOLEAN,UserImmediate BOOLEAN,UserPeriodEnd BOOLEAN,ServicesSetupFee BOOLEAN,SwitchGLCode INTEGER,ResetCycleCountonSwitch BOOLEAN,NoRefundOnSwitch BOOLEAN,carryOverBank BOOLEAN,AccountResetRemainBank INTEGER,CustomField1 VARCHAR(75) null,customField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table accountsswitchfees";
     public static final String ORDER_BY_JPQL = " ORDER BY accountsSwitchFees.accountsSwitchFeesIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY accountsswitchfees.AccountsSwitchFeesIndex ASC";
@@ -118,7 +120,12 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ACCOUNTSSWITCHFEESINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ACCOUNTSSWITCHFEESINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -154,6 +161,7 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
             return null;
         }
         AccountsSwitchFees model = new AccountsSwitchFeesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAccountsSwitchFeesIndex(soapModel.getAccountsSwitchFeesIndex());
         model.setOrigAccountIndex(soapModel.getOrigAccountIndex());
         model.setDestAccountIndex(soapModel.getDestAccountIndex());
@@ -324,6 +332,8 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
     {
         Map<String, Function<AccountsSwitchFees, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AccountsSwitchFees, Object>>();
         Map<String, BiConsumer<AccountsSwitchFees, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AccountsSwitchFees, ?>>();
+        attributeGetterFunctions.put("companyId", AccountsSwitchFees::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AccountsSwitchFees, Long>) AccountsSwitchFees::setCompanyId);
         attributeGetterFunctions.put("accountsSwitchFeesIndex", AccountsSwitchFees::getAccountsSwitchFeesIndex);
         attributeSetterBiConsumers.put("accountsSwitchFeesIndex",
                 (BiConsumer<AccountsSwitchFees, Long>) AccountsSwitchFees::setAccountsSwitchFeesIndex);
@@ -377,6 +387,36 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
         attributeSetterBiConsumers.put("customNumField5", (BiConsumer<AccountsSwitchFees, Integer>) AccountsSwitchFees::setCustomNumField5);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -959,7 +999,7 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AccountsSwitchFees.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AccountsSwitchFees.class.getName(), getPrimaryKey());
     }
 
 
@@ -987,6 +1027,7 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
     public Object clone()
     {
         AccountsSwitchFeesImpl accountsSwitchFeesImpl = new AccountsSwitchFeesImpl();
+        accountsSwitchFeesImpl.setCompanyId(getCompanyId());
         accountsSwitchFeesImpl.setAccountsSwitchFeesIndex(getAccountsSwitchFeesIndex());
         accountsSwitchFeesImpl.setOrigAccountIndex(getOrigAccountIndex());
         accountsSwitchFeesImpl.setDestAccountIndex(getDestAccountIndex());
@@ -1100,6 +1141,7 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
     public CacheModel<AccountsSwitchFees> toCacheModel()
     {
         AccountsSwitchFeesCacheModel accountsSwitchFeesCacheModel = new AccountsSwitchFeesCacheModel();
+        accountsSwitchFeesCacheModel.companyId = getCompanyId();
         accountsSwitchFeesCacheModel.accountsSwitchFeesIndex = getAccountsSwitchFeesIndex();
         accountsSwitchFeesCacheModel.origAccountIndex = getOrigAccountIndex();
         accountsSwitchFeesCacheModel.destAccountIndex = getDestAccountIndex();
@@ -1205,6 +1247,7 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
         private static final Function<InvocationHandler, AccountsSwitchFees> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _accountsSwitchFeesIndex;
     private int _origAccountIndex;
     private int _destAccountIndex;
@@ -1260,6 +1303,7 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("AccountsSwitchFeesIndex", _accountsSwitchFeesIndex);
         _columnOriginalValues.put("OrigAccountIndex", _origAccountIndex);
         _columnOriginalValues.put("DestAccountIndex", _destAccountIndex);
@@ -1326,30 +1370,31 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("AccountsSwitchFeesIndex", 1L);
-        columnBitmasks.put("OrigAccountIndex", 2L);
-        columnBitmasks.put("DestAccountIndex", 4L);
-        columnBitmasks.put("Charge", 8L);
-        columnBitmasks.put("AdminImmediate", 16L);
-        columnBitmasks.put("AdminPeriodEnd", 32L);
-        columnBitmasks.put("UserImmediate", 64L);
-        columnBitmasks.put("UserPeriodEnd", 128L);
-        columnBitmasks.put("ServicesSetupFee", 256L);
-        columnBitmasks.put("SwitchGLCode", 512L);
-        columnBitmasks.put("ResetCycleCountonSwitch", 1024L);
-        columnBitmasks.put("NoRefundOnSwitch", 2048L);
-        columnBitmasks.put("carryOverBank", 4096L);
-        columnBitmasks.put("AccountResetRemainBank", 8192L);
-        columnBitmasks.put("CustomField1", 16384L);
-        columnBitmasks.put("customField2", 32768L);
-        columnBitmasks.put("CustomField3", 65536L);
-        columnBitmasks.put("CustomField4", 131072L);
-        columnBitmasks.put("CustomField5", 262144L);
-        columnBitmasks.put("CustomNumField1", 524288L);
-        columnBitmasks.put("CustomNumField2", 1048576L);
-        columnBitmasks.put("CustomNumField3", 2097152L);
-        columnBitmasks.put("CustomNumField4", 4194304L);
-        columnBitmasks.put("CustomNumField5", 8388608L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("AccountsSwitchFeesIndex", 2L);
+        columnBitmasks.put("OrigAccountIndex", 4L);
+        columnBitmasks.put("DestAccountIndex", 8L);
+        columnBitmasks.put("Charge", 16L);
+        columnBitmasks.put("AdminImmediate", 32L);
+        columnBitmasks.put("AdminPeriodEnd", 64L);
+        columnBitmasks.put("UserImmediate", 128L);
+        columnBitmasks.put("UserPeriodEnd", 256L);
+        columnBitmasks.put("ServicesSetupFee", 512L);
+        columnBitmasks.put("SwitchGLCode", 1024L);
+        columnBitmasks.put("ResetCycleCountonSwitch", 2048L);
+        columnBitmasks.put("NoRefundOnSwitch", 4096L);
+        columnBitmasks.put("carryOverBank", 8192L);
+        columnBitmasks.put("AccountResetRemainBank", 16384L);
+        columnBitmasks.put("CustomField1", 32768L);
+        columnBitmasks.put("customField2", 65536L);
+        columnBitmasks.put("CustomField3", 131072L);
+        columnBitmasks.put("CustomField4", 262144L);
+        columnBitmasks.put("CustomField5", 524288L);
+        columnBitmasks.put("CustomNumField1", 1048576L);
+        columnBitmasks.put("CustomNumField2", 2097152L);
+        columnBitmasks.put("CustomNumField3", 4194304L);
+        columnBitmasks.put("CustomNumField4", 8388608L);
+        columnBitmasks.put("CustomNumField5", 16777216L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -12,6 +12,7 @@
 package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ProductLocationModel extends BaseModel<ProductLocation>
+public interface ProductLocationModel extends BaseModel<ProductLocation>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface ProductLocationModel extends BaseModel<ProductLocation>
      * @param primaryKey the primary key of this product location
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this product location.
+     *
+     * @return the company ID of this product location
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this product location.
+     *
+     * @param companyId the company ID of this product location
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

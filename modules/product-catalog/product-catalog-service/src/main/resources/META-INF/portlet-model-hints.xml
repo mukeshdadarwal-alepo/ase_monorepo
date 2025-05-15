@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.pc.model.AccountsSwitchFees">
+		<field name="companyId" type="long" />
 		<field name="accountsSwitchFeesIndex" type="long" />
 		<field name="origAccountIndex" type="int" />
 		<field name="destAccountIndex" type="int" />
@@ -28,11 +29,13 @@
 		<field name="customNumField5" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.AffiliatePlan">
+		<field name="companyId" type="long" />
 		<field name="affiliatePlanIndex" type="long" />
 		<field name="affiliateIndex" type="long" />
 		<field name="planIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.BillingPolicy">
+		<field name="companyId" type="long" />
 		<field name="billingPolicyIndex" type="long" />
 		<field name="billingPolicyName" type="String" />
 		<field name="description" type="String" />
@@ -80,6 +83,7 @@
 		<field name="refundRecurringFee" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ChargePolicy">
+		<field name="companyId" type="long" />
 		<field name="chargePolicyIndex" type="long" />
 		<field name="chargeType" type="int" />
 		<field name="chargePolicyName" type="String" />
@@ -105,6 +109,7 @@
 		<field name="customDate5" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.Contract">
+		<field name="companyId" type="long" />
 		<field name="contractIndex" type="long" />
 		<field name="name" type="String" />
 		<field name="description" type="String" />
@@ -133,6 +138,7 @@
 		<field name="customDate5" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.CreditTransferLimits">
+		<field name="companyId" type="long" />
 		<field name="creditTransferLimitIndex" type="long" />
 		<field name="creditTransferPolicyIndex" type="Long" />
 		<field name="bankTypeIndex" type="Long" />
@@ -157,6 +163,7 @@
 		<field name="customDate5" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.CreditTransferPolicy">
+		<field name="companyId" type="long" />
 		<field name="creditTransferPolicyIndex" type="long" />
 		<field name="policyName" type="String" />
 		<field name="allowedPlanIndex" type="String" />
@@ -172,6 +179,7 @@
 		<field name="description" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.DiscountPolicies">
+		<field name="companyId" type="long" />
 		<field name="discountPolicyIndex" type="long" />
 		<field name="discountPolicyName" type="String" />
 		<field name="active" type="boolean" />
@@ -194,6 +202,7 @@
 		<field name="endDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.FeesType">
+		<field name="companyId" type="long" />
 		<field name="feeTypeIndex" type="long" />
 		<field name="name" type="String" />
 		<field name="description" type="String" />
@@ -201,6 +210,7 @@
 		<field name="feeCategory" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.FreezeAccountPolicy">
+		<field name="companyId" type="long" />
 		<field name="freezeAccountPolicyIndex" type="long" />
 		<field name="freezeAccountPolicyName" type="String" />
 		<field name="description" type="String" />
@@ -214,6 +224,7 @@
 		<field name="glCodePerBillingCycle" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.InternetUsageActivity">
+		<field name="companyId" type="long" />
 		<field name="activityID" type="long" />
 		<field name="activityGroupID" type="String" />
 		<field name="activityName" type="String" />
@@ -225,6 +236,7 @@
 		<field name="isActive" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.LocationMapping">
+		<field name="companyId" type="long" />
 		<field name="locationMappingIndex" type="long" />
 		<field name="portalId" type="String" />
 		<field name="startIP" type="Integer" />
@@ -241,11 +253,13 @@
 		<field name="nasIndex" type="Integer" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.LocationPlanMapping">
+		<field name="companyId" type="long" />
 		<field name="locationPlanMappingIndex" type="long" />
 		<field name="locationIndex" type="long" />
 		<field name="planIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PackageAdvisor">
+		<field name="companyId" type="long" />
 		<field name="packageAdvisorID" type="long" />
 		<field name="planID" type="int" />
 		<field name="minUsageIndicator" type="double" />
@@ -257,6 +271,7 @@
 		<field name="SuitablePlanPeriod" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PackageAdvisorActivityLog">
+		<field name="companyId" type="long" />
 		<field name="packageAdvisorActivityLogID" type="long" />
 		<field name="packageAdvisorLogIndex" type="long" />
 		<field name="activityName" type="String" />
@@ -264,6 +279,7 @@
 		<field name="activityUsagePeriod" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PackageAdvisorLog">
+		<field name="companyId" type="long" />
 		<field name="packageAdvisorLogIndex" type="long" />
 		<field name="sessionID" type="String" />
 		<field name="userID" type="int" />
@@ -274,12 +290,14 @@
 		<field name="suggestedPlanList" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ParameterMapping">
+		<field name="companyId" type="long" />
 		<field name="parameterMappingIndex" type="long" />
 		<field name="provisioningTargetIndex" type="long" />
 		<field name="serviceParameterIndex" type="long" />
 		<field name="targetParameterIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PaymentPromotionPolicy">
+		<field name="companyId" type="long" />
 		<field name="promotionIndex" type="long" />
 		<field name="paymentMethod" type="long" />
 		<field name="description" type="String" />
@@ -289,6 +307,7 @@
 		<field name="createDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail">
+		<field name="companyId" type="long" />
 		<field name="promotionDetailIndex" type="long" />
 		<field name="promotionIndex" type="long" />
 		<field name="minAmount" type="Double" />
@@ -298,6 +317,7 @@
 		<field name="rewardPoints" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.Plan">
+		<field name="companyId" type="long" />
 		<field name="planIndex" type="long" />
 		<field name="planName" type="String" />
 		<field name="description" type="String" />
@@ -314,17 +334,20 @@
 		<field name="availableOnDays" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PlanContractMapping">
+		<field name="companyId" type="long" />
 		<field name="planContractMappingIndex" type="long" />
 		<field name="planIndex" type="long" />
 		<field name="contractIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PlanServiceOptions">
+		<field name="companyId" type="long" />
 		<field name="planServiceOptionIndex" type="long" />
 		<field name="serviceIndex" type="long" />
 		<field name="serviceOptionIndex" type="long" />
 		<field name="planIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ProductLocation">
+		<field name="companyId" type="long" />
 		<field name="productlocationindex" type="long" />
 		<field name="planIndex" type="Long" />
 		<field name="locationIndex" type="int" />
@@ -332,6 +355,7 @@
 		<field name="ppCardTemplateIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PromotionalOffer">
+		<field name="companyId" type="long" />
 		<field name="promotionalOfferIndex" type="long" />
 		<field name="promotionalOfferName" type="String" />
 		<field name="offerDescription" type="String" />
@@ -344,6 +368,7 @@
 		<field name="promotionType" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PromotionalPolicy">
+		<field name="companyId" type="long" />
 		<field name="promotionalPolicyIndex" type="long" />
 		<field name="name" type="String" />
 		<field name="promotionalRule" type="String" />
@@ -353,12 +378,14 @@
 		<field name="promotionalGlCode" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.RewardPointPolicies">
+		<field name="companyId" type="long" />
 		<field name="rewardPointPolicyIndex" type="long" />
 		<field name="planIndex" type="long" />
 		<field name="rewardPoints" type="int" />
 		<field name="amount" type="float" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.RolloverPolicies">
+		<field name="companyId" type="long" />
 		<field name="rolloverPolicyIndex" type="long" />
 		<field name="rolloverPolicyName" type="String" />
 		<field name="description" type="String" />
@@ -372,6 +399,7 @@
 		<field name="carryForwardAcrossCycles" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ServiceAllowance">
+		<field name="companyId" type="long" />
 		<field name="ServiceAllowanceIndex" type="long" />
 		<field name="serviceOptionIndex" type="long" />
 		<field name="bankTypeIndex" type="long" />
@@ -383,6 +411,7 @@
 		<field name="rolloverpoliciesindex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ServiceOptionContractFees">
+		<field name="companyId" type="long" />
 		<field name="serviceOptionContractFeeIndex" type="long" />
 		<field name="serviceOptionIndex" type="long" />
 		<field name="contractIndex" type="long" />
@@ -390,6 +419,7 @@
 		<field name="feeAmount" type="double" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ServiceOptions">
+		<field name="companyId" type="long" />
 		<field name="serviceOptionIndex" type="long" />
 		<field name="serviceIndex" type="int" />
 		<field name="active" type="boolean" />
@@ -428,6 +458,7 @@
 		<field name="commitmentPeriod" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ServiceOptionsFees">
+		<field name="companyId" type="long" />
 		<field name="serviceOptionFeeIndex" type="long" />
 		<field name="serviceOptionIndex" type="Long" />
 		<field name="feeTypeIndex" type="long" />
@@ -438,6 +469,7 @@
 		<field name="feeCategory" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ServiceParameters">
+		<field name="companyId" type="long" />
 		<field name="serviceParameterIndex" type="long" />
 		<field name="serviceIndex" type="int" />
 		<field name="serviceOptionIndex" type="int" />
@@ -461,6 +493,7 @@
 		<field name="packageName" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.Services">
+		<field name="companyId" type="long" />
 		<field name="serviceIndex" type="long" />
 		<field name="serviceName" type="String" />
 		<field name="description" type="String" />
@@ -472,12 +505,14 @@
 		<field name="serviceDisplayName" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.TagsAndTokens">
+		<field name="companyId" type="long" />
 		<field name="entity" type="String" />
 		<field name="entityIndex" type="long" />
 		<field name="type" type="int" />
 		<field name="tagToken" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.TaxTypes">
+		<field name="companyId" type="long" />
 		<field name="taxTypeIndex" type="long" />
 		<field name="name" type="String" />
 		<field name="state" type="String" />
@@ -494,8 +529,10 @@
 		<field name="taxTwoGlCode" type="int" />
 		<field name="taxThreeGlCode" type="int" />
 		<field name="inclusive" type="boolean" />
+		<field name="useExternalTaxService" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.TaxTypesExtended">
+		<field name="companyId" type="long" />
 		<field name="taxTypeExtendedIndex" type="long" />
 		<field name="taxTypeIndex" type="long" />
 		<field name="taxFourDesc" type="String" />
@@ -528,6 +565,7 @@
 		<field name="taxTenGlCode" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.UsageActivityRange">
+		<field name="companyId" type="long" />
 		<field name="activityRangeID" type="long" />
 		<field name="activityID" type="int" />
 		<field name="activityRangePeriod" type="String" />

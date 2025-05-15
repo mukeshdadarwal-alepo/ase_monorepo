@@ -137,153 +137,165 @@ public class FeesTypeUtil
 
 
     /**
-     * Returns the fees type where name = &#63; or throws a
+     * Returns the fees type where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchFeesTypeException</code> if it could not be found.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching fees type
      * @throws NoSuchFeesTypeException if a matching fees type could not be found
      */
-    public static FeesType findByName(String name) throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
+    public static FeesType findByName(String name, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
     {
-        return getPersistence().findByName(name);
+        return getPersistence().findByName(name, companyId);
     }
 
 
     /**
-     * Returns the fees type where name = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the fees type where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching fees type, or <code>null</code> if a matching fees type could
      *         not be found
      */
-    public static FeesType fetchByName(String name)
+    public static FeesType fetchByName(String name, long companyId)
     {
-        return getPersistence().fetchByName(name);
+        return getPersistence().fetchByName(name, companyId);
     }
 
 
     /**
-     * Returns the fees type where name = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the fees type where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching fees type, or <code>null</code> if a matching fees type could
      *         not be found
      */
-    public static FeesType fetchByName(String name, boolean useFinderCache)
+    public static FeesType fetchByName(String name, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByName(name, useFinderCache);
+        return getPersistence().fetchByName(name, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the fees type where name = &#63; from the database.
+     * Removes the fees type where name = &#63; and companyId = &#63; from the database.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the fees type that was removed
      */
-    public static FeesType removeByName(String name) throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
+    public static FeesType removeByName(String name, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
     {
-        return getPersistence().removeByName(name);
+        return getPersistence().removeByName(name, companyId);
     }
 
 
     /**
-     * Returns the number of fees types where name = &#63;.
+     * Returns the number of fees types where name = &#63; and companyId = &#63;.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the number of matching fees types
      */
-    public static int countByName(String name)
+    public static int countByName(String name, long companyId)
     {
-        return getPersistence().countByName(name);
+        return getPersistence().countByName(name, companyId);
     }
 
 
     /**
-     * Returns the fees type where glCode = &#63; or throws a
+     * Returns the fees type where glCode = &#63; and companyId = &#63; or throws a
      * <code>NoSuchFeesTypeException</code> if it could not be found.
      *
      * @param glCode the gl code
+     * @param companyId the company ID
      * @return the matching fees type
      * @throws NoSuchFeesTypeException if a matching fees type could not be found
      */
-    public static FeesType findByGLCode(int glCode) throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
+    public static FeesType findByGLCode(int glCode, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
     {
-        return getPersistence().findByGLCode(glCode);
+        return getPersistence().findByGLCode(glCode, companyId);
     }
 
 
     /**
-     * Returns the fees type where glCode = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the fees type where glCode = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param glCode the gl code
+     * @param companyId the company ID
      * @return the matching fees type, or <code>null</code> if a matching fees type could
      *         not be found
      */
-    public static FeesType fetchByGLCode(int glCode)
+    public static FeesType fetchByGLCode(int glCode, long companyId)
     {
-        return getPersistence().fetchByGLCode(glCode);
+        return getPersistence().fetchByGLCode(glCode, companyId);
     }
 
 
     /**
-     * Returns the fees type where glCode = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the fees type where glCode = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param glCode the gl code
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching fees type, or <code>null</code> if a matching fees type could
      *         not be found
      */
-    public static FeesType fetchByGLCode(int glCode, boolean useFinderCache)
+    public static FeesType fetchByGLCode(int glCode, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByGLCode(glCode, useFinderCache);
+        return getPersistence().fetchByGLCode(glCode, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the fees type where glCode = &#63; from the database.
+     * Removes the fees type where glCode = &#63; and companyId = &#63; from the database.
      *
      * @param glCode the gl code
+     * @param companyId the company ID
      * @return the fees type that was removed
      */
-    public static FeesType removeByGLCode(int glCode) throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
+    public static FeesType removeByGLCode(int glCode, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
     {
-        return getPersistence().removeByGLCode(glCode);
+        return getPersistence().removeByGLCode(glCode, companyId);
     }
 
 
     /**
-     * Returns the number of fees types where glCode = &#63;.
+     * Returns the number of fees types where glCode = &#63; and companyId = &#63;.
      *
      * @param glCode the gl code
+     * @param companyId the company ID
      * @return the number of matching fees types
      */
-    public static int countByGLCode(int glCode)
+    public static int countByGLCode(int glCode, long companyId)
     {
-        return getPersistence().countByGLCode(glCode);
+        return getPersistence().countByGLCode(glCode, companyId);
     }
 
 
     /**
-     * Returns all the fees types where feeCategory = &#63;.
+     * Returns all the fees types where feeCategory = &#63; and companyId = &#63;.
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @return the matching fees types
      */
-    public static List<FeesType> findByFeeCategory(int feeCategory)
+    public static List<FeesType> findByFeeCategory(int feeCategory, long companyId)
     {
-        return getPersistence().findByFeeCategory(feeCategory);
+        return getPersistence().findByFeeCategory(feeCategory, companyId);
     }
 
 
     /**
-     * Returns a range of all the fees types where feeCategory = &#63;.
+     * Returns a range of all the fees types where feeCategory = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -297,18 +309,20 @@ public class FeesTypeUtil
      * </p>
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @param start the lower bound of the range of fees types
      * @param end the upper bound of the range of fees types (not inclusive)
      * @return the range of matching fees types
      */
-    public static List<FeesType> findByFeeCategory(int feeCategory, int start, int end)
+    public static List<FeesType> findByFeeCategory(int feeCategory, long companyId, int start, int end)
     {
-        return getPersistence().findByFeeCategory(feeCategory, start, end);
+        return getPersistence().findByFeeCategory(feeCategory, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the fees types where feeCategory = &#63;.
+     * Returns an ordered range of all the fees types where feeCategory = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -322,20 +336,22 @@ public class FeesTypeUtil
      * </p>
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @param start the lower bound of the range of fees types
      * @param end the upper bound of the range of fees types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching fees types
      */
-    public static List<FeesType> findByFeeCategory(int feeCategory, int start, int end, OrderByComparator<FeesType> orderByComparator)
+    public static List<FeesType> findByFeeCategory(int feeCategory, long companyId, int start, int end, OrderByComparator<FeesType> orderByComparator)
     {
-        return getPersistence().findByFeeCategory(feeCategory, start, end, orderByComparator);
+        return getPersistence().findByFeeCategory(feeCategory, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the fees types where feeCategory = &#63;.
+     * Returns an ordered range of all the fees types where feeCategory = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -349,6 +365,7 @@ public class FeesTypeUtil
      * </p>
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @param start the lower bound of the range of fees types
      * @param end the upper bound of the range of fees types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -356,114 +373,323 @@ public class FeesTypeUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching fees types
      */
-    public static List<FeesType> findByFeeCategory(int feeCategory, int start, int end, OrderByComparator<FeesType> orderByComparator,
+    public static List<FeesType> findByFeeCategory(int feeCategory, long companyId, int start, int end, OrderByComparator<FeesType> orderByComparator,
             boolean useFinderCache)
     {
-        return getPersistence().findByFeeCategory(feeCategory, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByFeeCategory(feeCategory, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first fees type in the ordered set where feeCategory = &#63;.
+     * Returns the first fees type in the ordered set where feeCategory = &#63; and
+     * companyId = &#63;.
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching fees type
      * @throws NoSuchFeesTypeException if a matching fees type could not be found
      */
-    public static FeesType findByFeeCategory_First(int feeCategory, OrderByComparator<FeesType> orderByComparator)
+    public static FeesType findByFeeCategory_First(int feeCategory, long companyId, OrderByComparator<FeesType> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
     {
-        return getPersistence().findByFeeCategory_First(feeCategory, orderByComparator);
+        return getPersistence().findByFeeCategory_First(feeCategory, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first fees type in the ordered set where feeCategory = &#63;.
+     * Returns the first fees type in the ordered set where feeCategory = &#63; and
+     * companyId = &#63;.
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching fees type, or <code>null</code> if a matching fees type
      *         could not be found
      */
-    public static FeesType fetchByFeeCategory_First(int feeCategory, OrderByComparator<FeesType> orderByComparator)
+    public static FeesType fetchByFeeCategory_First(int feeCategory, long companyId, OrderByComparator<FeesType> orderByComparator)
     {
-        return getPersistence().fetchByFeeCategory_First(feeCategory, orderByComparator);
+        return getPersistence().fetchByFeeCategory_First(feeCategory, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last fees type in the ordered set where feeCategory = &#63;.
+     * Returns the last fees type in the ordered set where feeCategory = &#63; and
+     * companyId = &#63;.
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching fees type
      * @throws NoSuchFeesTypeException if a matching fees type could not be found
      */
-    public static FeesType findByFeeCategory_Last(int feeCategory, OrderByComparator<FeesType> orderByComparator)
+    public static FeesType findByFeeCategory_Last(int feeCategory, long companyId, OrderByComparator<FeesType> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
     {
-        return getPersistence().findByFeeCategory_Last(feeCategory, orderByComparator);
+        return getPersistence().findByFeeCategory_Last(feeCategory, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last fees type in the ordered set where feeCategory = &#63;.
+     * Returns the last fees type in the ordered set where feeCategory = &#63; and
+     * companyId = &#63;.
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching fees type, or <code>null</code> if a matching fees type
      *         could not be found
      */
-    public static FeesType fetchByFeeCategory_Last(int feeCategory, OrderByComparator<FeesType> orderByComparator)
+    public static FeesType fetchByFeeCategory_Last(int feeCategory, long companyId, OrderByComparator<FeesType> orderByComparator)
     {
-        return getPersistence().fetchByFeeCategory_Last(feeCategory, orderByComparator);
+        return getPersistence().fetchByFeeCategory_Last(feeCategory, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the fees types before and after the current fees type in the ordered set
-     * where feeCategory = &#63;.
+     * where feeCategory = &#63; and companyId = &#63;.
      *
      * @param feeTypeIndex the primary key of the current fees type
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next fees type
      * @throws NoSuchFeesTypeException if a fees type with the primary key could not be
      *             found
      */
-    public static FeesType[] findByFeeCategory_PrevAndNext(long feeTypeIndex, int feeCategory, OrderByComparator<FeesType> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
+    public static FeesType[] findByFeeCategory_PrevAndNext(long feeTypeIndex, int feeCategory, long companyId,
+            OrderByComparator<FeesType> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
     {
-        return getPersistence().findByFeeCategory_PrevAndNext(feeTypeIndex, feeCategory, orderByComparator);
+        return getPersistence().findByFeeCategory_PrevAndNext(feeTypeIndex, feeCategory, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the fees types where feeCategory = &#63; from the database.
+     * Removes all the fees types where feeCategory = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      */
-    public static void removeByFeeCategory(int feeCategory)
+    public static void removeByFeeCategory(int feeCategory, long companyId)
     {
-        getPersistence().removeByFeeCategory(feeCategory);
+        getPersistence().removeByFeeCategory(feeCategory, companyId);
     }
 
 
     /**
-     * Returns the number of fees types where feeCategory = &#63;.
+     * Returns the number of fees types where feeCategory = &#63; and companyId = &#63;.
      *
      * @param feeCategory the fee category
+     * @param companyId the company ID
      * @return the number of matching fees types
      */
-    public static int countByFeeCategory(int feeCategory)
+    public static int countByFeeCategory(int feeCategory, long companyId)
     {
-        return getPersistence().countByFeeCategory(feeCategory);
+        return getPersistence().countByFeeCategory(feeCategory, companyId);
+    }
+
+
+    /**
+     * Returns all the fees types where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching fees types
+     */
+    public static List<FeesType> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the fees types where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FeesTypeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of fees types
+     * @param end the upper bound of the range of fees types (not inclusive)
+     * @return the range of matching fees types
+     */
+    public static List<FeesType> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the fees types where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FeesTypeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of fees types
+     * @param end the upper bound of the range of fees types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching fees types
+     */
+    public static List<FeesType> findByCompanyId(long companyId, int start, int end, OrderByComparator<FeesType> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the fees types where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FeesTypeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of fees types
+     * @param end the upper bound of the range of fees types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching fees types
+     */
+    public static List<FeesType> findByCompanyId(long companyId, int start, int end, OrderByComparator<FeesType> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first fees type in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching fees type
+     * @throws NoSuchFeesTypeException if a matching fees type could not be found
+     */
+    public static FeesType findByCompanyId_First(long companyId, OrderByComparator<FeesType> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first fees type in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching fees type, or <code>null</code> if a matching fees type
+     *         could not be found
+     */
+    public static FeesType fetchByCompanyId_First(long companyId, OrderByComparator<FeesType> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last fees type in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching fees type
+     * @throws NoSuchFeesTypeException if a matching fees type could not be found
+     */
+    public static FeesType findByCompanyId_Last(long companyId, OrderByComparator<FeesType> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last fees type in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching fees type, or <code>null</code> if a matching fees type
+     *         could not be found
+     */
+    public static FeesType fetchByCompanyId_Last(long companyId, OrderByComparator<FeesType> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the fees types before and after the current fees type in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param feeTypeIndex the primary key of the current fees type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next fees type
+     * @throws NoSuchFeesTypeException if a fees type with the primary key could not be
+     *             found
+     */
+    public static FeesType[] findByCompanyId_PrevAndNext(long feeTypeIndex, long companyId, OrderByComparator<FeesType> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(feeTypeIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the fees types where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of fees types where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching fees types
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

@@ -32,6 +32,7 @@ public class ParameterMappingSoap implements Serializable
     public static ParameterMappingSoap toSoapModel(ParameterMapping model)
     {
         ParameterMappingSoap soapModel = new ParameterMappingSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setParameterMappingIndex(model.getParameterMappingIndex());
         soapModel.setProvisioningTargetIndex(model.getProvisioningTargetIndex());
         soapModel.setServiceParameterIndex(model.getServiceParameterIndex());
@@ -98,6 +99,18 @@ public class ParameterMappingSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getParameterMappingIndex()
     {
         return _parameterMappingIndex;
@@ -145,6 +158,7 @@ public class ParameterMappingSoap implements Serializable
         _targetParameterIndex = targetParameterIndex;
     }
 
+    private long _companyId;
     private long _parameterMappingIndex;
     private long _provisioningTargetIndex;
     private long _serviceParameterIndex;

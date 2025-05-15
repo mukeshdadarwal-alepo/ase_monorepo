@@ -40,6 +40,7 @@ public class AccountsSwitchFeesWrapper extends BaseModelWrapper<AccountsSwitchFe
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("accountsSwitchFeesIndex", getAccountsSwitchFeesIndex());
         attributes.put("origAccountIndex", getOrigAccountIndex());
         attributes.put("destAccountIndex", getDestAccountIndex());
@@ -71,6 +72,11 @@ public class AccountsSwitchFeesWrapper extends BaseModelWrapper<AccountsSwitchFe
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long accountsSwitchFeesIndex = (Long) attributes.get("accountsSwitchFeesIndex");
         if (accountsSwitchFeesIndex != null)
         {
@@ -263,6 +269,18 @@ public class AccountsSwitchFeesWrapper extends BaseModelWrapper<AccountsSwitchFe
     public float getCharge()
     {
         return model.getCharge();
+    }
+
+
+    /**
+     * Returns the company ID of this accounts switch fees.
+     *
+     * @return the company ID of this accounts switch fees
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -677,6 +695,18 @@ public class AccountsSwitchFeesWrapper extends BaseModelWrapper<AccountsSwitchFe
     public void setCharge(float charge)
     {
         model.setCharge(charge);
+    }
+
+
+    /**
+     * Sets the company ID of this accounts switch fees.
+     *
+     * @param companyId the company ID of this accounts switch fees
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

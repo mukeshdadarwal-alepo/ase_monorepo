@@ -44,6 +44,7 @@ public class PaymentPromotionPolicyWrapper extends BaseModelWrapper<PaymentPromo
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("promotionIndex", getPromotionIndex());
         attributes.put("paymentMethod", getPaymentMethod());
         attributes.put("description", getDescription());
@@ -58,6 +59,11 @@ public class PaymentPromotionPolicyWrapper extends BaseModelWrapper<PaymentPromo
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long promotionIndex = (Long) attributes.get("promotionIndex");
         if (promotionIndex != null)
         {
@@ -117,6 +123,18 @@ public class PaymentPromotionPolicyWrapper extends BaseModelWrapper<PaymentPromo
     public Date getAvailableUpto()
     {
         return model.getAvailableUpto();
+    }
+
+
+    /**
+     * Returns the company ID of this payment promotion policy.
+     *
+     * @return the company ID of this payment promotion policy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -220,6 +238,18 @@ public class PaymentPromotionPolicyWrapper extends BaseModelWrapper<PaymentPromo
     public void setAvailableUpto(Date availableUpto)
     {
         model.setAvailableUpto(availableUpto);
+    }
+
+
+    /**
+     * Sets the company ID of this payment promotion policy.
+     *
+     * @param companyId the company ID of this payment promotion policy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

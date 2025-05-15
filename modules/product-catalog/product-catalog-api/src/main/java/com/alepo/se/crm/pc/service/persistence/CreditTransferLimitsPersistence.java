@@ -42,17 +42,19 @@ public interface CreditTransferLimitsPersistence extends BasePersistence<CreditT
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the credit transfer limitses where creditTransferPolicyIndex = &#63;.
+     * Returns all the credit transfer limitses where creditTransferPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @return the matching credit transfer limitses
      */
-    public java.util.List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex);
+    public java.util.List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId);
 
 
     /**
      * Returns a range of all the credit transfer limitses where creditTransferPolicyIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -66,16 +68,17 @@ public interface CreditTransferLimitsPersistence extends BasePersistence<CreditT
      * </p>
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of credit transfer limitses
      * @param end the upper bound of the range of credit transfer limitses (not inclusive)
      * @return the range of matching credit transfer limitses
      */
-    public java.util.List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, int start, int end);
+    public java.util.List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the credit transfer limitses where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -89,19 +92,20 @@ public interface CreditTransferLimitsPersistence extends BasePersistence<CreditT
      * </p>
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of credit transfer limitses
      * @param end the upper bound of the range of credit transfer limitses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching credit transfer limitses
      */
-    public java.util.List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, int start, int end,
+    public java.util.List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the credit transfer limitses where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -115,6 +119,7 @@ public interface CreditTransferLimitsPersistence extends BasePersistence<CreditT
      * </p>
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of credit transfer limitses
      * @param end the upper bound of the range of credit transfer limitses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -122,75 +127,81 @@ public interface CreditTransferLimitsPersistence extends BasePersistence<CreditT
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching credit transfer limitses
      */
-    public java.util.List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, int start, int end,
+    public java.util.List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first credit transfer limits in the ordered set where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching credit transfer limits
      * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
      *             could not be found
      */
-    public CreditTransferLimits findByCreditTransferPolicyIndex_First(Long creditTransferPolicyIndex,
+    public CreditTransferLimits findByCreditTransferPolicyIndex_First(Long creditTransferPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator) throws NoSuchCreditTransferLimitsException;
 
 
     /**
      * Returns the first credit transfer limits in the ordered set where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching credit transfer limits, or <code>null</code> if a
      *         matching credit transfer limits could not be found
      */
-    public CreditTransferLimits fetchByCreditTransferPolicyIndex_First(Long creditTransferPolicyIndex,
+    public CreditTransferLimits fetchByCreditTransferPolicyIndex_First(Long creditTransferPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator);
 
 
     /**
      * Returns the last credit transfer limits in the ordered set where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching credit transfer limits
      * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
      *             could not be found
      */
-    public CreditTransferLimits findByCreditTransferPolicyIndex_Last(Long creditTransferPolicyIndex,
+    public CreditTransferLimits findByCreditTransferPolicyIndex_Last(Long creditTransferPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator) throws NoSuchCreditTransferLimitsException;
 
 
     /**
      * Returns the last credit transfer limits in the ordered set where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching credit transfer limits, or <code>null</code> if a
      *         matching credit transfer limits could not be found
      */
-    public CreditTransferLimits fetchByCreditTransferPolicyIndex_Last(Long creditTransferPolicyIndex,
+    public CreditTransferLimits fetchByCreditTransferPolicyIndex_Last(Long creditTransferPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator);
 
 
     /**
      * Returns the credit transfer limitses before and after the current credit transfer
-     * limits in the ordered set where creditTransferPolicyIndex = &#63;.
+     * limits in the ordered set where creditTransferPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param creditTransferLimitIndex the primary key of the current credit transfer
      *            limits
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next credit transfer limits
@@ -198,97 +209,280 @@ public interface CreditTransferLimitsPersistence extends BasePersistence<CreditT
      *             primary key could not be found
      */
     public CreditTransferLimits[] findByCreditTransferPolicyIndex_PrevAndNext(long creditTransferLimitIndex, Long creditTransferPolicyIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator) throws NoSuchCreditTransferLimitsException;
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator)
+            throws NoSuchCreditTransferLimitsException;
 
 
     /**
      * Removes all the credit transfer limitses where creditTransferPolicyIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      */
-    public void removeByCreditTransferPolicyIndex(Long creditTransferPolicyIndex);
+    public void removeByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId);
 
 
     /**
      * Returns the number of credit transfer limitses where creditTransferPolicyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @return the number of matching credit transfer limitses
      */
-    public int countByCreditTransferPolicyIndex(Long creditTransferPolicyIndex);
+    public int countByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId);
 
 
     /**
      * Returns the credit transfer limits where creditTransferPolicyIndex = &#63; and
-     * limitType = &#63; and bankTypeIndex = &#63; or throws a
+     * limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchCreditTransferLimitsException</code> if it could not be found.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching credit transfer limits
      * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
      *             could not be found
      */
-    public CreditTransferLimits findByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex)
+    public CreditTransferLimits findByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex, long companyId)
             throws NoSuchCreditTransferLimitsException;
 
 
     /**
      * Returns the credit transfer limits where creditTransferPolicyIndex = &#63; and
-     * limitType = &#63; and bankTypeIndex = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
+     * limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching credit transfer limits, or <code>null</code> if a matching
      *         credit transfer limits could not be found
      */
-    public CreditTransferLimits fetchByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex);
+    public CreditTransferLimits fetchByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex, long companyId);
 
 
     /**
      * Returns the credit transfer limits where creditTransferPolicyIndex = &#63; and
-     * limitType = &#63; and bankTypeIndex = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
+     * limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching credit transfer limits, or <code>null</code> if a matching
      *         credit transfer limits could not be found
      */
-    public CreditTransferLimits fetchByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex,
+    public CreditTransferLimits fetchByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex, long companyId,
             boolean useFinderCache);
 
 
     /**
      * Removes the credit transfer limits where creditTransferPolicyIndex = &#63; and
-     * limitType = &#63; and bankTypeIndex = &#63; from the database.
+     * limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the credit transfer limits that was removed
      */
-    public CreditTransferLimits removeByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex)
+    public CreditTransferLimits removeByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex, long companyId)
             throws NoSuchCreditTransferLimitsException;
 
 
     /**
      * Returns the number of credit transfer limitses where creditTransferPolicyIndex =
-     * &#63; and limitType = &#63; and bankTypeIndex = &#63;.
+     * &#63; and limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the number of matching credit transfer limitses
      */
-    public int countByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex);
+    public int countByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex, long companyId);
+
+
+    /**
+     * Returns all the credit transfer limitses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching credit transfer limitses
+     */
+    public java.util.List<CreditTransferLimits> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the credit transfer limitses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CreditTransferLimitsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer limitses
+     * @param end the upper bound of the range of credit transfer limitses (not inclusive)
+     * @return the range of matching credit transfer limitses
+     */
+    public java.util.List<CreditTransferLimits> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the credit transfer limitses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CreditTransferLimitsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer limitses
+     * @param end the upper bound of the range of credit transfer limitses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching credit transfer limitses
+     */
+    public java.util.List<CreditTransferLimits> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the credit transfer limitses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CreditTransferLimitsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer limitses
+     * @param end the upper bound of the range of credit transfer limitses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching credit transfer limitses
+     */
+    public java.util.List<CreditTransferLimits> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first credit transfer limits in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching credit transfer limits
+     * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
+     *             could not be found
+     */
+    public CreditTransferLimits findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator) throws NoSuchCreditTransferLimitsException;
+
+
+    /**
+     * Returns the first credit transfer limits in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching credit transfer limits, or <code>null</code> if a
+     *         matching credit transfer limits could not be found
+     */
+    public CreditTransferLimits fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator);
+
+
+    /**
+     * Returns the last credit transfer limits in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching credit transfer limits
+     * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
+     *             could not be found
+     */
+    public CreditTransferLimits findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator) throws NoSuchCreditTransferLimitsException;
+
+
+    /**
+     * Returns the last credit transfer limits in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching credit transfer limits, or <code>null</code> if a
+     *         matching credit transfer limits could not be found
+     */
+    public CreditTransferLimits fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator);
+
+
+    /**
+     * Returns the credit transfer limitses before and after the current credit transfer
+     * limits in the ordered set where companyId = &#63;.
+     *
+     * @param creditTransferLimitIndex the primary key of the current credit transfer
+     *            limits
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next credit transfer limits
+     * @throws NoSuchCreditTransferLimitsException if a credit transfer limits with the
+     *             primary key could not be found
+     */
+    public CreditTransferLimits[] findByCompanyId_PrevAndNext(long creditTransferLimitIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferLimits> orderByComparator) throws NoSuchCreditTransferLimitsException;
+
+
+    /**
+     * Removes all the credit transfer limitses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of credit transfer limitses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching credit transfer limitses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

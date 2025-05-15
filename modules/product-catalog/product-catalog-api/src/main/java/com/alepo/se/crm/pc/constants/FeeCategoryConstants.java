@@ -1,152 +1,140 @@
-// Define package and import required classes
 package com.alepo.se.crm.pc.constants;
 
-import java.util.HashMap;
+import com.alepo.se.crm.pc.model.FeesType;
+import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 
 /**
- * Provides constant values and utility methods related to fee categories. This class
- * includes mappings and retrieval methods for fee category names and default type
- * indexes.
- *
- * @AIGeneratedComment.
- *
- * @author jitendra.jaware
+ * Provides constant values and utility methods related to fee categories in a
+ * multi-tenant environment.
  */
-// Final class FeeCategoryConstants so it cannot be subclassed
 public final class FeeCategoryConstants
 {
 
+    private static final Log logger = LogFactoryUtil.getLog(FeeCategoryConstants.class);
+    // Cache to store company-specific fee mappings
+    private static final ConcurrentHashMap<Long, Map<Integer, FeeCategory>> COMPANY_FEE_MAPS = new ConcurrentHashMap<>();
+
     /**
-     * Defines the possible fee categories within the system. Each fee category is
-     * associated with a unique identifier and has a name and default type index.
-     *
-     * @AIGeneratedComment.
-     *
-     * @author jitendra.jaware
+     * Enum defining the fee categories supported by the system
      */
-    // Enumeration for Fee Categories with associated properties
     public enum FeeCategory {
-        SERVICE_PERIOD_FEE(1, "periodFees", 10), SERVICE_SETUP_FEE(2, "setUpFees", 11), DEPOSIT_FEE(3, "depositFees", 18), REACTIVATION_FEE(4,
-                "reactivationFees", 19);
+        SERVICE_PERIOD_FEE(1, "periodFees"), SERVICE_SETUP_FEE(2, "setUpFees"), DEPOSIT_FEE(3, "depositFees"), REACTIVATION_FEE(4,
+                "reactivationFees");
 
         private final int category;
         private final String name;
-        private final long defaultTypeIndex;
 
 
-        // Enum constructor to initialize the properties
-        FeeCategory(int category, String name, long defaultTypeIndex)
+        FeeCategory(int category, String name)
         {
             this.category = category;
             this.name = name;
-            this.defaultTypeIndex = defaultTypeIndex;
         }
 
 
-        /**
-         * Returns the category ID of this fee category instance.
-         *
-         * @return The category ID of the fee category.
-         *
-         * @AIGeneratedComment.
-         */
-        // Getter methods to access the properties
         public int getCategory()
         {
             return category;
         }
 
 
-        /**
-         * Returns the name of this fee category instance.
-         *
-         * @return The name of the fee category.
-         *
-         * @AIGeneratedComment.
-         */
         public String getName()
         {
             return name;
         }
 
 
-        /**
-         * Retrieves the default type index for this fee category instance.
-         *
-         * @return The default type index of this fee category.
-         *
-         * @AIGeneratedComment.
-         */
         public long getDefaultTypeIndex()
         {
-            return defaultTypeIndex;
+            try
+            {
+                return getDefaultTypeIndexForFeeCategory(category);
+            }
+            catch (SystemException | PortalException e)
+            {
+                logger.error("Error occcured while fetching the Fees Type Index by category : " + category, e);
+            }
+            return 0;
         }
     }
 
+
     /**
-     * A map that holds the association between fee category IDs and their corresponding
-     * FeeCategory objects.
-     *
-     * @AIGeneratedComment.
+     * Gets the default type index for a fee category in a specific company.
+     * 
+     * @param feeCategory The fee category
+     * @return The default type index for the fee category in the specified company
      */
-    // Map to hold the relation between categoryId and FeeCategory
-    private static final Map<Integer, FeeCategory> FEECATEGORYMAP = new HashMap<>();
-    // Populating map with FeeCategory enumeration's
-    static
+    public static long getDefaultTypeIndexForFeeCategory(int feeCategory) throws PortalException, SystemException
     {
-        for (FeeCategory category : FeeCategory.values())
+        try
         {
-            FEECATEGORYMAP.put(category.getCategory(), category);
+            // Query the feestype table to get the appropriate fee type for this category
+            // and company
+            List<FeesType> feeCategoryList = FeesTypeLocalServiceUtil.findByFeeCategory(feeCategory);
+            FeesType feesType = feeCategoryList.get(0);
+            return feesType != null ? feesType.getFeeTypeIndex() : 0;
         }
-    }
-
-
-    /**
-     * Retrieves the FeeCategory object based on the fee category ID.
-     *
-     * @param feeCategoryId The unique identifier of the fee category.
-     * @return The FeeCategory object corresponding to the identifier, or null if not
-     *         found.
-     *
-     * @AIGeneratedComment.
-     */
-    // Method to get the FeeCategory based on the passed categoryId
-    private static FeeCategory getFeeCategory(int feeCategoryId)
-    {
-        return FEECATEGORYMAP.get(feeCategoryId);
+        catch (Exception e)
+        {
+            logger.error("Error getting default type index for category " + feeCategory, e);
+            return 0;
+        }
     }
 
 
     /**
      * Gets the name associated with the specified fee category.
-     *
-     * @param feeCategory The fee category for which the name is requested.
-     * @return The name of the fee category, or null if the category does not exist.
-     *
-     * @AIGeneratedComment.
+     * 
+     * @param feeCategory The fee category ID
+     * @return The name of the fee category
      */
-    // Returns the name of a FeeCategory for the given category id
     public static String getNameForFeeCategory(int feeCategory)
     {
-        FeeCategory category = getFeeCategory(feeCategory);
-        return (category != null) ? category.getName() : "";
+        for (FeeCategory category : FeeCategory.values())
+        {
+            if (category.getCategory() == feeCategory)
+            {
+                return category.getName();
+            }
+        }
+        return "";
     }
 
 
     /**
-     * Retrieves the default type index for a given fee category.
-     *
-     * @param feeCategory The fee category for which the default type index is requested.
-     * @return The default type index associated with the specified fee category.
-     *
-     * @AIGeneratedComment.
+     * Clears the company-specific fee category cache. Should be called when fee types are
+     * updated.
+     * 
+     * @param companyId The company ID whose cache should be cleared
      */
-    // Returns the defaultTypeIndex of a FeeCategory for the given category id
-    public static long getDefaultTypeIndexForFeeCategory(int feeCategory)
+    public static void clearCache(long companyId)
     {
-        FeeCategory category = getFeeCategory(feeCategory);
-        return (category != null) ? category.getDefaultTypeIndex() : 0;
+        COMPANY_FEE_MAPS.remove(companyId);
+    }
+
+
+    /**
+     * Gets the FeeCategory enum instance for a given category ID
+     */
+    private static FeeCategory getFeeCategory(int feeCategoryId)
+    {
+        for (FeeCategory category : FeeCategory.values())
+        {
+            if (category.getCategory() == feeCategoryId)
+            {
+                return category;
+            }
+        }
+        return null;
     }
 }

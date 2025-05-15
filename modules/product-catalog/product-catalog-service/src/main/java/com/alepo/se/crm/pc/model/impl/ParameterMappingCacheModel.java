@@ -62,8 +62,10 @@ public class ParameterMappingCacheModel implements CacheModel<ParameterMapping>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{parameterMappingIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", parameterMappingIndex=");
         sb.append(parameterMappingIndex);
         sb.append(", provisioningTargetIndex=");
         sb.append(provisioningTargetIndex);
@@ -80,6 +82,7 @@ public class ParameterMappingCacheModel implements CacheModel<ParameterMapping>,
     public ParameterMapping toEntityModel()
     {
         ParameterMappingImpl parameterMappingImpl = new ParameterMappingImpl();
+        parameterMappingImpl.setCompanyId(companyId);
         parameterMappingImpl.setParameterMappingIndex(parameterMappingIndex);
         parameterMappingImpl.setProvisioningTargetIndex(provisioningTargetIndex);
         parameterMappingImpl.setServiceParameterIndex(serviceParameterIndex);
@@ -92,6 +95,7 @@ public class ParameterMappingCacheModel implements CacheModel<ParameterMapping>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         parameterMappingIndex = objectInput.readLong();
         provisioningTargetIndex = objectInput.readLong();
         serviceParameterIndex = objectInput.readLong();
@@ -102,12 +106,14 @@ public class ParameterMappingCacheModel implements CacheModel<ParameterMapping>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(parameterMappingIndex);
         objectOutput.writeLong(provisioningTargetIndex);
         objectOutput.writeLong(serviceParameterIndex);
         objectOutput.writeLong(targetParameterIndex);
     }
 
+    public long companyId;
     public long parameterMappingIndex;
     public long provisioningTargetIndex;
     public long serviceParameterIndex;

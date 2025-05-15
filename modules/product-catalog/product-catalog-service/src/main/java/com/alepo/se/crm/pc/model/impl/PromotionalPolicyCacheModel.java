@@ -62,8 +62,10 @@ public class PromotionalPolicyCacheModel implements CacheModel<PromotionalPolicy
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{promotionalPolicyIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", promotionalPolicyIndex=");
         sb.append(promotionalPolicyIndex);
         sb.append(", name=");
         sb.append(name);
@@ -86,6 +88,7 @@ public class PromotionalPolicyCacheModel implements CacheModel<PromotionalPolicy
     public PromotionalPolicy toEntityModel()
     {
         PromotionalPolicyImpl promotionalPolicyImpl = new PromotionalPolicyImpl();
+        promotionalPolicyImpl.setCompanyId(companyId);
         promotionalPolicyImpl.setPromotionalPolicyIndex(promotionalPolicyIndex);
         if (name == null)
         {
@@ -122,6 +125,7 @@ public class PromotionalPolicyCacheModel implements CacheModel<PromotionalPolicy
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         promotionalPolicyIndex = objectInput.readLong();
         name = objectInput.readUTF();
         promotionalRule = objectInput.readUTF();
@@ -135,6 +139,7 @@ public class PromotionalPolicyCacheModel implements CacheModel<PromotionalPolicy
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(promotionalPolicyIndex);
         if (name == null)
         {
@@ -165,6 +170,7 @@ public class PromotionalPolicyCacheModel implements CacheModel<PromotionalPolicy
         objectOutput.writeInt(promotionalGlCode);
     }
 
+    public long companyId;
     public long promotionalPolicyIndex;
     public String name;
     public String promotionalRule;

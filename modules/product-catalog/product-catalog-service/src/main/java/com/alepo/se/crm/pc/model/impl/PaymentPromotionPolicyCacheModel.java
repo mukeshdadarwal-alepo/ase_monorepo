@@ -64,8 +64,10 @@ public class PaymentPromotionPolicyCacheModel implements CacheModel<PaymentPromo
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{promotionIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", promotionIndex=");
         sb.append(promotionIndex);
         sb.append(", paymentMethod=");
         sb.append(paymentMethod);
@@ -88,6 +90,7 @@ public class PaymentPromotionPolicyCacheModel implements CacheModel<PaymentPromo
     public PaymentPromotionPolicy toEntityModel()
     {
         PaymentPromotionPolicyImpl paymentPromotionPolicyImpl = new PaymentPromotionPolicyImpl();
+        paymentPromotionPolicyImpl.setCompanyId(companyId);
         paymentPromotionPolicyImpl.setPromotionIndex(promotionIndex);
         paymentPromotionPolicyImpl.setPaymentMethod(paymentMethod);
         if (description == null)
@@ -131,6 +134,7 @@ public class PaymentPromotionPolicyCacheModel implements CacheModel<PaymentPromo
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         promotionIndex = objectInput.readLong();
         paymentMethod = objectInput.readLong();
         description = objectInput.readUTF();
@@ -144,6 +148,7 @@ public class PaymentPromotionPolicyCacheModel implements CacheModel<PaymentPromo
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(promotionIndex);
         objectOutput.writeLong(paymentMethod);
         if (description == null)
@@ -160,6 +165,7 @@ public class PaymentPromotionPolicyCacheModel implements CacheModel<PaymentPromo
         objectOutput.writeLong(createDate);
     }
 
+    public long companyId;
     public long promotionIndex;
     public long paymentMethod;
     public String description;

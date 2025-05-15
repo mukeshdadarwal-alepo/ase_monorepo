@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.CreditTransferPolicy;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface CreditTransferPolicyLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -270,6 +271,15 @@ public interface CreditTransferPolicyLocalService extends BaseLocalService, Pers
     public int getCreditTransferPoliciesCount();
 
 
+    /**
+     * Retrieves a list of all credit transfer policies. This method is used to obtain all
+     * policies that govern the credit transfer process within the system.
+     *
+     * @return A list of CreditTransferPolicy objects representing all the credit transfer
+     *         policies available.
+     * @throws SystemException if there is an error retrieving the policies from the
+     *             system. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<CreditTransferPolicy> getCreditTransferPolicy() throws SystemException;
 
@@ -287,27 +297,31 @@ public interface CreditTransferPolicyLocalService extends BaseLocalService, Pers
 
 
     /**
-     * Retrieves a CreditTransferPolicy based on gifter and giftee plans.
+     * Retrieves the credit transfer policy based on the plans of the gifter and giftee.
+     * This method is used to determine the applicable policy for a gift transaction
+     * between two users with specific plans.
      *
-     * @param gifterPlan The plan of the gifter.
-     * @param gifteePlan The plan of the giftee.
-     * @return The CreditTransferPolicy, or null if not found.
-     * @throws NoSuchCreditTransferPolicyException If the policy is not found.
-     * @throws SystemException If a system error occurs.
+     * @param gifterPlan The plan of the user who is gifting credits.
+     * @param gifteePlan The plan of the user who is receiving the gift.
+     * @return The CreditTransferPolicy that applies to the given gifter and giftee plans.
+     * @throws SystemException if there is a system-level error while retrieving the
+     *             policy. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public CreditTransferPolicy getGiftPolicyByGifterAndGifteePlan(String gifterPlan, String gifteePlan) throws SystemException;
 
 
     /**
-     * Retrieves the credit transfer policy based on the source and destination plan. This
-     * method iterates through various combinations of gifter and giftee plans to find an
-     * active policy.
+     * Retrieves the credit transfer policy for a gift transaction based on the source and
+     * destination plan indices. This method is used to fetch the specific policy that
+     * governs the credit transfer between two distinct plans.
      *
-     * @param srcPlanIndex Plan index of the gifter.
-     * @param destPlanIndex Plan index of the giftee.
-     * @return The credit transfer policy if found; otherwise, null.
-     * @throws SystemException If an error occurs during the process.
+     * @param srcPlanIndex The index of the source plan in the transaction.
+     * @param destPlanIndex The index of the destination plan in the transaction.
+     * @return The CreditTransferPolicy applicable for the transaction between the
+     *         specified plans.
+     * @throws SystemException if there is a system-level error while fetching the
+     *             policy. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public CreditTransferPolicy getGiftPolicyForTransaction(String srcPlanIndex, String destPlanIndex) throws SystemException;
@@ -334,12 +348,14 @@ public interface CreditTransferPolicyLocalService extends BaseLocalService, Pers
 
 
     /**
-     * Checks if a credit transfer policy is currently active based on its start and end
-     * dates.
+     * Checks if the provided credit transfer policy is currently active. This method is
+     * essential for validating whether credit transfers can be performed under the
+     * specified policy.
      *
-     * @param creditTransferPolicy The credit transfer policy to be checked.
-     * @return true if the policy is currently active, false otherwise.
-     * @throws SystemException if there's an error in the system.
+     * @param creditTransferPolicy The credit transfer policy to be checked for activity.
+     * @return True if the policy is active, false otherwise.
+     * @throws SystemException if there is a system-level error during the
+     *             check. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean isActiveCreditTransfer(CreditTransferPolicy creditTransferPolicy) throws SystemException;

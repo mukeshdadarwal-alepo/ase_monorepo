@@ -30,6 +30,7 @@ public class PackageAdvisorLogTable extends BaseTable<PackageAdvisorLogTable>
 {
 
     public static final PackageAdvisorLogTable INSTANCE = new PackageAdvisorLogTable();
+    public final Column<PackageAdvisorLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PackageAdvisorLogTable, Long> packageAdvisorLogIndex = createColumn("PackageAdvisorLogIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<PackageAdvisorLogTable, String> sessionID = createColumn("sessionID", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

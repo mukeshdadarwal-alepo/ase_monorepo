@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,18 +72,19 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
      * instead.
      */
     public static final String TABLE_NAME = "productLocation";
-    public static final Object[][] TABLE_COLUMNS = {{"productlocationindex", Types.BIGINT}, {"PlanIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"productlocationindex", Types.BIGINT}, {"PlanIndex", Types.BIGINT},
             {"locationIndex", Types.INTEGER}, {"affiliateIndex", Types.INTEGER}, {"PPCardTemplateIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("productlocationindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PlanIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("locationIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("affiliateIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("PPCardTemplateIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table productLocation (productlocationindex LONG not null primary key,PlanIndex LONG,locationIndex INTEGER,affiliateIndex INTEGER,PPCardTemplateIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table productLocation (companyId LONG,productlocationindex LONG not null primary key,PlanIndex LONG,locationIndex INTEGER,affiliateIndex INTEGER,PPCardTemplateIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table productLocation";
     public static final String ORDER_BY_JPQL = " ORDER BY productLocation.productlocationindex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY productLocation.productlocationindex ASC";
@@ -93,7 +95,12 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PRODUCTLOCATIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PRODUCTLOCATIONINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -129,6 +136,7 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
             return null;
         }
         ProductLocation model = new ProductLocationImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setProductlocationindex(soapModel.getProductlocationindex());
         model.setPlanIndex(soapModel.getPlanIndex());
         model.setLocationIndex(soapModel.getLocationIndex());
@@ -280,6 +288,8 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
     {
         Map<String, Function<ProductLocation, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ProductLocation, Object>>();
         Map<String, BiConsumer<ProductLocation, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ProductLocation, ?>>();
+        attributeGetterFunctions.put("companyId", ProductLocation::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ProductLocation, Long>) ProductLocation::setCompanyId);
         attributeGetterFunctions.put("productlocationindex", ProductLocation::getProductlocationindex);
         attributeSetterBiConsumers.put("productlocationindex", (BiConsumer<ProductLocation, Long>) ProductLocation::setProductlocationindex);
         attributeGetterFunctions.put("planIndex", ProductLocation::getPlanIndex);
@@ -292,6 +302,36 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
         attributeSetterBiConsumers.put("ppCardTemplateIndex", (BiConsumer<ProductLocation, Long>) ProductLocation::setPpCardTemplateIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -414,7 +454,7 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ProductLocation.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ProductLocation.class.getName(), getPrimaryKey());
     }
 
 
@@ -442,6 +482,7 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
     public Object clone()
     {
         ProductLocationImpl productLocationImpl = new ProductLocationImpl();
+        productLocationImpl.setCompanyId(getCompanyId());
         productLocationImpl.setProductlocationindex(getProductlocationindex());
         productLocationImpl.setPlanIndex(getPlanIndex());
         productLocationImpl.setLocationIndex(getLocationIndex());
@@ -536,6 +577,7 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
     public CacheModel<ProductLocation> toCacheModel()
     {
         ProductLocationCacheModel productLocationCacheModel = new ProductLocationCacheModel();
+        productLocationCacheModel.companyId = getCompanyId();
         productLocationCacheModel.productlocationindex = getProductlocationindex();
         Long planIndex = getPlanIndex();
         if (planIndex != null)
@@ -601,6 +643,7 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
         private static final Function<InvocationHandler, ProductLocation> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _productlocationindex;
     private Long _planIndex;
     private int _locationIndex;
@@ -637,6 +680,7 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("productlocationindex", _productlocationindex);
         _columnOriginalValues.put("PlanIndex", _planIndex);
         _columnOriginalValues.put("locationIndex", _locationIndex);
@@ -664,11 +708,12 @@ public class ProductLocationModelImpl extends BaseModelImpl<ProductLocation> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("productlocationindex", 1L);
-        columnBitmasks.put("PlanIndex", 2L);
-        columnBitmasks.put("locationIndex", 4L);
-        columnBitmasks.put("affiliateIndex", 8L);
-        columnBitmasks.put("PPCardTemplateIndex", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("productlocationindex", 2L);
+        columnBitmasks.put("PlanIndex", 4L);
+        columnBitmasks.put("locationIndex", 8L);
+        columnBitmasks.put("affiliateIndex", 16L);
+        columnBitmasks.put("PPCardTemplateIndex", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

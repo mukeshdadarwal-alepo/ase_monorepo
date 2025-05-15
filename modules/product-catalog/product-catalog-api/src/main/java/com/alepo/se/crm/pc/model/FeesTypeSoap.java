@@ -32,6 +32,7 @@ public class FeesTypeSoap implements Serializable
     public static FeesTypeSoap toSoapModel(FeesType model)
     {
         FeesTypeSoap soapModel = new FeesTypeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setFeeTypeIndex(model.getFeeTypeIndex());
         soapModel.setName(model.getName());
         soapModel.setDescription(model.getDescription());
@@ -99,6 +100,18 @@ public class FeesTypeSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getFeeTypeIndex()
     {
         return _feeTypeIndex;
@@ -158,6 +171,7 @@ public class FeesTypeSoap implements Serializable
         _feeCategory = feeCategory;
     }
 
+    private long _companyId;
     private long _feeTypeIndex;
     private String _name;
     private String _description;

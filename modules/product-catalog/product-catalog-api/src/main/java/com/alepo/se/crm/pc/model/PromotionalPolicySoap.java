@@ -32,6 +32,7 @@ public class PromotionalPolicySoap implements Serializable
     public static PromotionalPolicySoap toSoapModel(PromotionalPolicy model)
     {
         PromotionalPolicySoap soapModel = new PromotionalPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPromotionalPolicyIndex(model.getPromotionalPolicyIndex());
         soapModel.setName(model.getName());
         soapModel.setPromotionalRule(model.getPromotionalRule());
@@ -98,6 +99,18 @@ public class PromotionalPolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPromotionalPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -184,6 +197,7 @@ public class PromotionalPolicySoap implements Serializable
         _promotionalGlCode = promotionalGlCode;
     }
 
+    private long _companyId;
     private long _promotionalPolicyIndex;
     private String _name;
     private String _promotionalRule;

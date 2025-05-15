@@ -73,16 +73,17 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
      * interface instead.
      */
     public static final String TABLE_NAME = "creditTransferLimits";
-    public static final Object[][] TABLE_COLUMNS = {{"CREDITTRANSFERLIMITINDEX", Types.BIGINT}, {"CREDITTRANSFERPOLICYINDEX", Types.BIGINT},
-            {"BANKTYPEINDEX", Types.BIGINT}, {"LIMITTYPE", Types.INTEGER}, {"MINIMUMTRANSACTIONVALUE", Types.FLOAT},
-            {"MAXIMUMTRANSACTIONVALUE", Types.FLOAT}, {"OFFERID", Types.VARCHAR}, {"CUSTOMFIELD1", Types.VARCHAR}, {"CUSTOMFIELD2", Types.VARCHAR},
-            {"CUSTOMFIELD3", Types.VARCHAR}, {"CUSTOMFIELD4", Types.VARCHAR}, {"CUSTOMFIELD5", Types.VARCHAR}, {"CUSTOMNUMFIELD1", Types.DOUBLE},
-            {"CUSTOMNUMFIELD2", Types.DOUBLE}, {"CUSTOMNUMFIELD3", Types.DOUBLE}, {"CUSTOMNUMFIELD4", Types.DOUBLE},
-            {"CUSTOMNUMFIELD5", Types.DOUBLE}, {"CUSTOMDATE1", Types.TIMESTAMP}, {"CUSTOMDATE2", Types.TIMESTAMP}, {"CUSTOMDATE3", Types.TIMESTAMP},
-            {"CUSTOMDATE4", Types.TIMESTAMP}, {"CUSTOMDATE5", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"CREDITTRANSFERLIMITINDEX", Types.BIGINT},
+            {"CREDITTRANSFERPOLICYINDEX", Types.BIGINT}, {"BANKTYPEINDEX", Types.BIGINT}, {"LIMITTYPE", Types.INTEGER},
+            {"MINIMUMTRANSACTIONVALUE", Types.FLOAT}, {"MAXIMUMTRANSACTIONVALUE", Types.FLOAT}, {"OFFERID", Types.VARCHAR},
+            {"CUSTOMFIELD1", Types.VARCHAR}, {"CUSTOMFIELD2", Types.VARCHAR}, {"CUSTOMFIELD3", Types.VARCHAR}, {"CUSTOMFIELD4", Types.VARCHAR},
+            {"CUSTOMFIELD5", Types.VARCHAR}, {"CUSTOMNUMFIELD1", Types.DOUBLE}, {"CUSTOMNUMFIELD2", Types.DOUBLE}, {"CUSTOMNUMFIELD3", Types.DOUBLE},
+            {"CUSTOMNUMFIELD4", Types.DOUBLE}, {"CUSTOMNUMFIELD5", Types.DOUBLE}, {"CUSTOMDATE1", Types.TIMESTAMP}, {"CUSTOMDATE2", Types.TIMESTAMP},
+            {"CUSTOMDATE3", Types.TIMESTAMP}, {"CUSTOMDATE4", Types.TIMESTAMP}, {"CUSTOMDATE5", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CREDITTRANSFERLIMITINDEX", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CREDITTRANSFERPOLICYINDEX", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("BANKTYPEINDEX", Types.BIGINT);
@@ -106,7 +107,7 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
         TABLE_COLUMNS_MAP.put("CUSTOMDATE4", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("CUSTOMDATE5", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table creditTransferLimits (CREDITTRANSFERLIMITINDEX LONG not null primary key,CREDITTRANSFERPOLICYINDEX LONG,BANKTYPEINDEX LONG,LIMITTYPE INTEGER,MINIMUMTRANSACTIONVALUE DOUBLE,MAXIMUMTRANSACTIONVALUE DOUBLE,OFFERID VARCHAR(75) null,CUSTOMFIELD1 VARCHAR(75) null,CUSTOMFIELD2 VARCHAR(75) null,CUSTOMFIELD3 VARCHAR(75) null,CUSTOMFIELD4 VARCHAR(75) null,CUSTOMFIELD5 VARCHAR(75) null,CUSTOMNUMFIELD1 DOUBLE,CUSTOMNUMFIELD2 DOUBLE,CUSTOMNUMFIELD3 DOUBLE,CUSTOMNUMFIELD4 DOUBLE,CUSTOMNUMFIELD5 DOUBLE,CUSTOMDATE1 DATE null,CUSTOMDATE2 DATE null,CUSTOMDATE3 DATE null,CUSTOMDATE4 DATE null,CUSTOMDATE5 DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table creditTransferLimits (companyId LONG,CREDITTRANSFERLIMITINDEX LONG not null primary key,CREDITTRANSFERPOLICYINDEX LONG,BANKTYPEINDEX LONG,LIMITTYPE INTEGER,MINIMUMTRANSACTIONVALUE DOUBLE,MAXIMUMTRANSACTIONVALUE DOUBLE,OFFERID VARCHAR(75) null,CUSTOMFIELD1 VARCHAR(75) null,CUSTOMFIELD2 VARCHAR(75) null,CUSTOMFIELD3 VARCHAR(75) null,CUSTOMFIELD4 VARCHAR(75) null,CUSTOMFIELD5 VARCHAR(75) null,CUSTOMNUMFIELD1 DOUBLE,CUSTOMNUMFIELD2 DOUBLE,CUSTOMNUMFIELD3 DOUBLE,CUSTOMNUMFIELD4 DOUBLE,CUSTOMNUMFIELD5 DOUBLE,CUSTOMDATE1 DATE null,CUSTOMDATE2 DATE null,CUSTOMDATE3 DATE null,CUSTOMDATE4 DATE null,CUSTOMDATE5 DATE null)";
     public static final String TABLE_SQL_DROP = "drop table creditTransferLimits";
     public static final String ORDER_BY_JPQL = " ORDER BY creditTransferLimits.creditTransferLimitIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY creditTransferLimits.CREDITTRANSFERLIMITINDEX ASC";
@@ -122,17 +123,22 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CREDITTRANSFERPOLICYINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long LIMITTYPE_COLUMN_BITMASK = 4L;
+    public static final long CREDITTRANSFERPOLICYINDEX_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CREDITTRANSFERLIMITINDEX_COLUMN_BITMASK = 8L;
+    public static final long LIMITTYPE_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CREDITTRANSFERLIMITINDEX_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -168,6 +174,7 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
             return null;
         }
         CreditTransferLimits model = new CreditTransferLimitsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setCreditTransferLimitIndex(soapModel.getCreditTransferLimitIndex());
         model.setCreditTransferPolicyIndex(soapModel.getCreditTransferPolicyIndex());
         model.setBankTypeIndex(soapModel.getBankTypeIndex());
@@ -336,6 +343,8 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
     {
         Map<String, Function<CreditTransferLimits, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CreditTransferLimits, Object>>();
         Map<String, BiConsumer<CreditTransferLimits, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CreditTransferLimits, ?>>();
+        attributeGetterFunctions.put("companyId", CreditTransferLimits::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CreditTransferLimits, Long>) CreditTransferLimits::setCompanyId);
         attributeGetterFunctions.put("creditTransferLimitIndex", CreditTransferLimits::getCreditTransferLimitIndex);
         attributeSetterBiConsumers.put("creditTransferLimitIndex",
                 (BiConsumer<CreditTransferLimits, Long>) CreditTransferLimits::setCreditTransferLimitIndex);
@@ -384,6 +393,36 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
         attributeSetterBiConsumers.put("customDate5", (BiConsumer<CreditTransferLimits, Date>) CreditTransferLimits::setCustomDate5);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -904,7 +943,7 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CreditTransferLimits.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CreditTransferLimits.class.getName(), getPrimaryKey());
     }
 
 
@@ -932,6 +971,7 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
     public Object clone()
     {
         CreditTransferLimitsImpl creditTransferLimitsImpl = new CreditTransferLimitsImpl();
+        creditTransferLimitsImpl.setCompanyId(getCompanyId());
         creditTransferLimitsImpl.setCreditTransferLimitIndex(getCreditTransferLimitIndex());
         creditTransferLimitsImpl.setCreditTransferPolicyIndex(getCreditTransferPolicyIndex());
         creditTransferLimitsImpl.setBankTypeIndex(getBankTypeIndex());
@@ -1043,6 +1083,7 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
     public CacheModel<CreditTransferLimits> toCacheModel()
     {
         CreditTransferLimitsCacheModel creditTransferLimitsCacheModel = new CreditTransferLimitsCacheModel();
+        creditTransferLimitsCacheModel.companyId = getCompanyId();
         creditTransferLimitsCacheModel.creditTransferLimitIndex = getCreditTransferLimitIndex();
         Long creditTransferPolicyIndex = getCreditTransferPolicyIndex();
         if (creditTransferPolicyIndex != null)
@@ -1203,6 +1244,7 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
         private static final Function<InvocationHandler, CreditTransferLimits> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _creditTransferLimitIndex;
     private Long _creditTransferPolicyIndex;
     private Long _bankTypeIndex;
@@ -1256,6 +1298,7 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("CREDITTRANSFERLIMITINDEX", _creditTransferLimitIndex);
         _columnOriginalValues.put("CREDITTRANSFERPOLICYINDEX", _creditTransferPolicyIndex);
         _columnOriginalValues.put("BANKTYPEINDEX", _bankTypeIndex);
@@ -1320,28 +1363,29 @@ public class CreditTransferLimitsModelImpl extends BaseModelImpl<CreditTransferL
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("CREDITTRANSFERLIMITINDEX", 1L);
-        columnBitmasks.put("CREDITTRANSFERPOLICYINDEX", 2L);
-        columnBitmasks.put("BANKTYPEINDEX", 4L);
-        columnBitmasks.put("LIMITTYPE", 8L);
-        columnBitmasks.put("MINIMUMTRANSACTIONVALUE", 16L);
-        columnBitmasks.put("MAXIMUMTRANSACTIONVALUE", 32L);
-        columnBitmasks.put("OFFERID", 64L);
-        columnBitmasks.put("CUSTOMFIELD1", 128L);
-        columnBitmasks.put("CUSTOMFIELD2", 256L);
-        columnBitmasks.put("CUSTOMFIELD3", 512L);
-        columnBitmasks.put("CUSTOMFIELD4", 1024L);
-        columnBitmasks.put("CUSTOMFIELD5", 2048L);
-        columnBitmasks.put("CUSTOMNUMFIELD1", 4096L);
-        columnBitmasks.put("CUSTOMNUMFIELD2", 8192L);
-        columnBitmasks.put("CUSTOMNUMFIELD3", 16384L);
-        columnBitmasks.put("CUSTOMNUMFIELD4", 32768L);
-        columnBitmasks.put("CUSTOMNUMFIELD5", 65536L);
-        columnBitmasks.put("CUSTOMDATE1", 131072L);
-        columnBitmasks.put("CUSTOMDATE2", 262144L);
-        columnBitmasks.put("CUSTOMDATE3", 524288L);
-        columnBitmasks.put("CUSTOMDATE4", 1048576L);
-        columnBitmasks.put("CUSTOMDATE5", 2097152L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("CREDITTRANSFERLIMITINDEX", 2L);
+        columnBitmasks.put("CREDITTRANSFERPOLICYINDEX", 4L);
+        columnBitmasks.put("BANKTYPEINDEX", 8L);
+        columnBitmasks.put("LIMITTYPE", 16L);
+        columnBitmasks.put("MINIMUMTRANSACTIONVALUE", 32L);
+        columnBitmasks.put("MAXIMUMTRANSACTIONVALUE", 64L);
+        columnBitmasks.put("OFFERID", 128L);
+        columnBitmasks.put("CUSTOMFIELD1", 256L);
+        columnBitmasks.put("CUSTOMFIELD2", 512L);
+        columnBitmasks.put("CUSTOMFIELD3", 1024L);
+        columnBitmasks.put("CUSTOMFIELD4", 2048L);
+        columnBitmasks.put("CUSTOMFIELD5", 4096L);
+        columnBitmasks.put("CUSTOMNUMFIELD1", 8192L);
+        columnBitmasks.put("CUSTOMNUMFIELD2", 16384L);
+        columnBitmasks.put("CUSTOMNUMFIELD3", 32768L);
+        columnBitmasks.put("CUSTOMNUMFIELD4", 65536L);
+        columnBitmasks.put("CUSTOMNUMFIELD5", 131072L);
+        columnBitmasks.put("CUSTOMDATE1", 262144L);
+        columnBitmasks.put("CUSTOMDATE2", 524288L);
+        columnBitmasks.put("CUSTOMDATE3", 1048576L);
+        columnBitmasks.put("CUSTOMDATE4", 2097152L);
+        columnBitmasks.put("CUSTOMDATE5", 4194304L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

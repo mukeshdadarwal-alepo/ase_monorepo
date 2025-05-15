@@ -72,12 +72,13 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
      * instead.
      */
     public static final String TABLE_NAME = "ServiceAllowances";
-    public static final Object[][] TABLE_COLUMNS = {{"ServiceAllowanceIndex", Types.BIGINT}, {"serviceOptionIndex", Types.BIGINT},
-            {"bankTypeIndex", Types.BIGINT}, {"isUnlimited", Types.BOOLEAN}, {"creditValue", Types.BIGINT}, {"creditLimit", Types.BIGINT},
-            {"validity", Types.BIGINT}, {"rollOverRule", Types.VARCHAR}, {"rolloverpoliciesindex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ServiceAllowanceIndex", Types.BIGINT},
+            {"serviceOptionIndex", Types.BIGINT}, {"bankTypeIndex", Types.BIGINT}, {"isUnlimited", Types.BOOLEAN}, {"creditValue", Types.BIGINT},
+            {"creditLimit", Types.BIGINT}, {"validity", Types.BIGINT}, {"rollOverRule", Types.VARCHAR}, {"rolloverpoliciesindex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceAllowanceIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceOptionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("bankTypeIndex", Types.BIGINT);
@@ -88,7 +89,7 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
         TABLE_COLUMNS_MAP.put("rollOverRule", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("rolloverpoliciesindex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table ServiceAllowances (ServiceAllowanceIndex LONG not null primary key,serviceOptionIndex LONG,bankTypeIndex LONG,isUnlimited BOOLEAN,creditValue LONG,creditLimit LONG,validity LONG,rollOverRule VARCHAR(75) null,rolloverpoliciesindex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table ServiceAllowances (companyId LONG,ServiceAllowanceIndex LONG not null primary key,serviceOptionIndex LONG,bankTypeIndex LONG,isUnlimited BOOLEAN,creditValue LONG,creditLimit LONG,validity LONG,rollOverRule VARCHAR(75) null,rolloverpoliciesindex LONG)";
     public static final String TABLE_SQL_DROP = "drop table ServiceAllowances";
     public static final String ORDER_BY_JPQL = " ORDER BY serviceAllowance.ServiceAllowanceIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ServiceAllowances.ServiceAllowanceIndex ASC";
@@ -104,12 +105,17 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEALLOWANCEINDEX_COLUMN_BITMASK = 4L;
+    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SERVICEALLOWANCEINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -145,6 +151,7 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
             return null;
         }
         ServiceAllowance model = new ServiceAllowanceImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServiceAllowanceIndex(soapModel.getServiceAllowanceIndex());
         model.setServiceOptionIndex(soapModel.getServiceOptionIndex());
         model.setBankTypeIndex(soapModel.getBankTypeIndex());
@@ -300,6 +307,8 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
     {
         Map<String, Function<ServiceAllowance, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ServiceAllowance, Object>>();
         Map<String, BiConsumer<ServiceAllowance, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ServiceAllowance, ?>>();
+        attributeGetterFunctions.put("companyId", ServiceAllowance::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ServiceAllowance, Long>) ServiceAllowance::setCompanyId);
         attributeGetterFunctions.put("ServiceAllowanceIndex", ServiceAllowance::getServiceAllowanceIndex);
         attributeSetterBiConsumers.put("ServiceAllowanceIndex", (BiConsumer<ServiceAllowance, Long>) ServiceAllowance::setServiceAllowanceIndex);
         attributeGetterFunctions.put("serviceOptionIndex", ServiceAllowance::getServiceOptionIndex);
@@ -320,6 +329,36 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
         attributeSetterBiConsumers.put("rolloverpoliciesindex", (BiConsumer<ServiceAllowance, Long>) ServiceAllowance::setRolloverpoliciesindex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -555,7 +594,7 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ServiceAllowance.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ServiceAllowance.class.getName(), getPrimaryKey());
     }
 
 
@@ -583,6 +622,7 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
     public Object clone()
     {
         ServiceAllowanceImpl serviceAllowanceImpl = new ServiceAllowanceImpl();
+        serviceAllowanceImpl.setCompanyId(getCompanyId());
         serviceAllowanceImpl.setServiceAllowanceIndex(getServiceAllowanceIndex());
         serviceAllowanceImpl.setServiceOptionIndex(getServiceOptionIndex());
         serviceAllowanceImpl.setBankTypeIndex(getBankTypeIndex());
@@ -681,6 +721,7 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
     public CacheModel<ServiceAllowance> toCacheModel()
     {
         ServiceAllowanceCacheModel serviceAllowanceCacheModel = new ServiceAllowanceCacheModel();
+        serviceAllowanceCacheModel.companyId = getCompanyId();
         serviceAllowanceCacheModel.ServiceAllowanceIndex = getServiceAllowanceIndex();
         serviceAllowanceCacheModel.serviceOptionIndex = getServiceOptionIndex();
         serviceAllowanceCacheModel.bankTypeIndex = getBankTypeIndex();
@@ -751,6 +792,7 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
         private static final Function<InvocationHandler, ServiceAllowance> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ServiceAllowanceIndex;
     private long _serviceOptionIndex;
     private long _bankTypeIndex;
@@ -790,6 +832,7 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ServiceAllowanceIndex", _ServiceAllowanceIndex);
         _columnOriginalValues.put("serviceOptionIndex", _serviceOptionIndex);
         _columnOriginalValues.put("bankTypeIndex", _bankTypeIndex);
@@ -813,15 +856,16 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ServiceAllowanceIndex", 1L);
-        columnBitmasks.put("serviceOptionIndex", 2L);
-        columnBitmasks.put("bankTypeIndex", 4L);
-        columnBitmasks.put("isUnlimited", 8L);
-        columnBitmasks.put("creditValue", 16L);
-        columnBitmasks.put("creditLimit", 32L);
-        columnBitmasks.put("validity", 64L);
-        columnBitmasks.put("rollOverRule", 128L);
-        columnBitmasks.put("rolloverpoliciesindex", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ServiceAllowanceIndex", 2L);
+        columnBitmasks.put("serviceOptionIndex", 4L);
+        columnBitmasks.put("bankTypeIndex", 8L);
+        columnBitmasks.put("isUnlimited", 16L);
+        columnBitmasks.put("creditValue", 32L);
+        columnBitmasks.put("creditLimit", 64L);
+        columnBitmasks.put("validity", 128L);
+        columnBitmasks.put("rollOverRule", 256L);
+        columnBitmasks.put("rolloverpoliciesindex", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

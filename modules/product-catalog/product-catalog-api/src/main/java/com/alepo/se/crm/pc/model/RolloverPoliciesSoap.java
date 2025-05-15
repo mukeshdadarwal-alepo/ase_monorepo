@@ -32,6 +32,7 @@ public class RolloverPoliciesSoap implements Serializable
     public static RolloverPoliciesSoap toSoapModel(RolloverPolicies model)
     {
         RolloverPoliciesSoap soapModel = new RolloverPoliciesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRolloverPolicyIndex(model.getRolloverPolicyIndex());
         soapModel.setRolloverPolicyName(model.getRolloverPolicyName());
         soapModel.setDescription(model.getDescription());
@@ -102,6 +103,18 @@ public class RolloverPoliciesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRolloverPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -242,6 +255,7 @@ public class RolloverPoliciesSoap implements Serializable
         _carryForwardAcrossCycles = carryForwardAcrossCycles;
     }
 
+    private long _companyId;
     private long _rolloverPolicyIndex;
     private String _rolloverPolicyName;
     private String _description;

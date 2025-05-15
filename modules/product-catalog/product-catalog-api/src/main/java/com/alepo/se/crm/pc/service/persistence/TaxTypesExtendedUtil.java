@@ -138,70 +138,279 @@ public class TaxTypesExtendedUtil
 
 
     /**
-     * Returns the tax types extended where taxTypeIndex = &#63; or throws a
-     * <code>NoSuchTaxTypesExtendedException</code> if it could not be found.
+     * Returns the tax types extended where taxTypeIndex = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchTaxTypesExtendedException</code> if it could not be found.
      *
      * @param taxTypeIndex the tax type index
+     * @param companyId the company ID
      * @return the matching tax types extended
      * @throws NoSuchTaxTypesExtendedException if a matching tax types extended could not
      *             be found
      */
-    public static TaxTypesExtended findByTaxTypeIndex(long taxTypeIndex) throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesExtendedException
+    public static TaxTypesExtended findByTaxTypeIndex(long taxTypeIndex, long companyId)
+            throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesExtendedException
     {
-        return getPersistence().findByTaxTypeIndex(taxTypeIndex);
+        return getPersistence().findByTaxTypeIndex(taxTypeIndex, companyId);
     }
 
 
     /**
-     * Returns the tax types extended where taxTypeIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the tax types extended where taxTypeIndex = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param taxTypeIndex the tax type index
+     * @param companyId the company ID
      * @return the matching tax types extended, or <code>null</code> if a matching tax
      *         types extended could not be found
      */
-    public static TaxTypesExtended fetchByTaxTypeIndex(long taxTypeIndex)
+    public static TaxTypesExtended fetchByTaxTypeIndex(long taxTypeIndex, long companyId)
     {
-        return getPersistence().fetchByTaxTypeIndex(taxTypeIndex);
+        return getPersistence().fetchByTaxTypeIndex(taxTypeIndex, companyId);
     }
 
 
     /**
-     * Returns the tax types extended where taxTypeIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the tax types extended where taxTypeIndex = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param taxTypeIndex the tax type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching tax types extended, or <code>null</code> if a matching tax
      *         types extended could not be found
      */
-    public static TaxTypesExtended fetchByTaxTypeIndex(long taxTypeIndex, boolean useFinderCache)
+    public static TaxTypesExtended fetchByTaxTypeIndex(long taxTypeIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByTaxTypeIndex(taxTypeIndex, useFinderCache);
+        return getPersistence().fetchByTaxTypeIndex(taxTypeIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the tax types extended where taxTypeIndex = &#63; from the database.
+     * Removes the tax types extended where taxTypeIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param taxTypeIndex the tax type index
+     * @param companyId the company ID
      * @return the tax types extended that was removed
      */
-    public static TaxTypesExtended removeByTaxTypeIndex(long taxTypeIndex) throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesExtendedException
+    public static TaxTypesExtended removeByTaxTypeIndex(long taxTypeIndex, long companyId)
+            throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesExtendedException
     {
-        return getPersistence().removeByTaxTypeIndex(taxTypeIndex);
+        return getPersistence().removeByTaxTypeIndex(taxTypeIndex, companyId);
     }
 
 
     /**
-     * Returns the number of tax types extendeds where taxTypeIndex = &#63;.
+     * Returns the number of tax types extendeds where taxTypeIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param taxTypeIndex the tax type index
+     * @param companyId the company ID
      * @return the number of matching tax types extendeds
      */
-    public static int countByTaxTypeIndex(long taxTypeIndex)
+    public static int countByTaxTypeIndex(long taxTypeIndex, long companyId)
     {
-        return getPersistence().countByTaxTypeIndex(taxTypeIndex);
+        return getPersistence().countByTaxTypeIndex(taxTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the tax types extendeds where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tax types extendeds
+     */
+    public static List<TaxTypesExtended> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the tax types extendeds where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TaxTypesExtendedModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tax types extendeds
+     * @param end the upper bound of the range of tax types extendeds (not inclusive)
+     * @return the range of matching tax types extendeds
+     */
+    public static List<TaxTypesExtended> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tax types extendeds where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TaxTypesExtendedModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tax types extendeds
+     * @param end the upper bound of the range of tax types extendeds (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tax types extendeds
+     */
+    public static List<TaxTypesExtended> findByCompanyId(long companyId, int start, int end, OrderByComparator<TaxTypesExtended> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tax types extendeds where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TaxTypesExtendedModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tax types extendeds
+     * @param end the upper bound of the range of tax types extendeds (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tax types extendeds
+     */
+    public static List<TaxTypesExtended> findByCompanyId(long companyId, int start, int end, OrderByComparator<TaxTypesExtended> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first tax types extended in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tax types extended
+     * @throws NoSuchTaxTypesExtendedException if a matching tax types extended could not
+     *             be found
+     */
+    public static TaxTypesExtended findByCompanyId_First(long companyId, OrderByComparator<TaxTypesExtended> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesExtendedException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first tax types extended in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tax types extended, or <code>null</code> if a matching
+     *         tax types extended could not be found
+     */
+    public static TaxTypesExtended fetchByCompanyId_First(long companyId, OrderByComparator<TaxTypesExtended> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tax types extended in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tax types extended
+     * @throws NoSuchTaxTypesExtendedException if a matching tax types extended could not
+     *             be found
+     */
+    public static TaxTypesExtended findByCompanyId_Last(long companyId, OrderByComparator<TaxTypesExtended> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesExtendedException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tax types extended in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tax types extended, or <code>null</code> if a matching
+     *         tax types extended could not be found
+     */
+    public static TaxTypesExtended fetchByCompanyId_Last(long companyId, OrderByComparator<TaxTypesExtended> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the tax types extendeds before and after the current tax types extended in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param taxTypeExtendedIndex the primary key of the current tax types extended
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tax types extended
+     * @throws NoSuchTaxTypesExtendedException if a tax types extended with the primary
+     *             key could not be found
+     */
+    public static TaxTypesExtended[] findByCompanyId_PrevAndNext(long taxTypeExtendedIndex, long companyId,
+            OrderByComparator<TaxTypesExtended> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesExtendedException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(taxTypeExtendedIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the tax types extendeds where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of tax types extendeds where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tax types extendeds
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

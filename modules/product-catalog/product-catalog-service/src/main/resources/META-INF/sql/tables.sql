@@ -1,10 +1,12 @@
 create table AffiliatePlans (
+	companyId LONG,
 	affiliatePlanIndex LONG not null primary key,
 	affiliateIndex LONG,
 	planIndex LONG
 );
 
 create table ChargePolicy (
+	companyId LONG,
 	chargePolicyIndex LONG not null primary key,
 	chargeType INTEGER,
 	chargePolicyName VARCHAR(75) null,
@@ -31,12 +33,14 @@ create table ChargePolicy (
 );
 
 create table LocationPlanMappings (
+	companyId LONG,
 	locationPlanMappingIndex LONG not null primary key,
 	locationIndex LONG,
 	planIndex LONG
 );
 
 create table ParameterMapping (
+	companyId LONG,
 	parameterMappingIndex LONG not null primary key,
 	provisioningTargetIndex LONG,
 	serviceParameterIndex LONG,
@@ -44,6 +48,7 @@ create table ParameterMapping (
 );
 
 create table ServiceAllowances (
+	companyId LONG,
 	ServiceAllowanceIndex LONG not null primary key,
 	serviceOptionIndex LONG,
 	bankTypeIndex LONG,
@@ -56,6 +61,7 @@ create table ServiceAllowances (
 );
 
 create table ServiceParameters (
+	companyId LONG,
 	serviceParameterIndex LONG not null primary key,
 	serviceIndex INTEGER,
 	serviceOptionIndex INTEGER,
@@ -80,6 +86,7 @@ create table ServiceParameters (
 );
 
 create table accountsswitchfees (
+	companyId LONG,
 	AccountsSwitchFeesIndex LONG not null primary key,
 	OrigAccountIndex INTEGER,
 	DestAccountIndex INTEGER,
@@ -107,6 +114,7 @@ create table accountsswitchfees (
 );
 
 create table billingPolicies (
+	companyId LONG,
 	billingPolicyIndex LONG not null primary key,
 	billingPolicyName VARCHAR(75) null,
 	description VARCHAR(75) null,
@@ -155,6 +163,7 @@ create table billingPolicies (
 );
 
 create table contract (
+	companyId LONG,
 	ContractIndex LONG not null primary key,
 	Name VARCHAR(75) null,
 	Description VARCHAR(75) null,
@@ -184,6 +193,7 @@ create table contract (
 );
 
 create table creditTransferLimits (
+	companyId LONG,
 	CREDITTRANSFERLIMITINDEX LONG not null primary key,
 	CREDITTRANSFERPOLICYINDEX LONG,
 	BANKTYPEINDEX LONG,
@@ -209,6 +219,7 @@ create table creditTransferLimits (
 );
 
 create table creditTransferPolicy (
+	companyId LONG,
 	CreditTransferPolicyIndex LONG not null primary key,
 	PolicyName VARCHAR(75) null,
 	AllowedPlanIndex VARCHAR(75) null,
@@ -225,6 +236,7 @@ create table creditTransferPolicy (
 );
 
 create table discountpolicies (
+	companyId LONG,
 	DiscountPolicyIndex LONG not null primary key,
 	DiscountPolicyName VARCHAR(75) null,
 	Active BOOLEAN,
@@ -248,6 +260,7 @@ create table discountpolicies (
 );
 
 create table feesType (
+	companyId LONG,
 	FeeTypeIndex LONG not null primary key,
 	Name VARCHAR(75) null,
 	Description VARCHAR(75) null,
@@ -256,6 +269,7 @@ create table feesType (
 );
 
 create table freezeAccountPolicy (
+	companyId LONG,
 	FreezeAccountPolicyIndex LONG not null primary key,
 	FreezeAccountPolicyName VARCHAR(75) null,
 	Description VARCHAR(75) null,
@@ -270,6 +284,7 @@ create table freezeAccountPolicy (
 );
 
 create table internetusageactivity (
+	companyId LONG,
 	ActivityID LONG not null primary key,
 	ActivityGroup VARCHAR(75) null,
 	ActivityName VARCHAR(75) null,
@@ -282,6 +297,7 @@ create table internetusageactivity (
 );
 
 create table locationMapping (
+	companyId LONG,
 	LocationMappingIndex LONG not null primary key,
 	PortalId VARCHAR(75) null,
 	StartIP INTEGER,
@@ -299,6 +315,7 @@ create table locationMapping (
 );
 
 create table packageadvisor (
+	companyId LONG,
 	PackageAdvisorID LONG not null primary key,
 	PlanID INTEGER,
 	MinUsageIndicator DOUBLE,
@@ -311,6 +328,7 @@ create table packageadvisor (
 );
 
 create table packageadvisoractivitylog (
+	companyId LONG,
 	PackageAdvisorActivityLogID LONG not null primary key,
 	PackageAdvisorLogIndex LONG,
 	ActivityName VARCHAR(75) null,
@@ -319,6 +337,7 @@ create table packageadvisoractivitylog (
 );
 
 create table packageadvisorlog (
+	companyId LONG,
 	PackageAdvisorLogIndex LONG not null primary key,
 	sessionID VARCHAR(75) null,
 	UserID INTEGER,
@@ -330,6 +349,7 @@ create table packageadvisorlog (
 );
 
 create table paymentPromotionPolicy (
+	companyId LONG,
 	PromotionIndex LONG not null primary key,
 	PaymentMethod LONG,
 	Description VARCHAR(75) null,
@@ -340,6 +360,7 @@ create table paymentPromotionPolicy (
 );
 
 create table paymentPromotionPolicyDetail (
+	companyId LONG,
 	PromotionDetailIndex LONG not null primary key,
 	PromotionIndex LONG,
 	MinAmount DOUBLE,
@@ -350,12 +371,14 @@ create table paymentPromotionPolicyDetail (
 );
 
 create table planContractMapping (
+	companyId LONG,
 	PlanContractMappingIndex LONG not null primary key,
 	PlanIndex LONG,
 	ContractIndex LONG
 );
 
 create table plans (
+	companyId LONG,
 	planIndex LONG not null primary key,
 	planName VARCHAR(75) null,
 	description VARCHAR(75) null,
@@ -373,6 +396,7 @@ create table plans (
 );
 
 create table planserviceoptions (
+	companyId LONG,
 	planserviceoptionindex LONG not null primary key,
 	serviceindex LONG,
 	serviceoptionindex LONG,
@@ -380,6 +404,7 @@ create table planserviceoptions (
 );
 
 create table productLocation (
+	companyId LONG,
 	productlocationindex LONG not null primary key,
 	PlanIndex LONG,
 	locationIndex INTEGER,
@@ -388,6 +413,7 @@ create table productLocation (
 );
 
 create table promotionalOffer (
+	companyId LONG,
 	PromotionalOfferIndex LONG not null primary key,
 	PromotionalOfferName VARCHAR(75) null,
 	OfferDescription VARCHAR(75) null,
@@ -401,6 +427,7 @@ create table promotionalOffer (
 );
 
 create table promotionalpolicy (
+	companyId LONG,
 	PromotionalPolicyIndex LONG not null primary key,
 	Name VARCHAR(75) null,
 	PromotionalRule VARCHAR(75) null,
@@ -411,6 +438,7 @@ create table promotionalpolicy (
 );
 
 create table rewardPointPolicies (
+	companyId LONG,
 	RewardPointPolicyIndex LONG not null primary key,
 	PlanIndex LONG,
 	RewardPoints INTEGER,
@@ -418,6 +446,7 @@ create table rewardPointPolicies (
 );
 
 create table rolloverpolicies (
+	companyId LONG,
 	rolloverpolicyindex LONG not null primary key,
 	rolloverpolicyname VARCHAR(75) null,
 	description VARCHAR(75) null,
@@ -432,6 +461,7 @@ create table rolloverpolicies (
 );
 
 create table serviceOptionContractFees (
+	companyId LONG,
 	ServiceOptionContractFeeIndex LONG not null primary key,
 	ServiceOptionIndex LONG,
 	ContractIndex LONG,
@@ -440,6 +470,7 @@ create table serviceOptionContractFees (
 );
 
 create table serviceOptionsFees (
+	companyId LONG,
 	ServiceOptionFeeIndex LONG not null primary key,
 	ServiceOptionIndex LONG,
 	FeeTypeIndex LONG,
@@ -451,6 +482,7 @@ create table serviceOptionsFees (
 );
 
 create table serviceoptions (
+	companyId LONG,
 	ServiceOptionIndex LONG not null primary key,
 	ServiceIndex INTEGER,
 	Active BOOLEAN,
@@ -490,6 +522,7 @@ create table serviceoptions (
 );
 
 create table services (
+	companyId LONG,
 	ServiceIndex LONG not null primary key,
 	ServiceName VARCHAR(75) null,
 	Description VARCHAR(75) null,
@@ -502,6 +535,7 @@ create table services (
 );
 
 create table tagsandtokens (
+	companyId LONG,
 	entity VARCHAR(75) not null,
 	entityindex LONG not null,
 	type INTEGER,
@@ -510,6 +544,7 @@ create table tagsandtokens (
 );
 
 create table taxtypes (
+	companyId LONG,
 	TaxTypeIndex LONG not null primary key,
 	Name VARCHAR(75) null,
 	State VARCHAR(75) null,
@@ -525,10 +560,12 @@ create table taxtypes (
 	Tax1GLCode INTEGER,
 	Tax2GLCode INTEGER,
 	Tax3GLCode INTEGER,
-	inclusive BOOLEAN
+	inclusive BOOLEAN,
+	UseExternalTaxService BOOLEAN
 );
 
 create table taxtypesextended (
+	companyId LONG,
 	TAXTYPEEXTENDEDINDEX LONG not null primary key,
 	TAXTYPEINDEX LONG,
 	TAX4DESC VARCHAR(75) null,
@@ -562,6 +599,7 @@ create table taxtypesextended (
 );
 
 create table usageactivityrange (
+	companyId LONG,
 	ActivityRangeID LONG not null primary key,
 	ActivityID INTEGER,
 	ActivityRangePeriod VARCHAR(75) null,

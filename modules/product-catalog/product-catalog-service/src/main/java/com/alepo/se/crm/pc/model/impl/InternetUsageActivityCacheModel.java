@@ -62,8 +62,10 @@ public class InternetUsageActivityCacheModel implements CacheModel<InternetUsage
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
-        sb.append("{activityID=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", activityID=");
         sb.append(activityID);
         sb.append(", activityGroupID=");
         sb.append(activityGroupID);
@@ -90,6 +92,7 @@ public class InternetUsageActivityCacheModel implements CacheModel<InternetUsage
     public InternetUsageActivity toEntityModel()
     {
         InternetUsageActivityImpl internetUsageActivityImpl = new InternetUsageActivityImpl();
+        internetUsageActivityImpl.setCompanyId(companyId);
         internetUsageActivityImpl.setActivityID(activityID);
         if (activityGroupID == null)
         {
@@ -142,6 +145,7 @@ public class InternetUsageActivityCacheModel implements CacheModel<InternetUsage
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         activityID = objectInput.readLong();
         activityGroupID = objectInput.readUTF();
         activityName = objectInput.readUTF();
@@ -157,6 +161,7 @@ public class InternetUsageActivityCacheModel implements CacheModel<InternetUsage
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(activityID);
         if (activityGroupID == null)
         {
@@ -203,6 +208,7 @@ public class InternetUsageActivityCacheModel implements CacheModel<InternetUsage
         objectOutput.writeBoolean(isActive);
     }
 
+    public long companyId;
     public long activityID;
     public String activityGroupID;
     public String activityName;

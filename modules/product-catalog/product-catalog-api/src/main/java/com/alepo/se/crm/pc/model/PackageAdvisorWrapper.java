@@ -40,6 +40,7 @@ public class PackageAdvisorWrapper extends BaseModelWrapper<PackageAdvisor> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("packageAdvisorID", getPackageAdvisorID());
         attributes.put("planID", getPlanID());
         attributes.put("minUsageIndicator", getMinUsageIndicator());
@@ -56,6 +57,11 @@ public class PackageAdvisorWrapper extends BaseModelWrapper<PackageAdvisor> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long packageAdvisorID = (Long) attributes.get("packageAdvisorID");
         if (packageAdvisorID != null)
         {
@@ -113,6 +119,18 @@ public class PackageAdvisorWrapper extends BaseModelWrapper<PackageAdvisor> impl
     public String getBandwidthUnit()
     {
         return model.getBandwidthUnit();
+    }
+
+
+    /**
+     * Returns the company ID of this package advisor.
+     *
+     * @return the company ID of this package advisor
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -240,6 +258,18 @@ public class PackageAdvisorWrapper extends BaseModelWrapper<PackageAdvisor> impl
     public void setBandwidthUnit(String bandwidthUnit)
     {
         model.setBandwidthUnit(bandwidthUnit);
+    }
+
+
+    /**
+     * Sets the company ID of this package advisor.
+     *
+     * @param companyId the company ID of this package advisor
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

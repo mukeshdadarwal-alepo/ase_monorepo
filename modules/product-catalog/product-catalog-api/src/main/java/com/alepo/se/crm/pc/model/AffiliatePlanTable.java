@@ -28,6 +28,7 @@ public class AffiliatePlanTable extends BaseTable<AffiliatePlanTable>
 {
 
     public static final AffiliatePlanTable INSTANCE = new AffiliatePlanTable();
+    public final Column<AffiliatePlanTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AffiliatePlanTable, Long> affiliatePlanIndex = createColumn("affiliatePlanIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<AffiliatePlanTable, Long> affiliateIndex = createColumn("affiliateIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

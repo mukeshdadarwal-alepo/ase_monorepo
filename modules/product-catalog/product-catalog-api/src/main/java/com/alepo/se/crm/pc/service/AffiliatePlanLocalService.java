@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.AffiliatePlan;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface AffiliatePlanLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -89,6 +90,15 @@ public interface AffiliatePlanLocalService extends BaseLocalService, PersistedMo
     public AffiliatePlan createAffiliatePlan(long affiliatePlanIndex);
 
 
+    /**
+     * Creates a new mapping between an affiliate and a plan using the provided indices.
+     * This method is exposed publicly to allow the creation of new associations.
+     *
+     * @param planIndex The index of the plan to which the affiliate will be mapped.
+     * @param affiliateIndex The index of the affiliate to be mapped to the plan.
+     * @throws SystemException if there is an error during the mapping
+     *             creation. @AIGeneratedComment.
+     */
     public void createAffiliatePlanMaping(long planIndex, String affiliateIndex) throws SystemException;
 
 
@@ -272,6 +282,14 @@ public interface AffiliatePlanLocalService extends BaseLocalService, PersistedMo
     public List<AffiliatePlan> getAffiliatePlans(int start, int end);
 
 
+    /**
+     * Retrieves a list of AffiliatePlan objects associated with the specified plan index.
+     *
+     * @param planIndex The index of the plan for which to retrieve the affiliate plans.
+     * @return A list of AffiliatePlan objects associated with the given plan index.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<AffiliatePlan> getAffiliatePlans(long planIndex) throws SystemException;
 
@@ -285,6 +303,14 @@ public interface AffiliatePlanLocalService extends BaseLocalService, PersistedMo
     public int getAffiliatePlansCount();
 
 
+    /**
+     * Retrieves a list of affiliate IDs associated with the given plan index.
+     *
+     * @param planIndex The index of the plan for which to retrieve associated affiliates.
+     * @return A list of affiliate IDs associated with the plan index.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<Long> getAffiliates(long planIndex) throws SystemException;
 
@@ -309,6 +335,15 @@ public interface AffiliatePlanLocalService extends BaseLocalService, PersistedMo
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Removes the mapping between an affiliate and a plan using the plan's index. This
+     * method deletes the association from the persistent store.
+     *
+     * @param planIndex The index of the plan for which the affiliate plan mapping should
+     *            be removed.
+     * @throws SystemException if there is an error performing the removal
+     *             operation. @AIGeneratedComment.
+     */
     public void removeAffiliatePlanMapping(long planIndex) throws SystemException;
 
 

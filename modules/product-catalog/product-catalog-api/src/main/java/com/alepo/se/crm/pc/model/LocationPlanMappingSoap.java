@@ -32,6 +32,7 @@ public class LocationPlanMappingSoap implements Serializable
     public static LocationPlanMappingSoap toSoapModel(LocationPlanMapping model)
     {
         LocationPlanMappingSoap soapModel = new LocationPlanMappingSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setLocationPlanMappingIndex(model.getLocationPlanMappingIndex());
         soapModel.setLocationIndex(model.getLocationIndex());
         soapModel.setPlanIndex(model.getPlanIndex());
@@ -97,6 +98,18 @@ public class LocationPlanMappingSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getLocationPlanMappingIndex()
     {
         return _locationPlanMappingIndex;
@@ -132,6 +145,7 @@ public class LocationPlanMappingSoap implements Serializable
         _planIndex = planIndex;
     }
 
+    private long _companyId;
     private long _locationPlanMappingIndex;
     private long _locationIndex;
     private long _planIndex;

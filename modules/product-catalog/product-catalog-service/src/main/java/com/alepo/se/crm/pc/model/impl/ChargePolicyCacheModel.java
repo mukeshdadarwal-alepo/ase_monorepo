@@ -64,8 +64,10 @@ public class ChargePolicyCacheModel implements CacheModel<ChargePolicy>, Externa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(47);
-        sb.append("{chargePolicyIndex=");
+        StringBundler sb = new StringBundler(49);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", chargePolicyIndex=");
         sb.append(chargePolicyIndex);
         sb.append(", chargeType=");
         sb.append(chargeType);
@@ -120,6 +122,7 @@ public class ChargePolicyCacheModel implements CacheModel<ChargePolicy>, Externa
     public ChargePolicy toEntityModel()
     {
         ChargePolicyImpl chargePolicyImpl = new ChargePolicyImpl();
+        chargePolicyImpl.setCompanyId(companyId);
         chargePolicyImpl.setChargePolicyIndex(chargePolicyIndex);
         chargePolicyImpl.setChargeType(chargeType);
         if (chargePolicyName == null)
@@ -235,6 +238,7 @@ public class ChargePolicyCacheModel implements CacheModel<ChargePolicy>, Externa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         chargePolicyIndex = objectInput.readLong();
         chargeType = objectInput.readInt();
         chargePolicyName = objectInput.readUTF();
@@ -264,6 +268,7 @@ public class ChargePolicyCacheModel implements CacheModel<ChargePolicy>, Externa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(chargePolicyIndex);
         objectOutput.writeInt(chargeType);
         if (chargePolicyName == null)
@@ -338,6 +343,7 @@ public class ChargePolicyCacheModel implements CacheModel<ChargePolicy>, Externa
         objectOutput.writeLong(customDate5);
     }
 
+    public long companyId;
     public long chargePolicyIndex;
     public int chargeType;
     public String chargePolicyName;

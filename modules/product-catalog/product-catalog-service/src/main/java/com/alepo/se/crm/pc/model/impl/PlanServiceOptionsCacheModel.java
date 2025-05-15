@@ -62,8 +62,10 @@ public class PlanServiceOptionsCacheModel implements CacheModel<PlanServiceOptio
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{planServiceOptionIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", planServiceOptionIndex=");
         sb.append(planServiceOptionIndex);
         sb.append(", serviceIndex=");
         sb.append(serviceIndex);
@@ -80,6 +82,7 @@ public class PlanServiceOptionsCacheModel implements CacheModel<PlanServiceOptio
     public PlanServiceOptions toEntityModel()
     {
         PlanServiceOptionsImpl planServiceOptionsImpl = new PlanServiceOptionsImpl();
+        planServiceOptionsImpl.setCompanyId(companyId);
         planServiceOptionsImpl.setPlanServiceOptionIndex(planServiceOptionIndex);
         planServiceOptionsImpl.setServiceIndex(serviceIndex);
         planServiceOptionsImpl.setServiceOptionIndex(serviceOptionIndex);
@@ -92,6 +95,7 @@ public class PlanServiceOptionsCacheModel implements CacheModel<PlanServiceOptio
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         planServiceOptionIndex = objectInput.readLong();
         serviceIndex = objectInput.readLong();
         serviceOptionIndex = objectInput.readLong();
@@ -102,12 +106,14 @@ public class PlanServiceOptionsCacheModel implements CacheModel<PlanServiceOptio
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(planServiceOptionIndex);
         objectOutput.writeLong(serviceIndex);
         objectOutput.writeLong(serviceOptionIndex);
         objectOutput.writeLong(planIndex);
     }
 
+    public long companyId;
     public long planServiceOptionIndex;
     public long serviceIndex;
     public long serviceOptionIndex;

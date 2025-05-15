@@ -138,19 +138,22 @@ public class RewardPointPoliciesUtil
 
 
     /**
-     * Returns all the reward point policieses where planIndex = &#63;.
+     * Returns all the reward point policieses where planIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the matching reward point policieses
      */
-    public static List<RewardPointPolicies> findByPlanIndex(long planIndex)
+    public static List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId)
     {
-        return getPersistence().findByPlanIndex(planIndex);
+        return getPersistence().findByPlanIndex(planIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the reward point policieses where planIndex = &#63;.
+     * Returns a range of all the reward point policieses where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class RewardPointPoliciesUtil
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of reward point policieses
      * @param end the upper bound of the range of reward point policieses (not inclusive)
      * @return the range of matching reward point policieses
      */
-    public static List<RewardPointPolicies> findByPlanIndex(long planIndex, int start, int end)
+    public static List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByPlanIndex(planIndex, start, end);
+        return getPersistence().findByPlanIndex(planIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the reward point policieses where planIndex =
-     * &#63;.
+     * Returns an ordered range of all the reward point policieses where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class RewardPointPoliciesUtil
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of reward point policieses
      * @param end the upper bound of the range of reward point policieses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching reward point policieses
      */
-    public static List<RewardPointPolicies> findByPlanIndex(long planIndex, int start, int end,
+    public static List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId, int start, int end,
             OrderByComparator<RewardPointPolicies> orderByComparator)
     {
-        return getPersistence().findByPlanIndex(planIndex, start, end, orderByComparator);
+        return getPersistence().findByPlanIndex(planIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the reward point policieses where planIndex =
-     * &#63;.
+     * Returns an ordered range of all the reward point policieses where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class RewardPointPoliciesUtil
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of reward point policieses
      * @param end the upper bound of the range of reward point policieses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,116 +232,331 @@ public class RewardPointPoliciesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching reward point policieses
      */
-    public static List<RewardPointPolicies> findByPlanIndex(long planIndex, int start, int end,
+    public static List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId, int start, int end,
             OrderByComparator<RewardPointPolicies> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByPlanIndex(planIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByPlanIndex(planIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the first reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching reward point policies
      * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
      *             could not be found
      */
-    public static RewardPointPolicies findByPlanIndex_First(long planIndex, OrderByComparator<RewardPointPolicies> orderByComparator)
+    public static RewardPointPolicies findByPlanIndex_First(long planIndex, long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchRewardPointPoliciesException
     {
-        return getPersistence().findByPlanIndex_First(planIndex, orderByComparator);
+        return getPersistence().findByPlanIndex_First(planIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the first reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching reward point policies, or <code>null</code> if a
      *         matching reward point policies could not be found
      */
-    public static RewardPointPolicies fetchByPlanIndex_First(long planIndex, OrderByComparator<RewardPointPolicies> orderByComparator)
+    public static RewardPointPolicies fetchByPlanIndex_First(long planIndex, long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
     {
-        return getPersistence().fetchByPlanIndex_First(planIndex, orderByComparator);
+        return getPersistence().fetchByPlanIndex_First(planIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the last reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching reward point policies
      * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
      *             could not be found
      */
-    public static RewardPointPolicies findByPlanIndex_Last(long planIndex, OrderByComparator<RewardPointPolicies> orderByComparator)
+    public static RewardPointPolicies findByPlanIndex_Last(long planIndex, long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchRewardPointPoliciesException
     {
-        return getPersistence().findByPlanIndex_Last(planIndex, orderByComparator);
+        return getPersistence().findByPlanIndex_Last(planIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the last reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching reward point policies, or <code>null</code> if a matching
      *         reward point policies could not be found
      */
-    public static RewardPointPolicies fetchByPlanIndex_Last(long planIndex, OrderByComparator<RewardPointPolicies> orderByComparator)
+    public static RewardPointPolicies fetchByPlanIndex_Last(long planIndex, long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
     {
-        return getPersistence().fetchByPlanIndex_Last(planIndex, orderByComparator);
+        return getPersistence().fetchByPlanIndex_Last(planIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the reward point policieses before and after the current reward point
-     * policies in the ordered set where planIndex = &#63;.
+     * policies in the ordered set where planIndex = &#63; and companyId = &#63;.
      *
      * @param rewardPointPolicyIndex the primary key of the current reward point policies
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next reward point policies
      * @throws NoSuchRewardPointPoliciesException if a reward point policies with the
      *             primary key could not be found
      */
-    public static RewardPointPolicies[] findByPlanIndex_PrevAndNext(long rewardPointPolicyIndex, long planIndex,
+    public static RewardPointPolicies[] findByPlanIndex_PrevAndNext(long rewardPointPolicyIndex, long planIndex, long companyId,
             OrderByComparator<RewardPointPolicies> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchRewardPointPoliciesException
     {
-        return getPersistence().findByPlanIndex_PrevAndNext(rewardPointPolicyIndex, planIndex, orderByComparator);
+        return getPersistence().findByPlanIndex_PrevAndNext(rewardPointPolicyIndex, planIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the reward point policieses where planIndex = &#63; from the database.
+     * Removes all the reward point policieses where planIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      */
-    public static void removeByPlanIndex(long planIndex)
+    public static void removeByPlanIndex(long planIndex, long companyId)
     {
-        getPersistence().removeByPlanIndex(planIndex);
+        getPersistence().removeByPlanIndex(planIndex, companyId);
     }
 
 
     /**
-     * Returns the number of reward point policieses where planIndex = &#63;.
+     * Returns the number of reward point policieses where planIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the number of matching reward point policieses
      */
-    public static int countByPlanIndex(long planIndex)
+    public static int countByPlanIndex(long planIndex, long companyId)
     {
-        return getPersistence().countByPlanIndex(planIndex);
+        return getPersistence().countByPlanIndex(planIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the reward point policieses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching reward point policieses
+     */
+    public static List<RewardPointPolicies> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the reward point policieses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RewardPointPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reward point policieses
+     * @param end the upper bound of the range of reward point policieses (not inclusive)
+     * @return the range of matching reward point policieses
+     */
+    public static List<RewardPointPolicies> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the reward point policieses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RewardPointPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reward point policieses
+     * @param end the upper bound of the range of reward point policieses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching reward point policieses
+     */
+    public static List<RewardPointPolicies> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<RewardPointPolicies> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the reward point policieses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RewardPointPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reward point policieses
+     * @param end the upper bound of the range of reward point policieses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching reward point policieses
+     */
+    public static List<RewardPointPolicies> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<RewardPointPolicies> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching reward point policies
+     * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
+     *             could not be found
+     */
+    public static RewardPointPolicies findByCompanyId_First(long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchRewardPointPoliciesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching reward point policies, or <code>null</code> if a
+     *         matching reward point policies could not be found
+     */
+    public static RewardPointPolicies fetchByCompanyId_First(long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching reward point policies
+     * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
+     *             could not be found
+     */
+    public static RewardPointPolicies findByCompanyId_Last(long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchRewardPointPoliciesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching reward point policies, or <code>null</code> if a matching
+     *         reward point policies could not be found
+     */
+    public static RewardPointPolicies fetchByCompanyId_Last(long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the reward point policieses before and after the current reward point
+     * policies in the ordered set where companyId = &#63;.
+     *
+     * @param rewardPointPolicyIndex the primary key of the current reward point policies
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next reward point policies
+     * @throws NoSuchRewardPointPoliciesException if a reward point policies with the
+     *             primary key could not be found
+     */
+    public static RewardPointPolicies[] findByCompanyId_PrevAndNext(long rewardPointPolicyIndex, long companyId,
+            OrderByComparator<RewardPointPolicies> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchRewardPointPoliciesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(rewardPointPolicyIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the reward point policieses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of reward point policieses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching reward point policieses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

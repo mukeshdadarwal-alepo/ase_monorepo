@@ -42,68 +42,75 @@ public interface PlanPersistence extends BasePersistence<Plan>
      * ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the plan where planName = &#63; or throws a
+     * Returns the plan where planName = &#63; and companyId = &#63; or throws a
      * <code>NoSuchPlanException</code> if it could not be found.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the matching plan
      * @throws NoSuchPlanException if a matching plan could not be found
      */
-    public Plan findByplanName(String planName) throws NoSuchPlanException;
+    public Plan findByplanName(String planName, long companyId) throws NoSuchPlanException;
 
 
     /**
-     * Returns the plan where planName = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the plan where planName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the matching plan, or <code>null</code> if a matching plan could not be
      *         found
      */
-    public Plan fetchByplanName(String planName);
+    public Plan fetchByplanName(String planName, long companyId);
 
 
     /**
-     * Returns the plan where planName = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the plan where planName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching plan, or <code>null</code> if a matching plan could not be
      *         found
      */
-    public Plan fetchByplanName(String planName, boolean useFinderCache);
+    public Plan fetchByplanName(String planName, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the plan where planName = &#63; from the database.
+     * Removes the plan where planName = &#63; and companyId = &#63; from the database.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the plan that was removed
      */
-    public Plan removeByplanName(String planName) throws NoSuchPlanException;
+    public Plan removeByplanName(String planName, long companyId) throws NoSuchPlanException;
 
 
     /**
-     * Returns the number of plans where planName = &#63;.
+     * Returns the number of plans where planName = &#63; and companyId = &#63;.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the number of matching plans
      */
-    public int countByplanName(String planName);
+    public int countByplanName(String planName, long companyId);
 
 
     /**
-     * Returns all the plans where billingPolicyIndex = &#63;.
+     * Returns all the plans where billingPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @return the matching plans
      */
-    public java.util.List<Plan> findByBillingIndex(long billingPolicyIndex);
+    public java.util.List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId);
 
 
     /**
-     * Returns a range of all the plans where billingPolicyIndex = &#63;.
+     * Returns a range of all the plans where billingPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -117,15 +124,17 @@ public interface PlanPersistence extends BasePersistence<Plan>
      * </p>
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plans
      * @param end the upper bound of the range of plans (not inclusive)
      * @return the range of matching plans
      */
-    public java.util.List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end);
+    public java.util.List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
+     * Returns an ordered range of all the plans where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -139,18 +148,20 @@ public interface PlanPersistence extends BasePersistence<Plan>
      * </p>
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plans
      * @param end the upper bound of the range of plans (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching plans
      */
-    public java.util.List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end,
+    public java.util.List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
+     * Returns an ordered range of all the plans where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,6 +175,7 @@ public interface PlanPersistence extends BasePersistence<Plan>
      * </p>
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plans
      * @param end the upper bound of the range of plans (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -171,90 +183,268 @@ public interface PlanPersistence extends BasePersistence<Plan>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching plans
      */
-    public java.util.List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end,
+    public java.util.List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the first plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan
      * @throws NoSuchPlanException if a matching plan could not be found
      */
-    public Plan findByBillingIndex_First(long billingPolicyIndex, com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator)
-            throws NoSuchPlanException;
+    public Plan findByBillingIndex_First(long billingPolicyIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException;
 
 
     /**
-     * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the first plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan, or <code>null</code> if a matching plan could not
      *         be found
      */
-    public Plan fetchByBillingIndex_First(long billingPolicyIndex, com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator);
+    public Plan fetchByBillingIndex_First(long billingPolicyIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator);
 
 
     /**
-     * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the last plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan
      * @throws NoSuchPlanException if a matching plan could not be found
      */
-    public Plan findByBillingIndex_Last(long billingPolicyIndex, com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator)
-            throws NoSuchPlanException;
+    public Plan findByBillingIndex_Last(long billingPolicyIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException;
 
 
     /**
-     * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the last plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan, or <code>null</code> if a matching plan could not
      *         be found
      */
-    public Plan fetchByBillingIndex_Last(long billingPolicyIndex, com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator);
+    public Plan fetchByBillingIndex_Last(long billingPolicyIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator);
 
 
     /**
      * Returns the plans before and after the current plan in the ordered set where
-     * billingPolicyIndex = &#63;.
+     * billingPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param planIndex the primary key of the current plan
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next plan
      * @throws NoSuchPlanException if a plan with the primary key could not be found
      */
-    public Plan[] findByBillingIndex_PrevAndNext(long planIndex, long billingPolicyIndex,
+    public Plan[] findByBillingIndex_PrevAndNext(long planIndex, long billingPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException;
 
 
     /**
-     * Removes all the plans where billingPolicyIndex = &#63; from the database.
+     * Removes all the plans where billingPolicyIndex = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      */
-    public void removeByBillingIndex(long billingPolicyIndex);
+    public void removeByBillingIndex(long billingPolicyIndex, long companyId);
 
 
     /**
-     * Returns the number of plans where billingPolicyIndex = &#63;.
+     * Returns the number of plans where billingPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @return the number of matching plans
      */
-    public int countByBillingIndex(long billingPolicyIndex);
+    public int countByBillingIndex(long billingPolicyIndex, long companyId);
+
+
+    /**
+     * Returns all the plans where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching plans
+     */
+    public java.util.List<Plan> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plans
+     * @param end the upper bound of the range of plans (not inclusive)
+     * @return the range of matching plans
+     */
+    public java.util.List<Plan> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plans
+     * @param end the upper bound of the range of plans (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching plans
+     */
+    public java.util.List<Plan> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plans
+     * @param end the upper bound of the range of plans (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching plans
+     */
+    public java.util.List<Plan> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching plan
+     * @throws NoSuchPlanException if a matching plan could not be found
+     */
+    public Plan findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator)
+            throws NoSuchPlanException;
+
+
+    /**
+     * Returns the first plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching plan, or <code>null</code> if a matching plan could not
+     *         be found
+     */
+    public Plan fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator);
+
+
+    /**
+     * Returns the last plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching plan
+     * @throws NoSuchPlanException if a matching plan could not be found
+     */
+    public Plan findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator)
+            throws NoSuchPlanException;
+
+
+    /**
+     * Returns the last plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching plan, or <code>null</code> if a matching plan could not
+     *         be found
+     */
+    public Plan fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator);
+
+
+    /**
+     * Returns the plans before and after the current plan in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param planIndex the primary key of the current plan
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next plan
+     * @throws NoSuchPlanException if a plan with the primary key could not be found
+     */
+    public Plan[] findByCompanyId_PrevAndNext(long planIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException;
+
+
+    /**
+     * Removes all the plans where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of plans where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching plans
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

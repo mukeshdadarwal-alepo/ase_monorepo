@@ -7,6 +7,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 import java.util.Map;
@@ -80,8 +81,8 @@ public class ParameterMappingLocalServiceImpl extends ParameterMappingLocalServi
         {
             synchronized (allParameterMapping)
             {
-                List<ParameterMapping> parameterMappingList = ParameterMappingUtil
-                        .findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex);
+                List<ParameterMapping> parameterMappingList = ParameterMappingUtil.findByProvisioningTargetAndServiceParameter(
+                        provisioningTargetIndex, serviceParameterIndex, CompanyThreadLocal.getCompanyId());
                 if (parameterMappingList.size() > 0)
                 {
                     allParameterMapping.put(parameterKey, parameterMappingList.get(0));
@@ -118,8 +119,8 @@ public class ParameterMappingLocalServiceImpl extends ParameterMappingLocalServi
         {
             synchronized (allParameterMappingList)
             {
-                List<ParameterMapping> parameterMappingList = ParameterMappingUtil
-                        .findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex);
+                List<ParameterMapping> parameterMappingList = ParameterMappingUtil.findByProvisioningTargetAndServiceParameter(
+                        provisioningTargetIndex, serviceParameterIndex, CompanyThreadLocal.getCompanyId());
                 allParameterMappingList.put(parameterKey, parameterMappingList);
             }
         }
@@ -141,7 +142,7 @@ public class ParameterMappingLocalServiceImpl extends ParameterMappingLocalServi
      */
     public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex) throws SystemException
     {
-        return ParameterMappingUtil.findByServiceParameter(serviceParameterIndex);
+        return ParameterMappingUtil.findByServiceParameter(serviceParameterIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -164,7 +165,7 @@ public class ParameterMappingLocalServiceImpl extends ParameterMappingLocalServi
             synchronized (parameterMappingByTarget)
             {
                 parameterMappingByTarget.put(Long.valueOf(provisioningTargetIndex),
-                        ParameterMappingUtil.findByProvisioningTargetIndex(provisioningTargetIndex));
+                        ParameterMappingUtil.findByProvisioningTargetIndex(provisioningTargetIndex, CompanyThreadLocal.getCompanyId()));
             }
         }
         return parameterMappingByTarget.get(provisioningTargetIndex);

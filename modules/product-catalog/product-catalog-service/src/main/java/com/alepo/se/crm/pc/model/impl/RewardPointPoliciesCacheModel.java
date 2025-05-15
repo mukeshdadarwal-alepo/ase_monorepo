@@ -62,8 +62,10 @@ public class RewardPointPoliciesCacheModel implements CacheModel<RewardPointPoli
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{rewardPointPolicyIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", rewardPointPolicyIndex=");
         sb.append(rewardPointPolicyIndex);
         sb.append(", planIndex=");
         sb.append(planIndex);
@@ -80,6 +82,7 @@ public class RewardPointPoliciesCacheModel implements CacheModel<RewardPointPoli
     public RewardPointPolicies toEntityModel()
     {
         RewardPointPoliciesImpl rewardPointPoliciesImpl = new RewardPointPoliciesImpl();
+        rewardPointPoliciesImpl.setCompanyId(companyId);
         rewardPointPoliciesImpl.setRewardPointPolicyIndex(rewardPointPolicyIndex);
         rewardPointPoliciesImpl.setPlanIndex(planIndex);
         rewardPointPoliciesImpl.setRewardPoints(rewardPoints);
@@ -92,6 +95,7 @@ public class RewardPointPoliciesCacheModel implements CacheModel<RewardPointPoli
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         rewardPointPolicyIndex = objectInput.readLong();
         planIndex = objectInput.readLong();
         rewardPoints = objectInput.readInt();
@@ -102,12 +106,14 @@ public class RewardPointPoliciesCacheModel implements CacheModel<RewardPointPoli
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(rewardPointPolicyIndex);
         objectOutput.writeLong(planIndex);
         objectOutput.writeInt(rewardPoints);
         objectOutput.writeFloat(amount);
     }
 
+    public long companyId;
     public long rewardPointPolicyIndex;
     public long planIndex;
     public int rewardPoints;

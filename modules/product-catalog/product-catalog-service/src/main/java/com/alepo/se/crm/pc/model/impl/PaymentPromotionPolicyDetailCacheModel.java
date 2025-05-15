@@ -62,8 +62,10 @@ public class PaymentPromotionPolicyDetailCacheModel implements CacheModel<Paymen
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{promotionDetailIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", promotionDetailIndex=");
         sb.append(promotionDetailIndex);
         sb.append(", promotionIndex=");
         sb.append(promotionIndex);
@@ -86,6 +88,7 @@ public class PaymentPromotionPolicyDetailCacheModel implements CacheModel<Paymen
     public PaymentPromotionPolicyDetail toEntityModel()
     {
         PaymentPromotionPolicyDetailImpl paymentPromotionPolicyDetailImpl = new PaymentPromotionPolicyDetailImpl();
+        paymentPromotionPolicyDetailImpl.setCompanyId(companyId);
         paymentPromotionPolicyDetailImpl.setPromotionDetailIndex(promotionDetailIndex);
         paymentPromotionPolicyDetailImpl.setPromotionIndex(promotionIndex);
         paymentPromotionPolicyDetailImpl.setMinAmount(minAmount);
@@ -101,6 +104,7 @@ public class PaymentPromotionPolicyDetailCacheModel implements CacheModel<Paymen
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         promotionDetailIndex = objectInput.readLong();
         promotionIndex = objectInput.readLong();
         minAmount = objectInput.readDouble();
@@ -114,6 +118,7 @@ public class PaymentPromotionPolicyDetailCacheModel implements CacheModel<Paymen
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(promotionDetailIndex);
         objectOutput.writeLong(promotionIndex);
         objectOutput.writeDouble(minAmount);
@@ -123,6 +128,7 @@ public class PaymentPromotionPolicyDetailCacheModel implements CacheModel<Paymen
         objectOutput.writeInt(rewardPoints);
     }
 
+    public long companyId;
     public long promotionDetailIndex;
     public long promotionIndex;
     public double minAmount;

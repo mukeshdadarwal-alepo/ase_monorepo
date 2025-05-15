@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface RolloverPoliciesModel extends BaseModel<RolloverPolicies>
+public interface RolloverPoliciesModel extends BaseModel<RolloverPolicies>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface RolloverPoliciesModel extends BaseModel<RolloverPolicies>
      * @param primaryKey the primary key of this rollover policies
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this rollover policies.
+     *
+     * @return the company ID of this rollover policies
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this rollover policies.
+     *
+     * @param companyId the company ID of this rollover policies
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

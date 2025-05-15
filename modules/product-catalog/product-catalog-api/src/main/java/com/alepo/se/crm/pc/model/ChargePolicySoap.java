@@ -33,6 +33,7 @@ public class ChargePolicySoap implements Serializable
     public static ChargePolicySoap toSoapModel(ChargePolicy model)
     {
         ChargePolicySoap soapModel = new ChargePolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setChargePolicyIndex(model.getChargePolicyIndex());
         soapModel.setChargeType(model.getChargeType());
         soapModel.setChargePolicyName(model.getChargePolicyName());
@@ -115,6 +116,18 @@ public class ChargePolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setChargePolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -399,6 +412,7 @@ public class ChargePolicySoap implements Serializable
         _customDate5 = customDate5;
     }
 
+    private long _companyId;
     private long _chargePolicyIndex;
     private int _chargeType;
     private String _chargePolicyName;

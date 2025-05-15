@@ -64,8 +64,10 @@ public class PromotionalOfferCacheModel implements CacheModel<PromotionalOffer>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(21);
-        sb.append("{promotionalOfferIndex=");
+        StringBundler sb = new StringBundler(23);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", promotionalOfferIndex=");
         sb.append(promotionalOfferIndex);
         sb.append(", promotionalOfferName=");
         sb.append(promotionalOfferName);
@@ -94,6 +96,7 @@ public class PromotionalOfferCacheModel implements CacheModel<PromotionalOffer>,
     public PromotionalOffer toEntityModel()
     {
         PromotionalOfferImpl promotionalOfferImpl = new PromotionalOfferImpl();
+        promotionalOfferImpl.setCompanyId(companyId);
         promotionalOfferImpl.setPromotionalOfferIndex(promotionalOfferIndex);
         if (promotionalOfferName == null)
         {
@@ -161,6 +164,7 @@ public class PromotionalOfferCacheModel implements CacheModel<PromotionalOffer>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         promotionalOfferIndex = objectInput.readLong();
         promotionalOfferName = objectInput.readUTF();
         offerDescription = objectInput.readUTF();
@@ -177,6 +181,7 @@ public class PromotionalOfferCacheModel implements CacheModel<PromotionalOffer>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(promotionalOfferIndex);
         if (promotionalOfferName == null)
         {
@@ -224,6 +229,7 @@ public class PromotionalOfferCacheModel implements CacheModel<PromotionalOffer>,
         objectOutput.writeInt(promotionType);
     }
 
+    public long companyId;
     public long promotionalOfferIndex;
     public String promotionalOfferName;
     public String offerDescription;

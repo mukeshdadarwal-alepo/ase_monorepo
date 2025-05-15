@@ -31,6 +31,7 @@ public class LocationMappingSoap implements Serializable
     public static LocationMappingSoap toSoapModel(LocationMapping model)
     {
         LocationMappingSoap soapModel = new LocationMappingSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setLocationMappingIndex(model.getLocationMappingIndex());
         soapModel.setPortalId(model.getPortalId());
         soapModel.setStartIP(model.getStartIP());
@@ -104,6 +105,18 @@ public class LocationMappingSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setLocationMappingIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -274,6 +287,7 @@ public class LocationMappingSoap implements Serializable
         _nasIndex = nasIndex;
     }
 
+    private long _companyId;
     private long _locationMappingIndex;
     private String _portalId;
     private Integer _startIP;

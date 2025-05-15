@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.math.BigInteger;
 import java.util.Date;
@@ -81,7 +82,8 @@ public class ServiceOptionsLocalServiceImpl extends ServiceOptionsLocalServiceBa
     public ServiceOptions getServiceOptions(String serviceName, String serviceOptionName) throws PortalException, SystemException
     {
         Services services = ServicesLocalServiceUtil.getServices(serviceName);
-        return this.serviceOptionsPersistence.findByServiceIndexAndServiceOptionName((int) services.getServiceIndex(), serviceOptionName);
+        return this.serviceOptionsPersistence.findByServiceIndexAndServiceOptionName((int) services.getServiceIndex(), serviceOptionName,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -98,7 +100,7 @@ public class ServiceOptionsLocalServiceImpl extends ServiceOptionsLocalServiceBa
      */
     public ServiceOptions getServiceOptions(String serviceOptionName) throws NoSuchServiceOptionsException, SystemException
     {
-        return serviceOptionsPersistence.fetchByServiceOptionName(serviceOptionName);
+        return serviceOptionsPersistence.fetchByServiceOptionName(serviceOptionName, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -135,7 +137,8 @@ public class ServiceOptionsLocalServiceImpl extends ServiceOptionsLocalServiceBa
      */
     public boolean isServiceAssociated(Long serviceIndex) throws SystemException
     {
-        List<ServiceOptions> serviceOptions = this.serviceOptionsPersistence.findByServiceOptionNames(serviceIndex.intValue());
+        List<ServiceOptions> serviceOptions = this.serviceOptionsPersistence.findByServiceOptionNames(serviceIndex.intValue(),
+                CompanyThreadLocal.getCompanyId());
         if (serviceOptions.size() == 0)
         {
             return true;

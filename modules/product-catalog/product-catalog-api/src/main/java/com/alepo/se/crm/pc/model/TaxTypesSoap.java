@@ -32,6 +32,7 @@ public class TaxTypesSoap implements Serializable
     public static TaxTypesSoap toSoapModel(TaxTypes model)
     {
         TaxTypesSoap soapModel = new TaxTypesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTaxTypeIndex(model.getTaxTypeIndex());
         soapModel.setName(model.getName());
         soapModel.setState(model.getState());
@@ -48,6 +49,7 @@ public class TaxTypesSoap implements Serializable
         soapModel.setTaxTwoGlCode(model.getTaxTwoGlCode());
         soapModel.setTaxThreeGlCode(model.getTaxThreeGlCode());
         soapModel.setInclusive(model.isInclusive());
+        soapModel.setUseExternalTaxService(model.isUseExternalTaxService());
         return soapModel;
     }
 
@@ -107,6 +109,18 @@ public class TaxTypesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTaxTypeIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -325,6 +339,25 @@ public class TaxTypesSoap implements Serializable
         _inclusive = inclusive;
     }
 
+
+    public boolean getUseExternalTaxService()
+    {
+        return _useExternalTaxService;
+    }
+
+
+    public boolean isUseExternalTaxService()
+    {
+        return _useExternalTaxService;
+    }
+
+
+    public void setUseExternalTaxService(boolean useExternalTaxService)
+    {
+        _useExternalTaxService = useExternalTaxService;
+    }
+
+    private long _companyId;
     private long _taxTypeIndex;
     private String _name;
     private String _state;
@@ -341,4 +374,5 @@ public class TaxTypesSoap implements Serializable
     private int _taxTwoGlCode;
     private int _taxThreeGlCode;
     private boolean _inclusive;
+    private boolean _useExternalTaxService;
 }

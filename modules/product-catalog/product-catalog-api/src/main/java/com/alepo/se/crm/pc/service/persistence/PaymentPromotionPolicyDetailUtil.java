@@ -139,20 +139,22 @@ public class PaymentPromotionPolicyDetailUtil
 
 
     /**
-     * Returns all the payment promotion policy details where promotionIndex = &#63;.
+     * Returns all the payment promotion policy details where promotionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @return the matching payment promotion policy details
      */
-    public static List<PaymentPromotionPolicyDetail> findByPromotionIndex(long promotionIndex)
+    public static List<PaymentPromotionPolicyDetail> findByPromotionIndex(long promotionIndex, long companyId)
     {
-        return getPersistence().findByPromotionIndex(promotionIndex);
+        return getPersistence().findByPromotionIndex(promotionIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the payment promotion policy details where promotionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -167,20 +169,21 @@ public class PaymentPromotionPolicyDetailUtil
      * </p>
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment promotion policy details
      * @param end the upper bound of the range of payment promotion policy details (not
      *            inclusive)
      * @return the range of matching payment promotion policy details
      */
-    public static List<PaymentPromotionPolicyDetail> findByPromotionIndex(long promotionIndex, int start, int end)
+    public static List<PaymentPromotionPolicyDetail> findByPromotionIndex(long promotionIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByPromotionIndex(promotionIndex, start, end);
+        return getPersistence().findByPromotionIndex(promotionIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the payment promotion policy details where
-     * promotionIndex = &#63;.
+     * promotionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -195,6 +198,7 @@ public class PaymentPromotionPolicyDetailUtil
      * </p>
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment promotion policy details
      * @param end the upper bound of the range of payment promotion policy details (not
      *            inclusive)
@@ -202,16 +206,16 @@ public class PaymentPromotionPolicyDetailUtil
      *            <code>null</code>)
      * @return the ordered range of matching payment promotion policy details
      */
-    public static List<PaymentPromotionPolicyDetail> findByPromotionIndex(long promotionIndex, int start, int end,
+    public static List<PaymentPromotionPolicyDetail> findByPromotionIndex(long promotionIndex, long companyId, int start, int end,
             OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
     {
-        return getPersistence().findByPromotionIndex(promotionIndex, start, end, orderByComparator);
+        return getPersistence().findByPromotionIndex(promotionIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the payment promotion policy details where
-     * promotionIndex = &#63;.
+     * promotionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -226,6 +230,7 @@ public class PaymentPromotionPolicyDetailUtil
      * </p>
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment promotion policy details
      * @param end the upper bound of the range of payment promotion policy details (not
      *            inclusive)
@@ -234,208 +239,441 @@ public class PaymentPromotionPolicyDetailUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching payment promotion policy details
      */
-    public static List<PaymentPromotionPolicyDetail> findByPromotionIndex(long promotionIndex, int start, int end,
+    public static List<PaymentPromotionPolicyDetail> findByPromotionIndex(long promotionIndex, long companyId, int start, int end,
             OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByPromotionIndex(promotionIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByPromotionIndex(promotionIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first payment promotion policy detail in the ordered set where
-     * promotionIndex = &#63;.
+     * promotionIndex = &#63; and companyId = &#63;.
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payment promotion policy detail
      * @throws NoSuchPaymentPromotionPolicyDetailException if a matching payment promotion
      *             policy detail could not be found
      */
-    public static PaymentPromotionPolicyDetail findByPromotionIndex_First(long promotionIndex,
+    public static PaymentPromotionPolicyDetail findByPromotionIndex_First(long promotionIndex, long companyId,
             OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyDetailException
     {
-        return getPersistence().findByPromotionIndex_First(promotionIndex, orderByComparator);
+        return getPersistence().findByPromotionIndex_First(promotionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first payment promotion policy detail in the ordered set where
-     * promotionIndex = &#63;.
+     * promotionIndex = &#63; and companyId = &#63;.
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payment promotion policy detail, or <code>null</code> if
      *         a matching payment promotion policy detail could not be found
      */
-    public static PaymentPromotionPolicyDetail fetchByPromotionIndex_First(long promotionIndex,
+    public static PaymentPromotionPolicyDetail fetchByPromotionIndex_First(long promotionIndex, long companyId,
             OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
     {
-        return getPersistence().fetchByPromotionIndex_First(promotionIndex, orderByComparator);
+        return getPersistence().fetchByPromotionIndex_First(promotionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last payment promotion policy detail in the ordered set where
-     * promotionIndex = &#63;.
+     * promotionIndex = &#63; and companyId = &#63;.
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payment promotion policy detail
      * @throws NoSuchPaymentPromotionPolicyDetailException if a matching payment promotion
      *             policy detail could not be found
      */
-    public static PaymentPromotionPolicyDetail findByPromotionIndex_Last(long promotionIndex,
+    public static PaymentPromotionPolicyDetail findByPromotionIndex_Last(long promotionIndex, long companyId,
             OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyDetailException
     {
-        return getPersistence().findByPromotionIndex_Last(promotionIndex, orderByComparator);
+        return getPersistence().findByPromotionIndex_Last(promotionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last payment promotion policy detail in the ordered set where
-     * promotionIndex = &#63;.
+     * promotionIndex = &#63; and companyId = &#63;.
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payment promotion policy detail, or <code>null</code> if
      *         a matching payment promotion policy detail could not be found
      */
-    public static PaymentPromotionPolicyDetail fetchByPromotionIndex_Last(long promotionIndex,
+    public static PaymentPromotionPolicyDetail fetchByPromotionIndex_Last(long promotionIndex, long companyId,
             OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
     {
-        return getPersistence().fetchByPromotionIndex_Last(promotionIndex, orderByComparator);
+        return getPersistence().fetchByPromotionIndex_Last(promotionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the payment promotion policy details before and after the current payment
-     * promotion policy detail in the ordered set where promotionIndex = &#63;.
+     * promotion policy detail in the ordered set where promotionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param promotionDetailIndex the primary key of the current payment promotion policy
      *            detail
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payment promotion policy detail
      * @throws NoSuchPaymentPromotionPolicyDetailException if a payment promotion policy
      *             detail with the primary key could not be found
      */
-    public static PaymentPromotionPolicyDetail[] findByPromotionIndex_PrevAndNext(long promotionDetailIndex, long promotionIndex,
+    public static PaymentPromotionPolicyDetail[] findByPromotionIndex_PrevAndNext(long promotionDetailIndex, long promotionIndex, long companyId,
             OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyDetailException
     {
-        return getPersistence().findByPromotionIndex_PrevAndNext(promotionDetailIndex, promotionIndex, orderByComparator);
+        return getPersistence().findByPromotionIndex_PrevAndNext(promotionDetailIndex, promotionIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the payment promotion policy details where promotionIndex = &#63; from
-     * the database.
+     * Removes all the payment promotion policy details where promotionIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      */
-    public static void removeByPromotionIndex(long promotionIndex)
+    public static void removeByPromotionIndex(long promotionIndex, long companyId)
     {
-        getPersistence().removeByPromotionIndex(promotionIndex);
+        getPersistence().removeByPromotionIndex(promotionIndex, companyId);
     }
 
 
     /**
-     * Returns the number of payment promotion policy details where promotionIndex =
-     * &#63;.
+     * Returns the number of payment promotion policy details where promotionIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @return the number of matching payment promotion policy details
      */
-    public static int countByPromotionIndex(long promotionIndex)
+    public static int countByPromotionIndex(long promotionIndex, long companyId)
     {
-        return getPersistence().countByPromotionIndex(promotionIndex);
+        return getPersistence().countByPromotionIndex(promotionIndex, companyId);
     }
 
 
     /**
      * Returns the payment promotion policy detail where promotionDetailIndex = &#63; and
-     * promotionIndex = &#63; or throws a
+     * promotionIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchPaymentPromotionPolicyDetailException</code> if it could not be found.
      *
      * @param promotionDetailIndex the promotion detail index
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @return the matching payment promotion policy detail
      * @throws NoSuchPaymentPromotionPolicyDetailException if a matching payment promotion
      *             policy detail could not be found
      */
-    public static PaymentPromotionPolicyDetail findByPromotionAndDetail(long promotionDetailIndex, long promotionIndex)
+    public static PaymentPromotionPolicyDetail findByPromotionAndDetail(long promotionDetailIndex, long promotionIndex, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyDetailException
     {
-        return getPersistence().findByPromotionAndDetail(promotionDetailIndex, promotionIndex);
+        return getPersistence().findByPromotionAndDetail(promotionDetailIndex, promotionIndex, companyId);
     }
 
 
     /**
      * Returns the payment promotion policy detail where promotionDetailIndex = &#63; and
-     * promotionIndex = &#63; or returns <code>null</code> if it could not be found. Uses
-     * the finder cache.
+     * promotionIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param promotionDetailIndex the promotion detail index
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @return the matching payment promotion policy detail, or <code>null</code> if a
      *         matching payment promotion policy detail could not be found
      */
-    public static PaymentPromotionPolicyDetail fetchByPromotionAndDetail(long promotionDetailIndex, long promotionIndex)
+    public static PaymentPromotionPolicyDetail fetchByPromotionAndDetail(long promotionDetailIndex, long promotionIndex, long companyId)
     {
-        return getPersistence().fetchByPromotionAndDetail(promotionDetailIndex, promotionIndex);
+        return getPersistence().fetchByPromotionAndDetail(promotionDetailIndex, promotionIndex, companyId);
     }
 
 
     /**
      * Returns the payment promotion policy detail where promotionDetailIndex = &#63; and
-     * promotionIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * promotionIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param promotionDetailIndex the promotion detail index
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching payment promotion policy detail, or <code>null</code> if a
      *         matching payment promotion policy detail could not be found
      */
-    public static PaymentPromotionPolicyDetail fetchByPromotionAndDetail(long promotionDetailIndex, long promotionIndex, boolean useFinderCache)
+    public static PaymentPromotionPolicyDetail fetchByPromotionAndDetail(long promotionDetailIndex, long promotionIndex, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByPromotionAndDetail(promotionDetailIndex, promotionIndex, useFinderCache);
+        return getPersistence().fetchByPromotionAndDetail(promotionDetailIndex, promotionIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the payment promotion policy detail where promotionDetailIndex = &#63; and
-     * promotionIndex = &#63; from the database.
+     * promotionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param promotionDetailIndex the promotion detail index
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @return the payment promotion policy detail that was removed
      */
-    public static PaymentPromotionPolicyDetail removeByPromotionAndDetail(long promotionDetailIndex, long promotionIndex)
+    public static PaymentPromotionPolicyDetail removeByPromotionAndDetail(long promotionDetailIndex, long promotionIndex, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyDetailException
     {
-        return getPersistence().removeByPromotionAndDetail(promotionDetailIndex, promotionIndex);
+        return getPersistence().removeByPromotionAndDetail(promotionDetailIndex, promotionIndex, companyId);
     }
 
 
     /**
      * Returns the number of payment promotion policy details where promotionDetailIndex =
-     * &#63; and promotionIndex = &#63;.
+     * &#63; and promotionIndex = &#63; and companyId = &#63;.
      *
      * @param promotionDetailIndex the promotion detail index
      * @param promotionIndex the promotion index
+     * @param companyId the company ID
      * @return the number of matching payment promotion policy details
      */
-    public static int countByPromotionAndDetail(long promotionDetailIndex, long promotionIndex)
+    public static int countByPromotionAndDetail(long promotionDetailIndex, long promotionIndex, long companyId)
     {
-        return getPersistence().countByPromotionAndDetail(promotionDetailIndex, promotionIndex);
+        return getPersistence().countByPromotionAndDetail(promotionDetailIndex, promotionIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the payment promotion policy details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching payment promotion policy details
+     */
+    public static List<PaymentPromotionPolicyDetail> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the payment promotion policy details where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentPromotionPolicyDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment promotion policy details
+     * @param end the upper bound of the range of payment promotion policy details (not
+     *            inclusive)
+     * @return the range of matching payment promotion policy details
+     */
+    public static List<PaymentPromotionPolicyDetail> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the payment promotion policy details where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentPromotionPolicyDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment promotion policy details
+     * @param end the upper bound of the range of payment promotion policy details (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching payment promotion policy details
+     */
+    public static List<PaymentPromotionPolicyDetail> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the payment promotion policy details where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentPromotionPolicyDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment promotion policy details
+     * @param end the upper bound of the range of payment promotion policy details (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching payment promotion policy details
+     */
+    public static List<PaymentPromotionPolicyDetail> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first payment promotion policy detail in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment promotion policy detail
+     * @throws NoSuchPaymentPromotionPolicyDetailException if a matching payment promotion
+     *             policy detail could not be found
+     */
+    public static PaymentPromotionPolicyDetail findByCompanyId_First(long companyId,
+            OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyDetailException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first payment promotion policy detail in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment promotion policy detail, or <code>null</code> if
+     *         a matching payment promotion policy detail could not be found
+     */
+    public static PaymentPromotionPolicyDetail fetchByCompanyId_First(long companyId,
+            OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payment promotion policy detail in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment promotion policy detail
+     * @throws NoSuchPaymentPromotionPolicyDetailException if a matching payment promotion
+     *             policy detail could not be found
+     */
+    public static PaymentPromotionPolicyDetail findByCompanyId_Last(long companyId, OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyDetailException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payment promotion policy detail in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment promotion policy detail, or <code>null</code> if
+     *         a matching payment promotion policy detail could not be found
+     */
+    public static PaymentPromotionPolicyDetail fetchByCompanyId_Last(long companyId,
+            OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the payment promotion policy details before and after the current payment
+     * promotion policy detail in the ordered set where companyId = &#63;.
+     *
+     * @param promotionDetailIndex the primary key of the current payment promotion policy
+     *            detail
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next payment promotion policy detail
+     * @throws NoSuchPaymentPromotionPolicyDetailException if a payment promotion policy
+     *             detail with the primary key could not be found
+     */
+    public static PaymentPromotionPolicyDetail[] findByCompanyId_PrevAndNext(long promotionDetailIndex, long companyId,
+            OrderByComparator<PaymentPromotionPolicyDetail> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyDetailException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(promotionDetailIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the payment promotion policy details where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of payment promotion policy details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching payment promotion policy details
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

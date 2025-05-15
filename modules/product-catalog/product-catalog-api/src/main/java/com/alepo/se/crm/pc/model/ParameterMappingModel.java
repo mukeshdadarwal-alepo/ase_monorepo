@@ -12,6 +12,7 @@
 package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ParameterMappingModel extends BaseModel<ParameterMapping>
+public interface ParameterMappingModel extends BaseModel<ParameterMapping>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface ParameterMappingModel extends BaseModel<ParameterMapping>
      * @param primaryKey the primary key of this parameter mapping
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this parameter mapping.
+     *
+     * @return the company ID of this parameter mapping
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this parameter mapping.
+     *
+     * @param companyId the company ID of this parameter mapping
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

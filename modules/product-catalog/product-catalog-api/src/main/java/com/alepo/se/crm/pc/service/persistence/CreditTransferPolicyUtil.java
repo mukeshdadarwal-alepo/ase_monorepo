@@ -139,81 +139,292 @@ public class CreditTransferPolicyUtil
 
     /**
      * Returns the credit transfer policy where allowedPlanIndex = &#63; and destPlanIndex
-     * = &#63; or throws a <code>NoSuchCreditTransferPolicyException</code> if it could
-     * not be found.
+     * = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchCreditTransferPolicyException</code> if it could not be found.
      *
      * @param allowedPlanIndex the allowed plan index
      * @param destPlanIndex the dest plan index
+     * @param companyId the company ID
      * @return the matching credit transfer policy
      * @throws NoSuchCreditTransferPolicyException if a matching credit transfer policy
      *             could not be found
      */
-    public static CreditTransferPolicy findByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex)
+    public static CreditTransferPolicy findByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferPolicyException
     {
-        return getPersistence().findByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex);
+        return getPersistence().findByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex, companyId);
     }
 
 
     /**
      * Returns the credit transfer policy where allowedPlanIndex = &#63; and destPlanIndex
-     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
-     * cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found. Uses the finder cache.
      *
      * @param allowedPlanIndex the allowed plan index
      * @param destPlanIndex the dest plan index
+     * @param companyId the company ID
      * @return the matching credit transfer policy, or <code>null</code> if a matching
      *         credit transfer policy could not be found
      */
-    public static CreditTransferPolicy fetchByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex)
+    public static CreditTransferPolicy fetchByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex, long companyId)
     {
-        return getPersistence().fetchByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex);
+        return getPersistence().fetchByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex, companyId);
     }
 
 
     /**
      * Returns the credit transfer policy where allowedPlanIndex = &#63; and destPlanIndex
-     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found, optionally using the finder cache.
      *
      * @param allowedPlanIndex the allowed plan index
      * @param destPlanIndex the dest plan index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching credit transfer policy, or <code>null</code> if a matching
      *         credit transfer policy could not be found
      */
-    public static CreditTransferPolicy fetchByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex, boolean useFinderCache)
+    public static CreditTransferPolicy fetchByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex, useFinderCache);
+        return getPersistence().fetchByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the credit transfer policy where allowedPlanIndex = &#63; and destPlanIndex
-     * = &#63; from the database.
+     * = &#63; and companyId = &#63; from the database.
      *
      * @param allowedPlanIndex the allowed plan index
      * @param destPlanIndex the dest plan index
+     * @param companyId the company ID
      * @return the credit transfer policy that was removed
      */
-    public static CreditTransferPolicy removeByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex)
+    public static CreditTransferPolicy removeByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferPolicyException
     {
-        return getPersistence().removeByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex);
+        return getPersistence().removeByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex, companyId);
     }
 
 
     /**
      * Returns the number of credit transfer policies where allowedPlanIndex = &#63; and
-     * destPlanIndex = &#63;.
+     * destPlanIndex = &#63; and companyId = &#63;.
      *
      * @param allowedPlanIndex the allowed plan index
      * @param destPlanIndex the dest plan index
+     * @param companyId the company ID
      * @return the number of matching credit transfer policies
      */
-    public static int countByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex)
+    public static int countByGifterAndGifteePlan(String allowedPlanIndex, String destPlanIndex, long companyId)
     {
-        return getPersistence().countByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex);
+        return getPersistence().countByGifterAndGifteePlan(allowedPlanIndex, destPlanIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the credit transfer policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching credit transfer policies
+     */
+    public static List<CreditTransferPolicy> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the credit transfer policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CreditTransferPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer policies
+     * @param end the upper bound of the range of credit transfer policies (not inclusive)
+     * @return the range of matching credit transfer policies
+     */
+    public static List<CreditTransferPolicy> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the credit transfer policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CreditTransferPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer policies
+     * @param end the upper bound of the range of credit transfer policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching credit transfer policies
+     */
+    public static List<CreditTransferPolicy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<CreditTransferPolicy> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the credit transfer policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CreditTransferPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer policies
+     * @param end the upper bound of the range of credit transfer policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching credit transfer policies
+     */
+    public static List<CreditTransferPolicy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<CreditTransferPolicy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first credit transfer policy in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching credit transfer policy
+     * @throws NoSuchCreditTransferPolicyException if a matching credit transfer policy
+     *             could not be found
+     */
+    public static CreditTransferPolicy findByCompanyId_First(long companyId, OrderByComparator<CreditTransferPolicy> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferPolicyException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first credit transfer policy in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching credit transfer policy, or <code>null</code> if a
+     *         matching credit transfer policy could not be found
+     */
+    public static CreditTransferPolicy fetchByCompanyId_First(long companyId, OrderByComparator<CreditTransferPolicy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last credit transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching credit transfer policy
+     * @throws NoSuchCreditTransferPolicyException if a matching credit transfer policy
+     *             could not be found
+     */
+    public static CreditTransferPolicy findByCompanyId_Last(long companyId, OrderByComparator<CreditTransferPolicy> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferPolicyException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last credit transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching credit transfer policy, or <code>null</code> if a
+     *         matching credit transfer policy could not be found
+     */
+    public static CreditTransferPolicy fetchByCompanyId_Last(long companyId, OrderByComparator<CreditTransferPolicy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the credit transfer policies before and after the current credit transfer
+     * policy in the ordered set where companyId = &#63;.
+     *
+     * @param creditTransferPolicyIndex the primary key of the current credit transfer
+     *            policy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next credit transfer policy
+     * @throws NoSuchCreditTransferPolicyException if a credit transfer policy with the
+     *             primary key could not be found
+     */
+    public static CreditTransferPolicy[] findByCompanyId_PrevAndNext(long creditTransferPolicyIndex, long companyId,
+            OrderByComparator<CreditTransferPolicy> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferPolicyException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(creditTransferPolicyIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the credit transfer policies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of credit transfer policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching credit transfer policies
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

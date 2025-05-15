@@ -64,8 +64,10 @@ public class ServiceOptionsCacheModel implements CacheModel<ServiceOptions>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(73);
-        sb.append("{serviceOptionIndex=");
+        StringBundler sb = new StringBundler(75);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
         sb.append(", serviceIndex=");
         sb.append(serviceIndex);
@@ -146,6 +148,7 @@ public class ServiceOptionsCacheModel implements CacheModel<ServiceOptions>, Ext
     public ServiceOptions toEntityModel()
     {
         ServiceOptionsImpl serviceOptionsImpl = new ServiceOptionsImpl();
+        serviceOptionsImpl.setCompanyId(companyId);
         serviceOptionsImpl.setServiceOptionIndex(serviceOptionIndex);
         serviceOptionsImpl.setServiceIndex(serviceIndex);
         serviceOptionsImpl.setActive(active);
@@ -267,6 +270,7 @@ public class ServiceOptionsCacheModel implements CacheModel<ServiceOptions>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serviceOptionIndex = objectInput.readLong();
         serviceIndex = objectInput.readInt();
         active = objectInput.readBoolean();
@@ -309,6 +313,7 @@ public class ServiceOptionsCacheModel implements CacheModel<ServiceOptions>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serviceOptionIndex);
         objectOutput.writeInt(serviceIndex);
         objectOutput.writeBoolean(active);
@@ -410,6 +415,7 @@ public class ServiceOptionsCacheModel implements CacheModel<ServiceOptions>, Ext
         objectOutput.writeInt(commitmentPeriod);
     }
 
+    public long companyId;
     public long serviceOptionIndex;
     public int serviceIndex;
     public boolean active;

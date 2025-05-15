@@ -28,6 +28,7 @@ public class InternetUsageActivityTable extends BaseTable<InternetUsageActivityT
 {
 
     public static final InternetUsageActivityTable INSTANCE = new InternetUsageActivityTable();
+    public final Column<InternetUsageActivityTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<InternetUsageActivityTable, Long> activityID = createColumn("ActivityID", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<InternetUsageActivityTable, String> activityGroupID = createColumn("ActivityGroup", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

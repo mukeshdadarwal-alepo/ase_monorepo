@@ -62,8 +62,10 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(33);
-        sb.append("{taxTypeIndex=");
+        StringBundler sb = new StringBundler(37);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", taxTypeIndex=");
         sb.append(taxTypeIndex);
         sb.append(", name=");
         sb.append(name);
@@ -95,6 +97,8 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
         sb.append(taxThreeGlCode);
         sb.append(", inclusive=");
         sb.append(inclusive);
+        sb.append(", useExternalTaxService=");
+        sb.append(useExternalTaxService);
         sb.append("}");
         return sb.toString();
     }
@@ -104,6 +108,7 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
     public TaxTypes toEntityModel()
     {
         TaxTypesImpl taxTypesImpl = new TaxTypesImpl();
+        taxTypesImpl.setCompanyId(companyId);
         taxTypesImpl.setTaxTypeIndex(taxTypeIndex);
         if (name == null)
         {
@@ -155,6 +160,7 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
         taxTypesImpl.setTaxTwoGlCode(taxTwoGlCode);
         taxTypesImpl.setTaxThreeGlCode(taxThreeGlCode);
         taxTypesImpl.setInclusive(inclusive);
+        taxTypesImpl.setUseExternalTaxService(useExternalTaxService);
         taxTypesImpl.resetOriginalValues();
         return taxTypesImpl;
     }
@@ -163,6 +169,7 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         taxTypeIndex = objectInput.readLong();
         name = objectInput.readUTF();
         state = objectInput.readUTF();
@@ -179,12 +186,14 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
         taxTwoGlCode = objectInput.readInt();
         taxThreeGlCode = objectInput.readInt();
         inclusive = objectInput.readBoolean();
+        useExternalTaxService = objectInput.readBoolean();
     }
 
 
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(taxTypeIndex);
         if (name == null)
         {
@@ -236,8 +245,10 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
         objectOutput.writeInt(taxTwoGlCode);
         objectOutput.writeInt(taxThreeGlCode);
         objectOutput.writeBoolean(inclusive);
+        objectOutput.writeBoolean(useExternalTaxService);
     }
 
+    public long companyId;
     public long taxTypeIndex;
     public String name;
     public String state;
@@ -254,4 +265,5 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
     public int taxTwoGlCode;
     public int taxThreeGlCode;
     public boolean inclusive;
+    public boolean useExternalTaxService;
 }

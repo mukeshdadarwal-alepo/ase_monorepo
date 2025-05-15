@@ -62,8 +62,10 @@ public class AffiliatePlanCacheModel implements CacheModel<AffiliatePlan>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{affiliatePlanIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", affiliatePlanIndex=");
         sb.append(affiliatePlanIndex);
         sb.append(", affiliateIndex=");
         sb.append(affiliateIndex);
@@ -78,6 +80,7 @@ public class AffiliatePlanCacheModel implements CacheModel<AffiliatePlan>, Exter
     public AffiliatePlan toEntityModel()
     {
         AffiliatePlanImpl affiliatePlanImpl = new AffiliatePlanImpl();
+        affiliatePlanImpl.setCompanyId(companyId);
         affiliatePlanImpl.setAffiliatePlanIndex(affiliatePlanIndex);
         affiliatePlanImpl.setAffiliateIndex(affiliateIndex);
         affiliatePlanImpl.setPlanIndex(planIndex);
@@ -89,6 +92,7 @@ public class AffiliatePlanCacheModel implements CacheModel<AffiliatePlan>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         affiliatePlanIndex = objectInput.readLong();
         affiliateIndex = objectInput.readLong();
         planIndex = objectInput.readLong();
@@ -98,11 +102,13 @@ public class AffiliatePlanCacheModel implements CacheModel<AffiliatePlan>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(affiliatePlanIndex);
         objectOutput.writeLong(affiliateIndex);
         objectOutput.writeLong(planIndex);
     }
 
+    public long companyId;
     public long affiliatePlanIndex;
     public long affiliateIndex;
     public long planIndex;

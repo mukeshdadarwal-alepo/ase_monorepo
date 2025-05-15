@@ -33,6 +33,7 @@ public class ContractSoap implements Serializable
     public static ContractSoap toSoapModel(Contract model)
     {
         ContractSoap soapModel = new ContractSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setContractIndex(model.getContractIndex());
         soapModel.setName(model.getName());
         soapModel.setDescription(model.getDescription());
@@ -118,6 +119,18 @@ public class ContractSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setContractIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -432,6 +445,7 @@ public class ContractSoap implements Serializable
         _customDate5 = customDate5;
     }
 
+    private long _companyId;
     private long _contractIndex;
     private String _name;
     private String _description;

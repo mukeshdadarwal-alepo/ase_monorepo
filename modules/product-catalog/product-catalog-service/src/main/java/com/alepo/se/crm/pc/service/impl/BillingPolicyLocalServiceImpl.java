@@ -25,6 +25,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -415,7 +416,7 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
      */
     public List<BillingPolicy> getBillingPolicyByTaxType(int taxTypeIndex) throws SystemException, NoSuchBillingPolicyException
     {
-        return this.billingPolicyPersistence.findBytaxTypeIndex(taxTypeIndex);
+        return this.billingPolicyPersistence.findBytaxTypeIndex(taxTypeIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -432,7 +433,7 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
      */
     public BillingPolicy getBillingPolicyName(String billingPolicyName) throws SystemException, NoSuchBillingPolicyException
     {
-        return billingPolicyPersistence.findByBillingPolicyName(billingPolicyName);
+        return billingPolicyPersistence.findByBillingPolicyName(billingPolicyName, CompanyThreadLocal.getCompanyId());
     }
 
 

@@ -28,6 +28,7 @@ public class PackageAdvisorTable extends BaseTable<PackageAdvisorTable>
 {
 
     public static final PackageAdvisorTable INSTANCE = new PackageAdvisorTable();
+    public final Column<PackageAdvisorTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PackageAdvisorTable, Long> packageAdvisorID = createColumn("PackageAdvisorID", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PackageAdvisorTable, Integer> planID = createColumn("PlanID", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<PackageAdvisorTable, Double> minUsageIndicator = createColumn("MinUsageIndicator", Double.class, Types.DOUBLE,

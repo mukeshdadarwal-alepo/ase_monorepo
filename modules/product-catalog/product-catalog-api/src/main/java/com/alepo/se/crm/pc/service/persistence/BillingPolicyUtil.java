@@ -138,19 +138,22 @@ public class BillingPolicyUtil
 
 
     /**
-     * Returns all the billing policies where taxPolicyIndex = &#63;.
+     * Returns all the billing policies where taxPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @return the matching billing policies
      */
-    public static List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex)
+    public static List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId)
     {
-        return getPersistence().findBytaxTypeIndex(taxPolicyIndex);
+        return getPersistence().findBytaxTypeIndex(taxPolicyIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the billing policies where taxPolicyIndex = &#63;.
+     * Returns a range of all the billing policies where taxPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,18 +167,20 @@ public class BillingPolicyUtil
      * </p>
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billing policies
      * @param end the upper bound of the range of billing policies (not inclusive)
      * @return the range of matching billing policies
      */
-    public static List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, int start, int end)
+    public static List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId, int start, int end)
     {
-        return getPersistence().findBytaxTypeIndex(taxPolicyIndex, start, end);
+        return getPersistence().findBytaxTypeIndex(taxPolicyIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;.
+     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,20 +194,23 @@ public class BillingPolicyUtil
      * </p>
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billing policies
      * @param end the upper bound of the range of billing policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching billing policies
      */
-    public static List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, int start, int end, OrderByComparator<BillingPolicy> orderByComparator)
+    public static List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId, int start, int end,
+            OrderByComparator<BillingPolicy> orderByComparator)
     {
-        return getPersistence().findBytaxTypeIndex(taxPolicyIndex, start, end, orderByComparator);
+        return getPersistence().findBytaxTypeIndex(taxPolicyIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;.
+     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -216,6 +224,7 @@ public class BillingPolicyUtil
      * </p>
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billing policies
      * @param end the upper bound of the range of billing policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -223,184 +232,406 @@ public class BillingPolicyUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching billing policies
      */
-    public static List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, int start, int end, OrderByComparator<BillingPolicy> orderByComparator,
-            boolean useFinderCache)
+    public static List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId, int start, int end,
+            OrderByComparator<BillingPolicy> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBytaxTypeIndex(taxPolicyIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBytaxTypeIndex(taxPolicyIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching billing policy
      * @throws NoSuchBillingPolicyException if a matching billing policy could not be
      *             found
      */
-    public static BillingPolicy findBytaxTypeIndex_First(int taxPolicyIndex, OrderByComparator<BillingPolicy> orderByComparator)
+    public static BillingPolicy findBytaxTypeIndex_First(int taxPolicyIndex, long companyId, OrderByComparator<BillingPolicy> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
     {
-        return getPersistence().findBytaxTypeIndex_First(taxPolicyIndex, orderByComparator);
+        return getPersistence().findBytaxTypeIndex_First(taxPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching billing policy, or <code>null</code> if a matching
      *         billing policy could not be found
      */
-    public static BillingPolicy fetchBytaxTypeIndex_First(int taxPolicyIndex, OrderByComparator<BillingPolicy> orderByComparator)
+    public static BillingPolicy fetchBytaxTypeIndex_First(int taxPolicyIndex, long companyId, OrderByComparator<BillingPolicy> orderByComparator)
     {
-        return getPersistence().fetchBytaxTypeIndex_First(taxPolicyIndex, orderByComparator);
+        return getPersistence().fetchBytaxTypeIndex_First(taxPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching billing policy
      * @throws NoSuchBillingPolicyException if a matching billing policy could not be
      *             found
      */
-    public static BillingPolicy findBytaxTypeIndex_Last(int taxPolicyIndex, OrderByComparator<BillingPolicy> orderByComparator)
+    public static BillingPolicy findBytaxTypeIndex_Last(int taxPolicyIndex, long companyId, OrderByComparator<BillingPolicy> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
     {
-        return getPersistence().findBytaxTypeIndex_Last(taxPolicyIndex, orderByComparator);
+        return getPersistence().findBytaxTypeIndex_Last(taxPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching billing policy, or <code>null</code> if a matching
      *         billing policy could not be found
      */
-    public static BillingPolicy fetchBytaxTypeIndex_Last(int taxPolicyIndex, OrderByComparator<BillingPolicy> orderByComparator)
+    public static BillingPolicy fetchBytaxTypeIndex_Last(int taxPolicyIndex, long companyId, OrderByComparator<BillingPolicy> orderByComparator)
     {
-        return getPersistence().fetchBytaxTypeIndex_Last(taxPolicyIndex, orderByComparator);
+        return getPersistence().fetchBytaxTypeIndex_Last(taxPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the billing policies before and after the current billing policy in the
-     * ordered set where taxPolicyIndex = &#63;.
+     * ordered set where taxPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param billingPolicyIndex the primary key of the current billing policy
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next billing policy
      * @throws NoSuchBillingPolicyException if a billing policy with the primary key could
      *             not be found
      */
-    public static BillingPolicy[] findBytaxTypeIndex_PrevAndNext(long billingPolicyIndex, int taxPolicyIndex,
+    public static BillingPolicy[] findBytaxTypeIndex_PrevAndNext(long billingPolicyIndex, int taxPolicyIndex, long companyId,
             OrderByComparator<BillingPolicy> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
     {
-        return getPersistence().findBytaxTypeIndex_PrevAndNext(billingPolicyIndex, taxPolicyIndex, orderByComparator);
+        return getPersistence().findBytaxTypeIndex_PrevAndNext(billingPolicyIndex, taxPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the billing policies where taxPolicyIndex = &#63; from the database.
+     * Removes all the billing policies where taxPolicyIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      */
-    public static void removeBytaxTypeIndex(int taxPolicyIndex)
+    public static void removeBytaxTypeIndex(int taxPolicyIndex, long companyId)
     {
-        getPersistence().removeBytaxTypeIndex(taxPolicyIndex);
+        getPersistence().removeBytaxTypeIndex(taxPolicyIndex, companyId);
     }
 
 
     /**
-     * Returns the number of billing policies where taxPolicyIndex = &#63;.
+     * Returns the number of billing policies where taxPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @return the number of matching billing policies
      */
-    public static int countBytaxTypeIndex(int taxPolicyIndex)
+    public static int countBytaxTypeIndex(int taxPolicyIndex, long companyId)
     {
-        return getPersistence().countBytaxTypeIndex(taxPolicyIndex);
+        return getPersistence().countBytaxTypeIndex(taxPolicyIndex, companyId);
     }
 
 
     /**
-     * Returns the billing policy where billingPolicyName = &#63; or throws a
-     * <code>NoSuchBillingPolicyException</code> if it could not be found.
+     * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchBillingPolicyException</code> if it could not be found.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the matching billing policy
      * @throws NoSuchBillingPolicyException if a matching billing policy could not be
      *             found
      */
-    public static BillingPolicy findByBillingPolicyName(String billingPolicyName) throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
+    public static BillingPolicy findByBillingPolicyName(String billingPolicyName, long companyId)
+            throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
     {
-        return getPersistence().findByBillingPolicyName(billingPolicyName);
+        return getPersistence().findByBillingPolicyName(billingPolicyName, companyId);
     }
 
 
     /**
-     * Returns the billing policy where billingPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the matching billing policy, or <code>null</code> if a matching billing
      *         policy could not be found
      */
-    public static BillingPolicy fetchByBillingPolicyName(String billingPolicyName)
+    public static BillingPolicy fetchByBillingPolicyName(String billingPolicyName, long companyId)
     {
-        return getPersistence().fetchByBillingPolicyName(billingPolicyName);
+        return getPersistence().fetchByBillingPolicyName(billingPolicyName, companyId);
     }
 
 
     /**
-     * Returns the billing policy where billingPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching billing policy, or <code>null</code> if a matching billing
      *         policy could not be found
      */
-    public static BillingPolicy fetchByBillingPolicyName(String billingPolicyName, boolean useFinderCache)
+    public static BillingPolicy fetchByBillingPolicyName(String billingPolicyName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByBillingPolicyName(billingPolicyName, useFinderCache);
+        return getPersistence().fetchByBillingPolicyName(billingPolicyName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the billing policy where billingPolicyName = &#63; from the database.
+     * Removes the billing policy where billingPolicyName = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the billing policy that was removed
      */
-    public static BillingPolicy removeByBillingPolicyName(String billingPolicyName) throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
+    public static BillingPolicy removeByBillingPolicyName(String billingPolicyName, long companyId)
+            throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
     {
-        return getPersistence().removeByBillingPolicyName(billingPolicyName);
+        return getPersistence().removeByBillingPolicyName(billingPolicyName, companyId);
     }
 
 
     /**
-     * Returns the number of billing policies where billingPolicyName = &#63;.
+     * Returns the number of billing policies where billingPolicyName = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the number of matching billing policies
      */
-    public static int countByBillingPolicyName(String billingPolicyName)
+    public static int countByBillingPolicyName(String billingPolicyName, long companyId)
     {
-        return getPersistence().countByBillingPolicyName(billingPolicyName);
+        return getPersistence().countByBillingPolicyName(billingPolicyName, companyId);
+    }
+
+
+    /**
+     * Returns all the billing policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching billing policies
+     */
+    public static List<BillingPolicy> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the billing policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billing policies
+     * @param end the upper bound of the range of billing policies (not inclusive)
+     * @return the range of matching billing policies
+     */
+    public static List<BillingPolicy> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billing policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billing policies
+     * @param end the upper bound of the range of billing policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching billing policies
+     */
+    public static List<BillingPolicy> findByCompanyId(long companyId, int start, int end, OrderByComparator<BillingPolicy> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billing policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billing policies
+     * @param end the upper bound of the range of billing policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching billing policies
+     */
+    public static List<BillingPolicy> findByCompanyId(long companyId, int start, int end, OrderByComparator<BillingPolicy> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching billing policy
+     * @throws NoSuchBillingPolicyException if a matching billing policy could not be
+     *             found
+     */
+    public static BillingPolicy findByCompanyId_First(long companyId, OrderByComparator<BillingPolicy> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching billing policy, or <code>null</code> if a matching
+     *         billing policy could not be found
+     */
+    public static BillingPolicy fetchByCompanyId_First(long companyId, OrderByComparator<BillingPolicy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching billing policy
+     * @throws NoSuchBillingPolicyException if a matching billing policy could not be
+     *             found
+     */
+    public static BillingPolicy findByCompanyId_Last(long companyId, OrderByComparator<BillingPolicy> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching billing policy, or <code>null</code> if a matching
+     *         billing policy could not be found
+     */
+    public static BillingPolicy fetchByCompanyId_Last(long companyId, OrderByComparator<BillingPolicy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the billing policies before and after the current billing policy in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param billingPolicyIndex the primary key of the current billing policy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next billing policy
+     * @throws NoSuchBillingPolicyException if a billing policy with the primary key could
+     *             not be found
+     */
+    public static BillingPolicy[] findByCompanyId_PrevAndNext(long billingPolicyIndex, long companyId,
+            OrderByComparator<BillingPolicy> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(billingPolicyIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the billing policies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of billing policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching billing policies
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

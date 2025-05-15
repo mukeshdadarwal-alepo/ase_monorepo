@@ -11,6 +11,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -57,7 +58,8 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
      */
     public List<Object> getReferenceColumns(String referenceTable) throws SystemException
     {
-        List<Object> columnList_ = CustomQueryLocalServiceUtil.queryResultSet("Select * FROM " + referenceTable, 1000);
+        List<Object> columnList_ = CustomQueryLocalServiceUtil.queryResultSet("Select * FROM " + referenceTable + " where companyId=${CompanyId} ",
+                1000);
         if (columnList_ != null && !columnList_.isEmpty())
         {
             return columnList_;
@@ -84,7 +86,8 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
         try
         {
             logger.info("Searching for Service Option Fees with service option index " + serviceOptionIndex + " and fee category " + feeCategory);
-            return serviceOptionsFeesPersistence.findByServiceOptionAndFeeCategory(serviceOptionIndex, feeCategory);
+            return serviceOptionsFeesPersistence.findByServiceOptionAndFeeCategory(serviceOptionIndex, feeCategory,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -111,7 +114,7 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
         List<ServiceOptionsFees> optionFeesList = null;
         try
         {
-            return (List) this.serviceOptionsFeesPersistence.findByServiceOption(serviceOptionIndex);
+            return (List) this.serviceOptionsFeesPersistence.findByServiceOption(serviceOptionIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -141,7 +144,7 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
         try
         {
             logger.trace("Service Option Fee found for service option " + serviceOptionIndex + " and fee type index " + feeTypeIndex);
-            return serviceOptionsFeesPersistence.findByServiceOptionAndFeeType(serviceOptionIndex, feeTypeIndex);
+            return serviceOptionsFeesPersistence.findByServiceOptionAndFeeType(serviceOptionIndex, feeTypeIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception e)
         {
@@ -247,7 +250,8 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
      */
     public void cloneServiceOptionFees(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException
     {
-        List<ServiceOptionsFees> serviceOptionsFees = this.serviceOptionsFeesPersistence.findByServiceOption(Long.valueOf(oldServiceOptionIndex));
+        List<ServiceOptionsFees> serviceOptionsFees = this.serviceOptionsFeesPersistence.findByServiceOption(Long.valueOf(oldServiceOptionIndex),
+                CompanyThreadLocal.getCompanyId());
         for (ServiceOptionsFees serviceOptionsFee : serviceOptionsFees)
         {
             ServiceOptionsFees cloneServiceOptionsFees = (ServiceOptionsFees) serviceOptionsFee.clone();

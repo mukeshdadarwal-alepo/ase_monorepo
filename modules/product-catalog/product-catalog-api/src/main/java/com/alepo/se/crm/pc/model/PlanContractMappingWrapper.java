@@ -43,6 +43,7 @@ public class PlanContractMappingWrapper extends BaseModelWrapper<PlanContractMap
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("planContractMappingIndex", getPlanContractMappingIndex());
         attributes.put("planIndex", getPlanIndex());
         attributes.put("contractIndex", getContractIndex());
@@ -53,6 +54,11 @@ public class PlanContractMappingWrapper extends BaseModelWrapper<PlanContractMap
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long planContractMappingIndex = (Long) attributes.get("planContractMappingIndex");
         if (planContractMappingIndex != null)
         {
@@ -68,6 +74,18 @@ public class PlanContractMappingWrapper extends BaseModelWrapper<PlanContractMap
         {
             setContractIndex(contractIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this plan contract mapping.
+     *
+     * @return the company ID of this plan contract mapping
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -123,6 +141,18 @@ public class PlanContractMappingWrapper extends BaseModelWrapper<PlanContractMap
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this plan contract mapping.
+     *
+     * @param companyId the company ID of this plan contract mapping
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

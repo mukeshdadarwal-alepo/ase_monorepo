@@ -11,8 +11,8 @@
  */
 package com.alepo.se.crm.pc.service;
 
-import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 
@@ -44,6 +45,17 @@ public class TagsAndTokensLocalServiceUtil
      * Never modify this class directly. Add custom service methods to
      * <code>com.alepo.se.crm.pc.service.impl.TagsAndTokensLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
+     */
+    /**
+     * Adds tags and tokens to the entity specified by the entityIndex. This method may
+     * throw a SystemException if there is a problem adding the tags and tokens.
+     *
+     * @param entityIndex The index identifying the entity to which tags and tokens will
+     *            be added.
+     * @param entity The class of the entity that will receive the tags and tokens.
+     * @param tags The string containing the tags and tokens to be added.
+     * @throws SystemException If a system-level error occurs during the addition
+     *             process. @AIGeneratedComment.
      */
     public static void addTagsAndTokens(long entityIndex, Class<?> entity, String tags) throws SystemException
     {
@@ -101,6 +113,15 @@ public class TagsAndTokensLocalServiceUtil
     }
 
 
+    /**
+     * Deletes tags associated with a given entity and entityIndex. This method can throw
+     * a SystemException if there is an error during the deletion process.
+     *
+     * @param enitity The class of the entity from which tags will be deleted.
+     * @param entityIndex The index of the entity whose tags are to be deleted.
+     * @throws SystemException If a system-level error occurs during tag
+     *             deletion. @AIGeneratedComment.
+     */
     public static void deleteTags(Class<?> enitity, long entityIndex) throws SystemException
     {
         getService().deleteTags(enitity, entityIndex);
@@ -277,18 +298,48 @@ public class TagsAndTokensLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of service tags and tokens associated with the specified plan
+     * name. This method may throw a SystemException if there is an issue during the
+     * retrieval process.
+     *
+     * @param planName The name of the plan for which to retrieve tags and tokens.
+     * @return A list of strings representing the service tags and tokens.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
+     */
     public static List<String> getServiceTagsAndTokensListByPlan(String planName) throws SystemException
     {
         return getService().getServiceTagsAndTokensListByPlan(planName);
     }
 
 
+    /**
+     * Retrieves the tag associated with a specific entity and entityIndex. This method
+     * can throw a SystemException if an error occurs during the retrieval.
+     *
+     * @param entityIndex The index of the entity whose tag is to be retrieved.
+     * @param entity The class of the entity for which the tag is to be retrieved.
+     * @return The tag as a String, or null if not found.
+     * @throws SystemException If a system-level error occurs during
+     *             retrieval. @AIGeneratedComment.
+     */
     public static String getTag(long entityIndex, Class<?> entity) throws SystemException
     {
         return getService().getTag(entityIndex, entity);
     }
 
 
+    /**
+     * Retrieves a list of TagsAndTokens for a given entity identified by entityIndex.
+     * This method may throw a SystemException if there is an error during the retrieval
+     * process.
+     *
+     * @param entityIndex The index that identifies the entity.
+     * @param entity The class of the entity for which to retrieve TagsAndTokens.
+     * @return A list of TagsAndTokens associated with the specified entity.
+     * @throws SystemException If a system-level error occurs during
+     *             retrieval. @AIGeneratedComment.
+     */
     public static List<TagsAndTokens> getTagsAndTokens(long entityIndex, Class<?> entity) throws SystemException
     {
         return getService().getTagsAndTokens(entityIndex, entity);
@@ -346,9 +397,16 @@ public class TagsAndTokensLocalServiceUtil
 
 
     /**
-     * Returns the tags and tokens based on plan index
+     * Fetches a list of TagsAndTokens objects associated with the plan specified by
+     * planIndex. This method may throw a SystemException or NoSuchTagsAndTokensException
+     * if the plan is not found or another issue occurs.
      *
-     * @throws NoSuchTagsAndTokensException
+     * @param planIndex The index of the plan for which to retrieve the TagsAndTokens
+     *            objects.
+     * @return A list of TagsAndTokens objects related to the specified plan.
+     * @throws SystemException If a system-level error occurs during retrieval.
+     * @throws NoSuchTagsAndTokensException If no TagsAndTokens are found for the
+     *             specified plan index. @AIGeneratedComment.
      */
     public static List<TagsAndTokens> getTagsAndTokensListByPlan(long planIndex)
             throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException, SystemException

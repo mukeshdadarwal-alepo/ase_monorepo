@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,12 +73,13 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
      * instead.
      */
     public static final String TABLE_NAME = "packageadvisorlog";
-    public static final Object[][] TABLE_COLUMNS = {{"PackageAdvisorLogIndex", Types.BIGINT}, {"sessionID", Types.VARCHAR}, {"UserID", Types.INTEGER},
-            {"TotalUsage", Types.INTEGER}, {"InputPlanPeriod", Types.VARCHAR}, {"InputBillType", Types.VARCHAR}, {"Timestamp", Types.TIMESTAMP},
-            {"SuggestedPlanList", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PackageAdvisorLogIndex", Types.BIGINT},
+            {"sessionID", Types.VARCHAR}, {"UserID", Types.INTEGER}, {"TotalUsage", Types.INTEGER}, {"InputPlanPeriod", Types.VARCHAR},
+            {"InputBillType", Types.VARCHAR}, {"Timestamp", Types.TIMESTAMP}, {"SuggestedPlanList", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PackageAdvisorLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("sessionID", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("UserID", Types.INTEGER);
@@ -87,7 +89,7 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
         TABLE_COLUMNS_MAP.put("Timestamp", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("SuggestedPlanList", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table packageadvisorlog (PackageAdvisorLogIndex LONG not null primary key,sessionID VARCHAR(75) null,UserID INTEGER,TotalUsage INTEGER,InputPlanPeriod VARCHAR(75) null,InputBillType VARCHAR(75) null,Timestamp DATE null,SuggestedPlanList VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table packageadvisorlog (companyId LONG,PackageAdvisorLogIndex LONG not null primary key,sessionID VARCHAR(75) null,UserID INTEGER,TotalUsage INTEGER,InputPlanPeriod VARCHAR(75) null,InputBillType VARCHAR(75) null,Timestamp DATE null,SuggestedPlanList VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table packageadvisorlog";
     public static final String ORDER_BY_JPQL = " ORDER BY packageAdvisorLog.packageAdvisorLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY packageadvisorlog.PackageAdvisorLogIndex ASC";
@@ -98,7 +100,12 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PACKAGEADVISORLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PACKAGEADVISORLOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -134,6 +141,7 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
             return null;
         }
         PackageAdvisorLog model = new PackageAdvisorLogImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPackageAdvisorLogIndex(soapModel.getPackageAdvisorLogIndex());
         model.setSessionID(soapModel.getSessionID());
         model.setUserID(soapModel.getUserID());
@@ -288,6 +296,8 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
     {
         Map<String, Function<PackageAdvisorLog, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PackageAdvisorLog, Object>>();
         Map<String, BiConsumer<PackageAdvisorLog, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PackageAdvisorLog, ?>>();
+        attributeGetterFunctions.put("companyId", PackageAdvisorLog::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PackageAdvisorLog, Long>) PackageAdvisorLog::setCompanyId);
         attributeGetterFunctions.put("packageAdvisorLogIndex", PackageAdvisorLog::getPackageAdvisorLogIndex);
         attributeSetterBiConsumers.put("packageAdvisorLogIndex", (BiConsumer<PackageAdvisorLog, Long>) PackageAdvisorLog::setPackageAdvisorLogIndex);
         attributeGetterFunctions.put("sessionID", PackageAdvisorLog::getSessionID);
@@ -306,6 +316,36 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
         attributeSetterBiConsumers.put("suggestedPlanList", (BiConsumer<PackageAdvisorLog, String>) PackageAdvisorLog::setSuggestedPlanList);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -513,7 +553,7 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PackageAdvisorLog.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PackageAdvisorLog.class.getName(), getPrimaryKey());
     }
 
 
@@ -541,6 +581,7 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
     public Object clone()
     {
         PackageAdvisorLogImpl packageAdvisorLogImpl = new PackageAdvisorLogImpl();
+        packageAdvisorLogImpl.setCompanyId(getCompanyId());
         packageAdvisorLogImpl.setPackageAdvisorLogIndex(getPackageAdvisorLogIndex());
         packageAdvisorLogImpl.setSessionID(getSessionID());
         packageAdvisorLogImpl.setUserID(getUserID());
@@ -638,6 +679,7 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
     public CacheModel<PackageAdvisorLog> toCacheModel()
     {
         PackageAdvisorLogCacheModel packageAdvisorLogCacheModel = new PackageAdvisorLogCacheModel();
+        packageAdvisorLogCacheModel.companyId = getCompanyId();
         packageAdvisorLogCacheModel.packageAdvisorLogIndex = getPackageAdvisorLogIndex();
         packageAdvisorLogCacheModel.sessionID = getSessionID();
         String sessionID = packageAdvisorLogCacheModel.sessionID;
@@ -730,6 +772,7 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
         private static final Function<InvocationHandler, PackageAdvisorLog> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _packageAdvisorLogIndex;
     private String _sessionID;
     private int _userID;
@@ -769,6 +812,7 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PackageAdvisorLogIndex", _packageAdvisorLogIndex);
         _columnOriginalValues.put("sessionID", _sessionID);
         _columnOriginalValues.put("UserID", _userID);
@@ -804,14 +848,15 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PackageAdvisorLogIndex", 1L);
-        columnBitmasks.put("sessionID", 2L);
-        columnBitmasks.put("UserID", 4L);
-        columnBitmasks.put("TotalUsage", 8L);
-        columnBitmasks.put("InputPlanPeriod", 16L);
-        columnBitmasks.put("InputBillType", 32L);
-        columnBitmasks.put("Timestamp", 64L);
-        columnBitmasks.put("SuggestedPlanList", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PackageAdvisorLogIndex", 2L);
+        columnBitmasks.put("sessionID", 4L);
+        columnBitmasks.put("UserID", 8L);
+        columnBitmasks.put("TotalUsage", 16L);
+        columnBitmasks.put("InputPlanPeriod", 32L);
+        columnBitmasks.put("InputBillType", 64L);
+        columnBitmasks.put("Timestamp", 128L);
+        columnBitmasks.put("SuggestedPlanList", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

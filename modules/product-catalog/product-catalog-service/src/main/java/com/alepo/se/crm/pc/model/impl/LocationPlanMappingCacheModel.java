@@ -62,8 +62,10 @@ public class LocationPlanMappingCacheModel implements CacheModel<LocationPlanMap
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{locationPlanMappingIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", locationPlanMappingIndex=");
         sb.append(locationPlanMappingIndex);
         sb.append(", locationIndex=");
         sb.append(locationIndex);
@@ -78,6 +80,7 @@ public class LocationPlanMappingCacheModel implements CacheModel<LocationPlanMap
     public LocationPlanMapping toEntityModel()
     {
         LocationPlanMappingImpl locationPlanMappingImpl = new LocationPlanMappingImpl();
+        locationPlanMappingImpl.setCompanyId(companyId);
         locationPlanMappingImpl.setLocationPlanMappingIndex(locationPlanMappingIndex);
         locationPlanMappingImpl.setLocationIndex(locationIndex);
         locationPlanMappingImpl.setPlanIndex(planIndex);
@@ -89,6 +92,7 @@ public class LocationPlanMappingCacheModel implements CacheModel<LocationPlanMap
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         locationPlanMappingIndex = objectInput.readLong();
         locationIndex = objectInput.readLong();
         planIndex = objectInput.readLong();
@@ -98,11 +102,13 @@ public class LocationPlanMappingCacheModel implements CacheModel<LocationPlanMap
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(locationPlanMappingIndex);
         objectOutput.writeLong(locationIndex);
         objectOutput.writeLong(planIndex);
     }
 
+    public long companyId;
     public long locationPlanMappingIndex;
     public long locationIndex;
     public long planIndex;

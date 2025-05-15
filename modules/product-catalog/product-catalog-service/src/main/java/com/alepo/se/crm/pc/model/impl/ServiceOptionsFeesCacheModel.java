@@ -62,8 +62,10 @@ public class ServiceOptionsFeesCacheModel implements CacheModel<ServiceOptionsFe
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{serviceOptionFeeIndex=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serviceOptionFeeIndex=");
         sb.append(serviceOptionFeeIndex);
         sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
@@ -88,6 +90,7 @@ public class ServiceOptionsFeesCacheModel implements CacheModel<ServiceOptionsFe
     public ServiceOptionsFees toEntityModel()
     {
         ServiceOptionsFeesImpl serviceOptionsFeesImpl = new ServiceOptionsFeesImpl();
+        serviceOptionsFeesImpl.setCompanyId(companyId);
         serviceOptionsFeesImpl.setServiceOptionFeeIndex(serviceOptionFeeIndex);
         serviceOptionsFeesImpl.setServiceOptionIndex(serviceOptionIndex);
         serviceOptionsFeesImpl.setFeeTypeIndex(feeTypeIndex);
@@ -111,6 +114,7 @@ public class ServiceOptionsFeesCacheModel implements CacheModel<ServiceOptionsFe
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serviceOptionFeeIndex = objectInput.readLong();
         serviceOptionIndex = objectInput.readLong();
         feeTypeIndex = objectInput.readLong();
@@ -125,6 +129,7 @@ public class ServiceOptionsFeesCacheModel implements CacheModel<ServiceOptionsFe
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serviceOptionFeeIndex);
         objectOutput.writeLong(serviceOptionIndex);
         objectOutput.writeLong(feeTypeIndex);
@@ -142,6 +147,7 @@ public class ServiceOptionsFeesCacheModel implements CacheModel<ServiceOptionsFe
         objectOutput.writeInt(feeCategory);
     }
 
+    public long companyId;
     public long serviceOptionFeeIndex;
     public long serviceOptionIndex;
     public long feeTypeIndex;

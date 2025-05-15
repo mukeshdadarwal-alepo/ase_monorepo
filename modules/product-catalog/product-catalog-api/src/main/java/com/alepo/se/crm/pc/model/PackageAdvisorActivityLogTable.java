@@ -28,6 +28,7 @@ public class PackageAdvisorActivityLogTable extends BaseTable<PackageAdvisorActi
 {
 
     public static final PackageAdvisorActivityLogTable INSTANCE = new PackageAdvisorActivityLogTable();
+    public final Column<PackageAdvisorActivityLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PackageAdvisorActivityLogTable, Long> packageAdvisorActivityLogID = createColumn("PackageAdvisorActivityLogID", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PackageAdvisorActivityLogTable, Long> packageAdvisorLogIndex = createColumn("PackageAdvisorLogIndex", Long.class,

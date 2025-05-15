@@ -42,16 +42,19 @@ public interface BillingPolicyPersistence extends BasePersistence<BillingPolicy>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the billing policies where taxPolicyIndex = &#63;.
+     * Returns all the billing policies where taxPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @return the matching billing policies
      */
-    public java.util.List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex);
+    public java.util.List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId);
 
 
     /**
-     * Returns a range of all the billing policies where taxPolicyIndex = &#63;.
+     * Returns a range of all the billing policies where taxPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,15 +68,17 @@ public interface BillingPolicyPersistence extends BasePersistence<BillingPolicy>
      * </p>
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billing policies
      * @param end the upper bound of the range of billing policies (not inclusive)
      * @return the range of matching billing policies
      */
-    public java.util.List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, int start, int end);
+    public java.util.List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;.
+     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -87,18 +92,20 @@ public interface BillingPolicyPersistence extends BasePersistence<BillingPolicy>
      * </p>
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billing policies
      * @param end the upper bound of the range of billing policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching billing policies
      */
-    public java.util.List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, int start, int end,
+    public java.util.List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;.
+     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -112,6 +119,7 @@ public interface BillingPolicyPersistence extends BasePersistence<BillingPolicy>
      * </p>
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billing policies
      * @param end the upper bound of the range of billing policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -119,148 +127,336 @@ public interface BillingPolicyPersistence extends BasePersistence<BillingPolicy>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching billing policies
      */
-    public java.util.List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, int start, int end,
+    public java.util.List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching billing policy
      * @throws NoSuchBillingPolicyException if a matching billing policy could not be
      *             found
      */
-    public BillingPolicy findBytaxTypeIndex_First(int taxPolicyIndex,
+    public BillingPolicy findBytaxTypeIndex_First(int taxPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator) throws NoSuchBillingPolicyException;
 
 
     /**
-     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching billing policy, or <code>null</code> if a matching
      *         billing policy could not be found
      */
-    public BillingPolicy fetchBytaxTypeIndex_First(int taxPolicyIndex,
+    public BillingPolicy fetchBytaxTypeIndex_First(int taxPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator);
 
 
     /**
-     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching billing policy
      * @throws NoSuchBillingPolicyException if a matching billing policy could not be
      *             found
      */
-    public BillingPolicy findBytaxTypeIndex_Last(int taxPolicyIndex,
+    public BillingPolicy findBytaxTypeIndex_Last(int taxPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator) throws NoSuchBillingPolicyException;
 
 
     /**
-     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching billing policy, or <code>null</code> if a matching
      *         billing policy could not be found
      */
-    public BillingPolicy fetchBytaxTypeIndex_Last(int taxPolicyIndex,
+    public BillingPolicy fetchBytaxTypeIndex_Last(int taxPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator);
 
 
     /**
      * Returns the billing policies before and after the current billing policy in the
-     * ordered set where taxPolicyIndex = &#63;.
+     * ordered set where taxPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param billingPolicyIndex the primary key of the current billing policy
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next billing policy
      * @throws NoSuchBillingPolicyException if a billing policy with the primary key could
      *             not be found
      */
-    public BillingPolicy[] findBytaxTypeIndex_PrevAndNext(long billingPolicyIndex, int taxPolicyIndex,
+    public BillingPolicy[] findBytaxTypeIndex_PrevAndNext(long billingPolicyIndex, int taxPolicyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator) throws NoSuchBillingPolicyException;
 
 
     /**
-     * Removes all the billing policies where taxPolicyIndex = &#63; from the database.
+     * Removes all the billing policies where taxPolicyIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      */
-    public void removeBytaxTypeIndex(int taxPolicyIndex);
+    public void removeBytaxTypeIndex(int taxPolicyIndex, long companyId);
 
 
     /**
-     * Returns the number of billing policies where taxPolicyIndex = &#63;.
+     * Returns the number of billing policies where taxPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @return the number of matching billing policies
      */
-    public int countBytaxTypeIndex(int taxPolicyIndex);
+    public int countBytaxTypeIndex(int taxPolicyIndex, long companyId);
 
 
     /**
-     * Returns the billing policy where billingPolicyName = &#63; or throws a
-     * <code>NoSuchBillingPolicyException</code> if it could not be found.
+     * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchBillingPolicyException</code> if it could not be found.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the matching billing policy
      * @throws NoSuchBillingPolicyException if a matching billing policy could not be
      *             found
      */
-    public BillingPolicy findByBillingPolicyName(String billingPolicyName) throws NoSuchBillingPolicyException;
+    public BillingPolicy findByBillingPolicyName(String billingPolicyName, long companyId) throws NoSuchBillingPolicyException;
 
 
     /**
-     * Returns the billing policy where billingPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the matching billing policy, or <code>null</code> if a matching billing
      *         policy could not be found
      */
-    public BillingPolicy fetchByBillingPolicyName(String billingPolicyName);
+    public BillingPolicy fetchByBillingPolicyName(String billingPolicyName, long companyId);
 
 
     /**
-     * Returns the billing policy where billingPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching billing policy, or <code>null</code> if a matching billing
      *         policy could not be found
      */
-    public BillingPolicy fetchByBillingPolicyName(String billingPolicyName, boolean useFinderCache);
+    public BillingPolicy fetchByBillingPolicyName(String billingPolicyName, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the billing policy where billingPolicyName = &#63; from the database.
+     * Removes the billing policy where billingPolicyName = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the billing policy that was removed
      */
-    public BillingPolicy removeByBillingPolicyName(String billingPolicyName) throws NoSuchBillingPolicyException;
+    public BillingPolicy removeByBillingPolicyName(String billingPolicyName, long companyId) throws NoSuchBillingPolicyException;
 
 
     /**
-     * Returns the number of billing policies where billingPolicyName = &#63;.
+     * Returns the number of billing policies where billingPolicyName = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the number of matching billing policies
      */
-    public int countByBillingPolicyName(String billingPolicyName);
+    public int countByBillingPolicyName(String billingPolicyName, long companyId);
+
+
+    /**
+     * Returns all the billing policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching billing policies
+     */
+    public java.util.List<BillingPolicy> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the billing policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billing policies
+     * @param end the upper bound of the range of billing policies (not inclusive)
+     * @return the range of matching billing policies
+     */
+    public java.util.List<BillingPolicy> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the billing policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billing policies
+     * @param end the upper bound of the range of billing policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching billing policies
+     */
+    public java.util.List<BillingPolicy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the billing policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billing policies
+     * @param end the upper bound of the range of billing policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching billing policies
+     */
+    public java.util.List<BillingPolicy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching billing policy
+     * @throws NoSuchBillingPolicyException if a matching billing policy could not be
+     *             found
+     */
+    public BillingPolicy findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator)
+            throws NoSuchBillingPolicyException;
+
+
+    /**
+     * Returns the first billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching billing policy, or <code>null</code> if a matching
+     *         billing policy could not be found
+     */
+    public BillingPolicy fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator);
+
+
+    /**
+     * Returns the last billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching billing policy
+     * @throws NoSuchBillingPolicyException if a matching billing policy could not be
+     *             found
+     */
+    public BillingPolicy findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator)
+            throws NoSuchBillingPolicyException;
+
+
+    /**
+     * Returns the last billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching billing policy, or <code>null</code> if a matching
+     *         billing policy could not be found
+     */
+    public BillingPolicy fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator);
+
+
+    /**
+     * Returns the billing policies before and after the current billing policy in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param billingPolicyIndex the primary key of the current billing policy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next billing policy
+     * @throws NoSuchBillingPolicyException if a billing policy with the primary key could
+     *             not be found
+     */
+    public BillingPolicy[] findByCompanyId_PrevAndNext(long billingPolicyIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BillingPolicy> orderByComparator) throws NoSuchBillingPolicyException;
+
+
+    /**
+     * Removes all the billing policies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of billing policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching billing policies
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

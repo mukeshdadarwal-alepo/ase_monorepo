@@ -11,13 +11,14 @@
  */
 package com.alepo.se.crm.pc.service.persistence;
 
-import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -137,19 +138,21 @@ public class TagsAndTokensUtil
 
 
     /**
-     * Returns all the tags and tokenses where entityIndex = &#63;.
+     * Returns all the tags and tokenses where entityIndex = &#63; and companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @return the matching tags and tokenses
      */
-    public static List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex)
+    public static List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId)
     {
-        return getPersistence().findByTagsAndTokensByPlan(entityIndex);
+        return getPersistence().findByTagsAndTokensByPlan(entityIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the tags and tokenses where entityIndex = &#63;.
+     * Returns a range of all the tags and tokenses where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -163,18 +166,20 @@ public class TagsAndTokensUtil
      * </p>
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tags and tokenses
      * @param end the upper bound of the range of tags and tokenses (not inclusive)
      * @return the range of matching tags and tokenses
      */
-    public static List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, int start, int end)
+    public static List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByTagsAndTokensByPlan(entityIndex, start, end);
+        return getPersistence().findByTagsAndTokensByPlan(entityIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63;.
+     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -188,21 +193,23 @@ public class TagsAndTokensUtil
      * </p>
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tags and tokenses
      * @param end the upper bound of the range of tags and tokenses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching tags and tokenses
      */
-    public static List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, int start, int end,
+    public static List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId, int start, int end,
             OrderByComparator<TagsAndTokens> orderByComparator)
     {
-        return getPersistence().findByTagsAndTokensByPlan(entityIndex, start, end, orderByComparator);
+        return getPersistence().findByTagsAndTokensByPlan(entityIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63;.
+     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -216,6 +223,7 @@ public class TagsAndTokensUtil
      * </p>
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tags and tokenses
      * @param end the upper bound of the range of tags and tokenses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -223,201 +231,419 @@ public class TagsAndTokensUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching tags and tokenses
      */
-    public static List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, int start, int end,
+    public static List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId, int start, int end,
             OrderByComparator<TagsAndTokens> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByTagsAndTokensByPlan(entityIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByTagsAndTokensByPlan(entityIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first tags and tokens in the ordered set where entityIndex = &#63;.
+     * Returns the first tags and tokens in the ordered set where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tags and tokens
      * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
      *             found
      */
-    public static TagsAndTokens findByTagsAndTokensByPlan_First(long entityIndex, OrderByComparator<TagsAndTokens> orderByComparator)
+    public static TagsAndTokens findByTagsAndTokensByPlan_First(long entityIndex, long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
     {
-        return getPersistence().findByTagsAndTokensByPlan_First(entityIndex, orderByComparator);
+        return getPersistence().findByTagsAndTokensByPlan_First(entityIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first tags and tokens in the ordered set where entityIndex = &#63;.
+     * Returns the first tags and tokens in the ordered set where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tags and tokens, or <code>null</code> if a matching tags
      *         and tokens could not be found
      */
-    public static TagsAndTokens fetchByTagsAndTokensByPlan_First(long entityIndex, OrderByComparator<TagsAndTokens> orderByComparator)
+    public static TagsAndTokens fetchByTagsAndTokensByPlan_First(long entityIndex, long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
     {
-        return getPersistence().fetchByTagsAndTokensByPlan_First(entityIndex, orderByComparator);
+        return getPersistence().fetchByTagsAndTokensByPlan_First(entityIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last tags and tokens in the ordered set where entityIndex = &#63;.
+     * Returns the last tags and tokens in the ordered set where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tags and tokens
      * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
      *             found
      */
-    public static TagsAndTokens findByTagsAndTokensByPlan_Last(long entityIndex, OrderByComparator<TagsAndTokens> orderByComparator)
+    public static TagsAndTokens findByTagsAndTokensByPlan_Last(long entityIndex, long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
     {
-        return getPersistence().findByTagsAndTokensByPlan_Last(entityIndex, orderByComparator);
+        return getPersistence().findByTagsAndTokensByPlan_Last(entityIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last tags and tokens in the ordered set where entityIndex = &#63;.
+     * Returns the last tags and tokens in the ordered set where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tags and tokens, or <code>null</code> if a matching tags
      *         and tokens could not be found
      */
-    public static TagsAndTokens fetchByTagsAndTokensByPlan_Last(long entityIndex, OrderByComparator<TagsAndTokens> orderByComparator)
+    public static TagsAndTokens fetchByTagsAndTokensByPlan_Last(long entityIndex, long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
     {
-        return getPersistence().fetchByTagsAndTokensByPlan_Last(entityIndex, orderByComparator);
+        return getPersistence().fetchByTagsAndTokensByPlan_Last(entityIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the tags and tokenses before and after the current tags and tokens in the
-     * ordered set where entityIndex = &#63;.
+     * ordered set where entityIndex = &#63; and companyId = &#63;.
      *
      * @param tagsAndTokensPK the primary key of the current tags and tokens
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tags and tokens
      * @throws NoSuchTagsAndTokensException if a tags and tokens with the primary key
      *             could not be found
      */
-    public static TagsAndTokens[] findByTagsAndTokensByPlan_PrevAndNext(TagsAndTokensPK tagsAndTokensPK, long entityIndex,
+    public static TagsAndTokens[] findByTagsAndTokensByPlan_PrevAndNext(TagsAndTokensPK tagsAndTokensPK, long entityIndex, long companyId,
             OrderByComparator<TagsAndTokens> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
     {
-        return getPersistence().findByTagsAndTokensByPlan_PrevAndNext(tagsAndTokensPK, entityIndex, orderByComparator);
+        return getPersistence().findByTagsAndTokensByPlan_PrevAndNext(tagsAndTokensPK, entityIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the tags and tokenses where entityIndex = &#63; from the database.
+     * Removes all the tags and tokenses where entityIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      */
-    public static void removeByTagsAndTokensByPlan(long entityIndex)
+    public static void removeByTagsAndTokensByPlan(long entityIndex, long companyId)
     {
-        getPersistence().removeByTagsAndTokensByPlan(entityIndex);
+        getPersistence().removeByTagsAndTokensByPlan(entityIndex, companyId);
     }
 
 
     /**
-     * Returns the number of tags and tokenses where entityIndex = &#63;.
+     * Returns the number of tags and tokenses where entityIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @return the number of matching tags and tokenses
      */
-    public static int countByTagsAndTokensByPlan(long entityIndex)
+    public static int countByTagsAndTokensByPlan(long entityIndex, long companyId)
     {
-        return getPersistence().countByTagsAndTokensByPlan(entityIndex);
+        return getPersistence().countByTagsAndTokensByPlan(entityIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the tags and tokenses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tags and tokenses
+     */
+    public static List<TagsAndTokens> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the tags and tokenses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TagsAndTokensModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tags and tokenses
+     * @param end the upper bound of the range of tags and tokenses (not inclusive)
+     * @return the range of matching tags and tokenses
+     */
+    public static List<TagsAndTokens> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tags and tokenses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TagsAndTokensModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tags and tokenses
+     * @param end the upper bound of the range of tags and tokenses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tags and tokenses
+     */
+    public static List<TagsAndTokens> findByCompanyId(long companyId, int start, int end, OrderByComparator<TagsAndTokens> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tags and tokenses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TagsAndTokensModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tags and tokenses
+     * @param end the upper bound of the range of tags and tokenses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tags and tokenses
+     */
+    public static List<TagsAndTokens> findByCompanyId(long companyId, int start, int end, OrderByComparator<TagsAndTokens> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first tags and tokens in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tags and tokens
+     * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
+     *             found
+     */
+    public static TagsAndTokens findByCompanyId_First(long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first tags and tokens in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tags and tokens, or <code>null</code> if a matching tags
+     *         and tokens could not be found
+     */
+    public static TagsAndTokens fetchByCompanyId_First(long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tags and tokens in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tags and tokens
+     * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
+     *             found
+     */
+    public static TagsAndTokens findByCompanyId_Last(long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tags and tokens in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tags and tokens, or <code>null</code> if a matching tags
+     *         and tokens could not be found
+     */
+    public static TagsAndTokens fetchByCompanyId_Last(long companyId, OrderByComparator<TagsAndTokens> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the tags and tokenses before and after the current tags and tokens in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param tagsAndTokensPK the primary key of the current tags and tokens
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tags and tokens
+     * @throws NoSuchTagsAndTokensException if a tags and tokens with the primary key
+     *             could not be found
+     */
+    public static TagsAndTokens[] findByCompanyId_PrevAndNext(TagsAndTokensPK tagsAndTokensPK, long companyId,
+            OrderByComparator<TagsAndTokens> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(tagsAndTokensPK, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the tags and tokenses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of tags and tokenses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tags and tokenses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; or throws a <code>NoSuchTagsAndTokensException</code> if it could
-     * not be found.
+     * tagToken = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchTagsAndTokensException</code> if it could not be found.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the matching tags and tokens
      * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
      *             found
      */
-    public static TagsAndTokens findByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    public static TagsAndTokens findByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
     {
-        return getPersistence().findByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return getPersistence().findByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId);
     }
 
 
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; or returns <code>null</code> if it could not be found. Uses the
-     * finder cache.
+     * tagToken = &#63; and companyId = &#63; or returns <code>null</code> if it could not
+     * be found. Uses the finder cache.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the matching tags and tokens, or <code>null</code> if a matching tags and
      *         tokens could not be found
      */
-    public static TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    public static TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
     {
-        return getPersistence().fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return getPersistence().fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId);
     }
 
 
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; or returns <code>null</code> if it could not be found, optionally
-     * using the finder cache.
+     * tagToken = &#63; and companyId = &#63; or returns <code>null</code> if it could not
+     * be found, optionally using the finder cache.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching tags and tokens, or <code>null</code> if a matching tags and
      *         tokens could not be found
      */
-    public static TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, boolean useFinderCache)
+    public static TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, useFinderCache);
+        return getPersistence().fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; from the database.
+     * tagToken = &#63; and companyId = &#63; from the database.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the tags and tokens that was removed
      */
-    public static TagsAndTokens removeByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    public static TagsAndTokens removeByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException
     {
-        return getPersistence().removeByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return getPersistence().removeByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId);
     }
 
 
     /**
      * Returns the number of tags and tokenses where entity = &#63; and entityIndex =
-     * &#63; and tagToken = &#63;.
+     * &#63; and tagToken = &#63; and companyId = &#63;.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the number of matching tags and tokenses
      */
-    public static int countByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    public static int countByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
     {
-        return getPersistence().countByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return getPersistence().countByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, companyId);
     }
 
 

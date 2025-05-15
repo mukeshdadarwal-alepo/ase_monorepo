@@ -32,6 +32,7 @@ public class PackageAdvisorSoap implements Serializable
     public static PackageAdvisorSoap toSoapModel(PackageAdvisor model)
     {
         PackageAdvisorSoap soapModel = new PackageAdvisorSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPackageAdvisorID(model.getPackageAdvisorID());
         soapModel.setPlanID(model.getPlanID());
         soapModel.setMinUsageIndicator(model.getMinUsageIndicator());
@@ -100,6 +101,18 @@ public class PackageAdvisorSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPackageAdvisorID(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -210,6 +223,7 @@ public class PackageAdvisorSoap implements Serializable
         _SuitablePlanPeriod = SuitablePlanPeriod;
     }
 
+    private long _companyId;
     private long _packageAdvisorID;
     private int _planID;
     private double _minUsageIndicator;

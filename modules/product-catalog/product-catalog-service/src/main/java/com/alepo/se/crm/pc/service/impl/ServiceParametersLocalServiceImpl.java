@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -99,7 +100,7 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      */
     public List<ServiceParameters> getOverridenServiceParamters(int serviceIndex, int serviceOptionIndex) throws SystemException
     {
-        return this.serviceParametersPersistence.findByOverridenAllParameter(serviceIndex, serviceOptionIndex);
+        return this.serviceParametersPersistence.findByOverridenAllParameter(serviceIndex, serviceOptionIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -115,7 +116,7 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      */
     public List<ServiceParameters> getServiceParamters(int serviceIndex) throws SystemException
     {
-        return this.serviceParametersPersistence.findByOverridenAllParameter(serviceIndex, 0);
+        return this.serviceParametersPersistence.findByOverridenAllParameter(serviceIndex, 0, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -254,8 +255,10 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
         {
             synchronized (allServiceParamListMap)
             {
-                List<ServiceParameters> allParameters = ServiceParametersUtil.findByOverridenAllParameter(serviceIndex, 0);
-                List<ServiceParameters> overridenParameters = ServiceParametersUtil.findByOverridenAllParameter(serviceIndex, serviceOptionIndex);
+                List<ServiceParameters> allParameters = ServiceParametersUtil.findByOverridenAllParameter(serviceIndex, 0,
+                        CompanyThreadLocal.getCompanyId());
+                List<ServiceParameters> overridenParameters = ServiceParametersUtil.findByOverridenAllParameter(serviceIndex, serviceOptionIndex,
+                        CompanyThreadLocal.getCompanyId());
                 /**
                  * Initializes an empty HashMap to store overridden service parameters
                  * with case-sensitive keys.
@@ -304,7 +307,8 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
     {
         try
         {
-            return ServiceParametersUtil.findByOverridenParameterName(serviceParam, serviceIndex, serviceOptionIndex);
+            return ServiceParametersUtil.findByOverridenParameterName(serviceParam, serviceIndex, serviceOptionIndex,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchServiceParametersException nexception)
         {
@@ -330,7 +334,7 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
     {
         try
         {
-            return ServiceParametersUtil.findByOverridenParameterName(serviceParam, serviceIndex, 0);
+            return ServiceParametersUtil.findByOverridenParameterName(serviceParam, serviceIndex, 0, CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchServiceParametersException nexception)
         {
@@ -493,7 +497,7 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      */
     public List<ServiceParameters> getServiceParameterByInventoryType(int inventoryTypeIndex) throws SystemException
     {
-        return this.serviceParametersPersistence.findByInventoryType(inventoryTypeIndex);
+        return this.serviceParametersPersistence.findByInventoryType(inventoryTypeIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -643,7 +647,7 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
         List<ServiceParameters> serviceParameterList;
         try
         {
-            serviceParameterList = this.serviceParametersPersistence.findBySubscriptionIdentifierParameter(true);
+            serviceParameterList = this.serviceParametersPersistence.findBySubscriptionIdentifierParameter(true, CompanyThreadLocal.getCompanyId());
             serviceParameterList.forEach(item -> identifierSet.add(item.getParameterName().toLowerCase()));
         }
         catch (SystemException e)
@@ -664,7 +668,7 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      */
     public List<ServiceParameters> getSubscriptionIdentifierParameters() throws SystemException
     {
-        return this.serviceParametersPersistence.findBySubscriptionIdentifierParameter(true);
+        return this.serviceParametersPersistence.findBySubscriptionIdentifierParameter(true, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -687,7 +691,8 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
         List<ServiceParameters> serviceParameterList;
         try
         {
-            serviceParameterList = this.serviceParametersPersistence.findByServiceAndSubscriptionIdentifierParameter(serviceIndex, true);
+            serviceParameterList = this.serviceParametersPersistence.findByServiceAndSubscriptionIdentifierParameter(serviceIndex, true,
+                    CompanyThreadLocal.getCompanyId());
             serviceParameterList.forEach(item -> identifierSet.add(item.getParameterName().toLowerCase()));
         }
         catch (SystemException e)
@@ -721,7 +726,7 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
             long serviceParameterIndex = param.getServiceParameterIndex();
             logger.debug(param.getParameterName());
             List<ParameterMapping> parameterMappingList = ParameterMappingUtil.findByProvisioningTargetAndServiceParameter(taregetIndex,
-                    serviceParameterIndex);
+                    serviceParameterIndex, CompanyThreadLocal.getCompanyId());
             if (parameterMappingList.size() != 0)
             {
                 ParameterMapping parameterMapping = parameterMappingList.get(0);

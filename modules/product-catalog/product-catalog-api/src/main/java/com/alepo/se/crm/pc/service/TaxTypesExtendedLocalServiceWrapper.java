@@ -249,6 +249,12 @@ public class TaxTypesExtendedLocalServiceWrapper implements ServiceWrapper<TaxTy
     }
 
 
+    /**
+     * Retrieves the TaxTypesExtended entity based on the provided tax type index.
+     *
+     * @param taxTypeIndex The index of the tax type to search for.
+     * @return The TaxTypesExtended entity if found, otherwise null. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.pc.model.TaxTypesExtended findByTaxTypeIndex(long taxTypeIndex)
     {

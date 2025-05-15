@@ -72,16 +72,17 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
      * interface instead.
      */
     public static final String TABLE_NAME = "LocationPlanMappings";
-    public static final Object[][] TABLE_COLUMNS = {{"locationPlanMappingIndex", Types.BIGINT}, {"locationIndex", Types.BIGINT},
-            {"planIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"locationPlanMappingIndex", Types.BIGINT},
+            {"locationIndex", Types.BIGINT}, {"planIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("locationPlanMappingIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("locationIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("planIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table LocationPlanMappings (locationPlanMappingIndex LONG not null primary key,locationIndex LONG,planIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table LocationPlanMappings (companyId LONG,locationPlanMappingIndex LONG not null primary key,locationIndex LONG,planIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table LocationPlanMappings";
     public static final String ORDER_BY_JPQL = " ORDER BY locationPlanMapping.locationPlanMappingIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY LocationPlanMappings.locationPlanMappingIndex ASC";
@@ -92,12 +93,17 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long LOCATIONPLANMAPPINGINDEX_COLUMN_BITMASK = 2L;
+    public static final long PLANINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long LOCATIONPLANMAPPINGINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -133,6 +139,7 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
             return null;
         }
         LocationPlanMapping model = new LocationPlanMappingImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setLocationPlanMappingIndex(soapModel.getLocationPlanMappingIndex());
         model.setLocationIndex(soapModel.getLocationIndex());
         model.setPlanIndex(soapModel.getPlanIndex());
@@ -282,6 +289,8 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
     {
         Map<String, Function<LocationPlanMapping, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<LocationPlanMapping, Object>>();
         Map<String, BiConsumer<LocationPlanMapping, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<LocationPlanMapping, ?>>();
+        attributeGetterFunctions.put("companyId", LocationPlanMapping::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<LocationPlanMapping, Long>) LocationPlanMapping::setCompanyId);
         attributeGetterFunctions.put("locationPlanMappingIndex", LocationPlanMapping::getLocationPlanMappingIndex);
         attributeSetterBiConsumers.put("locationPlanMappingIndex",
                 (BiConsumer<LocationPlanMapping, Long>) LocationPlanMapping::setLocationPlanMappingIndex);
@@ -291,6 +300,36 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
         attributeSetterBiConsumers.put("planIndex", (BiConsumer<LocationPlanMapping, Long>) LocationPlanMapping::setPlanIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -386,7 +425,7 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, LocationPlanMapping.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), LocationPlanMapping.class.getName(), getPrimaryKey());
     }
 
 
@@ -414,6 +453,7 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
     public Object clone()
     {
         LocationPlanMappingImpl locationPlanMappingImpl = new LocationPlanMappingImpl();
+        locationPlanMappingImpl.setCompanyId(getCompanyId());
         locationPlanMappingImpl.setLocationPlanMappingIndex(getLocationPlanMappingIndex());
         locationPlanMappingImpl.setLocationIndex(getLocationIndex());
         locationPlanMappingImpl.setPlanIndex(getPlanIndex());
@@ -506,6 +546,7 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
     public CacheModel<LocationPlanMapping> toCacheModel()
     {
         LocationPlanMappingCacheModel locationPlanMappingCacheModel = new LocationPlanMappingCacheModel();
+        locationPlanMappingCacheModel.companyId = getCompanyId();
         locationPlanMappingCacheModel.locationPlanMappingIndex = getLocationPlanMappingIndex();
         locationPlanMappingCacheModel.locationIndex = getLocationIndex();
         locationPlanMappingCacheModel.planIndex = getPlanIndex();
@@ -565,6 +606,7 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
         private static final Function<InvocationHandler, LocationPlanMapping> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _locationPlanMappingIndex;
     private long _locationIndex;
     private long _planIndex;
@@ -598,6 +640,7 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("locationPlanMappingIndex", _locationPlanMappingIndex);
         _columnOriginalValues.put("locationIndex", _locationIndex);
         _columnOriginalValues.put("planIndex", _planIndex);
@@ -615,9 +658,10 @@ public class LocationPlanMappingModelImpl extends BaseModelImpl<LocationPlanMapp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("locationPlanMappingIndex", 1L);
-        columnBitmasks.put("locationIndex", 2L);
-        columnBitmasks.put("planIndex", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("locationPlanMappingIndex", 2L);
+        columnBitmasks.put("locationIndex", 4L);
+        columnBitmasks.put("planIndex", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

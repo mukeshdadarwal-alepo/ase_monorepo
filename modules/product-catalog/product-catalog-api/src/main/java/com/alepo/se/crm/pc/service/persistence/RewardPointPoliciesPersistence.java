@@ -42,16 +42,19 @@ public interface RewardPointPoliciesPersistence extends BasePersistence<RewardPo
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the reward point policieses where planIndex = &#63;.
+     * Returns all the reward point policieses where planIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the matching reward point policieses
      */
-    public java.util.List<RewardPointPolicies> findByPlanIndex(long planIndex);
+    public java.util.List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId);
 
 
     /**
-     * Returns a range of all the reward point policieses where planIndex = &#63;.
+     * Returns a range of all the reward point policieses where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,16 +68,17 @@ public interface RewardPointPoliciesPersistence extends BasePersistence<RewardPo
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of reward point policieses
      * @param end the upper bound of the range of reward point policieses (not inclusive)
      * @return the range of matching reward point policieses
      */
-    public java.util.List<RewardPointPolicies> findByPlanIndex(long planIndex, int start, int end);
+    public java.util.List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the reward point policieses where planIndex =
-     * &#63;.
+     * Returns an ordered range of all the reward point policieses where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,19 +92,20 @@ public interface RewardPointPoliciesPersistence extends BasePersistence<RewardPo
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of reward point policieses
      * @param end the upper bound of the range of reward point policieses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching reward point policieses
      */
-    public java.util.List<RewardPointPolicies> findByPlanIndex(long planIndex, int start, int end,
+    public java.util.List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the reward point policieses where planIndex =
-     * &#63;.
+     * Returns an ordered range of all the reward point policieses where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -114,6 +119,7 @@ public interface RewardPointPoliciesPersistence extends BasePersistence<RewardPo
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of reward point policieses
      * @param end the upper bound of the range of reward point policieses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,95 +127,279 @@ public interface RewardPointPoliciesPersistence extends BasePersistence<RewardPo
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching reward point policieses
      */
-    public java.util.List<RewardPointPolicies> findByPlanIndex(long planIndex, int start, int end,
+    public java.util.List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the first reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching reward point policies
      * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
      *             could not be found
      */
-    public RewardPointPolicies findByPlanIndex_First(long planIndex,
+    public RewardPointPolicies findByPlanIndex_First(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator) throws NoSuchRewardPointPoliciesException;
 
 
     /**
-     * Returns the first reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the first reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching reward point policies, or <code>null</code> if a
      *         matching reward point policies could not be found
      */
-    public RewardPointPolicies fetchByPlanIndex_First(long planIndex,
+    public RewardPointPolicies fetchByPlanIndex_First(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator);
 
 
     /**
-     * Returns the last reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the last reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching reward point policies
      * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
      *             could not be found
      */
-    public RewardPointPolicies findByPlanIndex_Last(long planIndex,
+    public RewardPointPolicies findByPlanIndex_Last(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator) throws NoSuchRewardPointPoliciesException;
 
 
     /**
-     * Returns the last reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the last reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching reward point policies, or <code>null</code> if a matching
      *         reward point policies could not be found
      */
-    public RewardPointPolicies fetchByPlanIndex_Last(long planIndex,
+    public RewardPointPolicies fetchByPlanIndex_Last(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator);
 
 
     /**
      * Returns the reward point policieses before and after the current reward point
-     * policies in the ordered set where planIndex = &#63;.
+     * policies in the ordered set where planIndex = &#63; and companyId = &#63;.
      *
      * @param rewardPointPolicyIndex the primary key of the current reward point policies
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next reward point policies
      * @throws NoSuchRewardPointPoliciesException if a reward point policies with the
      *             primary key could not be found
      */
-    public RewardPointPolicies[] findByPlanIndex_PrevAndNext(long rewardPointPolicyIndex, long planIndex,
+    public RewardPointPolicies[] findByPlanIndex_PrevAndNext(long rewardPointPolicyIndex, long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator) throws NoSuchRewardPointPoliciesException;
 
 
     /**
-     * Removes all the reward point policieses where planIndex = &#63; from the database.
+     * Removes all the reward point policieses where planIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      */
-    public void removeByPlanIndex(long planIndex);
+    public void removeByPlanIndex(long planIndex, long companyId);
 
 
     /**
-     * Returns the number of reward point policieses where planIndex = &#63;.
+     * Returns the number of reward point policieses where planIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the number of matching reward point policieses
      */
-    public int countByPlanIndex(long planIndex);
+    public int countByPlanIndex(long planIndex, long companyId);
+
+
+    /**
+     * Returns all the reward point policieses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching reward point policieses
+     */
+    public java.util.List<RewardPointPolicies> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the reward point policieses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RewardPointPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reward point policieses
+     * @param end the upper bound of the range of reward point policieses (not inclusive)
+     * @return the range of matching reward point policieses
+     */
+    public java.util.List<RewardPointPolicies> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the reward point policieses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RewardPointPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reward point policieses
+     * @param end the upper bound of the range of reward point policieses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching reward point policieses
+     */
+    public java.util.List<RewardPointPolicies> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the reward point policieses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RewardPointPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reward point policieses
+     * @param end the upper bound of the range of reward point policieses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching reward point policieses
+     */
+    public java.util.List<RewardPointPolicies> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching reward point policies
+     * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
+     *             could not be found
+     */
+    public RewardPointPolicies findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator) throws NoSuchRewardPointPoliciesException;
+
+
+    /**
+     * Returns the first reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching reward point policies, or <code>null</code> if a
+     *         matching reward point policies could not be found
+     */
+    public RewardPointPolicies fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator);
+
+
+    /**
+     * Returns the last reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching reward point policies
+     * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
+     *             could not be found
+     */
+    public RewardPointPolicies findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator) throws NoSuchRewardPointPoliciesException;
+
+
+    /**
+     * Returns the last reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching reward point policies, or <code>null</code> if a matching
+     *         reward point policies could not be found
+     */
+    public RewardPointPolicies fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator);
+
+
+    /**
+     * Returns the reward point policieses before and after the current reward point
+     * policies in the ordered set where companyId = &#63;.
+     *
+     * @param rewardPointPolicyIndex the primary key of the current reward point policies
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next reward point policies
+     * @throws NoSuchRewardPointPoliciesException if a reward point policies with the
+     *             primary key could not be found
+     */
+    public RewardPointPolicies[] findByCompanyId_PrevAndNext(long rewardPointPolicyIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RewardPointPolicies> orderByComparator) throws NoSuchRewardPointPoliciesException;
+
+
+    /**
+     * Removes all the reward point policieses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of reward point policieses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching reward point policieses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

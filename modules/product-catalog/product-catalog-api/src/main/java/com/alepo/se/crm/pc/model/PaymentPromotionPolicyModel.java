@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface PaymentPromotionPolicyModel extends BaseModel<PaymentPromotionPolicy>
+public interface PaymentPromotionPolicyModel extends BaseModel<PaymentPromotionPolicy>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface PaymentPromotionPolicyModel extends BaseModel<PaymentPromotionP
      * @param primaryKey the primary key of this payment promotion policy
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this payment promotion policy.
+     *
+     * @return the company ID of this payment promotion policy
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this payment promotion policy.
+     *
+     * @param companyId the company ID of this payment promotion policy
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

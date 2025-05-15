@@ -139,166 +139,184 @@ public class ServiceOptionsUtil
 
     /**
      * Returns the service options where serviceIndex = &#63; and serviceOptionName =
-     * &#63; or throws a <code>NoSuchServiceOptionsException</code> if it could not be
-     * found.
+     * &#63; and companyId = &#63; or throws a <code>NoSuchServiceOptionsException</code>
+     * if it could not be found.
      *
      * @param serviceIndex the service index
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @return the matching service options
      * @throws NoSuchServiceOptionsException if a matching service options could not be
      *             found
      */
-    public static ServiceOptions findByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName)
+    public static ServiceOptions findByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
     {
-        return getPersistence().findByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName);
+        return getPersistence().findByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName, companyId);
     }
 
 
     /**
      * Returns the service options where serviceIndex = &#63; and serviceOptionName =
-     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found.
+     * Uses the finder cache.
      *
      * @param serviceIndex the service index
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @return the matching service options, or <code>null</code> if a matching service
      *         options could not be found
      */
-    public static ServiceOptions fetchByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName)
+    public static ServiceOptions fetchByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName, long companyId)
     {
-        return getPersistence().fetchByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName);
+        return getPersistence().fetchByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName, companyId);
     }
 
 
     /**
      * Returns the service options where serviceIndex = &#63; and serviceOptionName =
-     * &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param serviceIndex the service index
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching service options, or <code>null</code> if a matching service
      *         options could not be found
      */
-    public static ServiceOptions fetchByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName, boolean useFinderCache)
+    public static ServiceOptions fetchByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName, useFinderCache);
+        return getPersistence().fetchByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the service options where serviceIndex = &#63; and serviceOptionName =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param serviceIndex the service index
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @return the service options that was removed
      */
-    public static ServiceOptions removeByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName)
+    public static ServiceOptions removeByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
     {
-        return getPersistence().removeByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName);
+        return getPersistence().removeByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName, companyId);
     }
 
 
     /**
      * Returns the number of service optionses where serviceIndex = &#63; and
-     * serviceOptionName = &#63;.
+     * serviceOptionName = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @return the number of matching service optionses
      */
-    public static int countByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName)
+    public static int countByServiceIndexAndServiceOptionName(int serviceIndex, String serviceOptionName, long companyId)
     {
-        return getPersistence().countByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName);
+        return getPersistence().countByServiceIndexAndServiceOptionName(serviceIndex, serviceOptionName, companyId);
     }
 
 
     /**
-     * Returns the service options where serviceOptionName = &#63; or throws a
-     * <code>NoSuchServiceOptionsException</code> if it could not be found.
+     * Returns the service options where serviceOptionName = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchServiceOptionsException</code> if it could not be found.
      *
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @return the matching service options
      * @throws NoSuchServiceOptionsException if a matching service options could not be
      *             found
      */
-    public static ServiceOptions findByServiceOptionName(String serviceOptionName) throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
+    public static ServiceOptions findByServiceOptionName(String serviceOptionName, long companyId)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
     {
-        return getPersistence().findByServiceOptionName(serviceOptionName);
+        return getPersistence().findByServiceOptionName(serviceOptionName, companyId);
     }
 
 
     /**
-     * Returns the service options where serviceOptionName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the service options where serviceOptionName = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @return the matching service options, or <code>null</code> if a matching service
      *         options could not be found
      */
-    public static ServiceOptions fetchByServiceOptionName(String serviceOptionName)
+    public static ServiceOptions fetchByServiceOptionName(String serviceOptionName, long companyId)
     {
-        return getPersistence().fetchByServiceOptionName(serviceOptionName);
+        return getPersistence().fetchByServiceOptionName(serviceOptionName, companyId);
     }
 
 
     /**
-     * Returns the service options where serviceOptionName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the service options where serviceOptionName = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching service options, or <code>null</code> if a matching service
      *         options could not be found
      */
-    public static ServiceOptions fetchByServiceOptionName(String serviceOptionName, boolean useFinderCache)
+    public static ServiceOptions fetchByServiceOptionName(String serviceOptionName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByServiceOptionName(serviceOptionName, useFinderCache);
+        return getPersistence().fetchByServiceOptionName(serviceOptionName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the service options where serviceOptionName = &#63; from the database.
+     * Removes the service options where serviceOptionName = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @return the service options that was removed
      */
-    public static ServiceOptions removeByServiceOptionName(String serviceOptionName)
+    public static ServiceOptions removeByServiceOptionName(String serviceOptionName, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
     {
-        return getPersistence().removeByServiceOptionName(serviceOptionName);
+        return getPersistence().removeByServiceOptionName(serviceOptionName, companyId);
     }
 
 
     /**
-     * Returns the number of service optionses where serviceOptionName = &#63;.
+     * Returns the number of service optionses where serviceOptionName = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionName the service option name
+     * @param companyId the company ID
      * @return the number of matching service optionses
      */
-    public static int countByServiceOptionName(String serviceOptionName)
+    public static int countByServiceOptionName(String serviceOptionName, long companyId)
     {
-        return getPersistence().countByServiceOptionName(serviceOptionName);
+        return getPersistence().countByServiceOptionName(serviceOptionName, companyId);
     }
 
 
     /**
-     * Returns all the service optionses where serviceIndex = &#63;.
+     * Returns all the service optionses where serviceIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the matching service optionses
      */
-    public static List<ServiceOptions> findByServiceOptionNames(int serviceIndex)
+    public static List<ServiceOptions> findByServiceOptionNames(int serviceIndex, long companyId)
     {
-        return getPersistence().findByServiceOptionNames(serviceIndex);
+        return getPersistence().findByServiceOptionNames(serviceIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the service optionses where serviceIndex = &#63;.
+     * Returns a range of all the service optionses where serviceIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -312,18 +330,20 @@ public class ServiceOptionsUtil
      * </p>
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service optionses
      * @param end the upper bound of the range of service optionses (not inclusive)
      * @return the range of matching service optionses
      */
-    public static List<ServiceOptions> findByServiceOptionNames(int serviceIndex, int start, int end)
+    public static List<ServiceOptions> findByServiceOptionNames(int serviceIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByServiceOptionNames(serviceIndex, start, end);
+        return getPersistence().findByServiceOptionNames(serviceIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the service optionses where serviceIndex = &#63;.
+     * Returns an ordered range of all the service optionses where serviceIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -337,21 +357,23 @@ public class ServiceOptionsUtil
      * </p>
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service optionses
      * @param end the upper bound of the range of service optionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching service optionses
      */
-    public static List<ServiceOptions> findByServiceOptionNames(int serviceIndex, int start, int end,
+    public static List<ServiceOptions> findByServiceOptionNames(int serviceIndex, long companyId, int start, int end,
             OrderByComparator<ServiceOptions> orderByComparator)
     {
-        return getPersistence().findByServiceOptionNames(serviceIndex, start, end, orderByComparator);
+        return getPersistence().findByServiceOptionNames(serviceIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the service optionses where serviceIndex = &#63;.
+     * Returns an ordered range of all the service optionses where serviceIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -365,6 +387,7 @@ public class ServiceOptionsUtil
      * </p>
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service optionses
      * @param end the upper bound of the range of service optionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -372,116 +395,329 @@ public class ServiceOptionsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service optionses
      */
-    public static List<ServiceOptions> findByServiceOptionNames(int serviceIndex, int start, int end,
+    public static List<ServiceOptions> findByServiceOptionNames(int serviceIndex, long companyId, int start, int end,
             OrderByComparator<ServiceOptions> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByServiceOptionNames(serviceIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByServiceOptionNames(serviceIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first service options in the ordered set where serviceIndex = &#63;.
+     * Returns the first service options in the ordered set where serviceIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service options
      * @throws NoSuchServiceOptionsException if a matching service options could not be
      *             found
      */
-    public static ServiceOptions findByServiceOptionNames_First(int serviceIndex, OrderByComparator<ServiceOptions> orderByComparator)
+    public static ServiceOptions findByServiceOptionNames_First(int serviceIndex, long companyId, OrderByComparator<ServiceOptions> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
     {
-        return getPersistence().findByServiceOptionNames_First(serviceIndex, orderByComparator);
+        return getPersistence().findByServiceOptionNames_First(serviceIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first service options in the ordered set where serviceIndex = &#63;.
+     * Returns the first service options in the ordered set where serviceIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service options, or <code>null</code> if a matching
      *         service options could not be found
      */
-    public static ServiceOptions fetchByServiceOptionNames_First(int serviceIndex, OrderByComparator<ServiceOptions> orderByComparator)
+    public static ServiceOptions fetchByServiceOptionNames_First(int serviceIndex, long companyId,
+            OrderByComparator<ServiceOptions> orderByComparator)
     {
-        return getPersistence().fetchByServiceOptionNames_First(serviceIndex, orderByComparator);
+        return getPersistence().fetchByServiceOptionNames_First(serviceIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last service options in the ordered set where serviceIndex = &#63;.
+     * Returns the last service options in the ordered set where serviceIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service options
      * @throws NoSuchServiceOptionsException if a matching service options could not be
      *             found
      */
-    public static ServiceOptions findByServiceOptionNames_Last(int serviceIndex, OrderByComparator<ServiceOptions> orderByComparator)
+    public static ServiceOptions findByServiceOptionNames_Last(int serviceIndex, long companyId, OrderByComparator<ServiceOptions> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
     {
-        return getPersistence().findByServiceOptionNames_Last(serviceIndex, orderByComparator);
+        return getPersistence().findByServiceOptionNames_Last(serviceIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last service options in the ordered set where serviceIndex = &#63;.
+     * Returns the last service options in the ordered set where serviceIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service options, or <code>null</code> if a matching
      *         service options could not be found
      */
-    public static ServiceOptions fetchByServiceOptionNames_Last(int serviceIndex, OrderByComparator<ServiceOptions> orderByComparator)
+    public static ServiceOptions fetchByServiceOptionNames_Last(int serviceIndex, long companyId, OrderByComparator<ServiceOptions> orderByComparator)
     {
-        return getPersistence().fetchByServiceOptionNames_Last(serviceIndex, orderByComparator);
+        return getPersistence().fetchByServiceOptionNames_Last(serviceIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the service optionses before and after the current service options in the
-     * ordered set where serviceIndex = &#63;.
+     * ordered set where serviceIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the primary key of the current service options
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service options
      * @throws NoSuchServiceOptionsException if a service options with the primary key
      *             could not be found
      */
-    public static ServiceOptions[] findByServiceOptionNames_PrevAndNext(long serviceOptionIndex, int serviceIndex,
+    public static ServiceOptions[] findByServiceOptionNames_PrevAndNext(long serviceOptionIndex, int serviceIndex, long companyId,
             OrderByComparator<ServiceOptions> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
     {
-        return getPersistence().findByServiceOptionNames_PrevAndNext(serviceOptionIndex, serviceIndex, orderByComparator);
+        return getPersistence().findByServiceOptionNames_PrevAndNext(serviceOptionIndex, serviceIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the service optionses where serviceIndex = &#63; from the database.
+     * Removes all the service optionses where serviceIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      */
-    public static void removeByServiceOptionNames(int serviceIndex)
+    public static void removeByServiceOptionNames(int serviceIndex, long companyId)
     {
-        getPersistence().removeByServiceOptionNames(serviceIndex);
+        getPersistence().removeByServiceOptionNames(serviceIndex, companyId);
     }
 
 
     /**
-     * Returns the number of service optionses where serviceIndex = &#63;.
+     * Returns the number of service optionses where serviceIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the number of matching service optionses
      */
-    public static int countByServiceOptionNames(int serviceIndex)
+    public static int countByServiceOptionNames(int serviceIndex, long companyId)
     {
-        return getPersistence().countByServiceOptionNames(serviceIndex);
+        return getPersistence().countByServiceOptionNames(serviceIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the service optionses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching service optionses
+     */
+    public static List<ServiceOptions> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the service optionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceOptionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service optionses
+     * @param end the upper bound of the range of service optionses (not inclusive)
+     * @return the range of matching service optionses
+     */
+    public static List<ServiceOptions> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service optionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceOptionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service optionses
+     * @param end the upper bound of the range of service optionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching service optionses
+     */
+    public static List<ServiceOptions> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServiceOptions> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service optionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceOptionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service optionses
+     * @param end the upper bound of the range of service optionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching service optionses
+     */
+    public static List<ServiceOptions> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServiceOptions> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first service options in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service options
+     * @throws NoSuchServiceOptionsException if a matching service options could not be
+     *             found
+     */
+    public static ServiceOptions findByCompanyId_First(long companyId, OrderByComparator<ServiceOptions> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first service options in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service options, or <code>null</code> if a matching
+     *         service options could not be found
+     */
+    public static ServiceOptions fetchByCompanyId_First(long companyId, OrderByComparator<ServiceOptions> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service options in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service options
+     * @throws NoSuchServiceOptionsException if a matching service options could not be
+     *             found
+     */
+    public static ServiceOptions findByCompanyId_Last(long companyId, OrderByComparator<ServiceOptions> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service options in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service options, or <code>null</code> if a matching
+     *         service options could not be found
+     */
+    public static ServiceOptions fetchByCompanyId_Last(long companyId, OrderByComparator<ServiceOptions> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the service optionses before and after the current service options in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param serviceOptionIndex the primary key of the current service options
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next service options
+     * @throws NoSuchServiceOptionsException if a service options with the primary key
+     *             could not be found
+     */
+    public static ServiceOptions[] findByCompanyId_PrevAndNext(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceOptions> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(serviceOptionIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the service optionses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of service optionses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching service optionses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

@@ -28,6 +28,7 @@ public class RewardPointPoliciesTable extends BaseTable<RewardPointPoliciesTable
 {
 
     public static final RewardPointPoliciesTable INSTANCE = new RewardPointPoliciesTable();
+    public final Column<RewardPointPoliciesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RewardPointPoliciesTable, Long> rewardPointPolicyIndex = createColumn("RewardPointPolicyIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<RewardPointPoliciesTable, Long> planIndex = createColumn("PlanIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

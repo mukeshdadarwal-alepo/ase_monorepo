@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.TaxTypesExtended;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface TaxTypesExtendedLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -233,6 +234,12 @@ public interface TaxTypesExtendedLocalService extends BaseLocalService, Persiste
     public TaxTypesExtended fetchTaxTypesExtended(long taxTypeExtendedIndex);
 
 
+    /**
+     * Retrieves the TaxTypesExtended entity based on the provided tax type index.
+     *
+     * @param taxTypeIndex The index of the tax type to search for.
+     * @return The TaxTypesExtended entity if found, otherwise null. @AIGeneratedComment.
+     */
     public TaxTypesExtended findByTaxTypeIndex(long taxTypeIndex);
 
 

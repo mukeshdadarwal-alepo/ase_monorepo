@@ -62,8 +62,10 @@ public class LocationMappingCacheModel implements CacheModel<LocationMapping>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(29);
-        sb.append("{locationMappingIndex=");
+        StringBundler sb = new StringBundler(31);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", locationMappingIndex=");
         sb.append(locationMappingIndex);
         sb.append(", portalId=");
         sb.append(portalId);
@@ -100,6 +102,7 @@ public class LocationMappingCacheModel implements CacheModel<LocationMapping>, E
     public LocationMapping toEntityModel()
     {
         LocationMappingImpl locationMappingImpl = new LocationMappingImpl();
+        locationMappingImpl.setCompanyId(companyId);
         locationMappingImpl.setLocationMappingIndex(locationMappingIndex);
         if (portalId == null)
         {
@@ -178,6 +181,7 @@ public class LocationMappingCacheModel implements CacheModel<LocationMapping>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         locationMappingIndex = objectInput.readLong();
         portalId = objectInput.readUTF();
         startIP = objectInput.readInt();
@@ -198,6 +202,7 @@ public class LocationMappingCacheModel implements CacheModel<LocationMapping>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(locationMappingIndex);
         if (portalId == null)
         {
@@ -270,6 +275,7 @@ public class LocationMappingCacheModel implements CacheModel<LocationMapping>, E
         objectOutput.writeInt(nasIndex);
     }
 
+    public long companyId;
     public long locationMappingIndex;
     public String portalId;
     public int startIP;

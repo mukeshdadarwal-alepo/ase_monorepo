@@ -28,6 +28,7 @@ public class ServiceOptionsFeesTable extends BaseTable<ServiceOptionsFeesTable>
 {
 
     public static final ServiceOptionsFeesTable INSTANCE = new ServiceOptionsFeesTable();
+    public final Column<ServiceOptionsFeesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ServiceOptionsFeesTable, Long> serviceOptionFeeIndex = createColumn("ServiceOptionFeeIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ServiceOptionsFeesTable, Long> serviceOptionIndex = createColumn("ServiceOptionIndex", Long.class, Types.BIGINT,

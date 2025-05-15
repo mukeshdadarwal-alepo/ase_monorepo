@@ -138,91 +138,101 @@ public class FreezeAccountPolicyUtil
 
 
     /**
-     * Returns the freeze account policy where freezeAccountPolicyName = &#63; or throws a
-     * <code>NoSuchFreezeAccountPolicyException</code> if it could not be found.
+     * Returns the freeze account policy where freezeAccountPolicyName = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchFreezeAccountPolicyException</code> if it
+     * could not be found.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @return the matching freeze account policy
      * @throws NoSuchFreezeAccountPolicyException if a matching freeze account policy
      *             could not be found
      */
-    public static FreezeAccountPolicy findByFreezeAccountPolicyName(String freezeAccountPolicyName)
+    public static FreezeAccountPolicy findByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
     {
-        return getPersistence().findByFreezeAccountPolicyName(freezeAccountPolicyName);
+        return getPersistence().findByFreezeAccountPolicyName(freezeAccountPolicyName, companyId);
     }
 
 
     /**
-     * Returns the freeze account policy where freezeAccountPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the freeze account policy where freezeAccountPolicyName = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @return the matching freeze account policy, or <code>null</code> if a matching
      *         freeze account policy could not be found
      */
-    public static FreezeAccountPolicy fetchByFreezeAccountPolicyName(String freezeAccountPolicyName)
+    public static FreezeAccountPolicy fetchByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId)
     {
-        return getPersistence().fetchByFreezeAccountPolicyName(freezeAccountPolicyName);
+        return getPersistence().fetchByFreezeAccountPolicyName(freezeAccountPolicyName, companyId);
     }
 
 
     /**
-     * Returns the freeze account policy where freezeAccountPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the freeze account policy where freezeAccountPolicyName = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching freeze account policy, or <code>null</code> if a matching
      *         freeze account policy could not be found
      */
-    public static FreezeAccountPolicy fetchByFreezeAccountPolicyName(String freezeAccountPolicyName, boolean useFinderCache)
+    public static FreezeAccountPolicy fetchByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByFreezeAccountPolicyName(freezeAccountPolicyName, useFinderCache);
+        return getPersistence().fetchByFreezeAccountPolicyName(freezeAccountPolicyName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the freeze account policy where freezeAccountPolicyName = &#63; from the
-     * database.
+     * Removes the freeze account policy where freezeAccountPolicyName = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @return the freeze account policy that was removed
      */
-    public static FreezeAccountPolicy removeByFreezeAccountPolicyName(String freezeAccountPolicyName)
+    public static FreezeAccountPolicy removeByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
     {
-        return getPersistence().removeByFreezeAccountPolicyName(freezeAccountPolicyName);
+        return getPersistence().removeByFreezeAccountPolicyName(freezeAccountPolicyName, companyId);
     }
 
 
     /**
-     * Returns the number of freeze account policies where freezeAccountPolicyName =
-     * &#63;.
+     * Returns the number of freeze account policies where freezeAccountPolicyName = &#63;
+     * and companyId = &#63;.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @return the number of matching freeze account policies
      */
-    public static int countByFreezeAccountPolicyName(String freezeAccountPolicyName)
+    public static int countByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId)
     {
-        return getPersistence().countByFreezeAccountPolicyName(freezeAccountPolicyName);
+        return getPersistence().countByFreezeAccountPolicyName(freezeAccountPolicyName, companyId);
     }
 
 
     /**
-     * Returns all the freeze account policies where active = &#63;.
+     * Returns all the freeze account policies where active = &#63; and companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @return the matching freeze account policies
      */
-    public static List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active)
+    public static List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, long companyId)
     {
-        return getPersistence().findByActiveFreezePolicies(active);
+        return getPersistence().findByActiveFreezePolicies(active, companyId);
     }
 
 
     /**
-     * Returns a range of all the freeze account policies where active = &#63;.
+     * Returns a range of all the freeze account policies where active = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -236,18 +246,20 @@ public class FreezeAccountPolicyUtil
      * </p>
      *
      * @param active the active
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze account policies
      * @param end the upper bound of the range of freeze account policies (not inclusive)
      * @return the range of matching freeze account policies
      */
-    public static List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, int start, int end)
+    public static List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, long companyId, int start, int end)
     {
-        return getPersistence().findByActiveFreezePolicies(active, start, end);
+        return getPersistence().findByActiveFreezePolicies(active, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze account policies where active = &#63;.
+     * Returns an ordered range of all the freeze account policies where active = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -261,21 +273,23 @@ public class FreezeAccountPolicyUtil
      * </p>
      *
      * @param active the active
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze account policies
      * @param end the upper bound of the range of freeze account policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching freeze account policies
      */
-    public static List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, int start, int end,
+    public static List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, long companyId, int start, int end,
             OrderByComparator<FreezeAccountPolicy> orderByComparator)
     {
-        return getPersistence().findByActiveFreezePolicies(active, start, end, orderByComparator);
+        return getPersistence().findByActiveFreezePolicies(active, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze account policies where active = &#63;.
+     * Returns an ordered range of all the freeze account policies where active = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -289,6 +303,7 @@ public class FreezeAccountPolicyUtil
      * </p>
      *
      * @param active the active
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze account policies
      * @param end the upper bound of the range of freeze account policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -296,117 +311,335 @@ public class FreezeAccountPolicyUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching freeze account policies
      */
-    public static List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, int start, int end,
+    public static List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, long companyId, int start, int end,
             OrderByComparator<FreezeAccountPolicy> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByActiveFreezePolicies(active, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByActiveFreezePolicies(active, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first freeze account policy in the ordered set where active = &#63;.
+     * Returns the first freeze account policy in the ordered set where active = &#63; and
+     * companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze account policy
      * @throws NoSuchFreezeAccountPolicyException if a matching freeze account policy
      *             could not be found
      */
-    public static FreezeAccountPolicy findByActiveFreezePolicies_First(boolean active, OrderByComparator<FreezeAccountPolicy> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
+    public static FreezeAccountPolicy findByActiveFreezePolicies_First(boolean active, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
     {
-        return getPersistence().findByActiveFreezePolicies_First(active, orderByComparator);
+        return getPersistence().findByActiveFreezePolicies_First(active, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first freeze account policy in the ordered set where active = &#63;.
+     * Returns the first freeze account policy in the ordered set where active = &#63; and
+     * companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze account policy, or <code>null</code> if a
      *         matching freeze account policy could not be found
      */
-    public static FreezeAccountPolicy fetchByActiveFreezePolicies_First(boolean active, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    public static FreezeAccountPolicy fetchByActiveFreezePolicies_First(boolean active, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator)
     {
-        return getPersistence().fetchByActiveFreezePolicies_First(active, orderByComparator);
+        return getPersistence().fetchByActiveFreezePolicies_First(active, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last freeze account policy in the ordered set where active = &#63;.
+     * Returns the last freeze account policy in the ordered set where active = &#63; and
+     * companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze account policy
      * @throws NoSuchFreezeAccountPolicyException if a matching freeze account policy
      *             could not be found
      */
-    public static FreezeAccountPolicy findByActiveFreezePolicies_Last(boolean active, OrderByComparator<FreezeAccountPolicy> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
+    public static FreezeAccountPolicy findByActiveFreezePolicies_Last(boolean active, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
     {
-        return getPersistence().findByActiveFreezePolicies_Last(active, orderByComparator);
+        return getPersistence().findByActiveFreezePolicies_Last(active, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last freeze account policy in the ordered set where active = &#63;.
+     * Returns the last freeze account policy in the ordered set where active = &#63; and
+     * companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze account policy, or <code>null</code> if a matching
      *         freeze account policy could not be found
      */
-    public static FreezeAccountPolicy fetchByActiveFreezePolicies_Last(boolean active, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    public static FreezeAccountPolicy fetchByActiveFreezePolicies_Last(boolean active, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator)
     {
-        return getPersistence().fetchByActiveFreezePolicies_Last(active, orderByComparator);
+        return getPersistence().fetchByActiveFreezePolicies_Last(active, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the freeze account policies before and after the current freeze account
-     * policy in the ordered set where active = &#63;.
+     * policy in the ordered set where active = &#63; and companyId = &#63;.
      *
      * @param freezeAccountPolicyIndex the primary key of the current freeze account
      *            policy
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next freeze account policy
      * @throws NoSuchFreezeAccountPolicyException if a freeze account policy with the
      *             primary key could not be found
      */
-    public static FreezeAccountPolicy[] findByActiveFreezePolicies_PrevAndNext(long freezeAccountPolicyIndex, boolean active,
+    public static FreezeAccountPolicy[] findByActiveFreezePolicies_PrevAndNext(long freezeAccountPolicyIndex, boolean active, long companyId,
             OrderByComparator<FreezeAccountPolicy> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
     {
-        return getPersistence().findByActiveFreezePolicies_PrevAndNext(freezeAccountPolicyIndex, active, orderByComparator);
+        return getPersistence().findByActiveFreezePolicies_PrevAndNext(freezeAccountPolicyIndex, active, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the freeze account policies where active = &#63; from the database.
+     * Removes all the freeze account policies where active = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param active the active
+     * @param companyId the company ID
      */
-    public static void removeByActiveFreezePolicies(boolean active)
+    public static void removeByActiveFreezePolicies(boolean active, long companyId)
     {
-        getPersistence().removeByActiveFreezePolicies(active);
+        getPersistence().removeByActiveFreezePolicies(active, companyId);
     }
 
 
     /**
-     * Returns the number of freeze account policies where active = &#63;.
+     * Returns the number of freeze account policies where active = &#63; and companyId =
+     * &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @return the number of matching freeze account policies
      */
-    public static int countByActiveFreezePolicies(boolean active)
+    public static int countByActiveFreezePolicies(boolean active, long companyId)
     {
-        return getPersistence().countByActiveFreezePolicies(active);
+        return getPersistence().countByActiveFreezePolicies(active, companyId);
+    }
+
+
+    /**
+     * Returns all the freeze account policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching freeze account policies
+     */
+    public static List<FreezeAccountPolicy> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the freeze account policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeAccountPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze account policies
+     * @param end the upper bound of the range of freeze account policies (not inclusive)
+     * @return the range of matching freeze account policies
+     */
+    public static List<FreezeAccountPolicy> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the freeze account policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeAccountPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze account policies
+     * @param end the upper bound of the range of freeze account policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching freeze account policies
+     */
+    public static List<FreezeAccountPolicy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the freeze account policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeAccountPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze account policies
+     * @param end the upper bound of the range of freeze account policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching freeze account policies
+     */
+    public static List<FreezeAccountPolicy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first freeze account policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching freeze account policy
+     * @throws NoSuchFreezeAccountPolicyException if a matching freeze account policy
+     *             could not be found
+     */
+    public static FreezeAccountPolicy findByCompanyId_First(long companyId, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first freeze account policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching freeze account policy, or <code>null</code> if a
+     *         matching freeze account policy could not be found
+     */
+    public static FreezeAccountPolicy fetchByCompanyId_First(long companyId, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last freeze account policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching freeze account policy
+     * @throws NoSuchFreezeAccountPolicyException if a matching freeze account policy
+     *             could not be found
+     */
+    public static FreezeAccountPolicy findByCompanyId_Last(long companyId, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last freeze account policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching freeze account policy, or <code>null</code> if a matching
+     *         freeze account policy could not be found
+     */
+    public static FreezeAccountPolicy fetchByCompanyId_Last(long companyId, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the freeze account policies before and after the current freeze account
+     * policy in the ordered set where companyId = &#63;.
+     *
+     * @param freezeAccountPolicyIndex the primary key of the current freeze account
+     *            policy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next freeze account policy
+     * @throws NoSuchFreezeAccountPolicyException if a freeze account policy with the
+     *             primary key could not be found
+     */
+    public static FreezeAccountPolicy[] findByCompanyId_PrevAndNext(long freezeAccountPolicyIndex, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchFreezeAccountPolicyException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(freezeAccountPolicyIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the freeze account policies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of freeze account policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching freeze account policies
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

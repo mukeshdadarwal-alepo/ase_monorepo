@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.service.persistence;
 
 import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Set;
@@ -43,16 +44,18 @@ public interface TagsAndTokensPersistence extends BasePersistence<TagsAndTokens>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the tags and tokenses where entityIndex = &#63;.
+     * Returns all the tags and tokenses where entityIndex = &#63; and companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @return the matching tags and tokenses
      */
-    public java.util.List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex);
+    public java.util.List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId);
 
 
     /**
-     * Returns a range of all the tags and tokenses where entityIndex = &#63;.
+     * Returns a range of all the tags and tokenses where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -66,15 +69,17 @@ public interface TagsAndTokensPersistence extends BasePersistence<TagsAndTokens>
      * </p>
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tags and tokenses
      * @param end the upper bound of the range of tags and tokenses (not inclusive)
      * @return the range of matching tags and tokenses
      */
-    public java.util.List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, int start, int end);
+    public java.util.List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63;.
+     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,18 +93,20 @@ public interface TagsAndTokensPersistence extends BasePersistence<TagsAndTokens>
      * </p>
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tags and tokenses
      * @param end the upper bound of the range of tags and tokenses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching tags and tokenses
      */
-    public java.util.List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, int start, int end,
+    public java.util.List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63;.
+     * Returns an ordered range of all the tags and tokenses where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -113,6 +120,7 @@ public interface TagsAndTokensPersistence extends BasePersistence<TagsAndTokens>
      * </p>
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tags and tokenses
      * @param end the upper bound of the range of tags and tokenses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -120,163 +128,351 @@ public interface TagsAndTokensPersistence extends BasePersistence<TagsAndTokens>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching tags and tokenses
      */
-    public java.util.List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, int start, int end,
+    public java.util.List<TagsAndTokens> findByTagsAndTokensByPlan(long entityIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first tags and tokens in the ordered set where entityIndex = &#63;.
+     * Returns the first tags and tokens in the ordered set where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tags and tokens
      * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
      *             found
      */
-    public TagsAndTokens findByTagsAndTokensByPlan_First(long entityIndex,
+    public TagsAndTokens findByTagsAndTokensByPlan_First(long entityIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator) throws NoSuchTagsAndTokensException;
 
 
     /**
-     * Returns the first tags and tokens in the ordered set where entityIndex = &#63;.
+     * Returns the first tags and tokens in the ordered set where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tags and tokens, or <code>null</code> if a matching tags
      *         and tokens could not be found
      */
-    public TagsAndTokens fetchByTagsAndTokensByPlan_First(long entityIndex,
+    public TagsAndTokens fetchByTagsAndTokensByPlan_First(long entityIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator);
 
 
     /**
-     * Returns the last tags and tokens in the ordered set where entityIndex = &#63;.
+     * Returns the last tags and tokens in the ordered set where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tags and tokens
      * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
      *             found
      */
-    public TagsAndTokens findByTagsAndTokensByPlan_Last(long entityIndex,
+    public TagsAndTokens findByTagsAndTokensByPlan_Last(long entityIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator) throws NoSuchTagsAndTokensException;
 
 
     /**
-     * Returns the last tags and tokens in the ordered set where entityIndex = &#63;.
+     * Returns the last tags and tokens in the ordered set where entityIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tags and tokens, or <code>null</code> if a matching tags
      *         and tokens could not be found
      */
-    public TagsAndTokens fetchByTagsAndTokensByPlan_Last(long entityIndex,
+    public TagsAndTokens fetchByTagsAndTokensByPlan_Last(long entityIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator);
 
 
     /**
      * Returns the tags and tokenses before and after the current tags and tokens in the
-     * ordered set where entityIndex = &#63;.
+     * ordered set where entityIndex = &#63; and companyId = &#63;.
      *
      * @param tagsAndTokensPK the primary key of the current tags and tokens
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tags and tokens
      * @throws NoSuchTagsAndTokensException if a tags and tokens with the primary key
      *             could not be found
      */
-    public TagsAndTokens[] findByTagsAndTokensByPlan_PrevAndNext(TagsAndTokensPK tagsAndTokensPK, long entityIndex,
+    public TagsAndTokens[] findByTagsAndTokensByPlan_PrevAndNext(TagsAndTokensPK tagsAndTokensPK, long entityIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator) throws NoSuchTagsAndTokensException;
 
 
     /**
-     * Removes all the tags and tokenses where entityIndex = &#63; from the database.
+     * Removes all the tags and tokenses where entityIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      */
-    public void removeByTagsAndTokensByPlan(long entityIndex);
+    public void removeByTagsAndTokensByPlan(long entityIndex, long companyId);
 
 
     /**
-     * Returns the number of tags and tokenses where entityIndex = &#63;.
+     * Returns the number of tags and tokenses where entityIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param entityIndex the entity index
+     * @param companyId the company ID
      * @return the number of matching tags and tokenses
      */
-    public int countByTagsAndTokensByPlan(long entityIndex);
+    public int countByTagsAndTokensByPlan(long entityIndex, long companyId);
+
+
+    /**
+     * Returns all the tags and tokenses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tags and tokenses
+     */
+    public java.util.List<TagsAndTokens> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the tags and tokenses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TagsAndTokensModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tags and tokenses
+     * @param end the upper bound of the range of tags and tokenses (not inclusive)
+     * @return the range of matching tags and tokenses
+     */
+    public java.util.List<TagsAndTokens> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the tags and tokenses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TagsAndTokensModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tags and tokenses
+     * @param end the upper bound of the range of tags and tokenses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tags and tokenses
+     */
+    public java.util.List<TagsAndTokens> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the tags and tokenses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TagsAndTokensModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tags and tokenses
+     * @param end the upper bound of the range of tags and tokenses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tags and tokenses
+     */
+    public java.util.List<TagsAndTokens> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first tags and tokens in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tags and tokens
+     * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
+     *             found
+     */
+    public TagsAndTokens findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator)
+            throws NoSuchTagsAndTokensException;
+
+
+    /**
+     * Returns the first tags and tokens in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tags and tokens, or <code>null</code> if a matching tags
+     *         and tokens could not be found
+     */
+    public TagsAndTokens fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator);
+
+
+    /**
+     * Returns the last tags and tokens in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tags and tokens
+     * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
+     *             found
+     */
+    public TagsAndTokens findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator)
+            throws NoSuchTagsAndTokensException;
+
+
+    /**
+     * Returns the last tags and tokens in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tags and tokens, or <code>null</code> if a matching tags
+     *         and tokens could not be found
+     */
+    public TagsAndTokens fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator);
+
+
+    /**
+     * Returns the tags and tokenses before and after the current tags and tokens in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param tagsAndTokensPK the primary key of the current tags and tokens
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tags and tokens
+     * @throws NoSuchTagsAndTokensException if a tags and tokens with the primary key
+     *             could not be found
+     */
+    public TagsAndTokens[] findByCompanyId_PrevAndNext(TagsAndTokensPK tagsAndTokensPK, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TagsAndTokens> orderByComparator) throws NoSuchTagsAndTokensException;
+
+
+    /**
+     * Removes all the tags and tokenses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of tags and tokenses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tags and tokenses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; or throws a <code>NoSuchTagsAndTokensException</code> if it could
-     * not be found.
+     * tagToken = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchTagsAndTokensException</code> if it could not be found.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the matching tags and tokens
      * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
      *             found
      */
-    public TagsAndTokens findByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken) throws NoSuchTagsAndTokensException;
+    public TagsAndTokens findByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
+            throws NoSuchTagsAndTokensException;
 
 
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; or returns <code>null</code> if it could not be found. Uses the
-     * finder cache.
+     * tagToken = &#63; and companyId = &#63; or returns <code>null</code> if it could not
+     * be found. Uses the finder cache.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the matching tags and tokens, or <code>null</code> if a matching tags and
      *         tokens could not be found
      */
-    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken);
+    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId);
 
 
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; or returns <code>null</code> if it could not be found, optionally
-     * using the finder cache.
+     * tagToken = &#63; and companyId = &#63; or returns <code>null</code> if it could not
+     * be found, optionally using the finder cache.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching tags and tokens, or <code>null</code> if a matching tags and
      *         tokens could not be found
      */
-    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, boolean useFinderCache);
+    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId,
+            boolean useFinderCache);
 
 
     /**
      * Removes the tags and tokens where entity = &#63; and entityIndex = &#63; and
-     * tagToken = &#63; from the database.
+     * tagToken = &#63; and companyId = &#63; from the database.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the tags and tokens that was removed
      */
-    public TagsAndTokens removeByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken) throws NoSuchTagsAndTokensException;
+    public TagsAndTokens removeByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId)
+            throws NoSuchTagsAndTokensException;
 
 
     /**
      * Returns the number of tags and tokenses where entity = &#63; and entityIndex =
-     * &#63; and tagToken = &#63;.
+     * &#63; and tagToken = &#63; and companyId = &#63;.
      *
      * @param entity the entity
      * @param entityIndex the entity index
      * @param tagToken the tag token
+     * @param companyId the company ID
      * @return the number of matching tags and tokenses
      */
-    public int countByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken);
+    public int countByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, long companyId);
 
 
     /**

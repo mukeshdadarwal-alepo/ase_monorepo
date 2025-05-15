@@ -43,6 +43,7 @@ public class FreezeAccountPolicyWrapper extends BaseModelWrapper<FreezeAccountPo
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("freezeAccountPolicyIndex", getFreezeAccountPolicyIndex());
         attributes.put("freezeAccountPolicyName", getFreezeAccountPolicyName());
         attributes.put("description", getDescription());
@@ -61,6 +62,11 @@ public class FreezeAccountPolicyWrapper extends BaseModelWrapper<FreezeAccountPo
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long freezeAccountPolicyIndex = (Long) attributes.get("freezeAccountPolicyIndex");
         if (freezeAccountPolicyIndex != null)
         {
@@ -128,6 +134,18 @@ public class FreezeAccountPolicyWrapper extends BaseModelWrapper<FreezeAccountPo
     public boolean getActive()
     {
         return model.getActive();
+    }
+
+
+    /**
+     * Returns the company ID of this freeze account policy.
+     *
+     * @return the company ID of this freeze account policy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -292,6 +310,18 @@ public class FreezeAccountPolicyWrapper extends BaseModelWrapper<FreezeAccountPo
     public void setActive(boolean active)
     {
         model.setActive(active);
+    }
+
+
+    /**
+     * Sets the company ID of this freeze account policy.
+     *
+     * @param companyId the company ID of this freeze account policy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

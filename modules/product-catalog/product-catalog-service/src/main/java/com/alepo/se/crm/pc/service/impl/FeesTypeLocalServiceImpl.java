@@ -7,6 +7,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -49,7 +50,7 @@ public class FeesTypeLocalServiceImpl extends FeesTypeLocalServiceBaseImpl
      */
     public FeesType findByName(String name) throws NoSuchFeesTypeException, SystemException
     {
-        return this.feesTypePersistence.findByName(name);
+        return this.feesTypePersistence.findByName(name, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -65,7 +66,7 @@ public class FeesTypeLocalServiceImpl extends FeesTypeLocalServiceBaseImpl
     {
         try
         {
-            return this.feesTypePersistence.findByGLCode(glCode);
+            return this.feesTypePersistence.findByGLCode(glCode, CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchFeesTypeException | SystemException e)
         {
@@ -87,7 +88,7 @@ public class FeesTypeLocalServiceImpl extends FeesTypeLocalServiceBaseImpl
     {
         try
         {
-            return this.feesTypePersistence.findByFeeCategory(category);
+            return this.feesTypePersistence.findByFeeCategory(category, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

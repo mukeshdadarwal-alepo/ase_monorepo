@@ -72,23 +72,24 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
      * policy model instance should use the <code>BillingPolicy</code> interface instead.
      */
     public static final String TABLE_NAME = "billingPolicies";
-    public static final Object[][] TABLE_COLUMNS = {{"billingPolicyIndex", Types.BIGINT}, {"billingPolicyName", Types.VARCHAR},
-            {"description", Types.VARCHAR}, {"isWithdrawn", Types.BOOLEAN}, {"billingThreshold", Types.INTEGER}, {"cycleDuration", Types.INTEGER},
-            {"cyclesBeforeInvoicing", Types.INTEGER}, {"billingAction", Types.INTEGER}, {"maxPaymentDebt", Types.BIGINT}, {"isActive", Types.BOOLEAN},
-            {"cycleDate", Types.INTEGER}, {"isBillInAdvance", Types.BOOLEAN}, {"prorateFirstPeriod", Types.BOOLEAN},
-            {"billOnAnniversary", Types.BOOLEAN}, {"isPrepaid", Types.BOOLEAN}, {"taxPolicyIndex", Types.INTEGER},
-            {"startOnFirstConnect", Types.BOOLEAN}, {"gracePeriodDays", Types.INTEGER}, {"discountPolicyIndexes", Types.VARCHAR},
-            {"maxBalanceThenBill", Types.INTEGER}, {"autoDeleteDays", Types.INTEGER}, {"newAccountIndex", Types.INTEGER},
-            {"invoiceTemplate", Types.VARCHAR}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR},
-            {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE},
-            {"CustomNumField3", Types.DOUBLE}, {"CustomNumField4", Types.DOUBLE}, {"CustomNumField5", Types.DOUBLE},
-            {"CustomNumField6", Types.BIGINT}, {"CustomNumField7", Types.BIGINT}, {"CustomNumField8", Types.BIGINT},
-            {"CustomNumField9", Types.BIGINT}, {"CustomNumField10", Types.BIGINT}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP},
-            {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP},
-            {"FreezeAccountPolicyIndex", Types.BIGINT}, {"RefundRecurringFee", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"billingPolicyIndex", Types.BIGINT},
+            {"billingPolicyName", Types.VARCHAR}, {"description", Types.VARCHAR}, {"isWithdrawn", Types.BOOLEAN}, {"billingThreshold", Types.INTEGER},
+            {"cycleDuration", Types.INTEGER}, {"cyclesBeforeInvoicing", Types.INTEGER}, {"billingAction", Types.INTEGER},
+            {"maxPaymentDebt", Types.BIGINT}, {"isActive", Types.BOOLEAN}, {"cycleDate", Types.INTEGER}, {"isBillInAdvance", Types.BOOLEAN},
+            {"prorateFirstPeriod", Types.BOOLEAN}, {"billOnAnniversary", Types.BOOLEAN}, {"isPrepaid", Types.BOOLEAN},
+            {"taxPolicyIndex", Types.INTEGER}, {"startOnFirstConnect", Types.BOOLEAN}, {"gracePeriodDays", Types.INTEGER},
+            {"discountPolicyIndexes", Types.VARCHAR}, {"maxBalanceThenBill", Types.INTEGER}, {"autoDeleteDays", Types.INTEGER},
+            {"newAccountIndex", Types.INTEGER}, {"invoiceTemplate", Types.VARCHAR}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
+            {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE},
+            {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE}, {"CustomNumField4", Types.DOUBLE},
+            {"CustomNumField5", Types.DOUBLE}, {"CustomNumField6", Types.BIGINT}, {"CustomNumField7", Types.BIGINT},
+            {"CustomNumField8", Types.BIGINT}, {"CustomNumField9", Types.BIGINT}, {"CustomNumField10", Types.BIGINT},
+            {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP},
+            {"customDate5", Types.TIMESTAMP}, {"FreezeAccountPolicyIndex", Types.BIGINT}, {"RefundRecurringFee", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("billingPolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("billingPolicyName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("description", Types.VARCHAR);
@@ -135,7 +136,7 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
         TABLE_COLUMNS_MAP.put("FreezeAccountPolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("RefundRecurringFee", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table billingPolicies (billingPolicyIndex LONG not null primary key,billingPolicyName VARCHAR(75) null,description VARCHAR(75) null,isWithdrawn BOOLEAN,billingThreshold INTEGER,cycleDuration INTEGER,cyclesBeforeInvoicing INTEGER,billingAction INTEGER,maxPaymentDebt LONG,isActive BOOLEAN,cycleDate INTEGER,isBillInAdvance BOOLEAN,prorateFirstPeriod BOOLEAN,billOnAnniversary BOOLEAN,isPrepaid BOOLEAN,taxPolicyIndex INTEGER,startOnFirstConnect BOOLEAN,gracePeriodDays INTEGER,discountPolicyIndexes VARCHAR(75) null,maxBalanceThenBill INTEGER,autoDeleteDays INTEGER,newAccountIndex INTEGER,invoiceTemplate VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,CustomNumField6 LONG,CustomNumField7 LONG,CustomNumField8 LONG,CustomNumField9 LONG,CustomNumField10 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,FreezeAccountPolicyIndex LONG,RefundRecurringFee INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table billingPolicies (companyId LONG,billingPolicyIndex LONG not null primary key,billingPolicyName VARCHAR(75) null,description VARCHAR(75) null,isWithdrawn BOOLEAN,billingThreshold INTEGER,cycleDuration INTEGER,cyclesBeforeInvoicing INTEGER,billingAction INTEGER,maxPaymentDebt LONG,isActive BOOLEAN,cycleDate INTEGER,isBillInAdvance BOOLEAN,prorateFirstPeriod BOOLEAN,billOnAnniversary BOOLEAN,isPrepaid BOOLEAN,taxPolicyIndex INTEGER,startOnFirstConnect BOOLEAN,gracePeriodDays INTEGER,discountPolicyIndexes VARCHAR(75) null,maxBalanceThenBill INTEGER,autoDeleteDays INTEGER,newAccountIndex INTEGER,invoiceTemplate VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,CustomNumField6 LONG,CustomNumField7 LONG,CustomNumField8 LONG,CustomNumField9 LONG,CustomNumField10 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,FreezeAccountPolicyIndex LONG,RefundRecurringFee INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table billingPolicies";
     public static final String ORDER_BY_JPQL = " ORDER BY billingPolicy.billingPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY billingPolicies.billingPolicyIndex ASC";
@@ -151,12 +152,17 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TAXPOLICYINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long BILLINGPOLICYINDEX_COLUMN_BITMASK = 4L;
+    public static final long TAXPOLICYINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long BILLINGPOLICYINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -192,6 +198,7 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
             return null;
         }
         BillingPolicy model = new BillingPolicyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setBillingPolicyIndex(soapModel.getBillingPolicyIndex());
         model.setBillingPolicyName(soapModel.getBillingPolicyName());
         model.setDescription(soapModel.getDescription());
@@ -383,6 +390,8 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
     {
         Map<String, Function<BillingPolicy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<BillingPolicy, Object>>();
         Map<String, BiConsumer<BillingPolicy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<BillingPolicy, ?>>();
+        attributeGetterFunctions.put("companyId", BillingPolicy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<BillingPolicy, Long>) BillingPolicy::setCompanyId);
         attributeGetterFunctions.put("billingPolicyIndex", BillingPolicy::getBillingPolicyIndex);
         attributeSetterBiConsumers.put("billingPolicyIndex", (BiConsumer<BillingPolicy, Long>) BillingPolicy::setBillingPolicyIndex);
         attributeGetterFunctions.put("billingPolicyName", BillingPolicy::getBillingPolicyName);
@@ -475,6 +484,36 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
         attributeSetterBiConsumers.put("refundRecurringFee", (BiConsumer<BillingPolicy, Integer>) BillingPolicy::setRefundRecurringFee);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1491,7 +1530,7 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, BillingPolicy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), BillingPolicy.class.getName(), getPrimaryKey());
     }
 
 
@@ -1519,6 +1558,7 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
     public Object clone()
     {
         BillingPolicyImpl billingPolicyImpl = new BillingPolicyImpl();
+        billingPolicyImpl.setCompanyId(getCompanyId());
         billingPolicyImpl.setBillingPolicyIndex(getBillingPolicyIndex());
         billingPolicyImpl.setBillingPolicyName(getBillingPolicyName());
         billingPolicyImpl.setDescription(getDescription());
@@ -1653,6 +1693,7 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
     public CacheModel<BillingPolicy> toCacheModel()
     {
         BillingPolicyCacheModel billingPolicyCacheModel = new BillingPolicyCacheModel();
+        billingPolicyCacheModel.companyId = getCompanyId();
         billingPolicyCacheModel.billingPolicyIndex = getBillingPolicyIndex();
         billingPolicyCacheModel.billingPolicyName = getBillingPolicyName();
         String billingPolicyName = billingPolicyCacheModel.billingPolicyName;
@@ -1847,6 +1888,7 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
         private static final Function<InvocationHandler, BillingPolicy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _billingPolicyIndex;
     private String _billingPolicyName;
     private String _description;
@@ -1923,6 +1965,7 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("billingPolicyIndex", _billingPolicyIndex);
         _columnOriginalValues.put("billingPolicyName", _billingPolicyName);
         _columnOriginalValues.put("description", _description);
@@ -2005,51 +2048,52 @@ public class BillingPolicyModelImpl extends BaseModelImpl<BillingPolicy> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("billingPolicyIndex", 1L);
-        columnBitmasks.put("billingPolicyName", 2L);
-        columnBitmasks.put("description", 4L);
-        columnBitmasks.put("isWithdrawn", 8L);
-        columnBitmasks.put("billingThreshold", 16L);
-        columnBitmasks.put("cycleDuration", 32L);
-        columnBitmasks.put("cyclesBeforeInvoicing", 64L);
-        columnBitmasks.put("billingAction", 128L);
-        columnBitmasks.put("maxPaymentDebt", 256L);
-        columnBitmasks.put("isActive", 512L);
-        columnBitmasks.put("cycleDate", 1024L);
-        columnBitmasks.put("isBillInAdvance", 2048L);
-        columnBitmasks.put("prorateFirstPeriod", 4096L);
-        columnBitmasks.put("billOnAnniversary", 8192L);
-        columnBitmasks.put("isPrepaid", 16384L);
-        columnBitmasks.put("taxPolicyIndex", 32768L);
-        columnBitmasks.put("startOnFirstConnect", 65536L);
-        columnBitmasks.put("gracePeriodDays", 131072L);
-        columnBitmasks.put("discountPolicyIndexes", 262144L);
-        columnBitmasks.put("maxBalanceThenBill", 524288L);
-        columnBitmasks.put("autoDeleteDays", 1048576L);
-        columnBitmasks.put("newAccountIndex", 2097152L);
-        columnBitmasks.put("invoiceTemplate", 4194304L);
-        columnBitmasks.put("CustomField1", 8388608L);
-        columnBitmasks.put("CustomField2", 16777216L);
-        columnBitmasks.put("CustomField3", 33554432L);
-        columnBitmasks.put("CustomField4", 67108864L);
-        columnBitmasks.put("CustomField5", 134217728L);
-        columnBitmasks.put("CustomNumField1", 268435456L);
-        columnBitmasks.put("CustomNumField2", 536870912L);
-        columnBitmasks.put("CustomNumField3", 1073741824L);
-        columnBitmasks.put("CustomNumField4", 2147483648L);
-        columnBitmasks.put("CustomNumField5", 4294967296L);
-        columnBitmasks.put("CustomNumField6", 8589934592L);
-        columnBitmasks.put("CustomNumField7", 17179869184L);
-        columnBitmasks.put("CustomNumField8", 34359738368L);
-        columnBitmasks.put("CustomNumField9", 68719476736L);
-        columnBitmasks.put("CustomNumField10", 137438953472L);
-        columnBitmasks.put("customDate1", 274877906944L);
-        columnBitmasks.put("customDate2", 549755813888L);
-        columnBitmasks.put("customDate3", 1099511627776L);
-        columnBitmasks.put("customDate4", 2199023255552L);
-        columnBitmasks.put("customDate5", 4398046511104L);
-        columnBitmasks.put("FreezeAccountPolicyIndex", 8796093022208L);
-        columnBitmasks.put("RefundRecurringFee", 17592186044416L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("billingPolicyIndex", 2L);
+        columnBitmasks.put("billingPolicyName", 4L);
+        columnBitmasks.put("description", 8L);
+        columnBitmasks.put("isWithdrawn", 16L);
+        columnBitmasks.put("billingThreshold", 32L);
+        columnBitmasks.put("cycleDuration", 64L);
+        columnBitmasks.put("cyclesBeforeInvoicing", 128L);
+        columnBitmasks.put("billingAction", 256L);
+        columnBitmasks.put("maxPaymentDebt", 512L);
+        columnBitmasks.put("isActive", 1024L);
+        columnBitmasks.put("cycleDate", 2048L);
+        columnBitmasks.put("isBillInAdvance", 4096L);
+        columnBitmasks.put("prorateFirstPeriod", 8192L);
+        columnBitmasks.put("billOnAnniversary", 16384L);
+        columnBitmasks.put("isPrepaid", 32768L);
+        columnBitmasks.put("taxPolicyIndex", 65536L);
+        columnBitmasks.put("startOnFirstConnect", 131072L);
+        columnBitmasks.put("gracePeriodDays", 262144L);
+        columnBitmasks.put("discountPolicyIndexes", 524288L);
+        columnBitmasks.put("maxBalanceThenBill", 1048576L);
+        columnBitmasks.put("autoDeleteDays", 2097152L);
+        columnBitmasks.put("newAccountIndex", 4194304L);
+        columnBitmasks.put("invoiceTemplate", 8388608L);
+        columnBitmasks.put("CustomField1", 16777216L);
+        columnBitmasks.put("CustomField2", 33554432L);
+        columnBitmasks.put("CustomField3", 67108864L);
+        columnBitmasks.put("CustomField4", 134217728L);
+        columnBitmasks.put("CustomField5", 268435456L);
+        columnBitmasks.put("CustomNumField1", 536870912L);
+        columnBitmasks.put("CustomNumField2", 1073741824L);
+        columnBitmasks.put("CustomNumField3", 2147483648L);
+        columnBitmasks.put("CustomNumField4", 4294967296L);
+        columnBitmasks.put("CustomNumField5", 8589934592L);
+        columnBitmasks.put("CustomNumField6", 17179869184L);
+        columnBitmasks.put("CustomNumField7", 34359738368L);
+        columnBitmasks.put("CustomNumField8", 68719476736L);
+        columnBitmasks.put("CustomNumField9", 137438953472L);
+        columnBitmasks.put("CustomNumField10", 274877906944L);
+        columnBitmasks.put("customDate1", 549755813888L);
+        columnBitmasks.put("customDate2", 1099511627776L);
+        columnBitmasks.put("customDate3", 2199023255552L);
+        columnBitmasks.put("customDate4", 4398046511104L);
+        columnBitmasks.put("customDate5", 8796093022208L);
+        columnBitmasks.put("FreezeAccountPolicyIndex", 17592186044416L);
+        columnBitmasks.put("RefundRecurringFee", 35184372088832L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

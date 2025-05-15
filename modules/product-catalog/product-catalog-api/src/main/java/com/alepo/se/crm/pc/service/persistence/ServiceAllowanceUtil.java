@@ -138,19 +138,22 @@ public class ServiceAllowanceUtil
 
 
     /**
-     * Returns all the service allowances where serviceOptionIndex = &#63;.
+     * Returns all the service allowances where serviceOptionIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service allowances
      */
-    public static List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex)
+    public static List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, long companyId)
     {
-        return getPersistence().findByServiceOptionIndex(serviceOptionIndex);
+        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the service allowances where serviceOptionIndex = &#63;.
+     * Returns a range of all the service allowances where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class ServiceAllowanceUtil
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @return the range of matching service allowances
      */
-    public static List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, int start, int end)
+    public static List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, start, end);
+        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the service allowances where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class ServiceAllowanceUtil
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching service allowances
      */
-    public static List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, int start, int end,
+    public static List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceAllowance> orderByComparator)
     {
-        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, start, end, orderByComparator);
+        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the service allowances where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class ServiceAllowanceUtil
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,141 +232,152 @@ public class ServiceAllowanceUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service allowances
      */
-    public static List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, int start, int end,
+    public static List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceAllowance> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first service allowance in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service allowance
      * @throws NoSuchServiceAllowanceException if a matching service allowance could not
      *             be found
      */
-    public static ServiceAllowance findByServiceOptionIndex_First(long serviceOptionIndex, OrderByComparator<ServiceAllowance> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
+    public static ServiceAllowance findByServiceOptionIndex_First(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceAllowance> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
     {
-        return getPersistence().findByServiceOptionIndex_First(serviceOptionIndex, orderByComparator);
+        return getPersistence().findByServiceOptionIndex_First(serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first service allowance in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service allowance, or <code>null</code> if a matching
      *         service allowance could not be found
      */
-    public static ServiceAllowance fetchByServiceOptionIndex_First(long serviceOptionIndex, OrderByComparator<ServiceAllowance> orderByComparator)
+    public static ServiceAllowance fetchByServiceOptionIndex_First(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceAllowance> orderByComparator)
     {
-        return getPersistence().fetchByServiceOptionIndex_First(serviceOptionIndex, orderByComparator);
+        return getPersistence().fetchByServiceOptionIndex_First(serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service allowance in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service allowance
      * @throws NoSuchServiceAllowanceException if a matching service allowance could not
      *             be found
      */
-    public static ServiceAllowance findByServiceOptionIndex_Last(long serviceOptionIndex, OrderByComparator<ServiceAllowance> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
+    public static ServiceAllowance findByServiceOptionIndex_Last(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceAllowance> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
     {
-        return getPersistence().findByServiceOptionIndex_Last(serviceOptionIndex, orderByComparator);
+        return getPersistence().findByServiceOptionIndex_Last(serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service allowance in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service allowance, or <code>null</code> if a matching
      *         service allowance could not be found
      */
-    public static ServiceAllowance fetchByServiceOptionIndex_Last(long serviceOptionIndex, OrderByComparator<ServiceAllowance> orderByComparator)
+    public static ServiceAllowance fetchByServiceOptionIndex_Last(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceAllowance> orderByComparator)
     {
-        return getPersistence().fetchByServiceOptionIndex_Last(serviceOptionIndex, orderByComparator);
+        return getPersistence().fetchByServiceOptionIndex_Last(serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the service allowances before and after the current service allowance in
-     * the ordered set where serviceOptionIndex = &#63;.
+     * the ordered set where serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param ServiceAllowanceIndex the primary key of the current service allowance
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service allowance
      * @throws NoSuchServiceAllowanceException if a service allowance with the primary key
      *             could not be found
      */
-    public static ServiceAllowance[] findByServiceOptionIndex_PrevAndNext(long ServiceAllowanceIndex, long serviceOptionIndex,
+    public static ServiceAllowance[] findByServiceOptionIndex_PrevAndNext(long ServiceAllowanceIndex, long serviceOptionIndex, long companyId,
             OrderByComparator<ServiceAllowance> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
     {
-        return getPersistence().findByServiceOptionIndex_PrevAndNext(ServiceAllowanceIndex, serviceOptionIndex, orderByComparator);
+        return getPersistence().findByServiceOptionIndex_PrevAndNext(ServiceAllowanceIndex, serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the service allowances where serviceOptionIndex = &#63; from the
-     * database.
+     * Removes all the service allowances where serviceOptionIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      */
-    public static void removeByServiceOptionIndex(long serviceOptionIndex)
+    public static void removeByServiceOptionIndex(long serviceOptionIndex, long companyId)
     {
-        getPersistence().removeByServiceOptionIndex(serviceOptionIndex);
+        getPersistence().removeByServiceOptionIndex(serviceOptionIndex, companyId);
     }
 
 
     /**
-     * Returns the number of service allowances where serviceOptionIndex = &#63;.
+     * Returns the number of service allowances where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching service allowances
      */
-    public static int countByServiceOptionIndex(long serviceOptionIndex)
+    public static int countByServiceOptionIndex(long serviceOptionIndex, long companyId)
     {
-        return getPersistence().countByServiceOptionIndex(serviceOptionIndex);
+        return getPersistence().countByServiceOptionIndex(serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns all the service allowances where serviceOptionIndex = &#63; and
-     * bankTypeIndex = &#63;.
+     * bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching service allowances
      */
-    public static List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex)
+    public static List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId)
     {
-        return getPersistence().findByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex);
+        return getPersistence().findByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the service allowances where serviceOptionIndex = &#63; and
-     * bankTypeIndex = &#63;.
+     * bankTypeIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -375,19 +392,21 @@ public class ServiceAllowanceUtil
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @return the range of matching service allowances
      */
-    public static List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, int start, int end)
+    public static List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId, int start,
+            int end)
     {
-        return getPersistence().findByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex, start, end);
+        return getPersistence().findByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the service allowances where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -402,22 +421,23 @@ public class ServiceAllowanceUtil
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching service allowances
      */
-    public static List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, int start, int end,
-            OrderByComparator<ServiceAllowance> orderByComparator)
+    public static List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId, int start,
+            int end, OrderByComparator<ServiceAllowance> orderByComparator)
     {
-        return getPersistence().findByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex, start, end, orderByComparator);
+        return getPersistence().findByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the service allowances where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -432,6 +452,7 @@ public class ServiceAllowanceUtil
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -439,94 +460,101 @@ public class ServiceAllowanceUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service allowances
      */
-    public static List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, int start, int end,
-            OrderByComparator<ServiceAllowance> orderByComparator, boolean useFinderCache)
+    public static List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId, int start,
+            int end, OrderByComparator<ServiceAllowance> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex, companyId, start, end, orderByComparator,
+                useFinderCache);
     }
 
 
     /**
      * Returns the first service allowance in the ordered set where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service allowance
      * @throws NoSuchServiceAllowanceException if a matching service allowance could not
      *             be found
      */
-    public static ServiceAllowance findByServiceOptionAndBankType_First(long serviceOptionIndex, long bankTypeIndex,
+    public static ServiceAllowance findByServiceOptionAndBankType_First(long serviceOptionIndex, long bankTypeIndex, long companyId,
             OrderByComparator<ServiceAllowance> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
     {
-        return getPersistence().findByServiceOptionAndBankType_First(serviceOptionIndex, bankTypeIndex, orderByComparator);
+        return getPersistence().findByServiceOptionAndBankType_First(serviceOptionIndex, bankTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first service allowance in the ordered set where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service allowance, or <code>null</code> if a matching
      *         service allowance could not be found
      */
-    public static ServiceAllowance fetchByServiceOptionAndBankType_First(long serviceOptionIndex, long bankTypeIndex,
+    public static ServiceAllowance fetchByServiceOptionAndBankType_First(long serviceOptionIndex, long bankTypeIndex, long companyId,
             OrderByComparator<ServiceAllowance> orderByComparator)
     {
-        return getPersistence().fetchByServiceOptionAndBankType_First(serviceOptionIndex, bankTypeIndex, orderByComparator);
+        return getPersistence().fetchByServiceOptionAndBankType_First(serviceOptionIndex, bankTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service allowance in the ordered set where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service allowance
      * @throws NoSuchServiceAllowanceException if a matching service allowance could not
      *             be found
      */
-    public static ServiceAllowance findByServiceOptionAndBankType_Last(long serviceOptionIndex, long bankTypeIndex,
+    public static ServiceAllowance findByServiceOptionAndBankType_Last(long serviceOptionIndex, long bankTypeIndex, long companyId,
             OrderByComparator<ServiceAllowance> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
     {
-        return getPersistence().findByServiceOptionAndBankType_Last(serviceOptionIndex, bankTypeIndex, orderByComparator);
+        return getPersistence().findByServiceOptionAndBankType_Last(serviceOptionIndex, bankTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service allowance in the ordered set where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service allowance, or <code>null</code> if a matching
      *         service allowance could not be found
      */
-    public static ServiceAllowance fetchByServiceOptionAndBankType_Last(long serviceOptionIndex, long bankTypeIndex,
+    public static ServiceAllowance fetchByServiceOptionAndBankType_Last(long serviceOptionIndex, long bankTypeIndex, long companyId,
             OrderByComparator<ServiceAllowance> orderByComparator)
     {
-        return getPersistence().fetchByServiceOptionAndBankType_Last(serviceOptionIndex, bankTypeIndex, orderByComparator);
+        return getPersistence().fetchByServiceOptionAndBankType_Last(serviceOptionIndex, bankTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the service allowances before and after the current service allowance in
-     * the ordered set where serviceOptionIndex = &#63; and bankTypeIndex = &#63;.
+     * the ordered set where serviceOptionIndex = &#63; and bankTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ServiceAllowanceIndex the primary key of the current service allowance
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service allowance
@@ -534,38 +562,239 @@ public class ServiceAllowanceUtil
      *             could not be found
      */
     public static ServiceAllowance[] findByServiceOptionAndBankType_PrevAndNext(long ServiceAllowanceIndex, long serviceOptionIndex,
-            long bankTypeIndex, OrderByComparator<ServiceAllowance> orderByComparator)
+            long bankTypeIndex, long companyId, OrderByComparator<ServiceAllowance> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
     {
-        return getPersistence().findByServiceOptionAndBankType_PrevAndNext(ServiceAllowanceIndex, serviceOptionIndex, bankTypeIndex,
+        return getPersistence().findByServiceOptionAndBankType_PrevAndNext(ServiceAllowanceIndex, serviceOptionIndex, bankTypeIndex, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Removes all the service allowances where serviceOptionIndex = &#63; and
-     * bankTypeIndex = &#63; from the database.
+     * bankTypeIndex = &#63; and companyId = &#63; from the database.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      */
-    public static void removeByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex)
+    public static void removeByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId)
     {
-        getPersistence().removeByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex);
+        getPersistence().removeByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns the number of service allowances where serviceOptionIndex = &#63; and
-     * bankTypeIndex = &#63;.
+     * bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the number of matching service allowances
      */
-    public static int countByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex)
+    public static int countByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId)
     {
-        return getPersistence().countByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex);
+        return getPersistence().countByServiceOptionAndBankType(serviceOptionIndex, bankTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the service allowances where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching service allowances
+     */
+    public static List<ServiceAllowance> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the service allowances where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service allowances
+     * @param end the upper bound of the range of service allowances (not inclusive)
+     * @return the range of matching service allowances
+     */
+    public static List<ServiceAllowance> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service allowances where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service allowances
+     * @param end the upper bound of the range of service allowances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching service allowances
+     */
+    public static List<ServiceAllowance> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServiceAllowance> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service allowances where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service allowances
+     * @param end the upper bound of the range of service allowances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching service allowances
+     */
+    public static List<ServiceAllowance> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServiceAllowance> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first service allowance in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service allowance
+     * @throws NoSuchServiceAllowanceException if a matching service allowance could not
+     *             be found
+     */
+    public static ServiceAllowance findByCompanyId_First(long companyId, OrderByComparator<ServiceAllowance> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first service allowance in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service allowance, or <code>null</code> if a matching
+     *         service allowance could not be found
+     */
+    public static ServiceAllowance fetchByCompanyId_First(long companyId, OrderByComparator<ServiceAllowance> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service allowance in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service allowance
+     * @throws NoSuchServiceAllowanceException if a matching service allowance could not
+     *             be found
+     */
+    public static ServiceAllowance findByCompanyId_Last(long companyId, OrderByComparator<ServiceAllowance> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service allowance in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service allowance, or <code>null</code> if a matching
+     *         service allowance could not be found
+     */
+    public static ServiceAllowance fetchByCompanyId_Last(long companyId, OrderByComparator<ServiceAllowance> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the service allowances before and after the current service allowance in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param ServiceAllowanceIndex the primary key of the current service allowance
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next service allowance
+     * @throws NoSuchServiceAllowanceException if a service allowance with the primary key
+     *             could not be found
+     */
+    public static ServiceAllowance[] findByCompanyId_PrevAndNext(long ServiceAllowanceIndex, long companyId,
+            OrderByComparator<ServiceAllowance> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceAllowanceException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(ServiceAllowanceIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the service allowances where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of service allowances where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching service allowances
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

@@ -72,13 +72,15 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
      * interface instead.
      */
     public static final String TABLE_NAME = "freezeAccountPolicy";
-    public static final Object[][] TABLE_COLUMNS = {{"FreezeAccountPolicyIndex", Types.BIGINT}, {"FreezeAccountPolicyName", Types.VARCHAR},
-            {"Description", Types.VARCHAR}, {"MaxFreezePeriod", Types.INTEGER}, {"MinInterval", Types.INTEGER}, {"MaxTimesInYear", Types.INTEGER},
-            {"FixedFreezeFee", Types.DOUBLE}, {"GlCodeForFixedFreezeFee", Types.INTEGER}, {"Active", Types.BOOLEAN},
-            {"FreezeFeePerBillingCycle", Types.DOUBLE}, {"GlCodePerBillingCycle", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"FreezeAccountPolicyIndex", Types.BIGINT},
+            {"FreezeAccountPolicyName", Types.VARCHAR}, {"Description", Types.VARCHAR}, {"MaxFreezePeriod", Types.INTEGER},
+            {"MinInterval", Types.INTEGER}, {"MaxTimesInYear", Types.INTEGER}, {"FixedFreezeFee", Types.DOUBLE},
+            {"GlCodeForFixedFreezeFee", Types.INTEGER}, {"Active", Types.BOOLEAN}, {"FreezeFeePerBillingCycle", Types.DOUBLE},
+            {"GlCodePerBillingCycle", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("FreezeAccountPolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("FreezeAccountPolicyName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
@@ -91,7 +93,7 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
         TABLE_COLUMNS_MAP.put("FreezeFeePerBillingCycle", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("GlCodePerBillingCycle", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table freezeAccountPolicy (FreezeAccountPolicyIndex LONG not null primary key,FreezeAccountPolicyName VARCHAR(75) null,Description VARCHAR(75) null,MaxFreezePeriod INTEGER,MinInterval INTEGER,MaxTimesInYear INTEGER,FixedFreezeFee DOUBLE,GlCodeForFixedFreezeFee INTEGER,Active BOOLEAN,FreezeFeePerBillingCycle DOUBLE,GlCodePerBillingCycle INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table freezeAccountPolicy (companyId LONG,FreezeAccountPolicyIndex LONG not null primary key,FreezeAccountPolicyName VARCHAR(75) null,Description VARCHAR(75) null,MaxFreezePeriod INTEGER,MinInterval INTEGER,MaxTimesInYear INTEGER,FixedFreezeFee DOUBLE,GlCodeForFixedFreezeFee INTEGER,Active BOOLEAN,FreezeFeePerBillingCycle DOUBLE,GlCodePerBillingCycle INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table freezeAccountPolicy";
     public static final String ORDER_BY_JPQL = " ORDER BY freezeAccountPolicy.freezeAccountPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY freezeAccountPolicy.FreezeAccountPolicyIndex ASC";
@@ -107,12 +109,17 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long FREEZEACCOUNTPOLICYNAME_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long FREEZEACCOUNTPOLICYINDEX_COLUMN_BITMASK = 4L;
+    public static final long FREEZEACCOUNTPOLICYNAME_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long FREEZEACCOUNTPOLICYINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -148,6 +155,7 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
             return null;
         }
         FreezeAccountPolicy model = new FreezeAccountPolicyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setFreezeAccountPolicyIndex(soapModel.getFreezeAccountPolicyIndex());
         model.setFreezeAccountPolicyName(soapModel.getFreezeAccountPolicyName());
         model.setDescription(soapModel.getDescription());
@@ -305,6 +313,8 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
     {
         Map<String, Function<FreezeAccountPolicy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<FreezeAccountPolicy, Object>>();
         Map<String, BiConsumer<FreezeAccountPolicy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<FreezeAccountPolicy, ?>>();
+        attributeGetterFunctions.put("companyId", FreezeAccountPolicy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<FreezeAccountPolicy, Long>) FreezeAccountPolicy::setCompanyId);
         attributeGetterFunctions.put("freezeAccountPolicyIndex", FreezeAccountPolicy::getFreezeAccountPolicyIndex);
         attributeSetterBiConsumers.put("freezeAccountPolicyIndex",
                 (BiConsumer<FreezeAccountPolicy, Long>) FreezeAccountPolicy::setFreezeAccountPolicyIndex);
@@ -334,6 +344,36 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
                 (BiConsumer<FreezeAccountPolicy, Integer>) FreezeAccountPolicy::setGlCodePerBillingCycle);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -614,7 +654,7 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, FreezeAccountPolicy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), FreezeAccountPolicy.class.getName(), getPrimaryKey());
     }
 
 
@@ -642,6 +682,7 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
     public Object clone()
     {
         FreezeAccountPolicyImpl freezeAccountPolicyImpl = new FreezeAccountPolicyImpl();
+        freezeAccountPolicyImpl.setCompanyId(getCompanyId());
         freezeAccountPolicyImpl.setFreezeAccountPolicyIndex(getFreezeAccountPolicyIndex());
         freezeAccountPolicyImpl.setFreezeAccountPolicyName(getFreezeAccountPolicyName());
         freezeAccountPolicyImpl.setDescription(getDescription());
@@ -742,6 +783,7 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
     public CacheModel<FreezeAccountPolicy> toCacheModel()
     {
         FreezeAccountPolicyCacheModel freezeAccountPolicyCacheModel = new FreezeAccountPolicyCacheModel();
+        freezeAccountPolicyCacheModel.companyId = getCompanyId();
         freezeAccountPolicyCacheModel.freezeAccountPolicyIndex = getFreezeAccountPolicyIndex();
         freezeAccountPolicyCacheModel.freezeAccountPolicyName = getFreezeAccountPolicyName();
         String freezeAccountPolicyName = freezeAccountPolicyCacheModel.freezeAccountPolicyName;
@@ -819,6 +861,7 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
         private static final Function<InvocationHandler, FreezeAccountPolicy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _freezeAccountPolicyIndex;
     private String _freezeAccountPolicyName;
     private String _description;
@@ -861,6 +904,7 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("FreezeAccountPolicyIndex", _freezeAccountPolicyIndex);
         _columnOriginalValues.put("FreezeAccountPolicyName", _freezeAccountPolicyName);
         _columnOriginalValues.put("Description", _description);
@@ -903,17 +947,18 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("FreezeAccountPolicyIndex", 1L);
-        columnBitmasks.put("FreezeAccountPolicyName", 2L);
-        columnBitmasks.put("Description", 4L);
-        columnBitmasks.put("MaxFreezePeriod", 8L);
-        columnBitmasks.put("MinInterval", 16L);
-        columnBitmasks.put("MaxTimesInYear", 32L);
-        columnBitmasks.put("FixedFreezeFee", 64L);
-        columnBitmasks.put("GlCodeForFixedFreezeFee", 128L);
-        columnBitmasks.put("Active", 256L);
-        columnBitmasks.put("FreezeFeePerBillingCycle", 512L);
-        columnBitmasks.put("GlCodePerBillingCycle", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("FreezeAccountPolicyIndex", 2L);
+        columnBitmasks.put("FreezeAccountPolicyName", 4L);
+        columnBitmasks.put("Description", 8L);
+        columnBitmasks.put("MaxFreezePeriod", 16L);
+        columnBitmasks.put("MinInterval", 32L);
+        columnBitmasks.put("MaxTimesInYear", 64L);
+        columnBitmasks.put("FixedFreezeFee", 128L);
+        columnBitmasks.put("GlCodeForFixedFreezeFee", 256L);
+        columnBitmasks.put("Active", 512L);
+        columnBitmasks.put("FreezeFeePerBillingCycle", 1024L);
+        columnBitmasks.put("GlCodePerBillingCycle", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

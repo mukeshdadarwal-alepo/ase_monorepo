@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -166,7 +167,8 @@ public class PlanServiceOptionsLocalServiceImpl extends PlanServiceOptionsLocalS
     public PlanServiceOptions getPlanServiceOptions(long planIndex, long serviceIndex, long serviceOptionIndex)
             throws SystemException, NoSuchPlanServiceOptionsException
     {
-        return planServiceOptionsPersistence.findByPlanServiceOptionsEntity(planIndex, serviceIndex, serviceOptionIndex);
+        return planServiceOptionsPersistence.findByPlanServiceOptionsEntity(planIndex, serviceIndex, serviceOptionIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -185,7 +187,7 @@ public class PlanServiceOptionsLocalServiceImpl extends PlanServiceOptionsLocalS
     public List<PlanServiceOptions> getPlanServiceOptionsByServiceOption(long serviceOptionIndex)
             throws SystemException, NoSuchPlanServiceOptionsException
     {
-        return planServiceOptionsPersistence.findByServiceOption(serviceOptionIndex);
+        return planServiceOptionsPersistence.findByServiceOption(serviceOptionIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -206,7 +208,8 @@ public class PlanServiceOptionsLocalServiceImpl extends PlanServiceOptionsLocalS
      */
     public List<PlanServiceOptions> getPlanServiceOptionsListByPlan(long planIndex) throws SystemException, NoSuchPlanServiceOptionsException
     {
-        return (List<PlanServiceOptions>) this.planServiceOptionsPersistence.findByPlanServiceOptionsByPlan(planIndex);
+        return (List<PlanServiceOptions>) this.planServiceOptionsPersistence.findByPlanServiceOptionsByPlan(planIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -228,7 +231,8 @@ public class PlanServiceOptionsLocalServiceImpl extends PlanServiceOptionsLocalS
      */
     public void clonePlanServiceOption(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException, AlepoRollBackException
     {
-        List<PlanServiceOptions> planServiceOptionsFees = planServiceOptionsPersistence.findByServiceOption(Long.valueOf(oldServiceOptionIndex));
+        List<PlanServiceOptions> planServiceOptionsFees = planServiceOptionsPersistence.findByServiceOption(Long.valueOf(oldServiceOptionIndex),
+                CompanyThreadLocal.getCompanyId());
         for (PlanServiceOptions planServiceOptionsFee : planServiceOptionsFees)
         {
             PlanServiceOptions clonePlanServiceOptionsFee = (PlanServiceOptions) planServiceOptionsFee.clone();

@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyException;
 import com.alepo.se.crm.pc.model.PaymentPromotionPolicy;
 
@@ -48,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface PaymentPromotionPolicyLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -295,6 +296,15 @@ public interface PaymentPromotionPolicyLocalService extends BaseLocalService, Pe
     public PaymentPromotionPolicy getPaymentPromotionPolicy(long promotionIndex) throws PortalException;
 
 
+    /**
+     * Retrieves the payment promotion policy associated with a specific payment method.
+     *
+     * @param paymentMethod The payment method for which the promotion policy is to be
+     *            retrieved.
+     * @return The PaymentPromotionPolicy object corresponding to the specified payment
+     *         method. If no policy is found, this method may return null or throw an
+     *         exception, depending on the implementation. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public PaymentPromotionPolicy getPaymentPromotionPolicyByPaymentMethod(int paymentMethod)
             throws NoSuchPaymentPromotionPolicyException, SystemException;
@@ -308,6 +318,17 @@ public interface PaymentPromotionPolicyLocalService extends BaseLocalService, Pe
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Determines if a payment promotion policy is available for the specified payment
+     * method.
+     *
+     * @param paymentMethod The payment method to check for a promotion policy.
+     * @return True if a promotion policy exists for the given payment method, false
+     *         otherwise.
+     * @throws NoSuchPaymentPromotionPolicyException if the payment promotion policy does
+     *             not exist.
+     * @throws SystemException if a system error occurs. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean isPaymentPromotionPolicyAvailable(int paymentMethod) throws NoSuchPaymentPromotionPolicyException, SystemException;
 

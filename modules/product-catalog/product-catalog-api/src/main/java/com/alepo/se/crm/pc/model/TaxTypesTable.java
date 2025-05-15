@@ -28,6 +28,7 @@ public class TaxTypesTable extends BaseTable<TaxTypesTable>
 {
 
     public static final TaxTypesTable INSTANCE = new TaxTypesTable();
+    public final Column<TaxTypesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TaxTypesTable, Long> taxTypeIndex = createColumn("TaxTypeIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<TaxTypesTable, String> name = createColumn("Name", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<TaxTypesTable, String> state = createColumn("State", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
@@ -45,6 +46,8 @@ public class TaxTypesTable extends BaseTable<TaxTypesTable>
     public final Column<TaxTypesTable, Integer> taxTwoGlCode = createColumn("Tax2GLCode", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<TaxTypesTable, Integer> taxThreeGlCode = createColumn("Tax3GLCode", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<TaxTypesTable, Boolean> inclusive = createColumn("inclusive", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+    public final Column<TaxTypesTable, Boolean> useExternalTaxService = createColumn("UseExternalTaxService", Boolean.class, Types.BOOLEAN,
+            Column.FLAG_DEFAULT);
 
 
     private TaxTypesTable()

@@ -62,8 +62,10 @@ public class TaxTypesExtendedCacheModel implements CacheModel<TaxTypesExtended>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(61);
-        sb.append("{taxTypeExtendedIndex=");
+        StringBundler sb = new StringBundler(63);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", taxTypeExtendedIndex=");
         sb.append(taxTypeExtendedIndex);
         sb.append(", taxTypeIndex=");
         sb.append(taxTypeIndex);
@@ -132,6 +134,7 @@ public class TaxTypesExtendedCacheModel implements CacheModel<TaxTypesExtended>,
     public TaxTypesExtended toEntityModel()
     {
         TaxTypesExtendedImpl taxTypesExtendedImpl = new TaxTypesExtendedImpl();
+        taxTypesExtendedImpl.setCompanyId(companyId);
         taxTypesExtendedImpl.setTaxTypeExtendedIndex(taxTypeExtendedIndex);
         taxTypesExtendedImpl.setTaxTypeIndex(taxTypeIndex);
         if (taxFourDesc == null)
@@ -219,6 +222,7 @@ public class TaxTypesExtendedCacheModel implements CacheModel<TaxTypesExtended>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         taxTypeExtendedIndex = objectInput.readLong();
         taxTypeIndex = objectInput.readLong();
         taxFourDesc = objectInput.readUTF();
@@ -255,6 +259,7 @@ public class TaxTypesExtendedCacheModel implements CacheModel<TaxTypesExtended>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(taxTypeExtendedIndex);
         objectOutput.writeLong(taxTypeIndex);
         if (taxFourDesc == null)
@@ -336,6 +341,7 @@ public class TaxTypesExtendedCacheModel implements CacheModel<TaxTypesExtended>,
         objectOutput.writeInt(taxTenGlCode);
     }
 
+    public long companyId;
     public long taxTypeExtendedIndex;
     public long taxTypeIndex;
     public String taxFourDesc;

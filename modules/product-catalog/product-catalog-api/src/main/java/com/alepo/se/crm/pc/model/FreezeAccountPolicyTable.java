@@ -28,6 +28,7 @@ public class FreezeAccountPolicyTable extends BaseTable<FreezeAccountPolicyTable
 {
 
     public static final FreezeAccountPolicyTable INSTANCE = new FreezeAccountPolicyTable();
+    public final Column<FreezeAccountPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<FreezeAccountPolicyTable, Long> freezeAccountPolicyIndex = createColumn("FreezeAccountPolicyIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<FreezeAccountPolicyTable, String> freezeAccountPolicyName = createColumn("FreezeAccountPolicyName", String.class,

@@ -43,6 +43,7 @@ public class LocationPlanMappingWrapper extends BaseModelWrapper<LocationPlanMap
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("locationPlanMappingIndex", getLocationPlanMappingIndex());
         attributes.put("locationIndex", getLocationIndex());
         attributes.put("planIndex", getPlanIndex());
@@ -53,6 +54,11 @@ public class LocationPlanMappingWrapper extends BaseModelWrapper<LocationPlanMap
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long locationPlanMappingIndex = (Long) attributes.get("locationPlanMappingIndex");
         if (locationPlanMappingIndex != null)
         {
@@ -68,6 +74,18 @@ public class LocationPlanMappingWrapper extends BaseModelWrapper<LocationPlanMap
         {
             setPlanIndex(planIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this location plan mapping.
+     *
+     * @return the company ID of this location plan mapping
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -123,6 +141,18 @@ public class LocationPlanMappingWrapper extends BaseModelWrapper<LocationPlanMap
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this location plan mapping.
+     *
+     * @param companyId the company ID of this location plan mapping
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

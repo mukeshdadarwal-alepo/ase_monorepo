@@ -72,16 +72,17 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
      * interface instead.
      */
     public static final String TABLE_NAME = "planContractMapping";
-    public static final Object[][] TABLE_COLUMNS = {{"PlanContractMappingIndex", Types.BIGINT}, {"PlanIndex", Types.BIGINT},
-            {"ContractIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PlanContractMappingIndex", Types.BIGINT},
+            {"PlanIndex", Types.BIGINT}, {"ContractIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PlanContractMappingIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PlanIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ContractIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table planContractMapping (PlanContractMappingIndex LONG not null primary key,PlanIndex LONG,ContractIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table planContractMapping (companyId LONG,PlanContractMappingIndex LONG not null primary key,PlanIndex LONG,ContractIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table planContractMapping";
     public static final String ORDER_BY_JPQL = " ORDER BY planContractMapping.planContractMappingIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY planContractMapping.PlanContractMappingIndex ASC";
@@ -92,12 +93,17 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANCONTRACTMAPPINGINDEX_COLUMN_BITMASK = 2L;
+    public static final long PLANINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PLANCONTRACTMAPPINGINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -133,6 +139,7 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
             return null;
         }
         PlanContractMapping model = new PlanContractMappingImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPlanContractMappingIndex(soapModel.getPlanContractMappingIndex());
         model.setPlanIndex(soapModel.getPlanIndex());
         model.setContractIndex(soapModel.getContractIndex());
@@ -282,6 +289,8 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
     {
         Map<String, Function<PlanContractMapping, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PlanContractMapping, Object>>();
         Map<String, BiConsumer<PlanContractMapping, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PlanContractMapping, ?>>();
+        attributeGetterFunctions.put("companyId", PlanContractMapping::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PlanContractMapping, Long>) PlanContractMapping::setCompanyId);
         attributeGetterFunctions.put("planContractMappingIndex", PlanContractMapping::getPlanContractMappingIndex);
         attributeSetterBiConsumers.put("planContractMappingIndex",
                 (BiConsumer<PlanContractMapping, Long>) PlanContractMapping::setPlanContractMappingIndex);
@@ -291,6 +300,36 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
         attributeSetterBiConsumers.put("contractIndex", (BiConsumer<PlanContractMapping, Long>) PlanContractMapping::setContractIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -386,7 +425,7 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PlanContractMapping.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PlanContractMapping.class.getName(), getPrimaryKey());
     }
 
 
@@ -414,6 +453,7 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
     public Object clone()
     {
         PlanContractMappingImpl planContractMappingImpl = new PlanContractMappingImpl();
+        planContractMappingImpl.setCompanyId(getCompanyId());
         planContractMappingImpl.setPlanContractMappingIndex(getPlanContractMappingIndex());
         planContractMappingImpl.setPlanIndex(getPlanIndex());
         planContractMappingImpl.setContractIndex(getContractIndex());
@@ -506,6 +546,7 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
     public CacheModel<PlanContractMapping> toCacheModel()
     {
         PlanContractMappingCacheModel planContractMappingCacheModel = new PlanContractMappingCacheModel();
+        planContractMappingCacheModel.companyId = getCompanyId();
         planContractMappingCacheModel.planContractMappingIndex = getPlanContractMappingIndex();
         planContractMappingCacheModel.planIndex = getPlanIndex();
         planContractMappingCacheModel.contractIndex = getContractIndex();
@@ -565,6 +606,7 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
         private static final Function<InvocationHandler, PlanContractMapping> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _planContractMappingIndex;
     private long _planIndex;
     private long _contractIndex;
@@ -599,6 +641,7 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PlanContractMappingIndex", _planContractMappingIndex);
         _columnOriginalValues.put("PlanIndex", _planIndex);
         _columnOriginalValues.put("ContractIndex", _contractIndex);
@@ -625,9 +668,10 @@ public class PlanContractMappingModelImpl extends BaseModelImpl<PlanContractMapp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PlanContractMappingIndex", 1L);
-        columnBitmasks.put("PlanIndex", 2L);
-        columnBitmasks.put("ContractIndex", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PlanContractMappingIndex", 2L);
+        columnBitmasks.put("PlanIndex", 4L);
+        columnBitmasks.put("ContractIndex", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -138,19 +138,22 @@ public class LocationPlanMappingUtil
 
 
     /**
-     * Returns all the location plan mappings where planIndex = &#63;.
+     * Returns all the location plan mappings where planIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the matching location plan mappings
      */
-    public static List<LocationPlanMapping> findByPlanLocations(long planIndex)
+    public static List<LocationPlanMapping> findByPlanLocations(long planIndex, long companyId)
     {
-        return getPersistence().findByPlanLocations(planIndex);
+        return getPersistence().findByPlanLocations(planIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the location plan mappings where planIndex = &#63;.
+     * Returns a range of all the location plan mappings where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,18 +167,20 @@ public class LocationPlanMappingUtil
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of location plan mappings
      * @param end the upper bound of the range of location plan mappings (not inclusive)
      * @return the range of matching location plan mappings
      */
-    public static List<LocationPlanMapping> findByPlanLocations(long planIndex, int start, int end)
+    public static List<LocationPlanMapping> findByPlanLocations(long planIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByPlanLocations(planIndex, start, end);
+        return getPersistence().findByPlanLocations(planIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the location plan mappings where planIndex = &#63;.
+     * Returns an ordered range of all the location plan mappings where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,21 +194,23 @@ public class LocationPlanMappingUtil
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of location plan mappings
      * @param end the upper bound of the range of location plan mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching location plan mappings
      */
-    public static List<LocationPlanMapping> findByPlanLocations(long planIndex, int start, int end,
+    public static List<LocationPlanMapping> findByPlanLocations(long planIndex, long companyId, int start, int end,
             OrderByComparator<LocationPlanMapping> orderByComparator)
     {
-        return getPersistence().findByPlanLocations(planIndex, start, end, orderByComparator);
+        return getPersistence().findByPlanLocations(planIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the location plan mappings where planIndex = &#63;.
+     * Returns an ordered range of all the location plan mappings where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -217,6 +224,7 @@ public class LocationPlanMappingUtil
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of location plan mappings
      * @param end the upper bound of the range of location plan mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -224,117 +232,333 @@ public class LocationPlanMappingUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching location plan mappings
      */
-    public static List<LocationPlanMapping> findByPlanLocations(long planIndex, int start, int end,
+    public static List<LocationPlanMapping> findByPlanLocations(long planIndex, long companyId, int start, int end,
             OrderByComparator<LocationPlanMapping> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByPlanLocations(planIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByPlanLocations(planIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first location plan mapping in the ordered set where planIndex = &#63;.
+     * Returns the first location plan mapping in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching location plan mapping
      * @throws NoSuchLocationPlanMappingException if a matching location plan mapping
      *             could not be found
      */
-    public static LocationPlanMapping findByPlanLocations_First(long planIndex, OrderByComparator<LocationPlanMapping> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchLocationPlanMappingException
+    public static LocationPlanMapping findByPlanLocations_First(long planIndex, long companyId,
+            OrderByComparator<LocationPlanMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchLocationPlanMappingException
     {
-        return getPersistence().findByPlanLocations_First(planIndex, orderByComparator);
+        return getPersistence().findByPlanLocations_First(planIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first location plan mapping in the ordered set where planIndex = &#63;.
+     * Returns the first location plan mapping in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching location plan mapping, or <code>null</code> if a
      *         matching location plan mapping could not be found
      */
-    public static LocationPlanMapping fetchByPlanLocations_First(long planIndex, OrderByComparator<LocationPlanMapping> orderByComparator)
+    public static LocationPlanMapping fetchByPlanLocations_First(long planIndex, long companyId,
+            OrderByComparator<LocationPlanMapping> orderByComparator)
     {
-        return getPersistence().fetchByPlanLocations_First(planIndex, orderByComparator);
+        return getPersistence().fetchByPlanLocations_First(planIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last location plan mapping in the ordered set where planIndex = &#63;.
+     * Returns the last location plan mapping in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching location plan mapping
      * @throws NoSuchLocationPlanMappingException if a matching location plan mapping
      *             could not be found
      */
-    public static LocationPlanMapping findByPlanLocations_Last(long planIndex, OrderByComparator<LocationPlanMapping> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchLocationPlanMappingException
+    public static LocationPlanMapping findByPlanLocations_Last(long planIndex, long companyId,
+            OrderByComparator<LocationPlanMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchLocationPlanMappingException
     {
-        return getPersistence().findByPlanLocations_Last(planIndex, orderByComparator);
+        return getPersistence().findByPlanLocations_Last(planIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last location plan mapping in the ordered set where planIndex = &#63;.
+     * Returns the last location plan mapping in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching location plan mapping, or <code>null</code> if a matching
      *         location plan mapping could not be found
      */
-    public static LocationPlanMapping fetchByPlanLocations_Last(long planIndex, OrderByComparator<LocationPlanMapping> orderByComparator)
+    public static LocationPlanMapping fetchByPlanLocations_Last(long planIndex, long companyId,
+            OrderByComparator<LocationPlanMapping> orderByComparator)
     {
-        return getPersistence().fetchByPlanLocations_Last(planIndex, orderByComparator);
+        return getPersistence().fetchByPlanLocations_Last(planIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the location plan mappings before and after the current location plan
-     * mapping in the ordered set where planIndex = &#63;.
+     * mapping in the ordered set where planIndex = &#63; and companyId = &#63;.
      *
      * @param locationPlanMappingIndex the primary key of the current location plan
      *            mapping
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next location plan mapping
      * @throws NoSuchLocationPlanMappingException if a location plan mapping with the
      *             primary key could not be found
      */
-    public static LocationPlanMapping[] findByPlanLocations_PrevAndNext(long locationPlanMappingIndex, long planIndex,
+    public static LocationPlanMapping[] findByPlanLocations_PrevAndNext(long locationPlanMappingIndex, long planIndex, long companyId,
             OrderByComparator<LocationPlanMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchLocationPlanMappingException
     {
-        return getPersistence().findByPlanLocations_PrevAndNext(locationPlanMappingIndex, planIndex, orderByComparator);
+        return getPersistence().findByPlanLocations_PrevAndNext(locationPlanMappingIndex, planIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the location plan mappings where planIndex = &#63; from the database.
+     * Removes all the location plan mappings where planIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      */
-    public static void removeByPlanLocations(long planIndex)
+    public static void removeByPlanLocations(long planIndex, long companyId)
     {
-        getPersistence().removeByPlanLocations(planIndex);
+        getPersistence().removeByPlanLocations(planIndex, companyId);
     }
 
 
     /**
-     * Returns the number of location plan mappings where planIndex = &#63;.
+     * Returns the number of location plan mappings where planIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the number of matching location plan mappings
      */
-    public static int countByPlanLocations(long planIndex)
+    public static int countByPlanLocations(long planIndex, long companyId)
     {
-        return getPersistence().countByPlanLocations(planIndex);
+        return getPersistence().countByPlanLocations(planIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the location plan mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching location plan mappings
+     */
+    public static List<LocationPlanMapping> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the location plan mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>LocationPlanMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of location plan mappings
+     * @param end the upper bound of the range of location plan mappings (not inclusive)
+     * @return the range of matching location plan mappings
+     */
+    public static List<LocationPlanMapping> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the location plan mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>LocationPlanMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of location plan mappings
+     * @param end the upper bound of the range of location plan mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching location plan mappings
+     */
+    public static List<LocationPlanMapping> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<LocationPlanMapping> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the location plan mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>LocationPlanMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of location plan mappings
+     * @param end the upper bound of the range of location plan mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching location plan mappings
+     */
+    public static List<LocationPlanMapping> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<LocationPlanMapping> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first location plan mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching location plan mapping
+     * @throws NoSuchLocationPlanMappingException if a matching location plan mapping
+     *             could not be found
+     */
+    public static LocationPlanMapping findByCompanyId_First(long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchLocationPlanMappingException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first location plan mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching location plan mapping, or <code>null</code> if a
+     *         matching location plan mapping could not be found
+     */
+    public static LocationPlanMapping fetchByCompanyId_First(long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last location plan mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching location plan mapping
+     * @throws NoSuchLocationPlanMappingException if a matching location plan mapping
+     *             could not be found
+     */
+    public static LocationPlanMapping findByCompanyId_Last(long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchLocationPlanMappingException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last location plan mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching location plan mapping, or <code>null</code> if a matching
+     *         location plan mapping could not be found
+     */
+    public static LocationPlanMapping fetchByCompanyId_Last(long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the location plan mappings before and after the current location plan
+     * mapping in the ordered set where companyId = &#63;.
+     *
+     * @param locationPlanMappingIndex the primary key of the current location plan
+     *            mapping
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next location plan mapping
+     * @throws NoSuchLocationPlanMappingException if a location plan mapping with the
+     *             primary key could not be found
+     */
+    public static LocationPlanMapping[] findByCompanyId_PrevAndNext(long locationPlanMappingIndex, long companyId,
+            OrderByComparator<LocationPlanMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchLocationPlanMappingException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(locationPlanMappingIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the location plan mappings where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of location plan mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching location plan mappings
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

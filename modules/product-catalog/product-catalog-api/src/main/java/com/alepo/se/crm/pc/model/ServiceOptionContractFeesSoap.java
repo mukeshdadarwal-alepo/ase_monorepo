@@ -32,6 +32,7 @@ public class ServiceOptionContractFeesSoap implements Serializable
     public static ServiceOptionContractFeesSoap toSoapModel(ServiceOptionContractFees model)
     {
         ServiceOptionContractFeesSoap soapModel = new ServiceOptionContractFeesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceOptionContractFeeIndex(model.getServiceOptionContractFeeIndex());
         soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
         soapModel.setContractIndex(model.getContractIndex());
@@ -99,6 +100,18 @@ public class ServiceOptionContractFeesSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getServiceOptionContractFeeIndex()
     {
         return _serviceOptionContractFeeIndex;
@@ -158,6 +171,7 @@ public class ServiceOptionContractFeesSoap implements Serializable
         _feeAmount = feeAmount;
     }
 
+    private long _companyId;
     private long _serviceOptionContractFeeIndex;
     private long _serviceOptionIndex;
     private long _contractIndex;

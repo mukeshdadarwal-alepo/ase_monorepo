@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ChargePolicyModel extends BaseModel<ChargePolicy>
+public interface ChargePolicyModel extends BaseModel<ChargePolicy>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface ChargePolicyModel extends BaseModel<ChargePolicy>
      * @param primaryKey the primary key of this charge policy
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this charge policy.
+     *
+     * @return the company ID of this charge policy
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this charge policy.
+     *
+     * @param companyId the company ID of this charge policy
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

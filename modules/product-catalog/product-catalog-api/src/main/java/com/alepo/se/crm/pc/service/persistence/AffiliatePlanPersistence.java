@@ -42,16 +42,18 @@ public interface AffiliatePlanPersistence extends BasePersistence<AffiliatePlan>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the affiliate plans where planIndex = &#63;.
+     * Returns all the affiliate plans where planIndex = &#63; and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the matching affiliate plans
      */
-    public java.util.List<AffiliatePlan> findByAffiliatePlans(long planIndex);
+    public java.util.List<AffiliatePlan> findByAffiliatePlans(long planIndex, long companyId);
 
 
     /**
-     * Returns a range of all the affiliate plans where planIndex = &#63;.
+     * Returns a range of all the affiliate plans where planIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,15 +67,17 @@ public interface AffiliatePlanPersistence extends BasePersistence<AffiliatePlan>
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate plans
      * @param end the upper bound of the range of affiliate plans (not inclusive)
      * @return the range of matching affiliate plans
      */
-    public java.util.List<AffiliatePlan> findByAffiliatePlans(long planIndex, int start, int end);
+    public java.util.List<AffiliatePlan> findByAffiliatePlans(long planIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the affiliate plans where planIndex = &#63;.
+     * Returns an ordered range of all the affiliate plans where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -87,18 +91,20 @@ public interface AffiliatePlanPersistence extends BasePersistence<AffiliatePlan>
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate plans
      * @param end the upper bound of the range of affiliate plans (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliate plans
      */
-    public java.util.List<AffiliatePlan> findByAffiliatePlans(long planIndex, int start, int end,
+    public java.util.List<AffiliatePlan> findByAffiliatePlans(long planIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the affiliate plans where planIndex = &#63;.
+     * Returns an ordered range of all the affiliate plans where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -112,6 +118,7 @@ public interface AffiliatePlanPersistence extends BasePersistence<AffiliatePlan>
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate plans
      * @param end the upper bound of the range of affiliate plans (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -119,95 +126,275 @@ public interface AffiliatePlanPersistence extends BasePersistence<AffiliatePlan>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliate plans
      */
-    public java.util.List<AffiliatePlan> findByAffiliatePlans(long planIndex, int start, int end,
+    public java.util.List<AffiliatePlan> findByAffiliatePlans(long planIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first affiliate plan in the ordered set where planIndex = &#63;.
+     * Returns the first affiliate plan in the ordered set where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate plan
      * @throws NoSuchAffiliatePlanException if a matching affiliate plan could not be
      *             found
      */
-    public AffiliatePlan findByAffiliatePlans_First(long planIndex, com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator)
-            throws NoSuchAffiliatePlanException;
+    public AffiliatePlan findByAffiliatePlans_First(long planIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator) throws NoSuchAffiliatePlanException;
 
 
     /**
-     * Returns the first affiliate plan in the ordered set where planIndex = &#63;.
+     * Returns the first affiliate plan in the ordered set where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate plan, or <code>null</code> if a matching
      *         affiliate plan could not be found
      */
-    public AffiliatePlan fetchByAffiliatePlans_First(long planIndex,
+    public AffiliatePlan fetchByAffiliatePlans_First(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator);
 
 
     /**
-     * Returns the last affiliate plan in the ordered set where planIndex = &#63;.
+     * Returns the last affiliate plan in the ordered set where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate plan
      * @throws NoSuchAffiliatePlanException if a matching affiliate plan could not be
      *             found
      */
-    public AffiliatePlan findByAffiliatePlans_Last(long planIndex, com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator)
-            throws NoSuchAffiliatePlanException;
+    public AffiliatePlan findByAffiliatePlans_Last(long planIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator) throws NoSuchAffiliatePlanException;
 
 
     /**
-     * Returns the last affiliate plan in the ordered set where planIndex = &#63;.
+     * Returns the last affiliate plan in the ordered set where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate plan, or <code>null</code> if a matching
      *         affiliate plan could not be found
      */
-    public AffiliatePlan fetchByAffiliatePlans_Last(long planIndex,
+    public AffiliatePlan fetchByAffiliatePlans_Last(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator);
 
 
     /**
      * Returns the affiliate plans before and after the current affiliate plan in the
-     * ordered set where planIndex = &#63;.
+     * ordered set where planIndex = &#63; and companyId = &#63;.
      *
      * @param affiliatePlanIndex the primary key of the current affiliate plan
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate plan
      * @throws NoSuchAffiliatePlanException if a affiliate plan with the primary key could
      *             not be found
      */
-    public AffiliatePlan[] findByAffiliatePlans_PrevAndNext(long affiliatePlanIndex, long planIndex,
+    public AffiliatePlan[] findByAffiliatePlans_PrevAndNext(long affiliatePlanIndex, long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator) throws NoSuchAffiliatePlanException;
 
 
     /**
-     * Removes all the affiliate plans where planIndex = &#63; from the database.
+     * Removes all the affiliate plans where planIndex = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      */
-    public void removeByAffiliatePlans(long planIndex);
+    public void removeByAffiliatePlans(long planIndex, long companyId);
 
 
     /**
-     * Returns the number of affiliate plans where planIndex = &#63;.
+     * Returns the number of affiliate plans where planIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the number of matching affiliate plans
      */
-    public int countByAffiliatePlans(long planIndex);
+    public int countByAffiliatePlans(long planIndex, long companyId);
+
+
+    /**
+     * Returns all the affiliate plans where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliate plans
+     */
+    public java.util.List<AffiliatePlan> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the affiliate plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliatePlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate plans
+     * @param end the upper bound of the range of affiliate plans (not inclusive)
+     * @return the range of matching affiliate plans
+     */
+    public java.util.List<AffiliatePlan> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the affiliate plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliatePlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate plans
+     * @param end the upper bound of the range of affiliate plans (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate plans
+     */
+    public java.util.List<AffiliatePlan> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the affiliate plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliatePlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate plans
+     * @param end the upper bound of the range of affiliate plans (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate plans
+     */
+    public java.util.List<AffiliatePlan> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first affiliate plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate plan
+     * @throws NoSuchAffiliatePlanException if a matching affiliate plan could not be
+     *             found
+     */
+    public AffiliatePlan findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator)
+            throws NoSuchAffiliatePlanException;
+
+
+    /**
+     * Returns the first affiliate plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate plan, or <code>null</code> if a matching
+     *         affiliate plan could not be found
+     */
+    public AffiliatePlan fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator);
+
+
+    /**
+     * Returns the last affiliate plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate plan
+     * @throws NoSuchAffiliatePlanException if a matching affiliate plan could not be
+     *             found
+     */
+    public AffiliatePlan findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator)
+            throws NoSuchAffiliatePlanException;
+
+
+    /**
+     * Returns the last affiliate plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate plan, or <code>null</code> if a matching
+     *         affiliate plan could not be found
+     */
+    public AffiliatePlan fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator);
+
+
+    /**
+     * Returns the affiliate plans before and after the current affiliate plan in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param affiliatePlanIndex the primary key of the current affiliate plan
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate plan
+     * @throws NoSuchAffiliatePlanException if a affiliate plan with the primary key could
+     *             not be found
+     */
+    public AffiliatePlan[] findByCompanyId_PrevAndNext(long affiliatePlanIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliatePlan> orderByComparator) throws NoSuchAffiliatePlanException;
+
+
+    /**
+     * Removes all the affiliate plans where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of affiliate plans where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliate plans
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

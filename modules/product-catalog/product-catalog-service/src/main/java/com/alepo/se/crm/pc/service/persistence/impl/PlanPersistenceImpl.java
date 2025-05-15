@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -93,23 +94,26 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
 
 
     /**
-     * Returns the plan where planName = &#63; or throws a
+     * Returns the plan where planName = &#63; and companyId = &#63; or throws a
      * <code>NoSuchPlanException</code> if it could not be found.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the matching plan
      * @throws NoSuchPlanException if a matching plan could not be found
      */
     @Override
-    public Plan findByplanName(String planName) throws NoSuchPlanException
+    public Plan findByplanName(String planName, long companyId) throws NoSuchPlanException
     {
-        Plan plan = fetchByplanName(planName);
+        Plan plan = fetchByplanName(planName, companyId);
         if (plan == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("planName=");
             sb.append(planName);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -122,37 +126,39 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
 
 
     /**
-     * Returns the plan where planName = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the plan where planName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the matching plan, or <code>null</code> if a matching plan could not be
      *         found
      */
     @Override
-    public Plan fetchByplanName(String planName)
+    public Plan fetchByplanName(String planName, long companyId)
     {
-        return fetchByplanName(planName, true);
+        return fetchByplanName(planName, companyId, true);
     }
 
 
     /**
-     * Returns the plan where planName = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the plan where planName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching plan, or <code>null</code> if a matching plan could not be
      *         found
      */
     @Override
-    public Plan fetchByplanName(String planName, boolean useFinderCache)
+    public Plan fetchByplanName(String planName, long companyId, boolean useFinderCache)
     {
         planName = Objects.toString(planName, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{planName};
+            finderArgs = new Object[]{planName, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -162,14 +168,14 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
         if (result instanceof Plan)
         {
             Plan plan = (Plan) result;
-            if (!Objects.equals(planName, plan.getPlanName()))
+            if (!Objects.equals(planName, plan.getPlanName()) || (companyId != plan.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_PLAN_WHERE);
             boolean bindPlanName = false;
             if (planName.isEmpty())
@@ -181,6 +187,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
                 bindPlanName = true;
                 sb.append(_FINDER_COLUMN_PLANNAME_PLANNAME_2);
             }
+            sb.append(_FINDER_COLUMN_PLANNAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -192,6 +199,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
                 {
                     queryPos.add(planName);
                 }
+                queryPos.add(companyId);
                 List<Plan> list = query.list();
                 if (list.isEmpty())
                 {
@@ -209,9 +217,9 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{planName};
+                                finderArgs = new Object[]{planName, companyId};
                             }
-                            _log.warn("PlanPersistenceImpl.fetchByplanName(String, boolean) with parameters (" + StringUtil.merge(finderArgs)
+                            _log.warn("PlanPersistenceImpl.fetchByplanName(String, long, boolean) with parameters (" + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
@@ -241,35 +249,37 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
 
 
     /**
-     * Removes the plan where planName = &#63; from the database.
+     * Removes the plan where planName = &#63; and companyId = &#63; from the database.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the plan that was removed
      */
     @Override
-    public Plan removeByplanName(String planName) throws NoSuchPlanException
+    public Plan removeByplanName(String planName, long companyId) throws NoSuchPlanException
     {
-        Plan plan = findByplanName(planName);
+        Plan plan = findByplanName(planName, companyId);
         return remove(plan);
     }
 
 
     /**
-     * Returns the number of plans where planName = &#63;.
+     * Returns the number of plans where planName = &#63; and companyId = &#63;.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the number of matching plans
      */
     @Override
-    public int countByplanName(String planName)
+    public int countByplanName(String planName, long companyId)
     {
         planName = Objects.toString(planName, "");
         FinderPath finderPath = _finderPathCountByplanName;
-        Object[] finderArgs = new Object[]{planName};
+        Object[] finderArgs = new Object[]{planName, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_PLAN_WHERE);
             boolean bindPlanName = false;
             if (planName.isEmpty())
@@ -281,6 +291,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
                 bindPlanName = true;
                 sb.append(_FINDER_COLUMN_PLANNAME_PLANNAME_2);
             }
+            sb.append(_FINDER_COLUMN_PLANNAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -292,6 +303,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
                 {
                     queryPos.add(planName);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -307,28 +319,31 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_PLANNAME_PLANNAME_2 = "plan.planName = ?";
-    private static final String _FINDER_COLUMN_PLANNAME_PLANNAME_3 = "(plan.planName IS NULL OR plan.planName = '')";
+    private static final String _FINDER_COLUMN_PLANNAME_PLANNAME_2 = "plan.planName = ? AND ";
+    private static final String _FINDER_COLUMN_PLANNAME_PLANNAME_3 = "(plan.planName IS NULL OR plan.planName = '') AND ";
+    private static final String _FINDER_COLUMN_PLANNAME_COMPANYID_2 = "plan.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByBillingIndex;
     private FinderPath _finderPathWithoutPaginationFindByBillingIndex;
     private FinderPath _finderPathCountByBillingIndex;
 
 
     /**
-     * Returns all the plans where billingPolicyIndex = &#63;.
+     * Returns all the plans where billingPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @return the matching plans
      */
     @Override
-    public List<Plan> findByBillingIndex(long billingPolicyIndex)
+    public List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId)
     {
-        return findByBillingIndex(billingPolicyIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByBillingIndex(billingPolicyIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the plans where billingPolicyIndex = &#63;.
+     * Returns a range of all the plans where billingPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -342,19 +357,21 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
      * </p>
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plans
      * @param end the upper bound of the range of plans (not inclusive)
      * @return the range of matching plans
      */
     @Override
-    public List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end)
+    public List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId, int start, int end)
     {
-        return findByBillingIndex(billingPolicyIndex, start, end, null);
+        return findByBillingIndex(billingPolicyIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
+     * Returns an ordered range of all the plans where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -368,6 +385,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
      * </p>
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plans
      * @param end the upper bound of the range of plans (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -375,14 +393,15 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
      * @return the ordered range of matching plans
      */
     @Override
-    public List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end, OrderByComparator<Plan> orderByComparator)
+    public List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId, int start, int end, OrderByComparator<Plan> orderByComparator)
     {
-        return findByBillingIndex(billingPolicyIndex, start, end, orderByComparator, true);
+        return findByBillingIndex(billingPolicyIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
+     * Returns an ordered range of all the plans where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -396,6 +415,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
      * </p>
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plans
      * @param end the upper bound of the range of plans (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -404,7 +424,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
      * @return the ordered range of matching plans
      */
     @Override
-    public List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end, OrderByComparator<Plan> orderByComparator,
+    public List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId, int start, int end, OrderByComparator<Plan> orderByComparator,
             boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -414,13 +434,13 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByBillingIndex;
-                finderArgs = new Object[]{billingPolicyIndex};
+                finderArgs = new Object[]{billingPolicyIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByBillingIndex;
-            finderArgs = new Object[]{billingPolicyIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{billingPolicyIndex, companyId, start, end, orderByComparator};
         }
         List<Plan> list = null;
         if (useFinderCache)
@@ -430,7 +450,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
             {
                 for (Plan plan : list)
                 {
-                    if (billingPolicyIndex != plan.getBillingPolicyIndex())
+                    if ((billingPolicyIndex != plan.getBillingPolicyIndex()) || (companyId != plan.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -443,14 +463,15 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_PLAN_WHERE);
             sb.append(_FINDER_COLUMN_BILLINGINDEX_BILLINGPOLICYINDEX_2);
+            sb.append(_FINDER_COLUMN_BILLINGINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -467,6 +488,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(billingPolicyIndex);
+                queryPos.add(companyId);
                 list = (List<Plan>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -488,44 +510,51 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
 
 
     /**
-     * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the first plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan
      * @throws NoSuchPlanException if a matching plan could not be found
      */
     @Override
-    public Plan findByBillingIndex_First(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException
+    public Plan findByBillingIndex_First(long billingPolicyIndex, long companyId, OrderByComparator<Plan> orderByComparator)
+            throws NoSuchPlanException
     {
-        Plan plan = fetchByBillingIndex_First(billingPolicyIndex, orderByComparator);
+        Plan plan = fetchByBillingIndex_First(billingPolicyIndex, companyId, orderByComparator);
         if (plan != null)
         {
             return plan;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("billingPolicyIndex=");
         sb.append(billingPolicyIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPlanException(sb.toString());
     }
 
 
     /**
-     * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the first plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan, or <code>null</code> if a matching plan could not
      *         be found
      */
     @Override
-    public Plan fetchByBillingIndex_First(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
+    public Plan fetchByBillingIndex_First(long billingPolicyIndex, long companyId, OrderByComparator<Plan> orderByComparator)
     {
-        List<Plan> list = findByBillingIndex(billingPolicyIndex, 0, 1, orderByComparator);
+        List<Plan> list = findByBillingIndex(billingPolicyIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -535,49 +564,55 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
 
 
     /**
-     * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the last plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan
      * @throws NoSuchPlanException if a matching plan could not be found
      */
     @Override
-    public Plan findByBillingIndex_Last(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException
+    public Plan findByBillingIndex_Last(long billingPolicyIndex, long companyId, OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException
     {
-        Plan plan = fetchByBillingIndex_Last(billingPolicyIndex, orderByComparator);
+        Plan plan = fetchByBillingIndex_Last(billingPolicyIndex, companyId, orderByComparator);
         if (plan != null)
         {
             return plan;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("billingPolicyIndex=");
         sb.append(billingPolicyIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPlanException(sb.toString());
     }
 
 
     /**
-     * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the last plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan, or <code>null</code> if a matching plan could not
      *         be found
      */
     @Override
-    public Plan fetchByBillingIndex_Last(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
+    public Plan fetchByBillingIndex_Last(long billingPolicyIndex, long companyId, OrderByComparator<Plan> orderByComparator)
     {
-        int count = countByBillingIndex(billingPolicyIndex);
+        int count = countByBillingIndex(billingPolicyIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<Plan> list = findByBillingIndex(billingPolicyIndex, count - 1, count, orderByComparator);
+        List<Plan> list = findByBillingIndex(billingPolicyIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -588,17 +623,18 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
 
     /**
      * Returns the plans before and after the current plan in the ordered set where
-     * billingPolicyIndex = &#63;.
+     * billingPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param planIndex the primary key of the current plan
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next plan
      * @throws NoSuchPlanException if a plan with the primary key could not be found
      */
     @Override
-    public Plan[] findByBillingIndex_PrevAndNext(long planIndex, long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
+    public Plan[] findByBillingIndex_PrevAndNext(long planIndex, long billingPolicyIndex, long companyId, OrderByComparator<Plan> orderByComparator)
             throws NoSuchPlanException
     {
         Plan plan = findByPrimaryKey(planIndex);
@@ -607,9 +643,9 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
         {
             session = openSession();
             Plan[] array = new PlanImpl[3];
-            array[0] = getByBillingIndex_PrevAndNext(session, plan, billingPolicyIndex, orderByComparator, true);
+            array[0] = getByBillingIndex_PrevAndNext(session, plan, billingPolicyIndex, companyId, orderByComparator, true);
             array[1] = plan;
-            array[2] = getByBillingIndex_PrevAndNext(session, plan, billingPolicyIndex, orderByComparator, false);
+            array[2] = getByBillingIndex_PrevAndNext(session, plan, billingPolicyIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -623,21 +659,22 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
     }
 
 
-    protected Plan getByBillingIndex_PrevAndNext(Session session, Plan plan, long billingPolicyIndex, OrderByComparator<Plan> orderByComparator,
-            boolean previous)
+    protected Plan getByBillingIndex_PrevAndNext(Session session, Plan plan, long billingPolicyIndex, long companyId,
+            OrderByComparator<Plan> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_PLAN_WHERE);
         sb.append(_FINDER_COLUMN_BILLINGINDEX_BILLINGPOLICYINDEX_2);
+        sb.append(_FINDER_COLUMN_BILLINGINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -712,6 +749,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(billingPolicyIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(plan))
@@ -732,14 +770,16 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
 
 
     /**
-     * Removes all the plans where billingPolicyIndex = &#63; from the database.
+     * Removes all the plans where billingPolicyIndex = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByBillingIndex(long billingPolicyIndex)
+    public void removeByBillingIndex(long billingPolicyIndex, long companyId)
     {
-        for (Plan plan : findByBillingIndex(billingPolicyIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (Plan plan : findByBillingIndex(billingPolicyIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(plan);
         }
@@ -747,22 +787,24 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
 
 
     /**
-     * Returns the number of plans where billingPolicyIndex = &#63;.
+     * Returns the number of plans where billingPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @return the number of matching plans
      */
     @Override
-    public int countByBillingIndex(long billingPolicyIndex)
+    public int countByBillingIndex(long billingPolicyIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByBillingIndex;
-        Object[] finderArgs = new Object[]{billingPolicyIndex};
+        Object[] finderArgs = new Object[]{billingPolicyIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_PLAN_WHERE);
             sb.append(_FINDER_COLUMN_BILLINGINDEX_BILLINGPOLICYINDEX_2);
+            sb.append(_FINDER_COLUMN_BILLINGINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -771,6 +813,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(billingPolicyIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -786,7 +829,483 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_BILLINGINDEX_BILLINGPOLICYINDEX_2 = "plan.billingPolicyIndex = ?";
+    private static final String _FINDER_COLUMN_BILLINGINDEX_BILLINGPOLICYINDEX_2 = "plan.billingPolicyIndex = ? AND ";
+    private static final String _FINDER_COLUMN_BILLINGINDEX_COMPANYID_2 = "plan.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the plans where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching plans
+     */
+    @Override
+    public List<Plan> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plans
+     * @param end the upper bound of the range of plans (not inclusive)
+     * @return the range of matching plans
+     */
+    @Override
+    public List<Plan> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plans
+     * @param end the upper bound of the range of plans (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching plans
+     */
+    @Override
+    public List<Plan> findByCompanyId(long companyId, int start, int end, OrderByComparator<Plan> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plans
+     * @param end the upper bound of the range of plans (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching plans
+     */
+    @Override
+    public List<Plan> findByCompanyId(long companyId, int start, int end, OrderByComparator<Plan> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<Plan> list = null;
+        if (useFinderCache)
+        {
+            list = (List<Plan>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (Plan plan : list)
+                {
+                    if (companyId != plan.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_PLAN_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(PlanModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<Plan>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching plan
+     * @throws NoSuchPlanException if a matching plan could not be found
+     */
+    @Override
+    public Plan findByCompanyId_First(long companyId, OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException
+    {
+        Plan plan = fetchByCompanyId_First(companyId, orderByComparator);
+        if (plan != null)
+        {
+            return plan;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchPlanException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching plan, or <code>null</code> if a matching plan could not
+     *         be found
+     */
+    @Override
+    public Plan fetchByCompanyId_First(long companyId, OrderByComparator<Plan> orderByComparator)
+    {
+        List<Plan> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching plan
+     * @throws NoSuchPlanException if a matching plan could not be found
+     */
+    @Override
+    public Plan findByCompanyId_Last(long companyId, OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException
+    {
+        Plan plan = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (plan != null)
+        {
+            return plan;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchPlanException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching plan, or <code>null</code> if a matching plan could not
+     *         be found
+     */
+    @Override
+    public Plan fetchByCompanyId_Last(long companyId, OrderByComparator<Plan> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<Plan> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the plans before and after the current plan in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param planIndex the primary key of the current plan
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next plan
+     * @throws NoSuchPlanException if a plan with the primary key could not be found
+     */
+    @Override
+    public Plan[] findByCompanyId_PrevAndNext(long planIndex, long companyId, OrderByComparator<Plan> orderByComparator) throws NoSuchPlanException
+    {
+        Plan plan = findByPrimaryKey(planIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            Plan[] array = new PlanImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, plan, companyId, orderByComparator, true);
+            array[1] = plan;
+            array[2] = getByCompanyId_PrevAndNext(session, plan, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected Plan getByCompanyId_PrevAndNext(Session session, Plan plan, long companyId, OrderByComparator<Plan> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_PLAN_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(PlanModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(plan))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<Plan> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the plans where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (Plan plan : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(plan);
+        }
+    }
+
+
+    /**
+     * Returns the number of plans where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching plans
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_PLAN_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "plan.companyId = ?";
 
 
     public PlanPersistenceImpl()
@@ -807,7 +1326,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
     public void cacheResult(Plan plan)
     {
         entityCache.putResult(PlanImpl.class, plan.getPrimaryKey(), plan);
-        finderCache.putResult(_finderPathFetchByplanName, new Object[]{plan.getPlanName()}, plan);
+        finderCache.putResult(_finderPathFetchByplanName, new Object[]{plan.getPlanName(), plan.getCompanyId()}, plan);
     }
 
 
@@ -883,7 +1402,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
 
     protected void cacheUniqueFindersCache(PlanModelImpl planModelImpl)
     {
-        Object[] args = new Object[]{planModelImpl.getPlanName()};
+        Object[] args = new Object[]{planModelImpl.getPlanName(), planModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByplanName, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByplanName, args, planModelImpl);
     }
@@ -901,6 +1420,7 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
         Plan plan = new PlanImpl();
         plan.setNew(true);
         plan.setPrimaryKey(planIndex);
+        plan.setCompanyId(CompanyThreadLocal.getCompanyId());
         return plan;
     }
 
@@ -1331,17 +1851,25 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchByplanName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByplanName", new String[]{String.class.getName()},
-                new String[]{"planName"}, true);
+        _finderPathFetchByplanName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByplanName",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"planName", "companyId"}, true);
         _finderPathCountByplanName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByplanName",
-                new String[]{String.class.getName()}, new String[]{"planName"}, false);
-        _finderPathWithPaginationFindByBillingIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByBillingIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"billingPolicyIndex"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"planName", "companyId"}, false);
+        _finderPathWithPaginationFindByBillingIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByBillingIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"billingPolicyIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByBillingIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByBillingIndex",
-                new String[]{Long.class.getName()}, new String[]{"billingPolicyIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"billingPolicyIndex", "companyId"}, true);
         _finderPathCountByBillingIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBillingIndex",
-                new String[]{Long.class.getName()}, new String[]{"billingPolicyIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"billingPolicyIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

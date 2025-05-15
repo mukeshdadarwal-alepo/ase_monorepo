@@ -34,6 +34,7 @@ public class TagsAndTokensSoap implements Serializable
     public static TagsAndTokensSoap toSoapModel(TagsAndTokens model)
     {
         TagsAndTokensSoap soapModel = new TagsAndTokensSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setEntity(model.getEntity());
         soapModel.setEntityIndex(model.getEntityIndex());
         soapModel.setType(model.getType());
@@ -102,6 +103,18 @@ public class TagsAndTokensSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public String getEntity()
     {
         return _entity;
@@ -149,6 +162,7 @@ public class TagsAndTokensSoap implements Serializable
         _tagToken = tagToken;
     }
 
+    private long _companyId;
     private String _entity;
     private long _entityIndex;
     private int _type;

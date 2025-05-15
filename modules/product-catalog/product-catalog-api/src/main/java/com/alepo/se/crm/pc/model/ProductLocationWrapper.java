@@ -40,6 +40,7 @@ public class ProductLocationWrapper extends BaseModelWrapper<ProductLocation> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("productlocationindex", getProductlocationindex());
         attributes.put("planIndex", getPlanIndex());
         attributes.put("locationIndex", getLocationIndex());
@@ -52,6 +53,11 @@ public class ProductLocationWrapper extends BaseModelWrapper<ProductLocation> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long productlocationindex = (Long) attributes.get("productlocationindex");
         if (productlocationindex != null)
         {
@@ -89,6 +95,18 @@ public class ProductLocationWrapper extends BaseModelWrapper<ProductLocation> im
     public int getAffiliateIndex()
     {
         return model.getAffiliateIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this product location.
+     *
+     * @return the company ID of this product location
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -168,6 +186,18 @@ public class ProductLocationWrapper extends BaseModelWrapper<ProductLocation> im
     public void setAffiliateIndex(int affiliateIndex)
     {
         model.setAffiliateIndex(affiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this product location.
+     *
+     * @param companyId the company ID of this product location
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

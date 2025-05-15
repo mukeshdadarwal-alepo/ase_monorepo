@@ -28,6 +28,7 @@ public class ServiceAllowanceTable extends BaseTable<ServiceAllowanceTable>
 {
 
     public static final ServiceAllowanceTable INSTANCE = new ServiceAllowanceTable();
+    public final Column<ServiceAllowanceTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ServiceAllowanceTable, Long> ServiceAllowanceIndex = createColumn("ServiceAllowanceIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ServiceAllowanceTable, Long> serviceOptionIndex = createColumn("serviceOptionIndex", Long.class, Types.BIGINT,

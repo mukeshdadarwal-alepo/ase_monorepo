@@ -43,6 +43,7 @@ public class InternetUsageActivityWrapper extends BaseModelWrapper<InternetUsage
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("activityID", getActivityID());
         attributes.put("activityGroupID", getActivityGroupID());
         attributes.put("activityName", getActivityName());
@@ -59,6 +60,11 @@ public class InternetUsageActivityWrapper extends BaseModelWrapper<InternetUsage
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long activityID = (Long) attributes.get("activityID");
         if (activityID != null)
         {
@@ -176,6 +182,18 @@ public class InternetUsageActivityWrapper extends BaseModelWrapper<InternetUsage
     public String getCalcFactorDataUnit()
     {
         return model.getCalcFactorDataUnit();
+    }
+
+
+    /**
+     * Returns the company ID of this internet usage activity.
+     *
+     * @return the company ID of this internet usage activity
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -316,6 +334,18 @@ public class InternetUsageActivityWrapper extends BaseModelWrapper<InternetUsage
     public void setCalcFactorDataUnit(String calcFactorDataUnit)
     {
         model.setCalcFactorDataUnit(calcFactorDataUnit);
+    }
+
+
+    /**
+     * Sets the company ID of this internet usage activity.
+     *
+     * @param companyId the company ID of this internet usage activity
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -42,55 +42,225 @@ public interface TaxTypesPersistence extends BasePersistence<TaxTypes>
      * ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the tax types where name = &#63; or throws a
+     * Returns the tax types where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchTaxTypesException</code> if it could not be found.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching tax types
      * @throws NoSuchTaxTypesException if a matching tax types could not be found
      */
-    public TaxTypes findByName(String name) throws NoSuchTaxTypesException;
+    public TaxTypes findByName(String name, long companyId) throws NoSuchTaxTypesException;
 
 
     /**
-     * Returns the tax types where name = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the tax types where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching tax types, or <code>null</code> if a matching tax types could
      *         not be found
      */
-    public TaxTypes fetchByName(String name);
+    public TaxTypes fetchByName(String name, long companyId);
 
 
     /**
-     * Returns the tax types where name = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the tax types where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching tax types, or <code>null</code> if a matching tax types could
      *         not be found
      */
-    public TaxTypes fetchByName(String name, boolean useFinderCache);
+    public TaxTypes fetchByName(String name, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the tax types where name = &#63; from the database.
+     * Removes the tax types where name = &#63; and companyId = &#63; from the database.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the tax types that was removed
      */
-    public TaxTypes removeByName(String name) throws NoSuchTaxTypesException;
+    public TaxTypes removeByName(String name, long companyId) throws NoSuchTaxTypesException;
 
 
     /**
-     * Returns the number of tax typeses where name = &#63;.
+     * Returns the number of tax typeses where name = &#63; and companyId = &#63;.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the number of matching tax typeses
      */
-    public int countByName(String name);
+    public int countByName(String name, long companyId);
+
+
+    /**
+     * Returns all the tax typeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tax typeses
+     */
+    public java.util.List<TaxTypes> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the tax typeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tax typeses
+     * @param end the upper bound of the range of tax typeses (not inclusive)
+     * @return the range of matching tax typeses
+     */
+    public java.util.List<TaxTypes> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the tax typeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tax typeses
+     * @param end the upper bound of the range of tax typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tax typeses
+     */
+    public java.util.List<TaxTypes> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TaxTypes> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the tax typeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tax typeses
+     * @param end the upper bound of the range of tax typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tax typeses
+     */
+    public java.util.List<TaxTypes> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TaxTypes> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first tax types in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tax types
+     * @throws NoSuchTaxTypesException if a matching tax types could not be found
+     */
+    public TaxTypes findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TaxTypes> orderByComparator)
+            throws NoSuchTaxTypesException;
+
+
+    /**
+     * Returns the first tax types in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tax types, or <code>null</code> if a matching tax types
+     *         could not be found
+     */
+    public TaxTypes fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TaxTypes> orderByComparator);
+
+
+    /**
+     * Returns the last tax types in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tax types
+     * @throws NoSuchTaxTypesException if a matching tax types could not be found
+     */
+    public TaxTypes findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TaxTypes> orderByComparator)
+            throws NoSuchTaxTypesException;
+
+
+    /**
+     * Returns the last tax types in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tax types, or <code>null</code> if a matching tax types
+     *         could not be found
+     */
+    public TaxTypes fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TaxTypes> orderByComparator);
+
+
+    /**
+     * Returns the tax typeses before and after the current tax types in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param taxTypeIndex the primary key of the current tax types
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tax types
+     * @throws NoSuchTaxTypesException if a tax types with the primary key could not be
+     *             found
+     */
+    public TaxTypes[] findByCompanyId_PrevAndNext(long taxTypeIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TaxTypes> orderByComparator) throws NoSuchTaxTypesException;
+
+
+    /**
+     * Removes all the tax typeses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of tax typeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tax typeses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

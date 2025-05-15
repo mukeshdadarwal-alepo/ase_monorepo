@@ -12,6 +12,7 @@
 package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface AffiliatePlanModel extends BaseModel<AffiliatePlan>
+public interface AffiliatePlanModel extends BaseModel<AffiliatePlan>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface AffiliatePlanModel extends BaseModel<AffiliatePlan>
      * @param primaryKey the primary key of this affiliate plan
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this affiliate plan.
+     *
+     * @return the company ID of this affiliate plan
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this affiliate plan.
+     *
+     * @param companyId the company ID of this affiliate plan
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

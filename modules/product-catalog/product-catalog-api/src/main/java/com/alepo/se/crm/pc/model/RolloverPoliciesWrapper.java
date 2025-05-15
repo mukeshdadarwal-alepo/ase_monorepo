@@ -40,6 +40,7 @@ public class RolloverPoliciesWrapper extends BaseModelWrapper<RolloverPolicies> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("rolloverPolicyIndex", getRolloverPolicyIndex());
         attributes.put("rolloverPolicyName", getRolloverPolicyName());
         attributes.put("description", getDescription());
@@ -58,6 +59,11 @@ public class RolloverPoliciesWrapper extends BaseModelWrapper<RolloverPolicies> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long rolloverPolicyIndex = (Long) attributes.get("rolloverPolicyIndex");
         if (rolloverPolicyIndex != null)
         {
@@ -149,6 +155,18 @@ public class RolloverPoliciesWrapper extends BaseModelWrapper<RolloverPolicies> 
     public int getCarryForwardRolloverAmountInto()
     {
         return model.getCarryForwardRolloverAmountInto();
+    }
+
+
+    /**
+     * Returns the company ID of this rollover policies.
+     *
+     * @return the company ID of this rollover policies
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -315,6 +333,18 @@ public class RolloverPoliciesWrapper extends BaseModelWrapper<RolloverPolicies> 
     public void setCarryForwardRolloverAmountInto(int carryForwardRolloverAmountInto)
     {
         model.setCarryForwardRolloverAmountInto(carryForwardRolloverAmountInto);
+    }
+
+
+    /**
+     * Sets the company ID of this rollover policies.
+     *
+     * @param companyId the company ID of this rollover policies
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
