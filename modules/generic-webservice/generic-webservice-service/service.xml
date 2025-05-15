@@ -1,22 +1,14 @@
-<?xml version="1.0"?>
-<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
-
+<?xml version='1.0' encoding='UTF-8'?>
 <service-builder dependency-injector="ds" package-path="com.alepo.product.ase">
 	<namespace>ase</namespace>
-	<!-- web-service -->
-	<entity name="BusinessDomain" table="webserivce"
-		local-service="true" remote-service="true">
-		<column name="webserivceIndex" type="long" primary="true"
-			db-name="WebserivceIndex" />
+	
+	<entity name="BusinessDomain" table="webserivce" local-service="true" remote-service="true">
+		<column name="companyId" type="long" primary="true" /><column name="webserivceIndex" type="long" primary="true" db-name="WebserivceIndex" />
 	</entity>
-	<entity name="FunctionalDomain" table="webserivce"
-		local-service="true" remote-service="true">
-		<column name="WebserivceIndex" type="long" primary="true"
-			db-name="WebserivceIndex" />
+	<entity name="FunctionalDomain" table="webserivce" local-service="true" remote-service="true">
+		<column name="companyId" type="long" primary="true" /><column name="WebserivceIndex" type="long" primary="true" db-name="WebserivceIndex" />
 	</entity>
-	<entity name="Notification" table="webserivce" local-service="true"
-		remote-service="true">
-		<column name="WebserivceIndex" type="long" primary="true"
-			db-name="WebserivceIndex" />
+	<entity name="Notification" table="webserivce" local-service="true" remote-service="true">
+		<column name="companyId" type="long" primary="true" /><column name="WebserivceIndex" type="long" primary="true" db-name="WebserivceIndex" />
 		</entity>
 </service-builder>

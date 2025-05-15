@@ -13,7 +13,6 @@ package com.alepo.product.ase.service;
 
 import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
-import com.alepo.product.ase.exception.*;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 
 import com.liferay.portal.kernel.exception.PortalException;

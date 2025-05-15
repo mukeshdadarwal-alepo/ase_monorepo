@@ -11,7 +11,6 @@
  */
 package com.alepo.product.ase.service.base;
 
-import com.alepo.product.ase.exception.*;
 import com.alepo.product.ase.model.Notification;
 import com.alepo.product.ase.service.NotificationService;
 import com.alepo.product.ase.service.NotificationServiceUtil;
