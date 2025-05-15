@@ -32,6 +32,7 @@ public class PipelineBeanShellsSoap implements Serializable
     public static PipelineBeanShellsSoap toSoapModel(PipelineBeanShells model)
     {
         PipelineBeanShellsSoap soapModel = new PipelineBeanShellsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setProcessorIndex(model.getProcessorIndex());
         soapModel.setBeanShellScript(model.getBeanShellScript());
         return soapModel;
@@ -96,6 +97,18 @@ public class PipelineBeanShellsSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getProcessorIndex()
     {
         return _processorIndex;
@@ -119,6 +132,7 @@ public class PipelineBeanShellsSoap implements Serializable
         _beanShellScript = beanShellScript;
     }
 
+    private long _companyId;
     private long _processorIndex;
     private String _beanShellScript;
 }

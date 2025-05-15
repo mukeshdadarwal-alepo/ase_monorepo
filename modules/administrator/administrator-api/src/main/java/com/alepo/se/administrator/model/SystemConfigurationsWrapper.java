@@ -43,6 +43,7 @@ public class SystemConfigurationsWrapper extends BaseModelWrapper<SystemConfigur
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("subSystemIndex", getSubSystemIndex());
         attributes.put("configGroup", getConfigGroup());
         attributes.put("configKey", getConfigKey());
@@ -60,6 +61,11 @@ public class SystemConfigurationsWrapper extends BaseModelWrapper<SystemConfigur
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long subSystemIndex = (Long) attributes.get("subSystemIndex");
         if (subSystemIndex != null)
         {
@@ -110,6 +116,18 @@ public class SystemConfigurationsWrapper extends BaseModelWrapper<SystemConfigur
         {
             setTags(tags);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this system configurations.
+     *
+     * @return the company ID of this system configurations
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -262,6 +280,18 @@ public class SystemConfigurationsWrapper extends BaseModelWrapper<SystemConfigur
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this system configurations.
+     *
+     * @param companyId the company ID of this system configurations
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -31,6 +31,7 @@ public class OperationsEventSoap implements Serializable
     public static OperationsEventSoap toSoapModel(OperationsEvent model)
     {
         OperationsEventSoap soapModel = new OperationsEventSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setOperationsEventIndex(model.getOperationsEventIndex());
         soapModel.setCommandName(model.getCommandName());
         soapModel.setDisplayEventName(model.getDisplayEventName());
@@ -101,6 +102,18 @@ public class OperationsEventSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setOperationsEventIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -259,6 +272,7 @@ public class OperationsEventSoap implements Serializable
         _operationHistorySupported = operationHistorySupported;
     }
 
+    private long _companyId;
     private long _operationsEventIndex;
     private String _commandName;
     private String _displayEventName;

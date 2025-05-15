@@ -13,6 +13,7 @@ package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SqlQueryModel extends BaseModel<SqlQuery>
+public interface SqlQueryModel extends BaseModel<SqlQuery>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface SqlQueryModel extends BaseModel<SqlQuery>
      * @param primaryKey the primary key of this sql query
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this sql query.
+     *
+     * @return the company ID of this sql query
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this sql query.
+     *
+     * @param companyId the company ID of this sql query
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

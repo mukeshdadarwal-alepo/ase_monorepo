@@ -12,6 +12,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.util.PropsValues;
 
 import java.util.Arrays;
@@ -138,7 +139,10 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     public Map<String, String> getConfiguration(String subSystemId, String configGroup) throws SystemException
     {
         Map<String, String> values = null;
-        final String configGroup_SystemId = configGroup.concat(StringPool.UNDERLINE).concat(subSystemId);
+        Long companyId = CompanyThreadLocal.getCompanyId();
+        final String configGroup_SystemId = new StringBuilder().append(companyId).append(StringPool.UNDERLINE).append(configGroup)
+                .append(StringPool.UNDERLINE).append(subSystemId).toString();
+        logger.trace("Key to find the systemConfigurations in the cache : " + configGroup_SystemId);
         // Checking if the SystemConfigurations cache is empty. If it empty then reloading
         // it with values from database.
         // reinitialize.
@@ -153,7 +157,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
                 values = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
                 long subSystemIndex = getSubSystemIndex(subSystemId);
                 List<SystemConfigurations> systemConfigurationsList = this.systemConfigurationsPersistence
-                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex);
+                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, CompanyThreadLocal.getCompanyId());
                 if (systemConfigurationsList.size() > 0)
                 {
                     for (SystemConfigurations systemConfigurations : systemConfigurationsList)
@@ -203,8 +207,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     public Map<String, String> getConfiguration(String subSystemId, String configGroup, String tags_input) throws SystemException
     {
         Map<String, String> values = null;
-        final String configGroup_SystemId_tags = configGroup.concat(StringPool.UNDERLINE).concat(subSystemId).concat(StringPool.UNDERLINE)
-                .concat(tags_input);
+        Long companyId = CompanyThreadLocal.getCompanyId();
+        final String configGroup_SystemId_tags = new StringBuilder().append(companyId).append(StringPool.UNDERLINE).append(configGroup)
+                .append(StringPool.UNDERLINE).append(subSystemId).append(StringPool.UNDERLINE).append(tags_input).toString();
         logger.debug("Input Tags passed: " + tags_input);
         if (cacheValues.isEmpty() || !cacheValues.containsKey(configGroup_SystemId_tags))
         {
@@ -213,7 +218,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
                 values = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
                 long subSystemIndex = getSubSystemIndex(subSystemId);
                 List<SystemConfigurations> systemConfigurationsList = this.systemConfigurationsPersistence
-                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex);
+                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, CompanyThreadLocal.getCompanyId());
                 if (systemConfigurationsList.size() > 0)
                 {
                     String[] tags_array = tags_input.split(",");
@@ -319,7 +324,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     {
         try
         {
-            SubSystems subSystemId = subSystemsPersistence.findBySubSystemId(subsystemId);
+            SubSystems subSystemId = subSystemsPersistence.findBySubSystemId(subsystemId, CompanyThreadLocal.getCompanyId());
             return subSystemId.getSubSystemIndex();
         }
         catch (NoSuchSubSystemsException e)

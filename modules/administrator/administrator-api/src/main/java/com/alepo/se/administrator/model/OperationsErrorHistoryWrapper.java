@@ -44,6 +44,7 @@ public class OperationsErrorHistoryWrapper extends BaseModelWrapper<OperationsEr
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("eventLogIndex", getEventLogIndex());
         attributes.put("userId", getUserId());
         attributes.put("operationsEventIndex", getOperationsEventIndex());
@@ -63,6 +64,11 @@ public class OperationsErrorHistoryWrapper extends BaseModelWrapper<OperationsEr
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long eventLogIndex = (Long) attributes.get("eventLogIndex");
         if (eventLogIndex != null)
         {
@@ -135,6 +141,18 @@ public class OperationsErrorHistoryWrapper extends BaseModelWrapper<OperationsEr
     public String getChannelId()
     {
         return model.getChannelId();
+    }
+
+
+    /**
+     * Returns the company ID of this operations error history.
+     *
+     * @return the company ID of this operations error history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -298,6 +316,18 @@ public class OperationsErrorHistoryWrapper extends BaseModelWrapper<OperationsEr
     public void setChannelId(String channelId)
     {
         model.setChannelId(channelId);
+    }
+
+
+    /**
+     * Sets the company ID of this operations error history.
+     *
+     * @param companyId the company ID of this operations error history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

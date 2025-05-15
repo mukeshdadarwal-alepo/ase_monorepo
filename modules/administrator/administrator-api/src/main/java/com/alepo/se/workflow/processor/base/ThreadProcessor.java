@@ -9,6 +9,7 @@ import com.alepo.se.workflow.handler.DelegateFactory;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.osgi.service.component.annotations.Component;
@@ -70,8 +71,8 @@ public class ThreadProcessor extends RequestProcessorAbstract
     {
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(operation, KEY_SUCCESS);
-        Thread task = new Thread(new SubTask(this.delay_, this.processor_, ctx, MDCHelper.get("RequestId"), UserObjectThreadLocal.getObject()),
-                Thread.currentThread().getName() + " - ExecutorThread");
+        Thread task = new Thread(new SubTask(this.delay_, this.processor_, ctx, MDCHelper.get("RequestId"), CompanyThreadLocal.getCompanyId(),
+                UserObjectThreadLocal.getObject()), Thread.currentThread().getName() + " - ExecutorThread");
         task.start();
         return response;
     }
@@ -88,6 +89,7 @@ class SubTask implements Runnable
     DelegateContext delegateContext;
     String subscriberIndex = null;
     String subscriberId = null;
+    long companyId = 0;
 
 
     /**
@@ -103,7 +105,7 @@ class SubTask implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public SubTask(long delay, RequestProcessorAbstract processor_, DelegateContext delegateContext, String requestId,
+    public SubTask(long delay, RequestProcessorAbstract processor_, DelegateContext delegateContext, String requestId, long companyId,
             UserThreadObject userThreadObject)
     {
         this.requestId = requestId;
@@ -113,6 +115,7 @@ class SubTask implements Runnable
         this.delegateContext = delegateContext;
         this.subscriberIndex = GetterUtil.getString(delegateContext.getStringValue("subscriberIndex"), StringPool.BLANK);
         this.subscriberId = GetterUtil.getString(delegateContext.getStringValue("subscriberIndex"), StringPool.BLANK);
+        this.companyId = companyId;
     }
 
 
@@ -130,6 +133,7 @@ class SubTask implements Runnable
         MDCHelper.put("subscriberIndex", this.subscriberIndex);
         MDCHelper.put("subscriberId", this.subscriberId);
         MDCHelper.put("RequestId", this.requestId);
+        MDCHelper.put("companyId", String.valueOf(this.companyId));
         UserObjectThreadLocal.setObject(this.userThreadObject);
         this.processor_.process(this.delegateContext);
     }

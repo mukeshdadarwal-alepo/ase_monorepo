@@ -20,6 +20,7 @@ import com.liferay.portal.kernel.bean.AutoEscapeBeanHandler;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -64,13 +65,14 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
      * interface instead.
      */
     public static final String TABLE_NAME = "customFieldsEntity";
-    public static final Object[][] TABLE_COLUMNS = {{"entityName", Types.VARCHAR}, {"fieldName", Types.VARCHAR}, {"fieldlabel", Types.VARCHAR},
-            {"fieldvalues", Types.VARCHAR}, {"required", Types.BOOLEAN}, {"validation", Types.VARCHAR}, {"expression", Types.VARCHAR},
-            {"fieldtype", Types.VARCHAR}, {"isnumeric", Types.BOOLEAN}, {"enabled", Types.BOOLEAN}, {"readonly", Types.BOOLEAN},
-            {"fieldLength", Types.INTEGER}, {"OrderNumber", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"entityName", Types.VARCHAR}, {"fieldName", Types.VARCHAR},
+            {"fieldlabel", Types.VARCHAR}, {"fieldvalues", Types.VARCHAR}, {"required", Types.BOOLEAN}, {"validation", Types.VARCHAR},
+            {"expression", Types.VARCHAR}, {"fieldtype", Types.VARCHAR}, {"isnumeric", Types.BOOLEAN}, {"enabled", Types.BOOLEAN},
+            {"readonly", Types.BOOLEAN}, {"fieldLength", Types.INTEGER}, {"OrderNumber", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("entityName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("fieldName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("fieldlabel", Types.VARCHAR);
@@ -85,10 +87,10 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         TABLE_COLUMNS_MAP.put("fieldLength", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("OrderNumber", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table customFieldsEntity (entityName VARCHAR(75) not null,fieldName VARCHAR(75) not null,fieldlabel VARCHAR(75) null,fieldvalues VARCHAR(75) null,required BOOLEAN,validation VARCHAR(75) null,expression VARCHAR(75) null,fieldtype VARCHAR(75) null,isnumeric BOOLEAN,enabled BOOLEAN,readonly BOOLEAN,fieldLength INTEGER,OrderNumber INTEGER,primary key (entityName, fieldName))";
+    public static final String TABLE_SQL_CREATE = "create table customFieldsEntity (companyId LONG not null,entityName VARCHAR(75) not null,fieldName VARCHAR(75) not null,fieldlabel VARCHAR(75) null,fieldvalues VARCHAR(75) null,required BOOLEAN,validation VARCHAR(75) null,expression VARCHAR(75) null,fieldtype VARCHAR(75) null,isnumeric BOOLEAN,enabled BOOLEAN,readonly BOOLEAN,fieldLength INTEGER,OrderNumber INTEGER,primary key (companyId, entityName, fieldName))";
     public static final String TABLE_SQL_DROP = "drop table customFieldsEntity";
-    public static final String ORDER_BY_JPQL = " ORDER BY customFieldsEntity.id.entityName ASC, customFieldsEntity.id.fieldName ASC";
-    public static final String ORDER_BY_SQL = " ORDER BY customFieldsEntity.entityName ASC, customFieldsEntity.fieldName ASC";
+    public static final String ORDER_BY_JPQL = " ORDER BY customFieldsEntity.id.companyId ASC, customFieldsEntity.id.entityName ASC, customFieldsEntity.id.fieldName ASC";
+    public static final String ORDER_BY_SQL = " ORDER BY customFieldsEntity.companyId ASC, customFieldsEntity.entityName ASC, customFieldsEntity.fieldName ASC";
     public static final String DATA_SOURCE = "liferayDataSource";
     public static final String SESSION_FACTORY = "liferaySessionFactory";
     public static final String TX_MANAGER = "liferayTransactionManager";
@@ -96,12 +98,17 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ENTITYNAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long FIELDNAME_COLUMN_BITMASK = 2L;
+    public static final long ENTITYNAME_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long FIELDNAME_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -130,13 +137,14 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     @Override
     public CustomFieldsEntityPK getPrimaryKey()
     {
-        return new CustomFieldsEntityPK(_entityName, _fieldName);
+        return new CustomFieldsEntityPK(_companyId, _entityName, _fieldName);
     }
 
 
     @Override
     public void setPrimaryKey(CustomFieldsEntityPK primaryKey)
     {
+        setCompanyId(primaryKey.companyId);
         setEntityName(primaryKey.entityName);
         setFieldName(primaryKey.fieldName);
     }
@@ -145,7 +153,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     @Override
     public Serializable getPrimaryKeyObj()
     {
-        return new CustomFieldsEntityPK(_entityName, _fieldName);
+        return new CustomFieldsEntityPK(_companyId, _entityName, _fieldName);
     }
 
 
@@ -242,6 +250,8 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     {
         Map<String, Function<CustomFieldsEntity, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CustomFieldsEntity, Object>>();
         Map<String, BiConsumer<CustomFieldsEntity, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CustomFieldsEntity, ?>>();
+        attributeGetterFunctions.put("companyId", CustomFieldsEntity::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CustomFieldsEntity, Long>) CustomFieldsEntity::setCompanyId);
         attributeGetterFunctions.put("entityName", CustomFieldsEntity::getEntityName);
         attributeSetterBiConsumers.put("entityName", (BiConsumer<CustomFieldsEntity, String>) CustomFieldsEntity::setEntityName);
         attributeGetterFunctions.put("fieldName", CustomFieldsEntity::getFieldName);
@@ -270,6 +280,35 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         attributeSetterBiConsumers.put("orderNumber", (BiConsumer<CustomFieldsEntity, Integer>) CustomFieldsEntity::setOrderNumber);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -632,6 +671,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     public Object clone()
     {
         CustomFieldsEntityImpl customFieldsEntityImpl = new CustomFieldsEntityImpl();
+        customFieldsEntityImpl.setCompanyId(getCompanyId());
         customFieldsEntityImpl.setEntityName(getEntityName());
         customFieldsEntityImpl.setFieldName(getFieldName());
         customFieldsEntityImpl.setFieldlabel(getFieldlabel());
@@ -724,6 +764,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     {
         CustomFieldsEntityCacheModel customFieldsEntityCacheModel = new CustomFieldsEntityCacheModel();
         customFieldsEntityCacheModel.customFieldsEntityPK = getPrimaryKey();
+        customFieldsEntityCacheModel.companyId = getCompanyId();
         customFieldsEntityCacheModel.entityName = getEntityName();
         String entityName = customFieldsEntityCacheModel.entityName;
         if ((entityName != null) && (entityName.length() == 0))
@@ -828,6 +869,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         private static final Function<InvocationHandler, CustomFieldsEntity> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private String _entityName;
     private String _fieldName;
     private String _fieldlabel;
@@ -872,6 +914,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("entityName", _entityName);
         _columnOriginalValues.put("fieldName", _fieldName);
         _columnOriginalValues.put("fieldlabel", _fieldlabel);
@@ -906,19 +949,20 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("entityName", 1L);
-        columnBitmasks.put("fieldName", 2L);
-        columnBitmasks.put("fieldlabel", 4L);
-        columnBitmasks.put("fieldvalues", 8L);
-        columnBitmasks.put("required", 16L);
-        columnBitmasks.put("validation", 32L);
-        columnBitmasks.put("expression", 64L);
-        columnBitmasks.put("fieldtype", 128L);
-        columnBitmasks.put("isnumeric", 256L);
-        columnBitmasks.put("enabled", 512L);
-        columnBitmasks.put("readonly", 1024L);
-        columnBitmasks.put("fieldLength", 2048L);
-        columnBitmasks.put("OrderNumber", 4096L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("entityName", 2L);
+        columnBitmasks.put("fieldName", 4L);
+        columnBitmasks.put("fieldlabel", 8L);
+        columnBitmasks.put("fieldvalues", 16L);
+        columnBitmasks.put("required", 32L);
+        columnBitmasks.put("validation", 64L);
+        columnBitmasks.put("expression", 128L);
+        columnBitmasks.put("fieldtype", 256L);
+        columnBitmasks.put("isnumeric", 512L);
+        columnBitmasks.put("enabled", 1024L);
+        columnBitmasks.put("readonly", 2048L);
+        columnBitmasks.put("fieldLength", 4096L);
+        columnBitmasks.put("OrderNumber", 8192L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

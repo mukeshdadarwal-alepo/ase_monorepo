@@ -13,6 +13,7 @@ package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface PipelineOperationsModel extends BaseModel<PipelineOperations>
+public interface PipelineOperationsModel extends BaseModel<PipelineOperations>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface PipelineOperationsModel extends BaseModel<PipelineOperations>
      * @param primaryKey the primary key of this pipeline operations
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this pipeline operations.
+     *
+     * @return the company ID of this pipeline operations
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this pipeline operations.
+     *
+     * @param companyId the company ID of this pipeline operations
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

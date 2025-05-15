@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,14 +72,16 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
      * instead.
      */
     public static final String TABLE_NAME = "pipelinebeanshells";
-    public static final Object[][] TABLE_COLUMNS = {{"processorIndex", Types.BIGINT}, {"beanShellScript", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"processorIndex", Types.BIGINT},
+            {"beanShellScript", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("processorIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("beanShellScript", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table pipelinebeanshells (processorIndex LONG not null primary key,beanShellScript VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table pipelinebeanshells (companyId LONG,processorIndex LONG not null primary key,beanShellScript VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table pipelinebeanshells";
     public static final String ORDER_BY_JPQL = " ORDER BY pipelineBeanShells.processorIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY pipelinebeanshells.processorIndex ASC";
@@ -89,7 +92,12 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROCESSORINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PROCESSORINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -125,6 +133,7 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
             return null;
         }
         PipelineBeanShells model = new PipelineBeanShellsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setProcessorIndex(soapModel.getProcessorIndex());
         model.setBeanShellScript(soapModel.getBeanShellScript());
         return model;
@@ -273,12 +282,44 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
     {
         Map<String, Function<PipelineBeanShells, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PipelineBeanShells, Object>>();
         Map<String, BiConsumer<PipelineBeanShells, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PipelineBeanShells, ?>>();
+        attributeGetterFunctions.put("companyId", PipelineBeanShells::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PipelineBeanShells, Long>) PipelineBeanShells::setCompanyId);
         attributeGetterFunctions.put("processorIndex", PipelineBeanShells::getProcessorIndex);
         attributeSetterBiConsumers.put("processorIndex", (BiConsumer<PipelineBeanShells, Long>) PipelineBeanShells::setProcessorIndex);
         attributeGetterFunctions.put("beanShellScript", PipelineBeanShells::getBeanShellScript);
         attributeSetterBiConsumers.put("beanShellScript", (BiConsumer<PipelineBeanShells, String>) PipelineBeanShells::setBeanShellScript);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -351,7 +392,7 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PipelineBeanShells.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PipelineBeanShells.class.getName(), getPrimaryKey());
     }
 
 
@@ -379,6 +420,7 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
     public Object clone()
     {
         PipelineBeanShellsImpl pipelineBeanShellsImpl = new PipelineBeanShellsImpl();
+        pipelineBeanShellsImpl.setCompanyId(getCompanyId());
         pipelineBeanShellsImpl.setProcessorIndex(getProcessorIndex());
         pipelineBeanShellsImpl.setBeanShellScript(getBeanShellScript());
         pipelineBeanShellsImpl.resetOriginalValues();
@@ -470,6 +512,7 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
     public CacheModel<PipelineBeanShells> toCacheModel()
     {
         PipelineBeanShellsCacheModel pipelineBeanShellsCacheModel = new PipelineBeanShellsCacheModel();
+        pipelineBeanShellsCacheModel.companyId = getCompanyId();
         pipelineBeanShellsCacheModel.processorIndex = getProcessorIndex();
         pipelineBeanShellsCacheModel.beanShellScript = getBeanShellScript();
         String beanShellScript = pipelineBeanShellsCacheModel.beanShellScript;
@@ -533,6 +576,7 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
         private static final Function<InvocationHandler, PipelineBeanShells> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _processorIndex;
     private String _beanShellScript;
 
@@ -565,6 +609,7 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("processorIndex", _processorIndex);
         _columnOriginalValues.put("beanShellScript", _beanShellScript);
     }
@@ -581,8 +626,9 @@ public class PipelineBeanShellsModelImpl extends BaseModelImpl<PipelineBeanShell
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("processorIndex", 1L);
-        columnBitmasks.put("beanShellScript", 2L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("processorIndex", 2L);
+        columnBitmasks.put("beanShellScript", 4L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

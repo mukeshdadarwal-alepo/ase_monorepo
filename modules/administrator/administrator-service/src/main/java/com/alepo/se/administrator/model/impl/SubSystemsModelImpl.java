@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -64,16 +65,17 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
      * systems model instance should use the <code>SubSystems</code> interface instead.
      */
     public static final String TABLE_NAME = "subsystems";
-    public static final Object[][] TABLE_COLUMNS = {{"SubSystemIndex", Types.BIGINT}, {"SubSystemId", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"SubSystemIndex", Types.BIGINT}, {"SubSystemId", Types.VARCHAR},
             {"SubSystemType", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SubSystemIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SubSystemId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("SubSystemType", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table subsystems (SubSystemIndex LONG not null primary key,SubSystemId VARCHAR(75) null,SubSystemType VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table subsystems (companyId LONG,SubSystemIndex LONG not null primary key,SubSystemId VARCHAR(75) null,SubSystemType VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table subsystems";
     public static final String ORDER_BY_JPQL = " ORDER BY subSystems.subSystemIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY subsystems.SubSystemIndex ASC";
@@ -84,12 +86,17 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSYSTEMID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSYSTEMINDEX_COLUMN_BITMASK = 2L;
+    public static final long SUBSYSTEMID_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SUBSYSTEMINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -229,6 +236,8 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
     {
         Map<String, Function<SubSystems, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubSystems, Object>>();
         Map<String, BiConsumer<SubSystems, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubSystems, ?>>();
+        attributeGetterFunctions.put("companyId", SubSystems::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SubSystems, Long>) SubSystems::setCompanyId);
         attributeGetterFunctions.put("subSystemIndex", SubSystems::getSubSystemIndex);
         attributeSetterBiConsumers.put("subSystemIndex", (BiConsumer<SubSystems, Long>) SubSystems::setSubSystemIndex);
         attributeGetterFunctions.put("subSystemId", SubSystems::getSubSystemId);
@@ -237,6 +246,35 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
         attributeSetterBiConsumers.put("subSystemType", (BiConsumer<SubSystems, String>) SubSystems::setSubSystemType);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -343,7 +381,7 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SubSystems.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SubSystems.class.getName(), getPrimaryKey());
     }
 
 
@@ -371,6 +409,7 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
     public Object clone()
     {
         SubSystemsImpl subSystemsImpl = new SubSystemsImpl();
+        subSystemsImpl.setCompanyId(getCompanyId());
         subSystemsImpl.setSubSystemIndex(getSubSystemIndex());
         subSystemsImpl.setSubSystemId(getSubSystemId());
         subSystemsImpl.setSubSystemType(getSubSystemType());
@@ -463,6 +502,7 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
     public CacheModel<SubSystems> toCacheModel()
     {
         SubSystemsCacheModel subSystemsCacheModel = new SubSystemsCacheModel();
+        subSystemsCacheModel.companyId = getCompanyId();
         subSystemsCacheModel.subSystemIndex = getSubSystemIndex();
         subSystemsCacheModel.subSystemId = getSubSystemId();
         String subSystemId = subSystemsCacheModel.subSystemId;
@@ -532,6 +572,7 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
         private static final Function<InvocationHandler, SubSystems> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _subSystemIndex;
     private String _subSystemId;
     private String _subSystemType;
@@ -566,6 +607,7 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("SubSystemIndex", _subSystemIndex);
         _columnOriginalValues.put("SubSystemId", _subSystemId);
         _columnOriginalValues.put("SubSystemType", _subSystemType);
@@ -592,9 +634,10 @@ public class SubSystemsModelImpl extends BaseModelImpl<SubSystems> implements Su
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("SubSystemIndex", 1L);
-        columnBitmasks.put("SubSystemId", 2L);
-        columnBitmasks.put("SubSystemType", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("SubSystemIndex", 2L);
+        columnBitmasks.put("SubSystemId", 4L);
+        columnBitmasks.put("SubSystemType", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

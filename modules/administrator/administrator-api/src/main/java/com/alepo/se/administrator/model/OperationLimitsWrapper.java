@@ -40,6 +40,7 @@ public class OperationLimitsWrapper extends BaseModelWrapper<OperationLimits> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("operationLimitIndex", getOperationLimitIndex());
         attributes.put("operationsEventIndex", getOperationsEventIndex());
         attributes.put("applyLimitFor", getApplyLimitFor());
@@ -54,6 +55,11 @@ public class OperationLimitsWrapper extends BaseModelWrapper<OperationLimits> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long operationLimitIndex = (Long) attributes.get("operationLimitIndex");
         if (operationLimitIndex != null)
         {
@@ -101,6 +107,18 @@ public class OperationLimitsWrapper extends BaseModelWrapper<OperationLimits> im
     public int getApplyLimitFor()
     {
         return model.getApplyLimitFor();
+    }
+
+
+    /**
+     * Returns the company ID of this operation limits.
+     *
+     * @return the company ID of this operation limits
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -204,6 +222,18 @@ public class OperationLimitsWrapper extends BaseModelWrapper<OperationLimits> im
     public void setApplyLimitFor(int applyLimitFor)
     {
         model.setApplyLimitFor(applyLimitFor);
+    }
+
+
+    /**
+     * Sets the company ID of this operation limits.
+     *
+     * @param companyId the company ID of this operation limits
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

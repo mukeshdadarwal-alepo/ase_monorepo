@@ -85,8 +85,10 @@ public final class SQLQueryPlaceHolderUtil
         {
             if (inputMap.containsKey(variable))
             {
-                queryAfterReplace = Matcher.quoteReplacement(queryAfterReplace).replaceAll(
-                        getStringBuilder().append("\\[").append(variable).append("\\]").toString(), Matcher.quoteReplacement(inputMap.get(variable)));
+                // Create the pattern with escaped brackets
+                String pattern = "\\[" + Pattern.quote(variable) + "\\]";
+                // Replace without using Matcher.quoteReplacement on the entire query
+                queryAfterReplace = queryAfterReplace.replaceAll(pattern, Matcher.quoteReplacement(inputMap.get(variable)));
             }
         }
         return queryAfterReplace;

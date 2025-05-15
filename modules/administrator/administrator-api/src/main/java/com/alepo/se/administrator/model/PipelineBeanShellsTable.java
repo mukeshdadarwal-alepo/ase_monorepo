@@ -28,6 +28,7 @@ public class PipelineBeanShellsTable extends BaseTable<PipelineBeanShellsTable>
 {
 
     public static final PipelineBeanShellsTable INSTANCE = new PipelineBeanShellsTable();
+    public final Column<PipelineBeanShellsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PipelineBeanShellsTable, Long> processorIndex = createColumn("processorIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PipelineBeanShellsTable, String> beanShellScript = createColumn("beanShellScript", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

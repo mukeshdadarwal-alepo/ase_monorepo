@@ -28,6 +28,7 @@ public class SqlQueryTable extends BaseTable<SqlQueryTable>
 {
 
     public static final SqlQueryTable INSTANCE = new SqlQueryTable();
+    public final Column<SqlQueryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SqlQueryTable, Long> sqlid = createColumn("sqlid", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SqlQueryTable, String> queryid = createColumn("queryid", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SqlQueryTable, String> sqlquery = createColumn("sqlquery", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

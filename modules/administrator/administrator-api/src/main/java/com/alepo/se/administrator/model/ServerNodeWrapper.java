@@ -40,6 +40,7 @@ public class ServerNodeWrapper extends BaseModelWrapper<ServerNode> implements M
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("serverIp", getServerIp());
         attributes.put("serverName", getServerName());
         attributes.put("port", getPort());
@@ -51,6 +52,11 @@ public class ServerNodeWrapper extends BaseModelWrapper<ServerNode> implements M
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long serverIp = (Long) attributes.get("serverIp");
         if (serverIp != null)
         {
@@ -71,6 +77,18 @@ public class ServerNodeWrapper extends BaseModelWrapper<ServerNode> implements M
         {
             setSecret(secret);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this server node.
+     *
+     * @return the company ID of this server node
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -138,6 +156,18 @@ public class ServerNodeWrapper extends BaseModelWrapper<ServerNode> implements M
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this server node.
+     *
+     * @param companyId the company ID of this server node
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -42,16 +42,18 @@ public interface SqlQueryPersistence extends BasePersistence<SqlQuery>
      * ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the sql queries where databasetype = &#63;.
+     * Returns all the sql queries where databasetype = &#63; and companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @return the matching sql queries
      */
-    public java.util.List<SqlQuery> findByDatabaseType(String databasetype);
+    public java.util.List<SqlQuery> findByDatabaseType(String databasetype, long companyId);
 
 
     /**
-     * Returns a range of all the sql queries where databasetype = &#63;.
+     * Returns a range of all the sql queries where databasetype = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,15 +67,17 @@ public interface SqlQueryPersistence extends BasePersistence<SqlQuery>
      * </p>
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param start the lower bound of the range of sql queries
      * @param end the upper bound of the range of sql queries (not inclusive)
      * @return the range of matching sql queries
      */
-    public java.util.List<SqlQuery> findByDatabaseType(String databasetype, int start, int end);
+    public java.util.List<SqlQuery> findByDatabaseType(String databasetype, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the sql queries where databasetype = &#63;.
+     * Returns an ordered range of all the sql queries where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -87,18 +91,20 @@ public interface SqlQueryPersistence extends BasePersistence<SqlQuery>
      * </p>
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param start the lower bound of the range of sql queries
      * @param end the upper bound of the range of sql queries (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching sql queries
      */
-    public java.util.List<SqlQuery> findByDatabaseType(String databasetype, int start, int end,
+    public java.util.List<SqlQuery> findByDatabaseType(String databasetype, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the sql queries where databasetype = &#63;.
+     * Returns an ordered range of all the sql queries where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -112,6 +118,7 @@ public interface SqlQueryPersistence extends BasePersistence<SqlQuery>
      * </p>
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param start the lower bound of the range of sql queries
      * @param end the upper bound of the range of sql queries (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -119,91 +126,270 @@ public interface SqlQueryPersistence extends BasePersistence<SqlQuery>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching sql queries
      */
-    public java.util.List<SqlQuery> findByDatabaseType(String databasetype, int start, int end,
+    public java.util.List<SqlQuery> findByDatabaseType(String databasetype, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first sql query in the ordered set where databasetype = &#63;.
+     * Returns the first sql query in the ordered set where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching sql query
      * @throws NoSuchSqlQueryException if a matching sql query could not be found
      */
-    public SqlQuery findByDatabaseType_First(String databasetype, com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator)
-            throws NoSuchSqlQueryException;
+    public SqlQuery findByDatabaseType_First(String databasetype, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator) throws NoSuchSqlQueryException;
 
 
     /**
-     * Returns the first sql query in the ordered set where databasetype = &#63;.
+     * Returns the first sql query in the ordered set where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching sql query, or <code>null</code> if a matching sql query
      *         could not be found
      */
-    public SqlQuery fetchByDatabaseType_First(String databasetype, com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator);
+    public SqlQuery fetchByDatabaseType_First(String databasetype, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator);
 
 
     /**
-     * Returns the last sql query in the ordered set where databasetype = &#63;.
+     * Returns the last sql query in the ordered set where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching sql query
      * @throws NoSuchSqlQueryException if a matching sql query could not be found
      */
-    public SqlQuery findByDatabaseType_Last(String databasetype, com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator)
-            throws NoSuchSqlQueryException;
+    public SqlQuery findByDatabaseType_Last(String databasetype, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator) throws NoSuchSqlQueryException;
 
 
     /**
-     * Returns the last sql query in the ordered set where databasetype = &#63;.
+     * Returns the last sql query in the ordered set where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching sql query, or <code>null</code> if a matching sql query
      *         could not be found
      */
-    public SqlQuery fetchByDatabaseType_Last(String databasetype, com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator);
+    public SqlQuery fetchByDatabaseType_Last(String databasetype, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator);
 
 
     /**
      * Returns the sql queries before and after the current sql query in the ordered set
-     * where databasetype = &#63;.
+     * where databasetype = &#63; and companyId = &#63;.
      *
      * @param sqlid the primary key of the current sql query
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next sql query
      * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
      *             found
      */
-    public SqlQuery[] findByDatabaseType_PrevAndNext(long sqlid, String databasetype,
+    public SqlQuery[] findByDatabaseType_PrevAndNext(long sqlid, String databasetype, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator) throws NoSuchSqlQueryException;
 
 
     /**
-     * Removes all the sql queries where databasetype = &#63; from the database.
+     * Removes all the sql queries where databasetype = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      */
-    public void removeByDatabaseType(String databasetype);
+    public void removeByDatabaseType(String databasetype, long companyId);
 
 
     /**
-     * Returns the number of sql queries where databasetype = &#63;.
+     * Returns the number of sql queries where databasetype = &#63; and companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @return the number of matching sql queries
      */
-    public int countByDatabaseType(String databasetype);
+    public int countByDatabaseType(String databasetype, long companyId);
+
+
+    /**
+     * Returns all the sql queries where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching sql queries
+     */
+    public java.util.List<SqlQuery> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the sql queries where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @return the range of matching sql queries
+     */
+    public java.util.List<SqlQuery> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the sql queries where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching sql queries
+     */
+    public java.util.List<SqlQuery> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the sql queries where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching sql queries
+     */
+    public java.util.List<SqlQuery> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first sql query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sql query
+     * @throws NoSuchSqlQueryException if a matching sql query could not be found
+     */
+    public SqlQuery findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator)
+            throws NoSuchSqlQueryException;
+
+
+    /**
+     * Returns the first sql query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sql query, or <code>null</code> if a matching sql query
+     *         could not be found
+     */
+    public SqlQuery fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator);
+
+
+    /**
+     * Returns the last sql query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sql query
+     * @throws NoSuchSqlQueryException if a matching sql query could not be found
+     */
+    public SqlQuery findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator)
+            throws NoSuchSqlQueryException;
+
+
+    /**
+     * Returns the last sql query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sql query, or <code>null</code> if a matching sql query
+     *         could not be found
+     */
+    public SqlQuery fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator);
+
+
+    /**
+     * Returns the sql queries before and after the current sql query in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param sqlid the primary key of the current sql query
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next sql query
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    public SqlQuery[] findByCompanyId_PrevAndNext(long sqlid, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SqlQuery> orderByComparator) throws NoSuchSqlQueryException;
+
+
+    /**
+     * Removes all the sql queries where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of sql queries where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching sql queries
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

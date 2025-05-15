@@ -40,6 +40,7 @@ public class PipelineBeanShellsWrapper extends BaseModelWrapper<PipelineBeanShel
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("processorIndex", getProcessorIndex());
         attributes.put("beanShellScript", getBeanShellScript());
         return attributes;
@@ -49,6 +50,11 @@ public class PipelineBeanShellsWrapper extends BaseModelWrapper<PipelineBeanShel
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long processorIndex = (Long) attributes.get("processorIndex");
         if (processorIndex != null)
         {
@@ -71,6 +77,18 @@ public class PipelineBeanShellsWrapper extends BaseModelWrapper<PipelineBeanShel
     public String getBeanShellScript()
     {
         return model.getBeanShellScript();
+    }
+
+
+    /**
+     * Returns the company ID of this pipeline bean shells.
+     *
+     * @return the company ID of this pipeline bean shells
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -114,6 +132,18 @@ public class PipelineBeanShellsWrapper extends BaseModelWrapper<PipelineBeanShel
     public void setBeanShellScript(String beanShellScript)
     {
         model.setBeanShellScript(beanShellScript);
+    }
+
+
+    /**
+     * Sets the company ID of this pipeline bean shells.
+     *
+     * @param companyId the company ID of this pipeline bean shells
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

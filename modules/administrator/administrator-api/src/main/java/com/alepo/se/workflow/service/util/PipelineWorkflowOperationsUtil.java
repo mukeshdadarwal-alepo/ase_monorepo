@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.HashMap;
 import java.util.List;
@@ -68,8 +69,8 @@ public class PipelineWorkflowOperationsUtil
                 if (operation == null)
                 {
                     addMode = true;
-                    operationData = PipelineOperationsLocalServiceUtil
-                            .createPipelineOperations(CounterLocalServiceUtil.increment(PipelineOperations.class.getName()));
+                    operationData = PipelineOperationsLocalServiceUtil.createPipelineOperations(
+                            CounterLocalServiceUtil.increment(CompanyThreadLocal.getCompanyId() + "_" + PipelineOperations.class.getName()));
                     operationData.setOperationName(entry.getKey());
                     if (value.has("operationDescription"))
                     {

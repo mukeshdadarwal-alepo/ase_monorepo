@@ -62,8 +62,10 @@ public class OperationLimitsCacheModel implements CacheModel<OperationLimits>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{operationLimitIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", operationLimitIndex=");
         sb.append(operationLimitIndex);
         sb.append(", operationsEventIndex=");
         sb.append(operationsEventIndex);
@@ -86,6 +88,7 @@ public class OperationLimitsCacheModel implements CacheModel<OperationLimits>, E
     public OperationLimits toEntityModel()
     {
         OperationLimitsImpl operationLimitsImpl = new OperationLimitsImpl();
+        operationLimitsImpl.setCompanyId(companyId);
         operationLimitsImpl.setOperationLimitIndex(operationLimitIndex);
         operationLimitsImpl.setOperationsEventIndex(operationsEventIndex);
         operationLimitsImpl.setApplyLimitFor(applyLimitFor);
@@ -115,6 +118,7 @@ public class OperationLimitsCacheModel implements CacheModel<OperationLimits>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         operationLimitIndex = objectInput.readLong();
         operationsEventIndex = objectInput.readLong();
         applyLimitFor = objectInput.readInt();
@@ -128,6 +132,7 @@ public class OperationLimitsCacheModel implements CacheModel<OperationLimits>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(operationLimitIndex);
         objectOutput.writeLong(operationsEventIndex);
         objectOutput.writeInt(applyLimitFor);
@@ -151,6 +156,7 @@ public class OperationLimitsCacheModel implements CacheModel<OperationLimits>, E
         }
     }
 
+    public long companyId;
     public long operationLimitIndex;
     public long operationsEventIndex;
     public int applyLimitFor;

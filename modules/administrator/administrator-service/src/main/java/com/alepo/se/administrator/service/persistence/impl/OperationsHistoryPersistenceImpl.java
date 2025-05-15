@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -94,22 +95,23 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
 
     /**
      * Returns all the operations histories where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @return the matching operations histories
      */
     @Override
-    public List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex)
+    public List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId)
     {
-        return findByUserAndEventIndex(userIndex, operationsEventIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByUserAndEventIndex(userIndex, operationsEventIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the operations histories where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -124,20 +126,21 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param start the lower bound of the range of operations histories
      * @param end the upper bound of the range of operations histories (not inclusive)
      * @return the range of matching operations histories
      */
     @Override
-    public List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, int start, int end)
+    public List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId, int start, int end)
     {
-        return findByUserAndEventIndex(userIndex, operationsEventIndex, start, end, null);
+        return findByUserAndEventIndex(userIndex, operationsEventIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the operations histories where userIndex = &#63;
-     * and operationsEventIndex = &#63;.
+     * and operationsEventIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -152,6 +155,7 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param start the lower bound of the range of operations histories
      * @param end the upper bound of the range of operations histories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -159,16 +163,16 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
      * @return the ordered range of matching operations histories
      */
     @Override
-    public List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, int start, int end,
+    public List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId, int start, int end,
             OrderByComparator<OperationsHistory> orderByComparator)
     {
-        return findByUserAndEventIndex(userIndex, operationsEventIndex, start, end, orderByComparator, true);
+        return findByUserAndEventIndex(userIndex, operationsEventIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the operations histories where userIndex = &#63;
-     * and operationsEventIndex = &#63;.
+     * and operationsEventIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -183,6 +187,7 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param start the lower bound of the range of operations histories
      * @param end the upper bound of the range of operations histories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -191,7 +196,7 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
      * @return the ordered range of matching operations histories
      */
     @Override
-    public List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, int start, int end,
+    public List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId, int start, int end,
             OrderByComparator<OperationsHistory> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -201,13 +206,13 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByUserAndEventIndex;
-                finderArgs = new Object[]{userIndex, operationsEventIndex};
+                finderArgs = new Object[]{userIndex, operationsEventIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByUserAndEventIndex;
-            finderArgs = new Object[]{userIndex, operationsEventIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{userIndex, operationsEventIndex, companyId, start, end, orderByComparator};
         }
         List<OperationsHistory> list = null;
         if (useFinderCache)
@@ -217,7 +222,8 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
             {
                 for (OperationsHistory operationsHistory : list)
                 {
-                    if ((userIndex != operationsHistory.getUserIndex()) || (operationsEventIndex != operationsHistory.getOperationsEventIndex()))
+                    if ((userIndex != operationsHistory.getUserIndex()) || (operationsEventIndex != operationsHistory.getOperationsEventIndex())
+                            || (companyId != operationsHistory.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -230,15 +236,16 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_OPERATIONSHISTORY_WHERE);
             sb.append(_FINDER_COLUMN_USERANDEVENTINDEX_USERINDEX_2);
             sb.append(_FINDER_COLUMN_USERANDEVENTINDEX_OPERATIONSEVENTINDEX_2);
+            sb.append(_FINDER_COLUMN_USERANDEVENTINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -256,6 +263,7 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(operationsEventIndex);
+                queryPos.add(companyId);
                 list = (List<OperationsHistory>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -278,10 +286,11 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
 
     /**
      * Returns the first operations history in the ordered set where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching operations history
@@ -289,20 +298,22 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
      *             be found
      */
     @Override
-    public OperationsHistory findByUserAndEventIndex_First(long userIndex, long operationsEventIndex,
+    public OperationsHistory findByUserAndEventIndex_First(long userIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationsHistory> orderByComparator) throws NoSuchOperationsHistoryException
     {
-        OperationsHistory operationsHistory = fetchByUserAndEventIndex_First(userIndex, operationsEventIndex, orderByComparator);
+        OperationsHistory operationsHistory = fetchByUserAndEventIndex_First(userIndex, operationsEventIndex, companyId, orderByComparator);
         if (operationsHistory != null)
         {
             return operationsHistory;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", operationsEventIndex=");
         sb.append(operationsEventIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchOperationsHistoryException(sb.toString());
     }
@@ -310,20 +321,21 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
 
     /**
      * Returns the first operations history in the ordered set where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching operations history, or <code>null</code> if a matching
      *         operations history could not be found
      */
     @Override
-    public OperationsHistory fetchByUserAndEventIndex_First(long userIndex, long operationsEventIndex,
+    public OperationsHistory fetchByUserAndEventIndex_First(long userIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationsHistory> orderByComparator)
     {
-        List<OperationsHistory> list = findByUserAndEventIndex(userIndex, operationsEventIndex, 0, 1, orderByComparator);
+        List<OperationsHistory> list = findByUserAndEventIndex(userIndex, operationsEventIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -334,10 +346,11 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
 
     /**
      * Returns the last operations history in the ordered set where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching operations history
@@ -345,20 +358,22 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
      *             be found
      */
     @Override
-    public OperationsHistory findByUserAndEventIndex_Last(long userIndex, long operationsEventIndex,
+    public OperationsHistory findByUserAndEventIndex_Last(long userIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationsHistory> orderByComparator) throws NoSuchOperationsHistoryException
     {
-        OperationsHistory operationsHistory = fetchByUserAndEventIndex_Last(userIndex, operationsEventIndex, orderByComparator);
+        OperationsHistory operationsHistory = fetchByUserAndEventIndex_Last(userIndex, operationsEventIndex, companyId, orderByComparator);
         if (operationsHistory != null)
         {
             return operationsHistory;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", operationsEventIndex=");
         sb.append(operationsEventIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchOperationsHistoryException(sb.toString());
     }
@@ -366,25 +381,26 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
 
     /**
      * Returns the last operations history in the ordered set where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching operations history, or <code>null</code> if a matching
      *         operations history could not be found
      */
     @Override
-    public OperationsHistory fetchByUserAndEventIndex_Last(long userIndex, long operationsEventIndex,
+    public OperationsHistory fetchByUserAndEventIndex_Last(long userIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationsHistory> orderByComparator)
     {
-        int count = countByUserAndEventIndex(userIndex, operationsEventIndex);
+        int count = countByUserAndEventIndex(userIndex, operationsEventIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<OperationsHistory> list = findByUserAndEventIndex(userIndex, operationsEventIndex, count - 1, count, orderByComparator);
+        List<OperationsHistory> list = findByUserAndEventIndex(userIndex, operationsEventIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -395,11 +411,13 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
 
     /**
      * Returns the operations histories before and after the current operations history in
-     * the ordered set where userIndex = &#63; and operationsEventIndex = &#63;.
+     * the ordered set where userIndex = &#63; and operationsEventIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param eventLogIndex the primary key of the current operations history
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next operations history
@@ -407,7 +425,7 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
      *             key could not be found
      */
     @Override
-    public OperationsHistory[] findByUserAndEventIndex_PrevAndNext(long eventLogIndex, long userIndex, long operationsEventIndex,
+    public OperationsHistory[] findByUserAndEventIndex_PrevAndNext(long eventLogIndex, long userIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationsHistory> orderByComparator) throws NoSuchOperationsHistoryException
     {
         OperationsHistory operationsHistory = findByPrimaryKey(eventLogIndex);
@@ -416,9 +434,11 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
         {
             session = openSession();
             OperationsHistory[] array = new OperationsHistoryImpl[3];
-            array[0] = getByUserAndEventIndex_PrevAndNext(session, operationsHistory, userIndex, operationsEventIndex, orderByComparator, true);
+            array[0] = getByUserAndEventIndex_PrevAndNext(session, operationsHistory, userIndex, operationsEventIndex, companyId, orderByComparator,
+                    true);
             array[1] = operationsHistory;
-            array[2] = getByUserAndEventIndex_PrevAndNext(session, operationsHistory, userIndex, operationsEventIndex, orderByComparator, false);
+            array[2] = getByUserAndEventIndex_PrevAndNext(session, operationsHistory, userIndex, operationsEventIndex, companyId, orderByComparator,
+                    false);
             return array;
         }
         catch (Exception exception)
@@ -433,21 +453,22 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
 
 
     protected OperationsHistory getByUserAndEventIndex_PrevAndNext(Session session, OperationsHistory operationsHistory, long userIndex,
-            long operationsEventIndex, OrderByComparator<OperationsHistory> orderByComparator, boolean previous)
+            long operationsEventIndex, long companyId, OrderByComparator<OperationsHistory> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_OPERATIONSHISTORY_WHERE);
         sb.append(_FINDER_COLUMN_USERANDEVENTINDEX_USERINDEX_2);
         sb.append(_FINDER_COLUMN_USERANDEVENTINDEX_OPERATIONSEVENTINDEX_2);
+        sb.append(_FINDER_COLUMN_USERANDEVENTINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -523,6 +544,7 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
         queryPos.add(operationsEventIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(operationsHistory))
@@ -544,16 +566,17 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
 
     /**
      * Removes all the operations histories where userIndex = &#63; and
-     * operationsEventIndex = &#63; from the database.
+     * operationsEventIndex = &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByUserAndEventIndex(long userIndex, long operationsEventIndex)
+    public void removeByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId)
     {
-        for (OperationsHistory operationsHistory : findByUserAndEventIndex(userIndex, operationsEventIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-                null))
+        for (OperationsHistory operationsHistory : findByUserAndEventIndex(userIndex, operationsEventIndex, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
         {
             remove(operationsHistory);
         }
@@ -562,24 +585,26 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
 
     /**
      * Returns the number of operations histories where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @return the number of matching operations histories
      */
     @Override
-    public int countByUserAndEventIndex(long userIndex, long operationsEventIndex)
+    public int countByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByUserAndEventIndex;
-        Object[] finderArgs = new Object[]{userIndex, operationsEventIndex};
+        Object[] finderArgs = new Object[]{userIndex, operationsEventIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_OPERATIONSHISTORY_WHERE);
             sb.append(_FINDER_COLUMN_USERANDEVENTINDEX_USERINDEX_2);
             sb.append(_FINDER_COLUMN_USERANDEVENTINDEX_OPERATIONSEVENTINDEX_2);
+            sb.append(_FINDER_COLUMN_USERANDEVENTINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -589,6 +614,7 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(operationsEventIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -605,7 +631,491 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
     }
 
     private static final String _FINDER_COLUMN_USERANDEVENTINDEX_USERINDEX_2 = "operationsHistory.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_USERANDEVENTINDEX_OPERATIONSEVENTINDEX_2 = "operationsHistory.operationsEventIndex = ?";
+    private static final String _FINDER_COLUMN_USERANDEVENTINDEX_OPERATIONSEVENTINDEX_2 = "operationsHistory.operationsEventIndex = ? AND ";
+    private static final String _FINDER_COLUMN_USERANDEVENTINDEX_COMPANYID_2 = "operationsHistory.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the operations histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching operations histories
+     */
+    @Override
+    public List<OperationsHistory> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the operations histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations histories
+     * @param end the upper bound of the range of operations histories (not inclusive)
+     * @return the range of matching operations histories
+     */
+    @Override
+    public List<OperationsHistory> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the operations histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations histories
+     * @param end the upper bound of the range of operations histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching operations histories
+     */
+    @Override
+    public List<OperationsHistory> findByCompanyId(long companyId, int start, int end, OrderByComparator<OperationsHistory> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the operations histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations histories
+     * @param end the upper bound of the range of operations histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching operations histories
+     */
+    @Override
+    public List<OperationsHistory> findByCompanyId(long companyId, int start, int end, OrderByComparator<OperationsHistory> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<OperationsHistory> list = null;
+        if (useFinderCache)
+        {
+            list = (List<OperationsHistory>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (OperationsHistory operationsHistory : list)
+                {
+                    if (companyId != operationsHistory.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_OPERATIONSHISTORY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(OperationsHistoryModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<OperationsHistory>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first operations history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching operations history
+     * @throws NoSuchOperationsHistoryException if a matching operations history could not
+     *             be found
+     */
+    @Override
+    public OperationsHistory findByCompanyId_First(long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+            throws NoSuchOperationsHistoryException
+    {
+        OperationsHistory operationsHistory = fetchByCompanyId_First(companyId, orderByComparator);
+        if (operationsHistory != null)
+        {
+            return operationsHistory;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchOperationsHistoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first operations history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching operations history, or <code>null</code> if a matching
+     *         operations history could not be found
+     */
+    @Override
+    public OperationsHistory fetchByCompanyId_First(long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+    {
+        List<OperationsHistory> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last operations history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching operations history
+     * @throws NoSuchOperationsHistoryException if a matching operations history could not
+     *             be found
+     */
+    @Override
+    public OperationsHistory findByCompanyId_Last(long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+            throws NoSuchOperationsHistoryException
+    {
+        OperationsHistory operationsHistory = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (operationsHistory != null)
+        {
+            return operationsHistory;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchOperationsHistoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last operations history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching operations history, or <code>null</code> if a matching
+     *         operations history could not be found
+     */
+    @Override
+    public OperationsHistory fetchByCompanyId_Last(long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<OperationsHistory> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the operations histories before and after the current operations history in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param eventLogIndex the primary key of the current operations history
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next operations history
+     * @throws NoSuchOperationsHistoryException if a operations history with the primary
+     *             key could not be found
+     */
+    @Override
+    public OperationsHistory[] findByCompanyId_PrevAndNext(long eventLogIndex, long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+            throws NoSuchOperationsHistoryException
+    {
+        OperationsHistory operationsHistory = findByPrimaryKey(eventLogIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            OperationsHistory[] array = new OperationsHistoryImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, operationsHistory, companyId, orderByComparator, true);
+            array[1] = operationsHistory;
+            array[2] = getByCompanyId_PrevAndNext(session, operationsHistory, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected OperationsHistory getByCompanyId_PrevAndNext(Session session, OperationsHistory operationsHistory, long companyId,
+            OrderByComparator<OperationsHistory> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_OPERATIONSHISTORY_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(OperationsHistoryModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(operationsHistory))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<OperationsHistory> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the operations histories where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (OperationsHistory operationsHistory : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(operationsHistory);
+        }
+    }
+
+
+    /**
+     * Returns the number of operations histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching operations histories
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_OPERATIONSHISTORY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "operationsHistory.companyId = ?";
 
 
     public OperationsHistoryPersistenceImpl()
@@ -724,6 +1234,7 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
         OperationsHistory operationsHistory = new OperationsHistoryImpl();
         operationsHistory.setNew(true);
         operationsHistory.setPrimaryKey(eventLogIndex);
+        operationsHistory.setCompanyId(CompanyThreadLocal.getCompanyId());
         return operationsHistory;
     }
 
@@ -1166,12 +1677,21 @@ public class OperationsHistoryPersistenceImpl extends BasePersistenceImpl<Operat
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathWithPaginationFindByUserAndEventIndex = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUserAndEventIndex", new String[]{Long.class.getName(), Long.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "OperationsEventIndex"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "OperationsEventIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByUserAndEventIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByUserAndEventIndex",
-                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"UserIndex", "OperationsEventIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "OperationsEventIndex", "companyId"}, true);
         _finderPathCountByUserAndEventIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByUserAndEventIndex",
-                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"UserIndex", "OperationsEventIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "OperationsEventIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

@@ -139,21 +139,22 @@ public class SystemConfigurationsUtil
 
     /**
      * Returns all the system configurationses where configGroup = &#63; and
-     * subSystemIndex = &#63;.
+     * subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @return the matching system configurationses
      */
-    public static List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex)
+    public static List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId)
     {
-        return getPersistence().findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex);
+        return getPersistence().findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the system configurationses where configGroup = &#63; and
-     * subSystemIndex = &#63;.
+     * subSystemIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -168,19 +169,21 @@ public class SystemConfigurationsUtil
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param start the lower bound of the range of system configurationses
      * @param end the upper bound of the range of system configurationses (not inclusive)
      * @return the range of matching system configurationses
      */
-    public static List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, int start, int end)
+    public static List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId, int start,
+            int end)
     {
-        return getPersistence().findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, start, end);
+        return getPersistence().findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the system configurationses where configGroup =
-     * &#63; and subSystemIndex = &#63;.
+     * &#63; and subSystemIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -195,22 +198,23 @@ public class SystemConfigurationsUtil
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param start the lower bound of the range of system configurationses
      * @param end the upper bound of the range of system configurationses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching system configurationses
      */
-    public static List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, int start, int end,
-            OrderByComparator<SystemConfigurations> orderByComparator)
+    public static List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId, int start,
+            int end, OrderByComparator<SystemConfigurations> orderByComparator)
     {
-        return getPersistence().findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, start, end, orderByComparator);
+        return getPersistence().findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the system configurationses where configGroup =
-     * &#63; and subSystemIndex = &#63;.
+     * &#63; and subSystemIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -225,6 +229,7 @@ public class SystemConfigurationsUtil
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param start the lower bound of the range of system configurationses
      * @param end the upper bound of the range of system configurationses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -232,95 +237,101 @@ public class SystemConfigurationsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching system configurationses
      */
-    public static List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, int start, int end,
-            OrderByComparator<SystemConfigurations> orderByComparator, boolean useFinderCache)
+    public static List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId, int start,
+            int end, OrderByComparator<SystemConfigurations> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, companyId, start, end, orderByComparator,
+                useFinderCache);
     }
 
 
     /**
      * Returns the first system configurations in the ordered set where configGroup =
-     * &#63; and subSystemIndex = &#63;.
+     * &#63; and subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching system configurations
      * @throws NoSuchSystemConfigurationsException if a matching system configurations
      *             could not be found
      */
-    public static SystemConfigurations findByConfigGroupAndSubSystemIndex_First(String configGroup, long subSystemIndex,
+    public static SystemConfigurations findByConfigGroupAndSubSystemIndex_First(String configGroup, long subSystemIndex, long companyId,
             OrderByComparator<SystemConfigurations> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchSystemConfigurationsException
     {
-        return getPersistence().findByConfigGroupAndSubSystemIndex_First(configGroup, subSystemIndex, orderByComparator);
+        return getPersistence().findByConfigGroupAndSubSystemIndex_First(configGroup, subSystemIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first system configurations in the ordered set where configGroup =
-     * &#63; and subSystemIndex = &#63;.
+     * &#63; and subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching system configurations, or <code>null</code> if a
      *         matching system configurations could not be found
      */
-    public static SystemConfigurations fetchByConfigGroupAndSubSystemIndex_First(String configGroup, long subSystemIndex,
+    public static SystemConfigurations fetchByConfigGroupAndSubSystemIndex_First(String configGroup, long subSystemIndex, long companyId,
             OrderByComparator<SystemConfigurations> orderByComparator)
     {
-        return getPersistence().fetchByConfigGroupAndSubSystemIndex_First(configGroup, subSystemIndex, orderByComparator);
+        return getPersistence().fetchByConfigGroupAndSubSystemIndex_First(configGroup, subSystemIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last system configurations in the ordered set where configGroup = &#63;
-     * and subSystemIndex = &#63;.
+     * and subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching system configurations
      * @throws NoSuchSystemConfigurationsException if a matching system configurations
      *             could not be found
      */
-    public static SystemConfigurations findByConfigGroupAndSubSystemIndex_Last(String configGroup, long subSystemIndex,
+    public static SystemConfigurations findByConfigGroupAndSubSystemIndex_Last(String configGroup, long subSystemIndex, long companyId,
             OrderByComparator<SystemConfigurations> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchSystemConfigurationsException
     {
-        return getPersistence().findByConfigGroupAndSubSystemIndex_Last(configGroup, subSystemIndex, orderByComparator);
+        return getPersistence().findByConfigGroupAndSubSystemIndex_Last(configGroup, subSystemIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last system configurations in the ordered set where configGroup = &#63;
-     * and subSystemIndex = &#63;.
+     * and subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching system configurations, or <code>null</code> if a matching
      *         system configurations could not be found
      */
-    public static SystemConfigurations fetchByConfigGroupAndSubSystemIndex_Last(String configGroup, long subSystemIndex,
+    public static SystemConfigurations fetchByConfigGroupAndSubSystemIndex_Last(String configGroup, long subSystemIndex, long companyId,
             OrderByComparator<SystemConfigurations> orderByComparator)
     {
-        return getPersistence().fetchByConfigGroupAndSubSystemIndex_Last(configGroup, subSystemIndex, orderByComparator);
+        return getPersistence().fetchByConfigGroupAndSubSystemIndex_Last(configGroup, subSystemIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the system configurationses before and after the current system
      * configurations in the ordered set where configGroup = &#63; and subSystemIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param systemConfigurationsPK the primary key of the current system configurations
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next system configurations
@@ -328,38 +339,242 @@ public class SystemConfigurationsUtil
      *             primary key could not be found
      */
     public static SystemConfigurations[] findByConfigGroupAndSubSystemIndex_PrevAndNext(SystemConfigurationsPK systemConfigurationsPK,
-            String configGroup, long subSystemIndex, OrderByComparator<SystemConfigurations> orderByComparator)
+            String configGroup, long subSystemIndex, long companyId, OrderByComparator<SystemConfigurations> orderByComparator)
             throws com.alepo.se.administrator.exception.NoSuchSystemConfigurationsException
     {
-        return getPersistence().findByConfigGroupAndSubSystemIndex_PrevAndNext(systemConfigurationsPK, configGroup, subSystemIndex,
+        return getPersistence().findByConfigGroupAndSubSystemIndex_PrevAndNext(systemConfigurationsPK, configGroup, subSystemIndex, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Removes all the system configurationses where configGroup = &#63; and
-     * subSystemIndex = &#63; from the database.
+     * subSystemIndex = &#63; and companyId = &#63; from the database.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      */
-    public static void removeByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex)
+    public static void removeByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId)
     {
-        getPersistence().removeByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex);
+        getPersistence().removeByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, companyId);
     }
 
 
     /**
      * Returns the number of system configurationses where configGroup = &#63; and
-     * subSystemIndex = &#63;.
+     * subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @return the number of matching system configurationses
      */
-    public static int countByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex)
+    public static int countByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId)
     {
-        return getPersistence().countByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex);
+        return getPersistence().countByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the system configurationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching system configurationses
+     */
+    public static List<SystemConfigurations> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the system configurationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SystemConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of system configurationses
+     * @param end the upper bound of the range of system configurationses (not inclusive)
+     * @return the range of matching system configurationses
+     */
+    public static List<SystemConfigurations> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the system configurationses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SystemConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of system configurationses
+     * @param end the upper bound of the range of system configurationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching system configurationses
+     */
+    public static List<SystemConfigurations> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SystemConfigurations> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the system configurationses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SystemConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of system configurationses
+     * @param end the upper bound of the range of system configurationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching system configurationses
+     */
+    public static List<SystemConfigurations> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SystemConfigurations> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first system configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching system configurations
+     * @throws NoSuchSystemConfigurationsException if a matching system configurations
+     *             could not be found
+     */
+    public static SystemConfigurations findByCompanyId_First(long companyId, OrderByComparator<SystemConfigurations> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchSystemConfigurationsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first system configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching system configurations, or <code>null</code> if a
+     *         matching system configurations could not be found
+     */
+    public static SystemConfigurations fetchByCompanyId_First(long companyId, OrderByComparator<SystemConfigurations> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last system configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching system configurations
+     * @throws NoSuchSystemConfigurationsException if a matching system configurations
+     *             could not be found
+     */
+    public static SystemConfigurations findByCompanyId_Last(long companyId, OrderByComparator<SystemConfigurations> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchSystemConfigurationsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last system configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching system configurations, or <code>null</code> if a matching
+     *         system configurations could not be found
+     */
+    public static SystemConfigurations fetchByCompanyId_Last(long companyId, OrderByComparator<SystemConfigurations> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the system configurationses before and after the current system
+     * configurations in the ordered set where companyId = &#63;.
+     *
+     * @param systemConfigurationsPK the primary key of the current system configurations
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next system configurations
+     * @throws NoSuchSystemConfigurationsException if a system configurations with the
+     *             primary key could not be found
+     */
+    public static SystemConfigurations[] findByCompanyId_PrevAndNext(SystemConfigurationsPK systemConfigurationsPK, long companyId,
+            OrderByComparator<SystemConfigurations> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchSystemConfigurationsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(systemConfigurationsPK, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the system configurationses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of system configurationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching system configurationses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

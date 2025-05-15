@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,16 +72,17 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
      * instead.
      */
     public static final String TABLE_NAME = "pipelineoperations";
-    public static final Object[][] TABLE_COLUMNS = {{"operationIndex", Types.BIGINT}, {"operationName", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"operationIndex", Types.BIGINT}, {"operationName", Types.VARCHAR},
             {"operationDescription", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("operationIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("operationName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("operationDescription", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table pipelineoperations (operationIndex LONG not null primary key,operationName VARCHAR(75) null,operationDescription VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table pipelineoperations (companyId LONG,operationIndex LONG not null primary key,operationName VARCHAR(75) null,operationDescription VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table pipelineoperations";
     public static final String ORDER_BY_JPQL = " ORDER BY pipelineOperations.operationIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY pipelineoperations.operationIndex ASC";
@@ -91,12 +93,17 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long OPERATIONNAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long OPERATIONINDEX_COLUMN_BITMASK = 2L;
+    public static final long OPERATIONNAME_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long OPERATIONINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -132,6 +139,7 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
             return null;
         }
         PipelineOperations model = new PipelineOperationsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setOperationIndex(soapModel.getOperationIndex());
         model.setOperationName(soapModel.getOperationName());
         model.setOperationDescription(soapModel.getOperationDescription());
@@ -281,6 +289,8 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
     {
         Map<String, Function<PipelineOperations, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PipelineOperations, Object>>();
         Map<String, BiConsumer<PipelineOperations, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PipelineOperations, ?>>();
+        attributeGetterFunctions.put("companyId", PipelineOperations::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PipelineOperations, Long>) PipelineOperations::setCompanyId);
         attributeGetterFunctions.put("operationIndex", PipelineOperations::getOperationIndex);
         attributeSetterBiConsumers.put("operationIndex", (BiConsumer<PipelineOperations, Long>) PipelineOperations::setOperationIndex);
         attributeGetterFunctions.put("operationName", PipelineOperations::getOperationName);
@@ -289,6 +299,36 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
         attributeSetterBiConsumers.put("operationDescription", (BiConsumer<PipelineOperations, String>) PipelineOperations::setOperationDescription);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -398,7 +438,7 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PipelineOperations.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PipelineOperations.class.getName(), getPrimaryKey());
     }
 
 
@@ -426,6 +466,7 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
     public Object clone()
     {
         PipelineOperationsImpl pipelineOperationsImpl = new PipelineOperationsImpl();
+        pipelineOperationsImpl.setCompanyId(getCompanyId());
         pipelineOperationsImpl.setOperationIndex(getOperationIndex());
         pipelineOperationsImpl.setOperationName(getOperationName());
         pipelineOperationsImpl.setOperationDescription(getOperationDescription());
@@ -518,6 +559,7 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
     public CacheModel<PipelineOperations> toCacheModel()
     {
         PipelineOperationsCacheModel pipelineOperationsCacheModel = new PipelineOperationsCacheModel();
+        pipelineOperationsCacheModel.companyId = getCompanyId();
         pipelineOperationsCacheModel.operationIndex = getOperationIndex();
         pipelineOperationsCacheModel.operationName = getOperationName();
         String operationName = pipelineOperationsCacheModel.operationName;
@@ -587,6 +629,7 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
         private static final Function<InvocationHandler, PipelineOperations> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _operationIndex;
     private String _operationName;
     private String _operationDescription;
@@ -620,6 +663,7 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("operationIndex", _operationIndex);
         _columnOriginalValues.put("operationName", _operationName);
         _columnOriginalValues.put("operationDescription", _operationDescription);
@@ -637,9 +681,10 @@ public class PipelineOperationsModelImpl extends BaseModelImpl<PipelineOperation
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("operationIndex", 1L);
-        columnBitmasks.put("operationName", 2L);
-        columnBitmasks.put("operationDescription", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("operationIndex", 2L);
+        columnBitmasks.put("operationName", 4L);
+        columnBitmasks.put("operationDescription", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

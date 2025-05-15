@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,12 +72,13 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
      * instead.
      */
     public static final String TABLE_NAME = "pipelineprocessors";
-    public static final Object[][] TABLE_COLUMNS = {{"processorIndex", Types.BIGINT}, {"operationIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"processorIndex", Types.BIGINT}, {"operationIndex", Types.BIGINT},
             {"processorType", Types.VARCHAR}, {"processorData", Types.VARCHAR}, {"processorArguments", Types.VARCHAR},
             {"parentProcessorIndex", Types.BIGINT}, {"returnExecution", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("processorIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("operationIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("processorType", Types.VARCHAR);
@@ -85,7 +87,7 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
         TABLE_COLUMNS_MAP.put("parentProcessorIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("returnExecution", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table pipelineprocessors (processorIndex LONG not null primary key,operationIndex LONG,processorType VARCHAR(75) null,processorData VARCHAR(75) null,processorArguments VARCHAR(75) null,parentProcessorIndex LONG,returnExecution BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table pipelineprocessors (companyId LONG,processorIndex LONG not null primary key,operationIndex LONG,processorType VARCHAR(75) null,processorData VARCHAR(75) null,processorArguments VARCHAR(75) null,parentProcessorIndex LONG,returnExecution BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table pipelineprocessors";
     public static final String ORDER_BY_JPQL = " ORDER BY pipelineProcessors.processorIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY pipelineprocessors.processorIndex ASC";
@@ -96,7 +98,12 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROCESSORINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PROCESSORINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -132,6 +139,7 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
             return null;
         }
         PipelineProcessors model = new PipelineProcessorsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setProcessorIndex(soapModel.getProcessorIndex());
         model.setOperationIndex(soapModel.getOperationIndex());
         model.setProcessorType(soapModel.getProcessorType());
@@ -285,6 +293,8 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
     {
         Map<String, Function<PipelineProcessors, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PipelineProcessors, Object>>();
         Map<String, BiConsumer<PipelineProcessors, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PipelineProcessors, ?>>();
+        attributeGetterFunctions.put("companyId", PipelineProcessors::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PipelineProcessors, Long>) PipelineProcessors::setCompanyId);
         attributeGetterFunctions.put("processorIndex", PipelineProcessors::getProcessorIndex);
         attributeSetterBiConsumers.put("processorIndex", (BiConsumer<PipelineProcessors, Long>) PipelineProcessors::setProcessorIndex);
         attributeGetterFunctions.put("operationIndex", PipelineProcessors::getOperationIndex);
@@ -301,6 +311,36 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
         attributeSetterBiConsumers.put("returnExecution", (BiConsumer<PipelineProcessors, Boolean>) PipelineProcessors::setReturnExecution);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -490,7 +530,7 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PipelineProcessors.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PipelineProcessors.class.getName(), getPrimaryKey());
     }
 
 
@@ -518,6 +558,7 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
     public Object clone()
     {
         PipelineProcessorsImpl pipelineProcessorsImpl = new PipelineProcessorsImpl();
+        pipelineProcessorsImpl.setCompanyId(getCompanyId());
         pipelineProcessorsImpl.setProcessorIndex(getProcessorIndex());
         pipelineProcessorsImpl.setOperationIndex(getOperationIndex());
         pipelineProcessorsImpl.setProcessorType(getProcessorType());
@@ -614,6 +655,7 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
     public CacheModel<PipelineProcessors> toCacheModel()
     {
         PipelineProcessorsCacheModel pipelineProcessorsCacheModel = new PipelineProcessorsCacheModel();
+        pipelineProcessorsCacheModel.companyId = getCompanyId();
         pipelineProcessorsCacheModel.processorIndex = getProcessorIndex();
         pipelineProcessorsCacheModel.operationIndex = getOperationIndex();
         pipelineProcessorsCacheModel.processorType = getProcessorType();
@@ -692,6 +734,7 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
         private static final Function<InvocationHandler, PipelineProcessors> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _processorIndex;
     private long _operationIndex;
     private String _processorType;
@@ -729,6 +772,7 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("processorIndex", _processorIndex);
         _columnOriginalValues.put("operationIndex", _operationIndex);
         _columnOriginalValues.put("processorType", _processorType);
@@ -750,13 +794,14 @@ public class PipelineProcessorsModelImpl extends BaseModelImpl<PipelineProcessor
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("processorIndex", 1L);
-        columnBitmasks.put("operationIndex", 2L);
-        columnBitmasks.put("processorType", 4L);
-        columnBitmasks.put("processorData", 8L);
-        columnBitmasks.put("processorArguments", 16L);
-        columnBitmasks.put("parentProcessorIndex", 32L);
-        columnBitmasks.put("returnExecution", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("processorIndex", 2L);
+        columnBitmasks.put("operationIndex", 4L);
+        columnBitmasks.put("processorType", 8L);
+        columnBitmasks.put("processorData", 16L);
+        columnBitmasks.put("processorArguments", 32L);
+        columnBitmasks.put("parentProcessorIndex", 64L);
+        columnBitmasks.put("returnExecution", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

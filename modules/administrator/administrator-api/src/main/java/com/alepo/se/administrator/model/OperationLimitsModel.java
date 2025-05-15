@@ -13,6 +13,7 @@ package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface OperationLimitsModel extends BaseModel<OperationLimits>
+public interface OperationLimitsModel extends BaseModel<OperationLimits>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface OperationLimitsModel extends BaseModel<OperationLimits>
      * @param primaryKey the primary key of this operation limits
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this operation limits.
+     *
+     * @return the company ID of this operation limits
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this operation limits.
+     *
+     * @param companyId the company ID of this operation limits
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

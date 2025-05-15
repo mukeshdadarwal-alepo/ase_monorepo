@@ -40,6 +40,7 @@ public class OperationsEventWrapper extends BaseModelWrapper<OperationsEvent> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("operationsEventIndex", getOperationsEventIndex());
         attributes.put("commandName", getCommandName());
         attributes.put("displayEventName", getDisplayEventName());
@@ -58,6 +59,11 @@ public class OperationsEventWrapper extends BaseModelWrapper<OperationsEvent> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long operationsEventIndex = (Long) attributes.get("operationsEventIndex");
         if (operationsEventIndex != null)
         {
@@ -125,6 +131,18 @@ public class OperationsEventWrapper extends BaseModelWrapper<OperationsEvent> im
     public String getCommandName()
     {
         return model.getCommandName();
+    }
+
+
+    /**
+     * Returns the company ID of this operations event.
+     *
+     * @return the company ID of this operations event
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -328,6 +346,18 @@ public class OperationsEventWrapper extends BaseModelWrapper<OperationsEvent> im
     public void setCommandName(String commandName)
     {
         model.setCommandName(commandName);
+    }
+
+
+    /**
+     * Sets the company ID of this operations event.
+     *
+     * @param companyId the company ID of this operations event
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

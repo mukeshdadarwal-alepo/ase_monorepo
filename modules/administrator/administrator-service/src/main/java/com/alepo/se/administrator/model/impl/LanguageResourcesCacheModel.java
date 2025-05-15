@@ -63,8 +63,10 @@ public class LanguageResourcesCacheModel implements CacheModel<LanguageResources
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{languageKey=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", languageKey=");
         sb.append(languageKey);
         sb.append(", content=");
         sb.append(content);
@@ -79,6 +81,7 @@ public class LanguageResourcesCacheModel implements CacheModel<LanguageResources
     public LanguageResources toEntityModel()
     {
         LanguageResourcesImpl languageResourcesImpl = new LanguageResourcesImpl();
+        languageResourcesImpl.setCompanyId(companyId);
         if (languageKey == null)
         {
             languageResourcesImpl.setLanguageKey("");
@@ -111,6 +114,7 @@ public class LanguageResourcesCacheModel implements CacheModel<LanguageResources
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         languageKey = objectInput.readUTF();
         content = objectInput.readUTF();
         locale = objectInput.readUTF();
@@ -121,6 +125,7 @@ public class LanguageResourcesCacheModel implements CacheModel<LanguageResources
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         if (languageKey == null)
         {
             objectOutput.writeUTF("");
@@ -147,6 +152,7 @@ public class LanguageResourcesCacheModel implements CacheModel<LanguageResources
         }
     }
 
+    public long companyId;
     public String languageKey;
     public String content;
     public String locale;

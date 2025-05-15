@@ -62,8 +62,10 @@ public class ServerNodeCacheModel implements CacheModel<ServerNode>, Externaliza
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{serverIp=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serverIp=");
         sb.append(serverIp);
         sb.append(", serverName=");
         sb.append(serverName);
@@ -80,6 +82,7 @@ public class ServerNodeCacheModel implements CacheModel<ServerNode>, Externaliza
     public ServerNode toEntityModel()
     {
         ServerNodeImpl serverNodeImpl = new ServerNodeImpl();
+        serverNodeImpl.setCompanyId(companyId);
         serverNodeImpl.setServerIp(serverIp);
         if (serverName == null)
         {
@@ -106,6 +109,7 @@ public class ServerNodeCacheModel implements CacheModel<ServerNode>, Externaliza
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serverIp = objectInput.readLong();
         serverName = objectInput.readUTF();
         port = objectInput.readInt();
@@ -116,6 +120,7 @@ public class ServerNodeCacheModel implements CacheModel<ServerNode>, Externaliza
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serverIp);
         if (serverName == null)
         {
@@ -136,6 +141,7 @@ public class ServerNodeCacheModel implements CacheModel<ServerNode>, Externaliza
         }
     }
 
+    public long companyId;
     public long serverIp;
     public String serverName;
     public int port;

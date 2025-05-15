@@ -62,8 +62,10 @@ public class LogedInTableauClientIpCacheModel implements CacheModel<LogedInTable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{clientIp=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", clientIp=");
         sb.append(clientIp);
         sb.append(", tableauTicket=");
         sb.append(tableauTicket);
@@ -78,6 +80,7 @@ public class LogedInTableauClientIpCacheModel implements CacheModel<LogedInTable
     public LogedInTableauClientIp toEntityModel()
     {
         LogedInTableauClientIpImpl logedInTableauClientIpImpl = new LogedInTableauClientIpImpl();
+        logedInTableauClientIpImpl.setCompanyId(companyId);
         if (clientIp == null)
         {
             logedInTableauClientIpImpl.setClientIp("");
@@ -103,6 +106,7 @@ public class LogedInTableauClientIpCacheModel implements CacheModel<LogedInTable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         clientIp = objectInput.readUTF();
         tableauTicket = objectInput.readUTF();
         accessCount = objectInput.readInt();
@@ -112,6 +116,7 @@ public class LogedInTableauClientIpCacheModel implements CacheModel<LogedInTable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         if (clientIp == null)
         {
             objectOutput.writeUTF("");
@@ -131,6 +136,7 @@ public class LogedInTableauClientIpCacheModel implements CacheModel<LogedInTable
         objectOutput.writeInt(accessCount);
     }
 
+    public long companyId;
     public String clientIp;
     public String tableauTicket;
     public int accessCount;

@@ -62,8 +62,10 @@ public class PipelineOperationsCacheModel implements CacheModel<PipelineOperatio
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{operationIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", operationIndex=");
         sb.append(operationIndex);
         sb.append(", operationName=");
         sb.append(operationName);
@@ -78,6 +80,7 @@ public class PipelineOperationsCacheModel implements CacheModel<PipelineOperatio
     public PipelineOperations toEntityModel()
     {
         PipelineOperationsImpl pipelineOperationsImpl = new PipelineOperationsImpl();
+        pipelineOperationsImpl.setCompanyId(companyId);
         pipelineOperationsImpl.setOperationIndex(operationIndex);
         if (operationName == null)
         {
@@ -103,6 +106,7 @@ public class PipelineOperationsCacheModel implements CacheModel<PipelineOperatio
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         operationIndex = objectInput.readLong();
         operationName = objectInput.readUTF();
         operationDescription = objectInput.readUTF();
@@ -112,6 +116,7 @@ public class PipelineOperationsCacheModel implements CacheModel<PipelineOperatio
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(operationIndex);
         if (operationName == null)
         {
@@ -131,6 +136,7 @@ public class PipelineOperationsCacheModel implements CacheModel<PipelineOperatio
         }
     }
 
+    public long companyId;
     public long operationIndex;
     public String operationName;
     public String operationDescription;

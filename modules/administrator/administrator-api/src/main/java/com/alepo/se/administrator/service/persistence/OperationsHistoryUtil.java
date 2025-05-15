@@ -139,21 +139,22 @@ public class OperationsHistoryUtil
 
     /**
      * Returns all the operations histories where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @return the matching operations histories
      */
-    public static List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex)
+    public static List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId)
     {
-        return getPersistence().findByUserAndEventIndex(userIndex, operationsEventIndex);
+        return getPersistence().findByUserAndEventIndex(userIndex, operationsEventIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the operations histories where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -168,19 +169,20 @@ public class OperationsHistoryUtil
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param start the lower bound of the range of operations histories
      * @param end the upper bound of the range of operations histories (not inclusive)
      * @return the range of matching operations histories
      */
-    public static List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, int start, int end)
+    public static List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByUserAndEventIndex(userIndex, operationsEventIndex, start, end);
+        return getPersistence().findByUserAndEventIndex(userIndex, operationsEventIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the operations histories where userIndex = &#63;
-     * and operationsEventIndex = &#63;.
+     * and operationsEventIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -195,22 +197,23 @@ public class OperationsHistoryUtil
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param start the lower bound of the range of operations histories
      * @param end the upper bound of the range of operations histories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching operations histories
      */
-    public static List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, int start, int end,
+    public static List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId, int start, int end,
             OrderByComparator<OperationsHistory> orderByComparator)
     {
-        return getPersistence().findByUserAndEventIndex(userIndex, operationsEventIndex, start, end, orderByComparator);
+        return getPersistence().findByUserAndEventIndex(userIndex, operationsEventIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the operations histories where userIndex = &#63;
-     * and operationsEventIndex = &#63;.
+     * and operationsEventIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -225,6 +228,7 @@ public class OperationsHistoryUtil
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param start the lower bound of the range of operations histories
      * @param end the upper bound of the range of operations histories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -232,94 +236,100 @@ public class OperationsHistoryUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching operations histories
      */
-    public static List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, int start, int end,
+    public static List<OperationsHistory> findByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId, int start, int end,
             OrderByComparator<OperationsHistory> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByUserAndEventIndex(userIndex, operationsEventIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByUserAndEventIndex(userIndex, operationsEventIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first operations history in the ordered set where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching operations history
      * @throws NoSuchOperationsHistoryException if a matching operations history could not
      *             be found
      */
-    public static OperationsHistory findByUserAndEventIndex_First(long userIndex, long operationsEventIndex,
+    public static OperationsHistory findByUserAndEventIndex_First(long userIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationsHistory> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchOperationsHistoryException
     {
-        return getPersistence().findByUserAndEventIndex_First(userIndex, operationsEventIndex, orderByComparator);
+        return getPersistence().findByUserAndEventIndex_First(userIndex, operationsEventIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first operations history in the ordered set where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching operations history, or <code>null</code> if a matching
      *         operations history could not be found
      */
-    public static OperationsHistory fetchByUserAndEventIndex_First(long userIndex, long operationsEventIndex,
+    public static OperationsHistory fetchByUserAndEventIndex_First(long userIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationsHistory> orderByComparator)
     {
-        return getPersistence().fetchByUserAndEventIndex_First(userIndex, operationsEventIndex, orderByComparator);
+        return getPersistence().fetchByUserAndEventIndex_First(userIndex, operationsEventIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last operations history in the ordered set where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching operations history
      * @throws NoSuchOperationsHistoryException if a matching operations history could not
      *             be found
      */
-    public static OperationsHistory findByUserAndEventIndex_Last(long userIndex, long operationsEventIndex,
+    public static OperationsHistory findByUserAndEventIndex_Last(long userIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationsHistory> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchOperationsHistoryException
     {
-        return getPersistence().findByUserAndEventIndex_Last(userIndex, operationsEventIndex, orderByComparator);
+        return getPersistence().findByUserAndEventIndex_Last(userIndex, operationsEventIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last operations history in the ordered set where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching operations history, or <code>null</code> if a matching
      *         operations history could not be found
      */
-    public static OperationsHistory fetchByUserAndEventIndex_Last(long userIndex, long operationsEventIndex,
+    public static OperationsHistory fetchByUserAndEventIndex_Last(long userIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationsHistory> orderByComparator)
     {
-        return getPersistence().fetchByUserAndEventIndex_Last(userIndex, operationsEventIndex, orderByComparator);
+        return getPersistence().fetchByUserAndEventIndex_Last(userIndex, operationsEventIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the operations histories before and after the current operations history in
-     * the ordered set where userIndex = &#63; and operationsEventIndex = &#63;.
+     * the ordered set where userIndex = &#63; and operationsEventIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param eventLogIndex the primary key of the current operations history
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next operations history
@@ -327,36 +337,238 @@ public class OperationsHistoryUtil
      *             key could not be found
      */
     public static OperationsHistory[] findByUserAndEventIndex_PrevAndNext(long eventLogIndex, long userIndex, long operationsEventIndex,
-            OrderByComparator<OperationsHistory> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchOperationsHistoryException
+            long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchOperationsHistoryException
     {
-        return getPersistence().findByUserAndEventIndex_PrevAndNext(eventLogIndex, userIndex, operationsEventIndex, orderByComparator);
+        return getPersistence().findByUserAndEventIndex_PrevAndNext(eventLogIndex, userIndex, operationsEventIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the operations histories where userIndex = &#63; and
-     * operationsEventIndex = &#63; from the database.
+     * operationsEventIndex = &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      */
-    public static void removeByUserAndEventIndex(long userIndex, long operationsEventIndex)
+    public static void removeByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId)
     {
-        getPersistence().removeByUserAndEventIndex(userIndex, operationsEventIndex);
+        getPersistence().removeByUserAndEventIndex(userIndex, operationsEventIndex, companyId);
     }
 
 
     /**
      * Returns the number of operations histories where userIndex = &#63; and
-     * operationsEventIndex = &#63;.
+     * operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @return the number of matching operations histories
      */
-    public static int countByUserAndEventIndex(long userIndex, long operationsEventIndex)
+    public static int countByUserAndEventIndex(long userIndex, long operationsEventIndex, long companyId)
     {
-        return getPersistence().countByUserAndEventIndex(userIndex, operationsEventIndex);
+        return getPersistence().countByUserAndEventIndex(userIndex, operationsEventIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the operations histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching operations histories
+     */
+    public static List<OperationsHistory> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the operations histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations histories
+     * @param end the upper bound of the range of operations histories (not inclusive)
+     * @return the range of matching operations histories
+     */
+    public static List<OperationsHistory> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the operations histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations histories
+     * @param end the upper bound of the range of operations histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching operations histories
+     */
+    public static List<OperationsHistory> findByCompanyId(long companyId, int start, int end, OrderByComparator<OperationsHistory> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the operations histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations histories
+     * @param end the upper bound of the range of operations histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching operations histories
+     */
+    public static List<OperationsHistory> findByCompanyId(long companyId, int start, int end, OrderByComparator<OperationsHistory> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first operations history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching operations history
+     * @throws NoSuchOperationsHistoryException if a matching operations history could not
+     *             be found
+     */
+    public static OperationsHistory findByCompanyId_First(long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchOperationsHistoryException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first operations history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching operations history, or <code>null</code> if a matching
+     *         operations history could not be found
+     */
+    public static OperationsHistory fetchByCompanyId_First(long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last operations history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching operations history
+     * @throws NoSuchOperationsHistoryException if a matching operations history could not
+     *             be found
+     */
+    public static OperationsHistory findByCompanyId_Last(long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchOperationsHistoryException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last operations history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching operations history, or <code>null</code> if a matching
+     *         operations history could not be found
+     */
+    public static OperationsHistory fetchByCompanyId_Last(long companyId, OrderByComparator<OperationsHistory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the operations histories before and after the current operations history in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param eventLogIndex the primary key of the current operations history
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next operations history
+     * @throws NoSuchOperationsHistoryException if a operations history with the primary
+     *             key could not be found
+     */
+    public static OperationsHistory[] findByCompanyId_PrevAndNext(long eventLogIndex, long companyId,
+            OrderByComparator<OperationsHistory> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchOperationsHistoryException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(eventLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the operations histories where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of operations histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching operations histories
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

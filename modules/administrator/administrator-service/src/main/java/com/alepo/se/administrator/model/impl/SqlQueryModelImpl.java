@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -69,11 +70,12 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
      * model instance should use the <code>SqlQuery</code> interface instead.
      */
     public static final String TABLE_NAME = "sqlquery";
-    public static final Object[][] TABLE_COLUMNS = {{"sqlid", Types.BIGINT}, {"queryid", Types.VARCHAR}, {"sqlquery", Types.VARCHAR},
-            {"databasetype", Types.VARCHAR}, {"description", Types.VARCHAR}, {"exportEnabled", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"sqlid", Types.BIGINT}, {"queryid", Types.VARCHAR},
+            {"sqlquery", Types.VARCHAR}, {"databasetype", Types.VARCHAR}, {"description", Types.VARCHAR}, {"exportEnabled", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("sqlid", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("queryid", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("sqlquery", Types.VARCHAR);
@@ -81,7 +83,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         TABLE_COLUMNS_MAP.put("description", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("exportEnabled", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table sqlquery (sqlid LONG not null primary key,queryid VARCHAR(75) null,sqlquery VARCHAR(75) null,databasetype VARCHAR(75) null,description VARCHAR(75) null,exportEnabled BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table sqlquery (companyId LONG,sqlid LONG not null primary key,queryid VARCHAR(75) null,sqlquery VARCHAR(75) null,databasetype VARCHAR(75) null,description VARCHAR(75) null,exportEnabled BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table sqlquery";
     public static final String ORDER_BY_JPQL = " ORDER BY sqlQuery.sqlid ASC";
     public static final String ORDER_BY_SQL = " ORDER BY sqlquery.sqlid ASC";
@@ -92,12 +94,17 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DATABASETYPE_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SQLID_COLUMN_BITMASK = 2L;
+    public static final long DATABASETYPE_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SQLID_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -133,6 +140,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
             return null;
         }
         SqlQuery model = new SqlQueryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSqlid(soapModel.getSqlid());
         model.setQueryid(soapModel.getQueryid());
         model.setSqlquery(soapModel.getSqlquery());
@@ -285,6 +293,8 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
     {
         Map<String, Function<SqlQuery, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SqlQuery, Object>>();
         Map<String, BiConsumer<SqlQuery, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SqlQuery, ?>>();
+        attributeGetterFunctions.put("companyId", SqlQuery::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SqlQuery, Long>) SqlQuery::setCompanyId);
         attributeGetterFunctions.put("sqlid", SqlQuery::getSqlid);
         attributeSetterBiConsumers.put("sqlid", (BiConsumer<SqlQuery, Long>) SqlQuery::setSqlid);
         attributeGetterFunctions.put("queryid", SqlQuery::getQueryid);
@@ -299,6 +309,36 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         attributeSetterBiConsumers.put("exportEnabled", (BiConsumer<SqlQuery, Boolean>) SqlQuery::setExportEnabled);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -487,7 +527,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SqlQuery.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SqlQuery.class.getName(), getPrimaryKey());
     }
 
 
@@ -515,6 +555,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
     public Object clone()
     {
         SqlQueryImpl sqlQueryImpl = new SqlQueryImpl();
+        sqlQueryImpl.setCompanyId(getCompanyId());
         sqlQueryImpl.setSqlid(getSqlid());
         sqlQueryImpl.setQueryid(getQueryid());
         sqlQueryImpl.setSqlquery(getSqlquery());
@@ -610,6 +651,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
     public CacheModel<SqlQuery> toCacheModel()
     {
         SqlQueryCacheModel sqlQueryCacheModel = new SqlQueryCacheModel();
+        sqlQueryCacheModel.companyId = getCompanyId();
         sqlQueryCacheModel.sqlid = getSqlid();
         sqlQueryCacheModel.queryid = getQueryid();
         String queryid = sqlQueryCacheModel.queryid;
@@ -692,6 +734,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         private static final Function<InvocationHandler, SqlQuery> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _sqlid;
     private String _queryid;
     private String _sqlquery;
@@ -728,6 +771,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("sqlid", _sqlid);
         _columnOriginalValues.put("queryid", _queryid);
         _columnOriginalValues.put("sqlquery", _sqlquery);
@@ -748,12 +792,13 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("sqlid", 1L);
-        columnBitmasks.put("queryid", 2L);
-        columnBitmasks.put("sqlquery", 4L);
-        columnBitmasks.put("databasetype", 8L);
-        columnBitmasks.put("description", 16L);
-        columnBitmasks.put("exportEnabled", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("sqlid", 2L);
+        columnBitmasks.put("queryid", 4L);
+        columnBitmasks.put("sqlquery", 8L);
+        columnBitmasks.put("databasetype", 16L);
+        columnBitmasks.put("description", 32L);
+        columnBitmasks.put("exportEnabled", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

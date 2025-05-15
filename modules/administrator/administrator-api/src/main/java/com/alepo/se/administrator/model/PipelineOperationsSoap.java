@@ -32,6 +32,7 @@ public class PipelineOperationsSoap implements Serializable
     public static PipelineOperationsSoap toSoapModel(PipelineOperations model)
     {
         PipelineOperationsSoap soapModel = new PipelineOperationsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setOperationIndex(model.getOperationIndex());
         soapModel.setOperationName(model.getOperationName());
         soapModel.setOperationDescription(model.getOperationDescription());
@@ -97,6 +98,18 @@ public class PipelineOperationsSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getOperationIndex()
     {
         return _operationIndex;
@@ -132,6 +145,7 @@ public class PipelineOperationsSoap implements Serializable
         _operationDescription = operationDescription;
     }
 
+    private long _companyId;
     private long _operationIndex;
     private String _operationName;
     private String _operationDescription;

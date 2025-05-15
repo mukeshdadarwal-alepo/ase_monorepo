@@ -63,8 +63,10 @@ public class DataTableViewPreferencesCacheModel implements CacheModel<DataTableV
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{plId=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", plId=");
         sb.append(plId);
         sb.append(", userId=");
         sb.append(userId);
@@ -85,6 +87,7 @@ public class DataTableViewPreferencesCacheModel implements CacheModel<DataTableV
     public DataTableViewPreferences toEntityModel()
     {
         DataTableViewPreferencesImpl dataTableViewPreferencesImpl = new DataTableViewPreferencesImpl();
+        dataTableViewPreferencesImpl.setCompanyId(companyId);
         dataTableViewPreferencesImpl.setPlId(plId);
         dataTableViewPreferencesImpl.setUserId(userId);
         if (tableId == null)
@@ -127,6 +130,7 @@ public class DataTableViewPreferencesCacheModel implements CacheModel<DataTableV
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         plId = objectInput.readLong();
         userId = objectInput.readLong();
         tableId = objectInput.readUTF();
@@ -140,6 +144,7 @@ public class DataTableViewPreferencesCacheModel implements CacheModel<DataTableV
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(plId);
         objectOutput.writeLong(userId);
         if (tableId == null)
@@ -176,6 +181,7 @@ public class DataTableViewPreferencesCacheModel implements CacheModel<DataTableV
         }
     }
 
+    public long companyId;
     public long plId;
     public long userId;
     public String tableId;

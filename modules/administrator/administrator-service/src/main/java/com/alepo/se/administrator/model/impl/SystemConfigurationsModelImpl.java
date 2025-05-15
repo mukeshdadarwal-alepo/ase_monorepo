@@ -65,12 +65,13 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
      * interface instead.
      */
     public static final String TABLE_NAME = "systemconfigurations";
-    public static final Object[][] TABLE_COLUMNS = {{"SubSystemIndex", Types.BIGINT}, {"ConfigGroup", Types.VARCHAR}, {"ConfigKey", Types.VARCHAR},
-            {"ConfigValue", Types.VARCHAR}, {"ValueType", Types.VARCHAR}, {"Description", Types.VARCHAR}, {"ListValue", Types.VARCHAR},
-            {"Disabled", Types.BOOLEAN}, {"WhoCanUpdate", Types.INTEGER}, {"tags", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"SubSystemIndex", Types.BIGINT}, {"ConfigGroup", Types.VARCHAR},
+            {"ConfigKey", Types.VARCHAR}, {"ConfigValue", Types.VARCHAR}, {"ValueType", Types.VARCHAR}, {"Description", Types.VARCHAR},
+            {"ListValue", Types.VARCHAR}, {"Disabled", Types.BOOLEAN}, {"WhoCanUpdate", Types.INTEGER}, {"tags", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SubSystemIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ConfigGroup", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ConfigKey", Types.VARCHAR);
@@ -82,7 +83,7 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
         TABLE_COLUMNS_MAP.put("WhoCanUpdate", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("tags", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table systemconfigurations (SubSystemIndex LONG not null,ConfigGroup VARCHAR(75) not null,ConfigKey VARCHAR(75) not null,ConfigValue VARCHAR(75) null,ValueType VARCHAR(75) null,Description VARCHAR(75) null,ListValue VARCHAR(75) null,Disabled BOOLEAN,WhoCanUpdate INTEGER,tags VARCHAR(75) null,primary key (SubSystemIndex, ConfigGroup, ConfigKey))";
+    public static final String TABLE_SQL_CREATE = "create table systemconfigurations (companyId LONG,SubSystemIndex LONG not null,ConfigGroup VARCHAR(75) not null,ConfigKey VARCHAR(75) not null,ConfigValue VARCHAR(75) null,ValueType VARCHAR(75) null,Description VARCHAR(75) null,ListValue VARCHAR(75) null,Disabled BOOLEAN,WhoCanUpdate INTEGER,tags VARCHAR(75) null,primary key (SubSystemIndex, ConfigGroup, ConfigKey))";
     public static final String TABLE_SQL_DROP = "drop table systemconfigurations";
     public static final String ORDER_BY_JPQL = " ORDER BY systemConfigurations.id.subSystemIndex ASC, systemConfigurations.id.configGroup ASC, systemConfigurations.id.configKey ASC";
     public static final String ORDER_BY_SQL = " ORDER BY systemconfigurations.SubSystemIndex ASC, systemconfigurations.ConfigGroup ASC, systemconfigurations.ConfigKey ASC";
@@ -93,17 +94,22 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CONFIGGROUP_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSYSTEMINDEX_COLUMN_BITMASK = 2L;
+    public static final long CONFIGGROUP_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CONFIGKEY_COLUMN_BITMASK = 4L;
+    public static final long SUBSYSTEMINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CONFIGKEY_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -245,6 +251,8 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
     {
         Map<String, Function<SystemConfigurations, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SystemConfigurations, Object>>();
         Map<String, BiConsumer<SystemConfigurations, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SystemConfigurations, ?>>();
+        attributeGetterFunctions.put("companyId", SystemConfigurations::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SystemConfigurations, Long>) SystemConfigurations::setCompanyId);
         attributeGetterFunctions.put("subSystemIndex", SystemConfigurations::getSubSystemIndex);
         attributeSetterBiConsumers.put("subSystemIndex", (BiConsumer<SystemConfigurations, Long>) SystemConfigurations::setSubSystemIndex);
         attributeGetterFunctions.put("configGroup", SystemConfigurations::getConfigGroup);
@@ -267,6 +275,35 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
         attributeSetterBiConsumers.put("tags", (BiConsumer<SystemConfigurations, String>) SystemConfigurations::setTags);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -565,6 +602,7 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
     public Object clone()
     {
         SystemConfigurationsImpl systemConfigurationsImpl = new SystemConfigurationsImpl();
+        systemConfigurationsImpl.setCompanyId(getCompanyId());
         systemConfigurationsImpl.setSubSystemIndex(getSubSystemIndex());
         systemConfigurationsImpl.setConfigGroup(getConfigGroup());
         systemConfigurationsImpl.setConfigKey(getConfigKey());
@@ -654,6 +692,7 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
     {
         SystemConfigurationsCacheModel systemConfigurationsCacheModel = new SystemConfigurationsCacheModel();
         systemConfigurationsCacheModel.systemConfigurationsPK = getPrimaryKey();
+        systemConfigurationsCacheModel.companyId = getCompanyId();
         systemConfigurationsCacheModel.subSystemIndex = getSubSystemIndex();
         systemConfigurationsCacheModel.configGroup = getConfigGroup();
         String configGroup = systemConfigurationsCacheModel.configGroup;
@@ -755,6 +794,7 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
         private static final Function<InvocationHandler, SystemConfigurations> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _subSystemIndex;
     private String _configGroup;
     private String _configKey;
@@ -796,6 +836,7 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("SubSystemIndex", _subSystemIndex);
         _columnOriginalValues.put("ConfigGroup", _configGroup);
         _columnOriginalValues.put("ConfigKey", _configKey);
@@ -835,16 +876,17 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("SubSystemIndex", 1L);
-        columnBitmasks.put("ConfigGroup", 2L);
-        columnBitmasks.put("ConfigKey", 4L);
-        columnBitmasks.put("ConfigValue", 8L);
-        columnBitmasks.put("ValueType", 16L);
-        columnBitmasks.put("Description", 32L);
-        columnBitmasks.put("ListValue", 64L);
-        columnBitmasks.put("Disabled", 128L);
-        columnBitmasks.put("WhoCanUpdate", 256L);
-        columnBitmasks.put("tags", 512L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("SubSystemIndex", 2L);
+        columnBitmasks.put("ConfigGroup", 4L);
+        columnBitmasks.put("ConfigKey", 8L);
+        columnBitmasks.put("ConfigValue", 16L);
+        columnBitmasks.put("ValueType", 32L);
+        columnBitmasks.put("Description", 64L);
+        columnBitmasks.put("ListValue", 128L);
+        columnBitmasks.put("Disabled", 256L);
+        columnBitmasks.put("WhoCanUpdate", 512L);
+        columnBitmasks.put("tags", 1024L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

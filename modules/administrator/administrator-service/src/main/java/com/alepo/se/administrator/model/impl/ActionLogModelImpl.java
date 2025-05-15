@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -65,12 +66,14 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
      * model instance should use the <code>ActionLog</code> interface instead.
      */
     public static final String TABLE_NAME = "actionlog";
-    public static final Object[][] TABLE_COLUMNS = {{"ActionLogIndex", Types.BIGINT}, {"ActionTime", Types.TIMESTAMP}, {"userId", Types.VARCHAR},
-            {"operation", Types.INTEGER}, {"tableName", Types.VARCHAR}, {"recordId", Types.VARCHAR}, {"IPAddress", Types.BIGINT},
-            {"comments", Types.VARCHAR}, {"actionLogData", Types.VARCHAR}, {"Reason", Types.VARCHAR}, {"SourceIp", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ActionLogIndex", Types.BIGINT}, {"ActionTime", Types.TIMESTAMP},
+            {"userId", Types.VARCHAR}, {"operation", Types.INTEGER}, {"tableName", Types.VARCHAR}, {"recordId", Types.VARCHAR},
+            {"IPAddress", Types.BIGINT}, {"comments", Types.VARCHAR}, {"actionLogData", Types.VARCHAR}, {"Reason", Types.VARCHAR},
+            {"SourceIp", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ActionLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ActionTime", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("userId", Types.VARCHAR);
@@ -83,7 +86,7 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         TABLE_COLUMNS_MAP.put("Reason", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("SourceIp", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table actionlog (ActionLogIndex LONG not null primary key,ActionTime DATE null,userId VARCHAR(75) null,operation INTEGER,tableName VARCHAR(75) null,recordId VARCHAR(75) null,IPAddress LONG,comments VARCHAR(75) null,actionLogData VARCHAR(75) null,Reason VARCHAR(75) null,SourceIp VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table actionlog (companyId LONG,ActionLogIndex LONG not null primary key,ActionTime DATE null,userId VARCHAR(75) null,operation INTEGER,tableName VARCHAR(75) null,recordId VARCHAR(75) null,IPAddress LONG,comments VARCHAR(75) null,actionLogData VARCHAR(75) null,Reason VARCHAR(75) null,SourceIp VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table actionlog";
     public static final String ORDER_BY_JPQL = " ORDER BY actionLog.actionLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY actionlog.ActionLogIndex ASC";
@@ -94,7 +97,12 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ACTIONLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ACTIONLOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -234,6 +242,8 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
     {
         Map<String, Function<ActionLog, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ActionLog, Object>>();
         Map<String, BiConsumer<ActionLog, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ActionLog, ?>>();
+        attributeGetterFunctions.put("companyId", ActionLog::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ActionLog, Long>) ActionLog::setCompanyId);
         attributeGetterFunctions.put("actionLogIndex", ActionLog::getActionLogIndex);
         attributeSetterBiConsumers.put("actionLogIndex", (BiConsumer<ActionLog, Long>) ActionLog::setActionLogIndex);
         attributeGetterFunctions.put("actionTime", ActionLog::getActionTime);
@@ -258,6 +268,35 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         attributeSetterBiConsumers.put("sourceIp", (BiConsumer<ActionLog, String>) ActionLog::setSourceIp);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -532,7 +571,7 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ActionLog.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ActionLog.class.getName(), getPrimaryKey());
     }
 
 
@@ -560,6 +599,7 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
     public Object clone()
     {
         ActionLogImpl actionLogImpl = new ActionLogImpl();
+        actionLogImpl.setCompanyId(getCompanyId());
         actionLogImpl.setActionLogIndex(getActionLogIndex());
         actionLogImpl.setActionTime(getActionTime());
         actionLogImpl.setUserId(getUserId());
@@ -660,6 +700,7 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
     public CacheModel<ActionLog> toCacheModel()
     {
         ActionLogCacheModel actionLogCacheModel = new ActionLogCacheModel();
+        actionLogCacheModel.companyId = getCompanyId();
         actionLogCacheModel.actionLogIndex = getActionLogIndex();
         Date actionTime = getActionTime();
         if (actionTime != null)
@@ -770,6 +811,7 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         private static final Function<InvocationHandler, ActionLog> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _actionLogIndex;
     private Date _actionTime;
     private String _userId;
@@ -812,6 +854,7 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ActionLogIndex", _actionLogIndex);
         _columnOriginalValues.put("ActionTime", _actionTime);
         _columnOriginalValues.put("userId", _userId);
@@ -847,17 +890,18 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ActionLogIndex", 1L);
-        columnBitmasks.put("ActionTime", 2L);
-        columnBitmasks.put("userId", 4L);
-        columnBitmasks.put("operation", 8L);
-        columnBitmasks.put("tableName", 16L);
-        columnBitmasks.put("recordId", 32L);
-        columnBitmasks.put("IPAddress", 64L);
-        columnBitmasks.put("comments", 128L);
-        columnBitmasks.put("actionLogData", 256L);
-        columnBitmasks.put("Reason", 512L);
-        columnBitmasks.put("SourceIp", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ActionLogIndex", 2L);
+        columnBitmasks.put("ActionTime", 4L);
+        columnBitmasks.put("userId", 8L);
+        columnBitmasks.put("operation", 16L);
+        columnBitmasks.put("tableName", 32L);
+        columnBitmasks.put("recordId", 64L);
+        columnBitmasks.put("IPAddress", 128L);
+        columnBitmasks.put("comments", 256L);
+        columnBitmasks.put("actionLogData", 512L);
+        columnBitmasks.put("Reason", 1024L);
+        columnBitmasks.put("SourceIp", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

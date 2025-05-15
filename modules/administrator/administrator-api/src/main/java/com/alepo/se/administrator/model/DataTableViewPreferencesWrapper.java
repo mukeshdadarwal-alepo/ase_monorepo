@@ -43,6 +43,7 @@ public class DataTableViewPreferencesWrapper extends BaseModelWrapper<DataTableV
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("plId", getPlId());
         attributes.put("userId", getUserId());
         attributes.put("tableId", getTableId());
@@ -56,6 +57,11 @@ public class DataTableViewPreferencesWrapper extends BaseModelWrapper<DataTableV
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long plId = (Long) attributes.get("plId");
         if (plId != null)
         {
@@ -98,6 +104,18 @@ public class DataTableViewPreferencesWrapper extends BaseModelWrapper<DataTableV
     public String getColumnOrder()
     {
         return model.getColumnOrder();
+    }
+
+
+    /**
+     * Returns the company ID of this data table view preferences.
+     *
+     * @return the company ID of this data table view preferences
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -201,6 +219,18 @@ public class DataTableViewPreferencesWrapper extends BaseModelWrapper<DataTableV
     public void setColumnOrder(String columnOrder)
     {
         model.setColumnOrder(columnOrder);
+    }
+
+
+    /**
+     * Sets the company ID of this data table view preferences.
+     *
+     * @param companyId the company ID of this data table view preferences
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

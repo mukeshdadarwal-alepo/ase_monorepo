@@ -33,6 +33,7 @@ public class CustomFieldsEntitySoap implements Serializable
     public static CustomFieldsEntitySoap toSoapModel(CustomFieldsEntity model)
     {
         CustomFieldsEntitySoap soapModel = new CustomFieldsEntitySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setEntityName(model.getEntityName());
         soapModel.setFieldName(model.getFieldName());
         soapModel.setFieldlabel(model.getFieldlabel());
@@ -98,14 +99,27 @@ public class CustomFieldsEntitySoap implements Serializable
 
     public CustomFieldsEntityPK getPrimaryKey()
     {
-        return new CustomFieldsEntityPK(_entityName, _fieldName);
+        return new CustomFieldsEntityPK(_companyId, _entityName, _fieldName);
     }
 
 
     public void setPrimaryKey(CustomFieldsEntityPK pk)
     {
+        setCompanyId(pk.companyId);
         setEntityName(pk.entityName);
         setFieldName(pk.fieldName);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -288,6 +302,7 @@ public class CustomFieldsEntitySoap implements Serializable
         _orderNumber = orderNumber;
     }
 
+    private long _companyId;
     private String _entityName;
     private String _fieldName;
     private String _fieldlabel;

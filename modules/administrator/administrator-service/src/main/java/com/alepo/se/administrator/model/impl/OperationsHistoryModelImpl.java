@@ -68,13 +68,14 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
      * instead.
      */
     public static final String TABLE_NAME = "operationshistory";
-    public static final Object[][] TABLE_COLUMNS = {{"EventLogIndex", Types.BIGINT}, {"UserIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"EventLogIndex", Types.BIGINT}, {"UserIndex", Types.BIGINT},
             {"OperationsEventIndex", Types.BIGINT}, {"SourceIp", Types.BIGINT}, {"EventDate", Types.TIMESTAMP}, {"UpdateSummary", Types.VARCHAR},
             {"Comments", Types.VARCHAR}, {"Source", Types.VARCHAR}, {"OperatorID", Types.VARCHAR}, {"transactionID", Types.VARCHAR},
             {"ChannelId", Types.VARCHAR}, {"instanceId", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("EventLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("OperationsEventIndex", Types.BIGINT);
@@ -88,7 +89,7 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
         TABLE_COLUMNS_MAP.put("ChannelId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("instanceId", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table operationshistory (EventLogIndex LONG not null primary key,UserIndex LONG,OperationsEventIndex LONG,SourceIp LONG,EventDate DATE null,UpdateSummary VARCHAR(75) null,Comments VARCHAR(75) null,Source VARCHAR(75) null,OperatorID VARCHAR(75) null,transactionID VARCHAR(75) null,ChannelId VARCHAR(75) null,instanceId VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table operationshistory (companyId LONG,EventLogIndex LONG not null primary key,UserIndex LONG,OperationsEventIndex LONG,SourceIp LONG,EventDate DATE null,UpdateSummary VARCHAR(75) null,Comments VARCHAR(75) null,Source VARCHAR(75) null,OperatorID VARCHAR(75) null,transactionID VARCHAR(75) null,ChannelId VARCHAR(75) null,instanceId VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table operationshistory";
     public static final String ORDER_BY_JPQL = " ORDER BY operationsHistory.eventLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY operationshistory.EventLogIndex ASC";
@@ -99,17 +100,22 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long OPERATIONSEVENTINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 2L;
+    public static final long OPERATIONSEVENTINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EVENTLOGINDEX_COLUMN_BITMASK = 4L;
+    public static final long USERINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long EVENTLOGINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -249,6 +255,8 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
     {
         Map<String, Function<OperationsHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<OperationsHistory, Object>>();
         Map<String, BiConsumer<OperationsHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<OperationsHistory, ?>>();
+        attributeGetterFunctions.put("companyId", OperationsHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<OperationsHistory, Long>) OperationsHistory::setCompanyId);
         attributeGetterFunctions.put("eventLogIndex", OperationsHistory::getEventLogIndex);
         attributeSetterBiConsumers.put("eventLogIndex", (BiConsumer<OperationsHistory, Long>) OperationsHistory::setEventLogIndex);
         attributeGetterFunctions.put("userIndex", OperationsHistory::getUserIndex);
@@ -275,6 +283,35 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
         attributeSetterBiConsumers.put("instanceId", (BiConsumer<OperationsHistory, String>) OperationsHistory::setInstanceId);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -589,7 +626,7 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, OperationsHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), OperationsHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -617,6 +654,7 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
     public Object clone()
     {
         OperationsHistoryImpl operationsHistoryImpl = new OperationsHistoryImpl();
+        operationsHistoryImpl.setCompanyId(getCompanyId());
         operationsHistoryImpl.setEventLogIndex(getEventLogIndex());
         operationsHistoryImpl.setUserIndex(getUserIndex());
         operationsHistoryImpl.setOperationsEventIndex(getOperationsEventIndex());
@@ -718,6 +756,7 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
     public CacheModel<OperationsHistory> toCacheModel()
     {
         OperationsHistoryCacheModel operationsHistoryCacheModel = new OperationsHistoryCacheModel();
+        operationsHistoryCacheModel.companyId = getCompanyId();
         operationsHistoryCacheModel.eventLogIndex = getEventLogIndex();
         operationsHistoryCacheModel.userIndex = getUserIndex();
         operationsHistoryCacheModel.operationsEventIndex = getOperationsEventIndex();
@@ -829,6 +868,7 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
         private static final Function<InvocationHandler, OperationsHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _eventLogIndex;
     private long _userIndex;
     private long _operationsEventIndex;
@@ -872,6 +912,7 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("EventLogIndex", _eventLogIndex);
         _columnOriginalValues.put("UserIndex", _userIndex);
         _columnOriginalValues.put("OperationsEventIndex", _operationsEventIndex);
@@ -914,18 +955,19 @@ public class OperationsHistoryModelImpl extends BaseModelImpl<OperationsHistory>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("EventLogIndex", 1L);
-        columnBitmasks.put("UserIndex", 2L);
-        columnBitmasks.put("OperationsEventIndex", 4L);
-        columnBitmasks.put("SourceIp", 8L);
-        columnBitmasks.put("EventDate", 16L);
-        columnBitmasks.put("UpdateSummary", 32L);
-        columnBitmasks.put("Comments", 64L);
-        columnBitmasks.put("Source", 128L);
-        columnBitmasks.put("OperatorID", 256L);
-        columnBitmasks.put("transactionID", 512L);
-        columnBitmasks.put("ChannelId", 1024L);
-        columnBitmasks.put("instanceId", 2048L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("EventLogIndex", 2L);
+        columnBitmasks.put("UserIndex", 4L);
+        columnBitmasks.put("OperationsEventIndex", 8L);
+        columnBitmasks.put("SourceIp", 16L);
+        columnBitmasks.put("EventDate", 32L);
+        columnBitmasks.put("UpdateSummary", 64L);
+        columnBitmasks.put("Comments", 128L);
+        columnBitmasks.put("Source", 256L);
+        columnBitmasks.put("OperatorID", 512L);
+        columnBitmasks.put("transactionID", 1024L);
+        columnBitmasks.put("ChannelId", 2048L);
+        columnBitmasks.put("instanceId", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

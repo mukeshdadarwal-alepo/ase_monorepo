@@ -40,6 +40,7 @@ public class LanguageResourcesWrapper extends BaseModelWrapper<LanguageResources
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("languageKey", getLanguageKey());
         attributes.put("content", getContent());
         attributes.put("locale", getLocale());
@@ -50,6 +51,11 @@ public class LanguageResourcesWrapper extends BaseModelWrapper<LanguageResources
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         String languageKey = (String) attributes.get("languageKey");
         if (languageKey != null)
         {
@@ -65,6 +71,18 @@ public class LanguageResourcesWrapper extends BaseModelWrapper<LanguageResources
         {
             setLocale(locale);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this language resources.
+     *
+     * @return the company ID of this language resources
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -120,6 +138,18 @@ public class LanguageResourcesWrapper extends BaseModelWrapper<LanguageResources
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this language resources.
+     *
+     * @param companyId the company ID of this language resources
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -62,8 +62,10 @@ public class PipelineProcessorsCacheModel implements CacheModel<PipelineProcesso
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{processorIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", processorIndex=");
         sb.append(processorIndex);
         sb.append(", operationIndex=");
         sb.append(operationIndex);
@@ -86,6 +88,7 @@ public class PipelineProcessorsCacheModel implements CacheModel<PipelineProcesso
     public PipelineProcessors toEntityModel()
     {
         PipelineProcessorsImpl pipelineProcessorsImpl = new PipelineProcessorsImpl();
+        pipelineProcessorsImpl.setCompanyId(companyId);
         pipelineProcessorsImpl.setProcessorIndex(processorIndex);
         pipelineProcessorsImpl.setOperationIndex(operationIndex);
         if (processorType == null)
@@ -122,6 +125,7 @@ public class PipelineProcessorsCacheModel implements CacheModel<PipelineProcesso
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         processorIndex = objectInput.readLong();
         operationIndex = objectInput.readLong();
         processorType = objectInput.readUTF();
@@ -135,6 +139,7 @@ public class PipelineProcessorsCacheModel implements CacheModel<PipelineProcesso
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(processorIndex);
         objectOutput.writeLong(operationIndex);
         if (processorType == null)
@@ -165,6 +170,7 @@ public class PipelineProcessorsCacheModel implements CacheModel<PipelineProcesso
         objectOutput.writeBoolean(returnExecution);
     }
 
+    public long companyId;
     public long processorIndex;
     public long operationIndex;
     public String processorType;

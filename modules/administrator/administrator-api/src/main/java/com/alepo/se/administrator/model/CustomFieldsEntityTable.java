@@ -28,6 +28,7 @@ public class CustomFieldsEntityTable extends BaseTable<CustomFieldsEntityTable>
 {
 
     public static final CustomFieldsEntityTable INSTANCE = new CustomFieldsEntityTable();
+    public final Column<CustomFieldsEntityTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<CustomFieldsEntityTable, String> entityName = createColumn("entityName", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<CustomFieldsEntityTable, String> fieldName = createColumn("fieldName", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<CustomFieldsEntityTable, String> fieldlabel = createColumn("fieldlabel", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

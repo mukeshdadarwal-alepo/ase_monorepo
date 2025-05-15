@@ -254,6 +254,13 @@ public class CustomFieldsEntityLocalServiceWrapper implements CustomFieldsEntity
     }
 
 
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _customFieldsEntityLocalService.getActionableDynamicQuery();
+    }
+
+
     /**
      * Returns a range of all the custom fields entities.
      *
@@ -306,6 +313,13 @@ public class CustomFieldsEntityLocalServiceWrapper implements CustomFieldsEntity
             throws com.liferay.portal.kernel.exception.PortalException
     {
         return _customFieldsEntityLocalService.getCustomFieldsEntity(customFieldsEntityPK);
+    }
+
+
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _customFieldsEntityLocalService.getIndexableActionableDynamicQuery();
     }
 
 

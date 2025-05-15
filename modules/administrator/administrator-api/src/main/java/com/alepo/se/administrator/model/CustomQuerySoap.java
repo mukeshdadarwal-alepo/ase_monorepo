@@ -31,6 +31,7 @@ public class CustomQuerySoap implements Serializable
     public static CustomQuerySoap toSoapModel(CustomQuery model)
     {
         CustomQuerySoap soapModel = new CustomQuerySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setQueryId(model.getQueryId());
         return soapModel;
     }
@@ -94,6 +95,18 @@ public class CustomQuerySoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getQueryId()
     {
         return _queryId;
@@ -105,5 +118,6 @@ public class CustomQuerySoap implements Serializable
         _queryId = queryId;
     }
 
+    private long _companyId;
     private long _queryId;
 }

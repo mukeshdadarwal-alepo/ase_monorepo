@@ -28,6 +28,7 @@ public class CustomQueryTable extends BaseTable<CustomQueryTable>
 {
 
     public static final CustomQueryTable INSTANCE = new CustomQueryTable();
+    public final Column<CustomQueryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CustomQueryTable, Long> queryId = createColumn("queryId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
 
 
