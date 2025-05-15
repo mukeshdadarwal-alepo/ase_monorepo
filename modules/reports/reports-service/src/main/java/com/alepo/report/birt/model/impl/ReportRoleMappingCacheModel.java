@@ -62,8 +62,10 @@ public class ReportRoleMappingCacheModel implements CacheModel<ReportRoleMapping
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{mappingIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", mappingIndex=");
         sb.append(mappingIndex);
         sb.append(", reportIndex=");
         sb.append(reportIndex);
@@ -78,6 +80,7 @@ public class ReportRoleMappingCacheModel implements CacheModel<ReportRoleMapping
     public ReportRoleMapping toEntityModel()
     {
         ReportRoleMappingImpl reportRoleMappingImpl = new ReportRoleMappingImpl();
+        reportRoleMappingImpl.setCompanyId(companyId);
         reportRoleMappingImpl.setMappingIndex(mappingIndex);
         reportRoleMappingImpl.setReportIndex(reportIndex);
         reportRoleMappingImpl.setRoleId(roleId);
@@ -89,6 +92,7 @@ public class ReportRoleMappingCacheModel implements CacheModel<ReportRoleMapping
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         mappingIndex = objectInput.readLong();
         reportIndex = objectInput.readLong();
         roleId = objectInput.readLong();
@@ -98,11 +102,13 @@ public class ReportRoleMappingCacheModel implements CacheModel<ReportRoleMapping
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(mappingIndex);
         objectOutput.writeLong(reportIndex);
         objectOutput.writeLong(roleId);
     }
 
+    public long companyId;
     public long mappingIndex;
     public long reportIndex;
     public long roleId;

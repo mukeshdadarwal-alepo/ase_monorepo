@@ -30,6 +30,7 @@ public class ReportsTable extends BaseTable<ReportsTable>
 {
 
     public static final ReportsTable INSTANCE = new ReportsTable();
+    public final Column<ReportsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ReportsTable, Long> reportIndex = createColumn("ReportIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ReportsTable, String> reportLanguageKey = createColumn("ReportLanguageKey", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ReportsTable, String> rptFileName = createColumn("RptFileName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

@@ -31,6 +31,7 @@ public class ReportRoleMappingSoap implements Serializable
     public static ReportRoleMappingSoap toSoapModel(ReportRoleMapping model)
     {
         ReportRoleMappingSoap soapModel = new ReportRoleMappingSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setMappingIndex(model.getMappingIndex());
         soapModel.setReportIndex(model.getReportIndex());
         soapModel.setRoleId(model.getRoleId());
@@ -96,6 +97,18 @@ public class ReportRoleMappingSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getMappingIndex()
     {
         return _mappingIndex;
@@ -131,6 +144,7 @@ public class ReportRoleMappingSoap implements Serializable
         _roleId = roleId;
     }
 
+    private long _companyId;
     private long _mappingIndex;
     private long _reportIndex;
     private long _roleId;

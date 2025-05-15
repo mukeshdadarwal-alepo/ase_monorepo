@@ -6,6 +6,7 @@
 	<namespace>reports</namespace>
 	<entity name="Reports" table="reports" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="reportIndex" type="long" primary="true"
 			db-name="ReportIndex" />
 		<column name="reportLanguageKey" type="String"
@@ -19,12 +20,21 @@
 			db-name="LastUpdatedOn" />
 		<column name="lastUpdatedBy" type="String"
 			db-name="LastUpdatedBy" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ReportRoleMapping" table="reportrolemapping"
 		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="mappingIndex" type="long" primary="true"
 			db-name="mappingIndex" />
 		<column name="reportIndex" type="long" db-name="reportIndex" />
 		<column name="roleId" type="long" db-name="roleId" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>

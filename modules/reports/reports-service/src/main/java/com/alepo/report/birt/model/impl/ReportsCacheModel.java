@@ -64,8 +64,10 @@ public class ReportsCacheModel implements CacheModel<Reports>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{reportIndex=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", reportIndex=");
         sb.append(reportIndex);
         sb.append(", reportLanguageKey=");
         sb.append(reportLanguageKey);
@@ -90,6 +92,7 @@ public class ReportsCacheModel implements CacheModel<Reports>, Externalizable
     public Reports toEntityModel()
     {
         ReportsImpl reportsImpl = new ReportsImpl();
+        reportsImpl.setCompanyId(companyId);
         reportsImpl.setReportIndex(reportIndex);
         if (reportLanguageKey == null)
         {
@@ -148,6 +151,7 @@ public class ReportsCacheModel implements CacheModel<Reports>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         reportIndex = objectInput.readLong();
         reportLanguageKey = objectInput.readUTF();
         rptFileName = objectInput.readUTF();
@@ -162,6 +166,7 @@ public class ReportsCacheModel implements CacheModel<Reports>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(reportIndex);
         if (reportLanguageKey == null)
         {
@@ -207,6 +212,7 @@ public class ReportsCacheModel implements CacheModel<Reports>, Externalizable
         }
     }
 
+    public long companyId;
     public long reportIndex;
     public String reportLanguageKey;
     public String rptFileName;

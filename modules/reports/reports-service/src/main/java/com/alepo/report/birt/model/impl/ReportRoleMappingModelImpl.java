@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -66,15 +67,17 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
      * instead.
      */
     public static final String TABLE_NAME = "reportrolemapping";
-    public static final Object[][] TABLE_COLUMNS = {{"mappingIndex", Types.BIGINT}, {"reportIndex", Types.BIGINT}, {"roleId", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"mappingIndex", Types.BIGINT}, {"reportIndex", Types.BIGINT},
+            {"roleId", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("mappingIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("reportIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("roleId", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table reportrolemapping (mappingIndex LONG not null primary key,reportIndex LONG,roleId LONG)";
+    public static final String TABLE_SQL_CREATE = "create table reportrolemapping (companyId LONG,mappingIndex LONG not null primary key,reportIndex LONG,roleId LONG)";
     public static final String TABLE_SQL_DROP = "drop table reportrolemapping";
     public static final String ORDER_BY_JPQL = " ORDER BY reportRoleMapping.mappingIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY reportrolemapping.mappingIndex ASC";
@@ -85,7 +88,12 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long MAPPINGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long MAPPINGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -225,6 +233,8 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
     {
         Map<String, Function<ReportRoleMapping, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ReportRoleMapping, Object>>();
         Map<String, BiConsumer<ReportRoleMapping, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ReportRoleMapping, ?>>();
+        attributeGetterFunctions.put("companyId", ReportRoleMapping::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ReportRoleMapping, Long>) ReportRoleMapping::setCompanyId);
         attributeGetterFunctions.put("mappingIndex", ReportRoleMapping::getMappingIndex);
         attributeSetterBiConsumers.put("mappingIndex", (BiConsumer<ReportRoleMapping, Long>) ReportRoleMapping::setMappingIndex);
         attributeGetterFunctions.put("reportIndex", ReportRoleMapping::getReportIndex);
@@ -233,6 +243,35 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
         attributeSetterBiConsumers.put("roleId", (BiConsumer<ReportRoleMapping, Long>) ReportRoleMapping::setRoleId);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -314,7 +353,7 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ReportRoleMapping.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ReportRoleMapping.class.getName(), getPrimaryKey());
     }
 
 
@@ -342,6 +381,7 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
     public Object clone()
     {
         ReportRoleMappingImpl reportRoleMappingImpl = new ReportRoleMappingImpl();
+        reportRoleMappingImpl.setCompanyId(getCompanyId());
         reportRoleMappingImpl.setMappingIndex(getMappingIndex());
         reportRoleMappingImpl.setReportIndex(getReportIndex());
         reportRoleMappingImpl.setRoleId(getRoleId());
@@ -434,6 +474,7 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
     public CacheModel<ReportRoleMapping> toCacheModel()
     {
         ReportRoleMappingCacheModel reportRoleMappingCacheModel = new ReportRoleMappingCacheModel();
+        reportRoleMappingCacheModel.companyId = getCompanyId();
         reportRoleMappingCacheModel.mappingIndex = getMappingIndex();
         reportRoleMappingCacheModel.reportIndex = getReportIndex();
         reportRoleMappingCacheModel.roleId = getRoleId();
@@ -493,6 +534,7 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
         private static final Function<InvocationHandler, ReportRoleMapping> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _mappingIndex;
     private long _reportIndex;
     private long _roleId;
@@ -526,6 +568,7 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("mappingIndex", _mappingIndex);
         _columnOriginalValues.put("reportIndex", _reportIndex);
         _columnOriginalValues.put("roleId", _roleId);
@@ -543,9 +586,10 @@ public class ReportRoleMappingModelImpl extends BaseModelImpl<ReportRoleMapping>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("mappingIndex", 1L);
-        columnBitmasks.put("reportIndex", 2L);
-        columnBitmasks.put("roleId", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("mappingIndex", 2L);
+        columnBitmasks.put("reportIndex", 4L);
+        columnBitmasks.put("roleId", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;
