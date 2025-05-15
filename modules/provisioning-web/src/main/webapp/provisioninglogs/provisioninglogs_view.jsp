@@ -1,3 +1,4 @@
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@ page import="java.util.stream.Collectors" %>
@@ -58,7 +59,7 @@
 	    limit = "table.ProvisioningLogs.dateOfProvisioning:"+configuredLimit ;
 	}
 
-	User u = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+	User u = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
 %>
 <script type="text/javascript">
 	$(document).ready(function() {
