@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserGroupRole;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -299,7 +300,7 @@ public class ProcessSmsAction extends GenericPortlet
         {
             if (type.equals("user"))
             {
-                BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false, session);
+                BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false, session, CompanyThreadLocal.getCompanyId());
                 dataSize = helper.getUserBulkSMSCount();
             }
             else if (type.equals("mobile"))
@@ -323,7 +324,7 @@ public class ProcessSmsAction extends GenericPortlet
         {
             return new ActionResponseClass(2, "" + dataSize);
         }
-        new Thread(new BulkSMSProcessorHelper(req, propertyFile, false, session)).start();
+        new Thread(new BulkSMSProcessorHelper(req, propertyFile, false, session, CompanyThreadLocal.getCompanyId())).start();
         return new ActionResponseClass(0, "Send SMS Request is queued for processing");
     }
 }

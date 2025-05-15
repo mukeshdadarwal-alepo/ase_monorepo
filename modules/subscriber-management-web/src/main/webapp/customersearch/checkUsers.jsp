@@ -7,7 +7,7 @@
 <%
     JSONObject json = JSONFactoryUtil.createJSONObject();
     String filter_clause = request.getParameter("filter-clause");
-    String usersQuery = "SELECT USERS.USERINDEX, USERS.USERID FROM USERS, USERDETAILS WHERE USERS.USERINDEX=USERDETAILS.USERINDEX AND 1=1 " + filter_clause;
+    String usersQuery = "SELECT USERS.USERINDEX, USERS.USERID FROM USERS, USERDETAILS WHERE USERS.companyId=USERDETAILS.companyId AND companyId=${CompanyId} and USERS.USERINDEX=USERDETAILS.USERINDEX AND 1=1 " + filter_clause;
     boolean directRedirect = false;
     try
     {

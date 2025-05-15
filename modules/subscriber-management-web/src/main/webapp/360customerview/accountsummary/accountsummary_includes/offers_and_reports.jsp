@@ -88,7 +88,7 @@ font-weight: normal;
 				</alepo-core:div>
 				<alepo-core:div class="row nowrap" id="provisioningStatus_body" dependson="PreferredCurrency">
 					<%
-					String query = "select errorCode, operationName from provisioninglogs where userIndex= "+recId+" order by dateOfProvisioning desc " ;
+					String query = "select errorCode, operationName from provisioninglogs where companyId=${CompanyId} and userIndex= "+recId+" order by dateOfProvisioning desc " ;
 					List list = CustomQueryLocalServiceUtil.queryResultSet(query, 5);
 					if(list.size()>0){
 						for(Object obj: list){
