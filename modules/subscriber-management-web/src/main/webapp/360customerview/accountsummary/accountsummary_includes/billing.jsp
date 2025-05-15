@@ -69,9 +69,8 @@
     String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
     String subscriberAccountStatus = "";
     String accountIndex = "0";
-    SubscriberAccount subscriberAccount = null;
+    SubscriberAccount subscriberAccount = SubscriberAccountLocalServiceUtil.getSubscriberAccountBySubscriberIndex(subscriberObj.getSubscriberIndex());
     if (subscriberObj.getPaymentType() == 1) {
-        subscriberAccount = SubscriberAccountLocalServiceUtil.getSubscriberAccountBySubscriberIndex(subscriberObj.getSubscriberIndex());
         accountIndex = String.valueOf(subscriberAccount.getAccountIndex());
         subscriberAccountStatus = String.valueOf(subscriberAccount.getStatus());
         for (String status : statusList) {
