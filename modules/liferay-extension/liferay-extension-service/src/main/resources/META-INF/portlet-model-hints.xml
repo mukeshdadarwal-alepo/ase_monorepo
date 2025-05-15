@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.extension.model.Announcement">
+		<field name="companyId" type="long" />
 		<field name="announcementId" type="long" />
 		<field name="createDate" type="Date" />
 		<field name="modifyDate" type="Date" />
@@ -15,6 +16,7 @@
 		<field name="isDeleted" type="boolean" />
 	</model>
 	<model name="com.alepo.se.extension.model.LoginTracker">
+		<field name="companyId" type="long" />
 		<field name="loginTrackerIndex" type="long" />
 		<field name="eventDate" type="Date" />
 		<field name="userId" type="String" />
@@ -23,6 +25,7 @@
 		<field name="comments" type="String" />
 	</model>
 	<model name="com.alepo.se.extension.model.PortletFieldsPermission">
+		<field name="companyId" type="long" />
 		<field name="id" type="long" />
 		<field name="portletFieldId" type="long" />
 		<field name="roleName" type="String" />
@@ -30,6 +33,7 @@
 		<field name="portletName" type="String" />
 	</model>
 	<model name="com.alepo.se.extension.model.PortletFieldsTable">
+		<field name="companyId" type="long" />
 		<field name="id" type="long" />
 		<field name="portletName" type="String" />
 		<field name="controllName" type="String" />
@@ -37,8 +41,11 @@
 		<field name="controllKey" type="String" />
 		<field name="mandatory" type="boolean" />
 		<field name="systemMandatory" type="boolean" />
+		<field name="hidden" type="boolean" />
+		<field name="deployedOn" type="String" />
 	</model>
 	<model name="com.alepo.se.extension.model.RoleMapping">
+		<field name="companyId" type="long" />
 		<field name="mappingIndex" type="long" />
 		<field name="parentRole" type="String" />
 		<field name="childRole" type="String" />
@@ -50,6 +57,7 @@
 		<field name="staticIps" type="String" />
 	</model>
 	<model name="com.alepo.se.extension.model.SystemUserExtended">
+		<field name="companyId" type="long" />
 		<field name="userId" type="long" />
 		<field name="otpEnabled" type="boolean" />
 		<field name="otpMethod" type="String" />
@@ -84,10 +92,12 @@
 		<field name="keycloakId" type="String" />
 	</model>
 	<model name="com.alepo.se.extension.model.UserGroupExtended">
+		<field name="companyId" type="long" />
 		<field name="userGroupId" type="long" />
 		<field name="email" type="String" />
 	</model>
 	<model name="com.alepo.se.extension.model.UserGroupOwner">
+		<field name="companyId" type="long" />
 		<field name="userGroupIdIndex" type="long" />
 		<field name="userGroupId" type="long" />
 		<field name="userId" type="long" />

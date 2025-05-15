@@ -28,6 +28,7 @@ public class PortletFieldsPermissionTable extends BaseTable<PortletFieldsPermiss
 {
 
     public static final PortletFieldsPermissionTable INSTANCE = new PortletFieldsPermissionTable();
+    public final Column<PortletFieldsPermissionTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PortletFieldsPermissionTable, Long> id = createColumn("id", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PortletFieldsPermissionTable, Long> portletFieldId = createColumn("PortletFieldId", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

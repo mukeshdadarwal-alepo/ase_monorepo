@@ -138,6 +138,203 @@ public class LoginTrackerUtil
 
 
     /**
+     * Returns all the login trackers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching login trackers
+     */
+    public static List<LoginTracker> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the login trackers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>LoginTrackerModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of login trackers
+     * @param end the upper bound of the range of login trackers (not inclusive)
+     * @return the range of matching login trackers
+     */
+    public static List<LoginTracker> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the login trackers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>LoginTrackerModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of login trackers
+     * @param end the upper bound of the range of login trackers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching login trackers
+     */
+    public static List<LoginTracker> findByCompanyId(long companyId, int start, int end, OrderByComparator<LoginTracker> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the login trackers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>LoginTrackerModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of login trackers
+     * @param end the upper bound of the range of login trackers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching login trackers
+     */
+    public static List<LoginTracker> findByCompanyId(long companyId, int start, int end, OrderByComparator<LoginTracker> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first login tracker in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching login tracker
+     * @throws NoSuchLoginTrackerException if a matching login tracker could not be found
+     */
+    public static LoginTracker findByCompanyId_First(long companyId, OrderByComparator<LoginTracker> orderByComparator)
+            throws com.alepo.se.extension.exception.NoSuchLoginTrackerException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first login tracker in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching login tracker, or <code>null</code> if a matching login
+     *         tracker could not be found
+     */
+    public static LoginTracker fetchByCompanyId_First(long companyId, OrderByComparator<LoginTracker> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last login tracker in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching login tracker
+     * @throws NoSuchLoginTrackerException if a matching login tracker could not be found
+     */
+    public static LoginTracker findByCompanyId_Last(long companyId, OrderByComparator<LoginTracker> orderByComparator)
+            throws com.alepo.se.extension.exception.NoSuchLoginTrackerException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last login tracker in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching login tracker, or <code>null</code> if a matching login
+     *         tracker could not be found
+     */
+    public static LoginTracker fetchByCompanyId_Last(long companyId, OrderByComparator<LoginTracker> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the login trackers before and after the current login tracker in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param loginTrackerIndex the primary key of the current login tracker
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next login tracker
+     * @throws NoSuchLoginTrackerException if a login tracker with the primary key could
+     *             not be found
+     */
+    public static LoginTracker[] findByCompanyId_PrevAndNext(long loginTrackerIndex, long companyId,
+            OrderByComparator<LoginTracker> orderByComparator) throws com.alepo.se.extension.exception.NoSuchLoginTrackerException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(loginTrackerIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the login trackers where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of login trackers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching login trackers
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the login tracker in the entity cache if it is enabled.
      *
      * @param loginTracker the login tracker

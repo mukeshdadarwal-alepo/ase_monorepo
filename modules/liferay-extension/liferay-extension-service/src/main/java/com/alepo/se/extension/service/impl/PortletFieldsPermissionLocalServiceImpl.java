@@ -4,6 +4,7 @@ import com.alepo.se.extension.model.PortletFieldsPermission;
 import com.alepo.se.extension.service.base.PortletFieldsPermissionLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -51,6 +52,6 @@ public class PortletFieldsPermissionLocalServiceImpl extends PortletFieldsPermis
      */
     public List<PortletFieldsPermission> getByPortletNameAndRoleName(String portletName, String roleName) throws SystemException
     {
-        return portletFieldsPermissionPersistence.findByPortletNameAndRoleName(portletName, roleName);
+        return portletFieldsPermissionPersistence.findByPortletNameAndRoleName(portletName, roleName, CompanyThreadLocal.getCompanyId());
     }
 }

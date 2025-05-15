@@ -34,14 +34,14 @@ import org.osgi.service.component.annotations.Reference;
 
 
 @Component(
-        immediate = true, property = {"servlet-context-name=", "servlet-filter-name=SSO Login Filter", "url-pattern=/c/portal/login",
-                "url-pattern=/web/guest/home"},
+        immediate = true,
+        property = {"servlet-context-name=", "servlet-filter-name=SSO Login Filter", "url-pattern=/c/portal/login", "url-pattern=/web/guest/home"},
         service = Filter.class)
 /**
- * The SSOLoginFilter class is responsible for intercepting HTTP requests and
- * performing authentication and authorization checks using either Keycloak or Okta,
- * identity and access management solution. It implements the Filter interface to provide
- * integration with Java web applications.
+ * The SSOLoginFilter class is responsible for intercepting HTTP requests and performing
+ * authentication and authorization checks using either Keycloak or Okta, identity and
+ * access management solution. It implements the Filter interface to provide integration
+ * with Java web applications.
  *
  * The filter ensures that only authenticated users can access protected resources, and it
  * can also enforce role-based access control. It is typically configured to intercept URL
@@ -54,13 +54,14 @@ import org.osgi.service.component.annotations.Reference;
  */
 public class SSOLoginFilter implements Filter
 {
+
     // Configuration properties
     private static final String PROP_SSO_ENABLED = "alepo.sso.enabled";
     private static final String PROP_SSO_PROVIDER = "alepo.sso.provider";
     private static final String PROP_SSO_PROVIDER_NAME = "alepo.sso.providerName";
-
     private boolean isSSOEnabled = false;
     private String providerName = "";
+
 
     /**
      * Activates or reconfigures the filter with a new set of properties. This method is
@@ -77,11 +78,11 @@ public class SSOLoginFilter implements Filter
     {
         _log.info("SSOLoginFilter activated");
         openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
-
         // Read from unified SSO configuration
         isSSOEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
         providerName = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER_NAME), StringPool.BLANK);
     }
+
 
     /**
      * Initializes the filter with the given filter configuration. This method is called
@@ -132,7 +133,6 @@ public class SSOLoginFilter implements Filter
         {
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
-
             // Only intercept if SSO is enabled and providers are configured
             if (isSSOEnabled && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
@@ -150,7 +150,8 @@ public class SSOLoginFilter implements Filter
                 HttpSession session = request.getSession(false);
                 session.setAttribute("redirect_uri", "redirect_urixyz");
                 // Check if already authenticated in Liferay
-                if (request.getRemoteUser() != null) {
+                if (request.getRemoteUser() != null)
+                {
                     _log.debug("User already authenticated, continuing filter chain");
                     filterChain.doFilter(request, response);
                     return;
@@ -194,6 +195,5 @@ public class SSOLoginFilter implements Filter
     @Reference
     private OpenIdConnectServiceHandler openIdConnectServiceHandler;
     private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
-
     private static final Log _log = LogFactoryUtil.getLog(SSOLoginFilter.class);
 }

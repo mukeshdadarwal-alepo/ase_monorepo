@@ -64,8 +64,10 @@ public class SystemUserExtendedCacheModel implements CacheModel<SystemUserExtend
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(65);
-        sb.append("{userId=");
+        StringBundler sb = new StringBundler(67);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", userId=");
         sb.append(userId);
         sb.append(", otpEnabled=");
         sb.append(otpEnabled);
@@ -138,6 +140,7 @@ public class SystemUserExtendedCacheModel implements CacheModel<SystemUserExtend
     public SystemUserExtended toEntityModel()
     {
         SystemUserExtendedImpl systemUserExtendedImpl = new SystemUserExtendedImpl();
+        systemUserExtendedImpl.setCompanyId(companyId);
         systemUserExtendedImpl.setUserId(userId);
         systemUserExtendedImpl.setOtpEnabled(otpEnabled);
         if (otpMethod == null)
@@ -311,6 +314,7 @@ public class SystemUserExtendedCacheModel implements CacheModel<SystemUserExtend
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         userId = objectInput.readLong();
         otpEnabled = objectInput.readBoolean();
         otpMethod = objectInput.readUTF();
@@ -349,6 +353,7 @@ public class SystemUserExtendedCacheModel implements CacheModel<SystemUserExtend
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(userId);
         objectOutput.writeBoolean(otpEnabled);
         if (otpMethod == null)
@@ -509,6 +514,7 @@ public class SystemUserExtendedCacheModel implements CacheModel<SystemUserExtend
         }
     }
 
+    public long companyId;
     public long userId;
     public boolean otpEnabled;
     public String otpMethod;

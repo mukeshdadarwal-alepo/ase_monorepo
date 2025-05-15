@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.lang.reflect.Method;
@@ -128,6 +129,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
     {
         try
         {
+            Long companyId = CompanyThreadLocal.getCompanyId();
             logger.debug("Entity to get fields =" + entity + ", record id =" + recordId);
             Locale locale = CommonUtils.getUserLocale();
             String showMore = LanguageUtil.get(locale, "SHOW_MORE");
@@ -149,7 +151,8 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
             {
             }
             String query = String.format(
-                    "SELECT fieldName from customFieldsEntity where entityName ='%s' and enabled='1' order by orderNumber,fieldName", entityName);
+                    "SELECT fieldName from customFieldsEntity where companyId=${CompanyId} and entityName ='%s' and enabled='1' order by orderNumber,fieldName",
+                    entityName);
             List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
             if (items.size() > 0)
             {
@@ -164,7 +167,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
                 for (Object fieldObj : items)
                 {
                     CustomFieldsEntity entity = CustomFieldsEntityLocalServiceUtil
-                            .getCustomFieldsEntity(new CustomFieldsEntityPK(entityName, String.valueOf(fieldObj)));
+                            .getCustomFieldsEntity(new CustomFieldsEntityPK(companyId, entityName, String.valueOf(fieldObj)));
                     out.println(getCustomElement(entity, String.valueOf(UIHelper.invokeMethod(record, entity.getFieldName())),
                             pageContext.getRequest(), roleBasedAccess));
                     double value = items.size() - 10;
@@ -327,7 +330,8 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
                 readOnly = "readonly='readonly'";
             }
             returnElement += "<input type='text' maxchars='" + fieldLenth + "' " + readOnly + " size='30' name='" + entity.getFieldName()
-                    + "' class='" + " " + fieldClasses + "' " + " value=\"" + recordValue.replace("`", "&#96;").replace("\"", "&quot;") + "\"" + expressionString + "/>";
+                    + "' class='" + " " + fieldClasses + "' " + " value=\"" + recordValue.replace("`", "&#96;").replace("\"", "&quot;") + "\""
+                    + expressionString + "/>";
         }
         else if (entity.getFieldtype().equalsIgnoreCase("textarea"))
         {

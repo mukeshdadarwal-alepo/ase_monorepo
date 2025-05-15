@@ -1,5 +1,10 @@
 package com.alepo.se.extension.listener;
 
+import com.alepo.se.extension.model.RoleMapping;
+import com.alepo.se.extension.service.RoleMappingLocalServiceUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.ModelListenerException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -22,14 +27,14 @@ import org.osgi.service.component.annotations.Component;
  * integrity, and perform additional processing associated with role management.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @Component(immediate = true, service = ModelListener.class)
 public class RoleModelListener extends BaseModelListener<Role>
 {
 
-    private static Log logger_ = LogFactoryUtil.getLog(RoleModelListener.class);
+    private static Log _logger = LogFactoryUtil.getLog(RoleModelListener.class);
 
 
     /**
@@ -39,32 +44,63 @@ public class RoleModelListener extends BaseModelListener<Role>
      * certain role attributes. If any validation fails or an error occurs, a
      * ModelListenerException is thrown to prevent the creation of the role.
      *
-     * @param userRole The user role object that is about to be created.
+     * @param role The user role object that is about to be created.
      * @throws ModelListenerException if there is an issue during the pre-creation
      *             validation process.
      *
      * @AIGeneratedComment.
      */
     @Override
-    public void onBeforeCreate(Role userRole) throws ModelListenerException
+    public void onBeforeCreate(Role role) throws ModelListenerException
     {
         try
         {
             List<String> rolesList = Arrays.asList(PropsUtil.getArray("system.roles"));
-            if (userRole.getName().equalsIgnoreCase("POS Admin") || userRole.getName().equalsIgnoreCase("POS Agent")
-                    || userRole.getName().equalsIgnoreCase("Distributor Admin") || userRole.getName().equalsIgnoreCase("Distributor Agent"))
+            if (role.getName().equalsIgnoreCase("POS Admin") || role.getName().equalsIgnoreCase("POS Agent")
+                    || role.getName().equalsIgnoreCase("Distributor Admin") || role.getName().equalsIgnoreCase("Distributor Agent"))
             {
-                userRole.setSubtype("Affiliate Admin");
+                role.setSubtype("Affiliate Admin");
             }
-            else if (rolesList.contains(userRole.getName()))
+            else if (rolesList.contains(role.getName()))
             {
-                userRole.setSubtype("System Admin");
+                role.setSubtype("System Admin");
             }
-            logger_.debug("Setting subtype for RoleName :" + userRole.getName() + " Subtype :" + userRole.getSubtype());
+            if (role.getName().equalsIgnoreCase("Billing Manager") || role.getName().equalsIgnoreCase("Ticket Owner")
+                    || role.getName().equalsIgnoreCase("Customer Service"))
+            {
+                addOrUpdateRoleMapping(role.getName(), "ISP Admin", role.getCompanyId());
+            }
+            _logger.debug("Setting subtype for RoleName :" + role.getName() + " Subtype :" + role.getSubtype());
         }
         catch (Exception e)
         {
-            logger_.error("Error while Setting Subtype for POS Admin User", e);
+            _logger.error("Error while Setting Subtype for Role : " + role.getName() + " RoleId: " + role.getRoleId(), e);
+        }
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void addOrUpdateRoleMapping(String childRole, String parentRole, long companyId)
+    {
+        DynamicQuery dynamicQuery = RoleMappingLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("childRole").eq(childRole))
+                .add(PropertyFactoryUtil.forName("companyId").eq(companyId));
+        List<RoleMapping> roleMapping = (List) RoleMappingLocalServiceUtil.dynamicQuery(dynamicQuery);
+        RoleMapping role = null;
+        if (roleMapping != null && roleMapping.size() > 0)
+        {
+            role = roleMapping.get(0);
+            _logger.debug("Parent Role Mapping To Update:" + role.getParentRole());
+            role.setParentRole(parentRole);
+            RoleMappingLocalServiceUtil.updateRoleMapping(role);
+        }
+        else
+        {
+            RoleMapping roleMappping = RoleMappingLocalServiceUtil.createRoleMapping(CounterLocalServiceUtil.increment(RoleMapping.class.getName()));
+            roleMappping.setChildRole(childRole);
+            roleMappping.setParentRole(parentRole);
+            roleMappping.setCompanyId(companyId);
+            RoleMappingLocalServiceUtil.addRoleMapping(roleMappping);
+            _logger.debug("Role mapping created for childRole :" + childRole + " ParentRole: " + parentRole);
         }
     }
 }

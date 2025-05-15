@@ -25,6 +25,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -68,15 +69,17 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
      * owner model instance should use the <code>UserGroupOwner</code> interface instead.
      */
     public static final String TABLE_NAME = "UserGroupOwner";
-    public static final Object[][] TABLE_COLUMNS = {{"UserGroupOwnerIndex", Types.BIGINT}, {"UserGroupId", Types.BIGINT}, {"UserId", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"UserGroupOwnerIndex", Types.BIGINT}, {"UserGroupId", Types.BIGINT},
+            {"UserId", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserGroupOwnerIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserGroupId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserId", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table UserGroupOwner (UserGroupOwnerIndex LONG not null primary key,UserGroupId LONG,UserId LONG)";
+    public static final String TABLE_SQL_CREATE = "create table UserGroupOwner (companyId LONG,UserGroupOwnerIndex LONG not null primary key,UserGroupId LONG,UserId LONG)";
     public static final String TABLE_SQL_DROP = "drop table UserGroupOwner";
     public static final String ORDER_BY_JPQL = " ORDER BY userGroupOwner.userGroupIdIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY UserGroupOwner.UserGroupOwnerIndex ASC";
@@ -87,7 +90,12 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERGROUPIDINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long USERGROUPIDINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -227,6 +235,8 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
     {
         Map<String, Function<UserGroupOwner, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<UserGroupOwner, Object>>();
         Map<String, BiConsumer<UserGroupOwner, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<UserGroupOwner, ?>>();
+        attributeGetterFunctions.put("companyId", UserGroupOwner::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<UserGroupOwner, Long>) UserGroupOwner::setCompanyId);
         attributeGetterFunctions.put("userGroupIdIndex", UserGroupOwner::getUserGroupIdIndex);
         attributeSetterBiConsumers.put("userGroupIdIndex", (BiConsumer<UserGroupOwner, Long>) UserGroupOwner::setUserGroupIdIndex);
         attributeGetterFunctions.put("userGroupId", UserGroupOwner::getUserGroupId);
@@ -235,6 +245,35 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
         attributeSetterBiConsumers.put("userId", (BiConsumer<UserGroupOwner, Long>) UserGroupOwner::setUserId);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -337,7 +376,7 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, UserGroupOwner.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), UserGroupOwner.class.getName(), getPrimaryKey());
     }
 
 
@@ -365,6 +404,7 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
     public Object clone()
     {
         UserGroupOwnerImpl userGroupOwnerImpl = new UserGroupOwnerImpl();
+        userGroupOwnerImpl.setCompanyId(getCompanyId());
         userGroupOwnerImpl.setUserGroupIdIndex(getUserGroupIdIndex());
         userGroupOwnerImpl.setUserGroupId(getUserGroupId());
         userGroupOwnerImpl.setUserId(getUserId());
@@ -457,6 +497,7 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
     public CacheModel<UserGroupOwner> toCacheModel()
     {
         UserGroupOwnerCacheModel userGroupOwnerCacheModel = new UserGroupOwnerCacheModel();
+        userGroupOwnerCacheModel.companyId = getCompanyId();
         userGroupOwnerCacheModel.userGroupIdIndex = getUserGroupIdIndex();
         userGroupOwnerCacheModel.userGroupId = getUserGroupId();
         userGroupOwnerCacheModel.userId = getUserId();
@@ -516,6 +557,7 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
         private static final Function<InvocationHandler, UserGroupOwner> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _userGroupIdIndex;
     private long _userGroupId;
     private long _userId;
@@ -550,6 +592,7 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("UserGroupOwnerIndex", _userGroupIdIndex);
         _columnOriginalValues.put("UserGroupId", _userGroupId);
         _columnOriginalValues.put("UserId", _userId);
@@ -576,9 +619,10 @@ public class UserGroupOwnerModelImpl extends BaseModelImpl<UserGroupOwner> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("UserGroupOwnerIndex", 1L);
-        columnBitmasks.put("UserGroupId", 2L);
-        columnBitmasks.put("UserId", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("UserGroupOwnerIndex", 2L);
+        columnBitmasks.put("UserGroupId", 4L);
+        columnBitmasks.put("UserId", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -13,6 +13,7 @@ package com.alepo.se.extension.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface AnnouncementModel extends BaseModel<Announcement>
+public interface AnnouncementModel extends BaseModel<Announcement>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface AnnouncementModel extends BaseModel<Announcement>
      * @param primaryKey the primary key of this announcement
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this announcement.
+     *
+     * @return the company ID of this announcement
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this announcement.
+     *
+     * @param companyId the company ID of this announcement
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

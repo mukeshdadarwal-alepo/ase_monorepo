@@ -28,6 +28,7 @@ public class UserGroupOwnerTable extends BaseTable<UserGroupOwnerTable>
 {
 
     public static final UserGroupOwnerTable INSTANCE = new UserGroupOwnerTable();
+    public final Column<UserGroupOwnerTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<UserGroupOwnerTable, Long> userGroupIdIndex = createColumn("UserGroupOwnerIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<UserGroupOwnerTable, Long> userGroupId = createColumn("UserGroupId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

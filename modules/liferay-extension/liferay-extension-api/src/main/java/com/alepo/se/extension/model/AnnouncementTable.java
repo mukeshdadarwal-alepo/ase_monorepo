@@ -30,6 +30,7 @@ public class AnnouncementTable extends BaseTable<AnnouncementTable>
 {
 
     public static final AnnouncementTable INSTANCE = new AnnouncementTable();
+    public final Column<AnnouncementTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AnnouncementTable, Long> announcementId = createColumn("AnnouncementId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<AnnouncementTable, Date> createDate = createColumn("CreateDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<AnnouncementTable, Date> modifyDate = createColumn("ModifyDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

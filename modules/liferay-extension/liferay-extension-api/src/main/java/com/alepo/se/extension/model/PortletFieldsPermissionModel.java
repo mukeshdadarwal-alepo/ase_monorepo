@@ -13,6 +13,7 @@ package com.alepo.se.extension.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface PortletFieldsPermissionModel extends BaseModel<PortletFieldsPermission>
+public interface PortletFieldsPermissionModel extends BaseModel<PortletFieldsPermission>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface PortletFieldsPermissionModel extends BaseModel<PortletFieldsPer
      * @param primaryKey the primary key of this portlet fields permission
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this portlet fields permission.
+     *
+     * @return the company ID of this portlet fields permission
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this portlet fields permission.
+     *
+     * @param companyId the company ID of this portlet fields permission
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

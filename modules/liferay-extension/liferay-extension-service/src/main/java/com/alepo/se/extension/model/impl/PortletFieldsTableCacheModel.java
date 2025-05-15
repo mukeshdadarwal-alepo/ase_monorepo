@@ -62,8 +62,10 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{id=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", id=");
         sb.append(id);
         sb.append(", portletName=");
         sb.append(portletName);
@@ -77,6 +79,10 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
         sb.append(mandatory);
         sb.append(", systemMandatory=");
         sb.append(systemMandatory);
+        sb.append(", hidden=");
+        sb.append(hidden);
+        sb.append(", deployedOn=");
+        sb.append(deployedOn);
         sb.append("}");
         return sb.toString();
     }
@@ -86,6 +92,7 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
     public PortletFieldsTable toEntityModel()
     {
         PortletFieldsTableImpl portletFieldsTableImpl = new PortletFieldsTableImpl();
+        portletFieldsTableImpl.setCompanyId(companyId);
         portletFieldsTableImpl.setId(id);
         if (portletName == null)
         {
@@ -121,6 +128,15 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
         }
         portletFieldsTableImpl.setMandatory(mandatory);
         portletFieldsTableImpl.setSystemMandatory(systemMandatory);
+        portletFieldsTableImpl.setHidden(hidden);
+        if (deployedOn == null)
+        {
+            portletFieldsTableImpl.setDeployedOn("");
+        }
+        else
+        {
+            portletFieldsTableImpl.setDeployedOn(deployedOn);
+        }
         portletFieldsTableImpl.resetOriginalValues();
         return portletFieldsTableImpl;
     }
@@ -129,6 +145,7 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         id = objectInput.readLong();
         portletName = objectInput.readUTF();
         controllName = objectInput.readUTF();
@@ -136,12 +153,15 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
         controllKey = objectInput.readUTF();
         mandatory = objectInput.readBoolean();
         systemMandatory = objectInput.readBoolean();
+        hidden = objectInput.readBoolean();
+        deployedOn = objectInput.readUTF();
     }
 
 
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(id);
         if (portletName == null)
         {
@@ -177,8 +197,18 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
         }
         objectOutput.writeBoolean(mandatory);
         objectOutput.writeBoolean(systemMandatory);
+        objectOutput.writeBoolean(hidden);
+        if (deployedOn == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(deployedOn);
+        }
     }
 
+    public long companyId;
     public long id;
     public String portletName;
     public String controllName;
@@ -186,4 +216,6 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
     public String controllKey;
     public boolean mandatory;
     public boolean systemMandatory;
+    public boolean hidden;
+    public String deployedOn;
 }

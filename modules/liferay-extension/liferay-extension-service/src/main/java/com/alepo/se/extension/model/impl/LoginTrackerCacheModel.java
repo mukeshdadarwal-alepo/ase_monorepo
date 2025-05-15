@@ -64,8 +64,10 @@ public class LoginTrackerCacheModel implements CacheModel<LoginTracker>, Externa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{loginTrackerIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", loginTrackerIndex=");
         sb.append(loginTrackerIndex);
         sb.append(", eventDate=");
         sb.append(eventDate);
@@ -86,6 +88,7 @@ public class LoginTrackerCacheModel implements CacheModel<LoginTracker>, Externa
     public LoginTracker toEntityModel()
     {
         LoginTrackerImpl loginTrackerImpl = new LoginTrackerImpl();
+        loginTrackerImpl.setCompanyId(companyId);
         loginTrackerImpl.setLoginTrackerIndex(loginTrackerIndex);
         if (eventDate == Long.MIN_VALUE)
         {
@@ -128,6 +131,7 @@ public class LoginTrackerCacheModel implements CacheModel<LoginTracker>, Externa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         loginTrackerIndex = objectInput.readLong();
         eventDate = objectInput.readLong();
         userId = objectInput.readUTF();
@@ -140,6 +144,7 @@ public class LoginTrackerCacheModel implements CacheModel<LoginTracker>, Externa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(loginTrackerIndex);
         objectOutput.writeLong(eventDate);
         if (userId == null)
@@ -169,6 +174,7 @@ public class LoginTrackerCacheModel implements CacheModel<LoginTracker>, Externa
         }
     }
 
+    public long companyId;
     public long loginTrackerIndex;
     public long eventDate;
     public String userId;

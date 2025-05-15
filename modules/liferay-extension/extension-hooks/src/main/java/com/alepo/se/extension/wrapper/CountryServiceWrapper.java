@@ -4,11 +4,11 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Country;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CountryLocalService;
 import com.liferay.portal.kernel.service.CountryLocalServiceUtil;
 import com.liferay.portal.kernel.service.CountryLocalServiceWrapper;
 import com.liferay.portal.kernel.service.ServiceWrapper;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.HashMap;
 import java.util.List;
@@ -108,7 +108,7 @@ public class CountryServiceWrapper extends CountryLocalServiceWrapper
     {
         // Reload country by name if the country is not present in the map or passed
         // companyId is different that default country id
-        if (countryMap.get(name) == null || companyId != PortalUtil.getDefaultCompanyId())
+        if (countryMap.get(name) == null || companyId != CompanyThreadLocal.getCompanyId())
         {
             List<Country> countryList = CountryLocalServiceUtil.getCompanyCountries(companyId);
             countryMap = countryList.stream().collect(Collectors.toMap(Country::getNameCurrentValue, value -> value));

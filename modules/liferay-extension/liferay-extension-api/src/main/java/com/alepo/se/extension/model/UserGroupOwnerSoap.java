@@ -31,6 +31,7 @@ public class UserGroupOwnerSoap implements Serializable
     public static UserGroupOwnerSoap toSoapModel(UserGroupOwner model)
     {
         UserGroupOwnerSoap soapModel = new UserGroupOwnerSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setUserGroupIdIndex(model.getUserGroupIdIndex());
         soapModel.setUserGroupId(model.getUserGroupId());
         soapModel.setUserId(model.getUserId());
@@ -96,6 +97,18 @@ public class UserGroupOwnerSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getUserGroupIdIndex()
     {
         return _userGroupIdIndex;
@@ -131,6 +144,7 @@ public class UserGroupOwnerSoap implements Serializable
         _userId = userId;
     }
 
+    private long _companyId;
     private long _userGroupIdIndex;
     private long _userGroupId;
     private long _userId;
