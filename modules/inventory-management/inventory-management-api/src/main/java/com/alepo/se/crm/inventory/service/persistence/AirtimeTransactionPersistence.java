@@ -42,56 +42,234 @@ public interface AirtimeTransactionPersistence extends BasePersistence<AirtimeTr
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the airtime transaction where afiliateIndex = &#63; or throws a
-     * <code>NoSuchAirtimeTransactionException</code> if it could not be found.
+     * Returns the airtime transaction where afiliateIndex = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchAirtimeTransactionException</code> if it could not be
+     * found.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @return the matching airtime transaction
      * @throws NoSuchAirtimeTransactionException if a matching airtime transaction could
      *             not be found
      */
-    public AirtimeTransaction findByafiliateIndex(long afiliateIndex) throws NoSuchAirtimeTransactionException;
+    public AirtimeTransaction findByafiliateIndex(long afiliateIndex, long companyId) throws NoSuchAirtimeTransactionException;
 
 
     /**
-     * Returns the airtime transaction where afiliateIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the airtime transaction where afiliateIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @return the matching airtime transaction, or <code>null</code> if a matching
      *         airtime transaction could not be found
      */
-    public AirtimeTransaction fetchByafiliateIndex(long afiliateIndex);
+    public AirtimeTransaction fetchByafiliateIndex(long afiliateIndex, long companyId);
 
 
     /**
-     * Returns the airtime transaction where afiliateIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the airtime transaction where afiliateIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching airtime transaction, or <code>null</code> if a matching
      *         airtime transaction could not be found
      */
-    public AirtimeTransaction fetchByafiliateIndex(long afiliateIndex, boolean useFinderCache);
+    public AirtimeTransaction fetchByafiliateIndex(long afiliateIndex, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the airtime transaction where afiliateIndex = &#63; from the database.
+     * Removes the airtime transaction where afiliateIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @return the airtime transaction that was removed
      */
-    public AirtimeTransaction removeByafiliateIndex(long afiliateIndex) throws NoSuchAirtimeTransactionException;
+    public AirtimeTransaction removeByafiliateIndex(long afiliateIndex, long companyId) throws NoSuchAirtimeTransactionException;
 
 
     /**
-     * Returns the number of airtime transactions where afiliateIndex = &#63;.
+     * Returns the number of airtime transactions where afiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @return the number of matching airtime transactions
      */
-    public int countByafiliateIndex(long afiliateIndex);
+    public int countByafiliateIndex(long afiliateIndex, long companyId);
+
+
+    /**
+     * Returns all the airtime transactions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching airtime transactions
+     */
+    public java.util.List<AirtimeTransaction> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the airtime transactions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeTransactionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime transactions
+     * @param end the upper bound of the range of airtime transactions (not inclusive)
+     * @return the range of matching airtime transactions
+     */
+    public java.util.List<AirtimeTransaction> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the airtime transactions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeTransactionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime transactions
+     * @param end the upper bound of the range of airtime transactions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching airtime transactions
+     */
+    public java.util.List<AirtimeTransaction> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransaction> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the airtime transactions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeTransactionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime transactions
+     * @param end the upper bound of the range of airtime transactions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching airtime transactions
+     */
+    public java.util.List<AirtimeTransaction> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransaction> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first airtime transaction in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime transaction
+     * @throws NoSuchAirtimeTransactionException if a matching airtime transaction could
+     *             not be found
+     */
+    public AirtimeTransaction findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransaction> orderByComparator) throws NoSuchAirtimeTransactionException;
+
+
+    /**
+     * Returns the first airtime transaction in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime transaction, or <code>null</code> if a matching
+     *         airtime transaction could not be found
+     */
+    public AirtimeTransaction fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransaction> orderByComparator);
+
+
+    /**
+     * Returns the last airtime transaction in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime transaction
+     * @throws NoSuchAirtimeTransactionException if a matching airtime transaction could
+     *             not be found
+     */
+    public AirtimeTransaction findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransaction> orderByComparator) throws NoSuchAirtimeTransactionException;
+
+
+    /**
+     * Returns the last airtime transaction in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime transaction, or <code>null</code> if a matching
+     *         airtime transaction could not be found
+     */
+    public AirtimeTransaction fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransaction> orderByComparator);
+
+
+    /**
+     * Returns the airtime transactions before and after the current airtime transaction
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param airtimeTransactionIndex the primary key of the current airtime transaction
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next airtime transaction
+     * @throws NoSuchAirtimeTransactionException if a airtime transaction with the primary
+     *             key could not be found
+     */
+    public AirtimeTransaction[] findByCompanyId_PrevAndNext(long airtimeTransactionIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransaction> orderByComparator) throws NoSuchAirtimeTransactionException;
+
+
+    /**
+     * Removes all the airtime transactions where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of airtime transactions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching airtime transactions
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

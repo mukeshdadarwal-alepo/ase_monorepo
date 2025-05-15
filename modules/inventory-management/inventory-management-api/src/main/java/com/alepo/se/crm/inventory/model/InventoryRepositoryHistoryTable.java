@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -29,6 +30,7 @@ public class InventoryRepositoryHistoryTable extends BaseTable<InventoryReposito
 {
 
     public static final InventoryRepositoryHistoryTable INSTANCE = new InventoryRepositoryHistoryTable();
+    public final Column<InventoryRepositoryHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<InventoryRepositoryHistoryTable, Long> inventoryRepositoryHistoryIndex = createColumn("inventoryRepositoryHistoryIndex",
             Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<InventoryRepositoryHistoryTable, Long> inventoryRepositoryIndex = createColumn("inventoryRepositoryIndex", Long.class,

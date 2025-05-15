@@ -30,6 +30,7 @@ public class AirtimeTransactionTable extends BaseTable<AirtimeTransactionTable>
 {
 
     public static final AirtimeTransactionTable INSTANCE = new AirtimeTransactionTable();
+    public final Column<AirtimeTransactionTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AirtimeTransactionTable, Long> airtimeTransactionIndex = createColumn("airtimeTransactionIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<AirtimeTransactionTable, Long> historyIndex = createColumn("historyIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

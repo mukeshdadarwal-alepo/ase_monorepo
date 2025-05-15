@@ -30,6 +30,7 @@ public class InventoryRepositoryTable extends BaseTable<InventoryRepositoryTable
 {
 
     public static final InventoryRepositoryTable INSTANCE = new InventoryRepositoryTable();
+    public final Column<InventoryRepositoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<InventoryRepositoryTable, Long> inventoryRepositoryIndex = createColumn("InventoryRepositoryIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<InventoryRepositoryTable, String> inventoryItem = createColumn("InventoryItem", String.class, Types.VARCHAR,

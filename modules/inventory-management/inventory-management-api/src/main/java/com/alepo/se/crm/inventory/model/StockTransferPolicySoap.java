@@ -32,6 +32,7 @@ public class StockTransferPolicySoap implements Serializable
     public static StockTransferPolicySoap toSoapModel(StockTransferPolicy model)
     {
         StockTransferPolicySoap soapModel = new StockTransferPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPolicyIndex(model.getPolicyIndex());
         soapModel.setAffiliateIndex(model.getAffiliateIndex());
         soapModel.setDescription(model.getDescription());
@@ -99,6 +100,18 @@ public class StockTransferPolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -215,6 +228,7 @@ public class StockTransferPolicySoap implements Serializable
         _allowTransfersUpwardsInHierarchy = allowTransfersUpwardsInHierarchy;
     }
 
+    private long _companyId;
     private long _policyIndex;
     private long _affiliateIndex;
     private String _description;

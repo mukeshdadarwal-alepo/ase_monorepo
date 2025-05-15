@@ -28,6 +28,7 @@ public class StockTransferNoteDetailTable extends BaseTable<StockTransferNoteDet
 {
 
     public static final StockTransferNoteDetailTable INSTANCE = new StockTransferNoteDetailTable();
+    public final Column<StockTransferNoteDetailTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<StockTransferNoteDetailTable, Long> stockTransferNoteDetailIndex = createColumn("stockTransferNoteDetailIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<StockTransferNoteDetailTable, Long> noteIndex = createColumn("NoteIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.inventory.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.model.InventoryTypeConfig;
 import com.alepo.se.crm.pc.model.DiscountPolicies;
 import com.alepo.se.crm.pc.model.TaxTypes;
@@ -49,7 +50,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface InventoryTypeConfigLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -239,10 +240,26 @@ public interface InventoryTypeConfigLocalService extends BaseLocalService, Persi
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Retrieves the configuration settings for a specific inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type whose configuration is
+     *            being requested.
+     * @return The InventoryTypeConfig object containing the configuration for the
+     *         specified inventory type index. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public InventoryTypeConfig getConfigByInventoryTypeIndex(Long inventoryTypeIndex);
 
 
+    /**
+     * Obtains the discount policy for a given inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type whose discount policy is
+     *            to be retrieved.
+     * @return The DiscountPolicies object related to the specified inventory type index,
+     *         or null if no policy is found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public DiscountPolicies getDiscountPolicyByInventoryTypeIndex(Long inventoryTypeIndex);
 
@@ -311,10 +328,26 @@ public interface InventoryTypeConfigLocalService extends BaseLocalService, Persi
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Retrieves a list of state tax types based on the provided inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type used to filter state tax
+     *            types.
+     * @return A list of TaxTypes objects that correspond to the given inventory type
+     *         index. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TaxTypes> getStateTaxTypesByInventoryTypeIndex(Long inventoryTypeIndex);
 
 
+    /**
+     * Fetches the tax types associated with a specific inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type for which tax types are
+     *            to be retrieved.
+     * @return The TaxTypes object associated with the specified inventory type index, or
+     *         null if not found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public TaxTypes getTaxTypesByInventoryTypeIndex(Long inventoryTypeIndex);
 

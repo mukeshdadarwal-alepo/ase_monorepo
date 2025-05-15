@@ -12,6 +12,7 @@
 package com.alepo.se.crm.inventory.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface CustomQueryModel extends BaseModel<CustomQuery>
+public interface CustomQueryModel extends BaseModel<CustomQuery>, ShardedModel
 {
 
     /*
@@ -57,6 +58,24 @@ public interface CustomQueryModel extends BaseModel<CustomQuery>
      * @param primaryKey the primary key of this custom query
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this custom query.
+     *
+     * @return the company ID of this custom query
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this custom query.
+     *
+     * @param companyId the company ID of this custom query
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

@@ -11,6 +11,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.ListUtil;
 
 import java.util.Comparator;
@@ -120,7 +121,7 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     {
         try
         {
-            return inventoryTypePersistence.findByCategoryAndSubcategory(7, 3);
+            return inventoryTypePersistence.findByCategoryAndSubcategory(7, 3, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception ex)
         {
@@ -142,7 +143,7 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     {
         try
         {
-            return inventoryTypePersistence.findByCategoryAndSubcategory(7, 4);
+            return inventoryTypePersistence.findByCategoryAndSubcategory(7, 4, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception ex)
         {
@@ -163,7 +164,7 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     {
         try
         {
-            List<InventoryType> saleableInventoryTypeList = inventoryTypePersistence.findByIsSaleable(true);
+            List<InventoryType> saleableInventoryTypeList = inventoryTypePersistence.findByIsSaleable(true, CompanyThreadLocal.getCompanyId());
             List<InventoryType> sortedList = ListUtil.sort(saleableInventoryTypeList, new Comparator<InventoryType>()
             {
 
@@ -209,7 +210,7 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     {
         try
         {
-            return inventoryTypePersistence.findBySaleableTag(tagName, true);
+            return inventoryTypePersistence.findBySaleableTag(tagName, true, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception ex)
         {
@@ -265,7 +266,7 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     {
         try
         {
-            return inventoryTypePersistence.findByCategoryAndSubcategory(category, subCategory);
+            return inventoryTypePersistence.findByCategoryAndSubcategory(category, subCategory, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception ex)
         {

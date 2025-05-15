@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -45,7 +46,7 @@ public class StockTransferPolicyLocalServiceImpl extends StockTransferPolicyLoca
     {
         try
         {
-            return stockTransferPolicyPersistence.findByAffiliate(affiliateIndex);
+            return stockTransferPolicyPersistence.findByAffiliate(affiliateIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -91,7 +92,7 @@ public class StockTransferPolicyLocalServiceImpl extends StockTransferPolicyLoca
         StockTransferPolicy policy = null;
         try
         {
-            policy = stockTransferPolicyPersistence.fetchBystockTransferPolicyName(policyName);
+            policy = stockTransferPolicyPersistence.fetchBystockTransferPolicyName(policyName, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

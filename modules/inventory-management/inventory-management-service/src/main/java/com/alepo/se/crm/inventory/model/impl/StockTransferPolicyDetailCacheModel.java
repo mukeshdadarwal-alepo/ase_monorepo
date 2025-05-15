@@ -63,8 +63,10 @@ public class StockTransferPolicyDetailCacheModel implements CacheModel<StockTran
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{policyDetailIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", policyDetailIndex=");
         sb.append(policyDetailIndex);
         sb.append(", policyIndex=");
         sb.append(policyIndex);
@@ -87,6 +89,7 @@ public class StockTransferPolicyDetailCacheModel implements CacheModel<StockTran
     public StockTransferPolicyDetail toEntityModel()
     {
         StockTransferPolicyDetailImpl stockTransferPolicyDetailImpl = new StockTransferPolicyDetailImpl();
+        stockTransferPolicyDetailImpl.setCompanyId(companyId);
         stockTransferPolicyDetailImpl.setPolicyDetailIndex(policyDetailIndex);
         stockTransferPolicyDetailImpl.setPolicyIndex(policyIndex);
         stockTransferPolicyDetailImpl.setTaxTypeIndex(taxTypeIndex);
@@ -102,6 +105,7 @@ public class StockTransferPolicyDetailCacheModel implements CacheModel<StockTran
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         policyDetailIndex = objectInput.readLong();
         policyIndex = objectInput.readLong();
         taxTypeIndex = objectInput.readLong();
@@ -116,6 +120,7 @@ public class StockTransferPolicyDetailCacheModel implements CacheModel<StockTran
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(policyDetailIndex);
         objectOutput.writeLong(policyIndex);
         objectOutput.writeLong(taxTypeIndex);
@@ -125,6 +130,7 @@ public class StockTransferPolicyDetailCacheModel implements CacheModel<StockTran
         objectOutput.writeDouble(cost);
     }
 
+    public long companyId;
     public long policyDetailIndex;
     public long policyIndex;
     public long taxTypeIndex;

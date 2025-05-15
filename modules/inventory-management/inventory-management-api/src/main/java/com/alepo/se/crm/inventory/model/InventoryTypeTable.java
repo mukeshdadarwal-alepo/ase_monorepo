@@ -28,6 +28,7 @@ public class InventoryTypeTable extends BaseTable<InventoryTypeTable>
 {
 
     public static final InventoryTypeTable INSTANCE = new InventoryTypeTable();
+    public final Column<InventoryTypeTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<InventoryTypeTable, Long> inventoryTypeIndex = createColumn("InventoryTypeIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<InventoryTypeTable, String> inventoryTypeName = createColumn("InventoryTypeName", String.class, Types.VARCHAR,

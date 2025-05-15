@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.inventory.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.exception.NoSuchSalesOrderException;
 import com.alepo.se.crm.inventory.model.SalesOrder;
 
@@ -48,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface SalesOrderLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -299,6 +300,16 @@ public interface SalesOrderLocalService extends BaseLocalService, PersistedModel
     public int getSalesOrdersCount();
 
 
+    /**
+     * Retrieves the first undispached sales order for a given affiliate and system user.
+     *
+     * This method searches for orders that have not yet been dispatched, associated with
+     * a specific affiliate and system user. If no such order exists, it returns null.
+     *
+     * @param affiliateIndex The index of the affiliate to match the order with.
+     * @param systemUserIndex The index of the system user to match the order with.
+     * @return The SalesOrder object if found, otherwise null. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public SalesOrder getUnDispatchedOrderByAffiliateAndSystemUser(Long affiliateIndex, Long systemUserIndex)
             throws NoSuchSalesOrderException, SystemException;

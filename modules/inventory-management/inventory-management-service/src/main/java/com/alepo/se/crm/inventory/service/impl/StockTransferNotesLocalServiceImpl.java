@@ -4,6 +4,7 @@ import com.alepo.se.crm.inventory.model.StockTransferNotes;
 import com.alepo.se.crm.inventory.service.base.StockTransferNotesLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -37,6 +38,6 @@ public class StockTransferNotesLocalServiceImpl extends StockTransferNotesLocalS
      */
     public List<StockTransferNotes> getAffiliateStocks(String affiliateName) throws SystemException
     {
-        return this.stockTransferNotesPersistence.findByAffiliateStock(affiliateName);
+        return this.stockTransferNotesPersistence.findByAffiliateStock(affiliateName, CompanyThreadLocal.getCompanyId());
     }
 }

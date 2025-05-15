@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.inventory.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.model.SalesOrderDetail;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface SalesOrderDetailLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -269,10 +270,31 @@ public interface SalesOrderDetailLocalService extends BaseLocalService, Persiste
     public SalesOrderDetail getSalesOrderDetail(long salesOrderDetailIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a list of SalesOrderDetail instances associated with a specific sales
+     * order index. This method is used to obtain all details for a given sales order,
+     * such as the items purchased, quantities, and prices.
+     *
+     * @param salesOrderIndex The index of the sales order for which details are to be
+     *            retrieved.
+     * @return A list of SalesOrderDetail records for the specified sales order index. If
+     *         no details are found, an empty list is returned. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<SalesOrderDetail> getSalesOrderDetailBySalesOrderIndex(Long salesOrderIndex);
 
 
+    /**
+     * Retrieves a specific SalesOrderDetail instance by matching both the sales order
+     * index and the serial number. This method is typically used to fetch a single sales
+     * order detail record when both the order index and the unique serial number of the
+     * item are known.
+     *
+     * @param salesOrderIndex The index of the sales order.
+     * @param serialNumber The serial number of the item within the sales order.
+     * @return The SalesOrderDetail that matches the given sales order index and serial
+     *         number, or null if no match is found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public SalesOrderDetail getSalesOrderDetailBySalesOrderIndexAndSerialNumber(Long salesOrderIndex, String serialNumber);
 
@@ -309,6 +331,17 @@ public interface SalesOrderDetailLocalService extends BaseLocalService, Persiste
     public int getSalesOrderDetailsCount();
 
 
+    /**
+     * Retrieves a list of undispached SalesOrderDetail instances for a given affiliate
+     * and system user. This method is useful for identifying orders that have been placed
+     * but not yet sent out for delivery, allowing for further processing or follow-up.
+     *
+     * @param affiliateIndex The index of the affiliate under which the orders were
+     *            placed.
+     * @param systemUserIndex The index of the system user responsible for the orders.
+     * @return A list of undispached SalesOrderDetail records for the specified affiliate
+     *         and system user indices. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<SalesOrderDetail> getUnDispatchedOrderDetailForSystemUser(Long affiliateIndex, Long systemUserIndex);
 

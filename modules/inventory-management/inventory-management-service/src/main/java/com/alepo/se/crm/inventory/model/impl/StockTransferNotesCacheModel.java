@@ -64,8 +64,10 @@ public class StockTransferNotesCacheModel implements CacheModel<StockTransferNot
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{noteIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", noteIndex=");
         sb.append(noteIndex);
         sb.append(", transferType=");
         sb.append(transferType);
@@ -96,6 +98,7 @@ public class StockTransferNotesCacheModel implements CacheModel<StockTransferNot
     public StockTransferNotes toEntityModel()
     {
         StockTransferNotesImpl stockTransferNotesImpl = new StockTransferNotesImpl();
+        stockTransferNotesImpl.setCompanyId(companyId);
         stockTransferNotesImpl.setNoteIndex(noteIndex);
         if (transferType == null)
         {
@@ -171,6 +174,7 @@ public class StockTransferNotesCacheModel implements CacheModel<StockTransferNot
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         noteIndex = objectInput.readLong();
         transferType = objectInput.readUTF();
         creationTime = objectInput.readLong();
@@ -188,6 +192,7 @@ public class StockTransferNotesCacheModel implements CacheModel<StockTransferNot
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(noteIndex);
         if (transferType == null)
         {
@@ -243,6 +248,7 @@ public class StockTransferNotesCacheModel implements CacheModel<StockTransferNot
         }
     }
 
+    public long companyId;
     public long noteIndex;
     public String transferType;
     public long creationTime;

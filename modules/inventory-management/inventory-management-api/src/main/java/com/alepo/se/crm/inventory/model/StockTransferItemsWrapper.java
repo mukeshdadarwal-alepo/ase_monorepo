@@ -40,6 +40,7 @@ public class StockTransferItemsWrapper extends BaseModelWrapper<StockTransferIte
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("transferItemIndex", getTransferItemIndex());
         attributes.put("itemIndex", getItemIndex());
         attributes.put("noteIndex", getNoteIndex());
@@ -50,6 +51,11 @@ public class StockTransferItemsWrapper extends BaseModelWrapper<StockTransferIte
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long transferItemIndex = (Long) attributes.get("transferItemIndex");
         if (transferItemIndex != null)
         {
@@ -65,6 +71,18 @@ public class StockTransferItemsWrapper extends BaseModelWrapper<StockTransferIte
         {
             setNoteIndex(noteIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this stock transfer items.
+     *
+     * @return the company ID of this stock transfer items
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -120,6 +138,18 @@ public class StockTransferItemsWrapper extends BaseModelWrapper<StockTransferIte
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this stock transfer items.
+     *
+     * @param companyId the company ID of this stock transfer items
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

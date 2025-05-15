@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Arrays;
@@ -40,6 +41,7 @@ public class InventoryTransferTask implements Runnable
     String inventoryRepositoryIndex;
     private static InventoryTransferTaskData inventoryTransferTaskData;
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
+    private long companyId;
 
 
     /**
@@ -51,9 +53,10 @@ public class InventoryTransferTask implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public InventoryTransferTask(String inventoryIndex)
+    public InventoryTransferTask(String inventoryIndex, long companyId)
     {
         this.inventoryRepositoryIndex = inventoryIndex;
+        this.companyId = companyId;
     }
 
 
@@ -70,6 +73,7 @@ public class InventoryTransferTask implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             long inventoryRepositoryIndex = GetterUtil.getLong(this.inventoryRepositoryIndex);
             InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(inventoryRepositoryIndex);
             getInventoryStatus((long) inventoryRepository.getInventoryTypeIndex());
@@ -119,6 +123,11 @@ public class InventoryTransferTask implements Runnable
             logger_.info(e.getMessage());
             incrementFailedCount();
             writeErrorLog("Inventory item transfer failed for inventoryRepositoryIndex :", inventoryRepositoryIndex + "");
+        }
+        finally
+        {
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 

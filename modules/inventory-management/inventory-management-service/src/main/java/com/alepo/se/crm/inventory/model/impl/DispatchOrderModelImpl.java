@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,15 +72,16 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
      * order model instance should use the <code>DispatchOrder</code> interface instead.
      */
     public static final String TABLE_NAME = "DispatchOrder";
-    public static final Object[][] TABLE_COLUMNS = {{"DispatchOrderIndex", Types.BIGINT}, {"DispatchDate", Types.TIMESTAMP},
-            {"SalesOrderIndex", Types.BIGINT}, {"customerName", Types.VARCHAR}, {"customerMobile", Types.VARCHAR}, {"AffiliateIndex", Types.BIGINT},
-            {"SystemUserIndex", Types.BIGINT}, {"TaxTotal", Types.DOUBLE}, {"DiscountTotal", Types.DOUBLE}, {"CostTotal", Types.DOUBLE},
-            {"TotalPayable", Types.DOUBLE}, {"paymentMethod", Types.INTEGER}, {"downloadFilePath", Types.VARCHAR}, {"remark", Types.VARCHAR},
-            {"glCode", Types.INTEGER}, {"debitedFrom", Types.BIGINT}, {"creditedTo", Types.BIGINT}, {"rewardPoints", Types.VARCHAR},
-            {"paymentMethodsDetails", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"DispatchOrderIndex", Types.BIGINT},
+            {"DispatchDate", Types.TIMESTAMP}, {"SalesOrderIndex", Types.BIGINT}, {"customerName", Types.VARCHAR}, {"customerMobile", Types.VARCHAR},
+            {"AffiliateIndex", Types.BIGINT}, {"SystemUserIndex", Types.BIGINT}, {"TaxTotal", Types.DOUBLE}, {"DiscountTotal", Types.DOUBLE},
+            {"CostTotal", Types.DOUBLE}, {"TotalPayable", Types.DOUBLE}, {"paymentMethod", Types.INTEGER}, {"downloadFilePath", Types.VARCHAR},
+            {"remark", Types.VARCHAR}, {"glCode", Types.INTEGER}, {"debitedFrom", Types.BIGINT}, {"creditedTo", Types.BIGINT},
+            {"rewardPoints", Types.VARCHAR}, {"paymentMethodsDetails", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DispatchOrderIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DispatchDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("SalesOrderIndex", Types.BIGINT);
@@ -100,7 +102,7 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
         TABLE_COLUMNS_MAP.put("rewardPoints", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("paymentMethodsDetails", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table DispatchOrder (DispatchOrderIndex LONG not null primary key,DispatchDate DATE null,SalesOrderIndex LONG,customerName VARCHAR(75) null,customerMobile VARCHAR(75) null,AffiliateIndex LONG,SystemUserIndex LONG,TaxTotal DOUBLE,DiscountTotal DOUBLE,CostTotal DOUBLE,TotalPayable DOUBLE,paymentMethod INTEGER,downloadFilePath VARCHAR(75) null,remark VARCHAR(75) null,glCode INTEGER,debitedFrom LONG,creditedTo LONG,rewardPoints VARCHAR(75) null,paymentMethodsDetails VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table DispatchOrder (companyId LONG,DispatchOrderIndex LONG not null primary key,DispatchDate DATE null,SalesOrderIndex LONG,customerName VARCHAR(75) null,customerMobile VARCHAR(75) null,AffiliateIndex LONG,SystemUserIndex LONG,TaxTotal DOUBLE,DiscountTotal DOUBLE,CostTotal DOUBLE,TotalPayable DOUBLE,paymentMethod INTEGER,downloadFilePath VARCHAR(75) null,remark VARCHAR(75) null,glCode INTEGER,debitedFrom LONG,creditedTo LONG,rewardPoints VARCHAR(75) null,paymentMethodsDetails VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table DispatchOrder";
     public static final String ORDER_BY_JPQL = " ORDER BY dispatchOrder.dispatchOrderIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY DispatchOrder.DispatchOrderIndex ASC";
@@ -111,7 +113,12 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DISPATCHORDERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long DISPATCHORDERINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -147,6 +154,7 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
             return null;
         }
         DispatchOrder model = new DispatchOrderImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setDispatchOrderIndex(soapModel.getDispatchOrderIndex());
         model.setDispatchDate(soapModel.getDispatchDate());
         model.setSalesOrderIndex(soapModel.getSalesOrderIndex());
@@ -312,6 +320,8 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
     {
         Map<String, Function<DispatchOrder, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<DispatchOrder, Object>>();
         Map<String, BiConsumer<DispatchOrder, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<DispatchOrder, ?>>();
+        attributeGetterFunctions.put("companyId", DispatchOrder::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<DispatchOrder, Long>) DispatchOrder::setCompanyId);
         attributeGetterFunctions.put("dispatchOrderIndex", DispatchOrder::getDispatchOrderIndex);
         attributeSetterBiConsumers.put("dispatchOrderIndex", (BiConsumer<DispatchOrder, Long>) DispatchOrder::setDispatchOrderIndex);
         attributeGetterFunctions.put("DispatchDate", DispatchOrder::getDispatchDate);
@@ -352,6 +362,36 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
         attributeSetterBiConsumers.put("paymentMethodsDetails", (BiConsumer<DispatchOrder, String>) DispatchOrder::setPaymentMethodsDetails);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -782,7 +822,7 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, DispatchOrder.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), DispatchOrder.class.getName(), getPrimaryKey());
     }
 
 
@@ -810,6 +850,7 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
     public Object clone()
     {
         DispatchOrderImpl dispatchOrderImpl = new DispatchOrderImpl();
+        dispatchOrderImpl.setCompanyId(getCompanyId());
         dispatchOrderImpl.setDispatchOrderIndex(getDispatchOrderIndex());
         dispatchOrderImpl.setDispatchDate(getDispatchDate());
         dispatchOrderImpl.setSalesOrderIndex(getSalesOrderIndex());
@@ -918,6 +959,7 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
     public CacheModel<DispatchOrder> toCacheModel()
     {
         DispatchOrderCacheModel dispatchOrderCacheModel = new DispatchOrderCacheModel();
+        dispatchOrderCacheModel.companyId = getCompanyId();
         dispatchOrderCacheModel.dispatchOrderIndex = getDispatchOrderIndex();
         Date DispatchDate = getDispatchDate();
         if (DispatchDate != null)
@@ -1031,6 +1073,7 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
         private static final Function<InvocationHandler, DispatchOrder> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _dispatchOrderIndex;
     private Date _DispatchDate;
     private long _salesOrderIndex;
@@ -1081,6 +1124,7 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("DispatchOrderIndex", _dispatchOrderIndex);
         _columnOriginalValues.put("DispatchDate", _DispatchDate);
         _columnOriginalValues.put("SalesOrderIndex", _salesOrderIndex);
@@ -1127,25 +1171,26 @@ public class DispatchOrderModelImpl extends BaseModelImpl<DispatchOrder> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("DispatchOrderIndex", 1L);
-        columnBitmasks.put("DispatchDate", 2L);
-        columnBitmasks.put("SalesOrderIndex", 4L);
-        columnBitmasks.put("customerName", 8L);
-        columnBitmasks.put("customerMobile", 16L);
-        columnBitmasks.put("AffiliateIndex", 32L);
-        columnBitmasks.put("SystemUserIndex", 64L);
-        columnBitmasks.put("TaxTotal", 128L);
-        columnBitmasks.put("DiscountTotal", 256L);
-        columnBitmasks.put("CostTotal", 512L);
-        columnBitmasks.put("TotalPayable", 1024L);
-        columnBitmasks.put("paymentMethod", 2048L);
-        columnBitmasks.put("downloadFilePath", 4096L);
-        columnBitmasks.put("remark", 8192L);
-        columnBitmasks.put("glCode", 16384L);
-        columnBitmasks.put("debitedFrom", 32768L);
-        columnBitmasks.put("creditedTo", 65536L);
-        columnBitmasks.put("rewardPoints", 131072L);
-        columnBitmasks.put("paymentMethodsDetails", 262144L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("DispatchOrderIndex", 2L);
+        columnBitmasks.put("DispatchDate", 4L);
+        columnBitmasks.put("SalesOrderIndex", 8L);
+        columnBitmasks.put("customerName", 16L);
+        columnBitmasks.put("customerMobile", 32L);
+        columnBitmasks.put("AffiliateIndex", 64L);
+        columnBitmasks.put("SystemUserIndex", 128L);
+        columnBitmasks.put("TaxTotal", 256L);
+        columnBitmasks.put("DiscountTotal", 512L);
+        columnBitmasks.put("CostTotal", 1024L);
+        columnBitmasks.put("TotalPayable", 2048L);
+        columnBitmasks.put("paymentMethod", 4096L);
+        columnBitmasks.put("downloadFilePath", 8192L);
+        columnBitmasks.put("remark", 16384L);
+        columnBitmasks.put("glCode", 32768L);
+        columnBitmasks.put("debitedFrom", 65536L);
+        columnBitmasks.put("creditedTo", 131072L);
+        columnBitmasks.put("rewardPoints", 262144L);
+        columnBitmasks.put("paymentMethodsDetails", 524288L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

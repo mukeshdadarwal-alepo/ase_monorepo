@@ -246,6 +246,14 @@ public class AirtimeReversalsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the AirtimeReversals entity associated with the specified dispatch order
+     * detail index.
+     *
+     * @param index The index of the dispatch order detail to fetch the corresponding
+     *            AirtimeReversals entity.
+     * @return The AirtimeReversals entity if found, otherwise null. @AIGeneratedComment.
+     */
     public static AirtimeReversals fetchBydispatchOrderDetailIndex(long index)
     {
         return getService().fetchBydispatchOrderDetailIndex(index);

@@ -12,6 +12,7 @@
 package com.alepo.se.crm.inventory.model.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryRepositoryHistory;
+
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;
@@ -20,6 +21,7 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
+
 import java.util.Date;
 
 
@@ -62,8 +64,10 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(63);
-        sb.append("{inventoryRepositoryHistoryIndex=");
+        StringBundler sb = new StringBundler(65);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", inventoryRepositoryHistoryIndex=");
         sb.append(inventoryRepositoryHistoryIndex);
         sb.append(", inventoryRepositoryIndex=");
         sb.append(inventoryRepositoryIndex);
@@ -134,6 +138,7 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
     public InventoryRepositoryHistory toEntityModel()
     {
         InventoryRepositoryHistoryImpl inventoryRepositoryHistoryImpl = new InventoryRepositoryHistoryImpl();
+        inventoryRepositoryHistoryImpl.setCompanyId(companyId);
         inventoryRepositoryHistoryImpl.setInventoryRepositoryHistoryIndex(inventoryRepositoryHistoryIndex);
         inventoryRepositoryHistoryImpl.setInventoryRepositoryIndex(inventoryRepositoryIndex);
         inventoryRepositoryHistoryImpl.setQuarantinePeriod(quarantinePeriod);
@@ -306,6 +311,7 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         inventoryRepositoryHistoryIndex = objectInput.readLong();
         inventoryRepositoryIndex = objectInput.readLong();
         quarantinePeriod = objectInput.readInt();
@@ -343,6 +349,7 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(inventoryRepositoryHistoryIndex);
         objectOutput.writeLong(inventoryRepositoryIndex);
         objectOutput.writeInt(quarantinePeriod);
@@ -460,6 +467,7 @@ public class InventoryRepositoryHistoryCacheModel implements CacheModel<Inventor
         objectOutput.writeLong(customDate5);
     }
 
+    public long companyId;
     public long inventoryRepositoryHistoryIndex;
     public long inventoryRepositoryIndex;
     public int quarantinePeriod;

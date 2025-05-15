@@ -339,9 +339,9 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
         {
             Affiliates affiliates = AffiliatesLocalServiceUtil.getAffiliates(dispatchOrder.getAffiliateIndex());
             List<Object> balanceData = new ArrayList<>();
-            if(StringUtils.isNotEmpty(dispatchOrder.getCustomerMobile())) 
+            if (StringUtils.isNotEmpty(dispatchOrder.getCustomerMobile()))
             {
-            	String query = SqlQueriesUtil.getInstance().getQuery(SUBSCRIBER_QUERY_ID);
+                String query = SqlQueriesUtil.getInstance().getQuery(SUBSCRIBER_QUERY_ID);
                 query = query.replace("WHERE_CLAUSE", "IDENTIFIERVALUE=" + dispatchOrder.getCustomerMobile());
                 logger.info("Executing query:" + query);
                 balanceData = CustomQueryLocalServiceUtil.queryResultSet(query, 0, 10);

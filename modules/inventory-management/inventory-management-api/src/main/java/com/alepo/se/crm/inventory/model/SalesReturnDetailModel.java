@@ -13,6 +13,7 @@ package com.alepo.se.crm.inventory.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SalesReturnDetailModel extends BaseModel<SalesReturnDetail>
+public interface SalesReturnDetailModel extends BaseModel<SalesReturnDetail>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface SalesReturnDetailModel extends BaseModel<SalesReturnDetail>
      * @param primaryKey the primary key of this sales return detail
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this sales return detail.
+     *
+     * @return the company ID of this sales return detail
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this sales return detail.
+     *
+     * @param companyId the company ID of this sales return detail
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

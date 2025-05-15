@@ -43,6 +43,7 @@ public class StockTransferPolicyWrapper extends BaseModelWrapper<StockTransferPo
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("policyIndex", getPolicyIndex());
         attributes.put("affiliateIndex", getAffiliateIndex());
         attributes.put("description", getDescription());
@@ -58,6 +59,11 @@ public class StockTransferPolicyWrapper extends BaseModelWrapper<StockTransferPo
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long policyIndex = (Long) attributes.get("policyIndex");
         if (policyIndex != null)
         {
@@ -146,6 +152,18 @@ public class StockTransferPolicyWrapper extends BaseModelWrapper<StockTransferPo
     public boolean getAllowTransfersUpwardsInHierarchy()
     {
         return model.getAllowTransfersUpwardsInHierarchy();
+    }
+
+
+    /**
+     * Returns the company ID of this stock transfer policy.
+     *
+     * @return the company ID of this stock transfer policy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -305,6 +323,18 @@ public class StockTransferPolicyWrapper extends BaseModelWrapper<StockTransferPo
     public void setAllowTransfersUpwardsInHierarchy(boolean allowTransfersUpwardsInHierarchy)
     {
         model.setAllowTransfersUpwardsInHierarchy(allowTransfersUpwardsInHierarchy);
+    }
+
+
+    /**
+     * Sets the company ID of this stock transfer policy.
+     *
+     * @param companyId the company ID of this stock transfer policy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -41,6 +41,7 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("dispatchOrderIndex", getDispatchOrderIndex());
         attributes.put("DispatchDate", getDispatchDate());
         attributes.put("salesOrderIndex", getSalesOrderIndex());
@@ -67,6 +68,11 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long dispatchOrderIndex = (Long) attributes.get("dispatchOrderIndex");
         if (dispatchOrderIndex != null)
         {
@@ -178,6 +184,18 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
 
 
     /**
+     * Returns the company ID of this dispatch order.
+     *
+     * @return the company ID of this dispatch order
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
+    }
+
+
+    /**
      * Returns the cost total of this dispatch order.
      *
      * @return the cost total of this dispatch order
@@ -261,6 +279,14 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     }
 
 
+    /**
+     * Fetches a list of DispatchOrderDetail objects associated with the current dispatch
+     * order. Each DispatchOrderDetail contains information about a specific part of the
+     * dispatch, such as item details, quantities, and shipment information.
+     *
+     * @return A list of DispatchOrderDetail objects representing the details of the
+     *         dispatch order. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<DispatchOrderDetail> getDispatchOrderDetail()
     {
@@ -304,6 +330,13 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     }
 
 
+    /**
+     * Retrieves the name of the user or system process that has processed the order. This
+     * method is useful for audit trails and tracking order processing.
+     *
+     * @return The name of the user or system process that processed the
+     *         order. @AIGeneratedComment.
+     */
     @Override
     public String getOrderProcessedBy()
     {
@@ -435,6 +468,18 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     public void setAffiliateIndex(long affiliateIndex)
     {
         model.setAffiliateIndex(affiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this dispatch order.
+     *
+     * @param companyId the company ID of this dispatch order
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

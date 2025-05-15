@@ -258,11 +258,13 @@ public class InventoryTypeLocalServiceUtil
 
 
     /**
-     * This method returns all the inventoryTypes having same salable tags.
+     * Retrieves a list of all InventoryType objects that are marked with the specified
+     * saleable tag.
      *
-     * @param tagName
-     * @return
-     * @throws SystemException
+     * @param tagName The tag name to filter the InventoryType objects by.
+     * @return A list of InventoryType objects that have the specified saleable tag.
+     * @throws SystemException if there is a system error while retrieving the inventory
+     *             types. @AIGeneratedComment.
      */
     public static List<InventoryType> getAllInventoryBySalableTag(String tagName) throws SystemException
     {
@@ -270,6 +272,13 @@ public class InventoryTypeLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of all InventoryType objects that are marked as saleable.
+     *
+     * @return A list of all saleable InventoryType objects.
+     * @throws SystemException if there is a system error while retrieving the
+     *             inventory. @AIGeneratedComment.
+     */
     public static List<InventoryType> getAllSaleableInventory() throws SystemException
     {
         return getService().getAllSaleableInventory();
@@ -277,7 +286,11 @@ public class InventoryTypeLocalServiceUtil
 
 
     /**
-     * This method will return all the Salable Tags available in the Inventory Type.
+     * Retrieves all unique tags associated with saleable inventory items.
+     *
+     * @return A set of unique tags from saleable inventory items.
+     * @throws SystemException if there is a system error while retrieving the
+     *             tags. @AIGeneratedComment.
      */
     public static Set<String> getAllSaleableTags() throws SystemException
     {
@@ -285,6 +298,18 @@ public class InventoryTypeLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of InventoryType objects filtered by category and subcategory.
+     *
+     * @param category The category ID to filter by.
+     * @param subCategory The subcategory ID to filter by.
+     * @return A list of InventoryType objects that match the given category and
+     *         subcategory.
+     * @throws NoSuchInventoryTypeException if no InventoryType is found for the provided
+     *             category and subcategory.
+     * @throws SystemException if there is a system error while retrieving the
+     *             data. @AIGeneratedComment.
+     */
     public static List<InventoryType> getByCategoryAndSubcategory(int category, int subCategory)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException, SystemException
     {
@@ -311,6 +336,16 @@ public class InventoryTypeLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves an InventoryType object based on the given inventory type name.
+     *
+     * @param inventoryTypeName The name of the inventory type to retrieve.
+     * @return The InventoryType object associated with the given name.
+     * @throws NoSuchInventoryTypeException if the inventory type name does not correspond
+     *             to an existing inventory type.
+     * @throws SystemException if there is a system-level error during
+     *             retrieval. @AIGeneratedComment.
+     */
     public static InventoryType getInventoryType(String inventoryTypeName)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException, SystemException
     {
@@ -374,12 +409,28 @@ public class InventoryTypeLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of saleable devices from the inventory.
+     *
+     * @return A list of InventoryType objects representing saleable devices.
+     * @throws NoSuchInventoryTypeException if no saleable device InventoryType is found.
+     * @throws SystemException if there is a system error while retrieving the
+     *             devices. @AIGeneratedComment.
+     */
     public static List<InventoryType> getSaleableDevices() throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException, SystemException
     {
         return getService().getSaleableDevices();
     }
 
 
+    /**
+     * Retrieves a list of saleable vouchers from the inventory.
+     *
+     * @return A list of InventoryType objects representing saleable vouchers.
+     * @throws NoSuchInventoryTypeException if no saleable voucher InventoryType is found.
+     * @throws SystemException if there is a system error while retrieving the
+     *             vouchers. @AIGeneratedComment.
+     */
     public static List<InventoryType> getSaleableVouchers() throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException, SystemException
     {
         return getService().getSaleableVouchers();

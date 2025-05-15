@@ -12,6 +12,7 @@
 package com.alepo.se.crm.inventory.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -32,6 +33,7 @@ public class InventoryRepositoryHistorySoap implements Serializable
     public static InventoryRepositoryHistorySoap toSoapModel(InventoryRepositoryHistory model)
     {
         InventoryRepositoryHistorySoap soapModel = new InventoryRepositoryHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setInventoryRepositoryHistoryIndex(model.getInventoryRepositoryHistoryIndex());
         soapModel.setInventoryRepositoryIndex(model.getInventoryRepositoryIndex());
         soapModel.setQuarantinePeriod(model.getQuarantinePeriod());
@@ -122,6 +124,18 @@ public class InventoryRepositoryHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setInventoryRepositoryHistoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -496,6 +510,7 @@ public class InventoryRepositoryHistorySoap implements Serializable
         _customDate5 = customDate5;
     }
 
+    private long _companyId;
     private long _inventoryRepositoryHistoryIndex;
     private long _inventoryRepositoryIndex;
     private int _quarantinePeriod;

@@ -41,6 +41,7 @@ public class AirtimeTransactionWrapper extends BaseModelWrapper<AirtimeTransacti
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("airtimeTransactionIndex", getAirtimeTransactionIndex());
         attributes.put("historyIndex", getHistoryIndex());
         attributes.put("afiliateIndex", getAfiliateIndex());
@@ -79,6 +80,11 @@ public class AirtimeTransactionWrapper extends BaseModelWrapper<AirtimeTransacti
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long airtimeTransactionIndex = (Long) attributes.get("airtimeTransactionIndex");
         if (airtimeTransactionIndex != null)
         {
@@ -294,6 +300,18 @@ public class AirtimeTransactionWrapper extends BaseModelWrapper<AirtimeTransacti
     public double getCalculatedTax()
     {
         return model.getCalculatedTax();
+    }
+
+
+    /**
+     * Returns the company ID of this airtime transaction.
+     *
+     * @return the company ID of this airtime transaction
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -686,6 +704,18 @@ public class AirtimeTransactionWrapper extends BaseModelWrapper<AirtimeTransacti
     public void setCalculatedTax(double calculatedTax)
     {
         model.setCalculatedTax(calculatedTax);
+    }
+
+
+    /**
+     * Sets the company ID of this airtime transaction.
+     *
+     * @param companyId the company ID of this airtime transaction
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -100,22 +101,24 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Returns all the inventory repositories where userIndex = &#63; and status = &#63;.
+     * Returns all the inventory repositories where userIndex = &#63; and status = &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByUserInventory(long userIndex, int status)
+    public List<InventoryRepository> findByUserInventory(long userIndex, int status, long companyId)
     {
-        return findByUserInventory(userIndex, status, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByUserInventory(userIndex, status, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the inventory repositories where userIndex = &#63; and
-     * status = &#63;.
+     * status = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -130,20 +133,21 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByUserInventory(long userIndex, int status, int start, int end)
+    public List<InventoryRepository> findByUserInventory(long userIndex, int status, long companyId, int start, int end)
     {
-        return findByUserInventory(userIndex, status, start, end, null);
+        return findByUserInventory(userIndex, status, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -158,6 +162,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -165,16 +170,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @return the ordered range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByUserInventory(long userIndex, int status, int start, int end,
+    public List<InventoryRepository> findByUserInventory(long userIndex, int status, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return findByUserInventory(userIndex, status, start, end, orderByComparator, true);
+        return findByUserInventory(userIndex, status, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,6 +194,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -197,7 +203,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @return the ordered range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByUserInventory(long userIndex, int status, int start, int end,
+    public List<InventoryRepository> findByUserInventory(long userIndex, int status, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -207,13 +213,13 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByUserInventory;
-                finderArgs = new Object[]{userIndex, status};
+                finderArgs = new Object[]{userIndex, status, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByUserInventory;
-            finderArgs = new Object[]{userIndex, status, start, end, orderByComparator};
+            finderArgs = new Object[]{userIndex, status, companyId, start, end, orderByComparator};
         }
         List<InventoryRepository> list = null;
         if (useFinderCache)
@@ -223,7 +229,8 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             {
                 for (InventoryRepository inventoryRepository : list)
                 {
-                    if ((userIndex != inventoryRepository.getUserIndex()) || (status != inventoryRepository.getStatus()))
+                    if ((userIndex != inventoryRepository.getUserIndex()) || (status != inventoryRepository.getStatus())
+                            || (companyId != inventoryRepository.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -236,15 +243,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_USERINVENTORY_USERINDEX_2);
             sb.append(_FINDER_COLUMN_USERINVENTORY_STATUS_2);
+            sb.append(_FINDER_COLUMN_USERINVENTORY_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -262,6 +270,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(status);
+                queryPos.add(companyId);
                 list = (List<InventoryRepository>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -284,10 +293,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
@@ -295,20 +305,22 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             not be found
      */
     @Override
-    public InventoryRepository findByUserInventory_First(long userIndex, int status, OrderByComparator<InventoryRepository> orderByComparator)
-            throws NoSuchInventoryRepositoryException
+    public InventoryRepository findByUserInventory_First(long userIndex, int status, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchByUserInventory_First(userIndex, status, orderByComparator);
+        InventoryRepository inventoryRepository = fetchByUserInventory_First(userIndex, status, companyId, orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", status=");
         sb.append(status);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
@@ -316,19 +328,21 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByUserInventory_First(long userIndex, int status, OrderByComparator<InventoryRepository> orderByComparator)
+    public InventoryRepository fetchByUserInventory_First(long userIndex, int status, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        List<InventoryRepository> list = findByUserInventory(userIndex, status, 0, 1, orderByComparator);
+        List<InventoryRepository> list = findByUserInventory(userIndex, status, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -339,10 +353,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
@@ -350,20 +365,22 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             not be found
      */
     @Override
-    public InventoryRepository findByUserInventory_Last(long userIndex, int status, OrderByComparator<InventoryRepository> orderByComparator)
-            throws NoSuchInventoryRepositoryException
+    public InventoryRepository findByUserInventory_Last(long userIndex, int status, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchByUserInventory_Last(userIndex, status, orderByComparator);
+        InventoryRepository inventoryRepository = fetchByUserInventory_Last(userIndex, status, companyId, orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", status=");
         sb.append(status);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
@@ -371,24 +388,26 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByUserInventory_Last(long userIndex, int status, OrderByComparator<InventoryRepository> orderByComparator)
+    public InventoryRepository fetchByUserInventory_Last(long userIndex, int status, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        int count = countByUserInventory(userIndex, status);
+        int count = countByUserInventory(userIndex, status, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryRepository> list = findByUserInventory(userIndex, status, count - 1, count, orderByComparator);
+        List<InventoryRepository> list = findByUserInventory(userIndex, status, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -399,11 +418,13 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the inventory repositories before and after the current inventory
-     * repository in the ordered set where userIndex = &#63; and status = &#63;.
+     * repository in the ordered set where userIndex = &#63; and status = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
@@ -411,7 +432,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             primary key could not be found
      */
     @Override
-    public InventoryRepository[] findByUserInventory_PrevAndNext(long inventoryRepositoryIndex, long userIndex, int status,
+    public InventoryRepository[] findByUserInventory_PrevAndNext(long inventoryRepositoryIndex, long userIndex, int status, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
         InventoryRepository inventoryRepository = findByPrimaryKey(inventoryRepositoryIndex);
@@ -420,9 +441,9 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         {
             session = openSession();
             InventoryRepository[] array = new InventoryRepositoryImpl[3];
-            array[0] = getByUserInventory_PrevAndNext(session, inventoryRepository, userIndex, status, orderByComparator, true);
+            array[0] = getByUserInventory_PrevAndNext(session, inventoryRepository, userIndex, status, companyId, orderByComparator, true);
             array[1] = inventoryRepository;
-            array[2] = getByUserInventory_PrevAndNext(session, inventoryRepository, userIndex, status, orderByComparator, false);
+            array[2] = getByUserInventory_PrevAndNext(session, inventoryRepository, userIndex, status, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -437,21 +458,22 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     protected InventoryRepository getByUserInventory_PrevAndNext(Session session, InventoryRepository inventoryRepository, long userIndex, int status,
-            OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
         sb.append(_FINDER_COLUMN_USERINVENTORY_USERINDEX_2);
         sb.append(_FINDER_COLUMN_USERINVENTORY_STATUS_2);
+        sb.append(_FINDER_COLUMN_USERINVENTORY_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -527,6 +549,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
         queryPos.add(status);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryRepository))
@@ -548,15 +571,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Removes all the inventory repositories where userIndex = &#63; and status = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      */
     @Override
-    public void removeByUserInventory(long userIndex, int status)
+    public void removeByUserInventory(long userIndex, int status, long companyId)
     {
-        for (InventoryRepository inventoryRepository : findByUserInventory(userIndex, status, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (InventoryRepository inventoryRepository : findByUserInventory(userIndex, status, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryRepository);
         }
@@ -565,24 +589,26 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the number of inventory repositories where userIndex = &#63; and status =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countByUserInventory(long userIndex, int status)
+    public int countByUserInventory(long userIndex, int status, long companyId)
     {
         FinderPath finderPath = _finderPathCountByUserInventory;
-        Object[] finderArgs = new Object[]{userIndex, status};
+        Object[] finderArgs = new Object[]{userIndex, status, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_USERINVENTORY_USERINDEX_2);
             sb.append(_FINDER_COLUMN_USERINVENTORY_STATUS_2);
+            sb.append(_FINDER_COLUMN_USERINVENTORY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -592,6 +618,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(status);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -608,27 +635,31 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     }
 
     private static final String _FINDER_COLUMN_USERINVENTORY_USERINDEX_2 = "inventoryRepository.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_USERINVENTORY_STATUS_2 = "inventoryRepository.status = ?";
+    private static final String _FINDER_COLUMN_USERINVENTORY_STATUS_2 = "inventoryRepository.status = ? AND ";
+    private static final String _FINDER_COLUMN_USERINVENTORY_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByAffiliateInventories;
     private FinderPath _finderPathWithoutPaginationFindByAffiliateInventories;
     private FinderPath _finderPathCountByAffiliateInventories;
 
 
     /**
-     * Returns all the inventory repositories where location = &#63;.
+     * Returns all the inventory repositories where location = &#63; and companyId =
+     * &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByAffiliateInventories(String location)
+    public List<InventoryRepository> findByAffiliateInventories(String location, long companyId)
     {
-        return findByAffiliateInventories(location, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByAffiliateInventories(location, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the inventory repositories where location = &#63;.
+     * Returns a range of all the inventory repositories where location = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -642,19 +673,21 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * </p>
      *
      * @param location the location
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByAffiliateInventories(String location, int start, int end)
+    public List<InventoryRepository> findByAffiliateInventories(String location, long companyId, int start, int end)
     {
-        return findByAffiliateInventories(location, start, end, null);
+        return findByAffiliateInventories(location, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory repositories where location = &#63;.
+     * Returns an ordered range of all the inventory repositories where location = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -668,6 +701,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * </p>
      *
      * @param location the location
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -675,15 +709,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @return the ordered range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByAffiliateInventories(String location, int start, int end,
+    public List<InventoryRepository> findByAffiliateInventories(String location, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return findByAffiliateInventories(location, start, end, orderByComparator, true);
+        return findByAffiliateInventories(location, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory repositories where location = &#63;.
+     * Returns an ordered range of all the inventory repositories where location = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -697,6 +732,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * </p>
      *
      * @param location the location
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -705,7 +741,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @return the ordered range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByAffiliateInventories(String location, int start, int end,
+    public List<InventoryRepository> findByAffiliateInventories(String location, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
     {
         location = Objects.toString(location, "");
@@ -716,13 +752,13 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByAffiliateInventories;
-                finderArgs = new Object[]{location};
+                finderArgs = new Object[]{location, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByAffiliateInventories;
-            finderArgs = new Object[]{location, start, end, orderByComparator};
+            finderArgs = new Object[]{location, companyId, start, end, orderByComparator};
         }
         List<InventoryRepository> list = null;
         if (useFinderCache)
@@ -732,7 +768,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             {
                 for (InventoryRepository inventoryRepository : list)
                 {
-                    if (!location.equals(inventoryRepository.getLocation()))
+                    if (!location.equals(inventoryRepository.getLocation()) || (companyId != inventoryRepository.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -745,11 +781,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             boolean bindLocation = false;
@@ -762,6 +798,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 bindLocation = true;
                 sb.append(_FINDER_COLUMN_AFFILIATEINVENTORIES_LOCATION_2);
             }
+            sb.append(_FINDER_COLUMN_AFFILIATEINVENTORIES_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -781,6 +818,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 {
                     queryPos.add(location);
                 }
+                queryPos.add(companyId);
                 list = (List<InventoryRepository>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -802,9 +840,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Returns the first inventory repository in the ordered set where location = &#63;.
+     * Returns the first inventory repository in the ordered set where location = &#63;
+     * and companyId = &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
@@ -812,36 +852,41 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             not be found
      */
     @Override
-    public InventoryRepository findByAffiliateInventories_First(String location, OrderByComparator<InventoryRepository> orderByComparator)
-            throws NoSuchInventoryRepositoryException
+    public InventoryRepository findByAffiliateInventories_First(String location, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchByAffiliateInventories_First(location, orderByComparator);
+        InventoryRepository inventoryRepository = fetchByAffiliateInventories_First(location, companyId, orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("location=");
         sb.append(location);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
 
 
     /**
-     * Returns the first inventory repository in the ordered set where location = &#63;.
+     * Returns the first inventory repository in the ordered set where location = &#63;
+     * and companyId = &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByAffiliateInventories_First(String location, OrderByComparator<InventoryRepository> orderByComparator)
+    public InventoryRepository fetchByAffiliateInventories_First(String location, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        List<InventoryRepository> list = findByAffiliateInventories(location, 0, 1, orderByComparator);
+        List<InventoryRepository> list = findByAffiliateInventories(location, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -851,9 +896,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Returns the last inventory repository in the ordered set where location = &#63;.
+     * Returns the last inventory repository in the ordered set where location = &#63; and
+     * companyId = &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
@@ -861,41 +908,46 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             not be found
      */
     @Override
-    public InventoryRepository findByAffiliateInventories_Last(String location, OrderByComparator<InventoryRepository> orderByComparator)
-            throws NoSuchInventoryRepositoryException
+    public InventoryRepository findByAffiliateInventories_Last(String location, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchByAffiliateInventories_Last(location, orderByComparator);
+        InventoryRepository inventoryRepository = fetchByAffiliateInventories_Last(location, companyId, orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("location=");
         sb.append(location);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
 
 
     /**
-     * Returns the last inventory repository in the ordered set where location = &#63;.
+     * Returns the last inventory repository in the ordered set where location = &#63; and
+     * companyId = &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByAffiliateInventories_Last(String location, OrderByComparator<InventoryRepository> orderByComparator)
+    public InventoryRepository fetchByAffiliateInventories_Last(String location, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        int count = countByAffiliateInventories(location);
+        int count = countByAffiliateInventories(location, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryRepository> list = findByAffiliateInventories(location, count - 1, count, orderByComparator);
+        List<InventoryRepository> list = findByAffiliateInventories(location, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -906,10 +958,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the inventory repositories before and after the current inventory
-     * repository in the ordered set where location = &#63;.
+     * repository in the ordered set where location = &#63; and companyId = &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
@@ -917,7 +970,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             primary key could not be found
      */
     @Override
-    public InventoryRepository[] findByAffiliateInventories_PrevAndNext(long inventoryRepositoryIndex, String location,
+    public InventoryRepository[] findByAffiliateInventories_PrevAndNext(long inventoryRepositoryIndex, String location, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
         location = Objects.toString(location, "");
@@ -927,9 +980,9 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         {
             session = openSession();
             InventoryRepository[] array = new InventoryRepositoryImpl[3];
-            array[0] = getByAffiliateInventories_PrevAndNext(session, inventoryRepository, location, orderByComparator, true);
+            array[0] = getByAffiliateInventories_PrevAndNext(session, inventoryRepository, location, companyId, orderByComparator, true);
             array[1] = inventoryRepository;
-            array[2] = getByAffiliateInventories_PrevAndNext(session, inventoryRepository, location, orderByComparator, false);
+            array[2] = getByAffiliateInventories_PrevAndNext(session, inventoryRepository, location, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -944,17 +997,17 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     protected InventoryRepository getByAffiliateInventories_PrevAndNext(Session session, InventoryRepository inventoryRepository, String location,
-            OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
         boolean bindLocation = false;
@@ -967,6 +1020,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             bindLocation = true;
             sb.append(_FINDER_COLUMN_AFFILIATEINVENTORIES_LOCATION_2);
         }
+        sb.append(_FINDER_COLUMN_AFFILIATEINVENTORIES_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1044,6 +1098,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         {
             queryPos.add(location);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryRepository))
@@ -1064,14 +1119,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Removes all the inventory repositories where location = &#63; from the database.
+     * Removes all the inventory repositories where location = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param location the location
+     * @param companyId the company ID
      */
     @Override
-    public void removeByAffiliateInventories(String location)
+    public void removeByAffiliateInventories(String location, long companyId)
     {
-        for (InventoryRepository inventoryRepository : findByAffiliateInventories(location, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (InventoryRepository inventoryRepository : findByAffiliateInventories(location, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryRepository);
         }
@@ -1079,21 +1136,23 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Returns the number of inventory repositories where location = &#63;.
+     * Returns the number of inventory repositories where location = &#63; and companyId =
+     * &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countByAffiliateInventories(String location)
+    public int countByAffiliateInventories(String location, long companyId)
     {
         location = Objects.toString(location, "");
         FinderPath finderPath = _finderPathCountByAffiliateInventories;
-        Object[] finderArgs = new Object[]{location};
+        Object[] finderArgs = new Object[]{location, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             boolean bindLocation = false;
             if (location.isEmpty())
@@ -1105,6 +1164,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 bindLocation = true;
                 sb.append(_FINDER_COLUMN_AFFILIATEINVENTORIES_LOCATION_2);
             }
+            sb.append(_FINDER_COLUMN_AFFILIATEINVENTORIES_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1116,6 +1176,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 {
                     queryPos.add(location);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1131,32 +1192,37 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_AFFILIATEINVENTORIES_LOCATION_2 = "inventoryRepository.location = ?";
-    private static final String _FINDER_COLUMN_AFFILIATEINVENTORIES_LOCATION_3 = "(inventoryRepository.location IS NULL OR inventoryRepository.location = '')";
+    private static final String _FINDER_COLUMN_AFFILIATEINVENTORIES_LOCATION_2 = "inventoryRepository.location = ? AND ";
+    private static final String _FINDER_COLUMN_AFFILIATEINVENTORIES_LOCATION_3 = "(inventoryRepository.location IS NULL OR inventoryRepository.location = '') AND ";
+    private static final String _FINDER_COLUMN_AFFILIATEINVENTORIES_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByUserInventoryByInventoryTypeIndex;
     private FinderPath _finderPathWithPaginationCountByUserInventoryByInventoryTypeIndex;
 
 
     /**
      * Returns all the inventory repositories where userIndex = &#63; and dateOfUse &ne;
-     * &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * &#63; and status = &#63; and inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex)
+    public List<InventoryRepository> findByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex,
+            long companyId)
     {
-        return findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the inventory repositories where userIndex = &#63; and
-     * dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1173,21 +1239,23 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
     @Override
     public List<InventoryRepository> findByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex,
-            int start, int end)
+            long companyId, int start, int end)
     {
-        return findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, start, end, null);
+        return findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1204,6 +1272,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1212,15 +1281,17 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      */
     @Override
     public List<InventoryRepository> findByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex,
-            int start, int end, OrderByComparator<InventoryRepository> orderByComparator)
+            long companyId, int start, int end, OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, start, end, orderByComparator, true);
+        return findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId, start, end, orderByComparator,
+                true);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1237,6 +1308,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1246,12 +1318,12 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      */
     @Override
     public List<InventoryRepository> findByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex,
-            int start, int end, OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
+            long companyId, int start, int end, OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindByUserInventoryByInventoryTypeIndex;
-        finderArgs = new Object[]{userIndex, _getTime(dateOfUse), status, inventoryTypeIndex, start, end, orderByComparator};
+        finderArgs = new Object[]{userIndex, _getTime(dateOfUse), status, inventoryTypeIndex, companyId, start, end, orderByComparator};
         List<InventoryRepository> list = null;
         if (useFinderCache)
         {
@@ -1261,7 +1333,8 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 for (InventoryRepository inventoryRepository : list)
                 {
                     if ((userIndex != inventoryRepository.getUserIndex()) || Objects.equals(dateOfUse, inventoryRepository.getDateOfUse())
-                            || (status != inventoryRepository.getStatus()) || (inventoryTypeIndex != inventoryRepository.getInventoryTypeIndex()))
+                            || (status != inventoryRepository.getStatus()) || (inventoryTypeIndex != inventoryRepository.getInventoryTypeIndex())
+                            || (companyId != inventoryRepository.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1274,11 +1347,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(7 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(6);
+                sb = new StringBundler(7);
             }
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_USERINDEX_2);
@@ -1294,6 +1367,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             }
             sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_STATUS_2);
             sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1316,6 +1390,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 }
                 queryPos.add(status);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 list = (List<InventoryRepository>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1338,12 +1413,14 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
@@ -1352,15 +1429,15 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      */
     @Override
     public InventoryRepository findByUserInventoryByInventoryTypeIndex_First(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex,
-            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
+            long companyId, OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
         InventoryRepository inventoryRepository = fetchByUserInventoryByInventoryTypeIndex_First(userIndex, dateOfUse, status, inventoryTypeIndex,
-                orderByComparator);
+                companyId, orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(10);
+        StringBundler sb = new StringBundler(12);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -1370,6 +1447,8 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         sb.append(status);
         sb.append(", inventoryTypeIndex=");
         sb.append(inventoryTypeIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
@@ -1377,12 +1456,14 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
@@ -1390,9 +1471,9 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      */
     @Override
     public InventoryRepository fetchByUserInventoryByInventoryTypeIndex_First(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex,
-            OrderByComparator<InventoryRepository> orderByComparator)
+            long companyId, OrderByComparator<InventoryRepository> orderByComparator)
     {
-        List<InventoryRepository> list = findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, 0, 1,
+        List<InventoryRepository> list = findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId, 0, 1,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -1404,12 +1485,14 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
@@ -1418,15 +1501,15 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      */
     @Override
     public InventoryRepository findByUserInventoryByInventoryTypeIndex_Last(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex,
-            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
+            long companyId, OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
         InventoryRepository inventoryRepository = fetchByUserInventoryByInventoryTypeIndex_Last(userIndex, dateOfUse, status, inventoryTypeIndex,
-                orderByComparator);
+                companyId, orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(10);
+        StringBundler sb = new StringBundler(12);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -1436,6 +1519,8 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         sb.append(status);
         sb.append(", inventoryTypeIndex=");
         sb.append(inventoryTypeIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
@@ -1443,12 +1528,14 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
@@ -1456,15 +1543,15 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      */
     @Override
     public InventoryRepository fetchByUserInventoryByInventoryTypeIndex_Last(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex,
-            OrderByComparator<InventoryRepository> orderByComparator)
+            long companyId, OrderByComparator<InventoryRepository> orderByComparator)
     {
-        int count = countByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex);
+        int count = countByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryRepository> list = findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, count - 1, count,
-                orderByComparator);
+        List<InventoryRepository> list = findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId,
+                count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1476,13 +1563,14 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     /**
      * Returns the inventory repositories before and after the current inventory
      * repository in the ordered set where userIndex = &#63; and dateOfUse &ne; &#63; and
-     * status = &#63; and inventoryTypeIndex = &#63;.
+     * status = &#63; and inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
@@ -1491,7 +1579,8 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      */
     @Override
     public InventoryRepository[] findByUserInventoryByInventoryTypeIndex_PrevAndNext(long inventoryRepositoryIndex, long userIndex, Date dateOfUse,
-            int status, int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
+            int status, int inventoryTypeIndex, long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+            throws NoSuchInventoryRepositoryException
     {
         InventoryRepository inventoryRepository = findByPrimaryKey(inventoryRepositoryIndex);
         Session session = null;
@@ -1500,10 +1589,10 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             session = openSession();
             InventoryRepository[] array = new InventoryRepositoryImpl[3];
             array[0] = getByUserInventoryByInventoryTypeIndex_PrevAndNext(session, inventoryRepository, userIndex, dateOfUse, status,
-                    inventoryTypeIndex, orderByComparator, true);
+                    inventoryTypeIndex, companyId, orderByComparator, true);
             array[1] = inventoryRepository;
             array[2] = getByUserInventoryByInventoryTypeIndex_PrevAndNext(session, inventoryRepository, userIndex, dateOfUse, status,
-                    inventoryTypeIndex, orderByComparator, false);
+                    inventoryTypeIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1518,18 +1607,18 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     protected InventoryRepository getByUserInventoryByInventoryTypeIndex_PrevAndNext(Session session, InventoryRepository inventoryRepository,
-            long userIndex, Date dateOfUse, int status, int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator,
-            boolean previous)
+            long userIndex, Date dateOfUse, int status, int inventoryTypeIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    8 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(6);
+            sb = new StringBundler(7);
         }
         sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
         sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_USERINDEX_2);
@@ -1545,6 +1634,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         }
         sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_STATUS_2);
         sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_INVENTORYTYPEINDEX_2);
+        sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1625,6 +1715,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         }
         queryPos.add(status);
         queryPos.add(inventoryTypeIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryRepository))
@@ -1646,18 +1737,20 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Removes all the inventory repositories where userIndex = &#63; and dateOfUse &ne;
-     * &#63; and status = &#63; and inventoryTypeIndex = &#63; from the database.
+     * &#63; and status = &#63; and inventoryTypeIndex = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex)
+    public void removeByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex, long companyId)
     {
         for (InventoryRepository inventoryRepository : findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex,
-                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+                companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryRepository);
         }
@@ -1666,23 +1759,24 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the number of inventory repositories where userIndex = &#63; and dateOfUse
-     * &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex)
+    public int countByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountByUserInventoryByInventoryTypeIndex;
-        Object[] finderArgs = new Object[]{userIndex, _getTime(dateOfUse), status, inventoryTypeIndex};
+        Object[] finderArgs = new Object[]{userIndex, _getTime(dateOfUse), status, inventoryTypeIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_USERINDEX_2);
             boolean bindDateOfUse = false;
@@ -1697,6 +1791,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             }
             sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_STATUS_2);
             sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1711,6 +1806,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 }
                 queryPos.add(status);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1730,27 +1826,31 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     private static final String _FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_DATEOFUSE_1 = "inventoryRepository.dateOfUse IS NOT NULL AND ";
     private static final String _FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_DATEOFUSE_2 = "inventoryRepository.dateOfUse != ? AND ";
     private static final String _FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_STATUS_2 = "inventoryRepository.status = ? AND ";
-    private static final String _FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_INVENTORYTYPEINDEX_2 = "inventoryRepository.inventoryTypeIndex = ?";
+    private static final String _FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_INVENTORYTYPEINDEX_2 = "inventoryRepository.inventoryTypeIndex = ? AND ";
+    private static final String _FINDER_COLUMN_USERINVENTORYBYINVENTORYTYPEINDEX_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByInventoryType;
     private FinderPath _finderPathWithoutPaginationFindByInventoryType;
     private FinderPath _finderPathCountByInventoryType;
 
 
     /**
-     * Returns all the inventory repositories where inventoryTypeIndex = &#63;.
+     * Returns all the inventory repositories where inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByInventoryType(int inventoryTypeIndex)
+    public List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        return findByInventoryType(inventoryTypeIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByInventoryType(inventoryTypeIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the inventory repositories where inventoryTypeIndex = &#63;.
+     * Returns a range of all the inventory repositories where inventoryTypeIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1764,20 +1864,21 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, int start, int end)
+    public List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end)
     {
-        return findByInventoryType(inventoryTypeIndex, start, end, null);
+        return findByInventoryType(inventoryTypeIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where inventoryTypeIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1791,6 +1892,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1798,16 +1900,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @return the ordered range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, int start, int end,
+    public List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return findByInventoryType(inventoryTypeIndex, start, end, orderByComparator, true);
+        return findByInventoryType(inventoryTypeIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where inventoryTypeIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1821,6 +1923,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1829,7 +1932,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @return the ordered range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, int start, int end,
+    public List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -1839,13 +1942,13 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByInventoryType;
-                finderArgs = new Object[]{inventoryTypeIndex};
+                finderArgs = new Object[]{inventoryTypeIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByInventoryType;
-            finderArgs = new Object[]{inventoryTypeIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{inventoryTypeIndex, companyId, start, end, orderByComparator};
         }
         List<InventoryRepository> list = null;
         if (useFinderCache)
@@ -1855,7 +1958,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             {
                 for (InventoryRepository inventoryRepository : list)
                 {
-                    if (inventoryTypeIndex != inventoryRepository.getInventoryTypeIndex())
+                    if ((inventoryTypeIndex != inventoryRepository.getInventoryTypeIndex()) || (companyId != inventoryRepository.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1868,14 +1971,15 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_INVENTORYTYPE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1892,6 +1996,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 list = (List<InventoryRepository>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1914,9 +2019,10 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the first inventory repository in the ordered set where inventoryTypeIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
@@ -1924,18 +2030,20 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             not be found
      */
     @Override
-    public InventoryRepository findByInventoryType_First(int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
-            throws NoSuchInventoryRepositoryException
+    public InventoryRepository findByInventoryType_First(int inventoryTypeIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchByInventoryType_First(inventoryTypeIndex, orderByComparator);
+        InventoryRepository inventoryRepository = fetchByInventoryType_First(inventoryTypeIndex, companyId, orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("inventoryTypeIndex=");
         sb.append(inventoryTypeIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
@@ -1943,18 +2051,20 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the first inventory repository in the ordered set where inventoryTypeIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByInventoryType_First(int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
+    public InventoryRepository fetchByInventoryType_First(int inventoryTypeIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        List<InventoryRepository> list = findByInventoryType(inventoryTypeIndex, 0, 1, orderByComparator);
+        List<InventoryRepository> list = findByInventoryType(inventoryTypeIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1965,9 +2075,10 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the last inventory repository in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
@@ -1975,18 +2086,20 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             not be found
      */
     @Override
-    public InventoryRepository findByInventoryType_Last(int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
-            throws NoSuchInventoryRepositoryException
+    public InventoryRepository findByInventoryType_Last(int inventoryTypeIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchByInventoryType_Last(inventoryTypeIndex, orderByComparator);
+        InventoryRepository inventoryRepository = fetchByInventoryType_Last(inventoryTypeIndex, companyId, orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("inventoryTypeIndex=");
         sb.append(inventoryTypeIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
@@ -1994,23 +2107,25 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the last inventory repository in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByInventoryType_Last(int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
+    public InventoryRepository fetchByInventoryType_Last(int inventoryTypeIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        int count = countByInventoryType(inventoryTypeIndex);
+        int count = countByInventoryType(inventoryTypeIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryRepository> list = findByInventoryType(inventoryTypeIndex, count - 1, count, orderByComparator);
+        List<InventoryRepository> list = findByInventoryType(inventoryTypeIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2021,10 +2136,12 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the inventory repositories before and after the current inventory
-     * repository in the ordered set where inventoryTypeIndex = &#63;.
+     * repository in the ordered set where inventoryTypeIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
@@ -2032,7 +2149,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             primary key could not be found
      */
     @Override
-    public InventoryRepository[] findByInventoryType_PrevAndNext(long inventoryRepositoryIndex, int inventoryTypeIndex,
+    public InventoryRepository[] findByInventoryType_PrevAndNext(long inventoryRepositoryIndex, int inventoryTypeIndex, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
         InventoryRepository inventoryRepository = findByPrimaryKey(inventoryRepositoryIndex);
@@ -2041,9 +2158,9 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         {
             session = openSession();
             InventoryRepository[] array = new InventoryRepositoryImpl[3];
-            array[0] = getByInventoryType_PrevAndNext(session, inventoryRepository, inventoryTypeIndex, orderByComparator, true);
+            array[0] = getByInventoryType_PrevAndNext(session, inventoryRepository, inventoryTypeIndex, companyId, orderByComparator, true);
             array[1] = inventoryRepository;
-            array[2] = getByInventoryType_PrevAndNext(session, inventoryRepository, inventoryTypeIndex, orderByComparator, false);
+            array[2] = getByInventoryType_PrevAndNext(session, inventoryRepository, inventoryTypeIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2058,20 +2175,21 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     protected InventoryRepository getByInventoryType_PrevAndNext(Session session, InventoryRepository inventoryRepository, int inventoryTypeIndex,
-            OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
         sb.append(_FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2);
+        sb.append(_FINDER_COLUMN_INVENTORYTYPE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2146,6 +2264,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(inventoryTypeIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryRepository))
@@ -2166,15 +2285,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Removes all the inventory repositories where inventoryTypeIndex = &#63; from the
-     * database.
+     * Removes all the inventory repositories where inventoryTypeIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByInventoryType(int inventoryTypeIndex)
+    public void removeByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        for (InventoryRepository inventoryRepository : findByInventoryType(inventoryTypeIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (InventoryRepository inventoryRepository : findByInventoryType(inventoryTypeIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryRepository);
         }
@@ -2182,22 +2302,25 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Returns the number of inventory repositories where inventoryTypeIndex = &#63;.
+     * Returns the number of inventory repositories where inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countByInventoryType(int inventoryTypeIndex)
+    public int countByInventoryType(int inventoryTypeIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByInventoryType;
-        Object[] finderArgs = new Object[]{inventoryTypeIndex};
+        Object[] finderArgs = new Object[]{inventoryTypeIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_INVENTORYTYPE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2206,6 +2329,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2221,30 +2345,35 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2 = "inventoryRepository.inventoryTypeIndex = ?";
+    private static final String _FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2 = "inventoryRepository.inventoryTypeIndex = ? AND ";
+    private static final String _FINDER_COLUMN_INVENTORYTYPE_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathFetchByInventoryItem;
     private FinderPath _finderPathCountByInventoryItem;
 
 
     /**
-     * Returns the inventory repository where inventoryItem = &#63; or throws a
-     * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
+     * Returns the inventory repository where inventoryItem = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchInventoryRepositoryException</code> if it could not be
+     * found.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
     @Override
-    public InventoryRepository findByInventoryItem(String inventoryItem) throws NoSuchInventoryRepositoryException
+    public InventoryRepository findByInventoryItem(String inventoryItem, long companyId) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchByInventoryItem(inventoryItem);
+        InventoryRepository inventoryRepository = fetchByInventoryItem(inventoryItem, companyId);
         if (inventoryRepository == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("inventoryItem=");
             sb.append(inventoryItem);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -2257,37 +2386,40 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Returns the inventory repository where inventoryItem = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory repository where inventoryItem = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByInventoryItem(String inventoryItem)
+    public InventoryRepository fetchByInventoryItem(String inventoryItem, long companyId)
     {
-        return fetchByInventoryItem(inventoryItem, true);
+        return fetchByInventoryItem(inventoryItem, companyId, true);
     }
 
 
     /**
-     * Returns the inventory repository where inventoryItem = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the inventory repository where inventoryItem = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByInventoryItem(String inventoryItem, boolean useFinderCache)
+    public InventoryRepository fetchByInventoryItem(String inventoryItem, long companyId, boolean useFinderCache)
     {
         inventoryItem = Objects.toString(inventoryItem, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{inventoryItem};
+            finderArgs = new Object[]{inventoryItem, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -2297,14 +2429,14 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         if (result instanceof InventoryRepository)
         {
             InventoryRepository inventoryRepository = (InventoryRepository) result;
-            if (!Objects.equals(inventoryItem, inventoryRepository.getInventoryItem()))
+            if (!Objects.equals(inventoryItem, inventoryRepository.getInventoryItem()) || (companyId != inventoryRepository.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             boolean bindInventoryItem = false;
             if (inventoryItem.isEmpty())
@@ -2316,6 +2448,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 bindInventoryItem = true;
                 sb.append(_FINDER_COLUMN_INVENTORYITEM_INVENTORYITEM_2);
             }
+            sb.append(_FINDER_COLUMN_INVENTORYITEM_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2327,6 +2460,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 {
                     queryPos.add(inventoryItem);
                 }
+                queryPos.add(companyId);
                 List<InventoryRepository> list = query.list();
                 if (list.isEmpty())
                 {
@@ -2344,9 +2478,9 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{inventoryItem};
+                                finderArgs = new Object[]{inventoryItem, companyId};
                             }
-                            _log.warn("InventoryRepositoryPersistenceImpl.fetchByInventoryItem(String, boolean) with parameters ("
+                            _log.warn("InventoryRepositoryPersistenceImpl.fetchByInventoryItem(String, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -2377,35 +2511,39 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Removes the inventory repository where inventoryItem = &#63; from the database.
+     * Removes the inventory repository where inventoryItem = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
     @Override
-    public InventoryRepository removeByInventoryItem(String inventoryItem) throws NoSuchInventoryRepositoryException
+    public InventoryRepository removeByInventoryItem(String inventoryItem, long companyId) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = findByInventoryItem(inventoryItem);
+        InventoryRepository inventoryRepository = findByInventoryItem(inventoryItem, companyId);
         return remove(inventoryRepository);
     }
 
 
     /**
-     * Returns the number of inventory repositories where inventoryItem = &#63;.
+     * Returns the number of inventory repositories where inventoryItem = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countByInventoryItem(String inventoryItem)
+    public int countByInventoryItem(String inventoryItem, long companyId)
     {
         inventoryItem = Objects.toString(inventoryItem, "");
         FinderPath finderPath = _finderPathCountByInventoryItem;
-        Object[] finderArgs = new Object[]{inventoryItem};
+        Object[] finderArgs = new Object[]{inventoryItem, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             boolean bindInventoryItem = false;
             if (inventoryItem.isEmpty())
@@ -2417,6 +2555,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 bindInventoryItem = true;
                 sb.append(_FINDER_COLUMN_INVENTORYITEM_INVENTORYITEM_2);
             }
+            sb.append(_FINDER_COLUMN_INVENTORYITEM_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2428,6 +2567,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 {
                     queryPos.add(inventoryItem);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2443,35 +2583,40 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_INVENTORYITEM_INVENTORYITEM_2 = "inventoryRepository.inventoryItem = ?";
-    private static final String _FINDER_COLUMN_INVENTORYITEM_INVENTORYITEM_3 = "(inventoryRepository.inventoryItem IS NULL OR inventoryRepository.inventoryItem = '')";
+    private static final String _FINDER_COLUMN_INVENTORYITEM_INVENTORYITEM_2 = "inventoryRepository.inventoryItem = ? AND ";
+    private static final String _FINDER_COLUMN_INVENTORYITEM_INVENTORYITEM_3 = "(inventoryRepository.inventoryItem IS NULL OR inventoryRepository.inventoryItem = '') AND ";
+    private static final String _FINDER_COLUMN_INVENTORYITEM_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathFetchBySubscriberAndInventory;
     private FinderPath _finderPathCountBySubscriberAndInventory;
 
 
     /**
      * Returns the inventory repository where userIndex = &#63; and inventoryTypeIndex =
-     * &#63; or throws a <code>NoSuchInventoryRepositoryException</code> if it could not
-     * be found.
+     * &#63; and companyId = &#63; or throws a
+     * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
     @Override
-    public InventoryRepository findBySubscriberAndInventory(long userIndex, int inventoryTypeIndex) throws NoSuchInventoryRepositoryException
+    public InventoryRepository findBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId)
+            throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchBySubscriberAndInventory(userIndex, inventoryTypeIndex);
+        InventoryRepository inventoryRepository = fetchBySubscriberAndInventory(userIndex, inventoryTypeIndex, companyId);
         if (inventoryRepository == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("userIndex=");
             sb.append(userIndex);
             sb.append(", inventoryTypeIndex=");
             sb.append(inventoryTypeIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -2485,38 +2630,41 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the inventory repository where userIndex = &#63; and inventoryTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found.
+     * Uses the finder cache.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySubscriberAndInventory(long userIndex, int inventoryTypeIndex)
+    public InventoryRepository fetchBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId)
     {
-        return fetchBySubscriberAndInventory(userIndex, inventoryTypeIndex, true);
+        return fetchBySubscriberAndInventory(userIndex, inventoryTypeIndex, companyId, true);
     }
 
 
     /**
      * Returns the inventory repository where userIndex = &#63; and inventoryTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, boolean useFinderCache)
+    public InventoryRepository fetchBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{userIndex, inventoryTypeIndex};
+            finderArgs = new Object[]{userIndex, inventoryTypeIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -2526,17 +2674,19 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         if (result instanceof InventoryRepository)
         {
             InventoryRepository inventoryRepository = (InventoryRepository) result;
-            if ((userIndex != inventoryRepository.getUserIndex()) || (inventoryTypeIndex != inventoryRepository.getInventoryTypeIndex()))
+            if ((userIndex != inventoryRepository.getUserIndex()) || (inventoryTypeIndex != inventoryRepository.getInventoryTypeIndex())
+                    || (companyId != inventoryRepository.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERANDINVENTORY_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIBERANDINVENTORY_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERANDINVENTORY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2546,6 +2696,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 List<InventoryRepository> list = query.list();
                 if (list.isEmpty())
                 {
@@ -2563,9 +2714,9 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{userIndex, inventoryTypeIndex};
+                                finderArgs = new Object[]{userIndex, inventoryTypeIndex, companyId};
                             }
-                            _log.warn("InventoryRepositoryPersistenceImpl.fetchBySubscriberAndInventory(long, int, boolean) with parameters ("
+                            _log.warn("InventoryRepositoryPersistenceImpl.fetchBySubscriberAndInventory(long, int, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -2597,40 +2748,44 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Removes the inventory repository where userIndex = &#63; and inventoryTypeIndex =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
     @Override
-    public InventoryRepository removeBySubscriberAndInventory(long userIndex, int inventoryTypeIndex) throws NoSuchInventoryRepositoryException
+    public InventoryRepository removeBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId)
+            throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = findBySubscriberAndInventory(userIndex, inventoryTypeIndex);
+        InventoryRepository inventoryRepository = findBySubscriberAndInventory(userIndex, inventoryTypeIndex, companyId);
         return remove(inventoryRepository);
     }
 
 
     /**
      * Returns the number of inventory repositories where userIndex = &#63; and
-     * inventoryTypeIndex = &#63;.
+     * inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countBySubscriberAndInventory(long userIndex, int inventoryTypeIndex)
+    public int countBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberAndInventory;
-        Object[] finderArgs = new Object[]{userIndex, inventoryTypeIndex};
+        Object[] finderArgs = new Object[]{userIndex, inventoryTypeIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERANDINVENTORY_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIBERANDINVENTORY_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERANDINVENTORY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2640,6 +2795,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2656,32 +2812,34 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     }
 
     private static final String _FINDER_COLUMN_SUBSCRIBERANDINVENTORY_USERINDEX_2 = "inventoryRepository.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBERANDINVENTORY_INVENTORYTYPEINDEX_2 = "inventoryRepository.inventoryTypeIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERANDINVENTORY_INVENTORYTYPEINDEX_2 = "inventoryRepository.inventoryTypeIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERANDINVENTORY_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathFetchByInventoryTypeAndSerialNumber;
     private FinderPath _finderPathCountByInventoryTypeAndSerialNumber;
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and serialNumber
-     * = &#63; and location = &#63; and status = &#63; or throws a
+     * = &#63; and location = &#63; and status = &#63; and companyId = &#63; or throws a
      * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
     @Override
-    public InventoryRepository findByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status)
-            throws NoSuchInventoryRepositoryException
+    public InventoryRepository findByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status,
+            long companyId) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status);
+        InventoryRepository inventoryRepository = fetchByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, companyId);
         if (inventoryRepository == null)
         {
-            StringBundler sb = new StringBundler(10);
+            StringBundler sb = new StringBundler(12);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("inventoryTypeIndex=");
             sb.append(inventoryTypeIndex);
@@ -2691,6 +2849,8 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             sb.append(location);
             sb.append(", status=");
             sb.append(status);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -2704,46 +2864,49 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and serialNumber
-     * = &#63; and location = &#63; and status = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
+     * = &#63; and location = &#63; and status = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status)
+    public InventoryRepository fetchByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status,
+            long companyId)
     {
-        return fetchByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, true);
+        return fetchByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, companyId, true);
     }
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and serialNumber
-     * = &#63; and location = &#63; and status = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
+     * = &#63; and location = &#63; and status = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
     public InventoryRepository fetchByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status,
-            boolean useFinderCache)
+            long companyId, boolean useFinderCache)
     {
         serialNumber = Objects.toString(serialNumber, "");
         location = Objects.toString(location, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{inventoryTypeIndex, serialNumber, location, status};
+            finderArgs = new Object[]{inventoryTypeIndex, serialNumber, location, status, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -2755,14 +2918,15 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             InventoryRepository inventoryRepository = (InventoryRepository) result;
             if ((inventoryTypeIndex != inventoryRepository.getInventoryTypeIndex())
                     || !Objects.equals(serialNumber, inventoryRepository.getSerialNumber())
-                    || !Objects.equals(location, inventoryRepository.getLocation()) || (status != inventoryRepository.getStatus()))
+                    || !Objects.equals(location, inventoryRepository.getLocation()) || (status != inventoryRepository.getStatus())
+                    || (companyId != inventoryRepository.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(7);
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_INVENTORYTYPEINDEX_2);
             boolean bindSerialNumber = false;
@@ -2786,6 +2950,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_LOCATION_2);
             }
             sb.append(_FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_STATUS_2);
+            sb.append(_FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2803,6 +2968,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(location);
                 }
                 queryPos.add(status);
+                queryPos.add(companyId);
                 List<InventoryRepository> list = query.list();
                 if (list.isEmpty())
                 {
@@ -2820,10 +2986,10 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{inventoryTypeIndex, serialNumber, location, status};
+                                finderArgs = new Object[]{inventoryTypeIndex, serialNumber, location, status, companyId};
                             }
                             _log.warn(
-                                    "InventoryRepositoryPersistenceImpl.fetchByInventoryTypeAndSerialNumber(int, String, String, int, boolean) with parameters ("
+                                    "InventoryRepositoryPersistenceImpl.fetchByInventoryTypeAndSerialNumber(int, String, String, int, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -2855,44 +3021,47 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Removes the inventory repository where inventoryTypeIndex = &#63; and serialNumber
-     * = &#63; and location = &#63; and status = &#63; from the database.
+     * = &#63; and location = &#63; and status = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
     @Override
-    public InventoryRepository removeByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status)
-            throws NoSuchInventoryRepositoryException
+    public InventoryRepository removeByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status,
+            long companyId) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = findByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status);
+        InventoryRepository inventoryRepository = findByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, companyId);
         return remove(inventoryRepository);
     }
 
 
     /**
      * Returns the number of inventory repositories where inventoryTypeIndex = &#63; and
-     * serialNumber = &#63; and location = &#63; and status = &#63;.
+     * serialNumber = &#63; and location = &#63; and status = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status)
+    public int countByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status, long companyId)
     {
         serialNumber = Objects.toString(serialNumber, "");
         location = Objects.toString(location, "");
         FinderPath finderPath = _finderPathCountByInventoryTypeAndSerialNumber;
-        Object[] finderArgs = new Object[]{inventoryTypeIndex, serialNumber, location, status};
+        Object[] finderArgs = new Object[]{inventoryTypeIndex, serialNumber, location, status, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_INVENTORYTYPEINDEX_2);
             boolean bindSerialNumber = false;
@@ -2916,6 +3085,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_LOCATION_2);
             }
             sb.append(_FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_STATUS_2);
+            sb.append(_FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2933,6 +3103,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(location);
                 }
                 queryPos.add(status);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2953,31 +3124,33 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     private static final String _FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_SERIALNUMBER_3 = "(inventoryRepository.serialNumber IS NULL OR inventoryRepository.serialNumber = '') AND ";
     private static final String _FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_LOCATION_2 = "inventoryRepository.location = ? AND ";
     private static final String _FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_LOCATION_3 = "(inventoryRepository.location IS NULL OR inventoryRepository.location = '') AND ";
-    private static final String _FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_STATUS_2 = "inventoryRepository.status = ?";
+    private static final String _FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_STATUS_2 = "inventoryRepository.status = ? AND ";
+    private static final String _FINDER_COLUMN_INVENTORYTYPEANDSERIALNUMBER_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathFetchByRandomAvailableInventory;
     private FinderPath _finderPathCountByRandomAvailableInventory;
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and location =
-     * &#63; and status = &#63; or throws a
+     * &#63; and status = &#63; and companyId = &#63; or throws a
      * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
     @Override
-    public InventoryRepository findByRandomAvailableInventory(int inventoryTypeIndex, String location, int status)
+    public InventoryRepository findByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId)
             throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchByRandomAvailableInventory(inventoryTypeIndex, location, status);
+        InventoryRepository inventoryRepository = fetchByRandomAvailableInventory(inventoryTypeIndex, location, status, companyId);
         if (inventoryRepository == null)
         {
-            StringBundler sb = new StringBundler(8);
+            StringBundler sb = new StringBundler(10);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("inventoryTypeIndex=");
             sb.append(inventoryTypeIndex);
@@ -2985,6 +3158,8 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             sb.append(location);
             sb.append(", status=");
             sb.append(status);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -2998,42 +3173,45 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and location =
-     * &#63; and status = &#63; or returns <code>null</code> if it could not be found.
-     * Uses the finder cache.
+     * &#63; and status = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByRandomAvailableInventory(int inventoryTypeIndex, String location, int status)
+    public InventoryRepository fetchByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId)
     {
-        return fetchByRandomAvailableInventory(inventoryTypeIndex, location, status, true);
+        return fetchByRandomAvailableInventory(inventoryTypeIndex, location, status, companyId, true);
     }
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and location =
-     * &#63; and status = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * &#63; and status = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, boolean useFinderCache)
+    public InventoryRepository fetchByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId,
+            boolean useFinderCache)
     {
         location = Objects.toString(location, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{inventoryTypeIndex, location, status};
+            finderArgs = new Object[]{inventoryTypeIndex, location, status, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -3044,14 +3222,14 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         {
             InventoryRepository inventoryRepository = (InventoryRepository) result;
             if ((inventoryTypeIndex != inventoryRepository.getInventoryTypeIndex()) || !Objects.equals(location, inventoryRepository.getLocation())
-                    || (status != inventoryRepository.getStatus()))
+                    || (status != inventoryRepository.getStatus()) || (companyId != inventoryRepository.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_INVENTORYTYPEINDEX_2);
             boolean bindLocation = false;
@@ -3065,6 +3243,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_LOCATION_2);
             }
             sb.append(_FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_STATUS_2);
+            sb.append(_FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3078,6 +3257,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(location);
                 }
                 queryPos.add(status);
+                queryPos.add(companyId);
                 List<InventoryRepository> list = query.list();
                 if (list.isEmpty())
                 {
@@ -3095,10 +3275,10 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{inventoryTypeIndex, location, status};
+                                finderArgs = new Object[]{inventoryTypeIndex, location, status, companyId};
                             }
                             _log.warn(
-                                    "InventoryRepositoryPersistenceImpl.fetchByRandomAvailableInventory(int, String, int, boolean) with parameters ("
+                                    "InventoryRepositoryPersistenceImpl.fetchByRandomAvailableInventory(int, String, int, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -3130,41 +3310,43 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Removes the inventory repository where inventoryTypeIndex = &#63; and location =
-     * &#63; and status = &#63; from the database.
+     * &#63; and status = &#63; and companyId = &#63; from the database.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
     @Override
-    public InventoryRepository removeByRandomAvailableInventory(int inventoryTypeIndex, String location, int status)
+    public InventoryRepository removeByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId)
             throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = findByRandomAvailableInventory(inventoryTypeIndex, location, status);
+        InventoryRepository inventoryRepository = findByRandomAvailableInventory(inventoryTypeIndex, location, status, companyId);
         return remove(inventoryRepository);
     }
 
 
     /**
      * Returns the number of inventory repositories where inventoryTypeIndex = &#63; and
-     * location = &#63; and status = &#63;.
+     * location = &#63; and status = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countByRandomAvailableInventory(int inventoryTypeIndex, String location, int status)
+    public int countByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId)
     {
         location = Objects.toString(location, "");
         FinderPath finderPath = _finderPathCountByRandomAvailableInventory;
-        Object[] finderArgs = new Object[]{inventoryTypeIndex, location, status};
+        Object[] finderArgs = new Object[]{inventoryTypeIndex, location, status, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_INVENTORYTYPEINDEX_2);
             boolean bindLocation = false;
@@ -3178,6 +3360,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_LOCATION_2);
             }
             sb.append(_FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_STATUS_2);
+            sb.append(_FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3191,6 +3374,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(location);
                 }
                 queryPos.add(status);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3209,33 +3393,39 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     private static final String _FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_INVENTORYTYPEINDEX_2 = "inventoryRepository.inventoryTypeIndex = ? AND ";
     private static final String _FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_LOCATION_2 = "inventoryRepository.location = ? AND ";
     private static final String _FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_LOCATION_3 = "(inventoryRepository.location IS NULL OR inventoryRepository.location = '') AND ";
-    private static final String _FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_STATUS_2 = "inventoryRepository.status = ?";
+    private static final String _FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_STATUS_2 = "inventoryRepository.status = ? AND ";
+    private static final String _FINDER_COLUMN_RANDOMAVAILABLEINVENTORY_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathFetchBySerialNumberAndLocation;
     private FinderPath _finderPathCountBySerialNumberAndLocation;
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and location = &#63; or
-     * throws a <code>NoSuchInventoryRepositoryException</code> if it could not be found.
+     * Returns the inventory repository where serialNumber = &#63; and location = &#63;
+     * and companyId = &#63; or throws a <code>NoSuchInventoryRepositoryException</code>
+     * if it could not be found.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
     @Override
-    public InventoryRepository findBySerialNumberAndLocation(String serialNumber, String location) throws NoSuchInventoryRepositoryException
+    public InventoryRepository findBySerialNumberAndLocation(String serialNumber, String location, long companyId)
+            throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchBySerialNumberAndLocation(serialNumber, location);
+        InventoryRepository inventoryRepository = fetchBySerialNumberAndLocation(serialNumber, location, companyId);
         if (inventoryRepository == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("serialNumber=");
             sb.append(serialNumber);
             sb.append(", location=");
             sb.append(location);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -3248,41 +3438,44 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and location = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory repository where serialNumber = &#63; and location = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found. Uses
+     * the finder cache.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumberAndLocation(String serialNumber, String location)
+    public InventoryRepository fetchBySerialNumberAndLocation(String serialNumber, String location, long companyId)
     {
-        return fetchBySerialNumberAndLocation(serialNumber, location, true);
+        return fetchBySerialNumberAndLocation(serialNumber, location, companyId, true);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and location = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * Returns the inventory repository where serialNumber = &#63; and location = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumberAndLocation(String serialNumber, String location, boolean useFinderCache)
+    public InventoryRepository fetchBySerialNumberAndLocation(String serialNumber, String location, long companyId, boolean useFinderCache)
     {
         serialNumber = Objects.toString(serialNumber, "");
         location = Objects.toString(location, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{serialNumber, location};
+            finderArgs = new Object[]{serialNumber, location, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -3292,14 +3485,15 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         if (result instanceof InventoryRepository)
         {
             InventoryRepository inventoryRepository = (InventoryRepository) result;
-            if (!Objects.equals(serialNumber, inventoryRepository.getSerialNumber()) || !Objects.equals(location, inventoryRepository.getLocation()))
+            if (!Objects.equals(serialNumber, inventoryRepository.getSerialNumber()) || !Objects.equals(location, inventoryRepository.getLocation())
+                    || (companyId != inventoryRepository.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -3321,6 +3515,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 bindLocation = true;
                 sb.append(_FINDER_COLUMN_SERIALNUMBERANDLOCATION_LOCATION_2);
             }
+            sb.append(_FINDER_COLUMN_SERIALNUMBERANDLOCATION_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3336,6 +3531,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 {
                     queryPos.add(location);
                 }
+                queryPos.add(companyId);
                 List<InventoryRepository> list = query.list();
                 if (list.isEmpty())
                 {
@@ -3353,11 +3549,12 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{serialNumber, location};
+                                finderArgs = new Object[]{serialNumber, location, companyId};
                             }
-                            _log.warn("InventoryRepositoryPersistenceImpl.fetchBySerialNumberAndLocation(String, String, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                            _log.warn(
+                                    "InventoryRepositoryPersistenceImpl.fetchBySerialNumberAndLocation(String, String, long, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
                     InventoryRepository inventoryRepository = list.get(0);
@@ -3387,39 +3584,42 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Removes the inventory repository where serialNumber = &#63; and location = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
     @Override
-    public InventoryRepository removeBySerialNumberAndLocation(String serialNumber, String location) throws NoSuchInventoryRepositoryException
+    public InventoryRepository removeBySerialNumberAndLocation(String serialNumber, String location, long companyId)
+            throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = findBySerialNumberAndLocation(serialNumber, location);
+        InventoryRepository inventoryRepository = findBySerialNumberAndLocation(serialNumber, location, companyId);
         return remove(inventoryRepository);
     }
 
 
     /**
      * Returns the number of inventory repositories where serialNumber = &#63; and
-     * location = &#63;.
+     * location = &#63; and companyId = &#63;.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countBySerialNumberAndLocation(String serialNumber, String location)
+    public int countBySerialNumberAndLocation(String serialNumber, String location, long companyId)
     {
         serialNumber = Objects.toString(serialNumber, "");
         location = Objects.toString(location, "");
         FinderPath finderPath = _finderPathCountBySerialNumberAndLocation;
-        Object[] finderArgs = new Object[]{serialNumber, location};
+        Object[] finderArgs = new Object[]{serialNumber, location, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -3441,6 +3641,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 bindLocation = true;
                 sb.append(_FINDER_COLUMN_SERIALNUMBERANDLOCATION_LOCATION_2);
             }
+            sb.append(_FINDER_COLUMN_SERIALNUMBERANDLOCATION_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3456,6 +3657,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 {
                     queryPos.add(location);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3473,34 +3675,39 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     private static final String _FINDER_COLUMN_SERIALNUMBERANDLOCATION_SERIALNUMBER_2 = "inventoryRepository.serialNumber = ? AND ";
     private static final String _FINDER_COLUMN_SERIALNUMBERANDLOCATION_SERIALNUMBER_3 = "(inventoryRepository.serialNumber IS NULL OR inventoryRepository.serialNumber = '') AND ";
-    private static final String _FINDER_COLUMN_SERIALNUMBERANDLOCATION_LOCATION_2 = "inventoryRepository.location = ?";
-    private static final String _FINDER_COLUMN_SERIALNUMBERANDLOCATION_LOCATION_3 = "(inventoryRepository.location IS NULL OR inventoryRepository.location = '')";
+    private static final String _FINDER_COLUMN_SERIALNUMBERANDLOCATION_LOCATION_2 = "inventoryRepository.location = ? AND ";
+    private static final String _FINDER_COLUMN_SERIALNUMBERANDLOCATION_LOCATION_3 = "(inventoryRepository.location IS NULL OR inventoryRepository.location = '') AND ";
+    private static final String _FINDER_COLUMN_SERIALNUMBERANDLOCATION_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathFetchBySerialNumberAndStatus;
     private FinderPath _finderPathCountBySerialNumberAndStatus;
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and status = &#63; or
-     * throws a <code>NoSuchInventoryRepositoryException</code> if it could not be found.
+     * Returns the inventory repository where serialNumber = &#63; and status = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchInventoryRepositoryException</code> if it
+     * could not be found.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
     @Override
-    public InventoryRepository findBySerialNumberAndStatus(String serialNumber, int status) throws NoSuchInventoryRepositoryException
+    public InventoryRepository findBySerialNumberAndStatus(String serialNumber, int status, long companyId) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchBySerialNumberAndStatus(serialNumber, status);
+        InventoryRepository inventoryRepository = fetchBySerialNumberAndStatus(serialNumber, status, companyId);
         if (inventoryRepository == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("serialNumber=");
             sb.append(serialNumber);
             sb.append(", status=");
             sb.append(status);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -3513,40 +3720,43 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and status = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory repository where serialNumber = &#63; and status = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumberAndStatus(String serialNumber, int status)
+    public InventoryRepository fetchBySerialNumberAndStatus(String serialNumber, int status, long companyId)
     {
-        return fetchBySerialNumberAndStatus(serialNumber, status, true);
+        return fetchBySerialNumberAndStatus(serialNumber, status, companyId, true);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and status = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * Returns the inventory repository where serialNumber = &#63; and status = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumberAndStatus(String serialNumber, int status, boolean useFinderCache)
+    public InventoryRepository fetchBySerialNumberAndStatus(String serialNumber, int status, long companyId, boolean useFinderCache)
     {
         serialNumber = Objects.toString(serialNumber, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{serialNumber, status};
+            finderArgs = new Object[]{serialNumber, status, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -3556,14 +3766,15 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         if (result instanceof InventoryRepository)
         {
             InventoryRepository inventoryRepository = (InventoryRepository) result;
-            if (!Objects.equals(serialNumber, inventoryRepository.getSerialNumber()) || (status != inventoryRepository.getStatus()))
+            if (!Objects.equals(serialNumber, inventoryRepository.getSerialNumber()) || (status != inventoryRepository.getStatus())
+                    || (companyId != inventoryRepository.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -3576,6 +3787,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_SERIALNUMBERANDSTATUS_SERIALNUMBER_2);
             }
             sb.append(_FINDER_COLUMN_SERIALNUMBERANDSTATUS_STATUS_2);
+            sb.append(_FINDER_COLUMN_SERIALNUMBERANDSTATUS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3588,6 +3800,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(serialNumber);
                 }
                 queryPos.add(status);
+                queryPos.add(companyId);
                 List<InventoryRepository> list = query.list();
                 if (list.isEmpty())
                 {
@@ -3605,9 +3818,9 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{serialNumber, status};
+                                finderArgs = new Object[]{serialNumber, status, companyId};
                             }
-                            _log.warn("InventoryRepositoryPersistenceImpl.fetchBySerialNumberAndStatus(String, int, boolean) with parameters ("
+                            _log.warn("InventoryRepositoryPersistenceImpl.fetchBySerialNumberAndStatus(String, int, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -3638,39 +3851,42 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Removes the inventory repository where serialNumber = &#63; and status = &#63; from
-     * the database.
+     * Removes the inventory repository where serialNumber = &#63; and status = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
     @Override
-    public InventoryRepository removeBySerialNumberAndStatus(String serialNumber, int status) throws NoSuchInventoryRepositoryException
+    public InventoryRepository removeBySerialNumberAndStatus(String serialNumber, int status, long companyId)
+            throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = findBySerialNumberAndStatus(serialNumber, status);
+        InventoryRepository inventoryRepository = findBySerialNumberAndStatus(serialNumber, status, companyId);
         return remove(inventoryRepository);
     }
 
 
     /**
      * Returns the number of inventory repositories where serialNumber = &#63; and status
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countBySerialNumberAndStatus(String serialNumber, int status)
+    public int countBySerialNumberAndStatus(String serialNumber, int status, long companyId)
     {
         serialNumber = Objects.toString(serialNumber, "");
         FinderPath finderPath = _finderPathCountBySerialNumberAndStatus;
-        Object[] finderArgs = new Object[]{serialNumber, status};
+        Object[] finderArgs = new Object[]{serialNumber, status, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -3683,6 +3899,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_SERIALNUMBERANDSTATUS_SERIALNUMBER_2);
             }
             sb.append(_FINDER_COLUMN_SERIALNUMBERANDSTATUS_STATUS_2);
+            sb.append(_FINDER_COLUMN_SERIALNUMBERANDSTATUS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3695,6 +3912,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(serialNumber);
                 }
                 queryPos.add(status);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3712,30 +3930,35 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     private static final String _FINDER_COLUMN_SERIALNUMBERANDSTATUS_SERIALNUMBER_2 = "inventoryRepository.serialNumber = ? AND ";
     private static final String _FINDER_COLUMN_SERIALNUMBERANDSTATUS_SERIALNUMBER_3 = "(inventoryRepository.serialNumber IS NULL OR inventoryRepository.serialNumber = '') AND ";
-    private static final String _FINDER_COLUMN_SERIALNUMBERANDSTATUS_STATUS_2 = "inventoryRepository.status = ?";
+    private static final String _FINDER_COLUMN_SERIALNUMBERANDSTATUS_STATUS_2 = "inventoryRepository.status = ? AND ";
+    private static final String _FINDER_COLUMN_SERIALNUMBERANDSTATUS_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathFetchBySerialNumber;
     private FinderPath _finderPathCountBySerialNumber;
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; or throws a
-     * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
+     * Returns the inventory repository where serialNumber = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchInventoryRepositoryException</code> if it could not be
+     * found.
      *
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
     @Override
-    public InventoryRepository findBySerialNumber(String serialNumber) throws NoSuchInventoryRepositoryException
+    public InventoryRepository findBySerialNumber(String serialNumber, long companyId) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchBySerialNumber(serialNumber);
+        InventoryRepository inventoryRepository = fetchBySerialNumber(serialNumber, companyId);
         if (inventoryRepository == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("serialNumber=");
             sb.append(serialNumber);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -3748,37 +3971,40 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory repository where serialNumber = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumber(String serialNumber)
+    public InventoryRepository fetchBySerialNumber(String serialNumber, long companyId)
     {
-        return fetchBySerialNumber(serialNumber, true);
+        return fetchBySerialNumber(serialNumber, companyId, true);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the inventory repository where serialNumber = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumber(String serialNumber, boolean useFinderCache)
+    public InventoryRepository fetchBySerialNumber(String serialNumber, long companyId, boolean useFinderCache)
     {
         serialNumber = Objects.toString(serialNumber, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{serialNumber};
+            finderArgs = new Object[]{serialNumber, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -3788,14 +4014,14 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         if (result instanceof InventoryRepository)
         {
             InventoryRepository inventoryRepository = (InventoryRepository) result;
-            if (!Objects.equals(serialNumber, inventoryRepository.getSerialNumber()))
+            if (!Objects.equals(serialNumber, inventoryRepository.getSerialNumber()) || (companyId != inventoryRepository.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -3807,6 +4033,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 bindSerialNumber = true;
                 sb.append(_FINDER_COLUMN_SERIALNUMBER_SERIALNUMBER_2);
             }
+            sb.append(_FINDER_COLUMN_SERIALNUMBER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3818,6 +4045,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 {
                     queryPos.add(serialNumber);
                 }
+                queryPos.add(companyId);
                 List<InventoryRepository> list = query.list();
                 if (list.isEmpty())
                 {
@@ -3835,9 +4063,9 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{serialNumber};
+                                finderArgs = new Object[]{serialNumber, companyId};
                             }
-                            _log.warn("InventoryRepositoryPersistenceImpl.fetchBySerialNumber(String, boolean) with parameters ("
+                            _log.warn("InventoryRepositoryPersistenceImpl.fetchBySerialNumber(String, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -3868,35 +4096,39 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     /**
-     * Removes the inventory repository where serialNumber = &#63; from the database.
+     * Removes the inventory repository where serialNumber = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
     @Override
-    public InventoryRepository removeBySerialNumber(String serialNumber) throws NoSuchInventoryRepositoryException
+    public InventoryRepository removeBySerialNumber(String serialNumber, long companyId) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = findBySerialNumber(serialNumber);
+        InventoryRepository inventoryRepository = findBySerialNumber(serialNumber, companyId);
         return remove(inventoryRepository);
     }
 
 
     /**
-     * Returns the number of inventory repositories where serialNumber = &#63;.
+     * Returns the number of inventory repositories where serialNumber = &#63; and
+     * companyId = &#63;.
      *
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countBySerialNumber(String serialNumber)
+    public int countBySerialNumber(String serialNumber, long companyId)
     {
         serialNumber = Objects.toString(serialNumber, "");
         FinderPath finderPath = _finderPathCountBySerialNumber;
-        Object[] finderArgs = new Object[]{serialNumber};
+        Object[] finderArgs = new Object[]{serialNumber, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -3908,6 +4140,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 bindSerialNumber = true;
                 sb.append(_FINDER_COLUMN_SERIALNUMBER_SERIALNUMBER_2);
             }
+            sb.append(_FINDER_COLUMN_SERIALNUMBER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3919,6 +4152,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 {
                     queryPos.add(serialNumber);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3934,35 +4168,40 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SERIALNUMBER_SERIALNUMBER_2 = "inventoryRepository.serialNumber = ?";
-    private static final String _FINDER_COLUMN_SERIALNUMBER_SERIALNUMBER_3 = "(inventoryRepository.serialNumber IS NULL OR inventoryRepository.serialNumber = '')";
+    private static final String _FINDER_COLUMN_SERIALNUMBER_SERIALNUMBER_2 = "inventoryRepository.serialNumber = ? AND ";
+    private static final String _FINDER_COLUMN_SERIALNUMBER_SERIALNUMBER_3 = "(inventoryRepository.serialNumber IS NULL OR inventoryRepository.serialNumber = '') AND ";
+    private static final String _FINDER_COLUMN_SERIALNUMBER_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathFetchBySerialNumberAndSubscriberIndex;
     private FinderPath _finderPathCountBySerialNumberAndSubscriberIndex;
 
 
     /**
      * Returns the inventory repository where serialNumber = &#63; and userIndex = &#63;
-     * or throws a <code>NoSuchInventoryRepositoryException</code> if it could not be
-     * found.
+     * and companyId = &#63; or throws a <code>NoSuchInventoryRepositoryException</code>
+     * if it could not be found.
      *
      * @param serialNumber the serial number
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
     @Override
-    public InventoryRepository findBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex) throws NoSuchInventoryRepositoryException
+    public InventoryRepository findBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId)
+            throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchBySerialNumberAndSubscriberIndex(serialNumber, userIndex);
+        InventoryRepository inventoryRepository = fetchBySerialNumberAndSubscriberIndex(serialNumber, userIndex, companyId);
         if (inventoryRepository == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("serialNumber=");
             sb.append(serialNumber);
             sb.append(", userIndex=");
             sb.append(userIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -3976,39 +4215,42 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the inventory repository where serialNumber = &#63; and userIndex = &#63;
-     * or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * and companyId = &#63; or returns <code>null</code> if it could not be found. Uses
+     * the finder cache.
      *
      * @param serialNumber the serial number
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex)
+    public InventoryRepository fetchBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId)
     {
-        return fetchBySerialNumberAndSubscriberIndex(serialNumber, userIndex, true);
+        return fetchBySerialNumberAndSubscriberIndex(serialNumber, userIndex, companyId, true);
     }
 
 
     /**
      * Returns the inventory repository where serialNumber = &#63; and userIndex = &#63;
-     * or returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param serialNumber the serial number
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, boolean useFinderCache)
+    public InventoryRepository fetchBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId, boolean useFinderCache)
     {
         serialNumber = Objects.toString(serialNumber, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{serialNumber, userIndex};
+            finderArgs = new Object[]{serialNumber, userIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -4018,14 +4260,15 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         if (result instanceof InventoryRepository)
         {
             InventoryRepository inventoryRepository = (InventoryRepository) result;
-            if (!Objects.equals(serialNumber, inventoryRepository.getSerialNumber()) || (userIndex != inventoryRepository.getUserIndex()))
+            if (!Objects.equals(serialNumber, inventoryRepository.getSerialNumber()) || (userIndex != inventoryRepository.getUserIndex())
+                    || (companyId != inventoryRepository.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -4038,6 +4281,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_SERIALNUMBER_2);
             }
             sb.append(_FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -4050,6 +4294,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(serialNumber);
                 }
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 List<InventoryRepository> list = query.list();
                 if (list.isEmpty())
                 {
@@ -4067,10 +4312,10 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{serialNumber, userIndex};
+                                finderArgs = new Object[]{serialNumber, userIndex, companyId};
                             }
                             _log.warn(
-                                    "InventoryRepositoryPersistenceImpl.fetchBySerialNumberAndSubscriberIndex(String, long, boolean) with parameters ("
+                                    "InventoryRepositoryPersistenceImpl.fetchBySerialNumberAndSubscriberIndex(String, long, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -4102,38 +4347,41 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Removes the inventory repository where serialNumber = &#63; and userIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param serialNumber the serial number
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
     @Override
-    public InventoryRepository removeBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex) throws NoSuchInventoryRepositoryException
+    public InventoryRepository removeBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId)
+            throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = findBySerialNumberAndSubscriberIndex(serialNumber, userIndex);
+        InventoryRepository inventoryRepository = findBySerialNumberAndSubscriberIndex(serialNumber, userIndex, companyId);
         return remove(inventoryRepository);
     }
 
 
     /**
      * Returns the number of inventory repositories where serialNumber = &#63; and
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * @param serialNumber the serial number
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex)
+    public int countBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId)
     {
         serialNumber = Objects.toString(serialNumber, "");
         FinderPath finderPath = _finderPathCountBySerialNumberAndSubscriberIndex;
-        Object[] finderArgs = new Object[]{serialNumber, userIndex};
+        Object[] finderArgs = new Object[]{serialNumber, userIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -4146,6 +4394,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_SERIALNUMBER_2);
             }
             sb.append(_FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -4158,6 +4407,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(serialNumber);
                 }
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -4175,31 +4425,33 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     private static final String _FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_SERIALNUMBER_2 = "inventoryRepository.serialNumber = ? AND ";
     private static final String _FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_SERIALNUMBER_3 = "(inventoryRepository.serialNumber IS NULL OR inventoryRepository.serialNumber = '') AND ";
-    private static final String _FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_USERINDEX_2 = "inventoryRepository.userIndex = ?";
+    private static final String _FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_USERINDEX_2 = "inventoryRepository.userIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERIALNUMBERANDSUBSCRIBERINDEX_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathFetchBySerialNumberLocationAndSubscriberIndex;
     private FinderPath _finderPathCountBySerialNumberLocationAndSubscriberIndex;
 
 
     /**
      * Returns the inventory repository where serialNumber = &#63; and location = &#63;
-     * and userIndex = &#63; or throws a <code>NoSuchInventoryRepositoryException</code>
-     * if it could not be found.
+     * and userIndex = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
     @Override
-    public InventoryRepository findBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex)
+    public InventoryRepository findBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex, long companyId)
             throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex);
+        InventoryRepository inventoryRepository = fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, companyId);
         if (inventoryRepository == null)
         {
-            StringBundler sb = new StringBundler(8);
+            StringBundler sb = new StringBundler(10);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("serialNumber=");
             sb.append(serialNumber);
@@ -4207,6 +4459,8 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             sb.append(location);
             sb.append(", userIndex=");
             sb.append(userIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -4220,36 +4474,38 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the inventory repository where serialNumber = &#63; and location = &#63;
-     * and userIndex = &#63; or returns <code>null</code> if it could not be found. Uses
-     * the finder cache.
+     * and userIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex)
+    public InventoryRepository fetchBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex, long companyId)
     {
-        return fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, true);
+        return fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, companyId, true);
     }
 
 
     /**
      * Returns the inventory repository where serialNumber = &#63; and location = &#63;
-     * and userIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * and userIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex,
+    public InventoryRepository fetchBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex, long companyId,
             boolean useFinderCache)
     {
         serialNumber = Objects.toString(serialNumber, "");
@@ -4257,7 +4513,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{serialNumber, location, userIndex};
+            finderArgs = new Object[]{serialNumber, location, userIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -4268,14 +4524,14 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         {
             InventoryRepository inventoryRepository = (InventoryRepository) result;
             if (!Objects.equals(serialNumber, inventoryRepository.getSerialNumber()) || !Objects.equals(location, inventoryRepository.getLocation())
-                    || (userIndex != inventoryRepository.getUserIndex()))
+                    || (userIndex != inventoryRepository.getUserIndex()) || (companyId != inventoryRepository.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -4298,6 +4554,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_LOCATION_2);
             }
             sb.append(_FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -4314,6 +4571,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(location);
                 }
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 List<InventoryRepository> list = query.list();
                 if (list.isEmpty())
                 {
@@ -4331,10 +4589,10 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{serialNumber, location, userIndex};
+                                finderArgs = new Object[]{serialNumber, location, userIndex, companyId};
                             }
                             _log.warn(
-                                    "InventoryRepositoryPersistenceImpl.fetchBySerialNumberLocationAndSubscriberIndex(String, String, long, boolean) with parameters ("
+                                    "InventoryRepositoryPersistenceImpl.fetchBySerialNumberLocationAndSubscriberIndex(String, String, long, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -4366,42 +4624,44 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Removes the inventory repository where serialNumber = &#63; and location = &#63;
-     * and userIndex = &#63; from the database.
+     * and userIndex = &#63; and companyId = &#63; from the database.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
     @Override
-    public InventoryRepository removeBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex)
+    public InventoryRepository removeBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex, long companyId)
             throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = findBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex);
+        InventoryRepository inventoryRepository = findBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, companyId);
         return remove(inventoryRepository);
     }
 
 
     /**
      * Returns the number of inventory repositories where serialNumber = &#63; and
-     * location = &#63; and userIndex = &#63;.
+     * location = &#63; and userIndex = &#63; and companyId = &#63;.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex)
+    public int countBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex, long companyId)
     {
         serialNumber = Objects.toString(serialNumber, "");
         location = Objects.toString(location, "");
         FinderPath finderPath = _finderPathCountBySerialNumberLocationAndSubscriberIndex;
-        Object[] finderArgs = new Object[]{serialNumber, location, userIndex};
+        Object[] finderArgs = new Object[]{serialNumber, location, userIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             boolean bindSerialNumber = false;
             if (serialNumber.isEmpty())
@@ -4424,6 +4684,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 sb.append(_FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_LOCATION_2);
             }
             sb.append(_FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -4440,6 +4701,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                     queryPos.add(location);
                 }
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -4459,29 +4721,31 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     private static final String _FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_SERIALNUMBER_3 = "(inventoryRepository.serialNumber IS NULL OR inventoryRepository.serialNumber = '') AND ";
     private static final String _FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_LOCATION_2 = "inventoryRepository.location = ? AND ";
     private static final String _FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_LOCATION_3 = "(inventoryRepository.location IS NULL OR inventoryRepository.location = '') AND ";
-    private static final String _FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_USERINDEX_2 = "inventoryRepository.userIndex = ?";
+    private static final String _FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_USERINDEX_2 = "inventoryRepository.userIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERIALNUMBERLOCATIONANDSUBSCRIBERINDEX_COMPANYID_2 = "inventoryRepository.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriberReservedInventories;
     private FinderPath _finderPathWithPaginationCountBySubscriberReservedInventories;
 
 
     /**
      * Returns all the inventory repositories where userIndex = &#63; and reservedCapacity
-     * &ge; &#63;.
+     * &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity)
+    public List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId)
     {
-        return findBySubscriberReservedInventories(userIndex, reservedCapacity, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the inventory repositories where userIndex = &#63; and
-     * reservedCapacity &ge; &#63;.
+     * reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -4496,20 +4760,21 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, int start, int end)
+    public List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId, int start, int end)
     {
-        return findBySubscriberReservedInventories(userIndex, reservedCapacity, start, end, null);
+        return findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -4524,6 +4789,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -4531,16 +4797,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @return the ordered range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, int start, int end,
+    public List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return findBySubscriberReservedInventories(userIndex, reservedCapacity, start, end, orderByComparator, true);
+        return findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -4555,6 +4821,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -4563,13 +4830,13 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      * @return the ordered range of matching inventory repositories
      */
     @Override
-    public List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, int start, int end,
+    public List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindBySubscriberReservedInventories;
-        finderArgs = new Object[]{userIndex, reservedCapacity, start, end, orderByComparator};
+        finderArgs = new Object[]{userIndex, reservedCapacity, companyId, start, end, orderByComparator};
         List<InventoryRepository> list = null;
         if (useFinderCache)
         {
@@ -4578,7 +4845,8 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             {
                 for (InventoryRepository inventoryRepository : list)
                 {
-                    if ((userIndex != inventoryRepository.getUserIndex()) || (reservedCapacity > inventoryRepository.getReservedCapacity()))
+                    if ((userIndex != inventoryRepository.getUserIndex()) || (reservedCapacity > inventoryRepository.getReservedCapacity())
+                            || (companyId != inventoryRepository.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -4591,15 +4859,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_RESERVEDCAPACITY_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -4617,6 +4886,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(reservedCapacity);
+                queryPos.add(companyId);
                 list = (List<InventoryRepository>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -4639,10 +4909,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
@@ -4650,20 +4921,23 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             not be found
      */
     @Override
-    public InventoryRepository findBySubscriberReservedInventories_First(long userIndex, int reservedCapacity,
+    public InventoryRepository findBySubscriberReservedInventories_First(long userIndex, int reservedCapacity, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchBySubscriberReservedInventories_First(userIndex, reservedCapacity, orderByComparator);
+        InventoryRepository inventoryRepository = fetchBySubscriberReservedInventories_First(userIndex, reservedCapacity, companyId,
+                orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", reservedCapacity>=");
         sb.append(reservedCapacity);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
@@ -4671,20 +4945,21 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySubscriberReservedInventories_First(long userIndex, int reservedCapacity,
+    public InventoryRepository fetchBySubscriberReservedInventories_First(long userIndex, int reservedCapacity, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        List<InventoryRepository> list = findBySubscriberReservedInventories(userIndex, reservedCapacity, 0, 1, orderByComparator);
+        List<InventoryRepository> list = findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -4695,10 +4970,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
@@ -4706,20 +4982,23 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      *             not be found
      */
     @Override
-    public InventoryRepository findBySubscriberReservedInventories_Last(long userIndex, int reservedCapacity,
+    public InventoryRepository findBySubscriberReservedInventories_Last(long userIndex, int reservedCapacity, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
-        InventoryRepository inventoryRepository = fetchBySubscriberReservedInventories_Last(userIndex, reservedCapacity, orderByComparator);
+        InventoryRepository inventoryRepository = fetchBySubscriberReservedInventories_Last(userIndex, reservedCapacity, companyId,
+                orderByComparator);
         if (inventoryRepository != null)
         {
             return inventoryRepository;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", reservedCapacity>=");
         sb.append(reservedCapacity);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryRepositoryException(sb.toString());
     }
@@ -4727,25 +5006,27 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     @Override
-    public InventoryRepository fetchBySubscriberReservedInventories_Last(long userIndex, int reservedCapacity,
+    public InventoryRepository fetchBySubscriberReservedInventories_Last(long userIndex, int reservedCapacity, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        int count = countBySubscriberReservedInventories(userIndex, reservedCapacity);
+        int count = countBySubscriberReservedInventories(userIndex, reservedCapacity, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryRepository> list = findBySubscriberReservedInventories(userIndex, reservedCapacity, count - 1, count, orderByComparator);
+        List<InventoryRepository> list = findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -4757,11 +5038,12 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     /**
      * Returns the inventory repositories before and after the current inventory
      * repository in the ordered set where userIndex = &#63; and reservedCapacity &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
@@ -4770,7 +5052,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
      */
     @Override
     public InventoryRepository[] findBySubscriberReservedInventories_PrevAndNext(long inventoryRepositoryIndex, long userIndex, int reservedCapacity,
-            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
+            long companyId, OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
     {
         InventoryRepository inventoryRepository = findByPrimaryKey(inventoryRepositoryIndex);
         Session session = null;
@@ -4778,11 +5060,11 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         {
             session = openSession();
             InventoryRepository[] array = new InventoryRepositoryImpl[3];
-            array[0] = getBySubscriberReservedInventories_PrevAndNext(session, inventoryRepository, userIndex, reservedCapacity, orderByComparator,
-                    true);
+            array[0] = getBySubscriberReservedInventories_PrevAndNext(session, inventoryRepository, userIndex, reservedCapacity, companyId,
+                    orderByComparator, true);
             array[1] = inventoryRepository;
-            array[2] = getBySubscriberReservedInventories_PrevAndNext(session, inventoryRepository, userIndex, reservedCapacity, orderByComparator,
-                    false);
+            array[2] = getBySubscriberReservedInventories_PrevAndNext(session, inventoryRepository, userIndex, reservedCapacity, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -4797,21 +5079,22 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
 
     protected InventoryRepository getBySubscriberReservedInventories_PrevAndNext(Session session, InventoryRepository inventoryRepository,
-            long userIndex, int reservedCapacity, OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
+            long userIndex, int reservedCapacity, long companyId, OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_USERINDEX_2);
         sb.append(_FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_RESERVEDCAPACITY_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -4887,6 +5170,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
         queryPos.add(reservedCapacity);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryRepository))
@@ -4908,15 +5192,16 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Removes all the inventory repositories where userIndex = &#63; and reservedCapacity
-     * &ge; &#63; from the database.
+     * &ge; &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberReservedInventories(long userIndex, int reservedCapacity)
+    public void removeBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId)
     {
-        for (InventoryRepository inventoryRepository : findBySubscriberReservedInventories(userIndex, reservedCapacity, QueryUtil.ALL_POS,
+        for (InventoryRepository inventoryRepository : findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId, QueryUtil.ALL_POS,
                 QueryUtil.ALL_POS, null))
         {
             remove(inventoryRepository);
@@ -4926,24 +5211,26 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     /**
      * Returns the number of inventory repositories where userIndex = &#63; and
-     * reservedCapacity &ge; &#63;.
+     * reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
     @Override
-    public int countBySubscriberReservedInventories(long userIndex, int reservedCapacity)
+    public int countBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountBySubscriberReservedInventories;
-        Object[] finderArgs = new Object[]{userIndex, reservedCapacity};
+        Object[] finderArgs = new Object[]{userIndex, reservedCapacity, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_RESERVEDCAPACITY_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -4953,6 +5240,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(reservedCapacity);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -4969,7 +5257,491 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     }
 
     private static final String _FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_USERINDEX_2 = "inventoryRepository.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_RESERVEDCAPACITY_2 = "inventoryRepository.reservedCapacity >= ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_RESERVEDCAPACITY_2 = "inventoryRepository.reservedCapacity >= ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERRESERVEDINVENTORIES_COMPANYID_2 = "inventoryRepository.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the inventory repositories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching inventory repositories
+     */
+    @Override
+    public List<InventoryRepository> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the inventory repositories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryRepositoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory repositories
+     * @param end the upper bound of the range of inventory repositories (not inclusive)
+     * @return the range of matching inventory repositories
+     */
+    @Override
+    public List<InventoryRepository> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory repositories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryRepositoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory repositories
+     * @param end the upper bound of the range of inventory repositories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching inventory repositories
+     */
+    @Override
+    public List<InventoryRepository> findByCompanyId(long companyId, int start, int end, OrderByComparator<InventoryRepository> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory repositories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryRepositoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory repositories
+     * @param end the upper bound of the range of inventory repositories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching inventory repositories
+     */
+    @Override
+    public List<InventoryRepository> findByCompanyId(long companyId, int start, int end, OrderByComparator<InventoryRepository> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<InventoryRepository> list = null;
+        if (useFinderCache)
+        {
+            list = (List<InventoryRepository>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (InventoryRepository inventoryRepository : list)
+                {
+                    if (companyId != inventoryRepository.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(InventoryRepositoryModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<InventoryRepository>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first inventory repository in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory repository
+     * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
+     *             not be found
+     */
+    @Override
+    public InventoryRepository findByCompanyId_First(long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+            throws NoSuchInventoryRepositoryException
+    {
+        InventoryRepository inventoryRepository = fetchByCompanyId_First(companyId, orderByComparator);
+        if (inventoryRepository != null)
+        {
+            return inventoryRepository;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchInventoryRepositoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first inventory repository in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory repository, or <code>null</code> if a matching
+     *         inventory repository could not be found
+     */
+    @Override
+    public InventoryRepository fetchByCompanyId_First(long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+    {
+        List<InventoryRepository> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last inventory repository in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory repository
+     * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
+     *             not be found
+     */
+    @Override
+    public InventoryRepository findByCompanyId_Last(long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+            throws NoSuchInventoryRepositoryException
+    {
+        InventoryRepository inventoryRepository = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (inventoryRepository != null)
+        {
+            return inventoryRepository;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchInventoryRepositoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last inventory repository in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory repository, or <code>null</code> if a matching
+     *         inventory repository could not be found
+     */
+    @Override
+    public InventoryRepository fetchByCompanyId_Last(long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<InventoryRepository> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the inventory repositories before and after the current inventory
+     * repository in the ordered set where companyId = &#63;.
+     *
+     * @param inventoryRepositoryIndex the primary key of the current inventory repository
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next inventory repository
+     * @throws NoSuchInventoryRepositoryException if a inventory repository with the
+     *             primary key could not be found
+     */
+    @Override
+    public InventoryRepository[] findByCompanyId_PrevAndNext(long inventoryRepositoryIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws NoSuchInventoryRepositoryException
+    {
+        InventoryRepository inventoryRepository = findByPrimaryKey(inventoryRepositoryIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            InventoryRepository[] array = new InventoryRepositoryImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, inventoryRepository, companyId, orderByComparator, true);
+            array[1] = inventoryRepository;
+            array[2] = getByCompanyId_PrevAndNext(session, inventoryRepository, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected InventoryRepository getByCompanyId_PrevAndNext(Session session, InventoryRepository inventoryRepository, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_INVENTORYREPOSITORY_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(InventoryRepositoryModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryRepository))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<InventoryRepository> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the inventory repositories where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (InventoryRepository inventoryRepository : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(inventoryRepository);
+        }
+    }
+
+
+    /**
+     * Returns the number of inventory repositories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching inventory repositories
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_INVENTORYREPOSITORY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "inventoryRepository.companyId = ?";
 
 
     public InventoryRepositoryPersistenceImpl()
@@ -5034,25 +5806,35 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
     public void cacheResult(InventoryRepository inventoryRepository)
     {
         dummyEntityCache.putResult(InventoryRepositoryImpl.class, inventoryRepository.getPrimaryKey(), inventoryRepository);
-        dummyFinderCache.putResult(_finderPathFetchByInventoryItem, new Object[]{inventoryRepository.getInventoryItem()}, inventoryRepository);
+        dummyFinderCache.putResult(_finderPathFetchByInventoryItem,
+                new Object[]{inventoryRepository.getInventoryItem(), inventoryRepository.getCompanyId()}, inventoryRepository);
         dummyFinderCache.putResult(_finderPathFetchBySubscriberAndInventory,
-                new Object[]{inventoryRepository.getUserIndex(), inventoryRepository.getInventoryTypeIndex()}, inventoryRepository);
-        dummyFinderCache.putResult(
-                _finderPathFetchByInventoryTypeAndSerialNumber, new Object[]{inventoryRepository.getInventoryTypeIndex(),
-                        inventoryRepository.getSerialNumber(), inventoryRepository.getLocation(), inventoryRepository.getStatus()},
+                new Object[]{inventoryRepository.getUserIndex(), inventoryRepository.getInventoryTypeIndex(), inventoryRepository.getCompanyId()},
                 inventoryRepository);
-        dummyFinderCache.putResult(_finderPathFetchByRandomAvailableInventory,
-                new Object[]{inventoryRepository.getInventoryTypeIndex(), inventoryRepository.getLocation(), inventoryRepository.getStatus()},
-                inventoryRepository);
+        dummyFinderCache
+                .putResult(_finderPathFetchByInventoryTypeAndSerialNumber,
+                        new Object[]{inventoryRepository.getInventoryTypeIndex(), inventoryRepository.getSerialNumber(),
+                                inventoryRepository.getLocation(), inventoryRepository.getStatus(), inventoryRepository.getCompanyId()},
+                        inventoryRepository);
+        dummyFinderCache
+                .putResult(
+                        _finderPathFetchByRandomAvailableInventory, new Object[]{inventoryRepository.getInventoryTypeIndex(),
+                                inventoryRepository.getLocation(), inventoryRepository.getStatus(), inventoryRepository.getCompanyId()},
+                        inventoryRepository);
         dummyFinderCache.putResult(_finderPathFetchBySerialNumberAndLocation,
-                new Object[]{inventoryRepository.getSerialNumber(), inventoryRepository.getLocation()}, inventoryRepository);
+                new Object[]{inventoryRepository.getSerialNumber(), inventoryRepository.getLocation(), inventoryRepository.getCompanyId()},
+                inventoryRepository);
         dummyFinderCache.putResult(_finderPathFetchBySerialNumberAndStatus,
-                new Object[]{inventoryRepository.getSerialNumber(), inventoryRepository.getStatus()}, inventoryRepository);
-        dummyFinderCache.putResult(_finderPathFetchBySerialNumber, new Object[]{inventoryRepository.getSerialNumber()}, inventoryRepository);
+                new Object[]{inventoryRepository.getSerialNumber(), inventoryRepository.getStatus(), inventoryRepository.getCompanyId()},
+                inventoryRepository);
+        dummyFinderCache.putResult(_finderPathFetchBySerialNumber,
+                new Object[]{inventoryRepository.getSerialNumber(), inventoryRepository.getCompanyId()}, inventoryRepository);
         dummyFinderCache.putResult(_finderPathFetchBySerialNumberAndSubscriberIndex,
-                new Object[]{inventoryRepository.getSerialNumber(), inventoryRepository.getUserIndex()}, inventoryRepository);
-        dummyFinderCache.putResult(_finderPathFetchBySerialNumberLocationAndSubscriberIndex,
-                new Object[]{inventoryRepository.getSerialNumber(), inventoryRepository.getLocation(), inventoryRepository.getUserIndex()},
+                new Object[]{inventoryRepository.getSerialNumber(), inventoryRepository.getUserIndex(), inventoryRepository.getCompanyId()},
+                inventoryRepository);
+        dummyFinderCache.putResult(
+                _finderPathFetchBySerialNumberLocationAndSubscriberIndex, new Object[]{inventoryRepository.getSerialNumber(),
+                        inventoryRepository.getLocation(), inventoryRepository.getUserIndex(), inventoryRepository.getCompanyId()},
                 inventoryRepository);
     }
 
@@ -5129,34 +5911,38 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
 
     protected void cacheUniqueFindersCache(InventoryRepositoryModelImpl inventoryRepositoryModelImpl)
     {
-        Object[] args = new Object[]{inventoryRepositoryModelImpl.getInventoryItem()};
+        Object[] args = new Object[]{inventoryRepositoryModelImpl.getInventoryItem(), inventoryRepositoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByInventoryItem, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByInventoryItem, args, inventoryRepositoryModelImpl);
-        args = new Object[]{inventoryRepositoryModelImpl.getUserIndex(), inventoryRepositoryModelImpl.getInventoryTypeIndex()};
+        args = new Object[]{inventoryRepositoryModelImpl.getUserIndex(), inventoryRepositoryModelImpl.getInventoryTypeIndex(),
+                inventoryRepositoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySubscriberAndInventory, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySubscriberAndInventory, args, inventoryRepositoryModelImpl);
         args = new Object[]{inventoryRepositoryModelImpl.getInventoryTypeIndex(), inventoryRepositoryModelImpl.getSerialNumber(),
-                inventoryRepositoryModelImpl.getLocation(), inventoryRepositoryModelImpl.getStatus()};
+                inventoryRepositoryModelImpl.getLocation(), inventoryRepositoryModelImpl.getStatus(), inventoryRepositoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByInventoryTypeAndSerialNumber, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByInventoryTypeAndSerialNumber, args, inventoryRepositoryModelImpl);
         args = new Object[]{inventoryRepositoryModelImpl.getInventoryTypeIndex(), inventoryRepositoryModelImpl.getLocation(),
-                inventoryRepositoryModelImpl.getStatus()};
+                inventoryRepositoryModelImpl.getStatus(), inventoryRepositoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByRandomAvailableInventory, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByRandomAvailableInventory, args, inventoryRepositoryModelImpl);
-        args = new Object[]{inventoryRepositoryModelImpl.getSerialNumber(), inventoryRepositoryModelImpl.getLocation()};
+        args = new Object[]{inventoryRepositoryModelImpl.getSerialNumber(), inventoryRepositoryModelImpl.getLocation(),
+                inventoryRepositoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySerialNumberAndLocation, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySerialNumberAndLocation, args, inventoryRepositoryModelImpl);
-        args = new Object[]{inventoryRepositoryModelImpl.getSerialNumber(), inventoryRepositoryModelImpl.getStatus()};
+        args = new Object[]{inventoryRepositoryModelImpl.getSerialNumber(), inventoryRepositoryModelImpl.getStatus(),
+                inventoryRepositoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySerialNumberAndStatus, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySerialNumberAndStatus, args, inventoryRepositoryModelImpl);
-        args = new Object[]{inventoryRepositoryModelImpl.getSerialNumber()};
+        args = new Object[]{inventoryRepositoryModelImpl.getSerialNumber(), inventoryRepositoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySerialNumber, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySerialNumber, args, inventoryRepositoryModelImpl);
-        args = new Object[]{inventoryRepositoryModelImpl.getSerialNumber(), inventoryRepositoryModelImpl.getUserIndex()};
+        args = new Object[]{inventoryRepositoryModelImpl.getSerialNumber(), inventoryRepositoryModelImpl.getUserIndex(),
+                inventoryRepositoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySerialNumberAndSubscriberIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySerialNumberAndSubscriberIndex, args, inventoryRepositoryModelImpl);
         args = new Object[]{inventoryRepositoryModelImpl.getSerialNumber(), inventoryRepositoryModelImpl.getLocation(),
-                inventoryRepositoryModelImpl.getUserIndex()};
+                inventoryRepositoryModelImpl.getUserIndex(), inventoryRepositoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySerialNumberLocationAndSubscriberIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySerialNumberLocationAndSubscriberIndex, args, inventoryRepositoryModelImpl);
     }
@@ -5175,6 +5961,7 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         InventoryRepository inventoryRepository = new InventoryRepositoryImpl();
         inventoryRepository.setNew(true);
         inventoryRepository.setPrimaryKey(inventoryRepositoryIndex);
+        inventoryRepository.setCompanyId(CompanyThreadLocal.getCompanyId());
         return inventoryRepository;
     }
 
@@ -5619,86 +6406,107 @@ public class InventoryRepositoryPersistenceImpl extends BasePersistenceImpl<Inve
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathWithPaginationFindByUserInventory = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUserInventory", new String[]{Long.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "Status"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "Status", "companyId"}, true);
         _finderPathWithoutPaginationFindByUserInventory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByUserInventory",
-                new String[]{Long.class.getName(), Integer.class.getName()}, new String[]{"UserIndex", "Status"}, true);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()}, new String[]{"UserIndex", "Status", "companyId"},
+                true);
         _finderPathCountByUserInventory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByUserInventory",
-                new String[]{Long.class.getName(), Integer.class.getName()}, new String[]{"UserIndex", "Status"}, false);
-        _finderPathWithPaginationFindByAffiliateInventories = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByAffiliateInventories",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"Location"}, true);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()}, new String[]{"UserIndex", "Status", "companyId"},
+                false);
+        _finderPathWithPaginationFindByAffiliateInventories = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByAffiliateInventories", new String[]{String.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"Location", "companyId"}, true);
         _finderPathWithoutPaginationFindByAffiliateInventories = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByAffiliateInventories", new String[]{String.class.getName()}, new String[]{"Location"}, true);
+                "findByAffiliateInventories", new String[]{String.class.getName(), Long.class.getName()}, new String[]{"Location", "companyId"},
+                true);
         _finderPathCountByAffiliateInventories = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByAffiliateInventories",
-                new String[]{String.class.getName()}, new String[]{"Location"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"Location", "companyId"}, false);
         _finderPathWithPaginationFindByUserInventoryByInventoryTypeIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
                 "findByUserInventoryByInventoryTypeIndex",
-                new String[]{Long.class.getName(), Date.class.getName(), Integer.class.getName(), Integer.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "DateOfUse", "Status", "InventoryTypeIndex"}, true);
+                new String[]{Long.class.getName(), Date.class.getName(), Integer.class.getName(), Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "DateOfUse", "Status", "InventoryTypeIndex", "companyId"}, true);
         _finderPathWithPaginationCountByUserInventoryByInventoryTypeIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
                 "countByUserInventoryByInventoryTypeIndex",
-                new String[]{Long.class.getName(), Date.class.getName(), Integer.class.getName(), Integer.class.getName()},
-                new String[]{"UserIndex", "DateOfUse", "Status", "InventoryTypeIndex"}, false);
-        _finderPathWithPaginationFindByInventoryType = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByInventoryType",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"InventoryTypeIndex"}, true);
+                new String[]{Long.class.getName(), Date.class.getName(), Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "DateOfUse", "Status", "InventoryTypeIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByInventoryType = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByInventoryType", new String[]{Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"InventoryTypeIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByInventoryType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByInventoryType",
-                new String[]{Integer.class.getName()}, new String[]{"InventoryTypeIndex"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"InventoryTypeIndex", "companyId"}, true);
         _finderPathCountByInventoryType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByInventoryType",
-                new String[]{Integer.class.getName()}, new String[]{"InventoryTypeIndex"}, false);
-        _finderPathFetchByInventoryItem = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByInventoryItem", new String[]{String.class.getName()},
-                new String[]{"InventoryItem"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"InventoryTypeIndex", "companyId"}, false);
+        _finderPathFetchByInventoryItem = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByInventoryItem",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"InventoryItem", "companyId"}, true);
         _finderPathCountByInventoryItem = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByInventoryItem",
-                new String[]{String.class.getName()}, new String[]{"InventoryItem"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"InventoryItem", "companyId"}, false);
         _finderPathFetchBySubscriberAndInventory = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriberAndInventory",
-                new String[]{Long.class.getName(), Integer.class.getName()}, new String[]{"UserIndex", "InventoryTypeIndex"}, true);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "InventoryTypeIndex", "companyId"}, true);
         _finderPathCountBySubscriberAndInventory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberAndInventory",
-                new String[]{Long.class.getName(), Integer.class.getName()}, new String[]{"UserIndex", "InventoryTypeIndex"}, false);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "InventoryTypeIndex", "companyId"}, false);
         _finderPathFetchByInventoryTypeAndSerialNumber = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByInventoryTypeAndSerialNumber",
-                new String[]{Integer.class.getName(), String.class.getName(), String.class.getName(), Integer.class.getName()},
-                new String[]{"InventoryTypeIndex", "serialNumber", "Location", "Status"}, true);
+                new String[]{Integer.class.getName(), String.class.getName(), String.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"InventoryTypeIndex", "serialNumber", "Location", "Status", "companyId"}, true);
         _finderPathCountByInventoryTypeAndSerialNumber = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
                 "countByInventoryTypeAndSerialNumber",
-                new String[]{Integer.class.getName(), String.class.getName(), String.class.getName(), Integer.class.getName()},
-                new String[]{"InventoryTypeIndex", "serialNumber", "Location", "Status"}, false);
+                new String[]{Integer.class.getName(), String.class.getName(), String.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"InventoryTypeIndex", "serialNumber", "Location", "Status", "companyId"}, false);
         _finderPathFetchByRandomAvailableInventory = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByRandomAvailableInventory",
-                new String[]{Integer.class.getName(), String.class.getName(), Integer.class.getName()},
-                new String[]{"InventoryTypeIndex", "Location", "Status"}, true);
+                new String[]{Integer.class.getName(), String.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"InventoryTypeIndex", "Location", "Status", "companyId"}, true);
         _finderPathCountByRandomAvailableInventory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByRandomAvailableInventory",
-                new String[]{Integer.class.getName(), String.class.getName(), Integer.class.getName()},
-                new String[]{"InventoryTypeIndex", "Location", "Status"}, false);
+                new String[]{Integer.class.getName(), String.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"InventoryTypeIndex", "Location", "Status", "companyId"}, false);
         _finderPathFetchBySerialNumberAndLocation = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySerialNumberAndLocation",
-                new String[]{String.class.getName(), String.class.getName()}, new String[]{"serialNumber", "Location"}, true);
+                new String[]{String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"serialNumber", "Location", "companyId"}, true);
         _finderPathCountBySerialNumberAndLocation = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySerialNumberAndLocation",
-                new String[]{String.class.getName(), String.class.getName()}, new String[]{"serialNumber", "Location"}, false);
+                new String[]{String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"serialNumber", "Location", "companyId"}, false);
         _finderPathFetchBySerialNumberAndStatus = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySerialNumberAndStatus",
-                new String[]{String.class.getName(), Integer.class.getName()}, new String[]{"serialNumber", "Status"}, true);
+                new String[]{String.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"serialNumber", "Status", "companyId"}, true);
         _finderPathCountBySerialNumberAndStatus = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySerialNumberAndStatus",
-                new String[]{String.class.getName(), Integer.class.getName()}, new String[]{"serialNumber", "Status"}, false);
-        _finderPathFetchBySerialNumber = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySerialNumber", new String[]{String.class.getName()},
-                new String[]{"serialNumber"}, true);
+                new String[]{String.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"serialNumber", "Status", "companyId"}, false);
+        _finderPathFetchBySerialNumber = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySerialNumber",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"serialNumber", "companyId"}, true);
         _finderPathCountBySerialNumber = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySerialNumber",
-                new String[]{String.class.getName()}, new String[]{"serialNumber"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"serialNumber", "companyId"}, false);
         _finderPathFetchBySerialNumberAndSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySerialNumberAndSubscriberIndex",
-                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"serialNumber", "UserIndex"}, true);
+                new String[]{String.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"serialNumber", "UserIndex", "companyId"}, true);
         _finderPathCountBySerialNumberAndSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySerialNumberAndSubscriberIndex", new String[]{String.class.getName(), Long.class.getName()},
-                new String[]{"serialNumber", "UserIndex"}, false);
+                "countBySerialNumberAndSubscriberIndex", new String[]{String.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"serialNumber", "UserIndex", "companyId"}, false);
         _finderPathFetchBySerialNumberLocationAndSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY,
-                "fetchBySerialNumberLocationAndSubscriberIndex", new String[]{String.class.getName(), String.class.getName(), Long.class.getName()},
-                new String[]{"serialNumber", "Location", "UserIndex"}, true);
+                "fetchBySerialNumberLocationAndSubscriberIndex",
+                new String[]{String.class.getName(), String.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"serialNumber", "Location", "UserIndex", "companyId"}, true);
         _finderPathCountBySerialNumberLocationAndSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySerialNumberLocationAndSubscriberIndex", new String[]{String.class.getName(), String.class.getName(), Long.class.getName()},
-                new String[]{"serialNumber", "Location", "UserIndex"}, false);
-        _finderPathWithPaginationFindBySubscriberReservedInventories = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberReservedInventories", new String[]{Long.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "reservedCapacity"}, true);
+                "countBySerialNumberLocationAndSubscriberIndex",
+                new String[]{String.class.getName(), String.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"serialNumber", "Location", "UserIndex", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriberReservedInventories = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+                "findBySubscriberReservedInventories", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "reservedCapacity", "companyId"}, true);
         _finderPathWithPaginationCountBySubscriberReservedInventories = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "countBySubscriberReservedInventories", new String[]{Long.class.getName(), Integer.class.getName()},
-                new String[]{"UserIndex", "reservedCapacity"}, false);
+                "countBySubscriberReservedInventories", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "reservedCapacity", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

@@ -30,6 +30,7 @@ public class SalesReturnTable extends BaseTable<SalesReturnTable>
 {
 
     public static final SalesReturnTable INSTANCE = new SalesReturnTable();
+    public final Column<SalesReturnTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SalesReturnTable, Long> returnIndex = createColumn("returnIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SalesReturnTable, Long> dispatchOrderIndex = createColumn("DispatchOrderIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

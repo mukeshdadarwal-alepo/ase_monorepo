@@ -300,6 +300,17 @@ public class DispatchOrderDetailLocalServiceWrapper implements DispatchOrderDeta
     }
 
 
+    /**
+     * Retrieves a list of DispatchOrderDetail objects associated with a specific dispatch
+     * order index.
+     *
+     * @param dispatchOrderIndex The index of the dispatch order whose details are to be
+     *            retrieved.
+     * @return A list of DispatchOrderDetail objects related to the specified dispatch
+     *         order index.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.inventory.model.DispatchOrderDetail> getDispatchOrderDetails(long dispatchOrderIndex)
             throws com.liferay.portal.kernel.exception.SystemException

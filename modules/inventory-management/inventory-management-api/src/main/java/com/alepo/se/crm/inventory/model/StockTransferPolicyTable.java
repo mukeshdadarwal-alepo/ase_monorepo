@@ -28,6 +28,7 @@ public class StockTransferPolicyTable extends BaseTable<StockTransferPolicyTable
 {
 
     public static final StockTransferPolicyTable INSTANCE = new StockTransferPolicyTable();
+    public final Column<StockTransferPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<StockTransferPolicyTable, Long> policyIndex = createColumn("policyIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<StockTransferPolicyTable, Long> affiliateIndex = createColumn("affiliateIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

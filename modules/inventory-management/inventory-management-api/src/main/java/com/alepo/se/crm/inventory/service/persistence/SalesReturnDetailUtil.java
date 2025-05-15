@@ -138,73 +138,281 @@ public class SalesReturnDetailUtil
 
 
     /**
-     * Returns the sales return detail where dispatchOrderItemIndex = &#63; or throws a
-     * <code>NoSuchSalesReturnDetailException</code> if it could not be found.
+     * Returns the sales return detail where dispatchOrderItemIndex = &#63; and companyId
+     * = &#63; or throws a <code>NoSuchSalesReturnDetailException</code> if it could not
+     * be found.
      *
      * @param dispatchOrderItemIndex the dispatch order item index
+     * @param companyId the company ID
      * @return the matching sales return detail
      * @throws NoSuchSalesReturnDetailException if a matching sales return detail could
      *             not be found
      */
-    public static SalesReturnDetail findByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+    public static SalesReturnDetail findByDispatchOrderItemIndex(long dispatchOrderItemIndex, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException
     {
-        return getPersistence().findByDispatchOrderItemIndex(dispatchOrderItemIndex);
+        return getPersistence().findByDispatchOrderItemIndex(dispatchOrderItemIndex, companyId);
     }
 
 
     /**
-     * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the sales return detail where dispatchOrderItemIndex = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
+     * cache.
      *
      * @param dispatchOrderItemIndex the dispatch order item index
+     * @param companyId the company ID
      * @return the matching sales return detail, or <code>null</code> if a matching sales
      *         return detail could not be found
      */
-    public static SalesReturnDetail fetchByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+    public static SalesReturnDetail fetchByDispatchOrderItemIndex(long dispatchOrderItemIndex, long companyId)
     {
-        return getPersistence().fetchByDispatchOrderItemIndex(dispatchOrderItemIndex);
+        return getPersistence().fetchByDispatchOrderItemIndex(dispatchOrderItemIndex, companyId);
     }
 
 
     /**
-     * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the sales return detail where dispatchOrderItemIndex = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param dispatchOrderItemIndex the dispatch order item index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching sales return detail, or <code>null</code> if a matching sales
      *         return detail could not be found
      */
-    public static SalesReturnDetail fetchByDispatchOrderItemIndex(long dispatchOrderItemIndex, boolean useFinderCache)
+    public static SalesReturnDetail fetchByDispatchOrderItemIndex(long dispatchOrderItemIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByDispatchOrderItemIndex(dispatchOrderItemIndex, useFinderCache);
+        return getPersistence().fetchByDispatchOrderItemIndex(dispatchOrderItemIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the sales return detail where dispatchOrderItemIndex = &#63; from the
-     * database.
+     * Removes the sales return detail where dispatchOrderItemIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param dispatchOrderItemIndex the dispatch order item index
+     * @param companyId the company ID
      * @return the sales return detail that was removed
      */
-    public static SalesReturnDetail removeByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+    public static SalesReturnDetail removeByDispatchOrderItemIndex(long dispatchOrderItemIndex, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException
     {
-        return getPersistence().removeByDispatchOrderItemIndex(dispatchOrderItemIndex);
+        return getPersistence().removeByDispatchOrderItemIndex(dispatchOrderItemIndex, companyId);
     }
 
 
     /**
-     * Returns the number of sales return details where dispatchOrderItemIndex = &#63;.
+     * Returns the number of sales return details where dispatchOrderItemIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param dispatchOrderItemIndex the dispatch order item index
+     * @param companyId the company ID
      * @return the number of matching sales return details
      */
-    public static int countByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+    public static int countByDispatchOrderItemIndex(long dispatchOrderItemIndex, long companyId)
     {
-        return getPersistence().countByDispatchOrderItemIndex(dispatchOrderItemIndex);
+        return getPersistence().countByDispatchOrderItemIndex(dispatchOrderItemIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the sales return details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching sales return details
+     */
+    public static List<SalesReturnDetail> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the sales return details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sales return details
+     * @param end the upper bound of the range of sales return details (not inclusive)
+     * @return the range of matching sales return details
+     */
+    public static List<SalesReturnDetail> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sales return details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sales return details
+     * @param end the upper bound of the range of sales return details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching sales return details
+     */
+    public static List<SalesReturnDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<SalesReturnDetail> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sales return details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sales return details
+     * @param end the upper bound of the range of sales return details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching sales return details
+     */
+    public static List<SalesReturnDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<SalesReturnDetail> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first sales return detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sales return detail
+     * @throws NoSuchSalesReturnDetailException if a matching sales return detail could
+     *             not be found
+     */
+    public static SalesReturnDetail findByCompanyId_First(long companyId, OrderByComparator<SalesReturnDetail> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first sales return detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sales return detail, or <code>null</code> if a matching
+     *         sales return detail could not be found
+     */
+    public static SalesReturnDetail fetchByCompanyId_First(long companyId, OrderByComparator<SalesReturnDetail> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last sales return detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sales return detail
+     * @throws NoSuchSalesReturnDetailException if a matching sales return detail could
+     *             not be found
+     */
+    public static SalesReturnDetail findByCompanyId_Last(long companyId, OrderByComparator<SalesReturnDetail> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last sales return detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sales return detail, or <code>null</code> if a matching
+     *         sales return detail could not be found
+     */
+    public static SalesReturnDetail fetchByCompanyId_Last(long companyId, OrderByComparator<SalesReturnDetail> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the sales return details before and after the current sales return detail
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param returnDetailIndex the primary key of the current sales return detail
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next sales return detail
+     * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary
+     *             key could not be found
+     */
+    public static SalesReturnDetail[] findByCompanyId_PrevAndNext(long returnDetailIndex, long companyId,
+            OrderByComparator<SalesReturnDetail> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(returnDetailIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the sales return details where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of sales return details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching sales return details
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

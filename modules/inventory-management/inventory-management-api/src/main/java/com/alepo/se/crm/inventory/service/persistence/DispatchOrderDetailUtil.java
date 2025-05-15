@@ -138,19 +138,22 @@ public class DispatchOrderDetailUtil
 
 
     /**
-     * Returns all the dispatch order details where dispatchOrderIndex = &#63;.
+     * Returns all the dispatch order details where dispatchOrderIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @return the matching dispatch order details
      */
-    public static List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex)
+    public static List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, long companyId)
     {
-        return getPersistence().findByDispatchOrderIndex(dispatchOrderIndex);
+        return getPersistence().findByDispatchOrderIndex(dispatchOrderIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the dispatch order details where dispatchOrderIndex = &#63;.
+     * Returns a range of all the dispatch order details where dispatchOrderIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class DispatchOrderDetailUtil
      * </p>
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param start the lower bound of the range of dispatch order details
      * @param end the upper bound of the range of dispatch order details (not inclusive)
      * @return the range of matching dispatch order details
      */
-    public static List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, int start, int end)
+    public static List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByDispatchOrderIndex(dispatchOrderIndex, start, end);
+        return getPersistence().findByDispatchOrderIndex(dispatchOrderIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the dispatch order details where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class DispatchOrderDetailUtil
      * </p>
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param start the lower bound of the range of dispatch order details
      * @param end the upper bound of the range of dispatch order details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching dispatch order details
      */
-    public static List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, int start, int end,
+    public static List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, long companyId, int start, int end,
             OrderByComparator<DispatchOrderDetail> orderByComparator)
     {
-        return getPersistence().findByDispatchOrderIndex(dispatchOrderIndex, start, end, orderByComparator);
+        return getPersistence().findByDispatchOrderIndex(dispatchOrderIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the dispatch order details where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class DispatchOrderDetailUtil
      * </p>
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param start the lower bound of the range of dispatch order details
      * @param end the upper bound of the range of dispatch order details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,124 +232,333 @@ public class DispatchOrderDetailUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching dispatch order details
      */
-    public static List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, int start, int end,
+    public static List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, long companyId, int start, int end,
             OrderByComparator<DispatchOrderDetail> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByDispatchOrderIndex(dispatchOrderIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByDispatchOrderIndex(dispatchOrderIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first dispatch order detail in the ordered set where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching dispatch order detail
      * @throws NoSuchDispatchOrderDetailException if a matching dispatch order detail
      *             could not be found
      */
-    public static DispatchOrderDetail findByDispatchOrderIndex_First(long dispatchOrderIndex,
+    public static DispatchOrderDetail findByDispatchOrderIndex_First(long dispatchOrderIndex, long companyId,
             OrderByComparator<DispatchOrderDetail> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchDispatchOrderDetailException
     {
-        return getPersistence().findByDispatchOrderIndex_First(dispatchOrderIndex, orderByComparator);
+        return getPersistence().findByDispatchOrderIndex_First(dispatchOrderIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first dispatch order detail in the ordered set where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching dispatch order detail, or <code>null</code> if a
      *         matching dispatch order detail could not be found
      */
-    public static DispatchOrderDetail fetchByDispatchOrderIndex_First(long dispatchOrderIndex,
+    public static DispatchOrderDetail fetchByDispatchOrderIndex_First(long dispatchOrderIndex, long companyId,
             OrderByComparator<DispatchOrderDetail> orderByComparator)
     {
-        return getPersistence().fetchByDispatchOrderIndex_First(dispatchOrderIndex, orderByComparator);
+        return getPersistence().fetchByDispatchOrderIndex_First(dispatchOrderIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last dispatch order detail in the ordered set where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching dispatch order detail
      * @throws NoSuchDispatchOrderDetailException if a matching dispatch order detail
      *             could not be found
      */
-    public static DispatchOrderDetail findByDispatchOrderIndex_Last(long dispatchOrderIndex, OrderByComparator<DispatchOrderDetail> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchDispatchOrderDetailException
+    public static DispatchOrderDetail findByDispatchOrderIndex_Last(long dispatchOrderIndex, long companyId,
+            OrderByComparator<DispatchOrderDetail> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchDispatchOrderDetailException
     {
-        return getPersistence().findByDispatchOrderIndex_Last(dispatchOrderIndex, orderByComparator);
+        return getPersistence().findByDispatchOrderIndex_Last(dispatchOrderIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last dispatch order detail in the ordered set where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching dispatch order detail, or <code>null</code> if a matching
      *         dispatch order detail could not be found
      */
-    public static DispatchOrderDetail fetchByDispatchOrderIndex_Last(long dispatchOrderIndex,
+    public static DispatchOrderDetail fetchByDispatchOrderIndex_Last(long dispatchOrderIndex, long companyId,
             OrderByComparator<DispatchOrderDetail> orderByComparator)
     {
-        return getPersistence().fetchByDispatchOrderIndex_Last(dispatchOrderIndex, orderByComparator);
+        return getPersistence().fetchByDispatchOrderIndex_Last(dispatchOrderIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the dispatch order details before and after the current dispatch order
-     * detail in the ordered set where dispatchOrderIndex = &#63;.
+     * detail in the ordered set where dispatchOrderIndex = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderDetailIndex the primary key of the current dispatch order
      *            detail
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next dispatch order detail
      * @throws NoSuchDispatchOrderDetailException if a dispatch order detail with the
      *             primary key could not be found
      */
-    public static DispatchOrderDetail[] findByDispatchOrderIndex_PrevAndNext(long dispatchOrderDetailIndex, long dispatchOrderIndex,
+    public static DispatchOrderDetail[] findByDispatchOrderIndex_PrevAndNext(long dispatchOrderDetailIndex, long dispatchOrderIndex, long companyId,
             OrderByComparator<DispatchOrderDetail> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchDispatchOrderDetailException
     {
-        return getPersistence().findByDispatchOrderIndex_PrevAndNext(dispatchOrderDetailIndex, dispatchOrderIndex, orderByComparator);
+        return getPersistence().findByDispatchOrderIndex_PrevAndNext(dispatchOrderDetailIndex, dispatchOrderIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the dispatch order details where dispatchOrderIndex = &#63; from the
-     * database.
+     * Removes all the dispatch order details where dispatchOrderIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      */
-    public static void removeByDispatchOrderIndex(long dispatchOrderIndex)
+    public static void removeByDispatchOrderIndex(long dispatchOrderIndex, long companyId)
     {
-        getPersistence().removeByDispatchOrderIndex(dispatchOrderIndex);
+        getPersistence().removeByDispatchOrderIndex(dispatchOrderIndex, companyId);
     }
 
 
     /**
-     * Returns the number of dispatch order details where dispatchOrderIndex = &#63;.
+     * Returns the number of dispatch order details where dispatchOrderIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @return the number of matching dispatch order details
      */
-    public static int countByDispatchOrderIndex(long dispatchOrderIndex)
+    public static int countByDispatchOrderIndex(long dispatchOrderIndex, long companyId)
     {
-        return getPersistence().countByDispatchOrderIndex(dispatchOrderIndex);
+        return getPersistence().countByDispatchOrderIndex(dispatchOrderIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the dispatch order details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching dispatch order details
+     */
+    public static List<DispatchOrderDetail> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the dispatch order details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>DispatchOrderDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dispatch order details
+     * @param end the upper bound of the range of dispatch order details (not inclusive)
+     * @return the range of matching dispatch order details
+     */
+    public static List<DispatchOrderDetail> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the dispatch order details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>DispatchOrderDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dispatch order details
+     * @param end the upper bound of the range of dispatch order details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching dispatch order details
+     */
+    public static List<DispatchOrderDetail> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<DispatchOrderDetail> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the dispatch order details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>DispatchOrderDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dispatch order details
+     * @param end the upper bound of the range of dispatch order details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching dispatch order details
+     */
+    public static List<DispatchOrderDetail> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<DispatchOrderDetail> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first dispatch order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching dispatch order detail
+     * @throws NoSuchDispatchOrderDetailException if a matching dispatch order detail
+     *             could not be found
+     */
+    public static DispatchOrderDetail findByCompanyId_First(long companyId, OrderByComparator<DispatchOrderDetail> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchDispatchOrderDetailException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first dispatch order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching dispatch order detail, or <code>null</code> if a
+     *         matching dispatch order detail could not be found
+     */
+    public static DispatchOrderDetail fetchByCompanyId_First(long companyId, OrderByComparator<DispatchOrderDetail> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last dispatch order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching dispatch order detail
+     * @throws NoSuchDispatchOrderDetailException if a matching dispatch order detail
+     *             could not be found
+     */
+    public static DispatchOrderDetail findByCompanyId_Last(long companyId, OrderByComparator<DispatchOrderDetail> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchDispatchOrderDetailException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last dispatch order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching dispatch order detail, or <code>null</code> if a matching
+     *         dispatch order detail could not be found
+     */
+    public static DispatchOrderDetail fetchByCompanyId_Last(long companyId, OrderByComparator<DispatchOrderDetail> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the dispatch order details before and after the current dispatch order
+     * detail in the ordered set where companyId = &#63;.
+     *
+     * @param dispatchOrderDetailIndex the primary key of the current dispatch order
+     *            detail
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next dispatch order detail
+     * @throws NoSuchDispatchOrderDetailException if a dispatch order detail with the
+     *             primary key could not be found
+     */
+    public static DispatchOrderDetail[] findByCompanyId_PrevAndNext(long dispatchOrderDetailIndex, long companyId,
+            OrderByComparator<DispatchOrderDetail> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchDispatchOrderDetailException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(dispatchOrderDetailIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the dispatch order details where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of dispatch order details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching dispatch order details
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

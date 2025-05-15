@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,12 +73,14 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
      * interface instead.
      */
     public static final String TABLE_NAME = "StockTransferNotes";
-    public static final Object[][] TABLE_COLUMNS = {{"NoteIndex", Types.BIGINT}, {"TransferType", Types.VARCHAR}, {"CreationTime", Types.TIMESTAMP},
-            {"CreatedBy", Types.VARCHAR}, {"IssuedWhen", Types.TIMESTAMP}, {"IssuedBy", Types.VARCHAR}, {"Status", Types.INTEGER},
-            {"SalesTerm", Types.INTEGER}, {"TransferFrom", Types.VARCHAR}, {"TransferTo", Types.VARCHAR}, {"Remark", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"NoteIndex", Types.BIGINT}, {"TransferType", Types.VARCHAR},
+            {"CreationTime", Types.TIMESTAMP}, {"CreatedBy", Types.VARCHAR}, {"IssuedWhen", Types.TIMESTAMP}, {"IssuedBy", Types.VARCHAR},
+            {"Status", Types.INTEGER}, {"SalesTerm", Types.INTEGER}, {"TransferFrom", Types.VARCHAR}, {"TransferTo", Types.VARCHAR},
+            {"Remark", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("NoteIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TransferType", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("CreationTime", Types.TIMESTAMP);
@@ -90,7 +93,7 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
         TABLE_COLUMNS_MAP.put("TransferTo", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Remark", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table StockTransferNotes (NoteIndex LONG not null primary key,TransferType VARCHAR(75) null,CreationTime DATE null,CreatedBy VARCHAR(75) null,IssuedWhen DATE null,IssuedBy VARCHAR(75) null,Status INTEGER,SalesTerm INTEGER,TransferFrom VARCHAR(75) null,TransferTo VARCHAR(75) null,Remark VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table StockTransferNotes (companyId LONG,NoteIndex LONG not null primary key,TransferType VARCHAR(75) null,CreationTime DATE null,CreatedBy VARCHAR(75) null,IssuedWhen DATE null,IssuedBy VARCHAR(75) null,Status INTEGER,SalesTerm INTEGER,TransferFrom VARCHAR(75) null,TransferTo VARCHAR(75) null,Remark VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table StockTransferNotes";
     public static final String ORDER_BY_JPQL = " ORDER BY stockTransferNotes.noteIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY StockTransferNotes.NoteIndex ASC";
@@ -101,12 +104,17 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TRANSFERTO_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NOTEINDEX_COLUMN_BITMASK = 2L;
+    public static final long TRANSFERTO_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long NOTEINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -142,6 +150,7 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
             return null;
         }
         StockTransferNotes model = new StockTransferNotesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setNoteIndex(soapModel.getNoteIndex());
         model.setTransferType(soapModel.getTransferType());
         model.setCreationTime(soapModel.getCreationTime());
@@ -299,6 +308,8 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
     {
         Map<String, Function<StockTransferNotes, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<StockTransferNotes, Object>>();
         Map<String, BiConsumer<StockTransferNotes, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<StockTransferNotes, ?>>();
+        attributeGetterFunctions.put("companyId", StockTransferNotes::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<StockTransferNotes, Long>) StockTransferNotes::setCompanyId);
         attributeGetterFunctions.put("noteIndex", StockTransferNotes::getNoteIndex);
         attributeSetterBiConsumers.put("noteIndex", (BiConsumer<StockTransferNotes, Long>) StockTransferNotes::setNoteIndex);
         attributeGetterFunctions.put("transferType", StockTransferNotes::getTransferType);
@@ -323,6 +334,36 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
         attributeSetterBiConsumers.put("comment", (BiConsumer<StockTransferNotes, String>) StockTransferNotes::setComment);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -612,7 +653,7 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, StockTransferNotes.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), StockTransferNotes.class.getName(), getPrimaryKey());
     }
 
 
@@ -640,6 +681,7 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
     public Object clone()
     {
         StockTransferNotesImpl stockTransferNotesImpl = new StockTransferNotesImpl();
+        stockTransferNotesImpl.setCompanyId(getCompanyId());
         stockTransferNotesImpl.setNoteIndex(getNoteIndex());
         stockTransferNotesImpl.setTransferType(getTransferType());
         stockTransferNotesImpl.setCreationTime(getCreationTime());
@@ -740,6 +782,7 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
     public CacheModel<StockTransferNotes> toCacheModel()
     {
         StockTransferNotesCacheModel stockTransferNotesCacheModel = new StockTransferNotesCacheModel();
+        stockTransferNotesCacheModel.companyId = getCompanyId();
         stockTransferNotesCacheModel.noteIndex = getNoteIndex();
         stockTransferNotesCacheModel.transferType = getTransferType();
         String transferType = stockTransferNotesCacheModel.transferType;
@@ -853,6 +896,7 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
         private static final Function<InvocationHandler, StockTransferNotes> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _noteIndex;
     private String _transferType;
     private Date _creationTime;
@@ -895,6 +939,7 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("NoteIndex", _noteIndex);
         _columnOriginalValues.put("TransferType", _transferType);
         _columnOriginalValues.put("CreationTime", _creationTime);
@@ -937,17 +982,18 @@ public class StockTransferNotesModelImpl extends BaseModelImpl<StockTransferNote
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("NoteIndex", 1L);
-        columnBitmasks.put("TransferType", 2L);
-        columnBitmasks.put("CreationTime", 4L);
-        columnBitmasks.put("CreatedBy", 8L);
-        columnBitmasks.put("IssuedWhen", 16L);
-        columnBitmasks.put("IssuedBy", 32L);
-        columnBitmasks.put("Status", 64L);
-        columnBitmasks.put("SalesTerm", 128L);
-        columnBitmasks.put("TransferFrom", 256L);
-        columnBitmasks.put("TransferTo", 512L);
-        columnBitmasks.put("Remark", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("NoteIndex", 2L);
+        columnBitmasks.put("TransferType", 4L);
+        columnBitmasks.put("CreationTime", 8L);
+        columnBitmasks.put("CreatedBy", 16L);
+        columnBitmasks.put("IssuedWhen", 32L);
+        columnBitmasks.put("IssuedBy", 64L);
+        columnBitmasks.put("Status", 128L);
+        columnBitmasks.put("SalesTerm", 256L);
+        columnBitmasks.put("TransferFrom", 512L);
+        columnBitmasks.put("TransferTo", 1024L);
+        columnBitmasks.put("Remark", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -42,16 +42,19 @@ public interface StockTransferPolicyPersistence extends BasePersistence<StockTra
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the stock transfer policies where affiliateIndex = &#63;.
+     * Returns all the stock transfer policies where affiliateIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching stock transfer policies
      */
-    public java.util.List<StockTransferPolicy> findByAffiliate(long affiliateIndex);
+    public java.util.List<StockTransferPolicy> findByAffiliate(long affiliateIndex, long companyId);
 
 
     /**
-     * Returns a range of all the stock transfer policies where affiliateIndex = &#63;.
+     * Returns a range of all the stock transfer policies where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,16 +68,17 @@ public interface StockTransferPolicyPersistence extends BasePersistence<StockTra
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer policies
      * @param end the upper bound of the range of stock transfer policies (not inclusive)
      * @return the range of matching stock transfer policies
      */
-    public java.util.List<StockTransferPolicy> findByAffiliate(long affiliateIndex, int start, int end);
+    public java.util.List<StockTransferPolicy> findByAffiliate(long affiliateIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the stock transfer policies where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,19 +92,20 @@ public interface StockTransferPolicyPersistence extends BasePersistence<StockTra
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer policies
      * @param end the upper bound of the range of stock transfer policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching stock transfer policies
      */
-    public java.util.List<StockTransferPolicy> findByAffiliate(long affiliateIndex, int start, int end,
+    public java.util.List<StockTransferPolicy> findByAffiliate(long affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the stock transfer policies where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -114,6 +119,7 @@ public interface StockTransferPolicyPersistence extends BasePersistence<StockTra
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer policies
      * @param end the upper bound of the range of stock transfer policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,155 +127,344 @@ public interface StockTransferPolicyPersistence extends BasePersistence<StockTra
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching stock transfer policies
      */
-    public java.util.List<StockTransferPolicy> findByAffiliate(long affiliateIndex, int start, int end,
+    public java.util.List<StockTransferPolicy> findByAffiliate(long affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first stock transfer policy in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer policy
      * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
      *             could not be found
      */
-    public StockTransferPolicy findByAffiliate_First(long affiliateIndex,
+    public StockTransferPolicy findByAffiliate_First(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator) throws NoSuchStockTransferPolicyException;
 
 
     /**
      * Returns the first stock transfer policy in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer policy, or <code>null</code> if a
      *         matching stock transfer policy could not be found
      */
-    public StockTransferPolicy fetchByAffiliate_First(long affiliateIndex,
+    public StockTransferPolicy fetchByAffiliate_First(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator);
 
 
     /**
      * Returns the last stock transfer policy in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer policy
      * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
      *             could not be found
      */
-    public StockTransferPolicy findByAffiliate_Last(long affiliateIndex,
+    public StockTransferPolicy findByAffiliate_Last(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator) throws NoSuchStockTransferPolicyException;
 
 
     /**
      * Returns the last stock transfer policy in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer policy, or <code>null</code> if a matching
      *         stock transfer policy could not be found
      */
-    public StockTransferPolicy fetchByAffiliate_Last(long affiliateIndex,
+    public StockTransferPolicy fetchByAffiliate_Last(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator);
 
 
     /**
      * Returns the stock transfer policies before and after the current stock transfer
-     * policy in the ordered set where affiliateIndex = &#63;.
+     * policy in the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param policyIndex the primary key of the current stock transfer policy
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next stock transfer policy
      * @throws NoSuchStockTransferPolicyException if a stock transfer policy with the
      *             primary key could not be found
      */
-    public StockTransferPolicy[] findByAffiliate_PrevAndNext(long policyIndex, long affiliateIndex,
+    public StockTransferPolicy[] findByAffiliate_PrevAndNext(long policyIndex, long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator) throws NoSuchStockTransferPolicyException;
 
 
     /**
-     * Removes all the stock transfer policies where affiliateIndex = &#63; from the
-     * database.
+     * Removes all the stock transfer policies where affiliateIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public void removeByAffiliate(long affiliateIndex);
+    public void removeByAffiliate(long affiliateIndex, long companyId);
 
 
     /**
-     * Returns the number of stock transfer policies where affiliateIndex = &#63;.
+     * Returns the number of stock transfer policies where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching stock transfer policies
      */
-    public int countByAffiliate(long affiliateIndex);
+    public int countByAffiliate(long affiliateIndex, long companyId);
 
 
     /**
-     * Returns the stock transfer policy where stockTransferPolicyName = &#63; or throws a
-     * <code>NoSuchStockTransferPolicyException</code> if it could not be found.
+     * Returns the stock transfer policy where stockTransferPolicyName = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchStockTransferPolicyException</code> if it
+     * could not be found.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @return the matching stock transfer policy
      * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
      *             could not be found
      */
-    public StockTransferPolicy findBystockTransferPolicyName(String stockTransferPolicyName) throws NoSuchStockTransferPolicyException;
+    public StockTransferPolicy findBystockTransferPolicyName(String stockTransferPolicyName, long companyId)
+            throws NoSuchStockTransferPolicyException;
 
 
     /**
-     * Returns the stock transfer policy where stockTransferPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the stock transfer policy where stockTransferPolicyName = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @return the matching stock transfer policy, or <code>null</code> if a matching
      *         stock transfer policy could not be found
      */
-    public StockTransferPolicy fetchBystockTransferPolicyName(String stockTransferPolicyName);
+    public StockTransferPolicy fetchBystockTransferPolicyName(String stockTransferPolicyName, long companyId);
 
 
     /**
-     * Returns the stock transfer policy where stockTransferPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the stock transfer policy where stockTransferPolicyName = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching stock transfer policy, or <code>null</code> if a matching
      *         stock transfer policy could not be found
      */
-    public StockTransferPolicy fetchBystockTransferPolicyName(String stockTransferPolicyName, boolean useFinderCache);
+    public StockTransferPolicy fetchBystockTransferPolicyName(String stockTransferPolicyName, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the stock transfer policy where stockTransferPolicyName = &#63; from the
-     * database.
+     * Removes the stock transfer policy where stockTransferPolicyName = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @return the stock transfer policy that was removed
      */
-    public StockTransferPolicy removeBystockTransferPolicyName(String stockTransferPolicyName) throws NoSuchStockTransferPolicyException;
+    public StockTransferPolicy removeBystockTransferPolicyName(String stockTransferPolicyName, long companyId)
+            throws NoSuchStockTransferPolicyException;
 
 
     /**
-     * Returns the number of stock transfer policies where stockTransferPolicyName =
-     * &#63;.
+     * Returns the number of stock transfer policies where stockTransferPolicyName = &#63;
+     * and companyId = &#63;.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @return the number of matching stock transfer policies
      */
-    public int countBystockTransferPolicyName(String stockTransferPolicyName);
+    public int countBystockTransferPolicyName(String stockTransferPolicyName, long companyId);
+
+
+    /**
+     * Returns all the stock transfer policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching stock transfer policies
+     */
+    public java.util.List<StockTransferPolicy> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the stock transfer policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer policies
+     * @param end the upper bound of the range of stock transfer policies (not inclusive)
+     * @return the range of matching stock transfer policies
+     */
+    public java.util.List<StockTransferPolicy> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the stock transfer policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer policies
+     * @param end the upper bound of the range of stock transfer policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching stock transfer policies
+     */
+    public java.util.List<StockTransferPolicy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the stock transfer policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer policies
+     * @param end the upper bound of the range of stock transfer policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching stock transfer policies
+     */
+    public java.util.List<StockTransferPolicy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first stock transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer policy
+     * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
+     *             could not be found
+     */
+    public StockTransferPolicy findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator) throws NoSuchStockTransferPolicyException;
+
+
+    /**
+     * Returns the first stock transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer policy, or <code>null</code> if a
+     *         matching stock transfer policy could not be found
+     */
+    public StockTransferPolicy fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator);
+
+
+    /**
+     * Returns the last stock transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer policy
+     * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
+     *             could not be found
+     */
+    public StockTransferPolicy findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator) throws NoSuchStockTransferPolicyException;
+
+
+    /**
+     * Returns the last stock transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer policy, or <code>null</code> if a matching
+     *         stock transfer policy could not be found
+     */
+    public StockTransferPolicy fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator);
+
+
+    /**
+     * Returns the stock transfer policies before and after the current stock transfer
+     * policy in the ordered set where companyId = &#63;.
+     *
+     * @param policyIndex the primary key of the current stock transfer policy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next stock transfer policy
+     * @throws NoSuchStockTransferPolicyException if a stock transfer policy with the
+     *             primary key could not be found
+     */
+    public StockTransferPolicy[] findByCompanyId_PrevAndNext(long policyIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferPolicy> orderByComparator) throws NoSuchStockTransferPolicyException;
+
+
+    /**
+     * Removes all the stock transfer policies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of stock transfer policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching stock transfer policies
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

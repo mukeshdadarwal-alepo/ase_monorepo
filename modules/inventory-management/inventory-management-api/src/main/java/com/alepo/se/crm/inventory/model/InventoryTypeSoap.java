@@ -32,6 +32,7 @@ public class InventoryTypeSoap implements Serializable
     public static InventoryTypeSoap toSoapModel(InventoryType model)
     {
         InventoryTypeSoap soapModel = new InventoryTypeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setInventoryTypeIndex(model.getInventoryTypeIndex());
         soapModel.setInventoryTypeName(model.getInventoryTypeName());
         soapModel.setDescription(model.getDescription());
@@ -133,6 +134,18 @@ public class InventoryTypeSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setInventoryTypeIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -651,6 +664,7 @@ public class InventoryTypeSoap implements Serializable
         _isAutoAccept = isAutoAccept;
     }
 
+    private long _companyId;
     private long _inventoryTypeIndex;
     private String _inventoryTypeName;
     private String _description;

@@ -252,6 +252,15 @@ public class SalesReturnDetailLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the SalesReturnDetail object associated with the given dispatch order
+     * item index.
+     *
+     * @param dispatchOrderItemIndex The index of the dispatch order item for which the
+     *            details are to be retrieved.
+     * @return The SalesReturnDetail object corresponding to the dispatch order item
+     *         index, or null if not found. @AIGeneratedComment.
+     */
     public static SalesReturnDetail getByDispatchOrderItemIndex(long dispatchOrderItemIndex)
     {
         return getService().getByDispatchOrderItemIndex(dispatchOrderItemIndex);
