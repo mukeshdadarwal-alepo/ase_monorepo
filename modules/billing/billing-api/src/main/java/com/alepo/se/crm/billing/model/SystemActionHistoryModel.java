@@ -13,6 +13,7 @@ package com.alepo.se.crm.billing.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SystemActionHistoryModel extends BaseModel<SystemActionHistory>
+public interface SystemActionHistoryModel extends BaseModel<SystemActionHistory>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface SystemActionHistoryModel extends BaseModel<SystemActionHistory>
      * @param primaryKey the primary key of this system action history
      */
     public void setPrimaryKey(int primaryKey);
+
+
+    /**
+     * Returns the company ID of this system action history.
+     *
+     * @return the company ID of this system action history
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this system action history.
+     *
+     * @param companyId the company ID of this system action history
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
@@ -142,4 +161,21 @@ public interface SystemActionHistoryModel extends BaseModel<SystemActionHistory>
      * @param status the status of this system action history
      */
     public void setStatus(String status);
+
+
+    /**
+     * Returns the max billing error allowed of this system action history.
+     *
+     * @return the max billing error allowed of this system action history
+     */
+    public int getMaxBillingErrorAllowed();
+
+
+    /**
+     * Sets the max billing error allowed of this system action history.
+     *
+     * @param maxBillingErrorAllowed the max billing error allowed of this system action
+     *            history
+     */
+    public void setMaxBillingErrorAllowed(int maxBillingErrorAllowed);
 }

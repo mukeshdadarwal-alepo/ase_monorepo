@@ -63,8 +63,21 @@ public interface Bills extends BillsModel, PersistedModel
     };
 
 
+    /**
+     * Retrieves a string representation of the bill's creation date. The format for the
+     * date string is determined by the system's locale-specific date format settings.
+     *
+     * @return A formatted string representing the creation date of the
+     *         bill. @AIGeneratedComment.
+     */
     public String getCreateDateString();
 
 
+    /**
+     * Retrieves a string representation of the total bill amount. The total amount is
+     * formatted according to the currency format specified in the system's constants map.
+     *
+     * @return A formatted string representing the total bill amount. @AIGeneratedComment.
+     */
     public String getTotalString();
 }

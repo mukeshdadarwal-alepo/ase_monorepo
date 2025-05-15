@@ -64,8 +64,10 @@ public class PaymentAllocationCacheModel implements CacheModel<PaymentAllocation
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(51);
-        sb.append("{paymentAllocationIndex=");
+        StringBundler sb = new StringBundler(53);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", paymentAllocationIndex=");
         sb.append(paymentAllocationIndex);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -124,6 +126,7 @@ public class PaymentAllocationCacheModel implements CacheModel<PaymentAllocation
     public PaymentAllocation toEntityModel()
     {
         PaymentAllocationImpl paymentAllocationImpl = new PaymentAllocationImpl();
+        paymentAllocationImpl.setCompanyId(companyId);
         paymentAllocationImpl.setPaymentAllocationIndex(paymentAllocationIndex);
         paymentAllocationImpl.setUserIndex(userIndex);
         paymentAllocationImpl.setPaymentIndex(paymentIndex);
@@ -241,6 +244,7 @@ public class PaymentAllocationCacheModel implements CacheModel<PaymentAllocation
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         paymentAllocationIndex = objectInput.readLong();
         userIndex = objectInput.readLong();
         paymentIndex = objectInput.readLong();
@@ -272,6 +276,7 @@ public class PaymentAllocationCacheModel implements CacheModel<PaymentAllocation
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(paymentAllocationIndex);
         objectOutput.writeLong(userIndex);
         objectOutput.writeLong(paymentIndex);
@@ -334,6 +339,7 @@ public class PaymentAllocationCacheModel implements CacheModel<PaymentAllocation
         objectOutput.writeLong(customDate5);
     }
 
+    public long companyId;
     public long paymentAllocationIndex;
     public long userIndex;
     public long paymentIndex;

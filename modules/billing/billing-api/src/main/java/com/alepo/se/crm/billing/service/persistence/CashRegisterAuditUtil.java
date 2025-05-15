@@ -11,13 +11,14 @@
  */
 package com.alepo.se.crm.billing.service.persistence;
 
-import com.alepo.se.crm.billing.exception.NoSuchCashRegisterAuditException;
 import com.alepo.se.crm.billing.model.CashRegisterAudit;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -137,80 +138,286 @@ public class CashRegisterAuditUtil
 
 
     /**
-     * Returns the cash register audit where cashRegisterId = &#63; and status = &#63; or
-     * throws a <code>NoSuchCashRegisterAuditException</code> if it could not be found.
+     * Returns the cash register audit where cashRegisterId = &#63; and status = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchCashRegisterAuditException</code> if it
+     * could not be found.
      *
      * @param cashRegisterId the cash register ID
      * @param status the status
+     * @param companyId the company ID
      * @return the matching cash register audit
      * @throws NoSuchCashRegisterAuditException if a matching cash register audit could
      *             not be found
      */
-    public static CashRegisterAudit findByCashRegisterAudit(String cashRegisterId, int status)
+    public static CashRegisterAudit findByCashRegisterAudit(String cashRegisterId, int status, long companyId)
             throws com.alepo.se.crm.billing.exception.NoSuchCashRegisterAuditException
     {
-        return getPersistence().findByCashRegisterAudit(cashRegisterId, status);
+        return getPersistence().findByCashRegisterAudit(cashRegisterId, status, companyId);
     }
 
 
     /**
-     * Returns the cash register audit where cashRegisterId = &#63; and status = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the cash register audit where cashRegisterId = &#63; and status = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param cashRegisterId the cash register ID
      * @param status the status
+     * @param companyId the company ID
      * @return the matching cash register audit, or <code>null</code> if a matching cash
      *         register audit could not be found
      */
-    public static CashRegisterAudit fetchByCashRegisterAudit(String cashRegisterId, int status)
+    public static CashRegisterAudit fetchByCashRegisterAudit(String cashRegisterId, int status, long companyId)
     {
-        return getPersistence().fetchByCashRegisterAudit(cashRegisterId, status);
+        return getPersistence().fetchByCashRegisterAudit(cashRegisterId, status, companyId);
     }
 
 
     /**
-     * Returns the cash register audit where cashRegisterId = &#63; and status = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * Returns the cash register audit where cashRegisterId = &#63; and status = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param cashRegisterId the cash register ID
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching cash register audit, or <code>null</code> if a matching cash
      *         register audit could not be found
      */
-    public static CashRegisterAudit fetchByCashRegisterAudit(String cashRegisterId, int status, boolean useFinderCache)
+    public static CashRegisterAudit fetchByCashRegisterAudit(String cashRegisterId, int status, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByCashRegisterAudit(cashRegisterId, status, useFinderCache);
+        return getPersistence().fetchByCashRegisterAudit(cashRegisterId, status, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the cash register audit where cashRegisterId = &#63; and status = &#63;
-     * from the database.
+     * Removes the cash register audit where cashRegisterId = &#63; and status = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param cashRegisterId the cash register ID
      * @param status the status
+     * @param companyId the company ID
      * @return the cash register audit that was removed
      */
-    public static CashRegisterAudit removeByCashRegisterAudit(String cashRegisterId, int status)
+    public static CashRegisterAudit removeByCashRegisterAudit(String cashRegisterId, int status, long companyId)
             throws com.alepo.se.crm.billing.exception.NoSuchCashRegisterAuditException
     {
-        return getPersistence().removeByCashRegisterAudit(cashRegisterId, status);
+        return getPersistence().removeByCashRegisterAudit(cashRegisterId, status, companyId);
     }
 
 
     /**
      * Returns the number of cash register audits where cashRegisterId = &#63; and status
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param cashRegisterId the cash register ID
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching cash register audits
      */
-    public static int countByCashRegisterAudit(String cashRegisterId, int status)
+    public static int countByCashRegisterAudit(String cashRegisterId, int status, long companyId)
     {
-        return getPersistence().countByCashRegisterAudit(cashRegisterId, status);
+        return getPersistence().countByCashRegisterAudit(cashRegisterId, status, companyId);
+    }
+
+
+    /**
+     * Returns all the cash register audits where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching cash register audits
+     */
+    public static List<CashRegisterAudit> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the cash register audits where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CashRegisterAuditModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of cash register audits
+     * @param end the upper bound of the range of cash register audits (not inclusive)
+     * @return the range of matching cash register audits
+     */
+    public static List<CashRegisterAudit> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the cash register audits where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CashRegisterAuditModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of cash register audits
+     * @param end the upper bound of the range of cash register audits (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching cash register audits
+     */
+    public static List<CashRegisterAudit> findByCompanyId(long companyId, int start, int end, OrderByComparator<CashRegisterAudit> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the cash register audits where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CashRegisterAuditModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of cash register audits
+     * @param end the upper bound of the range of cash register audits (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching cash register audits
+     */
+    public static List<CashRegisterAudit> findByCompanyId(long companyId, int start, int end, OrderByComparator<CashRegisterAudit> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first cash register audit in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching cash register audit
+     * @throws NoSuchCashRegisterAuditException if a matching cash register audit could
+     *             not be found
+     */
+    public static CashRegisterAudit findByCompanyId_First(long companyId, OrderByComparator<CashRegisterAudit> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchCashRegisterAuditException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first cash register audit in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching cash register audit, or <code>null</code> if a matching
+     *         cash register audit could not be found
+     */
+    public static CashRegisterAudit fetchByCompanyId_First(long companyId, OrderByComparator<CashRegisterAudit> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last cash register audit in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching cash register audit
+     * @throws NoSuchCashRegisterAuditException if a matching cash register audit could
+     *             not be found
+     */
+    public static CashRegisterAudit findByCompanyId_Last(long companyId, OrderByComparator<CashRegisterAudit> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchCashRegisterAuditException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last cash register audit in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching cash register audit, or <code>null</code> if a matching
+     *         cash register audit could not be found
+     */
+    public static CashRegisterAudit fetchByCompanyId_Last(long companyId, OrderByComparator<CashRegisterAudit> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the cash register audits before and after the current cash register audit
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param auditIndex the primary key of the current cash register audit
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next cash register audit
+     * @throws NoSuchCashRegisterAuditException if a cash register audit with the primary
+     *             key could not be found
+     */
+    public static CashRegisterAudit[] findByCompanyId_PrevAndNext(long auditIndex, long companyId,
+            OrderByComparator<CashRegisterAudit> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchCashRegisterAuditException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(auditIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the cash register audits where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of cash register audits where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching cash register audits
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

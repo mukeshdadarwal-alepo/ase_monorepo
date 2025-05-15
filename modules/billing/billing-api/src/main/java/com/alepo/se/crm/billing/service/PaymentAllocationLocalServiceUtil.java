@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.PaymentAllocation;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -20,6 +21,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 
@@ -46,11 +48,16 @@ public class PaymentAllocationLocalServiceUtil
      * code> and rerun ServiceBuilder to regenerate this class.
      */
     /**
-     * @param payment
-     * @param bill
-     * @param amountToAllocate
-     * @return
-     * @throws SystemException
+     * Allocates a specified amount to an aging payment. This method is used to manage the
+     * allocation of funds to bills that are past due, which is part of the accounts
+     * receivable aging process.
+     *
+     * @param payment The payment to which the allocation is being made.
+     * @param bill The bill that is receiving the payment allocation.
+     * @param amountToAllocate The amount of money to allocate to the bill.
+     * @return The PaymentAllocation instance representing the allocation.
+     * @throws SystemException If an error occurs during the allocation
+     *             process. @AIGeneratedComment.
      */
     public static PaymentAllocation addAgingPaymentAllocation(com.alepo.se.crm.billing.model.Payments payment,
             com.alepo.se.crm.billing.model.Bills bill, double amountToAllocate) throws SystemException
@@ -60,12 +67,16 @@ public class PaymentAllocationLocalServiceUtil
 
 
     /**
-     * @param userIndex
-     * @param paymentNumber
-     * @param allocatedAmount
-     * @param debitPaymentIndex
-     * @return
-     * @throws SystemException
+     * Adds a debited payment allocation for a user. This method creates a
+     * PaymentAllocation instance and associates it with the user's payment, specifying
+     * the amount allocated and the index of the debit payment.
+     *
+     * @param userIndex The index of the user.
+     * @param paymentNumber The payment number to which the allocation should be added.
+     * @param allocatedAmount The amount that is being allocated to the payment.
+     * @param debitPaymentIndex The index of the debit payment associated with the
+     *            allocation.
+     * @return The newly created PaymentAllocation instance. @AIGeneratedComment.
      */
     public static PaymentAllocation addForDebitedPaymentAllocation(long userIndex, long paymentNumber, double allocatedAmount, long debitPaymentIndex)
             throws SystemException
@@ -93,6 +104,17 @@ public class PaymentAllocationLocalServiceUtil
     }
 
 
+    /**
+     * Processes payment allocations based on the number of rentals, using the provided
+     * payment data and a JSON object. This method ensures that each rental is associated
+     * with a corresponding payment allocation.
+     *
+     * @param payment The payment for which allocations are to be added.
+     * @param noOfRentals The number of rentals to consider for payment allocation.
+     * @param json The JSON object containing additional data required for allocation.
+     * @return A list of PaymentAllocation instances created for the given number of
+     *         rentals. @AIGeneratedComment.
+     */
     public static List<PaymentAllocation> addPaymentAllocationByNoOfRentals(com.alepo.se.crm.billing.model.Payments payment, int noOfRentals,
             com.liferay.portal.kernel.json.JSONObject json) throws NumberFormatException, PortalException, SystemException
     {
@@ -287,9 +309,24 @@ public class PaymentAllocationLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the total amount of advance payment made by the subscriber identified by
+     * the subscriber index.
+     *
+     * @param subscriberIndex The unique index of the subscriber for whom the advance
+     *            payment is to be retrieved.
+     * @return The total amount of advance payment for the specified
+     *         subscriber. @AIGeneratedComment.
+     */
     public static double getAdvancePayment(Long subscriberIndex)
     {
         return getService().getAdvancePayment(subscriberIndex);
+    }
+
+
+    public static List<PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber)
+    {
+        return getService().getAllocatedPaymentsDetails(paymentNumber);
     }
 
 
@@ -394,9 +431,4 @@ public class PaymentAllocationLocalServiceUtil
     }
 
     private static volatile PaymentAllocationLocalService _service;
-
-    public static List<PaymentAllocation> getAllocatedPaymentsDetails(long l)
-    {
-        return _service.getAllocatedPaymentsDetails(l);
-    }
 }

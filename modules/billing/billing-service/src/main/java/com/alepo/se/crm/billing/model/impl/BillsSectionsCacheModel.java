@@ -63,8 +63,10 @@ public class BillsSectionsCacheModel implements CacheModel<BillsSections>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(33);
-        sb.append("{billSectionIndex=");
+        StringBundler sb = new StringBundler(41);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", billSectionIndex=");
         sb.append(billSectionIndex);
         sb.append(", billIndex=");
         sb.append(billIndex);
@@ -96,6 +98,12 @@ public class BillsSectionsCacheModel implements CacheModel<BillsSections>, Exter
         sb.append(customField5);
         sb.append(", serviceTransactionIndex=");
         sb.append(serviceTransactionIndex);
+        sb.append(", serviceOptionIndex=");
+        sb.append(serviceOptionIndex);
+        sb.append(", productIndex=");
+        sb.append(productIndex);
+        sb.append(", serviceIdentifier=");
+        sb.append(serviceIdentifier);
         sb.append("}");
         return sb.toString();
     }
@@ -105,6 +113,7 @@ public class BillsSectionsCacheModel implements CacheModel<BillsSections>, Exter
     public BillsSections toEntityModel()
     {
         BillsSectionsImpl billsSectionsImpl = new BillsSectionsImpl();
+        billsSectionsImpl.setCompanyId(companyId);
         billsSectionsImpl.setBillSectionIndex(billSectionIndex);
         billsSectionsImpl.setBillIndex(billIndex);
         billsSectionsImpl.setType(type);
@@ -163,6 +172,16 @@ public class BillsSectionsCacheModel implements CacheModel<BillsSections>, Exter
             billsSectionsImpl.setCustomField5(customField5);
         }
         billsSectionsImpl.setServiceTransactionIndex(serviceTransactionIndex);
+        billsSectionsImpl.setServiceOptionIndex(serviceOptionIndex);
+        billsSectionsImpl.setProductIndex(productIndex);
+        if (serviceIdentifier == null)
+        {
+            billsSectionsImpl.setServiceIdentifier("");
+        }
+        else
+        {
+            billsSectionsImpl.setServiceIdentifier(serviceIdentifier);
+        }
         billsSectionsImpl.resetOriginalValues();
         return billsSectionsImpl;
     }
@@ -171,6 +190,7 @@ public class BillsSectionsCacheModel implements CacheModel<BillsSections>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         billSectionIndex = objectInput.readLong();
         billIndex = objectInput.readInt();
         type = objectInput.readInt();
@@ -187,6 +207,9 @@ public class BillsSectionsCacheModel implements CacheModel<BillsSections>, Exter
         customField4 = objectInput.readUTF();
         customField5 = objectInput.readUTF();
         serviceTransactionIndex = objectInput.readLong();
+        serviceOptionIndex = objectInput.readInt();
+        productIndex = objectInput.readInt();
+        serviceIdentifier = objectInput.readUTF();
         billsSectionsPK = new BillsSectionsPK(billSectionIndex, billIndex);
     }
 
@@ -194,6 +217,7 @@ public class BillsSectionsCacheModel implements CacheModel<BillsSections>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(billSectionIndex);
         objectOutput.writeInt(billIndex);
         objectOutput.writeInt(type);
@@ -252,8 +276,19 @@ public class BillsSectionsCacheModel implements CacheModel<BillsSections>, Exter
             objectOutput.writeUTF(customField5);
         }
         objectOutput.writeLong(serviceTransactionIndex);
+        objectOutput.writeInt(serviceOptionIndex);
+        objectOutput.writeInt(productIndex);
+        if (serviceIdentifier == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(serviceIdentifier);
+        }
     }
 
+    public long companyId;
     public long billSectionIndex;
     public int billIndex;
     public int type;
@@ -270,5 +305,8 @@ public class BillsSectionsCacheModel implements CacheModel<BillsSections>, Exter
     public String customField4;
     public String customField5;
     public long serviceTransactionIndex;
+    public int serviceOptionIndex;
+    public int productIndex;
+    public String serviceIdentifier;
     public transient BillsSectionsPK billsSectionsPK;
 }

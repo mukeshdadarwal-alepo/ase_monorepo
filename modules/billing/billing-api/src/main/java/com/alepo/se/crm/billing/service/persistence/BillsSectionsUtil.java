@@ -11,13 +11,14 @@
  */
 package com.alepo.se.crm.billing.service.persistence;
 
-import com.alepo.se.crm.billing.exception.NoSuchBillsSectionsException;
 import com.alepo.se.crm.billing.model.BillsSections;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -133,6 +134,205 @@ public class BillsSectionsUtil
     public static BillsSections update(BillsSections billsSections, ServiceContext serviceContext)
     {
         return getPersistence().update(billsSections, serviceContext);
+    }
+
+
+    /**
+     * Returns all the bills sectionses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching bills sectionses
+     */
+    public static List<BillsSections> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the bills sectionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsSectionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bills sectionses
+     * @param end the upper bound of the range of bills sectionses (not inclusive)
+     * @return the range of matching bills sectionses
+     */
+    public static List<BillsSections> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bills sectionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsSectionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bills sectionses
+     * @param end the upper bound of the range of bills sectionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching bills sectionses
+     */
+    public static List<BillsSections> findByCompanyId(long companyId, int start, int end, OrderByComparator<BillsSections> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bills sectionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsSectionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bills sectionses
+     * @param end the upper bound of the range of bills sectionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching bills sectionses
+     */
+    public static List<BillsSections> findByCompanyId(long companyId, int start, int end, OrderByComparator<BillsSections> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first bills sections in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bills sections
+     * @throws NoSuchBillsSectionsException if a matching bills sections could not be
+     *             found
+     */
+    public static BillsSections findByCompanyId_First(long companyId, OrderByComparator<BillsSections> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchBillsSectionsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first bills sections in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bills sections, or <code>null</code> if a matching bills
+     *         sections could not be found
+     */
+    public static BillsSections fetchByCompanyId_First(long companyId, OrderByComparator<BillsSections> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bills sections in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bills sections
+     * @throws NoSuchBillsSectionsException if a matching bills sections could not be
+     *             found
+     */
+    public static BillsSections findByCompanyId_Last(long companyId, OrderByComparator<BillsSections> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchBillsSectionsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bills sections in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bills sections, or <code>null</code> if a matching bills
+     *         sections could not be found
+     */
+    public static BillsSections fetchByCompanyId_Last(long companyId, OrderByComparator<BillsSections> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the bills sectionses before and after the current bills sections in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param billsSectionsPK the primary key of the current bills sections
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bills sections
+     * @throws NoSuchBillsSectionsException if a bills sections with the primary key could
+     *             not be found
+     */
+    public static BillsSections[] findByCompanyId_PrevAndNext(BillsSectionsPK billsSectionsPK, long companyId,
+            OrderByComparator<BillsSections> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchBillsSectionsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(billsSectionsPK, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the bills sectionses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of bills sectionses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching bills sectionses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

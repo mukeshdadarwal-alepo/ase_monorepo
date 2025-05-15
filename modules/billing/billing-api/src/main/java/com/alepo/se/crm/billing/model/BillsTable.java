@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -29,6 +30,7 @@ public class BillsTable extends BaseTable<BillsTable>
 {
 
     public static final BillsTable INSTANCE = new BillsTable();
+    public final Column<BillsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BillsTable, Long> billIndex = createColumn("BillIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<BillsTable, Integer> billType = createColumn("BillType", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<BillsTable, Long> userIndex = createColumn("UserIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
@@ -70,6 +72,16 @@ public class BillsTable extends BaseTable<BillsTable>
     public final Column<BillsTable, String> customField4 = createColumn("CustomField4", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<BillsTable, String> customField5 = createColumn("CustomField5", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<BillsTable, Date> lastUpdateDate = createColumn("LastUpdateDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+    public final Column<BillsTable, String> externalRefNo = createColumn("ExternalRefNo", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<BillsTable, Date> usagePeriodStartDate = createColumn("UsagePeriodStartDate", Date.class, Types.TIMESTAMP,
+            Column.FLAG_DEFAULT);
+    public final Column<BillsTable, Date> usagePeriodEndDate = createColumn("UsagePeriodEndDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+    public final Column<BillsTable, Integer> srcAcctIndex = createColumn("SrcAcctIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+    public final Column<BillsTable, Integer> descAcctIndex = createColumn("destAcctIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+    public final Column<BillsTable, Integer> billingFunctionalCode = createColumn("billingFunctionCode", Integer.class, Types.INTEGER,
+            Column.FLAG_DEFAULT);
+    public final Column<BillsTable, Integer> billTestTargetIndex = createColumn("BillTestTargetIndex", Integer.class, Types.INTEGER,
+            Column.FLAG_DEFAULT);
 
 
     private BillsTable()

@@ -13,8 +13,6 @@ package com.alepo.se.crm.billing.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
-import java.util.Map;
-
 
 /**
  * Provides a wrapper for {@link CustomQueryLocalService}.
@@ -339,8 +337,8 @@ public class CustomQueryLocalServiceWrapper implements CustomQueryLocalService, 
 
 
     @Override
-    public java.util.List<Object> queryResultSet(String customQuery, String[] filters, Map<String, Class<?>> entityMap,
-            Map<String, Object> filterClause, int startCount, int maxCount)
+    public java.util.List<Object> queryResultSet(String customQuery, String[] filters, java.util.Map<String, Class<?>> entityMap,
+            java.util.Map<String, Object> filterClause, int startCount, int maxCount)
     {
         return _customQueryLocalService.queryResultSet(customQuery, filters, entityMap, filterClause, startCount, maxCount);
     }

@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.billing.service.persistence;
 
-import com.alepo.se.crm.billing.exception.NoSuchPaymentsException;
 import com.alepo.se.crm.billing.model.Payments;
 
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -138,22 +137,23 @@ public class PaymentsUtil
 
 
     /**
-     * Returns all the paymentses where userIndex = &#63; and unAllocatedAmount &gt;
-     * &#63;.
+     * Returns all the paymentses where userIndex = &#63; and unAllocatedAmount &gt; &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @return the matching paymentses
      */
-    public static List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount)
+    public static List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId)
     {
-        return getPersistence().findByUnAllocatedAmount(userIndex, unAllocatedAmount);
+        return getPersistence().findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId);
     }
 
 
     /**
      * Returns a range of all the paymentses where userIndex = &#63; and unAllocatedAmount
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -168,19 +168,20 @@ public class PaymentsUtil
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @return the range of matching paymentses
      */
-    public static List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, int start, int end)
+    public static List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId, int start, int end)
     {
-        return getPersistence().findByUnAllocatedAmount(userIndex, unAllocatedAmount, start, end);
+        return getPersistence().findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the paymentses where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -195,22 +196,23 @@ public class PaymentsUtil
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching paymentses
      */
-    public static List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, int start, int end,
+    public static List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator)
     {
-        return getPersistence().findByUnAllocatedAmount(userIndex, unAllocatedAmount, start, end, orderByComparator);
+        return getPersistence().findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the paymentses where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -225,6 +227,7 @@ public class PaymentsUtil
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -232,147 +235,157 @@ public class PaymentsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching paymentses
      */
-    public static List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, int start, int end,
+    public static List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByUnAllocatedAmount(userIndex, unAllocatedAmount, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
-    public static Payments findByUnAllocatedAmount_First(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
-            throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    public static Payments findByUnAllocatedAmount_First(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
     {
-        return getPersistence().findByUnAllocatedAmount_First(userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().findByUnAllocatedAmount_First(userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
-    public static Payments fetchByUnAllocatedAmount_First(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
+    public static Payments fetchByUnAllocatedAmount_First(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator)
     {
-        return getPersistence().fetchByUnAllocatedAmount_First(userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().fetchByUnAllocatedAmount_First(userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
-    public static Payments findByUnAllocatedAmount_Last(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
-            throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    public static Payments findByUnAllocatedAmount_Last(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
     {
-        return getPersistence().findByUnAllocatedAmount_Last(userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().findByUnAllocatedAmount_Last(userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
-    public static Payments fetchByUnAllocatedAmount_Last(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
+    public static Payments fetchByUnAllocatedAmount_Last(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator)
     {
-        return getPersistence().fetchByUnAllocatedAmount_Last(userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().fetchByUnAllocatedAmount_Last(userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the paymentses before and after the current payments in the ordered set
-     * where userIndex = &#63; and unAllocatedAmount &gt; &#63;.
+     * where userIndex = &#63; and unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param paymentNumber the primary key of the current payments
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payments
      * @throws NoSuchPaymentsException if a payments with the primary key could not be
      *             found
      */
-    public static Payments[] findByUnAllocatedAmount_PrevAndNext(long paymentNumber, long userIndex, double unAllocatedAmount,
+    public static Payments[] findByUnAllocatedAmount_PrevAndNext(long paymentNumber, long userIndex, double unAllocatedAmount, long companyId,
             OrderByComparator<Payments> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
     {
-        return getPersistence().findByUnAllocatedAmount_PrevAndNext(paymentNumber, userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().findByUnAllocatedAmount_PrevAndNext(paymentNumber, userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the paymentses where userIndex = &#63; and unAllocatedAmount &gt; &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      */
-    public static void removeByUnAllocatedAmount(long userIndex, double unAllocatedAmount)
+    public static void removeByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId)
     {
-        getPersistence().removeByUnAllocatedAmount(userIndex, unAllocatedAmount);
+        getPersistence().removeByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId);
     }
 
 
     /**
      * Returns the number of paymentses where userIndex = &#63; and unAllocatedAmount &gt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @return the number of matching paymentses
      */
-    public static int countByUnAllocatedAmount(long userIndex, double unAllocatedAmount)
+    public static int countByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId)
     {
-        return getPersistence().countByUnAllocatedAmount(userIndex, unAllocatedAmount);
+        return getPersistence().countByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId);
     }
 
 
     /**
-     * Returns all the paymentses where userIndex = &#63; and unAllocatedAmount &lt;
-     * &#63;.
+     * Returns all the paymentses where userIndex = &#63; and unAllocatedAmount &lt; &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @return the matching paymentses
      */
-    public static List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount)
+    public static List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId)
     {
-        return getPersistence().findBydebitedPayment(userIndex, unAllocatedAmount);
+        return getPersistence().findBydebitedPayment(userIndex, unAllocatedAmount, companyId);
     }
 
 
     /**
      * Returns a range of all the paymentses where userIndex = &#63; and unAllocatedAmount
-     * &lt; &#63;.
+     * &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -387,19 +400,20 @@ public class PaymentsUtil
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @return the range of matching paymentses
      */
-    public static List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, int start, int end)
+    public static List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId, int start, int end)
     {
-        return getPersistence().findBydebitedPayment(userIndex, unAllocatedAmount, start, end);
+        return getPersistence().findBydebitedPayment(userIndex, unAllocatedAmount, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the paymentses where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -414,22 +428,23 @@ public class PaymentsUtil
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching paymentses
      */
-    public static List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, int start, int end,
+    public static List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator)
     {
-        return getPersistence().findBydebitedPayment(userIndex, unAllocatedAmount, start, end, orderByComparator);
+        return getPersistence().findBydebitedPayment(userIndex, unAllocatedAmount, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the paymentses where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -444,6 +459,7 @@ public class PaymentsUtil
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -451,144 +467,156 @@ public class PaymentsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching paymentses
      */
-    public static List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, int start, int end,
+    public static List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBydebitedPayment(userIndex, unAllocatedAmount, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBydebitedPayment(userIndex, unAllocatedAmount, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
-    public static Payments findBydebitedPayment_First(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
-            throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    public static Payments findBydebitedPayment_First(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
     {
-        return getPersistence().findBydebitedPayment_First(userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().findBydebitedPayment_First(userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
-    public static Payments fetchBydebitedPayment_First(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
+    public static Payments fetchBydebitedPayment_First(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator)
     {
-        return getPersistence().fetchBydebitedPayment_First(userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().fetchBydebitedPayment_First(userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
-    public static Payments findBydebitedPayment_Last(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
-            throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    public static Payments findBydebitedPayment_Last(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
     {
-        return getPersistence().findBydebitedPayment_Last(userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().findBydebitedPayment_Last(userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
-    public static Payments fetchBydebitedPayment_Last(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
+    public static Payments fetchBydebitedPayment_Last(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator)
     {
-        return getPersistence().fetchBydebitedPayment_Last(userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().fetchBydebitedPayment_Last(userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the paymentses before and after the current payments in the ordered set
-     * where userIndex = &#63; and unAllocatedAmount &lt; &#63;.
+     * where userIndex = &#63; and unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param paymentNumber the primary key of the current payments
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payments
      * @throws NoSuchPaymentsException if a payments with the primary key could not be
      *             found
      */
-    public static Payments[] findBydebitedPayment_PrevAndNext(long paymentNumber, long userIndex, double unAllocatedAmount,
+    public static Payments[] findBydebitedPayment_PrevAndNext(long paymentNumber, long userIndex, double unAllocatedAmount, long companyId,
             OrderByComparator<Payments> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
     {
-        return getPersistence().findBydebitedPayment_PrevAndNext(paymentNumber, userIndex, unAllocatedAmount, orderByComparator);
+        return getPersistence().findBydebitedPayment_PrevAndNext(paymentNumber, userIndex, unAllocatedAmount, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the paymentses where userIndex = &#63; and unAllocatedAmount &lt; &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      */
-    public static void removeBydebitedPayment(long userIndex, double unAllocatedAmount)
+    public static void removeBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId)
     {
-        getPersistence().removeBydebitedPayment(userIndex, unAllocatedAmount);
+        getPersistence().removeBydebitedPayment(userIndex, unAllocatedAmount, companyId);
     }
 
 
     /**
      * Returns the number of paymentses where userIndex = &#63; and unAllocatedAmount &lt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @return the number of matching paymentses
      */
-    public static int countBydebitedPayment(long userIndex, double unAllocatedAmount)
+    public static int countBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId)
     {
-        return getPersistence().countBydebitedPayment(userIndex, unAllocatedAmount);
+        return getPersistence().countBydebitedPayment(userIndex, unAllocatedAmount, companyId);
     }
 
 
     /**
-     * Returns all the paymentses where reversalPaymentNumber = &#63;.
+     * Returns all the paymentses where reversalPaymentNumber = &#63; and companyId =
+     * &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @return the matching paymentses
      */
-    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber)
+    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, long companyId)
     {
-        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber);
+        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, companyId);
     }
 
 
     /**
-     * Returns a range of all the paymentses where reversalPaymentNumber = &#63;.
+     * Returns a range of all the paymentses where reversalPaymentNumber = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -602,18 +630,20 @@ public class PaymentsUtil
      * </p>
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @return the range of matching paymentses
      */
-    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, int start, int end)
+    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, long companyId, int start, int end)
     {
-        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, start, end);
+        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;.
+     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -627,21 +657,23 @@ public class PaymentsUtil
      * </p>
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching paymentses
      */
-    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, int start, int end,
+    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator)
     {
-        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, start, end, orderByComparator);
+        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;.
+     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -655,6 +687,7 @@ public class PaymentsUtil
      * </p>
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -662,114 +695,325 @@ public class PaymentsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching paymentses
      */
-    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, int start, int end,
+    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;.
+     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
-    public static Payments findByReversalPaymentsList_First(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    public static Payments findByReversalPaymentsList_First(long reversalPaymentNumber, long companyId, OrderByComparator<Payments> orderByComparator)
             throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
     {
-        return getPersistence().findByReversalPaymentsList_First(reversalPaymentNumber, orderByComparator);
+        return getPersistence().findByReversalPaymentsList_First(reversalPaymentNumber, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;.
+     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
-    public static Payments fetchByReversalPaymentsList_First(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    public static Payments fetchByReversalPaymentsList_First(long reversalPaymentNumber, long companyId,
+            OrderByComparator<Payments> orderByComparator)
     {
-        return getPersistence().fetchByReversalPaymentsList_First(reversalPaymentNumber, orderByComparator);
+        return getPersistence().fetchByReversalPaymentsList_First(reversalPaymentNumber, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;.
+     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
-    public static Payments findByReversalPaymentsList_Last(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    public static Payments findByReversalPaymentsList_Last(long reversalPaymentNumber, long companyId, OrderByComparator<Payments> orderByComparator)
             throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
     {
-        return getPersistence().findByReversalPaymentsList_Last(reversalPaymentNumber, orderByComparator);
+        return getPersistence().findByReversalPaymentsList_Last(reversalPaymentNumber, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;.
+     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
-    public static Payments fetchByReversalPaymentsList_Last(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    public static Payments fetchByReversalPaymentsList_Last(long reversalPaymentNumber, long companyId, OrderByComparator<Payments> orderByComparator)
     {
-        return getPersistence().fetchByReversalPaymentsList_Last(reversalPaymentNumber, orderByComparator);
+        return getPersistence().fetchByReversalPaymentsList_Last(reversalPaymentNumber, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the paymentses before and after the current payments in the ordered set
-     * where reversalPaymentNumber = &#63;.
+     * where reversalPaymentNumber = &#63; and companyId = &#63;.
      *
      * @param paymentNumber the primary key of the current payments
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payments
      * @throws NoSuchPaymentsException if a payments with the primary key could not be
      *             found
      */
-    public static Payments[] findByReversalPaymentsList_PrevAndNext(long paymentNumber, long reversalPaymentNumber,
+    public static Payments[] findByReversalPaymentsList_PrevAndNext(long paymentNumber, long reversalPaymentNumber, long companyId,
             OrderByComparator<Payments> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
     {
-        return getPersistence().findByReversalPaymentsList_PrevAndNext(paymentNumber, reversalPaymentNumber, orderByComparator);
+        return getPersistence().findByReversalPaymentsList_PrevAndNext(paymentNumber, reversalPaymentNumber, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the paymentses where reversalPaymentNumber = &#63; from the database.
+     * Removes all the paymentses where reversalPaymentNumber = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      */
-    public static void removeByReversalPaymentsList(long reversalPaymentNumber)
+    public static void removeByReversalPaymentsList(long reversalPaymentNumber, long companyId)
     {
-        getPersistence().removeByReversalPaymentsList(reversalPaymentNumber);
+        getPersistence().removeByReversalPaymentsList(reversalPaymentNumber, companyId);
     }
 
 
     /**
-     * Returns the number of paymentses where reversalPaymentNumber = &#63;.
+     * Returns the number of paymentses where reversalPaymentNumber = &#63; and companyId
+     * = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @return the number of matching paymentses
      */
-    public static int countByReversalPaymentsList(long reversalPaymentNumber)
+    public static int countByReversalPaymentsList(long reversalPaymentNumber, long companyId)
     {
-        return getPersistence().countByReversalPaymentsList(reversalPaymentNumber);
+        return getPersistence().countByReversalPaymentsList(reversalPaymentNumber, companyId);
+    }
+
+
+    /**
+     * Returns all the paymentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching paymentses
+     */
+    public static List<Payments> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the paymentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of paymentses
+     * @param end the upper bound of the range of paymentses (not inclusive)
+     * @return the range of matching paymentses
+     */
+    public static List<Payments> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the paymentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of paymentses
+     * @param end the upper bound of the range of paymentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching paymentses
+     */
+    public static List<Payments> findByCompanyId(long companyId, int start, int end, OrderByComparator<Payments> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the paymentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of paymentses
+     * @param end the upper bound of the range of paymentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching paymentses
+     */
+    public static List<Payments> findByCompanyId(long companyId, int start, int end, OrderByComparator<Payments> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first payments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payments
+     * @throws NoSuchPaymentsException if a matching payments could not be found
+     */
+    public static Payments findByCompanyId_First(long companyId, OrderByComparator<Payments> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first payments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payments, or <code>null</code> if a matching payments
+     *         could not be found
+     */
+    public static Payments fetchByCompanyId_First(long companyId, OrderByComparator<Payments> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payments
+     * @throws NoSuchPaymentsException if a matching payments could not be found
+     */
+    public static Payments findByCompanyId_Last(long companyId, OrderByComparator<Payments> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payments, or <code>null</code> if a matching payments
+     *         could not be found
+     */
+    public static Payments fetchByCompanyId_Last(long companyId, OrderByComparator<Payments> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the paymentses before and after the current payments in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param paymentNumber the primary key of the current payments
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next payments
+     * @throws NoSuchPaymentsException if a payments with the primary key could not be
+     *             found
+     */
+    public static Payments[] findByCompanyId_PrevAndNext(long paymentNumber, long companyId, OrderByComparator<Payments> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(paymentNumber, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the paymentses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of paymentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching paymentses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

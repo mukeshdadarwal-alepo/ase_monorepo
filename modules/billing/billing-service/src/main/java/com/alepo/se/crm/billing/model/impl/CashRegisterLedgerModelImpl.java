@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,7 +73,7 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
      * interface instead.
      */
     public static final String TABLE_NAME = "CashRegisterLedger";
-    public static final Object[][] TABLE_COLUMNS = {{"ledgerIndex", Types.BIGINT}, {"cashRegisterIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ledgerIndex", Types.BIGINT}, {"cashRegisterIndex", Types.BIGINT},
             {"cashTendered", Types.DOUBLE}, {"transactionValue", Types.DOUBLE}, {"changeReturned", Types.DOUBLE}, {"balance", Types.DOUBLE},
             {"transactionType", Types.VARCHAR}, {"transactionBy", Types.VARCHAR}, {"transactionDate", Types.TIMESTAMP}, {"remarks", Types.VARCHAR},
             {"subscriberId", Types.VARCHAR}, {"paymentMethod", Types.INTEGER}, {"operation", Types.VARCHAR}, {"reference", Types.INTEGER},
@@ -80,6 +81,7 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ledgerIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("cashRegisterIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("cashTendered", Types.DOUBLE);
@@ -97,7 +99,7 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
         TABLE_COLUMNS_MAP.put("adjustmentType", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("number", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table CashRegisterLedger (ledgerIndex LONG not null primary key,cashRegisterIndex LONG,cashTendered DOUBLE,transactionValue DOUBLE,changeReturned DOUBLE,balance DOUBLE,transactionType VARCHAR(75) null,transactionBy VARCHAR(75) null,transactionDate DATE null,remarks VARCHAR(75) null,subscriberId VARCHAR(75) null,paymentMethod INTEGER,operation VARCHAR(75) null,reference INTEGER,adjustmentType VARCHAR(75) null,number VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table CashRegisterLedger (companyId LONG,ledgerIndex LONG not null primary key,cashRegisterIndex LONG,cashTendered DOUBLE,transactionValue DOUBLE,changeReturned DOUBLE,balance DOUBLE,transactionType VARCHAR(75) null,transactionBy VARCHAR(75) null,transactionDate DATE null,remarks VARCHAR(75) null,subscriberId VARCHAR(75) null,paymentMethod INTEGER,operation VARCHAR(75) null,reference INTEGER,adjustmentType VARCHAR(75) null,number VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table CashRegisterLedger";
     public static final String ORDER_BY_JPQL = " ORDER BY cashRegisterLedger.ledgerIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY CashRegisterLedger.ledgerIndex ASC";
@@ -108,7 +110,12 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long LEDGERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long LEDGERINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -144,6 +151,7 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
             return null;
         }
         CashRegisterLedger model = new CashRegisterLedgerImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setLedgerIndex(soapModel.getLedgerIndex());
         model.setCashRegisterIndex(soapModel.getCashRegisterIndex());
         model.setCashTendered(soapModel.getCashTendered());
@@ -306,6 +314,8 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
     {
         Map<String, Function<CashRegisterLedger, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CashRegisterLedger, Object>>();
         Map<String, BiConsumer<CashRegisterLedger, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CashRegisterLedger, ?>>();
+        attributeGetterFunctions.put("companyId", CashRegisterLedger::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CashRegisterLedger, Long>) CashRegisterLedger::setCompanyId);
         attributeGetterFunctions.put("ledgerIndex", CashRegisterLedger::getLedgerIndex);
         attributeSetterBiConsumers.put("ledgerIndex", (BiConsumer<CashRegisterLedger, Long>) CashRegisterLedger::setLedgerIndex);
         attributeGetterFunctions.put("cashRegisterIndex", CashRegisterLedger::getCashRegisterIndex);
@@ -340,6 +350,36 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
         attributeSetterBiConsumers.put("number", (BiConsumer<CashRegisterLedger, String>) CashRegisterLedger::setNumber);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -720,7 +760,7 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CashRegisterLedger.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CashRegisterLedger.class.getName(), getPrimaryKey());
     }
 
 
@@ -748,6 +788,7 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
     public Object clone()
     {
         CashRegisterLedgerImpl cashRegisterLedgerImpl = new CashRegisterLedgerImpl();
+        cashRegisterLedgerImpl.setCompanyId(getCompanyId());
         cashRegisterLedgerImpl.setLedgerIndex(getLedgerIndex());
         cashRegisterLedgerImpl.setCashRegisterIndex(getCashRegisterIndex());
         cashRegisterLedgerImpl.setCashTendered(getCashTendered());
@@ -853,6 +894,7 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
     public CacheModel<CashRegisterLedger> toCacheModel()
     {
         CashRegisterLedgerCacheModel cashRegisterLedgerCacheModel = new CashRegisterLedgerCacheModel();
+        cashRegisterLedgerCacheModel.companyId = getCompanyId();
         cashRegisterLedgerCacheModel.ledgerIndex = getLedgerIndex();
         cashRegisterLedgerCacheModel.cashRegisterIndex = getCashRegisterIndex();
         cashRegisterLedgerCacheModel.cashTendered = getCashTendered();
@@ -968,6 +1010,7 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
         private static final Function<InvocationHandler, CashRegisterLedger> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ledgerIndex;
     private long _cashRegisterIndex;
     private double _cashTendered;
@@ -1014,6 +1057,7 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ledgerIndex", _ledgerIndex);
         _columnOriginalValues.put("cashRegisterIndex", _cashRegisterIndex);
         _columnOriginalValues.put("cashTendered", _cashTendered);
@@ -1044,22 +1088,23 @@ public class CashRegisterLedgerModelImpl extends BaseModelImpl<CashRegisterLedge
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ledgerIndex", 1L);
-        columnBitmasks.put("cashRegisterIndex", 2L);
-        columnBitmasks.put("cashTendered", 4L);
-        columnBitmasks.put("transactionValue", 8L);
-        columnBitmasks.put("changeReturned", 16L);
-        columnBitmasks.put("balance", 32L);
-        columnBitmasks.put("transactionType", 64L);
-        columnBitmasks.put("transactionBy", 128L);
-        columnBitmasks.put("transactionDate", 256L);
-        columnBitmasks.put("remarks", 512L);
-        columnBitmasks.put("subscriberId", 1024L);
-        columnBitmasks.put("paymentMethod", 2048L);
-        columnBitmasks.put("operation", 4096L);
-        columnBitmasks.put("reference", 8192L);
-        columnBitmasks.put("adjustmentType", 16384L);
-        columnBitmasks.put("number", 32768L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ledgerIndex", 2L);
+        columnBitmasks.put("cashRegisterIndex", 4L);
+        columnBitmasks.put("cashTendered", 8L);
+        columnBitmasks.put("transactionValue", 16L);
+        columnBitmasks.put("changeReturned", 32L);
+        columnBitmasks.put("balance", 64L);
+        columnBitmasks.put("transactionType", 128L);
+        columnBitmasks.put("transactionBy", 256L);
+        columnBitmasks.put("transactionDate", 512L);
+        columnBitmasks.put("remarks", 1024L);
+        columnBitmasks.put("subscriberId", 2048L);
+        columnBitmasks.put("paymentMethod", 4096L);
+        columnBitmasks.put("operation", 8192L);
+        columnBitmasks.put("reference", 16384L);
+        columnBitmasks.put("adjustmentType", 32768L);
+        columnBitmasks.put("number", 65536L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

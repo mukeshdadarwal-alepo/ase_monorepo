@@ -14,6 +14,7 @@ package com.alepo.se.crm.billing.model;
 import com.alepo.se.crm.billing.service.persistence.BillsSectionsPK;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +34,7 @@ public class BillsSectionsSoap implements Serializable
     public static BillsSectionsSoap toSoapModel(BillsSections model)
     {
         BillsSectionsSoap soapModel = new BillsSectionsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBillSectionIndex(model.getBillSectionIndex());
         soapModel.setBillIndex(model.getBillIndex());
         soapModel.setType(model.getType());
@@ -49,6 +51,9 @@ public class BillsSectionsSoap implements Serializable
         soapModel.setCustomField4(model.getCustomField4());
         soapModel.setCustomField5(model.getCustomField5());
         soapModel.setServiceTransactionIndex(model.getServiceTransactionIndex());
+        soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
+        soapModel.setProductIndex(model.getProductIndex());
+        soapModel.setServiceIdentifier(model.getServiceIdentifier());
         return soapModel;
     }
 
@@ -109,6 +114,18 @@ public class BillsSectionsSoap implements Serializable
     {
         setBillSectionIndex(pk.billSectionIndex);
         setBillIndex(pk.billIndex);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -303,6 +320,43 @@ public class BillsSectionsSoap implements Serializable
         _serviceTransactionIndex = serviceTransactionIndex;
     }
 
+
+    public int getServiceOptionIndex()
+    {
+        return _serviceOptionIndex;
+    }
+
+
+    public void setServiceOptionIndex(int serviceOptionIndex)
+    {
+        _serviceOptionIndex = serviceOptionIndex;
+    }
+
+
+    public int getProductIndex()
+    {
+        return _productIndex;
+    }
+
+
+    public void setProductIndex(int productIndex)
+    {
+        _productIndex = productIndex;
+    }
+
+
+    public String getServiceIdentifier()
+    {
+        return _serviceIdentifier;
+    }
+
+
+    public void setServiceIdentifier(String serviceIdentifier)
+    {
+        _serviceIdentifier = serviceIdentifier;
+    }
+
+    private long _companyId;
     private long _billSectionIndex;
     private int _billIndex;
     private int _type;
@@ -319,4 +373,7 @@ public class BillsSectionsSoap implements Serializable
     private String _customField4;
     private String _customField5;
     private Long _serviceTransactionIndex;
+    private int _serviceOptionIndex;
+    private int _productIndex;
+    private String _serviceIdentifier;
 }

@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.CashRegisterAudit;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -20,6 +21,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 
@@ -251,6 +253,17 @@ public class CashRegisterAuditLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a CashRegisterAudit object by its cash register ID and status. This
+     * method is used to find a specific audit entry in the system based on the unique
+     * identifier of the cash register and its processing status.
+     *
+     * @param cashRegisterId The unique identifier of the cash register.
+     * @param status The processing status of the cash register audit.
+     * @return The CashRegisterAudit object if found, otherwise null.
+     * @throws SystemException if there is a problem accessing the system
+     *             resources. @AIGeneratedComment.
+     */
     public static CashRegisterAudit getByCashRegisterIdAndStatus(String cashRegisterId, int status) throws SystemException
     {
         return getService().getByCashRegisterIdAndStatus(cashRegisterId, status);

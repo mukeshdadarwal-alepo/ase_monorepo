@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -29,6 +30,7 @@ public class CashRegisterAuditTable extends BaseTable<CashRegisterAuditTable>
 {
 
     public static final CashRegisterAuditTable INSTANCE = new CashRegisterAuditTable();
+    public final Column<CashRegisterAuditTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CashRegisterAuditTable, Long> auditIndex = createColumn("auditIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<CashRegisterAuditTable, String> cashRegisterId = createColumn("cashRegisterId", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

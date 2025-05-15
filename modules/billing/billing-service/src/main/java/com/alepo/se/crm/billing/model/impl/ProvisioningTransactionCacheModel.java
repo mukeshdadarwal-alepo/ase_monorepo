@@ -64,8 +64,10 @@ public class ProvisioningTransactionCacheModel implements CacheModel<Provisionin
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
-        sb.append("{provisioningTransactionIndex=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", provisioningTransactionIndex=");
         sb.append(provisioningTransactionIndex);
         sb.append(", createDate=");
         sb.append(createDate);
@@ -92,6 +94,7 @@ public class ProvisioningTransactionCacheModel implements CacheModel<Provisionin
     public ProvisioningTransaction toEntityModel()
     {
         ProvisioningTransactionImpl provisioningTransactionImpl = new ProvisioningTransactionImpl();
+        provisioningTransactionImpl.setCompanyId(companyId);
         provisioningTransactionImpl.setProvisioningTransactionIndex(provisioningTransactionIndex);
         if (createDate == Long.MIN_VALUE)
         {
@@ -137,6 +140,7 @@ public class ProvisioningTransactionCacheModel implements CacheModel<Provisionin
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         provisioningTransactionIndex = objectInput.readLong();
         createDate = objectInput.readLong();
         billIndex = objectInput.readLong();
@@ -152,6 +156,7 @@ public class ProvisioningTransactionCacheModel implements CacheModel<Provisionin
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(provisioningTransactionIndex);
         objectOutput.writeLong(createDate);
         objectOutput.writeLong(billIndex);
@@ -184,6 +189,7 @@ public class ProvisioningTransactionCacheModel implements CacheModel<Provisionin
         }
     }
 
+    public long companyId;
     public long provisioningTransactionIndex;
     public long createDate;
     public long billIndex;

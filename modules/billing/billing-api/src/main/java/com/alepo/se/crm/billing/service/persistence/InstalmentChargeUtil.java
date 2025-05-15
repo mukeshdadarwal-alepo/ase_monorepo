@@ -11,13 +11,14 @@
  */
 package com.alepo.se.crm.billing.service.persistence;
 
-import com.alepo.se.crm.billing.exception.NoSuchInstalmentChargeException;
 import com.alepo.se.crm.billing.model.InstalmentCharge;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -138,23 +139,26 @@ public class InstalmentChargeUtil
 
     /**
      * Returns all the instalment charges where userIndex = &#63; and productIndex = &#63;
-     * and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * and serviceOptionIndex = &#63; and chargeType = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @return the matching instalment charges
      */
-    public static List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType)
+    public static List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
+            long companyId)
     {
-        return getPersistence().findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType);
+        return getPersistence().findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId);
     }
 
 
     /**
      * Returns a range of all the instalment charges where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -171,20 +175,22 @@ public class InstalmentChargeUtil
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param start the lower bound of the range of instalment charges
      * @param end the upper bound of the range of instalment charges (not inclusive)
      * @return the range of matching instalment charges
      */
-    public static List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, int start,
-            int end)
+    public static List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
+            long companyId, int start, int end)
     {
-        return getPersistence().findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, start, end);
+        return getPersistence().findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the instalment charges where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -201,22 +207,25 @@ public class InstalmentChargeUtil
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param start the lower bound of the range of instalment charges
      * @param end the upper bound of the range of instalment charges (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching instalment charges
      */
-    public static List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, int start,
-            int end, OrderByComparator<InstalmentCharge> orderByComparator)
+    public static List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
+            long companyId, int start, int end, OrderByComparator<InstalmentCharge> orderByComparator)
     {
-        return getPersistence().findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, start, end, orderByComparator);
+        return getPersistence().findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, start, end,
+                orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the instalment charges where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -233,6 +242,7 @@ public class InstalmentChargeUtil
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param start the lower bound of the range of instalment charges
      * @param end the upper bound of the range of instalment charges (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -240,22 +250,24 @@ public class InstalmentChargeUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching instalment charges
      */
-    public static List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, int start,
-            int end, OrderByComparator<InstalmentCharge> orderByComparator, boolean useFinderCache)
+    public static List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
+            long companyId, int start, int end, OrderByComparator<InstalmentCharge> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, start, end, orderByComparator,
-                useFinderCache);
+        return getPersistence().findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, start, end,
+                orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first instalment charge in the ordered set where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching instalment charge
@@ -263,40 +275,45 @@ public class InstalmentChargeUtil
      *             be found
      */
     public static InstalmentCharge findByBalanceSetupFee_First(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
-            OrderByComparator<InstalmentCharge> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchInstalmentChargeException
+            long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchInstalmentChargeException
     {
-        return getPersistence().findByBalanceSetupFee_First(userIndex, productIndex, serviceOptionIndex, chargeType, orderByComparator);
+        return getPersistence().findByBalanceSetupFee_First(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first instalment charge in the ordered set where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching instalment charge, or <code>null</code> if a matching
      *         instalment charge could not be found
      */
     public static InstalmentCharge fetchByBalanceSetupFee_First(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
-            OrderByComparator<InstalmentCharge> orderByComparator)
+            long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
     {
-        return getPersistence().fetchByBalanceSetupFee_First(userIndex, productIndex, serviceOptionIndex, chargeType, orderByComparator);
+        return getPersistence().fetchByBalanceSetupFee_First(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last instalment charge in the ordered set where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching instalment charge
@@ -304,42 +321,46 @@ public class InstalmentChargeUtil
      *             be found
      */
     public static InstalmentCharge findByBalanceSetupFee_Last(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
-            OrderByComparator<InstalmentCharge> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchInstalmentChargeException
+            long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchInstalmentChargeException
     {
-        return getPersistence().findByBalanceSetupFee_Last(userIndex, productIndex, serviceOptionIndex, chargeType, orderByComparator);
+        return getPersistence().findByBalanceSetupFee_Last(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last instalment charge in the ordered set where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching instalment charge, or <code>null</code> if a matching
      *         instalment charge could not be found
      */
     public static InstalmentCharge fetchByBalanceSetupFee_Last(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
-            OrderByComparator<InstalmentCharge> orderByComparator)
+            long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
     {
-        return getPersistence().fetchByBalanceSetupFee_Last(userIndex, productIndex, serviceOptionIndex, chargeType, orderByComparator);
+        return getPersistence().fetchByBalanceSetupFee_Last(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the instalment charges before and after the current instalment charge in
      * the ordered set where userIndex = &#63; and productIndex = &#63; and
-     * serviceOptionIndex = &#63; and chargeType = &#63;.
+     * serviceOptionIndex = &#63; and chargeType = &#63; and companyId = &#63;.
      *
      * @param instalmentChargeIndex the primary key of the current instalment charge
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next instalment charge
@@ -347,42 +368,244 @@ public class InstalmentChargeUtil
      *             could not be found
      */
     public static InstalmentCharge[] findByBalanceSetupFee_PrevAndNext(long instalmentChargeIndex, Long userIndex, Long productIndex,
-            Long serviceOptionIndex, int chargeType, OrderByComparator<InstalmentCharge> orderByComparator)
+            Long serviceOptionIndex, int chargeType, long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
             throws com.alepo.se.crm.billing.exception.NoSuchInstalmentChargeException
     {
         return getPersistence().findByBalanceSetupFee_PrevAndNext(instalmentChargeIndex, userIndex, productIndex, serviceOptionIndex, chargeType,
-                orderByComparator);
+                companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the instalment charges where userIndex = &#63; and productIndex = &#63;
-     * and serviceOptionIndex = &#63; and chargeType = &#63; from the database.
+     * and serviceOptionIndex = &#63; and chargeType = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      */
-    public static void removeByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType)
+    public static void removeByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId)
     {
-        getPersistence().removeByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType);
+        getPersistence().removeByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId);
     }
 
 
     /**
      * Returns the number of instalment charges where userIndex = &#63; and productIndex =
-     * &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @return the number of matching instalment charges
      */
-    public static int countByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType)
+    public static int countByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId)
     {
-        return getPersistence().countByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType);
+        return getPersistence().countByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId);
+    }
+
+
+    /**
+     * Returns all the instalment charges where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching instalment charges
+     */
+    public static List<InstalmentCharge> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the instalment charges where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InstalmentChargeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of instalment charges
+     * @param end the upper bound of the range of instalment charges (not inclusive)
+     * @return the range of matching instalment charges
+     */
+    public static List<InstalmentCharge> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the instalment charges where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InstalmentChargeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of instalment charges
+     * @param end the upper bound of the range of instalment charges (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching instalment charges
+     */
+    public static List<InstalmentCharge> findByCompanyId(long companyId, int start, int end, OrderByComparator<InstalmentCharge> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the instalment charges where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InstalmentChargeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of instalment charges
+     * @param end the upper bound of the range of instalment charges (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching instalment charges
+     */
+    public static List<InstalmentCharge> findByCompanyId(long companyId, int start, int end, OrderByComparator<InstalmentCharge> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first instalment charge in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching instalment charge
+     * @throws NoSuchInstalmentChargeException if a matching instalment charge could not
+     *             be found
+     */
+    public static InstalmentCharge findByCompanyId_First(long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchInstalmentChargeException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first instalment charge in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching instalment charge, or <code>null</code> if a matching
+     *         instalment charge could not be found
+     */
+    public static InstalmentCharge fetchByCompanyId_First(long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last instalment charge in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching instalment charge
+     * @throws NoSuchInstalmentChargeException if a matching instalment charge could not
+     *             be found
+     */
+    public static InstalmentCharge findByCompanyId_Last(long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchInstalmentChargeException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last instalment charge in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching instalment charge, or <code>null</code> if a matching
+     *         instalment charge could not be found
+     */
+    public static InstalmentCharge fetchByCompanyId_Last(long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the instalment charges before and after the current instalment charge in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param instalmentChargeIndex the primary key of the current instalment charge
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next instalment charge
+     * @throws NoSuchInstalmentChargeException if a instalment charge with the primary key
+     *             could not be found
+     */
+    public static InstalmentCharge[] findByCompanyId_PrevAndNext(long instalmentChargeIndex, long companyId,
+            OrderByComparator<InstalmentCharge> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchInstalmentChargeException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(instalmentChargeIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the instalment charges where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of instalment charges where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching instalment charges
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

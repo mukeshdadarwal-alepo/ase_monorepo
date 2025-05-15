@@ -64,8 +64,10 @@ public class CashRegisterLedgerCacheModel implements CacheModel<CashRegisterLedg
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(33);
-        sb.append("{ledgerIndex=");
+        StringBundler sb = new StringBundler(35);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ledgerIndex=");
         sb.append(ledgerIndex);
         sb.append(", cashRegisterIndex=");
         sb.append(cashRegisterIndex);
@@ -106,6 +108,7 @@ public class CashRegisterLedgerCacheModel implements CacheModel<CashRegisterLedg
     public CashRegisterLedger toEntityModel()
     {
         CashRegisterLedgerImpl cashRegisterLedgerImpl = new CashRegisterLedgerImpl();
+        cashRegisterLedgerImpl.setCompanyId(companyId);
         cashRegisterLedgerImpl.setLedgerIndex(ledgerIndex);
         cashRegisterLedgerImpl.setCashRegisterIndex(cashRegisterIndex);
         cashRegisterLedgerImpl.setCashTendered(cashTendered);
@@ -186,6 +189,7 @@ public class CashRegisterLedgerCacheModel implements CacheModel<CashRegisterLedg
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ledgerIndex = objectInput.readLong();
         cashRegisterIndex = objectInput.readLong();
         cashTendered = objectInput.readDouble();
@@ -208,6 +212,7 @@ public class CashRegisterLedgerCacheModel implements CacheModel<CashRegisterLedg
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ledgerIndex);
         objectOutput.writeLong(cashRegisterIndex);
         objectOutput.writeDouble(cashTendered);
@@ -275,6 +280,7 @@ public class CashRegisterLedgerCacheModel implements CacheModel<CashRegisterLedg
         }
     }
 
+    public long companyId;
     public long ledgerIndex;
     public long cashRegisterIndex;
     public double cashTendered;

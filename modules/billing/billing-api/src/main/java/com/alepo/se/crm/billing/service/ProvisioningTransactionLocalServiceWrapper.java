@@ -11,9 +11,6 @@
  */
 package com.alepo.se.crm.billing.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 
@@ -351,14 +348,16 @@ public class ProvisioningTransactionLocalServiceWrapper
 
 
     /**
-     * Returns the list of provisioning transaction from provisioning transaction table on
-     * the basis of an invoice Number. Returns null if no provisioning transactions exist
-     * against the invoice number.
+     * Retrieves a list of ProvisioningTransaction objects associated with a given invoice
+     * number. This method is used to fetch transactions that are linked to a specific
+     * billing cycle.
      *
-     * @param invoiceNo the invoice no
-     * @return the provisioning transactions with bill index
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param invoiceNo The invoice number used to identify the billing cycle.
+     * @return A List of ProvisioningTransaction objects associated with the provided
+     *         invoice number.
+     * @throws SystemException if there is a system-level error.
+     * @throws AlepoRollBackException if there is a rollback condition
+     *             encountered. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.billing.model.ProvisioningTransaction> getProvisioningTransactionsWithBillIndex(Long invoiceNo)

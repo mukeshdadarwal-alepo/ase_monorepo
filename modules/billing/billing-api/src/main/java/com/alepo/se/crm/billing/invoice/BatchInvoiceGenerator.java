@@ -6,6 +6,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -29,7 +30,7 @@ public class BatchInvoiceGenerator
 {
 
     private static Log logger = LogFactoryUtil.getLog(BatchInvoiceGenerator.class);
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
+    private int threadCount;
 
 
     /**
@@ -41,6 +42,7 @@ public class BatchInvoiceGenerator
      */
     private BatchInvoiceGenerator()
     {
+        threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     }
 
 
@@ -111,7 +113,7 @@ public class BatchInvoiceGenerator
         {
             for (long i = minCount; i <= maxCount; i += perThreadInvoices)
             {
-                executor.execute(new InvoiceGeneratorThread(i, ((i - 1) + perThreadInvoices)));
+                executor.execute(new InvoiceGeneratorThread(i, ((i - 1) + perThreadInvoices), CompanyThreadLocal.getCompanyId()));
             }
         }
         executor.shutdown();
@@ -191,17 +193,6 @@ public class BatchInvoiceGenerator
          * @AIGeneratedComment.
          */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
-        /**
-         * Constructor for the InvoiceThreadFactory which initializes a new instance.
-         *
-         * @AIGeneratedComment.
-         */
-        public InvoiceThreadFactory()
-        {
-            logger.info("Initialized Provisioning ExecutorService with [" + threadCount + "] threads");
-        }
 
 
         /**

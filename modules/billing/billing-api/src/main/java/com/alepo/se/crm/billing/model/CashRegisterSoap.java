@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -32,6 +33,7 @@ public class CashRegisterSoap implements Serializable
     public static CashRegisterSoap toSoapModel(CashRegister model)
     {
         CashRegisterSoap soapModel = new CashRegisterSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setCashRegisterIndex(model.getCashRegisterIndex());
         soapModel.setCashRegisterId(model.getCashRegisterId());
         soapModel.setDescription(model.getDescription());
@@ -101,6 +103,18 @@ public class CashRegisterSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setCashRegisterIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -223,6 +237,7 @@ public class CashRegisterSoap implements Serializable
         _status = status;
     }
 
+    private long _companyId;
     private long _cashRegisterIndex;
     private String _cashRegisterId;
     private String _description;

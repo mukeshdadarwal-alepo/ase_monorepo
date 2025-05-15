@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.billing.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 
@@ -343,6 +342,24 @@ public class UserAccumulateDaysLocalServiceWrapper implements ServiceWrapper<Use
     }
 
 
+    /**
+     * Logs the accumulation of days for a subscriber based on transaction type and
+     * duration, adjusting services accordingly. This method handles the logic of logging
+     * and updating the accumulate days for a subscriber, considering service adjustments.
+     *
+     * @param subscriberIndex The index of the subscriber whose accumulation days are to
+     *            be logged.
+     * @param transactionType The type of transaction that affects the accumulation.
+     * @param durationOption The option that defines how the duration affects the
+     *            accumulation.
+     * @param duration The duration value to be used in the calculation.
+     * @param adjustServices A list of service identifiers that need adjustments.
+     * @param serviceIndifers A string representing service indifferences that might
+     *            affect the accumulation.
+     * @return The updated UserAccumulateDays object after logging the accumulate days.
+     * @throws SystemException if there is a system error during the logging
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.billing.model.UserAccumulateDays logSubscriberAccumulateDays(Long subscriberIndex, String transactionType,
             String durationOption, String duration, java.util.List<Long> adjustServices, String serviceIndifers)
@@ -353,6 +370,24 @@ public class UserAccumulateDaysLocalServiceWrapper implements ServiceWrapper<Use
     }
 
 
+    /**
+     * Logs the accumulation of days for a subscriber based on transaction type and
+     * duration, with a specific bank name. This method captures the accumulation of days
+     * for a subscriber's transaction, taking into account the bank involved.
+     *
+     * @param subscriberIndex The index of the subscriber whose accumulation days are to
+     *            be logged.
+     * @param transactionType The type of transaction that affects the accumulation.
+     * @param durationOption The option that defines how the duration affects the
+     *            accumulation.
+     * @param duration The duration value to be used in the calculation.
+     * @param bankName The name of the bank involved in the transaction.
+     * @return The updated UserAccumulateDays object after logging the accumulate days.
+     * @throws SystemException if there is a system error during the logging process.
+     * @throws NoSuchBankTypesException if the bank type does not exist.
+     * @throws NoSuchOperationsEventException if the operation event does not
+     *             exist. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.billing.model.UserAccumulateDays logSubscriberAccumulateDays(Long subscriberIndex, String transactionType,
             String durationOption, String duration, String bankName) throws com.alepo.se.administrator.exception.NoSuchOperationsEventException,

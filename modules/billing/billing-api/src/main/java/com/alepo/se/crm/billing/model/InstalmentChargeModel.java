@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -36,7 +37,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface InstalmentChargeModel extends BaseModel<InstalmentCharge>
+public interface InstalmentChargeModel extends BaseModel<InstalmentCharge>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface InstalmentChargeModel extends BaseModel<InstalmentCharge>
      * @param primaryKey the primary key of this instalment charge
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this instalment charge.
+     *
+     * @return the company ID of this instalment charge
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this instalment charge.
+     *
+     * @param companyId the company ID of this instalment charge
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
@@ -220,4 +239,36 @@ public interface InstalmentChargeModel extends BaseModel<InstalmentCharge>
      * @param chargeType the charge type of this instalment charge
      */
     public void setChargeType(int chargeType);
+
+
+    /**
+     * Returns the instalment number of this instalment charge.
+     *
+     * @return the instalment number of this instalment charge
+     */
+    public int getInstalmentNumber();
+
+
+    /**
+     * Sets the instalment number of this instalment charge.
+     *
+     * @param instalmentNumber the instalment number of this instalment charge
+     */
+    public void setInstalmentNumber(int instalmentNumber);
+
+
+    /**
+     * Returns the bill index of this instalment charge.
+     *
+     * @return the bill index of this instalment charge
+     */
+    public long getBillIndex();
+
+
+    /**
+     * Sets the bill index of this instalment charge.
+     *
+     * @param billIndex the bill index of this instalment charge
+     */
+    public void setBillIndex(long billIndex);
 }

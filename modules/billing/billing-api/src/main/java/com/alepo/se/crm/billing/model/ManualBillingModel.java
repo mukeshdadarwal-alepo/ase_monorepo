@@ -13,6 +13,7 @@ package com.alepo.se.crm.billing.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ManualBillingModel extends BaseModel<ManualBilling>
+public interface ManualBillingModel extends BaseModel<ManualBilling>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface ManualBillingModel extends BaseModel<ManualBilling>
      * @param primaryKey the primary key of this manual billing
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this manual billing.
+     *
+     * @return the company ID of this manual billing
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this manual billing.
+     *
+     * @param companyId the company ID of this manual billing
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

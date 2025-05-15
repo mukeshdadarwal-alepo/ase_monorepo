@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -92,23 +93,24 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
 
     /**
-     * Returns all the paymentses where userIndex = &#63; and unAllocatedAmount &gt;
-     * &#63;.
+     * Returns all the paymentses where userIndex = &#63; and unAllocatedAmount &gt; &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @return the matching paymentses
      */
     @Override
-    public List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount)
+    public List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId)
     {
-        return findByUnAllocatedAmount(userIndex, unAllocatedAmount, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the paymentses where userIndex = &#63; and unAllocatedAmount
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -123,20 +125,21 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @return the range of matching paymentses
      */
     @Override
-    public List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, int start, int end)
+    public List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId, int start, int end)
     {
-        return findByUnAllocatedAmount(userIndex, unAllocatedAmount, start, end, null);
+        return findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the paymentses where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -151,6 +154,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -158,16 +162,16 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      * @return the ordered range of matching paymentses
      */
     @Override
-    public List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, int start, int end,
+    public List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator)
     {
-        return findByUnAllocatedAmount(userIndex, unAllocatedAmount, start, end, orderByComparator, true);
+        return findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the paymentses where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -182,6 +186,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -190,13 +195,13 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      * @return the ordered range of matching paymentses
      */
     @Override
-    public List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, int start, int end,
+    public List<Payments> findByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindByUnAllocatedAmount;
-        finderArgs = new Object[]{userIndex, unAllocatedAmount, start, end, orderByComparator};
+        finderArgs = new Object[]{userIndex, unAllocatedAmount, companyId, start, end, orderByComparator};
         List<Payments> list = null;
         if (useFinderCache)
         {
@@ -205,7 +210,8 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
             {
                 for (Payments payments : list)
                 {
-                    if ((userIndex != payments.getUserIndex()) || (unAllocatedAmount >= payments.getUnAllocatedAmount()))
+                    if ((userIndex != payments.getUserIndex()) || (unAllocatedAmount >= payments.getUnAllocatedAmount())
+                            || (companyId != payments.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -218,15 +224,16 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_PAYMENTS_WHERE);
             sb.append(_FINDER_COLUMN_UNALLOCATEDAMOUNT_USERINDEX_2);
             sb.append(_FINDER_COLUMN_UNALLOCATEDAMOUNT_UNALLOCATEDAMOUNT_2);
+            sb.append(_FINDER_COLUMN_UNALLOCATEDAMOUNT_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -244,6 +251,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(unAllocatedAmount);
+                queryPos.add(companyId);
                 list = (List<Payments>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -266,30 +274,33 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the first payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
     @Override
-    public Payments findByUnAllocatedAmount_First(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
-            throws NoSuchPaymentsException
+    public Payments findByUnAllocatedAmount_First(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator) throws NoSuchPaymentsException
     {
-        Payments payments = fetchByUnAllocatedAmount_First(userIndex, unAllocatedAmount, orderByComparator);
+        Payments payments = fetchByUnAllocatedAmount_First(userIndex, unAllocatedAmount, companyId, orderByComparator);
         if (payments != null)
         {
             return payments;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", unAllocatedAmount>");
         sb.append(unAllocatedAmount);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPaymentsException(sb.toString());
     }
@@ -297,19 +308,21 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the first payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
     @Override
-    public Payments fetchByUnAllocatedAmount_First(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
+    public Payments fetchByUnAllocatedAmount_First(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator)
     {
-        List<Payments> list = findByUnAllocatedAmount(userIndex, unAllocatedAmount, 0, 1, orderByComparator);
+        List<Payments> list = findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -320,30 +333,33 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the last payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
     @Override
-    public Payments findByUnAllocatedAmount_Last(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
-            throws NoSuchPaymentsException
+    public Payments findByUnAllocatedAmount_Last(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator) throws NoSuchPaymentsException
     {
-        Payments payments = fetchByUnAllocatedAmount_Last(userIndex, unAllocatedAmount, orderByComparator);
+        Payments payments = fetchByUnAllocatedAmount_Last(userIndex, unAllocatedAmount, companyId, orderByComparator);
         if (payments != null)
         {
             return payments;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", unAllocatedAmount>");
         sb.append(unAllocatedAmount);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPaymentsException(sb.toString());
     }
@@ -351,24 +367,26 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the last payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &gt; &#63;.
+     * unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
     @Override
-    public Payments fetchByUnAllocatedAmount_Last(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
+    public Payments fetchByUnAllocatedAmount_Last(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator)
     {
-        int count = countByUnAllocatedAmount(userIndex, unAllocatedAmount);
+        int count = countByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<Payments> list = findByUnAllocatedAmount(userIndex, unAllocatedAmount, count - 1, count, orderByComparator);
+        List<Payments> list = findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -379,11 +397,12 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the paymentses before and after the current payments in the ordered set
-     * where userIndex = &#63; and unAllocatedAmount &gt; &#63;.
+     * where userIndex = &#63; and unAllocatedAmount &gt; &#63; and companyId = &#63;.
      *
      * @param paymentNumber the primary key of the current payments
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payments
@@ -391,7 +410,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      *             found
      */
     @Override
-    public Payments[] findByUnAllocatedAmount_PrevAndNext(long paymentNumber, long userIndex, double unAllocatedAmount,
+    public Payments[] findByUnAllocatedAmount_PrevAndNext(long paymentNumber, long userIndex, double unAllocatedAmount, long companyId,
             OrderByComparator<Payments> orderByComparator) throws NoSuchPaymentsException
     {
         Payments payments = findByPrimaryKey(paymentNumber);
@@ -400,9 +419,9 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         {
             session = openSession();
             Payments[] array = new PaymentsImpl[3];
-            array[0] = getByUnAllocatedAmount_PrevAndNext(session, payments, userIndex, unAllocatedAmount, orderByComparator, true);
+            array[0] = getByUnAllocatedAmount_PrevAndNext(session, payments, userIndex, unAllocatedAmount, companyId, orderByComparator, true);
             array[1] = payments;
-            array[2] = getByUnAllocatedAmount_PrevAndNext(session, payments, userIndex, unAllocatedAmount, orderByComparator, false);
+            array[2] = getByUnAllocatedAmount_PrevAndNext(session, payments, userIndex, unAllocatedAmount, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -417,21 +436,22 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
 
     protected Payments getByUnAllocatedAmount_PrevAndNext(Session session, Payments payments, long userIndex, double unAllocatedAmount,
-            OrderByComparator<Payments> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<Payments> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_PAYMENTS_WHERE);
         sb.append(_FINDER_COLUMN_UNALLOCATEDAMOUNT_USERINDEX_2);
         sb.append(_FINDER_COLUMN_UNALLOCATEDAMOUNT_UNALLOCATEDAMOUNT_2);
+        sb.append(_FINDER_COLUMN_UNALLOCATEDAMOUNT_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -507,6 +527,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
         queryPos.add(unAllocatedAmount);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(payments))
@@ -528,15 +549,16 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Removes all the paymentses where userIndex = &#63; and unAllocatedAmount &gt; &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      */
     @Override
-    public void removeByUnAllocatedAmount(long userIndex, double unAllocatedAmount)
+    public void removeByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId)
     {
-        for (Payments payments : findByUnAllocatedAmount(userIndex, unAllocatedAmount, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (Payments payments : findByUnAllocatedAmount(userIndex, unAllocatedAmount, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(payments);
         }
@@ -545,24 +567,26 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the number of paymentses where userIndex = &#63; and unAllocatedAmount &gt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @return the number of matching paymentses
      */
     @Override
-    public int countByUnAllocatedAmount(long userIndex, double unAllocatedAmount)
+    public int countByUnAllocatedAmount(long userIndex, double unAllocatedAmount, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountByUnAllocatedAmount;
-        Object[] finderArgs = new Object[]{userIndex, unAllocatedAmount};
+        Object[] finderArgs = new Object[]{userIndex, unAllocatedAmount, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_PAYMENTS_WHERE);
             sb.append(_FINDER_COLUMN_UNALLOCATEDAMOUNT_USERINDEX_2);
             sb.append(_FINDER_COLUMN_UNALLOCATEDAMOUNT_UNALLOCATEDAMOUNT_2);
+            sb.append(_FINDER_COLUMN_UNALLOCATEDAMOUNT_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -572,6 +596,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(unAllocatedAmount);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -588,29 +613,31 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
     }
 
     private static final String _FINDER_COLUMN_UNALLOCATEDAMOUNT_USERINDEX_2 = "payments.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_UNALLOCATEDAMOUNT_UNALLOCATEDAMOUNT_2 = "payments.unAllocatedAmount > ?";
+    private static final String _FINDER_COLUMN_UNALLOCATEDAMOUNT_UNALLOCATEDAMOUNT_2 = "payments.unAllocatedAmount > ? AND ";
+    private static final String _FINDER_COLUMN_UNALLOCATEDAMOUNT_COMPANYID_2 = "payments.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBydebitedPayment;
     private FinderPath _finderPathWithPaginationCountBydebitedPayment;
 
 
     /**
-     * Returns all the paymentses where userIndex = &#63; and unAllocatedAmount &lt;
-     * &#63;.
+     * Returns all the paymentses where userIndex = &#63; and unAllocatedAmount &lt; &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @return the matching paymentses
      */
     @Override
-    public List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount)
+    public List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId)
     {
-        return findBydebitedPayment(userIndex, unAllocatedAmount, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBydebitedPayment(userIndex, unAllocatedAmount, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the paymentses where userIndex = &#63; and unAllocatedAmount
-     * &lt; &#63;.
+     * &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -625,20 +652,21 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @return the range of matching paymentses
      */
     @Override
-    public List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, int start, int end)
+    public List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId, int start, int end)
     {
-        return findBydebitedPayment(userIndex, unAllocatedAmount, start, end, null);
+        return findBydebitedPayment(userIndex, unAllocatedAmount, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the paymentses where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -653,6 +681,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -660,16 +689,16 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      * @return the ordered range of matching paymentses
      */
     @Override
-    public List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, int start, int end,
+    public List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator)
     {
-        return findBydebitedPayment(userIndex, unAllocatedAmount, start, end, orderByComparator, true);
+        return findBydebitedPayment(userIndex, unAllocatedAmount, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the paymentses where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -684,6 +713,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -692,13 +722,13 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      * @return the ordered range of matching paymentses
      */
     @Override
-    public List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, int start, int end,
+    public List<Payments> findBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId, int start, int end,
             OrderByComparator<Payments> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindBydebitedPayment;
-        finderArgs = new Object[]{userIndex, unAllocatedAmount, start, end, orderByComparator};
+        finderArgs = new Object[]{userIndex, unAllocatedAmount, companyId, start, end, orderByComparator};
         List<Payments> list = null;
         if (useFinderCache)
         {
@@ -707,7 +737,8 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
             {
                 for (Payments payments : list)
                 {
-                    if ((userIndex != payments.getUserIndex()) || (unAllocatedAmount <= payments.getUnAllocatedAmount()))
+                    if ((userIndex != payments.getUserIndex()) || (unAllocatedAmount <= payments.getUnAllocatedAmount())
+                            || (companyId != payments.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -720,15 +751,16 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_PAYMENTS_WHERE);
             sb.append(_FINDER_COLUMN_DEBITEDPAYMENT_USERINDEX_2);
             sb.append(_FINDER_COLUMN_DEBITEDPAYMENT_UNALLOCATEDAMOUNT_2);
+            sb.append(_FINDER_COLUMN_DEBITEDPAYMENT_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -746,6 +778,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(unAllocatedAmount);
+                queryPos.add(companyId);
                 list = (List<Payments>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -768,30 +801,33 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the first payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
     @Override
-    public Payments findBydebitedPayment_First(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
-            throws NoSuchPaymentsException
+    public Payments findBydebitedPayment_First(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator) throws NoSuchPaymentsException
     {
-        Payments payments = fetchBydebitedPayment_First(userIndex, unAllocatedAmount, orderByComparator);
+        Payments payments = fetchBydebitedPayment_First(userIndex, unAllocatedAmount, companyId, orderByComparator);
         if (payments != null)
         {
             return payments;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", unAllocatedAmount<");
         sb.append(unAllocatedAmount);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPaymentsException(sb.toString());
     }
@@ -799,19 +835,21 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the first payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
     @Override
-    public Payments fetchBydebitedPayment_First(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
+    public Payments fetchBydebitedPayment_First(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator)
     {
-        List<Payments> list = findBydebitedPayment(userIndex, unAllocatedAmount, 0, 1, orderByComparator);
+        List<Payments> list = findBydebitedPayment(userIndex, unAllocatedAmount, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -822,30 +860,33 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the last payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
     @Override
-    public Payments findBydebitedPayment_Last(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
+    public Payments findBydebitedPayment_Last(long userIndex, double unAllocatedAmount, long companyId, OrderByComparator<Payments> orderByComparator)
             throws NoSuchPaymentsException
     {
-        Payments payments = fetchBydebitedPayment_Last(userIndex, unAllocatedAmount, orderByComparator);
+        Payments payments = fetchBydebitedPayment_Last(userIndex, unAllocatedAmount, companyId, orderByComparator);
         if (payments != null)
         {
             return payments;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", unAllocatedAmount<");
         sb.append(unAllocatedAmount);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPaymentsException(sb.toString());
     }
@@ -853,24 +894,26 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the last payments in the ordered set where userIndex = &#63; and
-     * unAllocatedAmount &lt; &#63;.
+     * unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
     @Override
-    public Payments fetchBydebitedPayment_Last(long userIndex, double unAllocatedAmount, OrderByComparator<Payments> orderByComparator)
+    public Payments fetchBydebitedPayment_Last(long userIndex, double unAllocatedAmount, long companyId,
+            OrderByComparator<Payments> orderByComparator)
     {
-        int count = countBydebitedPayment(userIndex, unAllocatedAmount);
+        int count = countBydebitedPayment(userIndex, unAllocatedAmount, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<Payments> list = findBydebitedPayment(userIndex, unAllocatedAmount, count - 1, count, orderByComparator);
+        List<Payments> list = findBydebitedPayment(userIndex, unAllocatedAmount, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -881,11 +924,12 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the paymentses before and after the current payments in the ordered set
-     * where userIndex = &#63; and unAllocatedAmount &lt; &#63;.
+     * where userIndex = &#63; and unAllocatedAmount &lt; &#63; and companyId = &#63;.
      *
      * @param paymentNumber the primary key of the current payments
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payments
@@ -893,7 +937,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      *             found
      */
     @Override
-    public Payments[] findBydebitedPayment_PrevAndNext(long paymentNumber, long userIndex, double unAllocatedAmount,
+    public Payments[] findBydebitedPayment_PrevAndNext(long paymentNumber, long userIndex, double unAllocatedAmount, long companyId,
             OrderByComparator<Payments> orderByComparator) throws NoSuchPaymentsException
     {
         Payments payments = findByPrimaryKey(paymentNumber);
@@ -902,9 +946,9 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         {
             session = openSession();
             Payments[] array = new PaymentsImpl[3];
-            array[0] = getBydebitedPayment_PrevAndNext(session, payments, userIndex, unAllocatedAmount, orderByComparator, true);
+            array[0] = getBydebitedPayment_PrevAndNext(session, payments, userIndex, unAllocatedAmount, companyId, orderByComparator, true);
             array[1] = payments;
-            array[2] = getBydebitedPayment_PrevAndNext(session, payments, userIndex, unAllocatedAmount, orderByComparator, false);
+            array[2] = getBydebitedPayment_PrevAndNext(session, payments, userIndex, unAllocatedAmount, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -918,22 +962,23 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
     }
 
 
-    protected Payments getBydebitedPayment_PrevAndNext(Session session, Payments payments, long userIndex, double unAllocatedAmount,
+    protected Payments getBydebitedPayment_PrevAndNext(Session session, Payments payments, long userIndex, double unAllocatedAmount, long companyId,
             OrderByComparator<Payments> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_PAYMENTS_WHERE);
         sb.append(_FINDER_COLUMN_DEBITEDPAYMENT_USERINDEX_2);
         sb.append(_FINDER_COLUMN_DEBITEDPAYMENT_UNALLOCATEDAMOUNT_2);
+        sb.append(_FINDER_COLUMN_DEBITEDPAYMENT_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1009,6 +1054,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
         queryPos.add(unAllocatedAmount);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(payments))
@@ -1030,15 +1076,16 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Removes all the paymentses where userIndex = &#63; and unAllocatedAmount &lt; &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      */
     @Override
-    public void removeBydebitedPayment(long userIndex, double unAllocatedAmount)
+    public void removeBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId)
     {
-        for (Payments payments : findBydebitedPayment(userIndex, unAllocatedAmount, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (Payments payments : findBydebitedPayment(userIndex, unAllocatedAmount, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(payments);
         }
@@ -1047,24 +1094,26 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the number of paymentses where userIndex = &#63; and unAllocatedAmount &lt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unAllocatedAmount the un allocated amount
+     * @param companyId the company ID
      * @return the number of matching paymentses
      */
     @Override
-    public int countBydebitedPayment(long userIndex, double unAllocatedAmount)
+    public int countBydebitedPayment(long userIndex, double unAllocatedAmount, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountBydebitedPayment;
-        Object[] finderArgs = new Object[]{userIndex, unAllocatedAmount};
+        Object[] finderArgs = new Object[]{userIndex, unAllocatedAmount, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_PAYMENTS_WHERE);
             sb.append(_FINDER_COLUMN_DEBITEDPAYMENT_USERINDEX_2);
             sb.append(_FINDER_COLUMN_DEBITEDPAYMENT_UNALLOCATEDAMOUNT_2);
+            sb.append(_FINDER_COLUMN_DEBITEDPAYMENT_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1074,6 +1123,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(unAllocatedAmount);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1090,27 +1140,31 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
     }
 
     private static final String _FINDER_COLUMN_DEBITEDPAYMENT_USERINDEX_2 = "payments.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_DEBITEDPAYMENT_UNALLOCATEDAMOUNT_2 = "payments.unAllocatedAmount < ?";
+    private static final String _FINDER_COLUMN_DEBITEDPAYMENT_UNALLOCATEDAMOUNT_2 = "payments.unAllocatedAmount < ? AND ";
+    private static final String _FINDER_COLUMN_DEBITEDPAYMENT_COMPANYID_2 = "payments.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByReversalPaymentsList;
     private FinderPath _finderPathWithoutPaginationFindByReversalPaymentsList;
     private FinderPath _finderPathCountByReversalPaymentsList;
 
 
     /**
-     * Returns all the paymentses where reversalPaymentNumber = &#63;.
+     * Returns all the paymentses where reversalPaymentNumber = &#63; and companyId =
+     * &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @return the matching paymentses
      */
     @Override
-    public List<Payments> findByReversalPaymentsList(long reversalPaymentNumber)
+    public List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, long companyId)
     {
-        return findByReversalPaymentsList(reversalPaymentNumber, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByReversalPaymentsList(reversalPaymentNumber, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the paymentses where reversalPaymentNumber = &#63;.
+     * Returns a range of all the paymentses where reversalPaymentNumber = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1124,19 +1178,21 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      * </p>
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @return the range of matching paymentses
      */
     @Override
-    public List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, int start, int end)
+    public List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, long companyId, int start, int end)
     {
-        return findByReversalPaymentsList(reversalPaymentNumber, start, end, null);
+        return findByReversalPaymentsList(reversalPaymentNumber, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;.
+     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1150,6 +1206,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      * </p>
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1157,14 +1214,16 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      * @return the ordered range of matching paymentses
      */
     @Override
-    public List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, int start, int end, OrderByComparator<Payments> orderByComparator)
+    public List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, long companyId, int start, int end,
+            OrderByComparator<Payments> orderByComparator)
     {
-        return findByReversalPaymentsList(reversalPaymentNumber, start, end, orderByComparator, true);
+        return findByReversalPaymentsList(reversalPaymentNumber, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;.
+     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1178,6 +1237,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      * </p>
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param start the lower bound of the range of paymentses
      * @param end the upper bound of the range of paymentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1186,8 +1246,8 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      * @return the ordered range of matching paymentses
      */
     @Override
-    public List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, int start, int end, OrderByComparator<Payments> orderByComparator,
-            boolean useFinderCache)
+    public List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, long companyId, int start, int end,
+            OrderByComparator<Payments> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -1196,13 +1256,13 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByReversalPaymentsList;
-                finderArgs = new Object[]{reversalPaymentNumber};
+                finderArgs = new Object[]{reversalPaymentNumber, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByReversalPaymentsList;
-            finderArgs = new Object[]{reversalPaymentNumber, start, end, orderByComparator};
+            finderArgs = new Object[]{reversalPaymentNumber, companyId, start, end, orderByComparator};
         }
         List<Payments> list = null;
         if (useFinderCache)
@@ -1212,7 +1272,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
             {
                 for (Payments payments : list)
                 {
-                    if (reversalPaymentNumber != payments.getReversalPaymentNumber())
+                    if ((reversalPaymentNumber != payments.getReversalPaymentNumber()) || (companyId != payments.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1225,14 +1285,15 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_PAYMENTS_WHERE);
             sb.append(_FINDER_COLUMN_REVERSALPAYMENTSLIST_REVERSALPAYMENTNUMBER_2);
+            sb.append(_FINDER_COLUMN_REVERSALPAYMENTSLIST_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1249,6 +1310,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(reversalPaymentNumber);
+                queryPos.add(companyId);
                 list = (List<Payments>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1270,45 +1332,51 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
 
     /**
-     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;.
+     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
     @Override
-    public Payments findByReversalPaymentsList_First(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    public Payments findByReversalPaymentsList_First(long reversalPaymentNumber, long companyId, OrderByComparator<Payments> orderByComparator)
             throws NoSuchPaymentsException
     {
-        Payments payments = fetchByReversalPaymentsList_First(reversalPaymentNumber, orderByComparator);
+        Payments payments = fetchByReversalPaymentsList_First(reversalPaymentNumber, companyId, orderByComparator);
         if (payments != null)
         {
             return payments;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("reversalPaymentNumber=");
         sb.append(reversalPaymentNumber);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPaymentsException(sb.toString());
     }
 
 
     /**
-     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;.
+     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
     @Override
-    public Payments fetchByReversalPaymentsList_First(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    public Payments fetchByReversalPaymentsList_First(long reversalPaymentNumber, long companyId, OrderByComparator<Payments> orderByComparator)
     {
-        List<Payments> list = findByReversalPaymentsList(reversalPaymentNumber, 0, 1, orderByComparator);
+        List<Payments> list = findByReversalPaymentsList(reversalPaymentNumber, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1318,50 +1386,56 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
 
     /**
-     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;.
+     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments
      * @throws NoSuchPaymentsException if a matching payments could not be found
      */
     @Override
-    public Payments findByReversalPaymentsList_Last(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    public Payments findByReversalPaymentsList_Last(long reversalPaymentNumber, long companyId, OrderByComparator<Payments> orderByComparator)
             throws NoSuchPaymentsException
     {
-        Payments payments = fetchByReversalPaymentsList_Last(reversalPaymentNumber, orderByComparator);
+        Payments payments = fetchByReversalPaymentsList_Last(reversalPaymentNumber, companyId, orderByComparator);
         if (payments != null)
         {
             return payments;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("reversalPaymentNumber=");
         sb.append(reversalPaymentNumber);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPaymentsException(sb.toString());
     }
 
 
     /**
-     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;.
+     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;
+     * and companyId = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payments, or <code>null</code> if a matching payments
      *         could not be found
      */
     @Override
-    public Payments fetchByReversalPaymentsList_Last(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    public Payments fetchByReversalPaymentsList_Last(long reversalPaymentNumber, long companyId, OrderByComparator<Payments> orderByComparator)
     {
-        int count = countByReversalPaymentsList(reversalPaymentNumber);
+        int count = countByReversalPaymentsList(reversalPaymentNumber, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<Payments> list = findByReversalPaymentsList(reversalPaymentNumber, count - 1, count, orderByComparator);
+        List<Payments> list = findByReversalPaymentsList(reversalPaymentNumber, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1372,10 +1446,11 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
     /**
      * Returns the paymentses before and after the current payments in the ordered set
-     * where reversalPaymentNumber = &#63;.
+     * where reversalPaymentNumber = &#63; and companyId = &#63;.
      *
      * @param paymentNumber the primary key of the current payments
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payments
@@ -1383,7 +1458,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
      *             found
      */
     @Override
-    public Payments[] findByReversalPaymentsList_PrevAndNext(long paymentNumber, long reversalPaymentNumber,
+    public Payments[] findByReversalPaymentsList_PrevAndNext(long paymentNumber, long reversalPaymentNumber, long companyId,
             OrderByComparator<Payments> orderByComparator) throws NoSuchPaymentsException
     {
         Payments payments = findByPrimaryKey(paymentNumber);
@@ -1392,9 +1467,9 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         {
             session = openSession();
             Payments[] array = new PaymentsImpl[3];
-            array[0] = getByReversalPaymentsList_PrevAndNext(session, payments, reversalPaymentNumber, orderByComparator, true);
+            array[0] = getByReversalPaymentsList_PrevAndNext(session, payments, reversalPaymentNumber, companyId, orderByComparator, true);
             array[1] = payments;
-            array[2] = getByReversalPaymentsList_PrevAndNext(session, payments, reversalPaymentNumber, orderByComparator, false);
+            array[2] = getByReversalPaymentsList_PrevAndNext(session, payments, reversalPaymentNumber, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1408,21 +1483,22 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
     }
 
 
-    protected Payments getByReversalPaymentsList_PrevAndNext(Session session, Payments payments, long reversalPaymentNumber,
+    protected Payments getByReversalPaymentsList_PrevAndNext(Session session, Payments payments, long reversalPaymentNumber, long companyId,
             OrderByComparator<Payments> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_PAYMENTS_WHERE);
         sb.append(_FINDER_COLUMN_REVERSALPAYMENTSLIST_REVERSALPAYMENTNUMBER_2);
+        sb.append(_FINDER_COLUMN_REVERSALPAYMENTSLIST_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1497,6 +1573,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(reversalPaymentNumber);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(payments))
@@ -1517,14 +1594,16 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
 
     /**
-     * Removes all the paymentses where reversalPaymentNumber = &#63; from the database.
+     * Removes all the paymentses where reversalPaymentNumber = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      */
     @Override
-    public void removeByReversalPaymentsList(long reversalPaymentNumber)
+    public void removeByReversalPaymentsList(long reversalPaymentNumber, long companyId)
     {
-        for (Payments payments : findByReversalPaymentsList(reversalPaymentNumber, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (Payments payments : findByReversalPaymentsList(reversalPaymentNumber, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(payments);
         }
@@ -1532,22 +1611,25 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
 
 
     /**
-     * Returns the number of paymentses where reversalPaymentNumber = &#63;.
+     * Returns the number of paymentses where reversalPaymentNumber = &#63; and companyId
+     * = &#63;.
      *
      * @param reversalPaymentNumber the reversal payment number
+     * @param companyId the company ID
      * @return the number of matching paymentses
      */
     @Override
-    public int countByReversalPaymentsList(long reversalPaymentNumber)
+    public int countByReversalPaymentsList(long reversalPaymentNumber, long companyId)
     {
         FinderPath finderPath = _finderPathCountByReversalPaymentsList;
-        Object[] finderArgs = new Object[]{reversalPaymentNumber};
+        Object[] finderArgs = new Object[]{reversalPaymentNumber, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_PAYMENTS_WHERE);
             sb.append(_FINDER_COLUMN_REVERSALPAYMENTSLIST_REVERSALPAYMENTNUMBER_2);
+            sb.append(_FINDER_COLUMN_REVERSALPAYMENTSLIST_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1556,6 +1638,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(reversalPaymentNumber);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1571,7 +1654,486 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_REVERSALPAYMENTSLIST_REVERSALPAYMENTNUMBER_2 = "payments.reversalPaymentNumber = ?";
+    private static final String _FINDER_COLUMN_REVERSALPAYMENTSLIST_REVERSALPAYMENTNUMBER_2 = "payments.reversalPaymentNumber = ? AND ";
+    private static final String _FINDER_COLUMN_REVERSALPAYMENTSLIST_COMPANYID_2 = "payments.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the paymentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching paymentses
+     */
+    @Override
+    public List<Payments> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the paymentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of paymentses
+     * @param end the upper bound of the range of paymentses (not inclusive)
+     * @return the range of matching paymentses
+     */
+    @Override
+    public List<Payments> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the paymentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of paymentses
+     * @param end the upper bound of the range of paymentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching paymentses
+     */
+    @Override
+    public List<Payments> findByCompanyId(long companyId, int start, int end, OrderByComparator<Payments> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the paymentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of paymentses
+     * @param end the upper bound of the range of paymentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching paymentses
+     */
+    @Override
+    public List<Payments> findByCompanyId(long companyId, int start, int end, OrderByComparator<Payments> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<Payments> list = null;
+        if (useFinderCache)
+        {
+            list = (List<Payments>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (Payments payments : list)
+                {
+                    if (companyId != payments.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_PAYMENTS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(PaymentsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<Payments>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first payments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payments
+     * @throws NoSuchPaymentsException if a matching payments could not be found
+     */
+    @Override
+    public Payments findByCompanyId_First(long companyId, OrderByComparator<Payments> orderByComparator) throws NoSuchPaymentsException
+    {
+        Payments payments = fetchByCompanyId_First(companyId, orderByComparator);
+        if (payments != null)
+        {
+            return payments;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchPaymentsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first payments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payments, or <code>null</code> if a matching payments
+     *         could not be found
+     */
+    @Override
+    public Payments fetchByCompanyId_First(long companyId, OrderByComparator<Payments> orderByComparator)
+    {
+        List<Payments> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last payments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payments
+     * @throws NoSuchPaymentsException if a matching payments could not be found
+     */
+    @Override
+    public Payments findByCompanyId_Last(long companyId, OrderByComparator<Payments> orderByComparator) throws NoSuchPaymentsException
+    {
+        Payments payments = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (payments != null)
+        {
+            return payments;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchPaymentsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last payments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payments, or <code>null</code> if a matching payments
+     *         could not be found
+     */
+    @Override
+    public Payments fetchByCompanyId_Last(long companyId, OrderByComparator<Payments> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<Payments> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the paymentses before and after the current payments in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param paymentNumber the primary key of the current payments
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next payments
+     * @throws NoSuchPaymentsException if a payments with the primary key could not be
+     *             found
+     */
+    @Override
+    public Payments[] findByCompanyId_PrevAndNext(long paymentNumber, long companyId, OrderByComparator<Payments> orderByComparator)
+            throws NoSuchPaymentsException
+    {
+        Payments payments = findByPrimaryKey(paymentNumber);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            Payments[] array = new PaymentsImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, payments, companyId, orderByComparator, true);
+            array[1] = payments;
+            array[2] = getByCompanyId_PrevAndNext(session, payments, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected Payments getByCompanyId_PrevAndNext(Session session, Payments payments, long companyId, OrderByComparator<Payments> orderByComparator,
+            boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_PAYMENTS_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(PaymentsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(payments))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<Payments> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the paymentses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (Payments payments : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(payments);
+        }
+    }
+
+
+    /**
+     * Returns the number of paymentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching paymentses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_PAYMENTS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "payments.companyId = ?";
 
 
     public PaymentsPersistenceImpl()
@@ -1706,6 +2268,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         Payments payments = new PaymentsImpl();
         payments.setNew(true);
         payments.setPrimaryKey(paymentNumber);
+        payments.setCompanyId(CompanyThreadLocal.getCompanyId());
         return payments;
     }
 
@@ -2148,23 +2711,34 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathWithPaginationFindByUnAllocatedAmount = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUnAllocatedAmount", new String[]{Long.class.getName(), Double.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "UnAllocatedAmount"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "UnAllocatedAmount", "companyId"}, true);
         _finderPathWithPaginationCountByUnAllocatedAmount = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "countByUnAllocatedAmount",
-                new String[]{Long.class.getName(), Double.class.getName()}, new String[]{"UserIndex", "UnAllocatedAmount"}, false);
+                new String[]{Long.class.getName(), Double.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "UnAllocatedAmount", "companyId"}, false);
         _finderPathWithPaginationFindBydebitedPayment = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBydebitedPayment", new String[]{Long.class.getName(), Double.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "UnAllocatedAmount"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "UnAllocatedAmount", "companyId"}, true);
         _finderPathWithPaginationCountBydebitedPayment = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "countBydebitedPayment",
-                new String[]{Long.class.getName(), Double.class.getName()}, new String[]{"UserIndex", "UnAllocatedAmount"}, false);
-        _finderPathWithPaginationFindByReversalPaymentsList = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByReversalPaymentsList",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ReversalPaymentNumber"}, true);
+                new String[]{Long.class.getName(), Double.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "UnAllocatedAmount", "companyId"}, false);
+        _finderPathWithPaginationFindByReversalPaymentsList = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByReversalPaymentsList", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"ReversalPaymentNumber", "companyId"}, true);
         _finderPathWithoutPaginationFindByReversalPaymentsList = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByReversalPaymentsList", new String[]{Long.class.getName()}, new String[]{"ReversalPaymentNumber"}, true);
+                "findByReversalPaymentsList", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"ReversalPaymentNumber", "companyId"}, true);
         _finderPathCountByReversalPaymentsList = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByReversalPaymentsList",
-                new String[]{Long.class.getName()}, new String[]{"ReversalPaymentNumber"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"ReversalPaymentNumber", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

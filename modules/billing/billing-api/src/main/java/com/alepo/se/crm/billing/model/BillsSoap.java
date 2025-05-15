@@ -33,6 +33,7 @@ public class BillsSoap implements Serializable
     public static BillsSoap toSoapModel(Bills model)
     {
         BillsSoap soapModel = new BillsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBillIndex(model.getBillIndex());
         soapModel.setBillType(model.getBillType());
         soapModel.setUserIndex(model.getUserIndex());
@@ -68,6 +69,13 @@ public class BillsSoap implements Serializable
         soapModel.setCustomField4(model.getCustomField4());
         soapModel.setCustomField5(model.getCustomField5());
         soapModel.setLastUpdateDate(model.getLastUpdateDate());
+        soapModel.setExternalRefNo(model.getExternalRefNo());
+        soapModel.setUsagePeriodStartDate(model.getUsagePeriodStartDate());
+        soapModel.setUsagePeriodEndDate(model.getUsagePeriodEndDate());
+        soapModel.setSrcAcctIndex(model.getSrcAcctIndex());
+        soapModel.setDescAcctIndex(model.getDescAcctIndex());
+        soapModel.setBillingFunctionalCode(model.getBillingFunctionalCode());
+        soapModel.setBillTestTargetIndex(model.getBillTestTargetIndex());
         return soapModel;
     }
 
@@ -127,6 +135,18 @@ public class BillsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setBillIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -585,6 +605,91 @@ public class BillsSoap implements Serializable
         _lastUpdateDate = lastUpdateDate;
     }
 
+
+    public String getExternalRefNo()
+    {
+        return _externalRefNo;
+    }
+
+
+    public void setExternalRefNo(String externalRefNo)
+    {
+        _externalRefNo = externalRefNo;
+    }
+
+
+    public Date getUsagePeriodStartDate()
+    {
+        return _usagePeriodStartDate;
+    }
+
+
+    public void setUsagePeriodStartDate(Date usagePeriodStartDate)
+    {
+        _usagePeriodStartDate = usagePeriodStartDate;
+    }
+
+
+    public Date getUsagePeriodEndDate()
+    {
+        return _usagePeriodEndDate;
+    }
+
+
+    public void setUsagePeriodEndDate(Date usagePeriodEndDate)
+    {
+        _usagePeriodEndDate = usagePeriodEndDate;
+    }
+
+
+    public int getSrcAcctIndex()
+    {
+        return _srcAcctIndex;
+    }
+
+
+    public void setSrcAcctIndex(int srcAcctIndex)
+    {
+        _srcAcctIndex = srcAcctIndex;
+    }
+
+
+    public int getDescAcctIndex()
+    {
+        return _descAcctIndex;
+    }
+
+
+    public void setDescAcctIndex(int descAcctIndex)
+    {
+        _descAcctIndex = descAcctIndex;
+    }
+
+
+    public int getBillingFunctionalCode()
+    {
+        return _billingFunctionalCode;
+    }
+
+
+    public void setBillingFunctionalCode(int billingFunctionalCode)
+    {
+        _billingFunctionalCode = billingFunctionalCode;
+    }
+
+
+    public int getBillTestTargetIndex()
+    {
+        return _billTestTargetIndex;
+    }
+
+
+    public void setBillTestTargetIndex(int billTestTargetIndex)
+    {
+        _billTestTargetIndex = billTestTargetIndex;
+    }
+
+    private long _companyId;
     private long _billIndex;
     private int _billType;
     private long _userIndex;
@@ -620,4 +725,11 @@ public class BillsSoap implements Serializable
     private String _customField4;
     private String _customField5;
     private Date _lastUpdateDate;
+    private String _externalRefNo;
+    private Date _usagePeriodStartDate;
+    private Date _usagePeriodEndDate;
+    private int _srcAcctIndex;
+    private int _descAcctIndex;
+    private int _billingFunctionalCode;
+    private int _billTestTargetIndex;
 }

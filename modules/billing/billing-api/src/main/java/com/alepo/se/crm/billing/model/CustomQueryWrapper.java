@@ -40,6 +40,7 @@ public class CustomQueryWrapper extends BaseModelWrapper<CustomQuery> implements
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("queryId", getQueryId());
         return attributes;
     }
@@ -48,11 +49,28 @@ public class CustomQueryWrapper extends BaseModelWrapper<CustomQuery> implements
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long queryId = (Long) attributes.get("queryId");
         if (queryId != null)
         {
             setQueryId(queryId);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this custom query.
+     *
+     * @return the company ID of this custom query
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -84,6 +102,18 @@ public class CustomQueryWrapper extends BaseModelWrapper<CustomQuery> implements
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this custom query.
+     *
+     * @param companyId the company ID of this custom query
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

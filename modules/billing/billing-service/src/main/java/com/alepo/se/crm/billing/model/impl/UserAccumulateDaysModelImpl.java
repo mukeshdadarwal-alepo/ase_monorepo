@@ -73,13 +73,14 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
      * interface instead.
      */
     public static final String TABLE_NAME = "useraccumulatedays";
-    public static final Object[][] TABLE_COLUMNS = {{"AccumulateDaysIndex", Types.BIGINT}, {"UserIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"AccumulateDaysIndex", Types.BIGINT}, {"UserIndex", Types.BIGINT},
             {"AdjustedOnDate", Types.TIMESTAMP}, {"Days", Types.INTEGER}, {"Months", Types.INTEGER}, {"Minutes", Types.INTEGER},
             {"TransactionType", Types.INTEGER}, {"Comments", Types.VARCHAR}, {"AdminUser", Types.VARCHAR}, {"OperationEventIndex", Types.BIGINT},
             {"BankName", Types.VARCHAR}, {"BankCategory", Types.INTEGER}, {"ServiceIndices", Types.VARCHAR}, {"ServiceIdentifier", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("AccumulateDaysIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("AdjustedOnDate", Types.TIMESTAMP);
@@ -95,7 +96,7 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
         TABLE_COLUMNS_MAP.put("ServiceIndices", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ServiceIdentifier", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table useraccumulatedays (AccumulateDaysIndex LONG not null primary key,UserIndex LONG,AdjustedOnDate DATE null,Days INTEGER,Months INTEGER,Minutes INTEGER,TransactionType INTEGER,Comments VARCHAR(75) null,AdminUser VARCHAR(75) null,OperationEventIndex LONG,BankName VARCHAR(75) null,BankCategory INTEGER,ServiceIndices VARCHAR(75) null,ServiceIdentifier VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table useraccumulatedays (companyId LONG,AccumulateDaysIndex LONG not null primary key,UserIndex LONG,AdjustedOnDate DATE null,Days INTEGER,Months INTEGER,Minutes INTEGER,TransactionType INTEGER,Comments VARCHAR(75) null,AdminUser VARCHAR(75) null,OperationEventIndex LONG,BankName VARCHAR(75) null,BankCategory INTEGER,ServiceIndices VARCHAR(75) null,ServiceIdentifier VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table useraccumulatedays";
     public static final String ORDER_BY_JPQL = " ORDER BY userAccumulateDays.accumulateDaysIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY useraccumulatedays.AccumulateDaysIndex ASC";
@@ -111,12 +112,17 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ACCUMULATEDAYSINDEX_COLUMN_BITMASK = 4L;
+    public static final long USERINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ACCUMULATEDAYSINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -152,6 +158,7 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
             return null;
         }
         UserAccumulateDays model = new UserAccumulateDaysImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAccumulateDaysIndex(soapModel.getAccumulateDaysIndex());
         model.setUserIndex(soapModel.getUserIndex());
         model.setAdjustedOnDate(soapModel.getAdjustedOnDate());
@@ -312,6 +319,8 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
     {
         Map<String, Function<UserAccumulateDays, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<UserAccumulateDays, Object>>();
         Map<String, BiConsumer<UserAccumulateDays, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<UserAccumulateDays, ?>>();
+        attributeGetterFunctions.put("companyId", UserAccumulateDays::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<UserAccumulateDays, Long>) UserAccumulateDays::setCompanyId);
         attributeGetterFunctions.put("accumulateDaysIndex", UserAccumulateDays::getAccumulateDaysIndex);
         attributeSetterBiConsumers.put("accumulateDaysIndex", (BiConsumer<UserAccumulateDays, Long>) UserAccumulateDays::setAccumulateDaysIndex);
         attributeGetterFunctions.put("userIndex", UserAccumulateDays::getUserIndex);
@@ -342,6 +351,36 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
         attributeSetterBiConsumers.put("serviceIdentifier", (BiConsumer<UserAccumulateDays, String>) UserAccumulateDays::setServiceIdentifier);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -692,7 +731,7 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, UserAccumulateDays.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), UserAccumulateDays.class.getName(), getPrimaryKey());
     }
 
 
@@ -720,6 +759,7 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
     public Object clone()
     {
         UserAccumulateDaysImpl userAccumulateDaysImpl = new UserAccumulateDaysImpl();
+        userAccumulateDaysImpl.setCompanyId(getCompanyId());
         userAccumulateDaysImpl.setAccumulateDaysIndex(getAccumulateDaysIndex());
         userAccumulateDaysImpl.setUserIndex(getUserIndex());
         userAccumulateDaysImpl.setAdjustedOnDate(getAdjustedOnDate());
@@ -823,6 +863,7 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
     public CacheModel<UserAccumulateDays> toCacheModel()
     {
         UserAccumulateDaysCacheModel userAccumulateDaysCacheModel = new UserAccumulateDaysCacheModel();
+        userAccumulateDaysCacheModel.companyId = getCompanyId();
         userAccumulateDaysCacheModel.accumulateDaysIndex = getAccumulateDaysIndex();
         userAccumulateDaysCacheModel.userIndex = getUserIndex();
         Date adjustedOnDate = getAdjustedOnDate();
@@ -926,6 +967,7 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
         private static final Function<InvocationHandler, UserAccumulateDays> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _accumulateDaysIndex;
     private long _userIndex;
     private Date _adjustedOnDate;
@@ -971,6 +1013,7 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("AccumulateDaysIndex", _accumulateDaysIndex);
         _columnOriginalValues.put("UserIndex", _userIndex);
         _columnOriginalValues.put("AdjustedOnDate", _adjustedOnDate);
@@ -1019,20 +1062,21 @@ public class UserAccumulateDaysModelImpl extends BaseModelImpl<UserAccumulateDay
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("AccumulateDaysIndex", 1L);
-        columnBitmasks.put("UserIndex", 2L);
-        columnBitmasks.put("AdjustedOnDate", 4L);
-        columnBitmasks.put("Days", 8L);
-        columnBitmasks.put("Months", 16L);
-        columnBitmasks.put("Minutes", 32L);
-        columnBitmasks.put("TransactionType", 64L);
-        columnBitmasks.put("Comments", 128L);
-        columnBitmasks.put("AdminUser", 256L);
-        columnBitmasks.put("OperationEventIndex", 512L);
-        columnBitmasks.put("BankName", 1024L);
-        columnBitmasks.put("BankCategory", 2048L);
-        columnBitmasks.put("ServiceIndices", 4096L);
-        columnBitmasks.put("ServiceIdentifier", 8192L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("AccumulateDaysIndex", 2L);
+        columnBitmasks.put("UserIndex", 4L);
+        columnBitmasks.put("AdjustedOnDate", 8L);
+        columnBitmasks.put("Days", 16L);
+        columnBitmasks.put("Months", 32L);
+        columnBitmasks.put("Minutes", 64L);
+        columnBitmasks.put("TransactionType", 128L);
+        columnBitmasks.put("Comments", 256L);
+        columnBitmasks.put("AdminUser", 512L);
+        columnBitmasks.put("OperationEventIndex", 1024L);
+        columnBitmasks.put("BankName", 2048L);
+        columnBitmasks.put("BankCategory", 4096L);
+        columnBitmasks.put("ServiceIndices", 8192L);
+        columnBitmasks.put("ServiceIdentifier", 16384L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

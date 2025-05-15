@@ -13,6 +13,7 @@ package com.alepo.se.crm.billing.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface BillingStatisticsModel extends BaseModel<BillingStatistics>
+public interface BillingStatisticsModel extends BaseModel<BillingStatistics>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface BillingStatisticsModel extends BaseModel<BillingStatistics>
      * @param primaryKey the primary key of this billing statistics
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this billing statistics.
+     *
+     * @return the company ID of this billing statistics
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this billing statistics.
+     *
+     * @param companyId the company ID of this billing statistics
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

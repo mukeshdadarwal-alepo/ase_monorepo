@@ -41,6 +41,7 @@ public class PaymentAllocationWrapper extends BaseModelWrapper<PaymentAllocation
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("paymentAllocationIndex", getPaymentAllocationIndex());
         attributes.put("userIndex", getUserIndex());
         attributes.put("paymentIndex", getPaymentIndex());
@@ -73,6 +74,11 @@ public class PaymentAllocationWrapper extends BaseModelWrapper<PaymentAllocation
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long paymentAllocationIndex = (Long) attributes.get("paymentAllocationIndex");
         if (paymentAllocationIndex != null)
         {
@@ -246,6 +252,18 @@ public class PaymentAllocationWrapper extends BaseModelWrapper<PaymentAllocation
     public long getBillIndex()
     {
         return model.getBillIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this payment allocation.
+     *
+     * @return the company ID of this payment allocation
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -565,6 +583,18 @@ public class PaymentAllocationWrapper extends BaseModelWrapper<PaymentAllocation
     public void setBillIndex(long billIndex)
     {
         model.setBillIndex(billIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this payment allocation.
+     *
+     * @param companyId the company ID of this payment allocation
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

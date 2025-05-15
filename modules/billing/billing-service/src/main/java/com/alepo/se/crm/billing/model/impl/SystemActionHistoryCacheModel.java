@@ -64,8 +64,10 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{actionType=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", actionType=");
         sb.append(actionType);
         sb.append(", actionDate=");
         sb.append(actionDate);
@@ -75,6 +77,8 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
         sb.append(endTime);
         sb.append(", status=");
         sb.append(status);
+        sb.append(", maxBillingErrorAllowed=");
+        sb.append(maxBillingErrorAllowed);
         sb.append("}");
         return sb.toString();
     }
@@ -84,6 +88,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
     public SystemActionHistory toEntityModel()
     {
         SystemActionHistoryImpl systemActionHistoryImpl = new SystemActionHistoryImpl();
+        systemActionHistoryImpl.setCompanyId(companyId);
         systemActionHistoryImpl.setActionType(actionType);
         if (actionDate == Long.MIN_VALUE)
         {
@@ -117,6 +122,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
         {
             systemActionHistoryImpl.setStatus(status);
         }
+        systemActionHistoryImpl.setMaxBillingErrorAllowed(maxBillingErrorAllowed);
         systemActionHistoryImpl.resetOriginalValues();
         return systemActionHistoryImpl;
     }
@@ -125,17 +131,20 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         actionType = objectInput.readInt();
         actionDate = objectInput.readLong();
         startTime = objectInput.readLong();
         endTime = objectInput.readLong();
         status = objectInput.readUTF();
+        maxBillingErrorAllowed = objectInput.readInt();
     }
 
 
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeInt(actionType);
         objectOutput.writeLong(actionDate);
         objectOutput.writeLong(startTime);
@@ -148,11 +157,14 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
         {
             objectOutput.writeUTF(status);
         }
+        objectOutput.writeInt(maxBillingErrorAllowed);
     }
 
+    public long companyId;
     public int actionType;
     public long actionDate;
     public long startTime;
     public long endTime;
     public String status;
+    public int maxBillingErrorAllowed;
 }
