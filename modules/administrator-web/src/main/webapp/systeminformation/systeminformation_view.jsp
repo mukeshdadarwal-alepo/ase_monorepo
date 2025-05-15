@@ -27,7 +27,7 @@
 		 getTotalActiveUsersCount();
 		 getActiveUsersCount();
 		 getNasConfigured();
-		 getAffiliatesCount();
+		 getTotalBilledAmount();
 		 //getNewCustomersCount();
 	});
 
@@ -138,21 +138,21 @@
     	}
 
 
-	function getAffiliatesCount(){
-    		$('#totalAffiliates').html('<img src="/o/wintersky-theme/images/ajax/loader-small.gif">');
+	function getTotalBilledAmount(){
+    		$('#totalBilledAmount').html('<img src="/o/wintersky-theme/images/ajax/loader-small.gif">');
 
     		$.ajax({
     			url:  '<%=ctxPath%>/systeminformation/details.jsp',
     			type: 'POST',
     			dataType: 'json',
-    			data: {'type':'totalAffiliates'},
+    			data: {'type':'totalBilledAmountForTenant'},
     			beforeSend: function(){
     				return true;
     			},
     			success: function(data) {
-    			    var formattedTotalAffiliatesCount = formatNumberWithCommas(data.totalAffiliates);
-    				$('#totalAffiliates').html('<label class="font-size-label">' +
-    												formattedTotalAffiliatesCount +
+    			    var formattedtotalBilledAmount = formatNumberWithCommas(data.totalBilledAmountForTenant,2);
+    				$('#totalBilledAmount').html('<label class="font-size-label">$' +
+    												formattedtotalBilledAmount +
     												'</label>');
     			},
     			error: function(error, data){
@@ -211,15 +211,23 @@
 		return false;
 	}
 
-    function formatNumberWithCommas(number) {
-        if (isNaN(number) || number === undefined || number === null) {
-            return ''; 
-        }
-        if (number === 0) {
-            return '0'; 
-        }
-        return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    }
+	function formatNumberWithCommas(number, decimalPlaces = 0) {
+	    if (isNaN(number) || number === undefined || number === null) {
+	        return ''; 
+	    }
+	    if (number === 0) {
+	        return '0' + (decimalPlaces > 0 ? '.' + '0'.repeat(decimalPlaces) : ''); 
+	    }
+	    
+	    let formattedNumber = decimalPlaces > 0 
+	        ? parseFloat(number).toFixed(decimalPlaces) 
+	        : number.toString();
+	    
+	    let parts = formattedNumber.split('.');
+	    
+	    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	    return parts.join('.');
+	}
 </script>
 
 <%if(RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
@@ -306,52 +314,49 @@
         </alepo-core:div>
 
         <!-- Card for Number of Affiliates -->
-        <alepo-core:div dependson="totalAffiliates" class="col pr-0 pl-1">
+        <alepo-core:div dependson="totalBilledAmount" class="col pr-0 pl-1">
             <div class="data-card row">
                 <div class="col-auto pl-0 d-flex align-items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
-                      <g id="total_affiliates_icon" transform="translate(-88 -237)">
-                        <rect id="Rectangle_2494" data-name="Rectangle 2494" width="60" height="60" rx="30" transform="translate(88 237)" fill="#fff1f2"/>
-                        <g id="Group_5100" data-name="Group 5100" transform="translate(110 258)">
-                          <g id="Ellipse_545" data-name="Ellipse 545" transform="translate(2.461)" fill="none" stroke="#fda4af" stroke-linecap="round" stroke-width="2">
-                            <circle cx="5.803" cy="5.803" r="5.803" stroke="none"/>
-                            <circle cx="5.803" cy="5.803" r="4.803" fill="none"/>
-                          </g>
-                          <path id="Path_4386" data-name="Path 4386" d="M579.213-23741.725s.808-7.742,8.038-7.572c7.57-.295,8.038,7.572,8.038,7.572" transform="translate(-579.213 23760.904)" fill="none" stroke="#fda4af" stroke-linecap="round" stroke-width="2"/>
-                        </g>
-                        <g id="Ellipse_548" data-name="Ellipse 548" transform="translate(99 248)" fill="none" stroke="#fda4af" stroke-width="2">
-                          <circle cx="19.5" cy="19.5" r="19.5" stroke="none"/>
-                          <circle cx="19.5" cy="19.5" r="18.5" fill="none"/>
-                        </g>
-                        <g id="Ellipse_549" data-name="Ellipse 549" transform="translate(115 246)" fill="#fff1f2" stroke="#fda4af" stroke-width="2">
-                          <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
-                          <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
-                        </g>
-                        <g id="Ellipse_550" data-name="Ellipse 550" transform="translate(115 282)" fill="#fff1f2" stroke="#fda4af" stroke-width="2">
-                          <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
-                          <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
-                        </g>
-                        <g id="Ellipse_551" data-name="Ellipse 551" transform="translate(134 264)" fill="#fff1f2" stroke="#fda4af" stroke-width="2">
-                          <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
-                          <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
-                        </g>
-                        <g id="Ellipse_552" data-name="Ellipse 552" transform="translate(96 264)" fill="#fff1f2" stroke="#fda4af" stroke-width="2">
-                          <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
-                          <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
-                        </g>
-                      </g>
-                    </svg>
-
+					  <g id="total_revenue_icon" transform="translate(-88 -237)">
+					    <rect id="Rectangle_2494" data-name="Rectangle 2494" width="60" height="60" rx="30" transform="translate(88 237)" fill="#ecfdf5"/>
+					    <g id="Ellipse_548" data-name="Ellipse 548" transform="translate(99 248)" fill="none" stroke="#6ee7b7" stroke-width="2">
+					      <circle cx="19.5" cy="19.5" r="19.5" stroke="none"/>
+					      <circle cx="19.5" cy="19.5" r="18.5" fill="none"/>
+					    </g>
+					    <g id="Ellipse_549" data-name="Ellipse 549" transform="translate(115 246)" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2">
+					      <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+					      <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+					    </g>
+					    <g id="Ellipse_550" data-name="Ellipse 550" transform="translate(115 282)" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2">
+					      <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+					      <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+					    </g>
+					    <g id="Ellipse_551" data-name="Ellipse 551" transform="translate(134 264)" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2">
+					      <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+					      <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+					    </g>
+					    <g id="Ellipse_552" data-name="Ellipse 552" transform="translate(96 264)" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2">
+					      <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+					      <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+					    </g>
+					    <!-- Dollar/Money Symbol -->
+					    <g id="money_symbol" transform="translate(110 258)">
+					      <path id="dollar_sign" d="M8.5,0V18" transform="translate(0 0)" fill="none" stroke="#6ee7b7" stroke-linecap="round" stroke-width="2"/>
+					      <path id="dollar_curve_top" d="M12,3.5C12,1.5,10.5,0,8,0S4,1.5,4,3.5,5.5,7,8,7s4,1.5,4,3.5-1.5,3.5-4,3.5S4,12.5,4,10.5" transform="translate(0.5 2)" fill="none" stroke="#6ee7b7" stroke-linecap="round" stroke-width="2"/>
+					    </g>
+					  </g>
+					</svg>
                 </div>
                 <div class="col">
-                    <div class="card-title"><liferay-ui:message key="TOTAL_AFFILIATES" /></div>
+                    <div class="card-title"><liferay-ui:message key="TOTAL_BILLED_AMOUNT" /></div>
                     <div class="card-info">
-                        <div class="card-value" id="totalAffiliates"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
+                        <div class="card-value" id="totalBilledAmount"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
                     </div>
                 </div>
                 <div class="col-auto">
                     <div class="card-view d-flex flex-row-reverse">
-                       <a href="javascript:;" class="refresh-link" onclick="getAffiliatesCount();">
+                       <a href="javascript:;" class="refresh-link" onclick="getTotalBilledAmount();">
                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
                        </a>
                     </div>
