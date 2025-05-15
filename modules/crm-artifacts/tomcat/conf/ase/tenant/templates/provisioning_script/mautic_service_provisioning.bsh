@@ -1,0 +1,82 @@
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.alepo.se.workflow.handler.*;
+import java.util.Map.Entry;
+import com.alepo.se.administrator.conf.ConfUtil;
+
+def ffmClient = restFactory.getClient(targetServerUser, targetServerPassword, "Mautic", "Basic");
+if(!basicAuth)
+{
+	ffmClient = restFactory.getClient(targetServerUser, targetServerPassword, "Mautic");
+}
+
+def SUBSCRIBERID="";
+def SERVICESTATE="";
+def SUBSCRIBERSTATE="";
+def SERVICE_TRANSACTION_INDEX="";
+def addUser=false;
+def deleteUser=false;
+def JOB_NAME="CreateOMSWorkOrder";
+def HOOK_OPERATION="";
+def MAUTICID="";
+
+//added requestId for logging transactionId in log4j
+org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
+logger.info("=============================================================="+provisioningParam.get("transactionId"));
+logger.info("Provisioning Script");
+
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
+SERVICESTATE = provisioningParam.get("SERVICESTATE");
+SUBSCRIBERSTATE=provisioningParam.get("SUBSCRIBERSTATE");
+SUBSCRIBERID = provisioningParam.get("USERID");
+MAUTICID = provisioningParam.get("MAUTICID");
+
+if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand"))
+{
+	addUser=true;
+	HOOK_OPERATION = "add";
+}
+else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand"))
+{
+	addUser=true;
+	HOOK_OPERATION = "update";
+}
+else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand"))
+{
+	deleteUser=true;
+	HOOK_OPERATION = "delete";
+}
+ffmClient.addParameter("transactionId",provisioningParam.get("transactionId"));
+logger.info("The operation is called for "+operationName+" SUBSCRIBERSTATE:"+SUBSCRIBERSTATE+" SERVICESTATE:"+SERVICESTATE);
+ffmClient.addAllParameter(provisioningParam);
+
+if("addSubscriber".equalsIgnoreCase(operationName)) {
+// Add in Mautic
+        JOB_NAME="MauticAddUserId";
+        ffmClient.addParameter("definition",JOB_NAME);
+        ffmClient.addParameter("alepo_userid",SUBSCRIBERID);
+		ffmClient.addParameter("userId",SUBSCRIBERID);
+		ffmClient.addParameter("isPromotionalNotificationsEnabled",ConfUtil.getInstance().getKeyValue("NotificationPreferences","EnablePromotionalNotifications",null));
+		ffmClient.addParameter("promotionalNotificationChannels",ConfUtil.getInstance().getKeyValue("NotificationPreferences","promotionalNotificationChannels",null));
+
+		restResponse = ffmClient.post(targetServerURL);
+		response.setStatusCode(0);
+		response.setStatusMessage("PROVISIONING SUCCESS");
+        logger.info("FFM USER ID ===================::"+SUBSCRIBERID);
+}
+else if("deleteSubscriber".equalsIgnoreCase(operationName)) {
+        JOB_NAME="MauticDeleteUserId";
+        ffmClient.addParameter("definition",JOB_NAME);
+        ffmClient.addParameter("userId",SUBSCRIBERID);
+        ffmClient.addParameter("mauticId",MAUTICID);
+                
+        restResponse = ffmClient.post(targetServerURL);
+        response.setStatusCode(0);
+        response.setStatusMessage("PROVISIONING SUCCESS");
+}
+else
+{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning is skipped for " + operationName + " operation");
+}
