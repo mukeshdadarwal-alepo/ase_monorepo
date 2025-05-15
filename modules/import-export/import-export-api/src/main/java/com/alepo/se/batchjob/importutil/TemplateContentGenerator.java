@@ -365,7 +365,7 @@ public class TemplateContentGenerator
                     {
                         String[] bankName = _columnData[i].split(":");
                         List<Object> bankList = CustomQueryLocalServiceUtil
-                                .queryResultSet("Select * from banktypes where bankname = '" + bankName[0] + "'", null, null, null);
+                                .queryResultSet("Select * from banktypes where companyId=${CompanyId} and bankname = '" + bankName[0] + "'", null, null, null);
                         logger.debug("Bank List : " + bankList.toString());
                         if (bankList.size() == 0)
                         {
@@ -378,7 +378,7 @@ public class TemplateContentGenerator
                         else
                         {
                             List<Object> bankIndex = CustomQueryLocalServiceUtil
-                                    .queryResultSet("Select banktypeindex from banktypes where bankname = '" + bankName[0] + "'", null, null, null);
+                                    .queryResultSet("Select banktypeindex from banktypes where companyId=${CompanyId} and bankname = '" + bankName[0] + "'", null, null, null);
                             _columnData[i] = _columnData[i].replaceAll(bankName[0], bankIndex.get(0).toString());
                             logger.debug("After replacing bank name with its index [" + _columnData[i] + "]");
                             validBankRecordFlag = true;

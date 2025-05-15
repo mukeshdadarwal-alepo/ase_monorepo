@@ -270,9 +270,9 @@ public class TemplateHelper
     {
         if ((StringUtils.isEmpty(whereclause)))
         {
-            return "Select " + columnList + " from " + tableName;
+            return "Select " + columnList + " from " + tableName + " where companyId=${CompanyId} ";
         }
-        return "Select " + columnList + " from " + tableName + " where " + whereclause;
+        return "Select " + columnList + " from " + tableName + " where companyId=${CompanyId} and " + whereclause;
     }
 
 

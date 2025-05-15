@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.batchjob.model.BatchImportedRecords">
+		<field name="companyId" type="long" />
 		<field name="recordIndex" type="long" />
 		<field name="batchImportLogIndex" type="long" />
 		<field name="errorCode" type="String" />
@@ -9,10 +10,12 @@
 		<field name="recordData" type="String" />
 	</model>
 	<model name="com.alepo.se.batchjob.model.BatchImportFiles">
+		<field name="companyId" type="long" />
 		<field name="batchImportLogIndex" type="long" />
 		<field name="importFileContents" type="String" />
 	</model>
 	<model name="com.alepo.se.batchjob.model.BatchImportLogs">
+		<field name="companyId" type="long" />
 		<field name="batchImportLogIndex" type="long" />
 		<field name="identifier" type="String" />
 		<field name="numOfThreads" type="int" />
@@ -23,6 +26,7 @@
 		<field name="importFileName" type="String" />
 	</model>
 	<model name="com.alepo.se.batchjob.model.ExportTemplate">
+		<field name="companyId" type="long" />
 		<field name="templateIndex" type="long" />
 		<field name="templateName" type="String" />
 		<field name="templateDescription" type="String" />

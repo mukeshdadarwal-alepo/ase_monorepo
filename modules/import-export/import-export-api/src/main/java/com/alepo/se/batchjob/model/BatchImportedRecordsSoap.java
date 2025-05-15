@@ -32,6 +32,7 @@ public class BatchImportedRecordsSoap implements Serializable
     public static BatchImportedRecordsSoap toSoapModel(BatchImportedRecords model)
     {
         BatchImportedRecordsSoap soapModel = new BatchImportedRecordsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecordIndex(model.getRecordIndex());
         soapModel.setBatchImportLogIndex(model.getBatchImportLogIndex());
         soapModel.setErrorCode(model.getErrorCode());
@@ -99,6 +100,18 @@ public class BatchImportedRecordsSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getRecordIndex()
     {
         return _recordIndex;
@@ -158,6 +171,7 @@ public class BatchImportedRecordsSoap implements Serializable
         _recordData = recordData;
     }
 
+    private long _companyId;
     private long _recordIndex;
     private long _batchImportLogIndex;
     private String _errorCode;

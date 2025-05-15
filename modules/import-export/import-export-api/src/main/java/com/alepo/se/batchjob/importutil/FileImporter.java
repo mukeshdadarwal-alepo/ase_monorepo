@@ -3,6 +3,7 @@ package com.alepo.se.batchjob.importutil;
 import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.ExecutorService;
@@ -83,7 +84,7 @@ public final class FileImporter
     public void startImport(BatchImportData data)
     {
         UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
-        ImportFileProcessor importFileProcessor = new ImportFileProcessor(data, userThreadObject);
+        ImportFileProcessor importFileProcessor = new ImportFileProcessor(data, userThreadObject, CompanyThreadLocal.getCompanyId());
         addImportJob(data.getBatchImportLogObj().getBatchImportLogIndex(), importFileProcessor);
         batchImporter.execute(importFileProcessor);
     }

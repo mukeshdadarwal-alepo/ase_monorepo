@@ -43,6 +43,7 @@ public class BatchImportedRecordsWrapper extends BaseModelWrapper<BatchImportedR
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("recordIndex", getRecordIndex());
         attributes.put("batchImportLogIndex", getBatchImportLogIndex());
         attributes.put("errorCode", getErrorCode());
@@ -55,6 +56,11 @@ public class BatchImportedRecordsWrapper extends BaseModelWrapper<BatchImportedR
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long recordIndex = (Long) attributes.get("recordIndex");
         if (recordIndex != null)
         {
@@ -92,6 +98,18 @@ public class BatchImportedRecordsWrapper extends BaseModelWrapper<BatchImportedR
     public long getBatchImportLogIndex()
     {
         return model.getBatchImportLogIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this batch imported records.
+     *
+     * @return the company ID of this batch imported records
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -172,6 +190,18 @@ public class BatchImportedRecordsWrapper extends BaseModelWrapper<BatchImportedR
     public void setBatchImportLogIndex(long batchImportLogIndex)
     {
         model.setBatchImportLogIndex(batchImportLogIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this batch imported records.
+     *
+     * @param companyId the company ID of this batch imported records
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
