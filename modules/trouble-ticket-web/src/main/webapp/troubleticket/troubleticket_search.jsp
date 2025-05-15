@@ -113,26 +113,6 @@ function overrideReset(datatableName, formId){
                            <input type="text" class="toDate search sqlDate inp-bdr-rad" readonly="" name="table.TROUBLETICKETS.CREATEDATE" searchcondition="CREATEDATEToCheck" size="11">
                         </div>
                      </div>
-                     <div class="col-md-4 pt-3">
-                        <label><liferay-ui:message key="TROUBLETICKETS_LASTMODIFY_FROM" /></label>
-                        <br>
-                        <div class="form-group search-date-group input-group">
-                           <select id="LASTMODIFYFromCheck" style="display: none;" class="form-control">
-                              <option value="ge">Greater Than Equals</option>
-                           </select>
-                           <input type="text" class="fromDate search sqlDate inp-bdr-rad" readonly="" name="table.TROUBLETICKETS.LASTMODIFY" searchcondition="LASTMODIFYFromCheck" size="11">
-                        </div>
-                     </div>
-                     <div class="col-md-4 pt-3">
-                        <label><liferay-ui:message key="TROUBLETICKETS_LASTMODIFY_TO" /></label>
-                        <br>
-                        <div class="form-group search-date-group input-group">
-                           <select id="LASTMODIFYToCheck" style="display: none;" class="form-control">
-                              <option value="le">Less Than Equals</option>
-                           </select>
-                           <input type="text" class="toDate search sqlDate inp-bdr-rad" readonly="" name="table.TROUBLETICKETS.LASTMODIFY" searchcondition="LASTMODIFYToCheck" size="11">
-                        </div>
-                     </div>
                      <div class="col-md-4">
                         <select id="TICKETDUEDATEToCheck" style="display:none;" class="form-control">
                            <option value="le">Less than</option>
@@ -211,6 +191,26 @@ function overrideReset(datatableName, formId){
                            <input class="search form-control" type="text" size="25" name="table.TROUBLETICKETS.CREATEDBY" searchcondition="TROUBLETICKETS_CREATEDBY">
                         </div>
                      </div>
+                     <div class="col-md-4 ">
+                         <label><liferay-ui:message key="TROUBLETICKETS_LASTMODIFY_FROM" /></label>
+                         <br>
+                         <div class="form-group search-date-group input-group">
+                            <select id="LASTMODIFYFromCheck" style="display: none;" class="form-control">
+                               <option value="ge">Greater Than Equals</option>
+                            </select>
+                            <input type="text" class="fromDate search sqlDate inp-bdr-rad" readonly="" name="table.TROUBLETICKETS.LASTMODIFY" searchcondition="LASTMODIFYFromCheck" size="11">
+                         </div>
+                      </div>
+                      <div class="col-md-4">
+                         <label><liferay-ui:message key="TROUBLETICKETS_LASTMODIFY_TO" /></label>
+                         <br>
+                         <div class="form-group search-date-group input-group">
+                            <select id="LASTMODIFYToCheck" style="display: none;" class="form-control">
+                               <option value="le">Less Than Equals</option>
+                            </select>
+                            <input type="text" class="toDate search sqlDate inp-bdr-rad" readonly="" name="table.TROUBLETICKETS.LASTMODIFY" searchcondition="LASTMODIFYToCheck" size="11">
+                         </div>
+                      </div>
                      <div class="col-md-4">
                         <label><liferay-ui:message key="DEPARTMENT_NAME" /></label>
                         <br> 
@@ -242,7 +242,7 @@ function overrideReset(datatableName, formId){
 						</button>
 						</div>
                      </div>
-                     <div class="col-md-4">
+                     <div class="col-md-4 pb-4">
                         <label><liferay-ui:message key="ASSGINEDAFFILIATES_AFFILIATENAME" /></label>
                         <br>
                         <div class="search-input-container w-100">
@@ -267,7 +267,7 @@ function overrideReset(datatableName, formId){
 						   <%}%>
                         </select>
                      </div>
-                     <div class="col-md-4">
+                     <div class="col-md-4 pb-4">
                         <label><liferay-ui:message key="TROUBLETICKETS_hierarchyType" /></label>
                         <br>
                         <select class="search form-control" name="table.TROUBLETICKETS.hierarchyType" searchcondition="hierarchyType">
