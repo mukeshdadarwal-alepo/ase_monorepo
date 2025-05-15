@@ -32,6 +32,7 @@ public class ConfNodeTypeSoap implements Serializable
     public static ConfNodeTypeSoap toSoapModel(ConfNodeType model)
     {
         ConfNodeTypeSoap soapModel = new ConfNodeTypeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecId(model.getRecId());
         soapModel.setTypeName(model.getTypeName());
         soapModel.setDescription(model.getDescription());
@@ -99,6 +100,18 @@ public class ConfNodeTypeSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getRecId()
     {
         return _recId;
@@ -158,6 +171,7 @@ public class ConfNodeTypeSoap implements Serializable
         _installationPath = installationPath;
     }
 
+    private long _companyId;
     private long _recId;
     private String _typeName;
     private String _description;

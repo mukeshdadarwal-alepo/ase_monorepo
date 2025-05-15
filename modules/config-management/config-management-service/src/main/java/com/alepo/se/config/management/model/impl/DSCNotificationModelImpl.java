@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,18 +72,19 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
      * instead.
      */
     public static final String TABLE_NAME = "dscnotifications";
-    public static final Object[][] TABLE_COLUMNS = {{"recid", Types.BIGINT}, {"configurationId", Types.BIGINT}, {"nodeId", Types.BIGINT},
-            {"notifyPort", Types.VARCHAR}, {"modifiedData", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"recid", Types.BIGINT}, {"configurationId", Types.BIGINT},
+            {"nodeId", Types.BIGINT}, {"notifyPort", Types.VARCHAR}, {"modifiedData", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("recid", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("configurationId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("nodeId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("notifyPort", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("modifiedData", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table dscnotifications (recid LONG not null primary key,configurationId LONG,nodeId LONG,notifyPort VARCHAR(75) null,modifiedData VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table dscnotifications (companyId LONG,recid LONG not null primary key,configurationId LONG,nodeId LONG,notifyPort VARCHAR(75) null,modifiedData VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table dscnotifications";
     public static final String ORDER_BY_JPQL = " ORDER BY dscNotification.recId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY dscnotifications.recid ASC";
@@ -93,7 +95,12 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RECID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RECID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -129,6 +136,7 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
             return null;
         }
         DSCNotification model = new DSCNotificationImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRecId(soapModel.getRecId());
         model.setConfigurationId(soapModel.getConfigurationId());
         model.setNodeId(soapModel.getNodeId());
@@ -280,6 +288,8 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
     {
         Map<String, Function<DSCNotification, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<DSCNotification, Object>>();
         Map<String, BiConsumer<DSCNotification, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<DSCNotification, ?>>();
+        attributeGetterFunctions.put("companyId", DSCNotification::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<DSCNotification, Long>) DSCNotification::setCompanyId);
         attributeGetterFunctions.put("recId", DSCNotification::getRecId);
         attributeSetterBiConsumers.put("recId", (BiConsumer<DSCNotification, Long>) DSCNotification::setRecId);
         attributeGetterFunctions.put("configurationId", DSCNotification::getConfigurationId);
@@ -292,6 +302,36 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
         attributeSetterBiConsumers.put("modifiedData", (BiConsumer<DSCNotification, String>) DSCNotification::setModifiedData);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -428,7 +468,7 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, DSCNotification.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), DSCNotification.class.getName(), getPrimaryKey());
     }
 
 
@@ -456,6 +496,7 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
     public Object clone()
     {
         DSCNotificationImpl dscNotificationImpl = new DSCNotificationImpl();
+        dscNotificationImpl.setCompanyId(getCompanyId());
         dscNotificationImpl.setRecId(getRecId());
         dscNotificationImpl.setConfigurationId(getConfigurationId());
         dscNotificationImpl.setNodeId(getNodeId());
@@ -550,6 +591,7 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
     public CacheModel<DSCNotification> toCacheModel()
     {
         DSCNotificationCacheModel dscNotificationCacheModel = new DSCNotificationCacheModel();
+        dscNotificationCacheModel.companyId = getCompanyId();
         dscNotificationCacheModel.recId = getRecId();
         dscNotificationCacheModel.configurationId = getConfigurationId();
         dscNotificationCacheModel.nodeId = getNodeId();
@@ -621,6 +663,7 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
         private static final Function<InvocationHandler, DSCNotification> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _recId;
     private long _configurationId;
     private long _nodeId;
@@ -657,6 +700,7 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("recid", _recId);
         _columnOriginalValues.put("configurationId", _configurationId);
         _columnOriginalValues.put("nodeId", _nodeId);
@@ -683,11 +727,12 @@ public class DSCNotificationModelImpl extends BaseModelImpl<DSCNotification> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("recid", 1L);
-        columnBitmasks.put("configurationId", 2L);
-        columnBitmasks.put("nodeId", 4L);
-        columnBitmasks.put("notifyPort", 8L);
-        columnBitmasks.put("modifiedData", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("recid", 2L);
+        columnBitmasks.put("configurationId", 4L);
+        columnBitmasks.put("nodeId", 8L);
+        columnBitmasks.put("notifyPort", 16L);
+        columnBitmasks.put("modifiedData", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,11 +73,12 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
      * interface instead.
      */
     public static final String TABLE_NAME = "configurationnodes";
-    public static final Object[][] TABLE_COLUMNS = {{"recid", Types.BIGINT}, {"nodeId", Types.BIGINT}, {"svnVersion", Types.BIGINT},
-            {"configId", Types.BIGINT}, {"isProcessed", Types.INTEGER}, {"updatedDate", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"recid", Types.BIGINT}, {"nodeId", Types.BIGINT},
+            {"svnVersion", Types.BIGINT}, {"configId", Types.BIGINT}, {"isProcessed", Types.INTEGER}, {"updatedDate", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("recid", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("nodeId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("svnVersion", Types.BIGINT);
@@ -84,7 +86,7 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
         TABLE_COLUMNS_MAP.put("isProcessed", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("updatedDate", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table configurationnodes (recid LONG not null primary key,nodeId LONG,svnVersion LONG,configId LONG,isProcessed INTEGER,updatedDate DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table configurationnodes (companyId LONG,recid LONG not null primary key,nodeId LONG,svnVersion LONG,configId LONG,isProcessed INTEGER,updatedDate DATE null)";
     public static final String TABLE_SQL_DROP = "drop table configurationnodes";
     public static final String ORDER_BY_JPQL = " ORDER BY configurationNodes.recId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY configurationnodes.recid ASC";
@@ -95,7 +97,12 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RECID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RECID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -131,6 +138,7 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
             return null;
         }
         ConfigurationNodes model = new ConfigurationNodesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRecId(soapModel.getRecId());
         model.setNodeId(soapModel.getNodeId());
         model.setSvnVersion(soapModel.getSvnVersion());
@@ -283,6 +291,8 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
     {
         Map<String, Function<ConfigurationNodes, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ConfigurationNodes, Object>>();
         Map<String, BiConsumer<ConfigurationNodes, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ConfigurationNodes, ?>>();
+        attributeGetterFunctions.put("companyId", ConfigurationNodes::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ConfigurationNodes, Long>) ConfigurationNodes::setCompanyId);
         attributeGetterFunctions.put("recId", ConfigurationNodes::getRecId);
         attributeSetterBiConsumers.put("recId", (BiConsumer<ConfigurationNodes, Long>) ConfigurationNodes::setRecId);
         attributeGetterFunctions.put("nodeId", ConfigurationNodes::getNodeId);
@@ -297,6 +307,36 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
         attributeSetterBiConsumers.put("updatedDate", (BiConsumer<ConfigurationNodes, Date>) ConfigurationNodes::setUpdatedDate);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -438,7 +478,7 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ConfigurationNodes.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ConfigurationNodes.class.getName(), getPrimaryKey());
     }
 
 
@@ -466,6 +506,7 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
     public Object clone()
     {
         ConfigurationNodesImpl configurationNodesImpl = new ConfigurationNodesImpl();
+        configurationNodesImpl.setCompanyId(getCompanyId());
         configurationNodesImpl.setRecId(getRecId());
         configurationNodesImpl.setNodeId(getNodeId());
         configurationNodesImpl.setSvnVersion(getSvnVersion());
@@ -561,6 +602,7 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
     public CacheModel<ConfigurationNodes> toCacheModel()
     {
         ConfigurationNodesCacheModel configurationNodesCacheModel = new ConfigurationNodesCacheModel();
+        configurationNodesCacheModel.companyId = getCompanyId();
         configurationNodesCacheModel.recId = getRecId();
         configurationNodesCacheModel.nodeId = getNodeId();
         configurationNodesCacheModel.svnVersion = getSvnVersion();
@@ -631,6 +673,7 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
         private static final Function<InvocationHandler, ConfigurationNodes> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _recId;
     private long _nodeId;
     private long _svnVersion;
@@ -668,6 +711,7 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("recid", _recId);
         _columnOriginalValues.put("nodeId", _nodeId);
         _columnOriginalValues.put("svnVersion", _svnVersion);
@@ -695,12 +739,13 @@ public class ConfigurationNodesModelImpl extends BaseModelImpl<ConfigurationNode
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("recid", 1L);
-        columnBitmasks.put("nodeId", 2L);
-        columnBitmasks.put("svnVersion", 4L);
-        columnBitmasks.put("configId", 8L);
-        columnBitmasks.put("isProcessed", 16L);
-        columnBitmasks.put("updatedDate", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("recid", 2L);
+        columnBitmasks.put("nodeId", 4L);
+        columnBitmasks.put("svnVersion", 8L);
+        columnBitmasks.put("configId", 16L);
+        columnBitmasks.put("isProcessed", 32L);
+        columnBitmasks.put("updatedDate", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

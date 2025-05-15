@@ -13,6 +13,7 @@ package com.alepo.se.config.management.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface TraceConfigurationsModel extends BaseModel<TraceConfigurations>
+public interface TraceConfigurationsModel extends BaseModel<TraceConfigurations>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface TraceConfigurationsModel extends BaseModel<TraceConfigurations>
      * @param primaryKey the primary key of this trace configurations
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this trace configurations.
+     *
+     * @return the company ID of this trace configurations
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this trace configurations.
+     *
+     * @param companyId the company ID of this trace configurations
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

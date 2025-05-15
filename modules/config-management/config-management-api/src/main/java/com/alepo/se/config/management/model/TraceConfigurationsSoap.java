@@ -32,6 +32,7 @@ public class TraceConfigurationsSoap implements Serializable
     public static TraceConfigurationsSoap toSoapModel(TraceConfigurations model)
     {
         TraceConfigurationsSoap soapModel = new TraceConfigurationsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecId(model.getRecId());
         soapModel.setAttributeName(model.getAttributeName());
         soapModel.setAttributeValue(model.getAttributeValue());
@@ -99,6 +100,18 @@ public class TraceConfigurationsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRecId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -203,6 +216,7 @@ public class TraceConfigurationsSoap implements Serializable
         _TraceFlag = TraceFlag;
     }
 
+    private long _companyId;
     private long _recId;
     private String _attributeName;
     private String _attributeValue;

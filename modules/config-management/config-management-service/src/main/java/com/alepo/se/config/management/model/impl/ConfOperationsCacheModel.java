@@ -62,8 +62,10 @@ public class ConfOperationsCacheModel implements CacheModel<ConfOperations>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{recId=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", recId=");
         sb.append(recId);
         sb.append(", operationName=");
         sb.append(operationName);
@@ -88,6 +90,7 @@ public class ConfOperationsCacheModel implements CacheModel<ConfOperations>, Ext
     public ConfOperations toEntityModel()
     {
         ConfOperationsImpl confOperationsImpl = new ConfOperationsImpl();
+        confOperationsImpl.setCompanyId(companyId);
         confOperationsImpl.setRecId(recId);
         if (operationName == null)
         {
@@ -132,6 +135,7 @@ public class ConfOperationsCacheModel implements CacheModel<ConfOperations>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         recId = objectInput.readLong();
         operationName = objectInput.readUTF();
         operationType = objectInput.readUTF();
@@ -146,6 +150,7 @@ public class ConfOperationsCacheModel implements CacheModel<ConfOperations>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(recId);
         if (operationName == null)
         {
@@ -184,6 +189,7 @@ public class ConfOperationsCacheModel implements CacheModel<ConfOperations>, Ext
         objectOutput.writeInt(isAsync);
     }
 
+    public long companyId;
     public long recId;
     public String operationName;
     public String operationType;

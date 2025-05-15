@@ -62,8 +62,10 @@ public class ConfFilePathCacheModel implements CacheModel<ConfFilePath>, Externa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{recId=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", recId=");
         sb.append(recId);
         sb.append(", nodeType=");
         sb.append(nodeType);
@@ -88,6 +90,7 @@ public class ConfFilePathCacheModel implements CacheModel<ConfFilePath>, Externa
     public ConfFilePath toEntityModel()
     {
         ConfFilePathImpl confFilePathImpl = new ConfFilePathImpl();
+        confFilePathImpl.setCompanyId(companyId);
         confFilePathImpl.setRecId(recId);
         confFilePathImpl.setNodeType(nodeType);
         if (pathName == null)
@@ -125,6 +128,7 @@ public class ConfFilePathCacheModel implements CacheModel<ConfFilePath>, Externa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         recId = objectInput.readLong();
         nodeType = objectInput.readLong();
         pathName = objectInput.readUTF();
@@ -139,6 +143,7 @@ public class ConfFilePathCacheModel implements CacheModel<ConfFilePath>, Externa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(recId);
         objectOutput.writeLong(nodeType);
         if (pathName == null)
@@ -170,6 +175,7 @@ public class ConfFilePathCacheModel implements CacheModel<ConfFilePath>, Externa
         objectOutput.writeInt(isSpecial);
     }
 
+    public long companyId;
     public long recId;
     public long nodeType;
     public String pathName;

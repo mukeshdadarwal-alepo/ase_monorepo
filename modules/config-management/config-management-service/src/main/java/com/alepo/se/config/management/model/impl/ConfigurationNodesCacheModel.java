@@ -64,8 +64,10 @@ public class ConfigurationNodesCacheModel implements CacheModel<ConfigurationNod
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{recId=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", recId=");
         sb.append(recId);
         sb.append(", nodeId=");
         sb.append(nodeId);
@@ -86,6 +88,7 @@ public class ConfigurationNodesCacheModel implements CacheModel<ConfigurationNod
     public ConfigurationNodes toEntityModel()
     {
         ConfigurationNodesImpl configurationNodesImpl = new ConfigurationNodesImpl();
+        configurationNodesImpl.setCompanyId(companyId);
         configurationNodesImpl.setRecId(recId);
         configurationNodesImpl.setNodeId(nodeId);
         configurationNodesImpl.setSvnVersion(svnVersion);
@@ -107,6 +110,7 @@ public class ConfigurationNodesCacheModel implements CacheModel<ConfigurationNod
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         recId = objectInput.readLong();
         nodeId = objectInput.readLong();
         svnVersion = objectInput.readLong();
@@ -119,6 +123,7 @@ public class ConfigurationNodesCacheModel implements CacheModel<ConfigurationNod
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(recId);
         objectOutput.writeLong(nodeId);
         objectOutput.writeLong(svnVersion);
@@ -127,6 +132,7 @@ public class ConfigurationNodesCacheModel implements CacheModel<ConfigurationNod
         objectOutput.writeLong(updatedDate);
     }
 
+    public long companyId;
     public long recId;
     public long nodeId;
     public long svnVersion;

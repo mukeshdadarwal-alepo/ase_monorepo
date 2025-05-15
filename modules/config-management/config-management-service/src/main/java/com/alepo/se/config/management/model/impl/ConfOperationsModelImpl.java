@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,12 +72,13 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
      * instead.
      */
     public static final String TABLE_NAME = "confoperations";
-    public static final Object[][] TABLE_COLUMNS = {{"recid", Types.BIGINT}, {"operationName", Types.VARCHAR}, {"operationType", Types.VARCHAR},
-            {"operationDescription", Types.VARCHAR}, {"filePath", Types.VARCHAR}, {"nodeType", Types.BIGINT}, {"isGlobal", Types.INTEGER},
-            {"isAsync", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"recid", Types.BIGINT}, {"operationName", Types.VARCHAR},
+            {"operationType", Types.VARCHAR}, {"operationDescription", Types.VARCHAR}, {"filePath", Types.VARCHAR}, {"nodeType", Types.BIGINT},
+            {"isGlobal", Types.INTEGER}, {"isAsync", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("recid", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("operationName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("operationType", Types.VARCHAR);
@@ -86,7 +88,7 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
         TABLE_COLUMNS_MAP.put("isGlobal", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("isAsync", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table confoperations (recid LONG not null primary key,operationName VARCHAR(75) null,operationType VARCHAR(75) null,operationDescription VARCHAR(75) null,filePath VARCHAR(75) null,nodeType LONG,isGlobal INTEGER,isAsync INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table confoperations (companyId LONG,recid LONG not null primary key,operationName VARCHAR(75) null,operationType VARCHAR(75) null,operationDescription VARCHAR(75) null,filePath VARCHAR(75) null,nodeType LONG,isGlobal INTEGER,isAsync INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table confoperations";
     public static final String ORDER_BY_JPQL = " ORDER BY confOperations.recId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY confoperations.recid ASC";
@@ -97,7 +99,12 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RECID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RECID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -133,6 +140,7 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
             return null;
         }
         ConfOperations model = new ConfOperationsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRecId(soapModel.getRecId());
         model.setOperationName(soapModel.getOperationName());
         model.setOperationType(soapModel.getOperationType());
@@ -287,6 +295,8 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
     {
         Map<String, Function<ConfOperations, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ConfOperations, Object>>();
         Map<String, BiConsumer<ConfOperations, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ConfOperations, ?>>();
+        attributeGetterFunctions.put("companyId", ConfOperations::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ConfOperations, Long>) ConfOperations::setCompanyId);
         attributeGetterFunctions.put("recId", ConfOperations::getRecId);
         attributeSetterBiConsumers.put("recId", (BiConsumer<ConfOperations, Long>) ConfOperations::setRecId);
         attributeGetterFunctions.put("operationName", ConfOperations::getOperationName);
@@ -305,6 +315,36 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
         attributeSetterBiConsumers.put("isAsync", (BiConsumer<ConfOperations, Integer>) ConfOperations::setIsAsync);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -512,7 +552,7 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ConfOperations.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ConfOperations.class.getName(), getPrimaryKey());
     }
 
 
@@ -540,6 +580,7 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
     public Object clone()
     {
         ConfOperationsImpl confOperationsImpl = new ConfOperationsImpl();
+        confOperationsImpl.setCompanyId(getCompanyId());
         confOperationsImpl.setRecId(getRecId());
         confOperationsImpl.setOperationName(getOperationName());
         confOperationsImpl.setOperationType(getOperationType());
@@ -637,6 +678,7 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
     public CacheModel<ConfOperations> toCacheModel()
     {
         ConfOperationsCacheModel confOperationsCacheModel = new ConfOperationsCacheModel();
+        confOperationsCacheModel.companyId = getCompanyId();
         confOperationsCacheModel.recId = getRecId();
         confOperationsCacheModel.operationName = getOperationName();
         String operationName = confOperationsCacheModel.operationName;
@@ -721,6 +763,7 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
         private static final Function<InvocationHandler, ConfOperations> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _recId;
     private String _operationName;
     private String _operationType;
@@ -760,6 +803,7 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("recid", _recId);
         _columnOriginalValues.put("operationName", _operationName);
         _columnOriginalValues.put("operationType", _operationType);
@@ -789,14 +833,15 @@ public class ConfOperationsModelImpl extends BaseModelImpl<ConfOperations> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("recid", 1L);
-        columnBitmasks.put("operationName", 2L);
-        columnBitmasks.put("operationType", 4L);
-        columnBitmasks.put("operationDescription", 8L);
-        columnBitmasks.put("filePath", 16L);
-        columnBitmasks.put("nodeType", 32L);
-        columnBitmasks.put("isGlobal", 64L);
-        columnBitmasks.put("isAsync", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("recid", 2L);
+        columnBitmasks.put("operationName", 4L);
+        columnBitmasks.put("operationType", 8L);
+        columnBitmasks.put("operationDescription", 16L);
+        columnBitmasks.put("filePath", 32L);
+        columnBitmasks.put("nodeType", 64L);
+        columnBitmasks.put("isGlobal", 128L);
+        columnBitmasks.put("isAsync", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

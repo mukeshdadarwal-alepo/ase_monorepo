@@ -32,6 +32,7 @@ public class DSCNotificationSoap implements Serializable
     public static DSCNotificationSoap toSoapModel(DSCNotification model)
     {
         DSCNotificationSoap soapModel = new DSCNotificationSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecId(model.getRecId());
         soapModel.setConfigurationId(model.getConfigurationId());
         soapModel.setNodeId(model.getNodeId());
@@ -99,6 +100,18 @@ public class DSCNotificationSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getRecId()
     {
         return _recId;
@@ -158,6 +171,7 @@ public class DSCNotificationSoap implements Serializable
         _modifiedData = modifiedData;
     }
 
+    private long _companyId;
     private long _recId;
     private long _configurationId;
     private long _nodeId;

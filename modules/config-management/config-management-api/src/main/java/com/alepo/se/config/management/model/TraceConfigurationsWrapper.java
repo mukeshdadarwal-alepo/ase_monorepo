@@ -43,6 +43,7 @@ public class TraceConfigurationsWrapper extends BaseModelWrapper<TraceConfigurat
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("recId", getRecId());
         attributes.put("attributeName", getAttributeName());
         attributes.put("attributeValue", getAttributeValue());
@@ -58,6 +59,11 @@ public class TraceConfigurationsWrapper extends BaseModelWrapper<TraceConfigurat
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long recId = (Long) attributes.get("recId");
         if (recId != null)
         {
@@ -122,6 +128,18 @@ public class TraceConfigurationsWrapper extends BaseModelWrapper<TraceConfigurat
     public String getAttributeValue()
     {
         return model.getAttributeValue();
+    }
+
+
+    /**
+     * Returns the company ID of this trace configurations.
+     *
+     * @return the company ID of this trace configurations
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -250,6 +268,18 @@ public class TraceConfigurationsWrapper extends BaseModelWrapper<TraceConfigurat
     public void setAttributeValue(String attributeValue)
     {
         model.setAttributeValue(attributeValue);
+    }
+
+
+    /**
+     * Sets the company ID of this trace configurations.
+     *
+     * @param companyId the company ID of this trace configurations
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -12,7 +12,6 @@
 package com.alepo.se.config.management.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.config.management.exception.*;
 import com.alepo.se.config.management.model.ConfigurationNodes;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;

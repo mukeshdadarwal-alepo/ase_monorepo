@@ -32,6 +32,7 @@ public class LogPathSoap implements Serializable
     public static LogPathSoap toSoapModel(LogPath model)
     {
         LogPathSoap soapModel = new LogPathSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecId(model.getRecId());
         soapModel.setNodeType(model.getNodeType());
         soapModel.setPathName(model.getPathName());
@@ -98,6 +99,18 @@ public class LogPathSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getRecId()
     {
         return _recId;
@@ -145,6 +158,7 @@ public class LogPathSoap implements Serializable
         _path = path;
     }
 
+    private long _companyId;
     private long _recId;
     private long _nodeType;
     private String _pathName;
