@@ -36,6 +36,7 @@ public class NotificationMDCHelper
         message.put("subscriberIndex", MDCHelper.get("subscriberIndex"));
         message.put("subscriberId", MDCHelper.get("subscriberId"));
         message.put("RequestId", MDCHelper.get("RequestId"));
+        message.put("companyId", MDCHelper.get("companyId"));
     }
 
 
@@ -53,9 +54,11 @@ public class NotificationMDCHelper
         String subscriberIndex = GetterUtil.getString(message.get("subscriberIndex"), StringPool.BLANK);
         String subscriberId = GetterUtil.get(message.get("subscriberId"), StringPool.BLANK);
         String RequestId = GetterUtil.get(message.get("RequestId"), StringPool.BLANK);
+        String companyId = GetterUtil.get(message.get("companyId"), StringPool.BLANK);
         MDCHelper.put("subscriberIndex", subscriberIndex);
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
+        MDCHelper.put("companyId", companyId);
     }
 
 
@@ -75,6 +78,7 @@ public class NotificationMDCHelper
         message.setStringProperty("subscriberIndex", MDCHelper.get("subscriberIndex"));
         message.setStringProperty("subscriberId", MDCHelper.get("subscriberId"));
         message.setStringProperty("RequestId", MDCHelper.get("RequestId"));
+        message.setStringProperty("companyId", MDCHelper.get("companyId"));
     }
 
 
@@ -95,8 +99,10 @@ public class NotificationMDCHelper
         String subscriberIndex = GetterUtil.getString(message.getStringProperty("subscriberIndex"), StringPool.BLANK);
         String subscriberId = GetterUtil.get(message.getStringProperty("subscriberId"), StringPool.BLANK);
         String RequestId = GetterUtil.get(message.getStringProperty("RequestId"), StringPool.BLANK);
+        String companyId = GetterUtil.get(message.getStringProperty("companyId"), StringPool.BLANK);
         MDCHelper.put("subscriberIndex", subscriberIndex);
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
+        MDCHelper.put("companyId", companyId);
     }
 }

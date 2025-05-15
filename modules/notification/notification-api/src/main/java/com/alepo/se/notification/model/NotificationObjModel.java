@@ -13,6 +13,7 @@ package com.alepo.se.notification.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface NotificationObjModel extends BaseModel<NotificationObj>
+public interface NotificationObjModel extends BaseModel<NotificationObj>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface NotificationObjModel extends BaseModel<NotificationObj>
      * @param primaryKey the primary key of this notification obj
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this notification obj.
+     *
+     * @return the company ID of this notification obj
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this notification obj.
+     *
+     * @param companyId the company ID of this notification obj
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

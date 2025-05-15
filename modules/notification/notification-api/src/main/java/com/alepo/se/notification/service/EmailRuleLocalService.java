@@ -12,7 +12,6 @@
 package com.alepo.se.notification.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.notification.exception.*;
 import com.alepo.se.notification.model.EmailRule;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;

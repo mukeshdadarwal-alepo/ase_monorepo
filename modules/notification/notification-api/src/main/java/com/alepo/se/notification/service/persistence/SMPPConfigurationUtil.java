@@ -138,6 +138,205 @@ public class SMPPConfigurationUtil
 
 
     /**
+     * Returns all the smpp configurations where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching smpp configurations
+     */
+    public static List<SMPPConfiguration> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the smpp configurations where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SMPPConfigurationModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of smpp configurations
+     * @param end the upper bound of the range of smpp configurations (not inclusive)
+     * @return the range of matching smpp configurations
+     */
+    public static List<SMPPConfiguration> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the smpp configurations where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SMPPConfigurationModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of smpp configurations
+     * @param end the upper bound of the range of smpp configurations (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching smpp configurations
+     */
+    public static List<SMPPConfiguration> findByCompanyId(long companyId, int start, int end, OrderByComparator<SMPPConfiguration> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the smpp configurations where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SMPPConfigurationModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of smpp configurations
+     * @param end the upper bound of the range of smpp configurations (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching smpp configurations
+     */
+    public static List<SMPPConfiguration> findByCompanyId(long companyId, int start, int end, OrderByComparator<SMPPConfiguration> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first smpp configuration in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching smpp configuration
+     * @throws NoSuchSMPPConfigurationException if a matching smpp configuration could not
+     *             be found
+     */
+    public static SMPPConfiguration findByCompanyId_First(long companyId, OrderByComparator<SMPPConfiguration> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchSMPPConfigurationException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first smpp configuration in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching smpp configuration, or <code>null</code> if a matching
+     *         smpp configuration could not be found
+     */
+    public static SMPPConfiguration fetchByCompanyId_First(long companyId, OrderByComparator<SMPPConfiguration> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last smpp configuration in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching smpp configuration
+     * @throws NoSuchSMPPConfigurationException if a matching smpp configuration could not
+     *             be found
+     */
+    public static SMPPConfiguration findByCompanyId_Last(long companyId, OrderByComparator<SMPPConfiguration> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchSMPPConfigurationException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last smpp configuration in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching smpp configuration, or <code>null</code> if a matching
+     *         smpp configuration could not be found
+     */
+    public static SMPPConfiguration fetchByCompanyId_Last(long companyId, OrderByComparator<SMPPConfiguration> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the smpp configurations before and after the current smpp configuration in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param recId the primary key of the current smpp configuration
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next smpp configuration
+     * @throws NoSuchSMPPConfigurationException if a smpp configuration with the primary
+     *             key could not be found
+     */
+    public static SMPPConfiguration[] findByCompanyId_PrevAndNext(int recId, long companyId, OrderByComparator<SMPPConfiguration> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchSMPPConfigurationException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(recId, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the smpp configurations where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of smpp configurations where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching smpp configurations
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the smpp configuration in the entity cache if it is enabled.
      *
      * @param smppConfiguration the smpp configuration

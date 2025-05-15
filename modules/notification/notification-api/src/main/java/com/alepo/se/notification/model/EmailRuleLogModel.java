@@ -13,6 +13,7 @@ package com.alepo.se.notification.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface EmailRuleLogModel extends BaseModel<EmailRuleLog>
+public interface EmailRuleLogModel extends BaseModel<EmailRuleLog>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface EmailRuleLogModel extends BaseModel<EmailRuleLog>
      * @param primaryKey the primary key of this email rule log
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this email rule log.
+     *
+     * @return the company ID of this email rule log
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this email rule log.
+     *
+     * @param companyId the company ID of this email rule log
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

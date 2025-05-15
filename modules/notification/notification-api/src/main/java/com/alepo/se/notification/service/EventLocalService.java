@@ -12,11 +12,12 @@
 package com.alepo.se.notification.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.notification.exception.*;
 import com.alepo.se.notification.model.Event;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
+import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -80,11 +81,11 @@ public interface EventLocalService extends BaseLocalService, PersistedModelLocal
     /**
      * Creates a new event with the primary key. Does not add the event to the database.
      *
-     * @param eventname the primary key for the new event
+     * @param eventIndex the primary key for the new event
      * @return the new event
      */
     @Transactional(enabled = false)
-    public Event createEvent(String eventname);
+    public Event createEvent(long eventIndex);
 
 
     /**
@@ -119,12 +120,12 @@ public interface EventLocalService extends BaseLocalService, PersistedModelLocal
      * implementation logic may require the additional parameters defined there.
      * </p>
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event that was removed
      * @throws PortalException if a event with the primary key could not be found
      */
     @Indexable(type = IndexableType.DELETE)
-    public Event deleteEvent(String eventname) throws PortalException;
+    public Event deleteEvent(long eventIndex) throws PortalException;
 
 
     /**
@@ -225,18 +226,26 @@ public interface EventLocalService extends BaseLocalService, PersistedModelLocal
 
 
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public Event fetchEvent(String eventname);
+    public Event fetchEvent(long eventIndex);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public ActionableDynamicQuery getActionableDynamicQuery();
 
 
     /**
      * Returns the event with the primary key.
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event
      * @throws PortalException if a event with the primary key could not be found
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public Event getEvent(String eventname) throws PortalException;
+    public Event getEvent(long eventIndex) throws PortalException;
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public Event getEvent(String eventName) throws PortalException;
 
 
     /**
@@ -269,6 +278,10 @@ public interface EventLocalService extends BaseLocalService, PersistedModelLocal
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public int getEventsCount();
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 
     /**

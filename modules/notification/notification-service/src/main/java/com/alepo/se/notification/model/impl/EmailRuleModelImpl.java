@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,14 +71,15 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
      * model instance should use the <code>EmailRule</code> interface instead.
      */
     public static final String TABLE_NAME = "emailrule";
-    public static final Object[][] TABLE_COLUMNS = {{"ruleIndex", Types.BIGINT}, {"ruleName", Types.VARCHAR}, {"run", Types.VARCHAR},
-            {"runSchedule", Types.VARCHAR}, {"runScheduleDescription", Types.VARCHAR}, {"emailEventName", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ruleIndex", Types.BIGINT}, {"ruleName", Types.VARCHAR},
+            {"run", Types.VARCHAR}, {"runSchedule", Types.VARCHAR}, {"runScheduleDescription", Types.VARCHAR}, {"emailEventName", Types.VARCHAR},
             {"smsEventName", Types.VARCHAR}, {"deliveryReports", Types.VARCHAR}, {"sendDeliveryReportTo", Types.VARCHAR},
             {"successfulEmails", Types.VARCHAR}, {"toSqlStatement", Types.VARCHAR}, {"templateIndex", Types.BIGINT}, {"isDisabled", Types.INTEGER},
             {"startDate", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ruleIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ruleName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("run", Types.VARCHAR);
@@ -93,7 +95,7 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
         TABLE_COLUMNS_MAP.put("isDisabled", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("startDate", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table emailrule (ruleIndex LONG not null primary key,ruleName VARCHAR(75) null,run VARCHAR(75) null,runSchedule VARCHAR(75) null,runScheduleDescription VARCHAR(75) null,emailEventName VARCHAR(75) null,smsEventName VARCHAR(75) null,deliveryReports VARCHAR(75) null,sendDeliveryReportTo VARCHAR(75) null,successfulEmails VARCHAR(75) null,toSqlStatement VARCHAR(75) null,templateIndex LONG,isDisabled INTEGER,startDate DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table emailrule (companyId LONG,ruleIndex LONG not null primary key,ruleName VARCHAR(75) null,run VARCHAR(75) null,runSchedule VARCHAR(75) null,runScheduleDescription VARCHAR(75) null,emailEventName VARCHAR(75) null,smsEventName VARCHAR(75) null,deliveryReports VARCHAR(75) null,sendDeliveryReportTo VARCHAR(75) null,successfulEmails VARCHAR(75) null,toSqlStatement VARCHAR(75) null,templateIndex LONG,isDisabled INTEGER,startDate DATE null)";
     public static final String TABLE_SQL_DROP = "drop table emailrule";
     public static final String ORDER_BY_JPQL = " ORDER BY emailRule.ruleIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY emailrule.ruleIndex ASC";
@@ -104,7 +106,12 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RULEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RULEINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -140,6 +147,7 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
             return null;
         }
         EmailRule model = new EmailRuleImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRuleIndex(soapModel.getRuleIndex());
         model.setRuleName(soapModel.getRuleName());
         model.setRun(soapModel.getRun());
@@ -300,6 +308,8 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
     {
         Map<String, Function<EmailRule, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<EmailRule, Object>>();
         Map<String, BiConsumer<EmailRule, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<EmailRule, ?>>();
+        attributeGetterFunctions.put("companyId", EmailRule::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<EmailRule, Long>) EmailRule::setCompanyId);
         attributeGetterFunctions.put("ruleIndex", EmailRule::getRuleIndex);
         attributeSetterBiConsumers.put("ruleIndex", (BiConsumer<EmailRule, Long>) EmailRule::setRuleIndex);
         attributeGetterFunctions.put("ruleName", EmailRule::getRuleName);
@@ -330,6 +340,36 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
         attributeSetterBiConsumers.put("startDate", (BiConsumer<EmailRule, Date>) EmailRule::setStartDate);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -693,7 +733,7 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, EmailRule.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), EmailRule.class.getName(), getPrimaryKey());
     }
 
 
@@ -721,6 +761,7 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
     public Object clone()
     {
         EmailRuleImpl emailRuleImpl = new EmailRuleImpl();
+        emailRuleImpl.setCompanyId(getCompanyId());
         emailRuleImpl.setRuleIndex(getRuleIndex());
         emailRuleImpl.setRuleName(getRuleName());
         emailRuleImpl.setRun(getRun());
@@ -824,6 +865,7 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
     public CacheModel<EmailRule> toCacheModel()
     {
         EmailRuleCacheModel emailRuleCacheModel = new EmailRuleCacheModel();
+        emailRuleCacheModel.companyId = getCompanyId();
         emailRuleCacheModel.ruleIndex = getRuleIndex();
         emailRuleCacheModel.ruleName = getRuleName();
         String ruleName = emailRuleCacheModel.ruleName;
@@ -952,6 +994,7 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
         private static final Function<InvocationHandler, EmailRule> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ruleIndex;
     private String _ruleName;
     private String _run;
@@ -996,6 +1039,7 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ruleIndex", _ruleIndex);
         _columnOriginalValues.put("ruleName", _ruleName);
         _columnOriginalValues.put("run", _run);
@@ -1024,20 +1068,21 @@ public class EmailRuleModelImpl extends BaseModelImpl<EmailRule> implements Emai
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ruleIndex", 1L);
-        columnBitmasks.put("ruleName", 2L);
-        columnBitmasks.put("run", 4L);
-        columnBitmasks.put("runSchedule", 8L);
-        columnBitmasks.put("runScheduleDescription", 16L);
-        columnBitmasks.put("emailEventName", 32L);
-        columnBitmasks.put("smsEventName", 64L);
-        columnBitmasks.put("deliveryReports", 128L);
-        columnBitmasks.put("sendDeliveryReportTo", 256L);
-        columnBitmasks.put("successfulEmails", 512L);
-        columnBitmasks.put("toSqlStatement", 1024L);
-        columnBitmasks.put("templateIndex", 2048L);
-        columnBitmasks.put("isDisabled", 4096L);
-        columnBitmasks.put("startDate", 8192L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ruleIndex", 2L);
+        columnBitmasks.put("ruleName", 4L);
+        columnBitmasks.put("run", 8L);
+        columnBitmasks.put("runSchedule", 16L);
+        columnBitmasks.put("runScheduleDescription", 32L);
+        columnBitmasks.put("emailEventName", 64L);
+        columnBitmasks.put("smsEventName", 128L);
+        columnBitmasks.put("deliveryReports", 256L);
+        columnBitmasks.put("sendDeliveryReportTo", 512L);
+        columnBitmasks.put("successfulEmails", 1024L);
+        columnBitmasks.put("toSqlStatement", 2048L);
+        columnBitmasks.put("templateIndex", 4096L);
+        columnBitmasks.put("isDisabled", 8192L);
+        columnBitmasks.put("startDate", 16384L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

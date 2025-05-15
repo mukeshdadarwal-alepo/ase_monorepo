@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.messaging.DestinationConfiguration;
 import com.liferay.portal.kernel.messaging.DestinationFactoryUtil;
 import com.liferay.portal.kernel.messaging.MessageBusUtil;
 import com.liferay.portal.kernel.messaging.MessageListener;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -73,6 +74,20 @@ public class NotificationStartupHelper extends Thread
     @Override
     public void run()
     {
+        // Wait until at least one company is available
+        while (CompanyLocalServiceUtil.getCompaniesCount() <= 0)
+        {
+            try
+            {
+                Thread.sleep(1000); // Wait for 1 second before checking again
+            }
+            catch (InterruptedException e)
+            {
+                // Handle interruption
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
         this.initializeNotificationEngine();
     }
 

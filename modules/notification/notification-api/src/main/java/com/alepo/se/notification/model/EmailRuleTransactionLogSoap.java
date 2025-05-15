@@ -32,6 +32,7 @@ public class EmailRuleTransactionLogSoap implements Serializable
     public static EmailRuleTransactionLogSoap toSoapModel(EmailRuleTransactionLog model)
     {
         EmailRuleTransactionLogSoap soapModel = new EmailRuleTransactionLogSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setEmailRuleTransactionLogIndex(model.getEmailRuleTransactionLogIndex());
         soapModel.setEmailRuleLogIndex(model.getEmailRuleLogIndex());
         soapModel.setUserIndex(model.getUserIndex());
@@ -97,6 +98,18 @@ public class EmailRuleTransactionLogSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setEmailRuleTransactionLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -171,6 +184,7 @@ public class EmailRuleTransactionLogSoap implements Serializable
         _failureReason = failureReason;
     }
 
+    private long _companyId;
     private long _emailRuleTransactionLogIndex;
     private long _emailRuleLogIndex;
     private String _userIndex;

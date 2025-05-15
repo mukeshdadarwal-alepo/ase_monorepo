@@ -33,6 +33,7 @@ public class EmailRuleLogSoap implements Serializable
     public static EmailRuleLogSoap toSoapModel(EmailRuleLog model)
     {
         EmailRuleLogSoap soapModel = new EmailRuleLogSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setEmailRuleLogIndex(model.getEmailRuleLogIndex());
         soapModel.setExecutionTime(model.getExecutionTime());
         soapModel.setRuleName(model.getRuleName());
@@ -98,6 +99,18 @@ public class EmailRuleLogSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getEmailRuleLogIndex()
     {
         return _emailRuleLogIndex;
@@ -133,6 +146,7 @@ public class EmailRuleLogSoap implements Serializable
         _ruleName = ruleName;
     }
 
+    private long _companyId;
     private long _emailRuleLogIndex;
     private Date _executionTime;
     private String _ruleName;

@@ -41,6 +41,7 @@ public class EmailRuleWrapper extends BaseModelWrapper<EmailRule> implements Ema
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ruleIndex", getRuleIndex());
         attributes.put("ruleName", getRuleName());
         attributes.put("run", getRun());
@@ -62,6 +63,11 @@ public class EmailRuleWrapper extends BaseModelWrapper<EmailRule> implements Ema
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long ruleIndex = (Long) attributes.get("ruleIndex");
         if (ruleIndex != null)
         {
@@ -132,6 +138,18 @@ public class EmailRuleWrapper extends BaseModelWrapper<EmailRule> implements Ema
         {
             setStartDate(startDate);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this email rule.
+     *
+     * @return the company ID of this email rule
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -319,6 +337,18 @@ public class EmailRuleWrapper extends BaseModelWrapper<EmailRule> implements Ema
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this email rule.
+     *
+     * @param companyId the company ID of this email rule
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

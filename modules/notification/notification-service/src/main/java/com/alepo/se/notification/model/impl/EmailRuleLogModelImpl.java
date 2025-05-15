@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,16 +72,17 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
      * log model instance should use the <code>EmailRuleLog</code> interface instead.
      */
     public static final String TABLE_NAME = "emailRuleLog";
-    public static final Object[][] TABLE_COLUMNS = {{"emailRuleLogIndex", Types.BIGINT}, {"executionTime", Types.TIMESTAMP},
-            {"ruleName", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"emailRuleLogIndex", Types.BIGINT},
+            {"executionTime", Types.TIMESTAMP}, {"ruleName", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("emailRuleLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("executionTime", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("ruleName", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table emailRuleLog (emailRuleLogIndex LONG not null primary key,executionTime DATE null,ruleName VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table emailRuleLog (companyId LONG,emailRuleLogIndex LONG not null primary key,executionTime DATE null,ruleName VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table emailRuleLog";
     public static final String ORDER_BY_JPQL = " ORDER BY emailRuleLog.emailRuleLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY emailRuleLog.emailRuleLogIndex ASC";
@@ -91,7 +93,12 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EMAILRULELOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long EMAILRULELOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -127,6 +134,7 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
             return null;
         }
         EmailRuleLog model = new EmailRuleLogImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setEmailRuleLogIndex(soapModel.getEmailRuleLogIndex());
         model.setExecutionTime(soapModel.getExecutionTime());
         model.setRuleName(soapModel.getRuleName());
@@ -276,6 +284,8 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
     {
         Map<String, Function<EmailRuleLog, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<EmailRuleLog, Object>>();
         Map<String, BiConsumer<EmailRuleLog, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<EmailRuleLog, ?>>();
+        attributeGetterFunctions.put("companyId", EmailRuleLog::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<EmailRuleLog, Long>) EmailRuleLog::setCompanyId);
         attributeGetterFunctions.put("emailRuleLogIndex", EmailRuleLog::getEmailRuleLogIndex);
         attributeSetterBiConsumers.put("emailRuleLogIndex", (BiConsumer<EmailRuleLog, Long>) EmailRuleLog::setEmailRuleLogIndex);
         attributeGetterFunctions.put("executionTime", EmailRuleLog::getExecutionTime);
@@ -284,6 +294,36 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
         attributeSetterBiConsumers.put("ruleName", (BiConsumer<EmailRuleLog, String>) EmailRuleLog::setRuleName);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -375,7 +415,7 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, EmailRuleLog.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), EmailRuleLog.class.getName(), getPrimaryKey());
     }
 
 
@@ -403,6 +443,7 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
     public Object clone()
     {
         EmailRuleLogImpl emailRuleLogImpl = new EmailRuleLogImpl();
+        emailRuleLogImpl.setCompanyId(getCompanyId());
         emailRuleLogImpl.setEmailRuleLogIndex(getEmailRuleLogIndex());
         emailRuleLogImpl.setExecutionTime(getExecutionTime());
         emailRuleLogImpl.setRuleName(getRuleName());
@@ -495,6 +536,7 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
     public CacheModel<EmailRuleLog> toCacheModel()
     {
         EmailRuleLogCacheModel emailRuleLogCacheModel = new EmailRuleLogCacheModel();
+        emailRuleLogCacheModel.companyId = getCompanyId();
         emailRuleLogCacheModel.emailRuleLogIndex = getEmailRuleLogIndex();
         Date executionTime = getExecutionTime();
         if (executionTime != null)
@@ -567,6 +609,7 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
         private static final Function<InvocationHandler, EmailRuleLog> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _emailRuleLogIndex;
     private Date _executionTime;
     private String _ruleName;
@@ -600,6 +643,7 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("emailRuleLogIndex", _emailRuleLogIndex);
         _columnOriginalValues.put("executionTime", _executionTime);
         _columnOriginalValues.put("ruleName", _ruleName);
@@ -617,9 +661,10 @@ public class EmailRuleLogModelImpl extends BaseModelImpl<EmailRuleLog> implement
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("emailRuleLogIndex", 1L);
-        columnBitmasks.put("executionTime", 2L);
-        columnBitmasks.put("ruleName", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("emailRuleLogIndex", 2L);
+        columnBitmasks.put("executionTime", 4L);
+        columnBitmasks.put("ruleName", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -33,6 +33,7 @@ public class NotificationObjSoap implements Serializable
     public static NotificationObjSoap toSoapModel(NotificationObj model)
     {
         NotificationObjSoap soapModel = new NotificationObjSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setNotificationId(model.getNotificationId());
         soapModel.setContents(model.getContents());
         soapModel.setCreatedDate(model.getCreatedDate());
@@ -104,6 +105,18 @@ public class NotificationObjSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setNotificationId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -256,6 +269,7 @@ public class NotificationObjSoap implements Serializable
         _serializedObj = serializedObj;
     }
 
+    private long _companyId;
     private long _notificationId;
     private String _contents;
     private Date _createdDate;

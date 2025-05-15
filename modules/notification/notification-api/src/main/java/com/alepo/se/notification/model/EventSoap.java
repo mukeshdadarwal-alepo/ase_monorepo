@@ -32,6 +32,8 @@ public class EventSoap implements Serializable
     public static EventSoap toSoapModel(Event model)
     {
         EventSoap soapModel = new EventSoap();
+        soapModel.setEventIndex(model.getEventIndex());
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setEventname(model.getEventname());
         soapModel.setEventtype(model.getEventtype());
         soapModel.setSubject(model.getSubject());
@@ -96,15 +98,39 @@ public class EventSoap implements Serializable
     }
 
 
-    public String getPrimaryKey()
+    public long getPrimaryKey()
     {
-        return _eventname;
+        return _eventIndex;
     }
 
 
-    public void setPrimaryKey(String pk)
+    public void setPrimaryKey(long pk)
     {
-        setEventname(pk);
+        setEventIndex(pk);
+    }
+
+
+    public long getEventIndex()
+    {
+        return _eventIndex;
+    }
+
+
+    public void setEventIndex(long eventIndex)
+    {
+        _eventIndex = eventIndex;
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -281,6 +307,8 @@ public class EventSoap implements Serializable
         _eventCategory = eventCategory;
     }
 
+    private long _eventIndex;
+    private long _companyId;
     private String _eventname;
     private int _eventtype;
     private String _subject;

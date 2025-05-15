@@ -138,6 +138,205 @@ public class EventVariablesUtil
 
 
     /**
+     * Returns all the event variableses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching event variableses
+     */
+    public static List<EventVariables> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the event variableses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EventVariablesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of event variableses
+     * @param end the upper bound of the range of event variableses (not inclusive)
+     * @return the range of matching event variableses
+     */
+    public static List<EventVariables> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the event variableses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EventVariablesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of event variableses
+     * @param end the upper bound of the range of event variableses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching event variableses
+     */
+    public static List<EventVariables> findByCompanyId(long companyId, int start, int end, OrderByComparator<EventVariables> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the event variableses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EventVariablesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of event variableses
+     * @param end the upper bound of the range of event variableses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching event variableses
+     */
+    public static List<EventVariables> findByCompanyId(long companyId, int start, int end, OrderByComparator<EventVariables> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first event variables in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching event variables
+     * @throws NoSuchEventVariablesException if a matching event variables could not be
+     *             found
+     */
+    public static EventVariables findByCompanyId_First(long companyId, OrderByComparator<EventVariables> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchEventVariablesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first event variables in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching event variables, or <code>null</code> if a matching
+     *         event variables could not be found
+     */
+    public static EventVariables fetchByCompanyId_First(long companyId, OrderByComparator<EventVariables> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last event variables in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching event variables
+     * @throws NoSuchEventVariablesException if a matching event variables could not be
+     *             found
+     */
+    public static EventVariables findByCompanyId_Last(long companyId, OrderByComparator<EventVariables> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchEventVariablesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last event variables in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching event variables, or <code>null</code> if a matching event
+     *         variables could not be found
+     */
+    public static EventVariables fetchByCompanyId_Last(long companyId, OrderByComparator<EventVariables> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the event variableses before and after the current event variables in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param variableName the primary key of the current event variables
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next event variables
+     * @throws NoSuchEventVariablesException if a event variables with the primary key
+     *             could not be found
+     */
+    public static EventVariables[] findByCompanyId_PrevAndNext(String variableName, long companyId,
+            OrderByComparator<EventVariables> orderByComparator) throws com.alepo.se.notification.exception.NoSuchEventVariablesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(variableName, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the event variableses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of event variableses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching event variableses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the event variables in the entity cache if it is enabled.
      *
      * @param eventVariables the event variables

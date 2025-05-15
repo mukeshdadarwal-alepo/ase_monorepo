@@ -62,8 +62,10 @@ public class EmailRuleTransactionLogCacheModel implements CacheModel<EmailRuleTr
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{emailRuleTransactionLogIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", emailRuleTransactionLogIndex=");
         sb.append(emailRuleTransactionLogIndex);
         sb.append(", emailRuleLogIndex=");
         sb.append(emailRuleLogIndex);
@@ -84,6 +86,7 @@ public class EmailRuleTransactionLogCacheModel implements CacheModel<EmailRuleTr
     public EmailRuleTransactionLog toEntityModel()
     {
         EmailRuleTransactionLogImpl emailRuleTransactionLogImpl = new EmailRuleTransactionLogImpl();
+        emailRuleTransactionLogImpl.setCompanyId(companyId);
         emailRuleTransactionLogImpl.setEmailRuleTransactionLogIndex(emailRuleTransactionLogIndex);
         emailRuleTransactionLogImpl.setEmailRuleLogIndex(emailRuleLogIndex);
         if (userIndex == null)
@@ -126,6 +129,7 @@ public class EmailRuleTransactionLogCacheModel implements CacheModel<EmailRuleTr
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         emailRuleTransactionLogIndex = objectInput.readLong();
         emailRuleLogIndex = objectInput.readLong();
         userIndex = objectInput.readUTF();
@@ -138,6 +142,7 @@ public class EmailRuleTransactionLogCacheModel implements CacheModel<EmailRuleTr
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(emailRuleTransactionLogIndex);
         objectOutput.writeLong(emailRuleLogIndex);
         if (userIndex == null)
@@ -174,6 +179,7 @@ public class EmailRuleTransactionLogCacheModel implements CacheModel<EmailRuleTr
         }
     }
 
+    public long companyId;
     public long emailRuleTransactionLogIndex;
     public long emailRuleLogIndex;
     public String userIndex;

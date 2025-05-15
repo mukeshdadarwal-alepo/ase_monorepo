@@ -6,9 +6,10 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.BillingAllowancePromotionLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.BillingAllowancePromotion;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 
-String query="SELECT PROMOTIONINDEX FROM BILLINGALLOWANCEPROMOTION WHERE PROMOTIONAPPLIED=0 AND RETRYCOUNT < 3";
+String query="SELECT PROMOTIONINDEX FROM BILLINGALLOWANCEPROMOTION WHERE companyId = "+ CompanyThreadLocal.getCompanyId() +" AND PROMOTIONAPPLIED=0 AND RETRYCOUNT < 3";
 List<Object> listOfActivePromotion = CustomQueryLocalServiceUtil.queryResultSet(query, 1000);
 
 for(Object obj in listOfActivePromotion)

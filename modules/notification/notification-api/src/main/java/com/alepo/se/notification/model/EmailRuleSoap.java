@@ -33,6 +33,7 @@ public class EmailRuleSoap implements Serializable
     public static EmailRuleSoap toSoapModel(EmailRule model)
     {
         EmailRuleSoap soapModel = new EmailRuleSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRuleIndex(model.getRuleIndex());
         soapModel.setRuleName(model.getRuleName());
         soapModel.setRun(model.getRun());
@@ -106,6 +107,18 @@ public class EmailRuleSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRuleIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -276,6 +289,7 @@ public class EmailRuleSoap implements Serializable
         _startDate = startDate;
     }
 
+    private long _companyId;
     private long _ruleIndex;
     private String _ruleName;
     private String _run;

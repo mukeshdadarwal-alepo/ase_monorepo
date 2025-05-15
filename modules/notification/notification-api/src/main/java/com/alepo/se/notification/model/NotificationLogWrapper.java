@@ -41,6 +41,7 @@ public class NotificationLogWrapper extends BaseModelWrapper<NotificationLog> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("notificationLogId", getNotificationLogId());
         attributes.put("notificationId", getNotificationId());
         attributes.put("createdDate", getCreatedDate());
@@ -48,6 +49,12 @@ public class NotificationLogWrapper extends BaseModelWrapper<NotificationLog> im
         attributes.put("responseCode", getResponseCode());
         attributes.put("responseString", getResponseString());
         attributes.put("currentRetryCount", getCurrentRetryCount());
+        attributes.put("contents", getContents());
+        attributes.put("eventName", getEventName());
+        attributes.put("eventTypeIndex", getEventTypeIndex());
+        attributes.put("timeToLive", getTimeToLive());
+        attributes.put("sync", isSync());
+        attributes.put("serializedObj", getSerializedObj());
         return attributes;
     }
 
@@ -55,6 +62,11 @@ public class NotificationLogWrapper extends BaseModelWrapper<NotificationLog> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long notificationLogId = (Long) attributes.get("notificationLogId");
         if (notificationLogId != null)
         {
@@ -90,6 +102,60 @@ public class NotificationLogWrapper extends BaseModelWrapper<NotificationLog> im
         {
             setCurrentRetryCount(currentRetryCount);
         }
+        String contents = (String) attributes.get("contents");
+        if (contents != null)
+        {
+            setContents(contents);
+        }
+        String eventName = (String) attributes.get("eventName");
+        if (eventName != null)
+        {
+            setEventName(eventName);
+        }
+        Long eventTypeIndex = (Long) attributes.get("eventTypeIndex");
+        if (eventTypeIndex != null)
+        {
+            setEventTypeIndex(eventTypeIndex);
+        }
+        Long timeToLive = (Long) attributes.get("timeToLive");
+        if (timeToLive != null)
+        {
+            setTimeToLive(timeToLive);
+        }
+        Boolean sync = (Boolean) attributes.get("sync");
+        if (sync != null)
+        {
+            setSync(sync);
+        }
+        String serializedObj = (String) attributes.get("serializedObj");
+        if (serializedObj != null)
+        {
+            setSerializedObj(serializedObj);
+        }
+    }
+
+
+    /**
+     * Returns the company ID of this notification log.
+     *
+     * @return the company ID of this notification log
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
+    }
+
+
+    /**
+     * Returns the contents of this notification log.
+     *
+     * @return the contents of this notification log
+     */
+    @Override
+    public String getContents()
+    {
+        return model.getContents();
     }
 
 
@@ -114,6 +180,30 @@ public class NotificationLogWrapper extends BaseModelWrapper<NotificationLog> im
     public int getCurrentRetryCount()
     {
         return model.getCurrentRetryCount();
+    }
+
+
+    /**
+     * Returns the event name of this notification log.
+     *
+     * @return the event name of this notification log
+     */
+    @Override
+    public String getEventName()
+    {
+        return model.getEventName();
+    }
+
+
+    /**
+     * Returns the event type index of this notification log.
+     *
+     * @return the event type index of this notification log
+     */
+    @Override
+    public long getEventTypeIndex()
+    {
+        return model.getEventTypeIndex();
     }
 
 
@@ -189,10 +279,83 @@ public class NotificationLogWrapper extends BaseModelWrapper<NotificationLog> im
     }
 
 
+    /**
+     * Returns the serialized obj of this notification log.
+     *
+     * @return the serialized obj of this notification log
+     */
+    @Override
+    public String getSerializedObj()
+    {
+        return model.getSerializedObj();
+    }
+
+
+    /**
+     * Returns the sync of this notification log.
+     *
+     * @return the sync of this notification log
+     */
+    @Override
+    public boolean getSync()
+    {
+        return model.getSync();
+    }
+
+
+    /**
+     * Returns the time to live of this notification log.
+     *
+     * @return the time to live of this notification log
+     */
+    @Override
+    public long getTimeToLive()
+    {
+        return model.getTimeToLive();
+    }
+
+
+    /**
+     * Returns <code>true</code> if this notification log is sync.
+     *
+     * @return <code>true</code> if this notification log is sync; <code>false</code>
+     *         otherwise
+     */
+    @Override
+    public boolean isSync()
+    {
+        return model.isSync();
+    }
+
+
     @Override
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this notification log.
+     *
+     * @param companyId the company ID of this notification log
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
+    }
+
+
+    /**
+     * Sets the contents of this notification log.
+     *
+     * @param contents the contents of this notification log
+     */
+    @Override
+    public void setContents(String contents)
+    {
+        model.setContents(contents);
     }
 
 
@@ -217,6 +380,30 @@ public class NotificationLogWrapper extends BaseModelWrapper<NotificationLog> im
     public void setCurrentRetryCount(int currentRetryCount)
     {
         model.setCurrentRetryCount(currentRetryCount);
+    }
+
+
+    /**
+     * Sets the event name of this notification log.
+     *
+     * @param eventName the event name of this notification log
+     */
+    @Override
+    public void setEventName(String eventName)
+    {
+        model.setEventName(eventName);
+    }
+
+
+    /**
+     * Sets the event type index of this notification log.
+     *
+     * @param eventTypeIndex the event type index of this notification log
+     */
+    @Override
+    public void setEventTypeIndex(long eventTypeIndex)
+    {
+        model.setEventTypeIndex(eventTypeIndex);
     }
 
 
@@ -289,6 +476,42 @@ public class NotificationLogWrapper extends BaseModelWrapper<NotificationLog> im
     public void setResponseString(String responseString)
     {
         model.setResponseString(responseString);
+    }
+
+
+    /**
+     * Sets the serialized obj of this notification log.
+     *
+     * @param serializedObj the serialized obj of this notification log
+     */
+    @Override
+    public void setSerializedObj(String serializedObj)
+    {
+        model.setSerializedObj(serializedObj);
+    }
+
+
+    /**
+     * Sets whether this notification log is sync.
+     *
+     * @param sync the sync of this notification log
+     */
+    @Override
+    public void setSync(boolean sync)
+    {
+        model.setSync(sync);
+    }
+
+
+    /**
+     * Sets the time to live of this notification log.
+     *
+     * @param timeToLive the time to live of this notification log
+     */
+    @Override
+    public void setTimeToLive(long timeToLive)
+    {
+        model.setTimeToLive(timeToLive);
     }
 
 
