@@ -33,6 +33,30 @@ Liferay.Portlet.ready(function(_portletId, _node) {
  * page.
  */
 Liferay.on('allPortletsReady', function() {
+
+    // Show loader before AJAX request
+    $(document).ajaxStart(function() {
+        $('#ajaxLoaderBackdrop').fadeIn(200);
+    });
+
+    // Hide loader after AJAX request completes
+    $(document).ajaxStop(function() {
+        $('#ajaxLoaderBackdrop').fadeOut(200);
+    });
+
+    // Override showSuccessAlert to hide loader after showing success
+    var originalShowSuccessAlert = window.showSuccessAlert;
+    window.showSuccessAlert = function(tableId, message) {
+        $('#ajaxLoaderBackdrop').fadeOut(200); // Hide loader
+        originalShowSuccessAlert(tableId, message); // Call original function
+    };
+
+    // Override showErrorAlert to hide loader after showing error
+    var originalShowErrorAlert = window.showErrorAlert;
+    window.showErrorAlert = function(tableId, message) {
+        $('#ajaxLoaderBackdrop').fadeOut(200); // Hide loader
+        originalShowErrorAlert(tableId, message); // Call original function
+    };
 	// Search Panel fields are aligned
 	jQuery('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
 	
@@ -181,128 +205,141 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 	//Date
-	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
-	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
-	jQuery('.Date').removeClass('Date').addClass('dateTime');
-	jQuery('#toDate').addClass('dateTime toDate');
-	jQuery('#fromDate').addClass('dateTime fromDate');
-	
-	var calendarDateFormat = "dd-M-yy";
-	jQuery(".dateTime").datetimepicker({
-		showButtonPanel: true,
-		//buttonImage: "/o/alepo-theme/images/ase/calendar.png",
-		dateFormat: calendarDateFormat,
-		buttonImageOnly: false,
-		yearRange: "1900:2100",
-		onSelect: function(selectedDate) {
-			if (selectedDate != "") {
-				const currentDate = new Date();
-                const $this = jQuery(this);
-				var hour = jQuery('.ui-datepicker .dateimepicker-hour :selected').val() || currentDate.getHours();
-				var minutes = jQuery('.ui-datepicker .dateimepicker-minuts :selected').val() || currentDate.getMinutes();
-				var seconds = jQuery('.ui-datepicker .dateimepicker-second :selected').val() || currentDate.getSeconds();
+    jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
+    jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
+    jQuery('.Date').removeClass('Date').addClass('dateTime');
+    jQuery('#toDate').addClass('dateTime toDate');
+    jQuery('#fromDate').addClass('dateTime fromDate');
 
-				var clickedElement = event.target;
-				var dataHandlerValue = clickedElement.getAttribute('data-handler');
-				
-				if (dataHandlerValue && dataHandlerValue === 'today') {
-				  hour = currentDate.getHours();
-				  minutes = currentDate.getMinutes();
-				  seconds = currentDate.getSeconds();
-				}
-				
-				var hourString = hour.toString().padStart(2, '0');
-				var minString = minutes.toString().padStart(2, '0');
-				var secondString = seconds.toString().padStart(2, '0');
-				
-				jQuery('.ui-datepicker .dateimepicker-hour').val(hourString);
-				jQuery('.ui-datepicker .dateimepicker-minuts').val(minString);
-				jQuery('.ui-datepicker .dateimepicker-second').val(secondString);
-				var time = hourString + ":" + minString + ":" + secondString;
-                var fullDateTime = selectedDate + " " + time;
+    //var calendarDateFormat = "dd-M-yy";
+    jQuery(".dateTime").datepicker({
+        showButtonPanel: true,
+        //buttonImage: "/o/alepo-theme/images/ase/calendar.png",
+        dateFormat: calendarDateFormat,
+        changeMonth: true,
+        changeYear: true,
+        buttonImageOnly: false,
+        yearRange: "1900:2100",
+        closeText: "Clear", // Text for the "Close" button - we'll use it as "Clear"
+        onSelect: function(selectedDate) {
+            if (selectedDate != "") {
+                const $this = jQuery(this);
 
                 // Update input value using proper jQuery method
-                $this.val(fullDateTime);
-                $this.attr('value', fullDateTime);
+                $this.val(selectedDate);
+                $this.attr('value', selectedDate);
 
                 // Trigger change event to ensure value is registered
                 $this.trigger('change');
-			} else {
+            } else {
                 jQuery(this).val("").attr('value', '');
-			}
-			//jQuery(this).focus();
-			jQuery(".dateTime").closest(".row").click();
-			setTimeout(() => {
-				jQuery(".dateTime").closest(".row").click();
-			}, 10);
-		},
+            }
+            //jQuery(this).focus();
+            jQuery(".dateTime").closest(".row").click();
+            setTimeout(() => {
+                jQuery(".dateTime").closest(".row").click();
+            }, 10);
+        },
 
-		onClose: function(selectedDate, inst) {
-			const $this = jQuery(this);
-			const $row = $this.closest(".row");
+        onClose: function(selectedDate, inst) {
+            const $this = jQuery(this);
+            const $row = $this.closest(".row");
 
-			// Ensure datepicker closes and input loses focus
-			setTimeout(() => {
-				$this.datetimepicker('hide');  // Force close the datepicker
-				$this.blur();                  // Remove focus from input
-				$row.click();                  // Click on the row
-				jQuery('body').click();        // Click outside to ensure closure
-			}, 10);
-		}
-	});
-	//Following Is The Code For Go to Today Date
-	var old_goToToday = $.datepicker._gotoToday
-	$.datepicker._gotoToday = function(id) {
-	  old_goToToday.call(this,id)
-	  this._selectDate(id)
-	  jQuery(jQuery(".dateTime").closest(".row")).focus();
-	}
-	
-	var formid = "#" + jQuery('form').attr('id');
-	
-	jQuery.validator.addMethod("toDate", function(value, element) {
-		formid = jQuery(element).get(0).form;
-		var isSearchForm = jQuery(formid).hasClass('searchForm');
-		if (!isSearchForm) {
-			return true;
-		}
-		jQuery(".dateError").remove();
-		var fromDate = jQuery(element).parent().find(".fromDate").val();
-		if(fromDate == undefined) {
-			fromDate = jQuery(element).parent().parent().find(".fromDate").val();
-		}
-		var toDate = value;
-		var flag = true;
-		if (Date.parse(fromDate) >= Date.parse(toDate) && (fromDate != "" && toDate != "")) {
-			flag = false;
-			jQuery(element).parent().append('<b htmlfor="toDate" generated="true" class="error dateError" style="display: inline;">End Date should be after Start Date</b>');
-		} else {
-			jQuery(".dateError").remove();
-		}
-		return flag;
-	}, "");
-	
-	jQuery.validator.addMethod("fromDate", function(value, element) {
-		formid = jQuery(element).get(0).form;
-		var isSearchForm = jQuery(formid).hasClass('searchForm');
-		if (!isSearchForm) {
-			return true;
-		}
-		jQuery(".dateError").remove();
-		var fromDate = value;
-		var toDate = jQuery(element).parent().find(".toDate").val();
-		if(toDate == undefined) {
-			toDate = jQuery(element).parent().parent().find(".toDate").val();
-		}
-		var flag = true;
-		if (Date.parse(fromDate) >= Date.parse(toDate) && (fromDate != "" && toDate != "")) {
-			flag = false;
-			jQuery(element).parent().append('<b htmlfor="toDate" generated="true" class="error dateError" style="display: inline;">Start Date should be before End Date</b>');
-		} else {
-			jQuery(".dateError").remove();
-		}
-		return flag;
-	}, "");
+            // Check if "Clear" button was clicked
+            if (jQuery(this).datepicker('widget').find('.ui-datepicker-close').is(':focus')) {
+                $this.val(''); // Clear the input field
+                $this.attr('value', '');
+                $this.trigger('change'); // Trigger change event
+            }
+
+            // Ensure datepicker closes and input loses focus
+            setTimeout(() => {
+                $this.datepicker('hide');    // Force close the datepicker
+                $this.blur();                // Remove focus from input
+                $row.click();                // Click on the row
+                jQuery('body').click();      // Click outside to ensure closure
+            }, 10);
+        },
+
+        // Enable "Today" button functionality
+        beforeShow: function(input, inst) {
+            // Add custom class to today button for styling if needed
+            setTimeout(function() {
+                jQuery('.ui-datepicker-current').addClass('ui-priority-secondary');
+
+                // Style the Clear button
+                jQuery('.ui-datepicker-close')
+                    .text('Clear')
+                    .addClass('ui-priority-secondary')
+                    .css('float', 'right');
+            }, 1);
+        }
+    });
+    //Following Is The Code For Go to Today Date
+    $.datepicker._gotoToday = function(id) {
+        var target = $(id);
+        var inst = this._getInst(target[0]);
+        if (this._get(inst, 'gotoCurrent') && inst.currentDay) {
+            inst.selectedDay = inst.currentDay;
+            inst.drawMonth = inst.selectedMonth = inst.currentMonth;
+            inst.drawYear = inst.selectedYear = inst.currentYear;
+        } else {
+            var date = new Date();
+            inst.selectedDay = date.getDate();
+            inst.drawMonth = inst.selectedMonth = date.getMonth();
+            inst.drawYear = inst.selectedYear = date.getFullYear();
+            this._setDateDatepicker(target, date);
+            this._selectDate(id, this._getDateDatepicker(target));
+        }
+        this._notifyChange(inst);
+        this._adjustDate(target);
+    };
+
+    var formid = "#" + jQuery('form').attr('id');
+
+    jQuery.validator.addMethod("toDate", function(value, element) {
+        formid = jQuery(element).get(0).form;
+        var isSearchForm = jQuery(formid).hasClass('searchForm');
+        if (!isSearchForm) {
+            return true;
+        }
+        jQuery(".dateError").remove();
+        var fromDate = jQuery(element).parent().find(".fromDate").val();
+        if(fromDate == undefined) {
+            fromDate = jQuery(element).parent().parent().find(".fromDate").val();
+        }
+        var toDate = value;
+        var flag = true;
+        if (Date.parse(fromDate) >= Date.parse(toDate) && (fromDate != "" && toDate != "")) {
+            flag = false;
+            jQuery(element).parent().append('<b htmlfor="toDate" generated="true" class="error dateError" style="display: inline;">End Date should be after Start Date</b>');
+        } else {
+            jQuery(".dateError").remove();
+        }
+        return flag;
+    }, "");
+
+    jQuery.validator.addMethod("fromDate", function(value, element) {
+        formid = jQuery(element).get(0).form;
+        var isSearchForm = jQuery(formid).hasClass('searchForm');
+        if (!isSearchForm) {
+            return true;
+        }
+        jQuery(".dateError").remove();
+        var fromDate = value;
+        var toDate = jQuery(element).parent().find(".toDate").val();
+        if(toDate == undefined) {
+            toDate = jQuery(element).parent().parent().find(".toDate").val();
+        }
+        var flag = true;
+        if (Date.parse(fromDate) >= Date.parse(toDate) && (fromDate != "" && toDate != "")) {
+            flag = false;
+            jQuery(element).parent().append('<b htmlfor="toDate" generated="true" class="error dateError" style="display: inline;">Start Date should be before End Date</b>');
+        } else {
+            jQuery(".dateError").remove();
+        }
+        return flag;
+    }, "");
 	
 	jQuery(formid).validate();
 	jQuery("#fm").validate();

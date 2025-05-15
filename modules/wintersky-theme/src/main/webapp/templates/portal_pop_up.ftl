@@ -11,6 +11,10 @@
 </head>
 
 <script type="text/javascript">
+    globalDateFormat = "dd-MMM-yyyy";
+    globalTimeFormat = "HH:mm:ss";
+    globalServerDateTime = null;
+    calendarDateFormat = "dd-M-yy";
 	alepoColor50 = '${alepoColor50}';
 	alepoColor100 = '${alepoColor100}';
 	alepoColor200 = '${alepoColor200}';
@@ -24,6 +28,12 @@
 	alepoColor950 = '${alepoColor950}';
 	alepoColorWhite='#ffffff';
 	alepoColorBlack='#1b1e21';
+	<#if globalDateFormat??>
+        globalDateFormat = '${globalDateFormat!"dd-MMM-yyyy"}';
+        globalTimeFormat = '${globalTimeFormat!"HH:mm:ss"}';
+        globalServerDateTime = '${globalServerDateTime!""}';
+        calendarDateFormat = '${calendarDateFormat!"dd-M-yy"}';
+    </#if>
 	$(document).ready(function(){
 		var isDarkTheme = localStorage.getItem('darkTheme');
 		if (isDarkTheme === 'true') {
@@ -35,7 +45,9 @@
 </script>
 
 <body class="portal-popup ${css_class}">
-
+<div id="ajaxLoaderBackdrop" style="display: none;">
+    <div class="loader"></div>
+</div>
 <@liferay_util["include"] page=content_include />
 
 <@liferay_util["include"] page=bottom_ext_include />
