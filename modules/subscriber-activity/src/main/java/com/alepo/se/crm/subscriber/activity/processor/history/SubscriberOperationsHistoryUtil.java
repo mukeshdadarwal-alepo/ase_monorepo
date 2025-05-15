@@ -32,6 +32,7 @@ import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
@@ -50,7 +51,6 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 
 
 /**
@@ -78,6 +78,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     private String subscriberIndex;
     private String subscriberId;
     private String requestId;
+    private long companyId;
     private static final String defaultIp = "0.0.0.0";
     private static final String localIP = "127.0.0.1";
 
@@ -109,13 +110,14 @@ public class SubscriberOperationsHistoryUtil implements Runnable
      * @AIGeneratedComment.
      */
     public SubscriberOperationsHistoryUtil(DelegateContext context, DelegateResponse delegateResponse, String requestId,
-            UserThreadObject userThreadObject)
+            UserThreadObject userThreadObject, long companyId)
     {
         this.ctx = context;
         this.userThreadObject = userThreadObject;
         this.subscriberIndex = context.getStringValue("subscriberIndex");
         this.subscriberId = context.getStringValue("subscriberId");
         this.requestId = requestId;
+        this.companyId = companyId;
     }
 
 
@@ -133,10 +135,13 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         {
             if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
             {
-                MDC.put("subscriberIndex", subscriberIndex);
-                MDC.put("subscriberId", subscriberId);
-                MDC.put("RequestId", requestId);
-                MDC.put("instanceId", Subsystem.INSTANCE_ID);
+                MDCHelper.put("subscriberIndex", subscriberIndex);
+                MDCHelper.put("subscriberId", subscriberId);
+                MDCHelper.put("RequestId", requestId);
+                MDCHelper.put("companyId", Long.toString(companyId));
+                MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
+                logger_.debug("Setting the companyId : " + companyId + " to log the Operation History");
+                CompanyThreadLocal.setCompanyId(companyId);
                 validateIpAddress();
                 UserObjectThreadLocal.setObject(this.userThreadObject);
                 SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
@@ -149,8 +154,10 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             this.userThreadObject = null;
             this.subscriberIndex = null;
             this.subscriberId = null;
+            this.companyId = 0;
             this.requestId = null;
             AuditTrailThreadLocal.getThreadObect().clearList();
+            CompanyThreadLocal.setCompanyId(0l);
         }
     }
 
@@ -521,7 +528,9 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 try
                 {
                     operationsHistory.setTransactionID(transactionID);
-                    operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
+                    operationsHistory.setCompanyId(
+                            GetterUtil.getLong(UIHelper.getNonNullStringValue(MDCHelper.get("companyId")), CompanyThreadLocal.getCompanyId()));
+                    operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDCHelper.get("instanceId")));
                     OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
                 }
                 finally
@@ -675,14 +684,15 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         else if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
         {
             operationsHistory.setSource(StringPoolExt.SOURCE_WSRC);
-            if (StringUtils.isNotBlank(ctx.getStringValue("userId"))){
+            if (StringUtils.isNotBlank(ctx.getStringValue("userId")))
+            {
                 operationsHistory.setOperatorID(ctx.getStringValue("userId"));
             }
             else if (StringUtils.isNotBlank(ctx.getStringValue("subscriberId")))
             {
                 operationsHistory.setOperatorID(ctx.getStringValue("subscriberId"));
             }
-            else if(subscriber != null)
+            else if (subscriber != null)
             {
                 operationsHistory.setOperatorID(subscriber.getSubscriberId());
             }
@@ -691,7 +701,6 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         {
             operationsHistory.setOperatorID(ctx.getUser().getScreenName());
         }
-
         if (subscriber != null && !subscriber.fetchWalletBanks().isEmpty())
         {
             ctx.setValue("MAINWALLETBALANCE", String.valueOf(subscriber.fetchWalletBalance()));
@@ -765,13 +774,15 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             }
             else
             {
-                transactionID = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+                transactionID = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
                 logger_.info("transactionID .....................:" + transactionID);
                 ctx.setValue("transactionId", transactionID);
             }
             operationsHistory.setTransactionID(transactionID);
+            operationsHistory
+                    .setCompanyId(GetterUtil.getLong(UIHelper.getNonNullStringValue(MDCHelper.get("companyId")), CompanyThreadLocal.getCompanyId()));
             operationsHistory.setChannelId(ctx.getUser().getScreenName());
-            operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
+            operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDCHelper.get("instanceId")));
             OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
         }
         finally

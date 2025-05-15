@@ -11,6 +11,7 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Date;
 import java.util.UUID;
@@ -36,6 +37,7 @@ public class ChatbotLogProcessor implements Runnable
     private final static Log logger = LogFactoryUtil.getLog(ChatbotLogProcessor.class);
     private DelegateContext context;
     private DelegateResponse response;
+    private long companyId;
 
 
     /**
@@ -50,10 +52,11 @@ public class ChatbotLogProcessor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public ChatbotLogProcessor(DelegateContext context, DelegateResponse response)
+    public ChatbotLogProcessor(DelegateContext context, DelegateResponse response, long companyId)
     {
         this.context = context;
         this.response = response;
+        this.companyId = companyId;
     }
 
 
@@ -70,6 +73,7 @@ public class ChatbotLogProcessor implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(companyId);
             logger.info("Invoked ChatbotLogProcessor");
             createAndSaveChatbotLogs(context);
             logger.info("Done ChatbotLog Processing");
@@ -77,6 +81,12 @@ public class ChatbotLogProcessor implements Runnable
         catch (SystemException | NoSuchSubscriberException e)
         {
             logger.error("Error while saving chatbot logs into database", e);
+        }
+        finally
+        {
+            this.companyId = 0;
+            this.context = null;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 

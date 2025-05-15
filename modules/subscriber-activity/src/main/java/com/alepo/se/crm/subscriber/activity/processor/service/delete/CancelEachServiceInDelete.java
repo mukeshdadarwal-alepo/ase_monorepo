@@ -86,7 +86,7 @@ public class CancelEachServiceInDelete extends RequestProcessorAbstract
             {
                 service.validateEsimServiceCancellation(ctx, servicesTransaction);
             }
-            //Cancel Service
+            // Cancel Service
             ServicesTransactionsLocalServiceUtil.cancelServiceTransaction(servicesTransaction, (Subscriber) ctx.getValue(Subscriber.class.getName()),
                     serviceOptions, ctx.getDateStamp());
             //

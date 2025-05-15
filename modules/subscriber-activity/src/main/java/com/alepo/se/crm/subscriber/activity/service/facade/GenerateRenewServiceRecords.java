@@ -8,13 +8,14 @@ import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.utils.billing.BillingHelper;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.net.InetAddress;
 import java.text.DateFormat;
@@ -26,7 +27,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
-import org.apache.log4j.MDC;
 import org.springframework.util.CollectionUtils;
 
 
@@ -72,10 +72,10 @@ public final class GenerateRenewServiceRecords
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(externalSystem);
             alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
             executor = Executors.newFixedThreadPool(numberOfThrads);
-            channelId = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId()).getScreenName();
+            channelId = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId()).getScreenName();
             renewBanksOperationsEventIndex = OperationsEventLocalServiceUtil.getOperationsEvent("RenewServiceBank").getOperationsEventIndex();
-            MDC.put("RequestId", UUID.randomUUID().toString());
-            MDC.put("subscriberId", SchedulerName);
+            MDCHelper.put("RequestId", UUID.randomUUID().toString());
+            MDCHelper.put("subscriberId", SchedulerName);
         }
         catch (Exception e)
         {
@@ -173,6 +173,7 @@ public final class GenerateRenewServiceRecords
             else
             {
                 Long sourceIP = CommonUtils.getInstance().convertStringIntoInt(InetAddress.getLocalHost().getHostAddress());
+                Long companyId = CompanyThreadLocal.getCompanyId();
                 String billigEndDate = getBillingDate(numberOFDayInAdvance);
                 List<Object[]> extractedList = getData(queryId, ffmJobDefiniation, limit, billigEndDate);
                 logger.debug("Total records " + extractedList.size());
@@ -186,16 +187,17 @@ public final class GenerateRenewServiceRecords
                                     Long.parseLong(String.valueOf(objArray[0])), Long.parseLong(String.valueOf(objArray[1])),
                                     Boolean.parseBoolean(String.valueOf(objArray[4])), Integer.parseInt(String.valueOf(objArray[5])),
                                     Integer.parseInt(String.valueOf(objArray[6])), Boolean.parseBoolean(String.valueOf(objArray[7])),
-                                    Integer.parseInt(String.valueOf(objArray[8])), billigEndDate);
+                                    Integer.parseInt(String.valueOf(objArray[8])), billigEndDate, companyId);
                             Future<List<String>> bankQuerys = executor.submit(bankRenewalExcuteor);
                             for (String query : bankQuerys.get())
                             {
                                 CustomQueryLocalServiceUtil.queryExecute(query, null);
                             }
-                            String operationHistoryInsert = "INSERT INTO OPERATIONSHISTORY (USERINDEX, OPERATIONSEVENTINDEX, EVENTDATE, COMMENTS, SOURCE, OPERATORID, SOURCEIP,CHANNELID) VALUES ('"
+                            String operationHistoryInsert = "INSERT INTO OPERATIONSHISTORY (USERINDEX, OPERATIONSEVENTINDEX, EVENTDATE, COMMENTS, SOURCE, OPERATORID, SOURCEIP,CHANNELID,companyId) VALUES ('"
                                     + String.valueOf(objArray[0]) + "', '" + renewBanksOperationsEventIndex + "', '"
                                     + (new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")).format(new Date())
-                                    + "', 'Renew Subscriber Banks', 'Bulk update', 'System', '" + sourceIP + "','" + channelId + "')";
+                                    + "', 'Renew Subscriber Banks', 'Bulk update', 'System', '" + sourceIP + "','" + channelId + "', '" + companyId
+                                    + "')";
                             CustomQueryLocalServiceUtil.queryExecute(operationHistoryInsert, null);
                         }
                         catch (Exception e)
@@ -209,21 +211,19 @@ public final class GenerateRenewServiceRecords
                     String expreQueryPerUser = SqlQueriesUtil.getInstance().getQuery("SERVICESEXPIRE_LIST");
                     extractedList.parallelStream().forEach(objArray -> {
                         executor.execute(new ExpireServiceExecutor(objArray[0], objArray[1], alepoRest, provisioningTarget, ffmJobDefiniation,
-                                billigEndDate, expreQueryPerUser));
+                                billigEndDate, expreQueryPerUser, companyId));
                     });
                 }
             }
         }
         catch (Exception e1)
         {
-            e1.printStackTrace();
             logger.error(e1);
         }
         finally
         {
             executor.shutdown();
-            MDC.remove("RequestId");
-            MDC.remove("subscriberId");
+            MDCHelper.removeMDCValuesFromContext();
         }
     }
 
@@ -270,8 +270,8 @@ public final class GenerateRenewServiceRecords
                      *
                      * @AIGeneratedComment.
                      */
-                    final Integer offset = new Integer(i);
-                    final Integer maxResults = new Integer(limit);
+                    final Integer offset = Integer.valueOf(i);
+                    final Integer maxResults = Integer.valueOf(limit);
                     processOperation(queryId, offset, maxResults, ffmJobDefiniation);
                 }
             }
@@ -301,6 +301,7 @@ public final class GenerateRenewServiceRecords
     {
         try
         {
+            Long companyId = CompanyThreadLocal.getCompanyId();
             String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId);
             logger.debug("query to excecute " + queryStr + " offset = " + offset + " limit = " + maxResults);
             long tStart = System.currentTimeMillis();
@@ -316,7 +317,7 @@ public final class GenerateRenewServiceRecords
             }
             logger.debug("Total records fetched " + extractedList.size() + " fetching time is " + elapsedSeconds + " seconds.");
             extractedList.parallelStream().forEach(objArray -> {
-                executor.execute(new FinalizedSubscriberEOPExecutor(objArray, alepoRest, provisioningTarget, ffmJobDefiniation));
+                executor.execute(new FinalizedSubscriberEOPExecutor(objArray, alepoRest, provisioningTarget, ffmJobDefiniation, companyId));
             });
         }
         catch (SystemException exception)

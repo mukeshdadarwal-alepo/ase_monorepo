@@ -1,6 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
-
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
@@ -16,6 +15,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 
 public final class PostSwitchPlanConfigEOPRequests
@@ -26,6 +26,7 @@ public final class PostSwitchPlanConfigEOPRequests
     private static final int THREAD_POOL_SIZE = Runtime.getRuntime().availableProcessors();
     private final ExecutorService executorService;
     boolean isServiceRequestedForCancelation;
+
 
     private PostSwitchPlanConfigEOPRequests(boolean isRequestForCancelation)
     {
@@ -83,14 +84,16 @@ public final class PostSwitchPlanConfigEOPRequests
         for (int offset = 0; offset < totalEligibleSubscribers; offset += batchSize)
         {
             final int currentOffset = offset;
-            executorService.submit(() -> fetchAndProcessEligibleSubscribers(queryId, currentOffset, batchSize));
+            long companyId = CompanyThreadLocal.getCompanyId();
+            executorService.submit(() -> fetchAndProcessEligibleSubscribers(queryId, currentOffset, batchSize, companyId));
         }
     }
 
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private void fetchAndProcessEligibleSubscribers(String queryId, int offset, int limit)
+    private void fetchAndProcessEligibleSubscribers(String queryId, int offset, int limit, long companyId)
     {
+        CompanyThreadLocal.setCompanyId(companyId);
         String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId);
         try
         {

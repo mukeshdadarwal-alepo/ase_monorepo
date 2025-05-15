@@ -125,7 +125,7 @@ public class CheckAndValidateValuesProcessor extends RequestProcessorAbstract
                 }
             }
         }
-        if(!StringUtils.isEmpty(ctx.getStringValue("ConfirmPassword")))
+        if (!StringUtils.isEmpty(ctx.getStringValue("ConfirmPassword")))
         {
             if (!ctx.getStringValue("Password").equals(ctx.getStringValue("ConfirmPassword")))
             {

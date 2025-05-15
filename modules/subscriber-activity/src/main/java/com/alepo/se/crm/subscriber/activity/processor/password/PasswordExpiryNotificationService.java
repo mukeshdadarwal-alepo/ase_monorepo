@@ -7,6 +7,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -128,7 +129,8 @@ public class PasswordExpiryNotificationService
                     LOGGER.debug("Count : " + subscriberPasswordExpiry.size() + " Offset:Limit : " + page + ":" + threadCount);
                     if (!CollectionUtils.isEmpty(subscriberPasswordExpiry))
                     {
-                        executor.execute(new PasswordExpiryNotificationExecutor(subscriberPasswordExpiry, validity));
+                        executor.execute(
+                                new PasswordExpiryNotificationExecutor(subscriberPasswordExpiry, validity, CompanyThreadLocal.getCompanyId()));
                         page = page + threadCount + 1;
                     }
                     else

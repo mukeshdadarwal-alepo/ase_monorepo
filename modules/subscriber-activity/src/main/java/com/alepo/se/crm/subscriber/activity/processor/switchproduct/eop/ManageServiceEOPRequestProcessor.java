@@ -30,19 +30,25 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class ManageServiceEOPRequestProcessor extends RequestProcessor
 {
+
     private static final Log LOGGER = LogFactoryUtil.getLog(ManageServiceEOPRequestProcessor.class);
     private static final String COMMAND_CANCEL = "cancel";
     private static final String COMMAND_REVOKE = "revoke";
     private static final String PARAM_SUBSCRIBER_INDEX = "subscriberIndex";
     private static final String PARAM_SERVICE_TRANSACTION_INDEX = "serviceTransactionIndex";
     private String operationCode = "";
+
+
     public ManageServiceEOPRequestProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
     }
+
+
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -60,6 +66,8 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
                 return createErrorResponse(ctx, "Error processing [cancel/revoke] request: ", "Invalid command: " + command);
         }
     }
+
+
     private DelegateResponse processCancelServiceEopRequest(DelegateContext ctx)
     {
         try
@@ -111,6 +119,8 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
             return createErrorResponse(ctx, SubscriberActivityErrorKeys.KEY_FAILED_SCHEDULE_CANCEL_SERVICE_EOP, e.getMessage());
         }
     }
+
+
     private boolean isServiceTransactionAlreadyScheduled(long subscriberIndex, long serviceTransactionIndex)
     {
         try
@@ -126,6 +136,8 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
             return false; // Assume not scheduled in case of error
         }
     }
+
+
     private DelegateResponse processRevokeServiceEopRequest(DelegateContext ctx)
     {
         try
@@ -155,15 +167,21 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
             return createErrorResponse(ctx, SubscriberActivityErrorKeys.KEY_FAILED_REVOKE_CANCEL_SERVICE_EOP, e.getMessage());
         }
     }
+
+
     private long getRequiredLongParameter(DelegateContext ctx, String paramName)
     {
         return Optional.ofNullable(ctx.getStringValue(paramName)).filter(StringUtils::isNotEmpty).map(Long::parseLong)
                 .orElseThrow(() -> new IllegalArgumentException("Missing required parameter: " + paramName));
     }
+
+
     private Optional<Long> getOptionalLongParameter(DelegateContext ctx, String paramName)
     {
         return Optional.ofNullable(ctx.getStringValue(paramName)).filter(StringUtils::isNotEmpty).map(Long::parseLong);
     }
+
+
     private Subscriber validateSubscriber(long subscriberIndex)
     {
         try
@@ -178,6 +196,8 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
             return null;
         }
     }
+
+
     private ServicesTransactions validateServiceTransaction(long serviceTransactionIndex)
     {
         try
@@ -192,6 +212,8 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
             return null;
         }
     }
+
+
     private SwitchProductConfigEOP createAndValidateSwitchProductConfigEOP(long subscriberIndex, ServicesTransactions serviceTransaction)
             throws SystemException
     {
@@ -209,6 +231,8 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
         LOGGER.debug("Created SwitchProductConfigEOP with index: " + savedConfigEOP.getPlanChangeRequestIndex());
         return savedConfigEOP;
     }
+
+
     private void updateContext(DelegateContext ctx, SwitchProductConfigEOP configEOP, boolean isNew)
     {
         ctx.setValue("planChangeRequestIndex", configEOP.getPlanChangeRequestIndex());
@@ -217,6 +241,7 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
         ctx.overRideOldObjectValue("newObject", isNew ? configEOP : StringPool.BLANK);
         LOGGER.debug("Updated context with the SwitchProductConfigEOP Information");
     }
+
 
     private SwitchProductConfigEOPDetails createSwitchProductConfigEOPDetails(DelegateContext context, ServicesTransactions serviceTransaction,
             long planChangeRequestIndex) throws SystemException, AlepoCustomException
@@ -228,6 +253,8 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
         LOGGER.debug("Created SwitchProductConfigEOPDetails with index: " + savedDetails.getPlanChangeDetailsIndex());
         return savedDetails;
     }
+
+
     private void revokeSpecificServiceEop(DelegateContext ctx, long subscriberIndex, long serviceTransactionIndex)
     {
         try
@@ -239,7 +266,7 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
             {
                 long planChangeRequestIndex = detailsList.get(0).getPlanChangeRequestIndex();
                 SwitchProductConfigEOP configEOP = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOP(planChangeRequestIndex);
-                ctx.setValue("oldObject",configEOP);
+                ctx.setValue("oldObject", configEOP);
                 // Delete the details and associated config
                 deleteDetailsAndConfig(detailsList, planChangeRequestIndex);
                 LOGGER.info("Revoked specific service EOP for subscriberIndex: " + subscriberIndex + ", serviceTransactionIndex: "
@@ -252,6 +279,8 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
             LOGGER.error("Error revoking specific service EOP", e);
         }
     }
+
+
     private void revokeAllServiceEopsForSubscriber(long subscriberIndex)
     {
         try
@@ -279,6 +308,8 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
             LOGGER.error("Error fetching SwitchProductConfigEOPs for subscriber", e);
         }
     }
+
+
     private void deleteDetailsAndConfig(List<SwitchProductConfigEOPDetails> detailsList, long planChangeRequestIndex)
             throws SystemException, PortalException
     {
@@ -295,17 +326,23 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
         deleteSwitchProductConfigEOP(planChangeRequestIndex);
         LOGGER.debug("Deleted details and config for planChangeRequestIndex: " + planChangeRequestIndex);
     }
+
+
     private void deleteSwitchProductConfigEOP(long planChangeRequestIndex) throws SystemException, PortalException
     {
         SwitchProductConfigEOPLocalServiceUtil.deleteSwitchProductConfigEOP(planChangeRequestIndex);
         LOGGER.debug("Deleted SwitchProductConfigEOP with index: " + planChangeRequestIndex);
     }
+
+
     private DelegateResponse createErrorResponse(DelegateContext context, String errorKey, String errorMessage)
     {
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(operationCode, errorKey, errorMessage);
         return response;
     }
+
+
     private DelegateResponse createSuccessResponse(DelegateContext context)
     {
         DelegateResponse response = getNewResponseObject();

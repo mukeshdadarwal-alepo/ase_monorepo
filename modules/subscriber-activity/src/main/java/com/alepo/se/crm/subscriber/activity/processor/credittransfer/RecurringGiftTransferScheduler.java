@@ -7,6 +7,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -123,7 +124,7 @@ public class RecurringGiftTransferScheduler
             {
                 for (int i = 0; i < maxCount; i += threadCount)
                 {
-                    executor.execute(new RecurringGiftTransferExecutor(i, threadCount, expiryDate));
+                    executor.execute(new RecurringGiftTransferExecutor(i, threadCount, expiryDate, CompanyThreadLocal.getCompanyId()));
                 }
             }
             executor.shutdown();

@@ -128,7 +128,8 @@ public class RequiredParameterForEmailInvoiceProcessor extends RequestProcessorA
         String designFile = "invoice.rptdesign";
         try
         {
-            InvoiceTemplateInf invoiceTemplateObj = (InvoiceTemplateInf) Class.forName("com.alepo.se.crm.subscriber.invoice.InvoiceTemplate").newInstance();
+            InvoiceTemplateInf invoiceTemplateObj = (InvoiceTemplateInf) Class.forName("com.alepo.se.crm.subscriber.invoice.InvoiceTemplate")
+                    .newInstance();
             designFile = invoiceTemplateObj.getDesignFile(bills);
         }
         catch (InstantiationException e)

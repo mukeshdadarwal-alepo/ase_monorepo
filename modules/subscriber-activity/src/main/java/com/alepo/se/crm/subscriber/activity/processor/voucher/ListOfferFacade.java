@@ -16,9 +16,13 @@ import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -34,10 +38,6 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
-import com.liferay.portal.kernel.json.JSONArray;
-import com.liferay.portal.kernel.json.JSONException;
-import com.liferay.portal.kernel.json.JSONObject;
 
 
 /**
@@ -165,7 +165,7 @@ public class ListOfferFacade
         String offerId = offerIdStrings.replace(" ", "%20");
         String getOfferURL = StringPool.BLANK;
         getOfferURL = provisioningTargets.getWebServiceEndPoint() + "/offer/id/" + offerId + StringPool.QUESTION + "childOffer" + StringPool.EQUAL
-                + "active" + StringPool.AMPERSAND + "transactionId" + StringPool.EQUAL + UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+                + "active" + StringPool.AMPERSAND + "transactionId" + StringPool.EQUAL + UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
         logger_.debug("Rest URL for call :" + getOfferURL);
         RestResponse restResponse = restClient.get(getOfferURL);
         com.liferay.portal.kernel.json.JSONObject responseObject = restResponse.getResponseObject();

@@ -5,6 +5,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -79,6 +80,7 @@ public class ReferralNotificationService
         {
             // Get count of all users who have referred at least one subscriber.
             String query = SqlQueriesUtil.getInstance().getQuery(REFEREAL_USERS_COUNT_QUERY_ID);
+            long companyId = CompanyThreadLocal.getCompanyId();
             List<Object> subscriberCount = (List<Object>) CustomQueryLocalServiceUtil.queryResultSet(query, 0, 10);
             String countString = String.valueOf(subscriberCount.get(0));
             LOGGER.debug("Count :" + countString);
@@ -90,7 +92,7 @@ public class ReferralNotificationService
                 {
                     // for every threadcount number of subscribers, spawn a new thread for
                     // processing in parallel.
-                    executor.execute(new ReferralNotificationExecutor(i, threadCount));
+                    executor.execute(new ReferralNotificationExecutor(i, threadCount, companyId));
                 }
             }
             executor.shutdown();

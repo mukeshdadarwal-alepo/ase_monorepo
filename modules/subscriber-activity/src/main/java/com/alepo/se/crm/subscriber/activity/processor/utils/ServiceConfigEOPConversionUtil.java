@@ -32,6 +32,7 @@ public final class ServiceConfigEOPConversionUtil
     private static final Map<String, ServiceConfigEOPConversionUtil> INSTANCES = new ConcurrentHashMap<>();
     private final String operationCode;
 
+
     private ServiceConfigEOPConversionUtil(String operationCode)
     {
         this.operationCode = operationCode;

@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
@@ -54,6 +55,7 @@ public class PasswordExpiryNotificationExecutor implements Runnable
      */
     private SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
     private long validity = 0;
+    private long companyId;
 
 
     /**
@@ -67,11 +69,12 @@ public class PasswordExpiryNotificationExecutor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public PasswordExpiryNotificationExecutor(List<Object[]> subscriberPasswordExpiry, long validity)
+    public PasswordExpiryNotificationExecutor(List<Object[]> subscriberPasswordExpiry, long validity, long companyId)
     {
         super();
         this.subscriberPasswordExpiry = subscriberPasswordExpiry;
         this.validity = validity;
+        this.companyId = companyId;
     }
 
 
@@ -86,7 +89,16 @@ public class PasswordExpiryNotificationExecutor implements Runnable
     @Override
     public void run()
     {
-        fetchSubscriberAndSendNotification();
+        try
+        {
+            CompanyThreadLocal.setCompanyId(companyId);
+            fetchSubscriberAndSendNotification();
+        }
+        finally
+        {
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
+        }
     }
 
 

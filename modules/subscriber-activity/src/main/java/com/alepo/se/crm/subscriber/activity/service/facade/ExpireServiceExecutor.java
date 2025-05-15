@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Collections;
 import java.util.List;
@@ -31,13 +32,14 @@ import org.json.JSONException;
 public class ExpireServiceExecutor implements Runnable
 {
 
-    AlepoRESTClient alepoRest;
-    ProvisioningTargets provisioningTarget;
-    String ffmJobDefiniation;
-    String billingDate;
-    String query;
-    Long userIndex;
-    Long billingIndex;
+    private AlepoRESTClient alepoRest;
+    private ProvisioningTargets provisioningTarget;
+    private String ffmJobDefiniation;
+    private String billingDate;
+    private String query;
+    private Long userIndex;
+    private Long billingIndex;
+    private long companyId;
     private Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
@@ -57,7 +59,7 @@ public class ExpireServiceExecutor implements Runnable
      * @AIGeneratedComment.
      */
     public ExpireServiceExecutor(Object userIndex, Object billingIndex, AlepoRESTClient alepoRest, ProvisioningTargets provisioningTarget,
-            String ffmJobDefiniation, String billingDate, String query)
+            String ffmJobDefiniation, String billingDate, String query, long companyId)
     {
         String stringToConvert = String.valueOf(userIndex);
         this.userIndex = Long.parseLong(stringToConvert);
@@ -67,6 +69,7 @@ public class ExpireServiceExecutor implements Runnable
         this.billingDate = billingDate;
         this.query = query;
         this.billingIndex = Long.parseLong(String.valueOf(billingIndex));
+        this.companyId = companyId;
     }
 
 
@@ -80,19 +83,35 @@ public class ExpireServiceExecutor implements Runnable
     @Override
     public void run()
     {
-        List<Object[]> transactionList = getTransactions();
-        logger.info("Fetch transaction " + transactionList.size() + " UserIndex " + userIndex);
-        long count = 0;
-        for (Object[] stringArray : transactionList)
+        try
         {
-            Integer expiresAfterCycles = Integer.parseInt(stringArray[5].toString());
-            Integer serviceCycleCount = Integer.parseInt(stringArray[4].toString());
-            boolean invokeAPI = isExpireSubscriberService(expiresAfterCycles, serviceCycleCount, String.valueOf(stringArray[0]));
-            if (invokeAPI)
+            CompanyThreadLocal.setCompanyId(this.companyId);
+            List<Object[]> transactionList = getTransactions();
+            logger.info("Fetch transaction " + transactionList.size() + " UserIndex " + userIndex);
+            long count = 0;
+            for (Object[] stringArray : transactionList)
             {
-                invokeAPI(stringArray);
-                count++;
+                Integer expiresAfterCycles = Integer.parseInt(stringArray[5].toString());
+                Integer serviceCycleCount = Integer.parseInt(stringArray[4].toString());
+                boolean invokeAPI = isExpireSubscriberService(expiresAfterCycles, serviceCycleCount, String.valueOf(stringArray[0]));
+                if (invokeAPI)
+                {
+                    invokeAPI(stringArray);
+                    count++;
+                }
             }
+        }
+        finally
+        {
+            this.userIndex = null;
+            this.alepoRest = null;
+            this.provisioningTarget = null;
+            this.ffmJobDefiniation = null;
+            this.billingDate = null;
+            this.query = null;
+            this.billingIndex = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 

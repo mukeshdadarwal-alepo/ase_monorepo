@@ -7,6 +7,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -29,6 +30,7 @@ public class ChatbotLogPurgeExecutor implements Runnable
     private int offset;
     private int limit;
     private String purgeDays;
+    private long companyId;
 
 
     /**
@@ -42,11 +44,12 @@ public class ChatbotLogPurgeExecutor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public ChatbotLogPurgeExecutor(int offset, int limit, String purgeDays)
+    public ChatbotLogPurgeExecutor(int offset, int limit, String purgeDays, long companyId)
     {
         this.offset = offset;
         this.limit = limit;
         this.purgeDays = purgeDays;
+        this.companyId = companyId;
     }
 
 
@@ -58,6 +61,7 @@ public class ChatbotLogPurgeExecutor implements Runnable
     @Override
     public void run()
     {
+        CompanyThreadLocal.setCompanyId(companyId);
         purgeChatbotLogs();
     }
 

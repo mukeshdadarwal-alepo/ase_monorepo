@@ -193,11 +193,14 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
             logger_.debug("newBankInstances after restoring balance from old service -- " + newBankInstances);
             // setting the bank instance index to reset balance to 0 after billing
             ctx.setValue("resetBankInstanceBalance", newBankInstances.getBankInstanceIndex());
-            try {
-                if (newBankInstances.isMainWallet()) {
+            try
+            {
+                if (newBankInstances.isMainWallet())
+                {
                     BankInstancesLocalServiceUtil.updateBankInstances(newBankInstances);
                 }
-            }catch(PortalException e)
+            }
+            catch (PortalException e)
             {
                 logger_.error("Unable to update the bank instance. Error: " + e.getMessage());
             }

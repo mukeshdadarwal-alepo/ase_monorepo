@@ -34,6 +34,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriberEOPRequestDetailsProcessor extends RequestProcessor
 {
@@ -41,6 +42,7 @@ public class SubscriberEOPRequestDetailsProcessor extends RequestProcessor
     private static final Log LOGGER = LogFactoryUtil.getLog(SubscriberEOPRequestDetailsProcessor.class);
     private static final Set<String> MAIN_KEYS = new HashSet<>(
             Arrays.asList("userIndex", "planChangeRequestIndex", "planIndex", "createDate", "effectiveDate", "operationType"));
+
 
     public SubscriberEOPRequestDetailsProcessor() throws Exception
     {

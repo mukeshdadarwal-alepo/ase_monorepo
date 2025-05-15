@@ -5,6 +5,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.DateFormat;
@@ -148,7 +149,7 @@ public class PrepaidSubscriberFullSuspensionService
             for (int i = 0; i < maxCount; i += perThreadRecords)
             {
                 executor.execute(new SuspendPrepaidSubscriberServiceExecuter(i, perThreadRecords, schedulerRunOn, queryId,
-                        prepaidAccountFullSuspensionAfterDays));
+                        prepaidAccountFullSuspensionAfterDays, CompanyThreadLocal.getCompanyId()));
             }
         }
         executor.shutdown();
