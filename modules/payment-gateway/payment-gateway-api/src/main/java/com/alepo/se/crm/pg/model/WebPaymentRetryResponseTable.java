@@ -30,6 +30,7 @@ public class WebPaymentRetryResponseTable extends BaseTable<WebPaymentRetryRespo
 {
 
     public static final WebPaymentRetryResponseTable INSTANCE = new WebPaymentRetryResponseTable();
+    public final Column<WebPaymentRetryResponseTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<WebPaymentRetryResponseTable, Long> responseLogIndex = createColumn("responseLogIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<WebPaymentRetryResponseTable, Long> paymentLogIndex = createColumn("paymentLogIndex", Long.class, Types.BIGINT,

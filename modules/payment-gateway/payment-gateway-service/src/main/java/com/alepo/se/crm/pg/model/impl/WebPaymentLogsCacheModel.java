@@ -64,8 +64,10 @@ public class WebPaymentLogsCacheModel implements CacheModel<WebPaymentLogs>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(37);
-        sb.append("{paymentLogIndex=");
+        StringBundler sb = new StringBundler(39);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", paymentLogIndex=");
         sb.append(paymentLogIndex);
         sb.append(", version=");
         sb.append(version);
@@ -110,6 +112,7 @@ public class WebPaymentLogsCacheModel implements CacheModel<WebPaymentLogs>, Ext
     public WebPaymentLogs toEntityModel()
     {
         WebPaymentLogsImpl webPaymentLogsImpl = new WebPaymentLogsImpl();
+        webPaymentLogsImpl.setCompanyId(companyId);
         webPaymentLogsImpl.setPaymentLogIndex(paymentLogIndex);
         webPaymentLogsImpl.setVersion(version);
         webPaymentLogsImpl.setGatewayIndex(gatewayIndex);
@@ -206,6 +209,7 @@ public class WebPaymentLogsCacheModel implements CacheModel<WebPaymentLogs>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         paymentLogIndex = objectInput.readLong();
         version = objectInput.readLong();
         gatewayIndex = objectInput.readLong();
@@ -230,6 +234,7 @@ public class WebPaymentLogsCacheModel implements CacheModel<WebPaymentLogs>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(paymentLogIndex);
         objectOutput.writeLong(version);
         objectOutput.writeLong(gatewayIndex);
@@ -306,6 +311,7 @@ public class WebPaymentLogsCacheModel implements CacheModel<WebPaymentLogs>, Ext
         }
     }
 
+    public long companyId;
     public long paymentLogIndex;
     public long version;
     public long gatewayIndex;

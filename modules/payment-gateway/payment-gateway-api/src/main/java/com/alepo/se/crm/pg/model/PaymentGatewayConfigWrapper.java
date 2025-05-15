@@ -43,6 +43,7 @@ public class PaymentGatewayConfigWrapper extends BaseModelWrapper<PaymentGateway
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("gatewayIndex", getGatewayIndex());
         attributes.put("gatewayName", getGatewayName());
         attributes.put("gatewayURL", getGatewayURL());
@@ -105,6 +106,11 @@ public class PaymentGatewayConfigWrapper extends BaseModelWrapper<PaymentGateway
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long gatewayIndex = (Long) attributes.get("gatewayIndex");
         if (gatewayIndex != null)
         {
@@ -392,6 +398,18 @@ public class PaymentGatewayConfigWrapper extends BaseModelWrapper<PaymentGateway
     public String getClientId()
     {
         return model.getClientId();
+    }
+
+
+    /**
+     * Returns the company ID of this payment gateway config.
+     *
+     * @return the company ID of this payment gateway config
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -1192,6 +1210,18 @@ public class PaymentGatewayConfigWrapper extends BaseModelWrapper<PaymentGateway
     public void setClientId(String clientId)
     {
         model.setClientId(clientId);
+    }
+
+
+    /**
+     * Sets the company ID of this payment gateway config.
+     *
+     * @param companyId the company ID of this payment gateway config
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

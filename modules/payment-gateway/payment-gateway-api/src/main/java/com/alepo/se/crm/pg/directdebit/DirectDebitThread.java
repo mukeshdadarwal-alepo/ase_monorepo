@@ -14,6 +14,7 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -35,13 +36,15 @@ public class DirectDebitThread extends Thread
     private AtomicInteger filesGenerated = new AtomicInteger(0);
     private static final PaymentGatewayUtil paymentGatewayUtil = PaymentGatewayUtil.getInstance();
     private Date date;
+    private long companyId;
 
 
-    public DirectDebitThread(long startIndex, long endIndex, Date date)
+    public DirectDebitThread(long startIndex, long endIndex, Date date, long companyId)
     {
         this.startIndex = startIndex;
         this.endIndex = endIndex;
         this.date = date;
+        this.companyId = companyId;
     }
 
 
@@ -50,6 +53,7 @@ public class DirectDebitThread extends Thread
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             long startTime = System.currentTimeMillis();
             List<Object> directDebitInvoiceList = getRecordsToProcessDirectDebit();
             for (Object directDebitInvoice : directDebitInvoiceList)
@@ -64,6 +68,14 @@ public class DirectDebitThread extends Thread
         catch (SystemException e)
         {
             logger.error(e);
+        }
+        finally
+        {
+            this.startIndex = 0;
+            this.endIndex = 0;
+            this.date = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 

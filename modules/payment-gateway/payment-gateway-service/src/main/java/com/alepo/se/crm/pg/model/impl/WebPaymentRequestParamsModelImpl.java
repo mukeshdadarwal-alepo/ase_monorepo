@@ -67,17 +67,18 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
      * <code>WebPaymentRequestParams</code> interface instead.
      */
     public static final String TABLE_NAME = "WebPaymentRequestParams";
-    public static final Object[][] TABLE_COLUMNS = {{"paymentLogIndex", Types.BIGINT}, {"parameterIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"paymentLogIndex", Types.BIGINT}, {"parameterIndex", Types.BIGINT},
             {"parameterName", Types.VARCHAR}, {"parameterValue", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("paymentLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("parameterIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("parameterName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("parameterValue", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table WebPaymentRequestParams (paymentLogIndex LONG,parameterIndex LONG not null primary key,parameterName VARCHAR(75) null,parameterValue VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table WebPaymentRequestParams (companyId LONG,paymentLogIndex LONG,parameterIndex LONG not null primary key,parameterName VARCHAR(75) null,parameterValue VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table WebPaymentRequestParams";
     public static final String ORDER_BY_JPQL = " ORDER BY webPaymentRequestParams.parameterIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY WebPaymentRequestParams.parameterIndex ASC";
@@ -88,12 +89,17 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PAYMENTLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PARAMETERINDEX_COLUMN_BITMASK = 2L;
+    public static final long PAYMENTLOGINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PARAMETERINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -235,6 +241,8 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
     {
         Map<String, Function<WebPaymentRequestParams, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<WebPaymentRequestParams, Object>>();
         Map<String, BiConsumer<WebPaymentRequestParams, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<WebPaymentRequestParams, ?>>();
+        attributeGetterFunctions.put("companyId", WebPaymentRequestParams::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<WebPaymentRequestParams, Long>) WebPaymentRequestParams::setCompanyId);
         attributeGetterFunctions.put("paymentLogIndex", WebPaymentRequestParams::getPaymentLogIndex);
         attributeSetterBiConsumers.put("paymentLogIndex", (BiConsumer<WebPaymentRequestParams, Long>) WebPaymentRequestParams::setPaymentLogIndex);
         attributeGetterFunctions.put("parameterIndex", WebPaymentRequestParams::getParameterIndex);
@@ -245,6 +253,35 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
         attributeSetterBiConsumers.put("parameterValue", (BiConsumer<WebPaymentRequestParams, String>) WebPaymentRequestParams::setParameterValue);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -369,7 +406,7 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, WebPaymentRequestParams.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), WebPaymentRequestParams.class.getName(), getPrimaryKey());
     }
 
 
@@ -397,6 +434,7 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
     public Object clone()
     {
         WebPaymentRequestParamsImpl webPaymentRequestParamsImpl = new WebPaymentRequestParamsImpl();
+        webPaymentRequestParamsImpl.setCompanyId(getCompanyId());
         webPaymentRequestParamsImpl.setPaymentLogIndex(getPaymentLogIndex());
         webPaymentRequestParamsImpl.setParameterIndex(getParameterIndex());
         webPaymentRequestParamsImpl.setParameterName(getParameterName());
@@ -490,6 +528,7 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
     public CacheModel<WebPaymentRequestParams> toCacheModel()
     {
         WebPaymentRequestParamsCacheModel webPaymentRequestParamsCacheModel = new WebPaymentRequestParamsCacheModel();
+        webPaymentRequestParamsCacheModel.companyId = getCompanyId();
         webPaymentRequestParamsCacheModel.paymentLogIndex = getPaymentLogIndex();
         webPaymentRequestParamsCacheModel.parameterIndex = getParameterIndex();
         webPaymentRequestParamsCacheModel.parameterName = getParameterName();
@@ -560,6 +599,7 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
         private static final Function<InvocationHandler, WebPaymentRequestParams> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _paymentLogIndex;
     private long _parameterIndex;
     private String _parameterName;
@@ -594,6 +634,7 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("paymentLogIndex", _paymentLogIndex);
         _columnOriginalValues.put("parameterIndex", _parameterIndex);
         _columnOriginalValues.put("parameterName", _parameterName);
@@ -612,10 +653,11 @@ public class WebPaymentRequestParamsModelImpl extends BaseModelImpl<WebPaymentRe
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("paymentLogIndex", 1L);
-        columnBitmasks.put("parameterIndex", 2L);
-        columnBitmasks.put("parameterName", 4L);
-        columnBitmasks.put("parameterValue", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("paymentLogIndex", 2L);
+        columnBitmasks.put("parameterIndex", 4L);
+        columnBitmasks.put("parameterName", 8L);
+        columnBitmasks.put("parameterValue", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

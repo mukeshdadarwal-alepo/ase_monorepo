@@ -43,6 +43,7 @@ public class WebPaymentRequestParamsWrapper extends BaseModelWrapper<WebPaymentR
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("paymentLogIndex", getPaymentLogIndex());
         attributes.put("parameterIndex", getParameterIndex());
         attributes.put("parameterName", getParameterName());
@@ -54,6 +55,11 @@ public class WebPaymentRequestParamsWrapper extends BaseModelWrapper<WebPaymentR
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long paymentLogIndex = (Long) attributes.get("paymentLogIndex");
         if (paymentLogIndex != null)
         {
@@ -74,6 +80,18 @@ public class WebPaymentRequestParamsWrapper extends BaseModelWrapper<WebPaymentR
         {
             setParameterValue(parameterValue);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this web payment request params.
+     *
+     * @return the company ID of this web payment request params
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -141,6 +159,18 @@ public class WebPaymentRequestParamsWrapper extends BaseModelWrapper<WebPaymentR
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this web payment request params.
+     *
+     * @param companyId the company ID of this web payment request params
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

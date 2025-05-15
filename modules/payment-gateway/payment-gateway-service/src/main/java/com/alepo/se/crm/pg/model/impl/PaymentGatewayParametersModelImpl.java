@@ -67,18 +67,19 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
      * <code>PaymentGatewayParameters</code> interface instead.
      */
     public static final String TABLE_NAME = "PaymentGatewayParameters";
-    public static final Object[][] TABLE_COLUMNS = {{"parameterIndex", Types.BIGINT}, {"gatewayIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"parameterIndex", Types.BIGINT}, {"gatewayIndex", Types.BIGINT},
             {"parameterName", Types.VARCHAR}, {"parameterValue", Types.VARCHAR}, {"requestParam", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("parameterIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("gatewayIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("parameterName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("parameterValue", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("requestParam", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table PaymentGatewayParameters (parameterIndex LONG not null primary key,gatewayIndex LONG,parameterName VARCHAR(75) null,parameterValue VARCHAR(75) null,requestParam BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table PaymentGatewayParameters (companyId LONG,parameterIndex LONG not null primary key,gatewayIndex LONG,parameterName VARCHAR(75) null,parameterValue VARCHAR(75) null,requestParam BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table PaymentGatewayParameters";
     public static final String ORDER_BY_JPQL = " ORDER BY paymentGatewayParameters.parameterIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY PaymentGatewayParameters.parameterIndex ASC";
@@ -89,12 +90,17 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long GATEWAYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PARAMETERINDEX_COLUMN_BITMASK = 2L;
+    public static final long GATEWAYINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PARAMETERINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -236,6 +242,8 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
     {
         Map<String, Function<PaymentGatewayParameters, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PaymentGatewayParameters, Object>>();
         Map<String, BiConsumer<PaymentGatewayParameters, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PaymentGatewayParameters, ?>>();
+        attributeGetterFunctions.put("companyId", PaymentGatewayParameters::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PaymentGatewayParameters, Long>) PaymentGatewayParameters::setCompanyId);
         attributeGetterFunctions.put("parameterIndex", PaymentGatewayParameters::getParameterIndex);
         attributeSetterBiConsumers.put("parameterIndex", (BiConsumer<PaymentGatewayParameters, Long>) PaymentGatewayParameters::setParameterIndex);
         attributeGetterFunctions.put("gatewayIndex", PaymentGatewayParameters::getGatewayIndex);
@@ -248,6 +256,35 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
         attributeSetterBiConsumers.put("requestParam", (BiConsumer<PaymentGatewayParameters, Boolean>) PaymentGatewayParameters::setRequestParam);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -397,7 +434,7 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PaymentGatewayParameters.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PaymentGatewayParameters.class.getName(), getPrimaryKey());
     }
 
 
@@ -425,6 +462,7 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
     public Object clone()
     {
         PaymentGatewayParametersImpl paymentGatewayParametersImpl = new PaymentGatewayParametersImpl();
+        paymentGatewayParametersImpl.setCompanyId(getCompanyId());
         paymentGatewayParametersImpl.setParameterIndex(getParameterIndex());
         paymentGatewayParametersImpl.setGatewayIndex(getGatewayIndex());
         paymentGatewayParametersImpl.setParameterName(getParameterName());
@@ -519,6 +557,7 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
     public CacheModel<PaymentGatewayParameters> toCacheModel()
     {
         PaymentGatewayParametersCacheModel paymentGatewayParametersCacheModel = new PaymentGatewayParametersCacheModel();
+        paymentGatewayParametersCacheModel.companyId = getCompanyId();
         paymentGatewayParametersCacheModel.parameterIndex = getParameterIndex();
         paymentGatewayParametersCacheModel.gatewayIndex = getGatewayIndex();
         paymentGatewayParametersCacheModel.parameterName = getParameterName();
@@ -590,6 +629,7 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
         private static final Function<InvocationHandler, PaymentGatewayParameters> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _parameterIndex;
     private long _gatewayIndex;
     private String _parameterName;
@@ -625,6 +665,7 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("parameterIndex", _parameterIndex);
         _columnOriginalValues.put("gatewayIndex", _gatewayIndex);
         _columnOriginalValues.put("parameterName", _parameterName);
@@ -644,11 +685,12 @@ public class PaymentGatewayParametersModelImpl extends BaseModelImpl<PaymentGate
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("parameterIndex", 1L);
-        columnBitmasks.put("gatewayIndex", 2L);
-        columnBitmasks.put("parameterName", 4L);
-        columnBitmasks.put("parameterValue", 8L);
-        columnBitmasks.put("requestParam", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("parameterIndex", 2L);
+        columnBitmasks.put("gatewayIndex", 4L);
+        columnBitmasks.put("parameterName", 8L);
+        columnBitmasks.put("parameterValue", 16L);
+        columnBitmasks.put("requestParam", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

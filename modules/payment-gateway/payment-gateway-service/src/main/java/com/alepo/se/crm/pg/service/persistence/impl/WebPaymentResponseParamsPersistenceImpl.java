@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -94,21 +95,23 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
 
 
     /**
-     * Returns all the web payment response paramses where paymentLogIndex = &#63;.
+     * Returns all the web payment response paramses where paymentLogIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @return the matching web payment response paramses
      */
     @Override
-    public List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex)
+    public List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId)
     {
-        return findByfetchByPaymentLogIndex(paymentLogIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByfetchByPaymentLogIndex(paymentLogIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the web payment response paramses where paymentLogIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -123,21 +126,22 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
      * </p>
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param start the lower bound of the range of web payment response paramses
      * @param end the upper bound of the range of web payment response paramses (not
      *            inclusive)
      * @return the range of matching web payment response paramses
      */
     @Override
-    public List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, int start, int end)
+    public List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId, int start, int end)
     {
-        return findByfetchByPaymentLogIndex(paymentLogIndex, start, end, null);
+        return findByfetchByPaymentLogIndex(paymentLogIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the web payment response paramses where
-     * paymentLogIndex = &#63;.
+     * paymentLogIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -152,6 +156,7 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
      * </p>
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param start the lower bound of the range of web payment response paramses
      * @param end the upper bound of the range of web payment response paramses (not
      *            inclusive)
@@ -160,16 +165,16 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
      * @return the ordered range of matching web payment response paramses
      */
     @Override
-    public List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, int start, int end,
+    public List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId, int start, int end,
             OrderByComparator<WebPaymentResponseParams> orderByComparator)
     {
-        return findByfetchByPaymentLogIndex(paymentLogIndex, start, end, orderByComparator, true);
+        return findByfetchByPaymentLogIndex(paymentLogIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the web payment response paramses where
-     * paymentLogIndex = &#63;.
+     * paymentLogIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -184,6 +189,7 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
      * </p>
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param start the lower bound of the range of web payment response paramses
      * @param end the upper bound of the range of web payment response paramses (not
      *            inclusive)
@@ -193,7 +199,7 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
      * @return the ordered range of matching web payment response paramses
      */
     @Override
-    public List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, int start, int end,
+    public List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId, int start, int end,
             OrderByComparator<WebPaymentResponseParams> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -203,13 +209,13 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByfetchByPaymentLogIndex;
-                finderArgs = new Object[]{paymentLogIndex};
+                finderArgs = new Object[]{paymentLogIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByfetchByPaymentLogIndex;
-            finderArgs = new Object[]{paymentLogIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{paymentLogIndex, companyId, start, end, orderByComparator};
         }
         List<WebPaymentResponseParams> list = null;
         if (useFinderCache)
@@ -219,7 +225,7 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
             {
                 for (WebPaymentResponseParams webPaymentResponseParams : list)
                 {
-                    if (paymentLogIndex != webPaymentResponseParams.getPaymentLogIndex())
+                    if ((paymentLogIndex != webPaymentResponseParams.getPaymentLogIndex()) || (companyId != webPaymentResponseParams.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -232,14 +238,15 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_WEBPAYMENTRESPONSEPARAMS_WHERE);
             sb.append(_FINDER_COLUMN_FETCHBYPAYMENTLOGINDEX_PAYMENTLOGINDEX_2);
+            sb.append(_FINDER_COLUMN_FETCHBYPAYMENTLOGINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -256,6 +263,7 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(paymentLogIndex);
+                queryPos.add(companyId);
                 list = (List<WebPaymentResponseParams>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -278,9 +286,10 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
 
     /**
      * Returns the first web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * paymentLogIndex = &#63; and companyId = &#63;.
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching web payment response params
@@ -288,18 +297,20 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
      *             params could not be found
      */
     @Override
-    public WebPaymentResponseParams findByfetchByPaymentLogIndex_First(long paymentLogIndex,
+    public WebPaymentResponseParams findByfetchByPaymentLogIndex_First(long paymentLogIndex, long companyId,
             OrderByComparator<WebPaymentResponseParams> orderByComparator) throws NoSuchWebPaymentResponseParamsException
     {
-        WebPaymentResponseParams webPaymentResponseParams = fetchByfetchByPaymentLogIndex_First(paymentLogIndex, orderByComparator);
+        WebPaymentResponseParams webPaymentResponseParams = fetchByfetchByPaymentLogIndex_First(paymentLogIndex, companyId, orderByComparator);
         if (webPaymentResponseParams != null)
         {
             return webPaymentResponseParams;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("paymentLogIndex=");
         sb.append(paymentLogIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchWebPaymentResponseParamsException(sb.toString());
     }
@@ -307,19 +318,20 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
 
     /**
      * Returns the first web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * paymentLogIndex = &#63; and companyId = &#63;.
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching web payment response params, or <code>null</code> if a
      *         matching web payment response params could not be found
      */
     @Override
-    public WebPaymentResponseParams fetchByfetchByPaymentLogIndex_First(long paymentLogIndex,
+    public WebPaymentResponseParams fetchByfetchByPaymentLogIndex_First(long paymentLogIndex, long companyId,
             OrderByComparator<WebPaymentResponseParams> orderByComparator)
     {
-        List<WebPaymentResponseParams> list = findByfetchByPaymentLogIndex(paymentLogIndex, 0, 1, orderByComparator);
+        List<WebPaymentResponseParams> list = findByfetchByPaymentLogIndex(paymentLogIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -330,9 +342,10 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
 
     /**
      * Returns the last web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * paymentLogIndex = &#63; and companyId = &#63;.
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching web payment response params
@@ -340,18 +353,20 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
      *             params could not be found
      */
     @Override
-    public WebPaymentResponseParams findByfetchByPaymentLogIndex_Last(long paymentLogIndex,
+    public WebPaymentResponseParams findByfetchByPaymentLogIndex_Last(long paymentLogIndex, long companyId,
             OrderByComparator<WebPaymentResponseParams> orderByComparator) throws NoSuchWebPaymentResponseParamsException
     {
-        WebPaymentResponseParams webPaymentResponseParams = fetchByfetchByPaymentLogIndex_Last(paymentLogIndex, orderByComparator);
+        WebPaymentResponseParams webPaymentResponseParams = fetchByfetchByPaymentLogIndex_Last(paymentLogIndex, companyId, orderByComparator);
         if (webPaymentResponseParams != null)
         {
             return webPaymentResponseParams;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("paymentLogIndex=");
         sb.append(paymentLogIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchWebPaymentResponseParamsException(sb.toString());
     }
@@ -359,24 +374,25 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
 
     /**
      * Returns the last web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * paymentLogIndex = &#63; and companyId = &#63;.
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching web payment response params, or <code>null</code> if a
      *         matching web payment response params could not be found
      */
     @Override
-    public WebPaymentResponseParams fetchByfetchByPaymentLogIndex_Last(long paymentLogIndex,
+    public WebPaymentResponseParams fetchByfetchByPaymentLogIndex_Last(long paymentLogIndex, long companyId,
             OrderByComparator<WebPaymentResponseParams> orderByComparator)
     {
-        int count = countByfetchByPaymentLogIndex(paymentLogIndex);
+        int count = countByfetchByPaymentLogIndex(paymentLogIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<WebPaymentResponseParams> list = findByfetchByPaymentLogIndex(paymentLogIndex, count - 1, count, orderByComparator);
+        List<WebPaymentResponseParams> list = findByfetchByPaymentLogIndex(paymentLogIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -387,10 +403,12 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
 
     /**
      * Returns the web payment response paramses before and after the current web payment
-     * response params in the ordered set where paymentLogIndex = &#63;.
+     * response params in the ordered set where paymentLogIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param parameterIndex the primary key of the current web payment response params
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next web payment response params
@@ -398,7 +416,7 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
      *             with the primary key could not be found
      */
     @Override
-    public WebPaymentResponseParams[] findByfetchByPaymentLogIndex_PrevAndNext(long parameterIndex, long paymentLogIndex,
+    public WebPaymentResponseParams[] findByfetchByPaymentLogIndex_PrevAndNext(long parameterIndex, long paymentLogIndex, long companyId,
             OrderByComparator<WebPaymentResponseParams> orderByComparator) throws NoSuchWebPaymentResponseParamsException
     {
         WebPaymentResponseParams webPaymentResponseParams = findByPrimaryKey(parameterIndex);
@@ -407,9 +425,11 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
         {
             session = openSession();
             WebPaymentResponseParams[] array = new WebPaymentResponseParamsImpl[3];
-            array[0] = getByfetchByPaymentLogIndex_PrevAndNext(session, webPaymentResponseParams, paymentLogIndex, orderByComparator, true);
+            array[0] = getByfetchByPaymentLogIndex_PrevAndNext(session, webPaymentResponseParams, paymentLogIndex, companyId, orderByComparator,
+                    true);
             array[1] = webPaymentResponseParams;
-            array[2] = getByfetchByPaymentLogIndex_PrevAndNext(session, webPaymentResponseParams, paymentLogIndex, orderByComparator, false);
+            array[2] = getByfetchByPaymentLogIndex_PrevAndNext(session, webPaymentResponseParams, paymentLogIndex, companyId, orderByComparator,
+                    false);
             return array;
         }
         catch (Exception exception)
@@ -424,20 +444,21 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
 
 
     protected WebPaymentResponseParams getByfetchByPaymentLogIndex_PrevAndNext(Session session, WebPaymentResponseParams webPaymentResponseParams,
-            long paymentLogIndex, OrderByComparator<WebPaymentResponseParams> orderByComparator, boolean previous)
+            long paymentLogIndex, long companyId, OrderByComparator<WebPaymentResponseParams> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_WEBPAYMENTRESPONSEPARAMS_WHERE);
         sb.append(_FINDER_COLUMN_FETCHBYPAYMENTLOGINDEX_PAYMENTLOGINDEX_2);
+        sb.append(_FINDER_COLUMN_FETCHBYPAYMENTLOGINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -512,6 +533,7 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(paymentLogIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(webPaymentResponseParams))
@@ -532,16 +554,17 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
 
 
     /**
-     * Removes all the web payment response paramses where paymentLogIndex = &#63; from
-     * the database.
+     * Removes all the web payment response paramses where paymentLogIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByfetchByPaymentLogIndex(long paymentLogIndex)
+    public void removeByfetchByPaymentLogIndex(long paymentLogIndex, long companyId)
     {
-        for (WebPaymentResponseParams webPaymentResponseParams : findByfetchByPaymentLogIndex(paymentLogIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-                null))
+        for (WebPaymentResponseParams webPaymentResponseParams : findByfetchByPaymentLogIndex(paymentLogIndex, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
         {
             remove(webPaymentResponseParams);
         }
@@ -549,22 +572,25 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
 
 
     /**
-     * Returns the number of web payment response paramses where paymentLogIndex = &#63;.
+     * Returns the number of web payment response paramses where paymentLogIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @return the number of matching web payment response paramses
      */
     @Override
-    public int countByfetchByPaymentLogIndex(long paymentLogIndex)
+    public int countByfetchByPaymentLogIndex(long paymentLogIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByfetchByPaymentLogIndex;
-        Object[] finderArgs = new Object[]{paymentLogIndex};
+        Object[] finderArgs = new Object[]{paymentLogIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_WEBPAYMENTRESPONSEPARAMS_WHERE);
             sb.append(_FINDER_COLUMN_FETCHBYPAYMENTLOGINDEX_PAYMENTLOGINDEX_2);
+            sb.append(_FINDER_COLUMN_FETCHBYPAYMENTLOGINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -573,6 +599,7 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(paymentLogIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -588,7 +615,505 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_FETCHBYPAYMENTLOGINDEX_PAYMENTLOGINDEX_2 = "webPaymentResponseParams.paymentLogIndex = ?";
+    private static final String _FINDER_COLUMN_FETCHBYPAYMENTLOGINDEX_PAYMENTLOGINDEX_2 = "webPaymentResponseParams.paymentLogIndex = ? AND ";
+    private static final String _FINDER_COLUMN_FETCHBYPAYMENTLOGINDEX_COMPANYID_2 = "webPaymentResponseParams.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the web payment response paramses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching web payment response paramses
+     */
+    @Override
+    public List<WebPaymentResponseParams> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the web payment response paramses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @return the range of matching web payment response paramses
+     */
+    @Override
+    public List<WebPaymentResponseParams> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the web payment response paramses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching web payment response paramses
+     */
+    @Override
+    public List<WebPaymentResponseParams> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the web payment response paramses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching web payment response paramses
+     */
+    @Override
+    public List<WebPaymentResponseParams> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<WebPaymentResponseParams> list = null;
+        if (useFinderCache)
+        {
+            list = (List<WebPaymentResponseParams>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (WebPaymentResponseParams webPaymentResponseParams : list)
+                {
+                    if (companyId != webPaymentResponseParams.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_WEBPAYMENTRESPONSEPARAMS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(WebPaymentResponseParamsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<WebPaymentResponseParams>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first web payment response params in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching web payment response params
+     * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
+     *             params could not be found
+     */
+    @Override
+    public WebPaymentResponseParams findByCompanyId_First(long companyId, OrderByComparator<WebPaymentResponseParams> orderByComparator)
+            throws NoSuchWebPaymentResponseParamsException
+    {
+        WebPaymentResponseParams webPaymentResponseParams = fetchByCompanyId_First(companyId, orderByComparator);
+        if (webPaymentResponseParams != null)
+        {
+            return webPaymentResponseParams;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchWebPaymentResponseParamsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first web payment response params in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching web payment response params, or <code>null</code> if a
+     *         matching web payment response params could not be found
+     */
+    @Override
+    public WebPaymentResponseParams fetchByCompanyId_First(long companyId, OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    {
+        List<WebPaymentResponseParams> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last web payment response params in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching web payment response params
+     * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
+     *             params could not be found
+     */
+    @Override
+    public WebPaymentResponseParams findByCompanyId_Last(long companyId, OrderByComparator<WebPaymentResponseParams> orderByComparator)
+            throws NoSuchWebPaymentResponseParamsException
+    {
+        WebPaymentResponseParams webPaymentResponseParams = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (webPaymentResponseParams != null)
+        {
+            return webPaymentResponseParams;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchWebPaymentResponseParamsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last web payment response params in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching web payment response params, or <code>null</code> if a
+     *         matching web payment response params could not be found
+     */
+    @Override
+    public WebPaymentResponseParams fetchByCompanyId_Last(long companyId, OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<WebPaymentResponseParams> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the web payment response paramses before and after the current web payment
+     * response params in the ordered set where companyId = &#63;.
+     *
+     * @param parameterIndex the primary key of the current web payment response params
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next web payment response params
+     * @throws NoSuchWebPaymentResponseParamsException if a web payment response params
+     *             with the primary key could not be found
+     */
+    @Override
+    public WebPaymentResponseParams[] findByCompanyId_PrevAndNext(long parameterIndex, long companyId,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator) throws NoSuchWebPaymentResponseParamsException
+    {
+        WebPaymentResponseParams webPaymentResponseParams = findByPrimaryKey(parameterIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            WebPaymentResponseParams[] array = new WebPaymentResponseParamsImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, webPaymentResponseParams, companyId, orderByComparator, true);
+            array[1] = webPaymentResponseParams;
+            array[2] = getByCompanyId_PrevAndNext(session, webPaymentResponseParams, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected WebPaymentResponseParams getByCompanyId_PrevAndNext(Session session, WebPaymentResponseParams webPaymentResponseParams, long companyId,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_WEBPAYMENTRESPONSEPARAMS_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(WebPaymentResponseParamsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(webPaymentResponseParams))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<WebPaymentResponseParams> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the web payment response paramses where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (WebPaymentResponseParams webPaymentResponseParams : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(webPaymentResponseParams);
+        }
+    }
+
+
+    /**
+     * Returns the number of web payment response paramses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching web payment response paramses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_WEBPAYMENTRESPONSEPARAMS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "webPaymentResponseParams.companyId = ?";
 
 
     public WebPaymentResponseParamsPersistenceImpl()
@@ -695,6 +1220,7 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
         WebPaymentResponseParams webPaymentResponseParams = new WebPaymentResponseParamsImpl();
         webPaymentResponseParams.setNew(true);
         webPaymentResponseParams.setPrimaryKey(parameterIndex);
+        webPaymentResponseParams.setCompanyId(CompanyThreadLocal.getCompanyId());
         return webPaymentResponseParams;
     }
 
@@ -1138,13 +1664,22 @@ public class WebPaymentResponseParamsPersistenceImpl extends BasePersistenceImpl
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByfetchByPaymentLogIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByfetchByPaymentLogIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"paymentLogIndex"}, true);
+        _finderPathWithPaginationFindByfetchByPaymentLogIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByfetchByPaymentLogIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"paymentLogIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByfetchByPaymentLogIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByfetchByPaymentLogIndex", new String[]{Long.class.getName()}, new String[]{"paymentLogIndex"}, true);
+                "findByfetchByPaymentLogIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"paymentLogIndex", "companyId"}, true);
         _finderPathCountByfetchByPaymentLogIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByfetchByPaymentLogIndex",
-                new String[]{Long.class.getName()}, new String[]{"paymentLogIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"paymentLogIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

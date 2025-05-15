@@ -7,6 +7,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -25,13 +26,14 @@ public class DirectDebitService
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(DirectDebitService.class);
     /** The thread count. */
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     private Date date;
+    private int threadCount;
 
 
     private DirectDebitService()
     {
         date = new Date();
+        threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     }
 
 
@@ -66,12 +68,13 @@ public class DirectDebitService
 
     private void processDirectDebit(long perThreadInvoices, long minCount, long maxCount)
     {
+        long companyId = CompanyThreadLocal.getCompanyId();
         ExecutorService executor = Executors.newFixedThreadPool(threadCount, new DirectDebitThreadFactory());
         if (minCount > 0 && maxCount > 0)
         {
             for (long i = minCount; i <= maxCount; i += perThreadInvoices)
             {
-                executor.execute(new DirectDebitThread(i, ((i - 1) + perThreadInvoices), date));
+                executor.execute(new DirectDebitThread(i, ((i - 1) + perThreadInvoices), date, companyId));
             }
         }
         executor.shutdown();
@@ -126,15 +129,6 @@ public class DirectDebitService
 
         /** The integer. */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
-        /**
-         * Instantiates a new invoice thread factory.
-         */
-        public DirectDebitThreadFactory()
-        {
-            logger.info("Initialized DirectDebitThreadFactory Service with [" + threadCount + "] threads");
-        }
 
 
         /*

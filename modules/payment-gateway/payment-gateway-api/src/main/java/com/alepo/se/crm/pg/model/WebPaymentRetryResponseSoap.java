@@ -32,6 +32,7 @@ public class WebPaymentRetryResponseSoap implements Serializable
     public static WebPaymentRetryResponseSoap toSoapModel(WebPaymentRetryResponse model)
     {
         WebPaymentRetryResponseSoap soapModel = new WebPaymentRetryResponseSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setResponseLogIndex(model.getResponseLogIndex());
         soapModel.setPaymentLogIndex(model.getPaymentLogIndex());
         soapModel.setResponseString(model.getResponseString());
@@ -98,6 +99,18 @@ public class WebPaymentRetryResponseSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getResponseLogIndex()
     {
         return _responseLogIndex;
@@ -145,6 +158,7 @@ public class WebPaymentRetryResponseSoap implements Serializable
         _processingDate = processingDate;
     }
 
+    private long _companyId;
     private long _responseLogIndex;
     private long _paymentLogIndex;
     private String _responseString;

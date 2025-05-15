@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -66,28 +67,29 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
      * interface instead.
      */
     public static final String TABLE_NAME = "PaymentGatewayConfig";
-    public static final Object[][] TABLE_COLUMNS = {{"gatewayIndex", Types.BIGINT}, {"gatewayName", Types.VARCHAR}, {"gatewayURL", Types.VARCHAR},
-            {"isEnabled", Types.BOOLEAN}, {"showCreditCardPanel", Types.BOOLEAN}, {"skipReturedURLValidation", Types.BOOLEAN},
-            {"gatewayIdentifier", Types.VARCHAR}, {"gatewayType", Types.INTEGER}, {"parametersBeanshell", Types.VARCHAR},
-            {"hashEnabled", Types.BOOLEAN}, {"hashRequestKey", Types.VARCHAR}, {"hashCalculationType", Types.INTEGER},
-            {"responseValidationType", Types.INTEGER}, {"hashMethod", Types.VARCHAR}, {"queryHashMethod", Types.VARCHAR},
-            {"responseHashMethod", Types.VARCHAR}, {"hashParamData", Types.VARCHAR}, {"hashBeanShell", Types.VARCHAR},
-            {"responseHashKey", Types.VARCHAR}, {"responseHashParameters", Types.VARCHAR}, {"responseBeanShell", Types.VARCHAR},
-            {"responseStatusKey", Types.VARCHAR}, {"responseCancelCodes", Types.VARCHAR}, {"responsePendingCodes", Types.VARCHAR},
-            {"responseSuccessCodes", Types.VARCHAR}, {"hostedPostPaymentOperation", Types.VARCHAR}, {"retryQueryURL", Types.VARCHAR},
-            {"retryResponseType", Types.VARCHAR}, {"retryRequestType", Types.VARCHAR}, {"responseCodeStructure", Types.VARCHAR},
-            {"responseMessageStructure", Types.VARCHAR}, {"cronTextDescription", Types.VARCHAR}, {"cronText", Types.VARCHAR},
-            {"queryHashRequestKey", Types.VARCHAR}, {"queryHashParamData", Types.VARCHAR}, {"queryHashBeanShell", Types.VARCHAR},
-            {"s2sBeanShell", Types.VARCHAR}, {"s2sPostAmountOperation", Types.VARCHAR}, {"queryHashCalculationType", Types.INTEGER},
-            {"paymentFailedNotifications", Types.VARCHAR}, {"paymentSuccessNotifications", Types.VARCHAR}, {"numberOfRetries", Types.INTEGER},
-            {"responseValidationEnabled", Types.BOOLEAN}, {"retryProcessingEnabled", Types.BOOLEAN},
-            {"postParameterValidationEnabled", Types.BOOLEAN}, {"queryHashEnabled", Types.BOOLEAN}, {"queryHashInHeader", Types.BOOLEAN},
-            {"ResponseValidationURL", Types.VARCHAR}, {"ResponseValidURLParameters", Types.VARCHAR}, {"ResponseValidHashKey", Types.VARCHAR},
-            {"ResponseValidHashParameters", Types.VARCHAR}, {"ResponseValidHashMethod", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"gatewayIndex", Types.BIGINT}, {"gatewayName", Types.VARCHAR},
+            {"gatewayURL", Types.VARCHAR}, {"isEnabled", Types.BOOLEAN}, {"showCreditCardPanel", Types.BOOLEAN},
+            {"skipReturedURLValidation", Types.BOOLEAN}, {"gatewayIdentifier", Types.VARCHAR}, {"gatewayType", Types.INTEGER},
+            {"parametersBeanshell", Types.VARCHAR}, {"hashEnabled", Types.BOOLEAN}, {"hashRequestKey", Types.VARCHAR},
+            {"hashCalculationType", Types.INTEGER}, {"responseValidationType", Types.INTEGER}, {"hashMethod", Types.VARCHAR},
+            {"queryHashMethod", Types.VARCHAR}, {"responseHashMethod", Types.VARCHAR}, {"hashParamData", Types.VARCHAR},
+            {"hashBeanShell", Types.VARCHAR}, {"responseHashKey", Types.VARCHAR}, {"responseHashParameters", Types.VARCHAR},
+            {"responseBeanShell", Types.VARCHAR}, {"responseStatusKey", Types.VARCHAR}, {"responseCancelCodes", Types.VARCHAR},
+            {"responsePendingCodes", Types.VARCHAR}, {"responseSuccessCodes", Types.VARCHAR}, {"hostedPostPaymentOperation", Types.VARCHAR},
+            {"retryQueryURL", Types.VARCHAR}, {"retryResponseType", Types.VARCHAR}, {"retryRequestType", Types.VARCHAR},
+            {"responseCodeStructure", Types.VARCHAR}, {"responseMessageStructure", Types.VARCHAR}, {"cronTextDescription", Types.VARCHAR},
+            {"cronText", Types.VARCHAR}, {"queryHashRequestKey", Types.VARCHAR}, {"queryHashParamData", Types.VARCHAR},
+            {"queryHashBeanShell", Types.VARCHAR}, {"s2sBeanShell", Types.VARCHAR}, {"s2sPostAmountOperation", Types.VARCHAR},
+            {"queryHashCalculationType", Types.INTEGER}, {"paymentFailedNotifications", Types.VARCHAR},
+            {"paymentSuccessNotifications", Types.VARCHAR}, {"numberOfRetries", Types.INTEGER}, {"responseValidationEnabled", Types.BOOLEAN},
+            {"retryProcessingEnabled", Types.BOOLEAN}, {"postParameterValidationEnabled", Types.BOOLEAN}, {"queryHashEnabled", Types.BOOLEAN},
+            {"queryHashInHeader", Types.BOOLEAN}, {"ResponseValidationURL", Types.VARCHAR}, {"ResponseValidURLParameters", Types.VARCHAR},
+            {"ResponseValidHashKey", Types.VARCHAR}, {"ResponseValidHashParameters", Types.VARCHAR}, {"ResponseValidHashMethod", Types.VARCHAR},
             {"ResponseValidOtherParameters", Types.VARCHAR}, {"ClientId", Types.VARCHAR}, {"Secretkey", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("gatewayIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("gatewayName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("gatewayURL", Types.VARCHAR);
@@ -144,7 +146,7 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
         TABLE_COLUMNS_MAP.put("ClientId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Secretkey", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table PaymentGatewayConfig (gatewayIndex LONG not null primary key,gatewayName VARCHAR(75) null,gatewayURL VARCHAR(75) null,isEnabled BOOLEAN,showCreditCardPanel BOOLEAN,skipReturedURLValidation BOOLEAN,gatewayIdentifier VARCHAR(75) null,gatewayType INTEGER,parametersBeanshell VARCHAR(75) null,hashEnabled BOOLEAN,hashRequestKey VARCHAR(75) null,hashCalculationType INTEGER,responseValidationType INTEGER,hashMethod VARCHAR(75) null,queryHashMethod VARCHAR(75) null,responseHashMethod VARCHAR(75) null,hashParamData VARCHAR(75) null,hashBeanShell VARCHAR(75) null,responseHashKey VARCHAR(75) null,responseHashParameters VARCHAR(75) null,responseBeanShell VARCHAR(75) null,responseStatusKey VARCHAR(75) null,responseCancelCodes VARCHAR(75) null,responsePendingCodes VARCHAR(75) null,responseSuccessCodes VARCHAR(75) null,hostedPostPaymentOperation VARCHAR(75) null,retryQueryURL VARCHAR(75) null,retryResponseType VARCHAR(75) null,retryRequestType VARCHAR(75) null,responseCodeStructure VARCHAR(75) null,responseMessageStructure VARCHAR(75) null,cronTextDescription VARCHAR(75) null,cronText VARCHAR(75) null,queryHashRequestKey VARCHAR(75) null,queryHashParamData VARCHAR(75) null,queryHashBeanShell VARCHAR(75) null,s2sBeanShell VARCHAR(75) null,s2sPostAmountOperation VARCHAR(75) null,queryHashCalculationType INTEGER,paymentFailedNotifications VARCHAR(75) null,paymentSuccessNotifications VARCHAR(75) null,numberOfRetries INTEGER,responseValidationEnabled BOOLEAN,retryProcessingEnabled BOOLEAN,postParameterValidationEnabled BOOLEAN,queryHashEnabled BOOLEAN,queryHashInHeader BOOLEAN,ResponseValidationURL VARCHAR(75) null,ResponseValidURLParameters VARCHAR(75) null,ResponseValidHashKey VARCHAR(75) null,ResponseValidHashParameters VARCHAR(75) null,ResponseValidHashMethod VARCHAR(75) null,ResponseValidOtherParameters VARCHAR(75) null,ClientId VARCHAR(75) null,Secretkey VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table PaymentGatewayConfig (companyId LONG,gatewayIndex LONG not null primary key,gatewayName VARCHAR(75) null,gatewayURL VARCHAR(75) null,isEnabled BOOLEAN,showCreditCardPanel BOOLEAN,skipReturedURLValidation BOOLEAN,gatewayIdentifier VARCHAR(75) null,gatewayType INTEGER,parametersBeanshell VARCHAR(75) null,hashEnabled BOOLEAN,hashRequestKey VARCHAR(75) null,hashCalculationType INTEGER,responseValidationType INTEGER,hashMethod VARCHAR(75) null,queryHashMethod VARCHAR(75) null,responseHashMethod VARCHAR(75) null,hashParamData VARCHAR(75) null,hashBeanShell VARCHAR(75) null,responseHashKey VARCHAR(75) null,responseHashParameters VARCHAR(75) null,responseBeanShell VARCHAR(75) null,responseStatusKey VARCHAR(75) null,responseCancelCodes VARCHAR(75) null,responsePendingCodes VARCHAR(75) null,responseSuccessCodes VARCHAR(75) null,hostedPostPaymentOperation VARCHAR(75) null,retryQueryURL VARCHAR(75) null,retryResponseType VARCHAR(75) null,retryRequestType VARCHAR(75) null,responseCodeStructure VARCHAR(75) null,responseMessageStructure VARCHAR(75) null,cronTextDescription VARCHAR(75) null,cronText VARCHAR(75) null,queryHashRequestKey VARCHAR(75) null,queryHashParamData VARCHAR(75) null,queryHashBeanShell VARCHAR(75) null,s2sBeanShell VARCHAR(75) null,s2sPostAmountOperation VARCHAR(75) null,queryHashCalculationType INTEGER,paymentFailedNotifications VARCHAR(75) null,paymentSuccessNotifications VARCHAR(75) null,numberOfRetries INTEGER,responseValidationEnabled BOOLEAN,retryProcessingEnabled BOOLEAN,postParameterValidationEnabled BOOLEAN,queryHashEnabled BOOLEAN,queryHashInHeader BOOLEAN,ResponseValidationURL VARCHAR(75) null,ResponseValidURLParameters VARCHAR(75) null,ResponseValidHashKey VARCHAR(75) null,ResponseValidHashParameters VARCHAR(75) null,ResponseValidHashMethod VARCHAR(75) null,ResponseValidOtherParameters VARCHAR(75) null,ClientId VARCHAR(75) null,Secretkey VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table PaymentGatewayConfig";
     public static final String ORDER_BY_JPQL = " ORDER BY paymentGatewayConfig.gatewayIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY PaymentGatewayConfig.gatewayIndex ASC";
@@ -155,12 +157,17 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long GATEWAYNAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long GATEWAYINDEX_COLUMN_BITMASK = 2L;
+    public static final long GATEWAYNAME_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long GATEWAYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -300,6 +307,8 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
     {
         Map<String, Function<PaymentGatewayConfig, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PaymentGatewayConfig, Object>>();
         Map<String, BiConsumer<PaymentGatewayConfig, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PaymentGatewayConfig, ?>>();
+        attributeGetterFunctions.put("companyId", PaymentGatewayConfig::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PaymentGatewayConfig, Long>) PaymentGatewayConfig::setCompanyId);
         attributeGetterFunctions.put("gatewayIndex", PaymentGatewayConfig::getGatewayIndex);
         attributeSetterBiConsumers.put("gatewayIndex", (BiConsumer<PaymentGatewayConfig, Long>) PaymentGatewayConfig::setGatewayIndex);
         attributeGetterFunctions.put("gatewayName", PaymentGatewayConfig::getGatewayName);
@@ -439,6 +448,35 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
         attributeSetterBiConsumers.put("secretkey", (BiConsumer<PaymentGatewayConfig, String>) PaymentGatewayConfig::setSecretkey);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1810,7 +1848,7 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PaymentGatewayConfig.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PaymentGatewayConfig.class.getName(), getPrimaryKey());
     }
 
 
@@ -1838,6 +1876,7 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
     public Object clone()
     {
         PaymentGatewayConfigImpl paymentGatewayConfigImpl = new PaymentGatewayConfigImpl();
+        paymentGatewayConfigImpl.setCompanyId(getCompanyId());
         paymentGatewayConfigImpl.setGatewayIndex(getGatewayIndex());
         paymentGatewayConfigImpl.setGatewayName(getGatewayName());
         paymentGatewayConfigImpl.setGatewayURL(getGatewayURL());
@@ -1982,6 +2021,7 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
     public CacheModel<PaymentGatewayConfig> toCacheModel()
     {
         PaymentGatewayConfigCacheModel paymentGatewayConfigCacheModel = new PaymentGatewayConfigCacheModel();
+        paymentGatewayConfigCacheModel.companyId = getCompanyId();
         paymentGatewayConfigCacheModel.gatewayIndex = getGatewayIndex();
         paymentGatewayConfigCacheModel.gatewayName = getGatewayName();
         String gatewayName = paymentGatewayConfigCacheModel.gatewayName;
@@ -2293,6 +2333,7 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
         private static final Function<InvocationHandler, PaymentGatewayConfig> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _gatewayIndex;
     private String _gatewayName;
     private String _gatewayURL;
@@ -2379,6 +2420,7 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("gatewayIndex", _gatewayIndex);
         _columnOriginalValues.put("gatewayName", _gatewayName);
         _columnOriginalValues.put("gatewayURL", _gatewayURL);
@@ -2462,61 +2504,62 @@ public class PaymentGatewayConfigModelImpl extends BaseModelImpl<PaymentGatewayC
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("gatewayIndex", 1L);
-        columnBitmasks.put("gatewayName", 2L);
-        columnBitmasks.put("gatewayURL", 4L);
-        columnBitmasks.put("isEnabled", 8L);
-        columnBitmasks.put("showCreditCardPanel", 16L);
-        columnBitmasks.put("skipReturedURLValidation", 32L);
-        columnBitmasks.put("gatewayIdentifier", 64L);
-        columnBitmasks.put("gatewayType", 128L);
-        columnBitmasks.put("parametersBeanshell", 256L);
-        columnBitmasks.put("hashEnabled", 512L);
-        columnBitmasks.put("hashRequestKey", 1024L);
-        columnBitmasks.put("hashCalculationType", 2048L);
-        columnBitmasks.put("responseValidationType", 4096L);
-        columnBitmasks.put("hashMethod", 8192L);
-        columnBitmasks.put("queryHashMethod", 16384L);
-        columnBitmasks.put("responseHashMethod", 32768L);
-        columnBitmasks.put("hashParamData", 65536L);
-        columnBitmasks.put("hashBeanShell", 131072L);
-        columnBitmasks.put("responseHashKey", 262144L);
-        columnBitmasks.put("responseHashParameters", 524288L);
-        columnBitmasks.put("responseBeanShell", 1048576L);
-        columnBitmasks.put("responseStatusKey", 2097152L);
-        columnBitmasks.put("responseCancelCodes", 4194304L);
-        columnBitmasks.put("responsePendingCodes", 8388608L);
-        columnBitmasks.put("responseSuccessCodes", 16777216L);
-        columnBitmasks.put("hostedPostPaymentOperation", 33554432L);
-        columnBitmasks.put("retryQueryURL", 67108864L);
-        columnBitmasks.put("retryResponseType", 134217728L);
-        columnBitmasks.put("retryRequestType", 268435456L);
-        columnBitmasks.put("responseCodeStructure", 536870912L);
-        columnBitmasks.put("responseMessageStructure", 1073741824L);
-        columnBitmasks.put("cronTextDescription", 2147483648L);
-        columnBitmasks.put("cronText", 4294967296L);
-        columnBitmasks.put("queryHashRequestKey", 8589934592L);
-        columnBitmasks.put("queryHashParamData", 17179869184L);
-        columnBitmasks.put("queryHashBeanShell", 34359738368L);
-        columnBitmasks.put("s2sBeanShell", 68719476736L);
-        columnBitmasks.put("s2sPostAmountOperation", 137438953472L);
-        columnBitmasks.put("queryHashCalculationType", 274877906944L);
-        columnBitmasks.put("paymentFailedNotifications", 549755813888L);
-        columnBitmasks.put("paymentSuccessNotifications", 1099511627776L);
-        columnBitmasks.put("numberOfRetries", 2199023255552L);
-        columnBitmasks.put("responseValidationEnabled", 4398046511104L);
-        columnBitmasks.put("retryProcessingEnabled", 8796093022208L);
-        columnBitmasks.put("postParameterValidationEnabled", 17592186044416L);
-        columnBitmasks.put("queryHashEnabled", 35184372088832L);
-        columnBitmasks.put("queryHashInHeader", 70368744177664L);
-        columnBitmasks.put("ResponseValidationURL", 140737488355328L);
-        columnBitmasks.put("ResponseValidURLParameters", 281474976710656L);
-        columnBitmasks.put("ResponseValidHashKey", 562949953421312L);
-        columnBitmasks.put("ResponseValidHashParameters", 1125899906842624L);
-        columnBitmasks.put("ResponseValidHashMethod", 2251799813685248L);
-        columnBitmasks.put("ResponseValidOtherParameters", 4503599627370496L);
-        columnBitmasks.put("ClientId", 9007199254740992L);
-        columnBitmasks.put("Secretkey", 18014398509481984L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("gatewayIndex", 2L);
+        columnBitmasks.put("gatewayName", 4L);
+        columnBitmasks.put("gatewayURL", 8L);
+        columnBitmasks.put("isEnabled", 16L);
+        columnBitmasks.put("showCreditCardPanel", 32L);
+        columnBitmasks.put("skipReturedURLValidation", 64L);
+        columnBitmasks.put("gatewayIdentifier", 128L);
+        columnBitmasks.put("gatewayType", 256L);
+        columnBitmasks.put("parametersBeanshell", 512L);
+        columnBitmasks.put("hashEnabled", 1024L);
+        columnBitmasks.put("hashRequestKey", 2048L);
+        columnBitmasks.put("hashCalculationType", 4096L);
+        columnBitmasks.put("responseValidationType", 8192L);
+        columnBitmasks.put("hashMethod", 16384L);
+        columnBitmasks.put("queryHashMethod", 32768L);
+        columnBitmasks.put("responseHashMethod", 65536L);
+        columnBitmasks.put("hashParamData", 131072L);
+        columnBitmasks.put("hashBeanShell", 262144L);
+        columnBitmasks.put("responseHashKey", 524288L);
+        columnBitmasks.put("responseHashParameters", 1048576L);
+        columnBitmasks.put("responseBeanShell", 2097152L);
+        columnBitmasks.put("responseStatusKey", 4194304L);
+        columnBitmasks.put("responseCancelCodes", 8388608L);
+        columnBitmasks.put("responsePendingCodes", 16777216L);
+        columnBitmasks.put("responseSuccessCodes", 33554432L);
+        columnBitmasks.put("hostedPostPaymentOperation", 67108864L);
+        columnBitmasks.put("retryQueryURL", 134217728L);
+        columnBitmasks.put("retryResponseType", 268435456L);
+        columnBitmasks.put("retryRequestType", 536870912L);
+        columnBitmasks.put("responseCodeStructure", 1073741824L);
+        columnBitmasks.put("responseMessageStructure", 2147483648L);
+        columnBitmasks.put("cronTextDescription", 4294967296L);
+        columnBitmasks.put("cronText", 8589934592L);
+        columnBitmasks.put("queryHashRequestKey", 17179869184L);
+        columnBitmasks.put("queryHashParamData", 34359738368L);
+        columnBitmasks.put("queryHashBeanShell", 68719476736L);
+        columnBitmasks.put("s2sBeanShell", 137438953472L);
+        columnBitmasks.put("s2sPostAmountOperation", 274877906944L);
+        columnBitmasks.put("queryHashCalculationType", 549755813888L);
+        columnBitmasks.put("paymentFailedNotifications", 1099511627776L);
+        columnBitmasks.put("paymentSuccessNotifications", 2199023255552L);
+        columnBitmasks.put("numberOfRetries", 4398046511104L);
+        columnBitmasks.put("responseValidationEnabled", 8796093022208L);
+        columnBitmasks.put("retryProcessingEnabled", 17592186044416L);
+        columnBitmasks.put("postParameterValidationEnabled", 35184372088832L);
+        columnBitmasks.put("queryHashEnabled", 70368744177664L);
+        columnBitmasks.put("queryHashInHeader", 140737488355328L);
+        columnBitmasks.put("ResponseValidationURL", 281474976710656L);
+        columnBitmasks.put("ResponseValidURLParameters", 562949953421312L);
+        columnBitmasks.put("ResponseValidHashKey", 1125899906842624L);
+        columnBitmasks.put("ResponseValidHashParameters", 2251799813685248L);
+        columnBitmasks.put("ResponseValidHashMethod", 4503599627370496L);
+        columnBitmasks.put("ResponseValidOtherParameters", 9007199254740992L);
+        columnBitmasks.put("ClientId", 18014398509481984L);
+        columnBitmasks.put("Secretkey", 36028797018963968L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

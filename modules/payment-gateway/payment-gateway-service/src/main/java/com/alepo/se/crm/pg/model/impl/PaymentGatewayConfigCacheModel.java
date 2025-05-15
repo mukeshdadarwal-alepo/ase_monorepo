@@ -62,8 +62,10 @@ public class PaymentGatewayConfigCacheModel implements CacheModel<PaymentGateway
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(111);
-        sb.append("{gatewayIndex=");
+        StringBundler sb = new StringBundler(113);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", gatewayIndex=");
         sb.append(gatewayIndex);
         sb.append(", gatewayName=");
         sb.append(gatewayName);
@@ -182,6 +184,7 @@ public class PaymentGatewayConfigCacheModel implements CacheModel<PaymentGateway
     public PaymentGatewayConfig toEntityModel()
     {
         PaymentGatewayConfigImpl paymentGatewayConfigImpl = new PaymentGatewayConfigImpl();
+        paymentGatewayConfigImpl.setCompanyId(companyId);
         paymentGatewayConfigImpl.setGatewayIndex(gatewayIndex);
         if (gatewayName == null)
         {
@@ -525,6 +528,7 @@ public class PaymentGatewayConfigCacheModel implements CacheModel<PaymentGateway
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         gatewayIndex = objectInput.readLong();
         gatewayName = objectInput.readUTF();
         gatewayURL = objectInput.readUTF();
@@ -586,6 +590,7 @@ public class PaymentGatewayConfigCacheModel implements CacheModel<PaymentGateway
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(gatewayIndex);
         if (gatewayName == null)
         {
@@ -923,6 +928,7 @@ public class PaymentGatewayConfigCacheModel implements CacheModel<PaymentGateway
         }
     }
 
+    public long companyId;
     public long gatewayIndex;
     public String gatewayName;
     public String gatewayURL;
