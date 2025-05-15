@@ -32,10 +32,6 @@
 	sendEmailURL.setParameter("CMD", "sendInvoice");
 	sendEmailURL.setParameter("templateName","invoice.rptdesign");
 	String currencyPattern = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
-	Map<Long, String> preferredCurrencyInvoiceAmountMap = new HashMap<Long, String>();
-    Map<Long, String> preferredCurrencyUnpaidAmountMap = new HashMap<Long, String>();
-    Map<Long, String> preferredCurrencyPaidAmountMap = new HashMap<Long, String>();
-    Map<Long, String> preferredCurrencyMap = new HashMap<Long, String>();
     Log logger = LogFactoryUtil.getLog(Bills.class);
     JSONArray billsJsonArray = JSONFactoryUtil.createJSONArray();
     try
@@ -48,53 +44,25 @@
         List<Bills> billsList = (List) BillsLocalServiceUtil.dynamicQuery(dynamicQuery);
         for (Bills bill : billsList)
         {
-            double exchangeRate = bill.getToForeignCurrencyExchRate();
-            String foreignCurrencyUnpaidValue = "";
-            if (bill.getUnpaidAmount() != 0)
-            {
-                foreignCurrencyUnpaidValue += bill.getUnpaidAmount() * exchangeRate;
-            }
-            else
-            {
-                foreignCurrencyUnpaidValue += "0";
-            }
-            preferredCurrencyInvoiceAmountMap.put(bill.getBillIndex(), bill.getForeignCurrencyTotal() + "");
-            preferredCurrencyUnpaidAmountMap.put(bill.getBillIndex(), foreignCurrencyUnpaidValue);
-            String foreignCurrencypaidValue = "";
-            if ((bill.getTotal() - bill.getUnpaidAmount()) != 0)
-            {
-                foreignCurrencypaidValue += (bill.getTotal() - bill.getUnpaidAmount()) * exchangeRate;
-            }
-            else
-            {
-                foreignCurrencypaidValue += "0";
-            }
-            preferredCurrencyPaidAmountMap.put(bill.getBillIndex(), foreignCurrencypaidValue);
-            preferredCurrencyMap.put(bill.getBillIndex(), SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin",
-                    "PreferredCurrency", bill.getPreferredCurrency()));
             JSONObject billJson = JSONFactoryUtil.createJSONObject();
             billJson.put("billIndex", bill.getBillIndex());
             billJson.put("status",bill.getStatus());
             billsJsonArray.put(billJson);
         }
         request.setAttribute("billsJsonArray", billsJsonArray.toString());
-        request.setAttribute("preferredCurrencyInvoiceAmountMap", preferredCurrencyInvoiceAmountMap);
-        request.setAttribute("preferredCurrencyUnpaidAmountMap", preferredCurrencyUnpaidAmountMap);
-        request.setAttribute("preferredCurrencyPaidAmountMap", preferredCurrencyPaidAmountMap);
-        request.setAttribute("preferredCurrencyMap", preferredCurrencyMap);
     }
     catch (Exception e)
     {
         logger.info("Error occured : " + e.getStackTrace());
     }
-	
+
 	String pName = "customerview_WAR_subscribermanagement";
 	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/360view");
-	PortletURL pUsersURL =PortletURLFactoryUtil.create(request, "customerview_WAR_subscribermanagement", themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+	PortletURL pUsersURL =PortletURLFactoryUtil.create(request, "customerview_WAR_subscribermanagement", themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     pUsersURL.setWindowState(LiferayWindowState.NORMAL);
     pUsersURL.setParameter("mvcPath", "/bankcrdbview/bankcrdbview_view.jsp");
     pUsersURL.setParameter("CMD", "view");
-    
+
     String currentTime = String.valueOf(System.currentTimeMillis());
 %>
 
@@ -105,58 +73,15 @@ function pushFunctionInvoices(formId, data){
 	<%}%>
 }
 
-var pcInvoiceAmountMap = new Map();
-var pcUnpaidAmountMap = new Map();
-var pcPaidAmountMap = new Map();
-var pcMap = new Map();
-
 jQuery(document).ready(function() {
 	  $("input").remove("#delete-button");
-	<%
-	Set<Long> pcInvoiceAmountMapKeySet = preferredCurrencyInvoiceAmountMap.keySet();
-			Iterator<Long> setIterator = pcInvoiceAmountMapKeySet.iterator();
-			while (setIterator.hasNext()) {
-				Long key = setIterator.next();
-				String value = preferredCurrencyInvoiceAmountMap.get(key);
-				%>
-		pcInvoiceAmountMap.set('<%=key%>','<%=value%>');
-	<%}%>
-	
-	<%
-	Set<Long> pcUnpaidAmountMapKeySet = preferredCurrencyUnpaidAmountMap.keySet();
-			Iterator<Long> setUnpaidAmountIterator = pcUnpaidAmountMapKeySet.iterator();
-			while (setUnpaidAmountIterator.hasNext()) {
-				Long key = setUnpaidAmountIterator.next();
-				String value = preferredCurrencyUnpaidAmountMap.get(key);
-				%>
-		pcUnpaidAmountMap.set('<%=key%>','<%=value%>');
-	<%}%>
-	
-	<%
-	Set<Long> pcPaidAmountMapKeySet = preferredCurrencyPaidAmountMap.keySet();
-			Iterator<Long> setPaidAmountIterator = pcPaidAmountMapKeySet.iterator();
-			while (setPaidAmountIterator.hasNext()) {
-				Long key = setPaidAmountIterator.next();
-				String value = preferredCurrencyPaidAmountMap.get(key);
-				%>
-		pcPaidAmountMap.set('<%=key%>','<%=value%>');
-	<%}%>
-	
-	<%
-	Set<Long> pcMapKeySet = preferredCurrencyMap.keySet();
-			Iterator<Long> setPCIterator = pcMapKeySet.iterator();
-			while (setPCIterator.hasNext()) {
-				Long key = setPCIterator.next();
-				String value = preferredCurrencyMap.get(key);
-				%>
-		pcMap.set('<%=key%>','<%=value%>');
-	<%}%>
+
 	<%if(isFromCust360 ){%>
            $("[for='table.b.UserId']").parent().css("display", "none");
     <%}else{%>
           $("[for='table.b.UserId']").parent().css("display", "");
     <%}%>
-	
+
 });
 
 function sendEmail(billIndex, ele) {
@@ -178,7 +103,7 @@ function sendEmail(billIndex, ele) {
                    '&billIndex='+billIndex;
                }
                break;
-           }   
+           }
        }
 		$.ajax({
 		url: finalUrl,
@@ -193,13 +118,13 @@ function sendEmail(billIndex, ele) {
 			if(data.code === "100"){
 				alert('\nEmail address not found. Please update subscriber\'s email address\n');
 			}else if(data.downloadFilePath!=null || data.downloadFilePath!='undefined'){
-			alert("\nInvoice is successfully sent to registered email address\n");}  		    
+			alert("\nInvoice is successfully sent to registered email address\n");}
 		},
 		error: function(data)
-		{	
-			alert('\nEmail address not found. Please update subscriber\'s email address\n');					
+		{
+			alert('\nEmail address not found. Please update subscriber\'s email address\n');
 		}
-		
+
 	});
 }
 
@@ -244,13 +169,13 @@ function openInvoicePopUp(billIndex, ele) {
                 '&billIndex='+billIndex;
             }
             break;
-        }   
+        }
     }
     window.open(finalUrl);
     return false;
 }
 
-    function renderURL(userId, userIndex) { 
+    function renderURL(userId, userIndex) {
         var url = '<%=pUsersURL%>' +
             '&userIndex=' + userIndex +
             '&_' + '<%=pName%>' +
@@ -286,10 +211,10 @@ function openInvoicePopUp(billIndex, ele) {
         if ($('[name=queryType]').val() == 'user') {
             unescaped = unescaped.replace("<mvcPath>", "/ase/customerdetails_action");
             unescaped = unescaped.replace("<Source>", "viewInvoices");
-        } 
+        }
         window.location = unescaped;
     }
-	
+
 
     function UserCategory(index) {
         if (index == '') {
@@ -337,7 +262,7 @@ function openInvoicePopUp(billIndex, ele) {
                 }
                 if (DueDate < currentDate )
                 {
-                return 'Overdue'; 
+                return 'Overdue';
                 }
             }
 		 }
@@ -352,7 +277,7 @@ function openInvoicePopUp(billIndex, ele) {
 	}
 
     function loadDataTable(row){
-		
+
     	oTableChildMbrUsers = jQuery('#alepo-bills-table-'+row['BillIndex']).DataTable({
 	        'processing': true,
 	        'serverSide': true,
@@ -493,7 +418,7 @@ function openInvoicePopUp(billIndex, ele) {
         return str;
     }
 
-	function viewAllocatedPayments() 
+	function viewAllocatedPayments()
     {
       var invoiceArray = new Array();
       invoiceArray = getInvoiceList();
@@ -506,16 +431,16 @@ function openInvoicePopUp(billIndex, ele) {
       else
         return false;
     }
-    
-    
+
+
     function getInvoiceList()
   {
     var tempArray = new Array();
     var index = 0;
     var checkedCount = 0;
-    
+
     var items = document.getElementsByName("deleteItem");
-    
+
     for (i = 0; i < items.length; i++)
     {
           if(items[i].checked)
@@ -535,7 +460,7 @@ function openInvoicePopUp(billIndex, ele) {
     }
     return tempArray;
   }
-    
+
     function returnMenu(index) {
         var str = '';
         str += '<div class="ml-3" onclick="toggleDropdown(this);">';
@@ -559,31 +484,6 @@ function openInvoicePopUp(billIndex, ele) {
         dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
     }
 
-     
-	function getPCInvoiceAmount(billIndex) {
-		var PCInvoiceAmountValue = "";
-		PCInvoiceAmountValue = pcInvoiceAmountMap.get(billIndex);
-		return PCInvoiceAmountValue;
-	}
-
-	function getPCUnpaidAmount(billIndex) {
-		var PCUnpaidAmountValue = "";
-		PCUnpaidAmountValue = pcUnpaidAmountMap.get(billIndex);
-		return PCUnpaidAmountValue;
-	}
-
-	function getPCPaidAmount(billIndex) {
-		var PCPaidAmountValue = "";
-		PCPaidAmountValue = pcPaidAmountMap.get(billIndex);
-		return PCPaidAmountValue;
-	}
-
-	function getPC(billIndex) {
-		var PCValue = "";
-		PCValue = pcMap.get(billIndex);
-		return PCValue;
-	}
-	
 	function getPaidAmount(row)
 	{
 		var total = row["total@InvoiceAmount"];
@@ -595,76 +495,58 @@ function openInvoicePopUp(billIndex, ele) {
 	}
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableInvoices" 
+<alepo-datatable:datatable tableIdentifier="oTableInvoices"
 	datatableColumns="
 		checkBox,
 		table.a.BillIndex@InvoiceNumber,
 		table.b.UserId,
-		table.a.BillIndex,				
+		table.a.BillIndex,
 		[d]table.a.BillStartDate,
 		[d]table.a.BillEndDate,
-		table.a.total@preferredCurrencyInvoiceAmount,
 		table.a.total@InvoiceAmount,
-		table.a.unpaidAmount@preferredCurrencyUnPaidAmount,
 		table.a.unpaidAmount@UnpaidAmount,
-		table.a.total@preferredCurrencyPaidAmount,
-    	PaidAmount,
 		[d]table.a.createdate,
 	    table.ud.userCategory,
 		[d]table.a.DUEDATE,
         table.a.status,
 		viewInvoice@InvoiceAction,
-		table.b.UserIndex,
-		null" 
+		table.b.UserIndex"
 	searchColumns="<%=searchColumns %>"
-	queryId="ase.invoice.user" 
-	languageKeyPrefix="InvoiceList" 
+	queryId="ase.invoice.user"
+	languageKeyPrefix="InvoiceList"
 	entityClass="<%= Bills.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hiddenColumnsIndex="1,6,8,10,13,17"
-	sortedColumnIndex="1,2,4,5,7,12,17" 
-	aaSorting="[[ 10, 'desc' ]]" 
+	hiddenColumnsIndex="1,4,5,9,13"
+	sortedColumnIndex="1,2,4,5,6,8,13"
+	aaSorting="[[ 8, 'desc' ]]"
 	addVisible="false"
-	deleteVisible="false" 
-	defaultDate="1" 
+	deleteVisible="false"
+	defaultDate="1"
 	autoAlignDates="true"
 	beforecallbackfunction="pushFunctionInvoices"
 	dataColumnToAddDefaultDateSearch="table.a.CreateDate"
 	usePostMethod="true">
-	
+
     <searchColumnValues columnName="table.b.userIndex"><%=ParamUtil.getString(request,"userIndex") %>=<%=ParamUtil.getString(request,"userIndex")  %></searchColumnValues>
     <searchColumnValues columnName="table.a.status">
      <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
-    </searchColumnValues> 
+    </searchColumnValues>
      <searchColumnCriterias columnName="table.a.status">
-    </searchColumnCriterias> 
-	<fnrender columnIndex="6">
-    return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCInvoiceAmount(row["BillIndex@InvoiceNumber"]), '<%=currencyPattern%>');
-	</fnrender>
+    </searchColumnCriterias>
+
+    <fnrender columnIndex="6">
+    return '<%=currencySymbol%>' + ' ' + currencyFormater(row["total@InvoiceAmount"], '<%=currencyPattern%>');
+    </fnrender>
 
     <fnrender columnIndex="7">
-    return '<%=currencySymbol%>' + ' ' + currencyFormater(row["unpaidAmount@preferredCurrencyUnPaidAmount"], '<%=currencyPattern%>');
-</fnrender>
+    return '<%=currencySymbol%>' + ' ' + currencyFormater(row["unpaidAmount@UnpaidAmount"], '<%=currencyPattern%>');
+    </fnrender>
 
-    <fnrender columnIndex="8">
-    	 return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCUnpaidAmount(row["BillIndex@InvoiceNumber"]),'<%=currencyPattern%>');
-  	</fnrender>    
-  	 <fnrender columnIndex="9">
-    return '<%=currencySymbol%>' + ' ' + currencyFormater(row["total@preferredCurrencyPaidAmount"], '<%=currencyPattern%>');
-</fnrender>
-  <fnrender columnIndex="10">
-    	 return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCPaidAmount(row["BillIndex@InvoiceNumber"]),'<%=currencyPattern%>');
-  	</fnrender>
-  	
     <fnrender columnIndex="11">
-    	return getPaidAmount(row);
-</fnrender>
-
-    <fnrender columnIndex="15">
     	return showStatus(row["total@InvoiceAmount"],getPaidAmount(row),row["DUEDATE"],row["status"]);
   	</fnrender>
-    <fnrender columnIndex="16">
+    <fnrender columnIndex="12">
     	return returnMenu(row["BillIndex@InvoiceNumber"]);
   	</fnrender>
   	
