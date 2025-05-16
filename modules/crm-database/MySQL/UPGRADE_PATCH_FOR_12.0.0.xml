@@ -3612,4 +3612,22 @@
     <changeSet author='shubham.mahajan' id='12May2025_17:15:00_tag'>
         <tagDatabase tag='12.3.4_12May2025_17:15:00' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='15May2025_17:30:00'>
+        <comment>SER-13205 : Adding UseExternalTaxService column to taxtypes table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE taxtypes ADD COLUMN UseExternalTaxService TINYINT(4) NULL DEFAULT 0 AFTER INCLUSIVE;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE taxtypes DROP COLUMN UseExternalTaxService;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='15May2025_17:30:00_tag'>
+        <tagDatabase tag='12.3.4_15May2025_17:30:00' />
+    </changeSet>
 </databaseChangeLog>
