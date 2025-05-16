@@ -3,7 +3,11 @@ package com.alepo.se.administrator.web.portlet;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.time.Instant;
@@ -12,9 +16,13 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.Properties;
 import java.util.ResourceBundle;
 
 import org.osgi.framework.Bundle;
+import org.osgi.framework.BundleContext;
+import org.osgi.framework.FrameworkUtil;
 
 
 /**
@@ -27,11 +35,13 @@ import org.osgi.framework.Bundle;
  * troubleshooting.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 public class VersionInfo
 {
+    private static final Log LOGGER = LogFactoryUtil.getLog(VersionInfo.class);
+    private final BundleContext bundleContext;
 
     String moduleName = StringPool.BLANK;
     String version = StringPool.BLANK;
@@ -43,6 +53,12 @@ public class VersionInfo
     String buildOn;
     String lastModifiedOn;
 
+    /**
+     * Default constructor that initializes the BundleContext
+     */
+    public VersionInfo() {
+        this.bundleContext = FrameworkUtil.getBundle(VersionInfo.class).getBundleContext();
+    }
 
     /**
      * Retrieves the name of the module.
@@ -341,8 +357,7 @@ public class VersionInfo
      *
      * @AIGeneratedComment.
      */
-    public VersionInfo build(Bundle bundle)
-    {
+    public VersionInfo build(Bundle bundle) throws IOException {
         try
         {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -367,9 +382,18 @@ public class VersionInfo
                 this.setCommitId(resourceBundle.getString("git.commit.id"));
             }
         }
-        catch (Exception e)
-        {
-            // TODO: handle exception
+        catch (Exception e) {
+            LOGGER.error("Error loading ResourceBundle, attempting alternative approaches", e);
+            String[] commonLocations = {
+                    "git.properties",
+                    "META-INF/git.properties",
+                    "WEB-INF/classes/git.properties",
+                    "OSGI-INF/git.properties",
+                    "git/git.properties"
+            };
+            if (!tryDirectPathLookup(bundle, commonLocations)) {
+                tryFragmentHostBundle(bundle, commonLocations);
+            }
         }
         return this;
     }
@@ -388,5 +412,74 @@ public class VersionInfo
     public String toString()
     {
         return moduleName + ":" + version + ":" + revision + ":" + pluginName + ":" + branch + ":" + buildOn + ":" + lastModifiedOn;
+    }
+
+    // Helper method to load git properties from a URL
+    private boolean loadGitProperties(Bundle bundle, URL gitPropertiesUrl) {
+        Properties gitProps = new Properties();
+        try (InputStream input = gitPropertiesUrl.openStream()) {
+            gitProps.load(input);
+
+            this.setVersion(bundle.getHeaders().get("Bundle-Version"));
+            this.setBranch(gitProps.getProperty("git.branch"));
+            this.setRevision(gitProps.getProperty("git.commit.id.abbrev"));
+            this.setTags(Objects.requireNonNullElse(gitProps.getProperty("git.tags"),
+                    Objects.requireNonNullElse(gitProps.getProperty("git.closest.tag.name"), StringPool.BLANK)));
+            this.setCommitId(gitProps.getProperty("git.commit.id"));
+            return true;
+        } catch (Exception e) {
+            LOGGER.warn("Failed to load git properties from URL: " + gitPropertiesUrl, e);
+            return false;
+        }
+    }
+
+    // Try direct path lookup for git.properties
+    private boolean tryDirectPathLookup(Bundle bundle, String[] locations) {
+        for (String location : locations) {
+            URL gitPropertiesUrl = bundle.getEntry(location);
+            if (gitPropertiesUrl != null) {
+                return loadGitProperties(bundle, gitPropertiesUrl);
+            }
+        }
+        LOGGER.debug("Could not find git.properties in common locations for bundle: " + bundle.getSymbolicName());
+        return false;
+    }
+
+    // Try to get git.properties from host bundle if this is a fragment
+    private boolean tryFragmentHostBundle(Bundle bundle, String[] locations) {
+        Optional<String> fragmentHostOpt = Optional.ofNullable(bundle.getHeaders().get("Fragment-Host"))
+                .map(Object::toString);
+
+        if (!fragmentHostOpt.isPresent()) {
+            return false;
+        }
+
+        String fragmentHost = fragmentHostOpt.get();
+        // Extract host bundle symbolic name (remove version if present)
+        String hostSymbolicName = fragmentHost.contains(";") ?
+                fragmentHost.substring(0, fragmentHost.indexOf(";")).trim() :
+                fragmentHost.trim();
+
+        Optional<Bundle> hostBundleOpt = findBundleByName(hostSymbolicName);
+        return hostBundleOpt.map(hostBundle -> tryDirectPathLookup(hostBundle, locations))
+                .orElse(false);
+    }
+
+    // Helper to find a bundle by its symbolic name
+    private Optional<Bundle> findBundleByName(String symbolicName) {
+        Bundle[] allBundles = bundleContext.getBundles();
+        if (allBundles == null || allBundles.length == 0) {
+            LOGGER.warn("No bundles found in BundleContext");
+            return Optional.empty();
+        }
+
+        for (Bundle b : allBundles) {
+            if (b.getSymbolicName().equals(symbolicName)) {
+                return Optional.of(b);
+            }
+        }
+
+        LOGGER.debug("Could not find bundle with symbolic name: " + symbolicName);
+        return Optional.empty();
     }
 }
