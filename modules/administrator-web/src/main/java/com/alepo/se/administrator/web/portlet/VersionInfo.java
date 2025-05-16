@@ -3,6 +3,8 @@ package com.alepo.se.administrator.web.portlet;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -12,9 +14,14 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Properties;
+import java.util.ResourceBundle;
 
 import org.osgi.framework.Bundle;
+import org.osgi.framework.BundleContext;
 import org.osgi.framework.FrameworkUtil;
 
 
@@ -33,7 +40,9 @@ import org.osgi.framework.FrameworkUtil;
  */
 public class VersionInfo
 {
-    
+    private static final Log LOGGER = LogFactoryUtil.getLog(VersionInfo.class);
+    private final BundleContext bundleContext;
+
     String moduleName = StringPool.BLANK;
     String version = StringPool.BLANK;
     String revision = StringPool.BLANK;
@@ -44,6 +53,12 @@ public class VersionInfo
     String buildOn;
     String lastModifiedOn;
 
+    /**
+     * Default constructor that initializes the BundleContext
+     */
+    public VersionInfo() {
+        this.bundleContext = FrameworkUtil.getBundle(VersionInfo.class).getBundleContext();
+    }
 
     /**
      * Retrieves the name of the module.
@@ -368,6 +383,7 @@ public class VersionInfo
             }
         }
         catch (Exception e) {
+            LOGGER.error("Error loading ResourceBundle, attempting alternative approaches", e);
             String[] commonLocations = {
                     "git.properties",
                     "META-INF/git.properties",
@@ -412,6 +428,7 @@ public class VersionInfo
             this.setCommitId(gitProps.getProperty("git.commit.id"));
             return true;
         } catch (Exception e) {
+            LOGGER.warn("Failed to load git properties from URL: " + gitPropertiesUrl, e);
             return false;
         }
     }
@@ -424,35 +441,45 @@ public class VersionInfo
                 return loadGitProperties(bundle, gitPropertiesUrl);
             }
         }
+        LOGGER.debug("Could not find git.properties in common locations for bundle: " + bundle.getSymbolicName());
         return false;
     }
 
     // Try to get git.properties from host bundle if this is a fragment
     private boolean tryFragmentHostBundle(Bundle bundle, String[] locations) {
-        if (bundle.getHeaders().get("Fragment-Host") == null)
+        Optional<String> fragmentHostOpt = Optional.ofNullable(bundle.getHeaders().get("Fragment-Host"))
+                .map(Object::toString);
+
+        if (!fragmentHostOpt.isPresent()) {
             return false;
-        String fragmentHost = bundle.getHeaders().get("Fragment-Host").toString();
+        }
+
+        String fragmentHost = fragmentHostOpt.get();
         // Extract host bundle symbolic name (remove version if present)
         String hostSymbolicName = fragmentHost.contains(";") ?
                 fragmentHost.substring(0, fragmentHost.indexOf(";")).trim() :
                 fragmentHost.trim();
-        Bundle hostBundle = findBundleByName(hostSymbolicName);
-        if (hostBundle != null) {
-            return tryDirectPathLookup(hostBundle, locations);
-        }
-        return false;
+
+        Optional<Bundle> hostBundleOpt = findBundleByName(hostSymbolicName);
+        return hostBundleOpt.map(hostBundle -> tryDirectPathLookup(hostBundle, locations))
+                .orElse(false);
     }
 
     // Helper to find a bundle by its symbolic name
-    private Bundle findBundleByName(String symbolicName) {
-        Bundle[] allBundles = FrameworkUtil.getBundle(VersionInfo.class).getBundleContext().getBundles();
-        if (allBundles != null) {
-            for (Bundle b : allBundles) {
-                if (b.getSymbolicName().equals(symbolicName)) {
-                    return b;
-                }
+    private Optional<Bundle> findBundleByName(String symbolicName) {
+        Bundle[] allBundles = bundleContext.getBundles();
+        if (allBundles == null || allBundles.length == 0) {
+            LOGGER.warn("No bundles found in BundleContext");
+            return Optional.empty();
+        }
+
+        for (Bundle b : allBundles) {
+            if (b.getSymbolicName().equals(symbolicName)) {
+                return Optional.of(b);
             }
         }
-        return null;
+
+        LOGGER.debug("Could not find bundle with symbolic name: " + symbolicName);
+        return Optional.empty();
     }
 }
