@@ -2055,24 +2055,81 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
     }
 
 
-    public long getColumnBitmask()
+    @JSON
+    @Override
+    public String getTaxExemptionCode()
     {
-        if (_columnBitmask > 0)
+        if (_taxExemptionCode == null)
         {
-            return _columnBitmask;
+            return "";
         }
-        if ((_columnOriginalValues == null) || (_columnOriginalValues == Collections.EMPTY_MAP))
+        else
+        {
+            return _taxExemptionCode;
+        }
+    }
+
+
+    @Override
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
         {
             _setColumnOriginalValues();
         }
-        for (Map.Entry<String, Object> entry : _columnOriginalValues.entrySet())
+        _taxExemptionCode = taxExemptionCode;
+    }
+
+
+    @JSON
+    @Override
+    public String getTaxSitusRule()
+    {
+        if (_taxSitusRule == null)
         {
-            if (entry.getValue() != getColumnValue(entry.getKey()))
-            {
-                _columnBitmask |= _columnBitmasks.get(entry.getKey());
-            }
+            return "";
         }
-        return _columnBitmask;
+        else
+        {
+            return _taxSitusRule;
+        }
+    }
+
+
+    @Override
+    public void setTaxSitusRule(String taxSitusRule)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _taxSitusRule = taxSitusRule;
+    }
+
+
+    @JSON
+    @Override
+    public String getRegulatoryCode()
+    {
+        if (_regulatoryCode == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _regulatoryCode;
+        }
+    }
+
+
+    @Override
+    public void setRegulatoryCode(String regulatoryCode)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _regulatoryCode = regulatoryCode;
     }
 
 
@@ -2849,82 +2906,5 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
-
-    public static long getColumnBitmask(String columnName)
-    {
-        return _columnBitmasks.get(columnName);
-    }
-
-    private static final Map<String, Long> _columnBitmasks;
-    static
-    {
-        Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ServiceTransactionIndex", 1L);
-        columnBitmasks.put("ServiceIndex", 2L);
-        columnBitmasks.put("userIndex", 4L);
-        columnBitmasks.put("ServicePurchaseDate", 8L);
-        columnBitmasks.put("ServiceActivationDate", 16L);
-        columnBitmasks.put("StartDate", 32L);
-        columnBitmasks.put("EndDate", 64L);
-        columnBitmasks.put("InputData1", 128L);
-        columnBitmasks.put("InputData2", 256L);
-        columnBitmasks.put("InputData3", 512L);
-        columnBitmasks.put("InputData4", 1024L);
-        columnBitmasks.put("InputData5", 2048L);
-        columnBitmasks.put("InputData6", 4096L);
-        columnBitmasks.put("InputData7", 8192L);
-        columnBitmasks.put("InputData8", 16384L);
-        columnBitmasks.put("InputData9", 32768L);
-        columnBitmasks.put("InputData10", 65536L);
-        columnBitmasks.put("ProvisioningStatus", 131072L);
-        columnBitmasks.put("State", 262144L);
-        columnBitmasks.put("ServiceBillState", 524288L);
-        columnBitmasks.put("ServiceCycleCount", 1048576L);
-        columnBitmasks.put("AlertsCount", 2097152L);
-        columnBitmasks.put("ServiceOptionIndex", 4194304L);
-        columnBitmasks.put("inputData11", 8388608L);
-        columnBitmasks.put("InputData12", 16777216L);
-        columnBitmasks.put("InputData13", 33554432L);
-        columnBitmasks.put("InputData14", 67108864L);
-        columnBitmasks.put("InputData15", 134217728L);
-        columnBitmasks.put("InputData16", 268435456L);
-        columnBitmasks.put("InputData17", 536870912L);
-        columnBitmasks.put("InputData18", 1073741824L);
-        columnBitmasks.put("InputData19", 2147483648L);
-        columnBitmasks.put("InputData20", 4294967296L);
-        columnBitmasks.put("InputData21", 8589934592L);
-        columnBitmasks.put("InputData22", 17179869184L);
-        columnBitmasks.put("InputData23", 34359738368L);
-        columnBitmasks.put("InputData24", 68719476736L);
-        columnBitmasks.put("InputData25", 137438953472L);
-        columnBitmasks.put("InputData26", 274877906944L);
-        columnBitmasks.put("InputData27", 549755813888L);
-        columnBitmasks.put("InputData28", 1099511627776L);
-        columnBitmasks.put("InputData29", 2199023255552L);
-        columnBitmasks.put("InputData30", 4398046511104L);
-        columnBitmasks.put("PlanIndex", 8796093022208L);
-        columnBitmasks.put("ServiceTokens", 17592186044416L);
-        columnBitmasks.put("RatingTokens", 35184372088832L);
-        columnBitmasks.put("PriorityTokens", 70368744177664L);
-        columnBitmasks.put("SuspendDate", 140737488355328L);
-        columnBitmasks.put("barringStatus", 281474976710656L);
-        columnBitmasks.put("lastHistoryIndex", 562949953421312L);
-        columnBitmasks.put("Deposit", 1125899906842624L);
-        columnBitmasks.put("DepositWaiverAmount", 2251799813685248L);
-        columnBitmasks.put("subscriptionIdentifierIndex", 4503599627370496L);
-        columnBitmasks.put("SetupFeeWaiverAmount", 9007199254740992L);
-        columnBitmasks.put("Item", 18014398509481984L);
-        columnBitmasks.put("renewalOptions", 36028797018963968L);
-        columnBitmasks.put("billingActionPerformed", 72057594037927936L);
-        columnBitmasks.put("LastModify", 144115188075855872L);
-        columnBitmasks.put("SubscriptionIndex", 288230376151711744L);
-        columnBitmasks.put("ProrateCoefficient", 576460752303423488L);
-        columnBitmasks.put("TaxExemptionCode", 1152921504606846976L);
-        columnBitmasks.put("TaxSitusRule", 2305843009213693952L);
-        columnBitmasks.put("RegulatoryCode", 4611686018427387904L);
-        _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
-    }
-    private long _columnBitmask;
     private ServicesTransactions _escapedModel;
 }
