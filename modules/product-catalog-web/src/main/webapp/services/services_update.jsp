@@ -208,6 +208,7 @@ function convertCommand(){
 						</alepo-core:div>
 						
 				</alepo-core:div>
+				<alepo-core:div dependson="provisioningHooks">
 				<fieldset>
 					<legend><label><alepo-core:message key="SERVICES_PROVISIONING" /></label></legend>
 					<div class="colapse-section">
@@ -288,6 +289,7 @@ function convertCommand(){
 				    <%} %>
 					</div>
 				</fieldset>
+				</alepo-core:div>
 				<alepo-core:div class="actions alepo-card-footer mx-2">
 				 <%if(request.getParameter("clone")!=null){%>
 				  <alepo-core:submit  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return clone();"/>
