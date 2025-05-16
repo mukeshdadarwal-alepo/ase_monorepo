@@ -3,7 +3,6 @@
 
 <%
     actionURL.setParameter("ENTITY", UserGroupExtended.class.getName());
-			//actionURL.setParameter("mvcPath", "/usergroup/usergroup_form.jsp");
 
 			long recId = ParamUtil.getLong(request, "recId", 0);
 
@@ -44,10 +43,8 @@
 
 			}
 
-			//String strutsPath = "/ase/usergroup_action";
 			PortletURL deleteUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
 					themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-			//deleteUrl.setParameter("mvcPath","/usergroup/usergroup_form.jsp");
 			deleteUrl.setParameter("CMD", "deleteUserGroups");
 			deleteUrl.setParameter("ENTITY", UserGroup.class.getName());
 			deleteUrl.setParameter("deleteItem", new String[]{group.getUserGroupId() + ""});
@@ -69,9 +66,10 @@
 	 <%} else {%>
 		 makeAjaxSubmit('alepo-usergroup-fm', false, false);
 	 <%}%>	 
-	 
+	
  });
 
+  
  function getEditUrl(pKey)
  {
  	var url="<%=editURL%>";
@@ -80,11 +78,52 @@
 	}
 	function onSuccessExecute(data) {
 		if (data.entity == null) {
+			
 
 		} else {
 			getEditUrl(data.entity.UserGroupId);
 		}
 	}
+</script>
+<script type="text/javascript">
+function deleteUserGroup() {
+    if(confirm('Are you sure you want to delete this record?')) {
+        var formElement = $('#alepo-usergroup-fm');        
+        clearAlert();
+        var actionHTML = formElement.find('.actions').html();
+        showProgressAlert(formElement, "Processing request!");
+        jQuery.ajax({
+            url: '<%=deleteUrl%>',
+            type: 'POST',
+            dataType: 'json',
+            data: formElement.serialize(),
+            success: function(data) {
+                clearAlert();
+                
+                if (isSucceeded(data.statusCode)) {
+                    showSuccessAlert(formElement, data.statusText || "Record(s) Deleted Successfully");                   
+                    setTimeout(function() {
+                        window.location = '<%=cancelURL%>';
+                    }, 1500);
+                } else {
+                    showErrorAlert(formElement, data.statusText || "Error deleting user group");
+                    formElement.find('.actions').html(actionHTML);
+                }
+            },
+            error: function(xhr, status, error) {
+                clearAlert();                
+                var errorMessage = "Error deleting user group";
+                if (xhr.responseJSON && xhr.responseJSON.statusText) {
+                    errorMessage = xhr.responseJSON.statusText;
+                }
+                showErrorAlert(formElement, errorMessage);                
+                formElement.find('.actions').html(actionHTML);
+                console.error("Error deleting user group: ", error);
+            }
+        });
+    }
+    return false;
+}
 </script>
 <div class="card">
 <form id="alepo-usergroup-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
@@ -132,9 +171,9 @@
 			if (recId != 0)
 			{
 		  %>
-		  <button type="button" class="btn btn-outline-danger" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}">
-			<i class="fa-regular fa-trash-can btn-outline-icon"></i>
-			<liferay-ui:message key="DELETE"/>
+		  <button type="button" class="btn btn-outline-danger" onclick="deleteUserGroup()">
+			    <i class="fa-regular fa-trash-can btn-outline-icon"></i>
+			    <liferay-ui:message key="DELETE"/>
 		  </button>
 		  <%
 			}

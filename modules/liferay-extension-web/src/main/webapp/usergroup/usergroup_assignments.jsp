@@ -1,3 +1,4 @@
+<alepo-core:div class="card">
 	<alepo-core:div  id="alepo-liferay-tabs">
 		<liferay-ui:tabs names="USERGROUPASSIGNMEMBERS,USERGROUPMEMBERS" param="recId" refresh="false" >
 			<liferay-ui:section>
@@ -14,3 +15,4 @@
 			</liferay-ui:section>
 		</liferay-ui:tabs>
 	</alepo-core:div>
+</alepo-core:div>	
