@@ -70,31 +70,32 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
      * model instance should use the <code>Subscriber</code> interface instead.
      */
     public static final String TABLE_NAME = "users";
-    public static final Object[][] TABLE_COLUMNS = {{"UserIndex", Types.BIGINT}, {"UserId", Types.VARCHAR}, {"Location", Types.VARCHAR},
-            {"Password", Types.VARCHAR}, {"ExpiryDate", Types.TIMESTAMP}, {"StartDate", Types.TIMESTAMP}, {"SuspendDate", Types.TIMESTAMP},
-            {"UserActive", Types.BOOLEAN}, {"BillingPolicyIndex", Types.BIGINT}, {"UserPaymentBalance", Types.DOUBLE}, {"Lockout", Types.BOOLEAN},
-            {"LockoutTime", Types.TIMESTAMP}, {"LockoutCount", Types.INTEGER}, {"GracePeriodExpiration", Types.TIMESTAMP},
-            {"GracePeriodDays", Types.INTEGER}, {"ReferralCount", Types.INTEGER}, {"ReferredByUserIndex", Types.INTEGER},
-            {"BillingCycle", Types.INTEGER}, {"PlanIndex", Types.BIGINT}, {"DepositPaid", Types.DOUBLE}, {"OldPlanIndex", Types.BIGINT},
-            {"PasswordEncryptionMethod", Types.INTEGER}, {"enableSelfCare", Types.BOOLEAN}, {"forceChangePassword", Types.BOOLEAN},
-            {"itemizedBill", Types.BOOLEAN}, {"BarringStatus", Types.INTEGER}, {"SuspensionEndDate", Types.TIMESTAMP}, {"Usertokens", Types.VARCHAR},
-            {"HotLineStatus", Types.INTEGER}, {"DunningActionStatus", Types.INTEGER}, {"BalanceTriggerThresholdsDn", Types.VARCHAR},
-            {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
-            {"CustomField5", Types.VARCHAR}, {"CustomField6", Types.VARCHAR}, {"CustomField7", Types.VARCHAR}, {"CustomField8", Types.VARCHAR},
-            {"CustomField9", Types.VARCHAR}, {"CustomField10", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE},
-            {"CustomNumField3", Types.DOUBLE}, {"CustomNumField4", Types.DOUBLE}, {"CustomNumField5", Types.DOUBLE}, {"LastModify", Types.TIMESTAMP},
-            {"FirstLogon", Types.TIMESTAMP}, {"LastLoginTime", Types.TIMESTAMP}, {"RatingTokens", Types.VARCHAR},
-            {"DiscountPolicyIndex", Types.VARCHAR}, {"AccountStatus", Types.INTEGER}, {"AccountStatusDate", Types.TIMESTAMP},
-            {"FirstActivationDate", Types.TIMESTAMP}, {"ProrateCoefficient", Types.DOUBLE}, {"MaxDebt", Types.BIGINT}, {"PaymentType", Types.INTEGER},
-            {"LockOutReason", Types.VARCHAR}, {"ContractIndex", Types.BIGINT}, {"PurchaseContractDate", Types.TIMESTAMP}, {"pin", Types.VARCHAR},
-            {"deviceToken", Types.VARCHAR}, {"PushNotificationToken", Types.VARCHAR}, {"MauticId", Types.BIGINT},
-            {"ReferralBonusNotification", Types.INTEGER}, {"AutoTopup", Types.INTEGER}, {"AutoTopAssociatedServiceOption", Types.VARCHAR},
-            {"FrequencyPeriod", Types.INTEGER}, {"Frequency", Types.INTEGER}, {"NextUpcomingTopupDate", Types.TIMESTAMP},
-            {"isAffiliate", Types.BOOLEAN}, {"CustomDate1", Types.TIMESTAMP}, {"CustomDate2", Types.TIMESTAMP},
-            {"ReferralDiscountProcessed", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"UserIndex", Types.BIGINT}, {"UserId", Types.VARCHAR},
+            {"Location", Types.VARCHAR}, {"Password", Types.VARCHAR}, {"ExpiryDate", Types.TIMESTAMP}, {"StartDate", Types.TIMESTAMP},
+            {"SuspendDate", Types.TIMESTAMP}, {"UserActive", Types.BOOLEAN}, {"BillingPolicyIndex", Types.BIGINT},
+            {"UserPaymentBalance", Types.DOUBLE}, {"Lockout", Types.BOOLEAN}, {"LockoutTime", Types.TIMESTAMP}, {"LockoutCount", Types.INTEGER},
+            {"GracePeriodExpiration", Types.TIMESTAMP}, {"GracePeriodDays", Types.INTEGER}, {"ReferralCount", Types.INTEGER},
+            {"ReferredByUserIndex", Types.INTEGER}, {"BillingCycle", Types.INTEGER}, {"PlanIndex", Types.BIGINT}, {"DepositPaid", Types.DOUBLE},
+            {"OldPlanIndex", Types.BIGINT}, {"PasswordEncryptionMethod", Types.INTEGER}, {"enableSelfCare", Types.BOOLEAN},
+            {"forceChangePassword", Types.BOOLEAN}, {"itemizedBill", Types.BOOLEAN}, {"BarringStatus", Types.INTEGER},
+            {"SuspensionEndDate", Types.TIMESTAMP}, {"Usertokens", Types.VARCHAR}, {"HotLineStatus", Types.INTEGER},
+            {"DunningActionStatus", Types.INTEGER}, {"BalanceTriggerThresholdsDn", Types.VARCHAR}, {"CustomField1", Types.VARCHAR},
+            {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR},
+            {"CustomField6", Types.VARCHAR}, {"CustomField7", Types.VARCHAR}, {"CustomField8", Types.VARCHAR}, {"CustomField9", Types.VARCHAR},
+            {"CustomField10", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE},
+            {"CustomNumField4", Types.DOUBLE}, {"CustomNumField5", Types.DOUBLE}, {"LastModify", Types.TIMESTAMP}, {"FirstLogon", Types.TIMESTAMP},
+            {"LastLoginTime", Types.TIMESTAMP}, {"RatingTokens", Types.VARCHAR}, {"DiscountPolicyIndex", Types.VARCHAR},
+            {"AccountStatus", Types.INTEGER}, {"AccountStatusDate", Types.TIMESTAMP}, {"FirstActivationDate", Types.TIMESTAMP},
+            {"ProrateCoefficient", Types.DOUBLE}, {"MaxDebt", Types.BIGINT}, {"PaymentType", Types.INTEGER}, {"LockOutReason", Types.VARCHAR},
+            {"ContractIndex", Types.BIGINT}, {"PurchaseContractDate", Types.TIMESTAMP}, {"pin", Types.VARCHAR}, {"deviceToken", Types.VARCHAR},
+            {"PushNotificationToken", Types.VARCHAR}, {"MauticId", Types.BIGINT}, {"ReferralBonusNotification", Types.INTEGER},
+            {"AutoTopup", Types.INTEGER}, {"AutoTopAssociatedServiceOption", Types.VARCHAR}, {"FrequencyPeriod", Types.INTEGER},
+            {"Frequency", Types.INTEGER}, {"NextUpcomingTopupDate", Types.TIMESTAMP}, {"isAffiliate", Types.BOOLEAN},
+            {"CustomDate1", Types.TIMESTAMP}, {"CustomDate2", Types.TIMESTAMP}, {"ReferralDiscountProcessed", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Location", Types.VARCHAR);
@@ -170,7 +171,7 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
         TABLE_COLUMNS_MAP.put("CustomDate2", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("ReferralDiscountProcessed", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table users (UserIndex LONG not null primary key,UserId VARCHAR(75) null,Location VARCHAR(75) null,Password VARCHAR(75) null,ExpiryDate DATE null,StartDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,BillingPolicyIndex LONG,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex LONG,DepositPaid DOUBLE,OldPlanIndex LONG,PasswordEncryptionMethod INTEGER,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,itemizedBill BOOLEAN,BarringStatus INTEGER,SuspensionEndDate DATE null,Usertokens VARCHAR(75) null,HotLineStatus INTEGER,DunningActionStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,LastModify DATE null,FirstLogon DATE null,LastLoginTime DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,ProrateCoefficient DOUBLE,MaxDebt LONG,PaymentType INTEGER,LockOutReason VARCHAR(75) null,ContractIndex LONG,PurchaseContractDate DATE null,pin VARCHAR(75) null,deviceToken VARCHAR(75) null,PushNotificationToken VARCHAR(75) null,MauticId LONG,ReferralBonusNotification INTEGER,AutoTopup INTEGER,AutoTopAssociatedServiceOption VARCHAR(75) null,FrequencyPeriod INTEGER,Frequency INTEGER,NextUpcomingTopupDate DATE null,isAffiliate BOOLEAN,CustomDate1 DATE null,CustomDate2 DATE null,ReferralDiscountProcessed INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table users (companyId LONG,UserIndex LONG not null primary key,UserId VARCHAR(75) null,Location VARCHAR(75) null,Password VARCHAR(75) null,ExpiryDate DATE null,StartDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,BillingPolicyIndex LONG,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex LONG,DepositPaid DOUBLE,OldPlanIndex LONG,PasswordEncryptionMethod INTEGER,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,itemizedBill BOOLEAN,BarringStatus INTEGER,SuspensionEndDate DATE null,Usertokens VARCHAR(75) null,HotLineStatus INTEGER,DunningActionStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,LastModify DATE null,FirstLogon DATE null,LastLoginTime DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,ProrateCoefficient DOUBLE,MaxDebt LONG,PaymentType INTEGER,LockOutReason VARCHAR(75) null,ContractIndex LONG,PurchaseContractDate DATE null,pin VARCHAR(75) null,deviceToken VARCHAR(75) null,PushNotificationToken VARCHAR(75) null,MauticId LONG,ReferralBonusNotification INTEGER,AutoTopup INTEGER,AutoTopAssociatedServiceOption VARCHAR(75) null,FrequencyPeriod INTEGER,Frequency INTEGER,NextUpcomingTopupDate DATE null,isAffiliate BOOLEAN,CustomDate1 DATE null,CustomDate2 DATE null,ReferralDiscountProcessed INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table users";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriber.subscriberIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY users.UserIndex ASC";
@@ -212,6 +213,7 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
             return null;
         }
         Subscriber model = new SubscriberImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setSubscriberId(soapModel.getSubscriberId());
         model.setLocation(soapModel.getLocation());
@@ -432,6 +434,8 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
     {
         Map<String, Function<Subscriber, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Subscriber, Object>>();
         Map<String, BiConsumer<Subscriber, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Subscriber, ?>>();
+        attributeGetterFunctions.put("companyId", Subscriber::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Subscriber, Long>) Subscriber::setCompanyId);
         attributeGetterFunctions.put("subscriberIndex", Subscriber::getSubscriberIndex);
         attributeSetterBiConsumers.put("subscriberIndex", (BiConsumer<Subscriber, Long>) Subscriber::setSubscriberIndex);
         attributeGetterFunctions.put("subscriberId", Subscriber::getSubscriberId);
@@ -583,6 +587,36 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
         attributeSetterBiConsumers.put("referralDiscountProcessed", (BiConsumer<Subscriber, Integer>) Subscriber::setReferralDiscountProcessed);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -2219,7 +2253,7 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Subscriber.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Subscriber.class.getName(), getPrimaryKey());
     }
 
 
@@ -2247,6 +2281,7 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
     public Object clone()
     {
         SubscriberImpl subscriberImpl = new SubscriberImpl();
+        subscriberImpl.setCompanyId(getCompanyId());
         subscriberImpl.setSubscriberIndex(getSubscriberIndex());
         subscriberImpl.setSubscriberId(getSubscriberId());
         subscriberImpl.setLocation(getLocation());
@@ -2409,6 +2444,7 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
     public CacheModel<Subscriber> toCacheModel()
     {
         SubscriberCacheModel subscriberCacheModel = new SubscriberCacheModel();
+        subscriberCacheModel.companyId = getCompanyId();
         subscriberCacheModel.subscriberIndex = getSubscriberIndex();
         subscriberCacheModel.subscriberId = getSubscriberId();
         String subscriberId = subscriberCacheModel.subscriberId;
@@ -2785,6 +2821,7 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
         private static final Function<InvocationHandler, Subscriber> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _subscriberIndex;
     private String _subscriberId;
     private String _location;
@@ -2890,6 +2927,7 @@ public class SubscriberModelImpl extends BaseModelImpl<Subscriber> implements Su
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("UserIndex", _subscriberIndex);
         _columnOriginalValues.put("UserId", _subscriberId);
         _columnOriginalValues.put("Location", _location);

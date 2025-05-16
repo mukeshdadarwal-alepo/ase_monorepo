@@ -73,15 +73,16 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
      * instead.
      */
     public static final String TABLE_NAME = "blogs";
-    public static final Object[][] TABLE_COLUMNS = {{"BlogIndex", Types.BIGINT}, {"CNF1", Types.BIGINT}, {"CNF2", Types.INTEGER},
-            {"CNF3", Types.BIGINT}, {"CNF4", Types.INTEGER}, {"CNF5", Types.BIGINT}, {"DF1", Types.TIMESTAMP}, {"DF2", Types.TIMESTAMP},
-            {"DF3", Types.TIMESTAMP}, {"DF4", Types.TIMESTAMP}, {"DF5", Types.TIMESTAMP}, {"CF1", Types.VARCHAR}, {"CF2", Types.VARCHAR},
-            {"CF3", Types.VARCHAR}, {"CF4", Types.VARCHAR}, {"CF5", Types.VARCHAR}, {"CF6", Types.VARCHAR}, {"CF7", Types.VARCHAR},
-            {"CF8", Types.VARCHAR}, {"CF9", Types.VARCHAR}, {"CF10", Types.VARCHAR}, {"CF11", Types.VARCHAR}, {"CF12", Types.VARCHAR},
-            {"CF13", Types.VARCHAR}, {"CF14", Types.VARCHAR}, {"CF15", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"BlogIndex", Types.BIGINT}, {"CNF1", Types.BIGINT},
+            {"CNF2", Types.INTEGER}, {"CNF3", Types.BIGINT}, {"CNF4", Types.INTEGER}, {"CNF5", Types.BIGINT}, {"DF1", Types.TIMESTAMP},
+            {"DF2", Types.TIMESTAMP}, {"DF3", Types.TIMESTAMP}, {"DF4", Types.TIMESTAMP}, {"DF5", Types.TIMESTAMP}, {"CF1", Types.VARCHAR},
+            {"CF2", Types.VARCHAR}, {"CF3", Types.VARCHAR}, {"CF4", Types.VARCHAR}, {"CF5", Types.VARCHAR}, {"CF6", Types.VARCHAR},
+            {"CF7", Types.VARCHAR}, {"CF8", Types.VARCHAR}, {"CF9", Types.VARCHAR}, {"CF10", Types.VARCHAR}, {"CF11", Types.VARCHAR},
+            {"CF12", Types.VARCHAR}, {"CF13", Types.VARCHAR}, {"CF14", Types.VARCHAR}, {"CF15", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("BlogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CNF1", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CNF2", Types.INTEGER);
@@ -109,7 +110,7 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
         TABLE_COLUMNS_MAP.put("CF14", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("CF15", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table blogs (BlogIndex LONG not null primary key,CNF1 LONG,CNF2 INTEGER,CNF3 LONG,CNF4 INTEGER,CNF5 LONG,DF1 DATE null,DF2 DATE null,DF3 DATE null,DF4 DATE null,DF5 DATE null,CF1 VARCHAR(75) null,CF2 VARCHAR(75) null,CF3 VARCHAR(75) null,CF4 VARCHAR(75) null,CF5 VARCHAR(75) null,CF6 VARCHAR(75) null,CF7 VARCHAR(75) null,CF8 VARCHAR(75) null,CF9 VARCHAR(75) null,CF10 VARCHAR(75) null,CF11 VARCHAR(75) null,CF12 VARCHAR(75) null,CF13 VARCHAR(75) null,CF14 VARCHAR(75) null,CF15 VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table blogs (companyId LONG,BlogIndex LONG not null primary key,CNF1 LONG,CNF2 INTEGER,CNF3 LONG,CNF4 INTEGER,CNF5 LONG,DF1 DATE null,DF2 DATE null,DF3 DATE null,DF4 DATE null,DF5 DATE null,CF1 VARCHAR(75) null,CF2 VARCHAR(75) null,CF3 VARCHAR(75) null,CF4 VARCHAR(75) null,CF5 VARCHAR(75) null,CF6 VARCHAR(75) null,CF7 VARCHAR(75) null,CF8 VARCHAR(75) null,CF9 VARCHAR(75) null,CF10 VARCHAR(75) null,CF11 VARCHAR(75) null,CF12 VARCHAR(75) null,CF13 VARCHAR(75) null,CF14 VARCHAR(75) null,CF15 VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table blogs";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberAccount.accountIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY blogs.BlogIndex ASC";
@@ -120,12 +121,17 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ACCOUNTINDEX_COLUMN_BITMASK = 2L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ACCOUNTINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -161,6 +167,7 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
             return null;
         }
         SubscriberAccount model = new SubscriberAccountImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAccountIndex(soapModel.getAccountIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setStatus(soapModel.getStatus());
@@ -333,6 +340,8 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
     {
         Map<String, Function<SubscriberAccount, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubscriberAccount, Object>>();
         Map<String, BiConsumer<SubscriberAccount, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubscriberAccount, ?>>();
+        attributeGetterFunctions.put("companyId", SubscriberAccount::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SubscriberAccount, Long>) SubscriberAccount::setCompanyId);
         attributeGetterFunctions.put("accountIndex", SubscriberAccount::getAccountIndex);
         attributeSetterBiConsumers.put("accountIndex", (BiConsumer<SubscriberAccount, Long>) SubscriberAccount::setAccountIndex);
         attributeGetterFunctions.put("subscriberIndex", SubscriberAccount::getSubscriberIndex);
@@ -396,6 +405,36 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
                 (BiConsumer<SubscriberAccount, String>) SubscriberAccount::setEncryptedCustomField15);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1040,7 +1079,7 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SubscriberAccount.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SubscriberAccount.class.getName(), getPrimaryKey());
     }
 
 
@@ -1068,6 +1107,7 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
     public Object clone()
     {
         SubscriberAccountImpl subscriberAccountImpl = new SubscriberAccountImpl();
+        subscriberAccountImpl.setCompanyId(getCompanyId());
         subscriberAccountImpl.setAccountIndex(getAccountIndex());
         subscriberAccountImpl.setSubscriberIndex(getSubscriberIndex());
         subscriberAccountImpl.setStatus(getStatus());
@@ -1184,6 +1224,7 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
     public CacheModel<SubscriberAccount> toCacheModel()
     {
         SubscriberAccountCacheModel subscriberAccountCacheModel = new SubscriberAccountCacheModel();
+        subscriberAccountCacheModel.companyId = getCompanyId();
         subscriberAccountCacheModel.accountIndex = getAccountIndex();
         subscriberAccountCacheModel.subscriberIndex = getSubscriberIndex();
         subscriberAccountCacheModel.status = getStatus();
@@ -1381,6 +1422,7 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
         private static final Function<InvocationHandler, SubscriberAccount> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _accountIndex;
     private long _subscriberIndex;
     private int _status;
@@ -1439,6 +1481,7 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("BlogIndex", _accountIndex);
         _columnOriginalValues.put("CNF1", _subscriberIndex);
         _columnOriginalValues.put("CNF2", _status);
@@ -1507,32 +1550,33 @@ public class SubscriberAccountModelImpl extends BaseModelImpl<SubscriberAccount>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("BlogIndex", 1L);
-        columnBitmasks.put("CNF1", 2L);
-        columnBitmasks.put("CNF2", 4L);
-        columnBitmasks.put("CNF3", 8L);
-        columnBitmasks.put("CNF4", 16L);
-        columnBitmasks.put("CNF5", 32L);
-        columnBitmasks.put("DF1", 64L);
-        columnBitmasks.put("DF2", 128L);
-        columnBitmasks.put("DF3", 256L);
-        columnBitmasks.put("DF4", 512L);
-        columnBitmasks.put("DF5", 1024L);
-        columnBitmasks.put("CF1", 2048L);
-        columnBitmasks.put("CF2", 4096L);
-        columnBitmasks.put("CF3", 8192L);
-        columnBitmasks.put("CF4", 16384L);
-        columnBitmasks.put("CF5", 32768L);
-        columnBitmasks.put("CF6", 65536L);
-        columnBitmasks.put("CF7", 131072L);
-        columnBitmasks.put("CF8", 262144L);
-        columnBitmasks.put("CF9", 524288L);
-        columnBitmasks.put("CF10", 1048576L);
-        columnBitmasks.put("CF11", 2097152L);
-        columnBitmasks.put("CF12", 4194304L);
-        columnBitmasks.put("CF13", 8388608L);
-        columnBitmasks.put("CF14", 16777216L);
-        columnBitmasks.put("CF15", 33554432L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("BlogIndex", 2L);
+        columnBitmasks.put("CNF1", 4L);
+        columnBitmasks.put("CNF2", 8L);
+        columnBitmasks.put("CNF3", 16L);
+        columnBitmasks.put("CNF4", 32L);
+        columnBitmasks.put("CNF5", 64L);
+        columnBitmasks.put("DF1", 128L);
+        columnBitmasks.put("DF2", 256L);
+        columnBitmasks.put("DF3", 512L);
+        columnBitmasks.put("DF4", 1024L);
+        columnBitmasks.put("DF5", 2048L);
+        columnBitmasks.put("CF1", 4096L);
+        columnBitmasks.put("CF2", 8192L);
+        columnBitmasks.put("CF3", 16384L);
+        columnBitmasks.put("CF4", 32768L);
+        columnBitmasks.put("CF5", 65536L);
+        columnBitmasks.put("CF6", 131072L);
+        columnBitmasks.put("CF7", 262144L);
+        columnBitmasks.put("CF8", 524288L);
+        columnBitmasks.put("CF9", 1048576L);
+        columnBitmasks.put("CF10", 2097152L);
+        columnBitmasks.put("CF11", 4194304L);
+        columnBitmasks.put("CF12", 8388608L);
+        columnBitmasks.put("CF13", 16777216L);
+        columnBitmasks.put("CF14", 33554432L);
+        columnBitmasks.put("CF15", 67108864L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

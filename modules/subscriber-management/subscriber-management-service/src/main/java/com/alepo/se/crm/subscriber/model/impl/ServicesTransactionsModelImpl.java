@@ -73,12 +73,12 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
      * interface instead.
      */
     public static final String TABLE_NAME = "servicestransactions";
-    public static final Object[][] TABLE_COLUMNS = {{"ServiceTransactionIndex", Types.BIGINT}, {"ServiceIndex", Types.INTEGER},
-            {"userIndex", Types.BIGINT}, {"ServicePurchaseDate", Types.TIMESTAMP}, {"ServiceActivationDate", Types.TIMESTAMP},
-            {"StartDate", Types.TIMESTAMP}, {"EndDate", Types.TIMESTAMP}, {"InputData1", Types.VARCHAR}, {"InputData2", Types.VARCHAR},
-            {"InputData3", Types.VARCHAR}, {"InputData4", Types.VARCHAR}, {"InputData5", Types.VARCHAR}, {"InputData6", Types.VARCHAR},
-            {"InputData7", Types.VARCHAR}, {"InputData8", Types.VARCHAR}, {"InputData9", Types.VARCHAR}, {"InputData10", Types.VARCHAR},
-            {"ProvisioningStatus", Types.INTEGER}, {"State", Types.INTEGER}, {"ServiceBillState", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ServiceTransactionIndex", Types.BIGINT},
+            {"ServiceIndex", Types.INTEGER}, {"userIndex", Types.BIGINT}, {"ServicePurchaseDate", Types.TIMESTAMP},
+            {"ServiceActivationDate", Types.TIMESTAMP}, {"StartDate", Types.TIMESTAMP}, {"EndDate", Types.TIMESTAMP}, {"InputData1", Types.VARCHAR},
+            {"InputData2", Types.VARCHAR}, {"InputData3", Types.VARCHAR}, {"InputData4", Types.VARCHAR}, {"InputData5", Types.VARCHAR},
+            {"InputData6", Types.VARCHAR}, {"InputData7", Types.VARCHAR}, {"InputData8", Types.VARCHAR}, {"InputData9", Types.VARCHAR},
+            {"InputData10", Types.VARCHAR}, {"ProvisioningStatus", Types.INTEGER}, {"State", Types.INTEGER}, {"ServiceBillState", Types.INTEGER},
             {"ServiceCycleCount", Types.INTEGER}, {"AlertsCount", Types.INTEGER}, {"ServiceOptionIndex", Types.INTEGER},
             {"inputData11", Types.VARCHAR}, {"InputData12", Types.VARCHAR}, {"InputData13", Types.VARCHAR}, {"InputData14", Types.VARCHAR},
             {"InputData15", Types.VARCHAR}, {"InputData16", Types.VARCHAR}, {"InputData17", Types.VARCHAR}, {"InputData18", Types.VARCHAR},
@@ -94,6 +94,7 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceTransactionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("userIndex", Types.BIGINT);
@@ -158,53 +159,13 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
         TABLE_COLUMNS_MAP.put("TaxSitusRule", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("RegulatoryCode", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table servicestransactions (ServiceTransactionIndex LONG not null primary key,ServiceIndex INTEGER,userIndex LONG,ServicePurchaseDate DATE null,ServiceActivationDate DATE null,StartDate DATE null,EndDate DATE null,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,ProvisioningStatus INTEGER,State INTEGER,ServiceBillState INTEGER,ServiceCycleCount INTEGER,AlertsCount INTEGER,ServiceOptionIndex INTEGER,inputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,PlanIndex LONG,ServiceTokens VARCHAR(75) null,RatingTokens VARCHAR(75) null,PriorityTokens VARCHAR(75) null,SuspendDate DATE null,barringStatus INTEGER,lastHistoryIndex LONG,Deposit VARCHAR(75) null,DepositWaiverAmount VARCHAR(75) null,subscriptionIdentifierIndex LONG,SetupFeeWaiverAmount VARCHAR(75) null,Item VARCHAR(75) null,renewalOptions INTEGER,billingActionPerformed INTEGER,LastModify DATE null,SubscriptionIndex INTEGER,ProrateCoefficient DOUBLE,TaxExemptionCode VARCHAR(75) null,TaxSitusRule VARCHAR(75) null,RegulatoryCode VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table servicestransactions (companyId LONG,ServiceTransactionIndex LONG not null primary key,ServiceIndex INTEGER,userIndex LONG,ServicePurchaseDate DATE null,ServiceActivationDate DATE null,StartDate DATE null,EndDate DATE null,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,ProvisioningStatus INTEGER,State INTEGER,ServiceBillState INTEGER,ServiceCycleCount INTEGER,AlertsCount INTEGER,ServiceOptionIndex INTEGER,inputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,PlanIndex LONG,ServiceTokens VARCHAR(75) null,RatingTokens VARCHAR(75) null,PriorityTokens VARCHAR(75) null,SuspendDate DATE null,barringStatus INTEGER,lastHistoryIndex LONG,Deposit VARCHAR(75) null,DepositWaiverAmount VARCHAR(75) null,subscriptionIdentifierIndex LONG,SetupFeeWaiverAmount VARCHAR(75) null,Item VARCHAR(75) null,renewalOptions INTEGER,billingActionPerformed INTEGER,LastModify DATE null,SubscriptionIndex INTEGER,ProrateCoefficient DOUBLE,TaxExemptionCode VARCHAR(75) null,TaxSitusRule VARCHAR(75) null,RegulatoryCode VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table servicestransactions";
     public static final String ORDER_BY_JPQL = " ORDER BY servicesTransactions.serviceTransactionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY servicestransactions.ServiceTransactionIndex ASC";
     public static final String DATA_SOURCE = "liferayDataSource";
     public static final String SESSION_FACTORY = "liferaySessionFactory";
     public static final String TX_MANAGER = "liferayTransactionManager";
-    /**
-     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
-     */
-    @Deprecated
-    public static final long ENDDATE_COLUMN_BITMASK = 1L;
-    /**
-     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
-     */
-    @Deprecated
-    public static final long PLANINDEX_COLUMN_BITMASK = 2L;
-    /**
-     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
-     */
-    @Deprecated
-    public static final long SERVICEINDEX_COLUMN_BITMASK = 4L;
-    /**
-     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
-     */
-    @Deprecated
-    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 8L;
-    /**
-     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
-     */
-    @Deprecated
-    public static final long STATE_COLUMN_BITMASK = 16L;
-    /**
-     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
-     */
-    @Deprecated
-    public static final long SUBSCRIPTIONIDENTIFIERINDEX_COLUMN_BITMASK = 32L;
-    /**
-     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
-     */
-    @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 64L;
-    /**
-     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
-     */
-    @Deprecated
-    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 128L;
 
 
     /**
@@ -240,6 +201,7 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
             return null;
         }
         ServicesTransactions model = new ServicesTransactionsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServiceTransactionIndex(soapModel.getServiceTransactionIndex());
         model.setServiceIndex(soapModel.getServiceIndex());
         model.setUserIndex(soapModel.getUserIndex());
@@ -449,6 +411,8 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
     {
         Map<String, Function<ServicesTransactions, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ServicesTransactions, Object>>();
         Map<String, BiConsumer<ServicesTransactions, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ServicesTransactions, ?>>();
+        attributeGetterFunctions.put("companyId", ServicesTransactions::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ServicesTransactions, Long>) ServicesTransactions::setCompanyId);
         attributeGetterFunctions.put("serviceTransactionIndex", ServicesTransactions::getServiceTransactionIndex);
         attributeSetterBiConsumers.put("serviceTransactionIndex",
                 (BiConsumer<ServicesTransactions, Long>) ServicesTransactions::setServiceTransactionIndex);
@@ -582,6 +546,36 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
         attributeSetterBiConsumers.put("regulatoryCode", (BiConsumer<ServicesTransactions, String>) ServicesTransactions::setRegulatoryCode);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -2061,84 +2055,6 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
     }
 
 
-    @JSON
-    @Override
-    public String getTaxExemptionCode()
-    {
-        if (_taxExemptionCode == null)
-        {
-            return "";
-        }
-        else
-        {
-            return _taxExemptionCode;
-        }
-    }
-
-
-    @Override
-    public void setTaxExemptionCode(String taxExemptionCode)
-    {
-        if (_columnOriginalValues == Collections.EMPTY_MAP)
-        {
-            _setColumnOriginalValues();
-        }
-        _taxExemptionCode = taxExemptionCode;
-    }
-
-
-    @JSON
-    @Override
-    public String getTaxSitusRule()
-    {
-        if (_taxSitusRule == null)
-        {
-            return "";
-        }
-        else
-        {
-            return _taxSitusRule;
-        }
-    }
-
-
-    @Override
-    public void setTaxSitusRule(String taxSitusRule)
-    {
-        if (_columnOriginalValues == Collections.EMPTY_MAP)
-        {
-            _setColumnOriginalValues();
-        }
-        _taxSitusRule = taxSitusRule;
-    }
-
-
-    @JSON
-    @Override
-    public String getRegulatoryCode()
-    {
-        if (_regulatoryCode == null)
-        {
-            return "";
-        }
-        else
-        {
-            return _regulatoryCode;
-        }
-    }
-
-
-    @Override
-    public void setRegulatoryCode(String regulatoryCode)
-    {
-        if (_columnOriginalValues == Collections.EMPTY_MAP)
-        {
-            _setColumnOriginalValues();
-        }
-        _regulatoryCode = regulatoryCode;
-    }
-
-
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -2147,7 +2063,7 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
         }
         if ((_columnOriginalValues == null) || (_columnOriginalValues == Collections.EMPTY_MAP))
         {
-            return 0;
+            _setColumnOriginalValues();
         }
         for (Map.Entry<String, Object> entry : _columnOriginalValues.entrySet())
         {
@@ -2163,7 +2079,7 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ServicesTransactions.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ServicesTransactions.class.getName(), getPrimaryKey());
     }
 
 
@@ -2191,6 +2107,7 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
     public Object clone()
     {
         ServicesTransactionsImpl servicesTransactionsImpl = new ServicesTransactionsImpl();
+        servicesTransactionsImpl.setCompanyId(getCompanyId());
         servicesTransactionsImpl.setServiceTransactionIndex(getServiceTransactionIndex());
         servicesTransactionsImpl.setServiceIndex(getServiceIndex());
         servicesTransactionsImpl.setUserIndex(getUserIndex());
@@ -2335,7 +2252,6 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
     public void resetOriginalValues()
     {
         _columnOriginalValues = Collections.emptyMap();
-        _columnBitmask = 0;
     }
 
 
@@ -2343,6 +2259,7 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
     public CacheModel<ServicesTransactions> toCacheModel()
     {
         ServicesTransactionsCacheModel servicesTransactionsCacheModel = new ServicesTransactionsCacheModel();
+        servicesTransactionsCacheModel.companyId = getCompanyId();
         servicesTransactionsCacheModel.serviceTransactionIndex = getServiceTransactionIndex();
         servicesTransactionsCacheModel.serviceIndex = getServiceIndex();
         servicesTransactionsCacheModel.userIndex = getUserIndex();
@@ -2710,6 +2627,7 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
         private static final Function<InvocationHandler, ServicesTransactions> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _serviceTransactionIndex;
     private int _serviceIndex;
     private long _userIndex;
@@ -2804,6 +2722,7 @@ public class ServicesTransactionsModelImpl extends BaseModelImpl<ServicesTransac
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ServiceTransactionIndex", _serviceTransactionIndex);
         _columnOriginalValues.put("ServiceIndex", _serviceIndex);
         _columnOriginalValues.put("userIndex", _userIndex);

@@ -4,6 +4,7 @@ import com.alepo.se.crm.subscriber.model.ChatbotLogs;
 import com.alepo.se.crm.subscriber.service.base.ChatbotLogsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -47,7 +48,7 @@ public class ChatbotLogsLocalServiceImpl extends ChatbotLogsLocalServiceBaseImpl
     {
         try
         {
-            return this.chatbotLogsPersistence.findBySubscriberIndex(SubscriberIndex);
+            return this.chatbotLogsPersistence.findBySubscriberIndex(SubscriberIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -72,7 +73,7 @@ public class ChatbotLogsLocalServiceImpl extends ChatbotLogsLocalServiceBaseImpl
     {
         try
         {
-            return this.chatbotLogsPersistence.findBySubscriberId(subscriberId);
+            return this.chatbotLogsPersistence.findBySubscriberId(subscriberId, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

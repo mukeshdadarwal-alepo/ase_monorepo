@@ -43,6 +43,7 @@ public class SubscriberRewardPointHistoryWrapper extends BaseModelWrapper<Subscr
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("rewardPointHistoryIndex", getRewardPointHistoryIndex());
         attributes.put("userIndex", getUserIndex());
         attributes.put("serviceOptionIndex", getServiceOptionIndex());
@@ -56,6 +57,11 @@ public class SubscriberRewardPointHistoryWrapper extends BaseModelWrapper<Subscr
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long rewardPointHistoryIndex = (Long) attributes.get("rewardPointHistoryIndex");
         if (rewardPointHistoryIndex != null)
         {
@@ -86,6 +92,18 @@ public class SubscriberRewardPointHistoryWrapper extends BaseModelWrapper<Subscr
         {
             setRewardPoints(rewardPoints);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this subscriber reward point history.
+     *
+     * @return the company ID of this subscriber reward point history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -177,6 +195,18 @@ public class SubscriberRewardPointHistoryWrapper extends BaseModelWrapper<Subscr
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this subscriber reward point history.
+     *
+     * @param companyId the company ID of this subscriber reward point history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

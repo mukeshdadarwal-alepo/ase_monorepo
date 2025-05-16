@@ -72,14 +72,15 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
      * <code>SubscriberNotificationPreferences</code> interface instead.
      */
     public static final String TABLE_NAME = "userNotificationPreferences";
-    public static final Object[][] TABLE_COLUMNS = {{"eventName", Types.VARCHAR}, {"USERINDEX", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"eventName", Types.VARCHAR}, {"USERINDEX", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("eventName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("USERINDEX", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table userNotificationPreferences (eventName VARCHAR(75) not null,USERINDEX LONG not null,primary key (eventName, USERINDEX))";
+    public static final String TABLE_SQL_CREATE = "create table userNotificationPreferences (companyId LONG,eventName VARCHAR(75) not null,USERINDEX LONG not null,primary key (eventName, USERINDEX))";
     public static final String TABLE_SQL_DROP = "drop table userNotificationPreferences";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberNotificationPreferences.id.eventName ASC, subscriberNotificationPreferences.id.subscriberIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY userNotificationPreferences.eventName ASC, userNotificationPreferences.USERINDEX ASC";
@@ -90,12 +91,17 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EVENTNAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
+    public static final long EVENTNAME_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -131,6 +137,7 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
             return null;
         }
         SubscriberNotificationPreferences model = new SubscriberNotificationPreferencesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setEventName(soapModel.getEventName());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         return model;
@@ -282,6 +289,9 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
     {
         Map<String, Function<SubscriberNotificationPreferences, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubscriberNotificationPreferences, Object>>();
         Map<String, BiConsumer<SubscriberNotificationPreferences, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubscriberNotificationPreferences, ?>>();
+        attributeGetterFunctions.put("companyId", SubscriberNotificationPreferences::getCompanyId);
+        attributeSetterBiConsumers.put("companyId",
+                (BiConsumer<SubscriberNotificationPreferences, Long>) SubscriberNotificationPreferences::setCompanyId);
         attributeGetterFunctions.put("eventName", SubscriberNotificationPreferences::getEventName);
         attributeSetterBiConsumers.put("eventName",
                 (BiConsumer<SubscriberNotificationPreferences, String>) SubscriberNotificationPreferences::setEventName);
@@ -290,6 +300,36 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
                 (BiConsumer<SubscriberNotificationPreferences, Long>) SubscriberNotificationPreferences::setSubscriberIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -397,6 +437,7 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
     public Object clone()
     {
         SubscriberNotificationPreferencesImpl subscriberNotificationPreferencesImpl = new SubscriberNotificationPreferencesImpl();
+        subscriberNotificationPreferencesImpl.setCompanyId(getCompanyId());
         subscriberNotificationPreferencesImpl.setEventName(getEventName());
         subscriberNotificationPreferencesImpl.setSubscriberIndex(getSubscriberIndex());
         subscriberNotificationPreferencesImpl.resetOriginalValues();
@@ -478,6 +519,7 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
     {
         SubscriberNotificationPreferencesCacheModel subscriberNotificationPreferencesCacheModel = new SubscriberNotificationPreferencesCacheModel();
         subscriberNotificationPreferencesCacheModel.subscriberNotificationPreferencesPK = getPrimaryKey();
+        subscriberNotificationPreferencesCacheModel.companyId = getCompanyId();
         subscriberNotificationPreferencesCacheModel.eventName = getEventName();
         String eventName = subscriberNotificationPreferencesCacheModel.eventName;
         if ((eventName != null) && (eventName.length() == 0))
@@ -541,6 +583,7 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
         private static final Function<InvocationHandler, SubscriberNotificationPreferences> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private String _eventName;
     private long _subscriberIndex;
 
@@ -574,6 +617,7 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("eventName", _eventName);
         _columnOriginalValues.put("USERINDEX", _subscriberIndex);
     }
@@ -597,8 +641,9 @@ public class SubscriberNotificationPreferencesModelImpl extends BaseModelImpl<Su
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("eventName", 1L);
-        columnBitmasks.put("USERINDEX", 2L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("eventName", 2L);
+        columnBitmasks.put("USERINDEX", 4L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

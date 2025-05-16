@@ -139,202 +139,225 @@ public class SubscriptionIdentifierUtil
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; or throws a
-     * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchSubscriptionIdentifierException</code> if it could
+     * not be found.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
     public static SubscriptionIdentifier findBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey,
-            String identifierValue, String subscriptionType) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
+            String identifierValue, String subscriptionType, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType);
+        return getPersistence().findBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType,
+                companyId);
     }
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     public static SubscriptionIdentifier fetchBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey,
-            String identifierValue, String subscriptionType)
+            String identifierValue, String subscriptionType, long companyId)
     {
-        return getPersistence().fetchBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType);
+        return getPersistence().fetchBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType,
+                companyId);
     }
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     public static SubscriptionIdentifier fetchBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey,
-            String identifierValue, String subscriptionType, boolean useFinderCache)
+            String identifierValue, String subscriptionType, long companyId, boolean useFinderCache)
     {
         return getPersistence().fetchBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType,
-                useFinderCache);
+                companyId, useFinderCache);
     }
 
 
     /**
      * Removes the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; from the database.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
     public static SubscriptionIdentifier removeBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey,
-            String identifierValue, String subscriptionType) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
+            String identifierValue, String subscriptionType, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().removeBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType);
+        return getPersistence().removeBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType,
+                companyId);
     }
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and identifierValue = &#63; and subscriptionType = &#63;.
+     * identifierKey = &#63; and identifierValue = &#63; and subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     public static int countBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType)
+            String subscriptionType, long companyId)
     {
-        return getPersistence().countBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType);
+        return getPersistence().countBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType,
+                companyId);
     }
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; or throws a
+     * = &#63; and identifierValue = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public static SubscriptionIdentifier findBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
+    public static SubscriptionIdentifier findBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue,
+            long companyId) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue);
+        return getPersistence().findBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, companyId);
     }
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; or returns <code>null</code> if it could not be
-     * found. Uses the finder cache.
+     * = &#63; and identifierValue = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
+    public static SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue,
+            long companyId)
     {
-        return getPersistence().fetchBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue);
+        return getPersistence().fetchBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, companyId);
     }
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; or returns <code>null</code> if it could not be
-     * found, optionally using the finder cache.
+     * = &#63; and identifierValue = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     public static SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue,
-            boolean useFinderCache)
+            long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, useFinderCache);
+        return getPersistence().fetchBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; from the database.
+     * = &#63; and identifierValue = &#63; and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
-    public static SubscriptionIdentifier removeBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
+    public static SubscriptionIdentifier removeBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue,
+            long companyId) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().removeBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue);
+        return getPersistence().removeBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, companyId);
     }
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and identifierValue = &#63;.
+     * identifierKey = &#63; and identifierValue = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public static int countBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
+    public static int countBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId)
     {
-        return getPersistence().countBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue);
+        return getPersistence().countBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, companyId);
     }
 
 
     /**
      * Returns all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and subscriptionType = &#63;.
+     * identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType)
+    public static List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType,
+            long companyId)
     {
-        return getPersistence().findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType);
+        return getPersistence().findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId);
     }
 
 
     /**
      * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
-     * and identifierKey = &#63; and subscriptionType = &#63;.
+     * and identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -351,20 +374,22 @@ public class SubscriptionIdentifierUtil
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
     public static List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType,
-            int start, int end)
+            long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, start, end);
+        return getPersistence().findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -381,6 +406,7 @@ public class SubscriptionIdentifierUtil
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -388,15 +414,17 @@ public class SubscriptionIdentifierUtil
      * @return the ordered range of matching subscription identifiers
      */
     public static List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType,
-            int start, int end, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            long companyId, int start, int end, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, start, end, orderByComparator);
+        return getPersistence().findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId, start, end,
+                orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -413,6 +441,7 @@ public class SubscriptionIdentifierUtil
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -421,20 +450,22 @@ public class SubscriptionIdentifierUtil
      * @return the ordered range of matching subscription identifiers
      */
     public static List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType,
-            int start, int end, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
+            long companyId, int start, int end, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, start, end, orderByComparator,
-                useFinderCache);
+        return getPersistence().findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId, start, end,
+                orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
@@ -442,39 +473,44 @@ public class SubscriptionIdentifierUtil
      *             could not be found
      */
     public static SubscriptionIdentifier findBySubscriberTypeAndIdentifier_First(long subscriberIndex, String identifierKey, String subscriptionType,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberTypeAndIdentifier_First(subscriberIndex, identifierKey, subscriptionType, orderByComparator);
+        return getPersistence().findBySubscriberTypeAndIdentifier_First(subscriberIndex, identifierKey, subscriptionType, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     public static SubscriptionIdentifier fetchBySubscriberTypeAndIdentifier_First(long subscriberIndex, String identifierKey, String subscriptionType,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberTypeAndIdentifier_First(subscriberIndex, identifierKey, subscriptionType, orderByComparator);
+        return getPersistence().fetchBySubscriberTypeAndIdentifier_First(subscriberIndex, identifierKey, subscriptionType, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
@@ -482,42 +518,46 @@ public class SubscriptionIdentifierUtil
      *             could not be found
      */
     public static SubscriptionIdentifier findBySubscriberTypeAndIdentifier_Last(long subscriberIndex, String identifierKey, String subscriptionType,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberTypeAndIdentifier_Last(subscriberIndex, identifierKey, subscriptionType, orderByComparator);
+        return getPersistence().findBySubscriberTypeAndIdentifier_Last(subscriberIndex, identifierKey, subscriptionType, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     public static SubscriptionIdentifier fetchBySubscriberTypeAndIdentifier_Last(long subscriberIndex, String identifierKey, String subscriptionType,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberTypeAndIdentifier_Last(subscriberIndex, identifierKey, subscriptionType, orderByComparator);
+        return getPersistence().fetchBySubscriberTypeAndIdentifier_Last(subscriberIndex, identifierKey, subscriptionType, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the subscription identifiers before and after the current subscription
      * identifier in the ordered set where subscriberIndex = &#63; and identifierKey =
-     * &#63; and subscriptionType = &#63;.
+     * &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -525,60 +565,64 @@ public class SubscriptionIdentifierUtil
      *             primary key could not be found
      */
     public static SubscriptionIdentifier[] findBySubscriberTypeAndIdentifier_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
-            String identifierKey, String subscriptionType, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            String identifierKey, String subscriptionType, long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
         return getPersistence().findBySubscriberTypeAndIdentifier_PrevAndNext(subscriptionIdentifierIndex, subscriberIndex, identifierKey,
-                subscriptionType, orderByComparator);
+                subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and subscriptionType = &#63; from the database.
+     * identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType)
+    public static void removeBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType, long companyId)
     {
-        getPersistence().removeBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType);
+        getPersistence().removeBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId);
     }
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and subscriptionType = &#63;.
+     * identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public static int countBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType)
+    public static int countBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType, long companyId)
     {
-        return getPersistence().countBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType);
+        return getPersistence().countBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId);
     }
 
 
     /**
      * Returns all the subscription identifiers where subscriberIndex = &#63; and
-     * subscriptionType = &#63;.
+     * subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType)
+    public static List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId)
     {
-        return getPersistence().findBySubscriberIndexAndType(subscriberIndex, subscriptionType);
+        return getPersistence().findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId);
     }
 
 
     /**
      * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
-     * and subscriptionType = &#63;.
+     * and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -594,19 +638,21 @@ public class SubscriptionIdentifierUtil
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, int start, int end)
+    public static List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId, int start,
+            int end)
     {
-        return getPersistence().findBySubscriberIndexAndType(subscriberIndex, subscriptionType, start, end);
+        return getPersistence().findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -622,22 +668,23 @@ public class SubscriptionIdentifierUtil
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, int start, int end,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    public static List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId, int start,
+            int end, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().findBySubscriberIndexAndType(subscriberIndex, subscriptionType, start, end, orderByComparator);
+        return getPersistence().findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -653,6 +700,7 @@ public class SubscriptionIdentifierUtil
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -660,98 +708,104 @@ public class SubscriptionIdentifierUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, int start, int end,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
+    public static List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId, int start,
+            int end, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberIndexAndType(subscriberIndex, subscriptionType, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId, start, end, orderByComparator,
+                useFinderCache);
     }
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public static SubscriptionIdentifier findBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType,
+    public static SubscriptionIdentifier findBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberIndexAndType_First(subscriberIndex, subscriptionType, orderByComparator);
+        return getPersistence().findBySubscriberIndexAndType_First(subscriberIndex, subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType,
+    public static SubscriptionIdentifier fetchBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndexAndType_First(subscriberIndex, subscriptionType, orderByComparator);
+        return getPersistence().fetchBySubscriberIndexAndType_First(subscriberIndex, subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and subscriptionType = &#63;.
+     * &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public static SubscriptionIdentifier findBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType,
+    public static SubscriptionIdentifier findBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberIndexAndType_Last(subscriberIndex, subscriptionType, orderByComparator);
+        return getPersistence().findBySubscriberIndexAndType_Last(subscriberIndex, subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and subscriptionType = &#63;.
+     * &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType,
+    public static SubscriptionIdentifier fetchBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndexAndType_Last(subscriberIndex, subscriptionType, orderByComparator);
+        return getPersistence().fetchBySubscriberIndexAndType_Last(subscriberIndex, subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscription identifiers before and after the current subscription
      * identifier in the ordered set where subscriberIndex = &#63; and subscriptionType =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -759,55 +813,60 @@ public class SubscriptionIdentifierUtil
      *             primary key could not be found
      */
     public static SubscriptionIdentifier[] findBySubscriberIndexAndType_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
-            String subscriptionType, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            String subscriptionType, long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberIndexAndType_PrevAndNext(subscriptionIdentifierIndex, subscriberIndex, subscriptionType,
+        return getPersistence().findBySubscriberIndexAndType_PrevAndNext(subscriptionIdentifierIndex, subscriberIndex, subscriptionType, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Removes all the subscription identifiers where subscriberIndex = &#63; and
-     * subscriptionType = &#63; from the database.
+     * subscriptionType = &#63; and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberIndexAndType(long subscriberIndex, String subscriptionType)
+    public static void removeBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId)
     {
-        getPersistence().removeBySubscriberIndexAndType(subscriberIndex, subscriptionType);
+        getPersistence().removeBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId);
     }
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * subscriptionType = &#63;.
+     * subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public static int countBySubscriberIndexAndType(long subscriberIndex, String subscriptionType)
+    public static int countBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId)
     {
-        return getPersistence().countBySubscriberIndexAndType(subscriberIndex, subscriptionType);
+        return getPersistence().countBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId);
     }
 
 
     /**
-     * Returns all the subscription identifiers where subscriberIndex = &#63;.
+     * Returns all the subscription identifiers where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex)
+    public static List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the subscription identifiers where subscriberIndex = &#63;.
+     * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -822,19 +881,20 @@ public class SubscriptionIdentifierUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, int start, int end)
+    public static List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -849,22 +909,23 @@ public class SubscriptionIdentifierUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public static List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -879,6 +940,7 @@ public class SubscriptionIdentifierUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -886,226 +948,242 @@ public class SubscriptionIdentifierUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public static List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public static SubscriptionIdentifier findBySubscriberIndex_First(long subscriberIndex,
+    public static SubscriptionIdentifier findBySubscriberIndex_First(long subscriberIndex, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchBySubscriberIndex_First(long subscriberIndex,
+    public static SubscriptionIdentifier fetchBySubscriberIndex_First(long subscriberIndex, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public static SubscriptionIdentifier findBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    public static SubscriptionIdentifier findBySubscriberIndex_Last(long subscriberIndex, long companyId,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchBySubscriberIndex_Last(long subscriberIndex,
+    public static SubscriptionIdentifier fetchBySubscriberIndex_Last(long subscriberIndex, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscription identifiers before and after the current subscription
-     * identifier in the ordered set where subscriberIndex = &#63;.
+     * identifier in the ordered set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a subscription identifier with the
      *             primary key could not be found
      */
-    public static SubscriptionIdentifier[] findBySubscriberIndex_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
+    public static SubscriptionIdentifier[] findBySubscriberIndex_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberIndex_PrevAndNext(subscriptionIdentifierIndex, subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_PrevAndNext(subscriptionIdentifierIndex, subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the subscription identifiers where subscriberIndex = &#63; from the
-     * database.
+     * Removes all the subscription identifiers where subscriberIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberIndex(long subscriberIndex)
+    public static void removeBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        getPersistence().removeBySubscriberIndex(subscriberIndex);
+        getPersistence().removeBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of subscription identifiers where subscriberIndex = &#63;.
+     * Returns the number of subscription identifiers where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public static int countBySubscriberIndex(long subscriberIndex)
+    public static int countBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberIndex(subscriberIndex);
+        return getPersistence().countBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
      * Returns the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; or throws a <code>NoSuchSubscriptionIdentifierException</code> if it could
-     * not be found.
+     * = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public static SubscriptionIdentifier findByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public static SubscriptionIdentifier findByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findByIdentifierKeyAndValue(identifierKey, identifierValue);
+        return getPersistence().findByIdentifierKeyAndValue(identifierKey, identifierValue, companyId);
     }
 
 
     /**
      * Returns the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
-     * cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found. Uses the finder cache.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public static SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
     {
-        return getPersistence().fetchByIdentifierKeyAndValue(identifierKey, identifierValue);
+        return getPersistence().fetchByIdentifierKeyAndValue(identifierKey, identifierValue, companyId);
     }
 
 
     /**
      * Returns the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found, optionally using the finder cache.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue, boolean useFinderCache)
+    public static SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByIdentifierKeyAndValue(identifierKey, identifierValue, useFinderCache);
+        return getPersistence().fetchByIdentifierKeyAndValue(identifierKey, identifierValue, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; from the database.
+     * = &#63; and companyId = &#63; from the database.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
-    public static SubscriptionIdentifier removeByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public static SubscriptionIdentifier removeByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().removeByIdentifierKeyAndValue(identifierKey, identifierValue);
+        return getPersistence().removeByIdentifierKeyAndValue(identifierKey, identifierValue, companyId);
     }
 
 
     /**
      * Returns the number of subscription identifiers where identifierKey = &#63; and
-     * identifierValue = &#63;.
+     * identifierValue = &#63; and companyId = &#63;.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public static int countByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public static int countByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
     {
-        return getPersistence().countByIdentifierKeyAndValue(identifierKey, identifierValue);
+        return getPersistence().countByIdentifierKeyAndValue(identifierKey, identifierValue, companyId);
     }
 
 
     /**
      * Returns all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63;.
+     * identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey)
+    public static List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId)
     {
-        return getPersistence().findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey);
+        return getPersistence().findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId);
     }
 
 
     /**
      * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
-     * and identifierKey = &#63;.
+     * and identifierKey = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1121,19 +1199,21 @@ public class SubscriptionIdentifierUtil
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, int start, int end)
+    public static List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId, int start,
+            int end)
     {
-        return getPersistence().findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, start, end);
+        return getPersistence().findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1149,22 +1229,23 @@ public class SubscriptionIdentifierUtil
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, int start, int end,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    public static List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId, int start,
+            int end, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, start, end, orderByComparator);
+        return getPersistence().findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1180,6 +1261,7 @@ public class SubscriptionIdentifierUtil
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1187,98 +1269,104 @@ public class SubscriptionIdentifierUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscription identifiers
      */
-    public static List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, int start, int end,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
+    public static List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId, int start,
+            int end, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId, start, end, orderByComparator,
+                useFinderCache);
     }
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public static SubscriptionIdentifier findBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey,
+    public static SubscriptionIdentifier findBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberAndIdentifierKey_First(subscriberIndex, identifierKey, orderByComparator);
+        return getPersistence().findBySubscriberAndIdentifierKey_First(subscriberIndex, identifierKey, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey,
+    public static SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberAndIdentifierKey_First(subscriberIndex, identifierKey, orderByComparator);
+        return getPersistence().fetchBySubscriberAndIdentifierKey_First(subscriberIndex, identifierKey, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63;.
+     * &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public static SubscriptionIdentifier findBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey,
+    public static SubscriptionIdentifier findBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberAndIdentifierKey_Last(subscriberIndex, identifierKey, orderByComparator);
+        return getPersistence().findBySubscriberAndIdentifierKey_Last(subscriberIndex, identifierKey, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63;.
+     * &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey,
+    public static SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberAndIdentifierKey_Last(subscriberIndex, identifierKey, orderByComparator);
+        return getPersistence().fetchBySubscriberAndIdentifierKey_Last(subscriberIndex, identifierKey, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscription identifiers before and after the current subscription
      * identifier in the ordered set where subscriberIndex = &#63; and identifierKey =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -1286,109 +1374,330 @@ public class SubscriptionIdentifierUtil
      *             primary key could not be found
      */
     public static SubscriptionIdentifier[] findBySubscriberAndIdentifierKey_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
-            String identifierKey, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            String identifierKey, long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findBySubscriberAndIdentifierKey_PrevAndNext(subscriptionIdentifierIndex, subscriberIndex, identifierKey,
+        return getPersistence().findBySubscriberAndIdentifierKey_PrevAndNext(subscriptionIdentifierIndex, subscriberIndex, identifierKey, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Removes all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; from the database.
+     * identifierKey = &#63; and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey)
+    public static void removeBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId)
     {
-        getPersistence().removeBySubscriberAndIdentifierKey(subscriberIndex, identifierKey);
+        getPersistence().removeBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId);
     }
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63;.
+     * identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public static int countBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey)
+    public static int countBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId)
     {
-        return getPersistence().countBySubscriberAndIdentifierKey(subscriberIndex, identifierKey);
+        return getPersistence().countBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId);
     }
 
 
     /**
-     * Returns the subscription identifier where identifierValue = &#63; or throws a
-     * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
+     * Returns the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchSubscriptionIdentifierException</code> if it could
+     * not be found.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public static SubscriptionIdentifier findByIdentifierValue(String identifierValue)
+    public static SubscriptionIdentifier findByIdentifierValue(String identifierValue, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().findByIdentifierValue(identifierValue);
+        return getPersistence().findByIdentifierValue(identifierValue, companyId);
     }
 
 
     /**
-     * Returns the subscription identifier where identifierValue = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchByIdentifierValue(String identifierValue)
+    public static SubscriptionIdentifier fetchByIdentifierValue(String identifierValue, long companyId)
     {
-        return getPersistence().fetchByIdentifierValue(identifierValue);
+        return getPersistence().fetchByIdentifierValue(identifierValue, companyId);
     }
 
 
     /**
-     * Returns the subscription identifier where identifierValue = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public static SubscriptionIdentifier fetchByIdentifierValue(String identifierValue, boolean useFinderCache)
+    public static SubscriptionIdentifier fetchByIdentifierValue(String identifierValue, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByIdentifierValue(identifierValue, useFinderCache);
+        return getPersistence().fetchByIdentifierValue(identifierValue, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the subscription identifier where identifierValue = &#63; from the
-     * database.
+     * Removes the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
-    public static SubscriptionIdentifier removeByIdentifierValue(String identifierValue)
+    public static SubscriptionIdentifier removeByIdentifierValue(String identifierValue, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
     {
-        return getPersistence().removeByIdentifierValue(identifierValue);
+        return getPersistence().removeByIdentifierValue(identifierValue, companyId);
     }
 
 
     /**
-     * Returns the number of subscription identifiers where identifierValue = &#63;.
+     * Returns the number of subscription identifiers where identifierValue = &#63; and
+     * companyId = &#63;.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public static int countByIdentifierValue(String identifierValue)
+    public static int countByIdentifierValue(String identifierValue, long companyId)
     {
-        return getPersistence().countByIdentifierValue(identifierValue);
+        return getPersistence().countByIdentifierValue(identifierValue, companyId);
+    }
+
+
+    /**
+     * Returns all the subscription identifiers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscription identifiers
+     */
+    public static List<SubscriptionIdentifier> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the subscription identifiers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriptionIdentifierModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscription identifiers
+     * @param end the upper bound of the range of subscription identifiers (not inclusive)
+     * @return the range of matching subscription identifiers
+     */
+    public static List<SubscriptionIdentifier> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscription identifiers where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriptionIdentifierModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscription identifiers
+     * @param end the upper bound of the range of subscription identifiers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscription identifiers
+     */
+    public static List<SubscriptionIdentifier> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscription identifiers where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriptionIdentifierModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscription identifiers
+     * @param end the upper bound of the range of subscription identifiers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscription identifiers
+     */
+    public static List<SubscriptionIdentifier> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscription identifier
+     * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
+     *             could not be found
+     */
+    public static SubscriptionIdentifier findByCompanyId_First(long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscription identifier, or <code>null</code> if a
+     *         matching subscription identifier could not be found
+     */
+    public static SubscriptionIdentifier fetchByCompanyId_First(long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscription identifier
+     * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
+     *             could not be found
+     */
+    public static SubscriptionIdentifier findByCompanyId_Last(long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscription identifier, or <code>null</code> if a
+     *         matching subscription identifier could not be found
+     */
+    public static SubscriptionIdentifier fetchByCompanyId_Last(long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the subscription identifiers before and after the current subscription
+     * identifier in the ordered set where companyId = &#63;.
+     *
+     * @param subscriptionIdentifierIndex the primary key of the current subscription
+     *            identifier
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscription identifier
+     * @throws NoSuchSubscriptionIdentifierException if a subscription identifier with the
+     *             primary key could not be found
+     */
+    public static SubscriptionIdentifier[] findByCompanyId_PrevAndNext(long subscriptionIdentifierIndex, long companyId,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(subscriptionIdentifierIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the subscription identifiers where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of subscription identifiers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscription identifiers
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

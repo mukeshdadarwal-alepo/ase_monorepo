@@ -138,6 +138,205 @@ public class RefillHistoryLogUtil
 
 
     /**
+     * Returns all the refill history logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching refill history logs
+     */
+    public static List<RefillHistoryLog> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the refill history logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of refill history logs
+     * @param end the upper bound of the range of refill history logs (not inclusive)
+     * @return the range of matching refill history logs
+     */
+    public static List<RefillHistoryLog> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the refill history logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of refill history logs
+     * @param end the upper bound of the range of refill history logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching refill history logs
+     */
+    public static List<RefillHistoryLog> findByCompanyId(long companyId, int start, int end, OrderByComparator<RefillHistoryLog> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the refill history logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of refill history logs
+     * @param end the upper bound of the range of refill history logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching refill history logs
+     */
+    public static List<RefillHistoryLog> findByCompanyId(long companyId, int start, int end, OrderByComparator<RefillHistoryLog> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first refill history log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching refill history log
+     * @throws NoSuchRefillHistoryLogException if a matching refill history log could not
+     *             be found
+     */
+    public static RefillHistoryLog findByCompanyId_First(long companyId, OrderByComparator<RefillHistoryLog> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchRefillHistoryLogException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first refill history log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching refill history log, or <code>null</code> if a matching
+     *         refill history log could not be found
+     */
+    public static RefillHistoryLog fetchByCompanyId_First(long companyId, OrderByComparator<RefillHistoryLog> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last refill history log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching refill history log
+     * @throws NoSuchRefillHistoryLogException if a matching refill history log could not
+     *             be found
+     */
+    public static RefillHistoryLog findByCompanyId_Last(long companyId, OrderByComparator<RefillHistoryLog> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchRefillHistoryLogException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last refill history log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching refill history log, or <code>null</code> if a matching
+     *         refill history log could not be found
+     */
+    public static RefillHistoryLog fetchByCompanyId_Last(long companyId, OrderByComparator<RefillHistoryLog> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the refill history logs before and after the current refill history log in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param refillhistoryindex the primary key of the current refill history log
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next refill history log
+     * @throws NoSuchRefillHistoryLogException if a refill history log with the primary
+     *             key could not be found
+     */
+    public static RefillHistoryLog[] findByCompanyId_PrevAndNext(long refillhistoryindex, long companyId,
+            OrderByComparator<RefillHistoryLog> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchRefillHistoryLogException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(refillhistoryindex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the refill history logs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of refill history logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching refill history logs
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the refill history log in the entity cache if it is enabled.
      *
      * @param refillHistoryLog the refill history log

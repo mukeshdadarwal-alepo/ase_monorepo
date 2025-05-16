@@ -43,6 +43,7 @@ public class SubscriptionIdentifierWrapper extends BaseModelWrapper<Subscription
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("subscriptionIdentifierIndex", getSubscriptionIdentifierIndex());
         attributes.put("subscriberIndex", getSubscriberIndex());
         attributes.put("identifierKey", getIdentifierKey());
@@ -55,6 +56,11 @@ public class SubscriptionIdentifierWrapper extends BaseModelWrapper<Subscription
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long subscriptionIdentifierIndex = (Long) attributes.get("subscriptionIdentifierIndex");
         if (subscriptionIdentifierIndex != null)
         {
@@ -80,6 +86,18 @@ public class SubscriptionIdentifierWrapper extends BaseModelWrapper<Subscription
         {
             setSubscriptionType(subscriptionType);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this subscription identifier.
+     *
+     * @return the company ID of this subscription identifier
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -155,6 +173,16 @@ public class SubscriptionIdentifierWrapper extends BaseModelWrapper<Subscription
     }
 
 
+    /**
+     * Determines if an external activation process is required for the subscription. This
+     * method checks the subscription's current state and related business rules to decide
+     * whether external systems need to be notified about the activation.
+     *
+     * @return true if external activation is required, false otherwise.
+     * @throws PortalException if there is an issue with the portal's current state or
+     *             configurations.
+     * @throws SystemException if there is a system-level error. @AIGeneratedComment.
+     */
     @Override
     public boolean isExternalActivationRequired()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -163,6 +191,16 @@ public class SubscriptionIdentifierWrapper extends BaseModelWrapper<Subscription
     }
 
 
+    /**
+     * Determines if an external cancellation process is required for the subscription.
+     * This method checks the subscription's current state and related business rules to
+     * decide whether external systems need to be notified about the cancellation.
+     *
+     * @return true if external cancellation is required, false otherwise.
+     * @throws PortalException if there is an issue with the portal's current state or
+     *             configurations.
+     * @throws SystemException if there is a system-level error. @AIGeneratedComment.
+     */
     @Override
     public boolean isExternalCancellationRequired()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -175,6 +213,18 @@ public class SubscriptionIdentifierWrapper extends BaseModelWrapper<Subscription
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this subscription identifier.
+     *
+     * @param companyId the company ID of this subscription identifier
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

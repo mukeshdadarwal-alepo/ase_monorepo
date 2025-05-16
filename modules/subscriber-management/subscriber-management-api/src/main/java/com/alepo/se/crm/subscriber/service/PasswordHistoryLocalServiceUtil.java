@@ -246,6 +246,16 @@ public class PasswordHistoryLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of PasswordHistory entities associated with a given subscriber
+     * index. This method is typically used to audit or verify past passwords used by a
+     * subscriber.
+     *
+     * @param subscriberIndex The unique identifier of the subscriber whose password
+     *            history is being queried.
+     * @return A list of PasswordHistory objects associated with the subscriber index, or
+     *         an empty list if no history is found. @AIGeneratedComment.
+     */
     public static List<PasswordHistory> findBySubscriberIndex(Long subscriberIndex)
     {
         return getService().findBySubscriberIndex(subscriberIndex);

@@ -84,6 +84,16 @@ public class ServicesTransactionsUpdateHistoryLocalServiceWrapper
     }
 
 
+    /**
+     * Creates a new ServicesTransactions entry that represents an update history for a
+     * service transaction. This method takes an existing transaction object, records its
+     * update history, and saves it to the database.
+     *
+     * @param transaction The ServicesTransactions object to record the update history
+     *            for.
+     * @return The newly created ServicesTransactions object that contains the update
+     *         history. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.ServicesTransactions createServicesTransactionsUpdateHistory(
             com.alepo.se.crm.subscriber.model.ServicesTransactions transaction)
@@ -362,6 +372,16 @@ public class ServicesTransactionsUpdateHistoryLocalServiceWrapper
     }
 
 
+    /**
+     * Retrieves a ServicesTransactionsUpdateHistory record from the database. This method
+     * fetches the transaction history associated with a given
+     * ServicesTransactionsUpdateHistory object.
+     *
+     * @param addServicesTransactionsUpdateHistory The ServicesTransactionsUpdateHistory
+     *            object used to query the database.
+     * @return The corresponding ServicesTransactionsUpdateHistory object from the
+     *         database if found, otherwise null. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory getTransactionHistoryFromDB(
             com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory addServicesTransactionsUpdateHistory)

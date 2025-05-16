@@ -73,15 +73,16 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
      * interface instead.
      */
     public static final String TABLE_NAME = "ServiceStatusHistory";
-    public static final Object[][] TABLE_COLUMNS = {{"serviceStatusHistoryIndex", Types.BIGINT}, {"subscriberIndex", Types.BIGINT},
-            {"serviceTransactionIndex", Types.BIGINT}, {"oldStatus", Types.INTEGER}, {"newStatus", Types.INTEGER}, {"eventDate", Types.TIMESTAMP},
-            {"customField1", Types.VARCHAR}, {"customField2", Types.VARCHAR}, {"customField3", Types.VARCHAR}, {"customField4", Types.VARCHAR},
-            {"customField5", Types.VARCHAR}, {"customNumField1", Types.BIGINT}, {"customNumField2", Types.BIGINT}, {"customNumField3", Types.BIGINT},
-            {"customNumField4", Types.BIGINT}, {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP},
-            {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"serviceStatusHistoryIndex", Types.BIGINT},
+            {"subscriberIndex", Types.BIGINT}, {"serviceTransactionIndex", Types.BIGINT}, {"oldStatus", Types.INTEGER}, {"newStatus", Types.INTEGER},
+            {"eventDate", Types.TIMESTAMP}, {"customField1", Types.VARCHAR}, {"customField2", Types.VARCHAR}, {"customField3", Types.VARCHAR},
+            {"customField4", Types.VARCHAR}, {"customField5", Types.VARCHAR}, {"customNumField1", Types.BIGINT}, {"customNumField2", Types.BIGINT},
+            {"customNumField3", Types.BIGINT}, {"customNumField4", Types.BIGINT}, {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP},
+            {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceStatusHistoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceTransactionIndex", Types.BIGINT);
@@ -104,7 +105,7 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
         TABLE_COLUMNS_MAP.put("customDate4", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("customDate5", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table ServiceStatusHistory (serviceStatusHistoryIndex LONG not null primary key,subscriberIndex LONG,serviceTransactionIndex LONG,oldStatus INTEGER,newStatus INTEGER,eventDate DATE null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table ServiceStatusHistory (companyId LONG,serviceStatusHistoryIndex LONG not null primary key,subscriberIndex LONG,serviceTransactionIndex LONG,oldStatus INTEGER,newStatus INTEGER,eventDate DATE null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
     public static final String TABLE_SQL_DROP = "drop table ServiceStatusHistory";
     public static final String ORDER_BY_JPQL = " ORDER BY serviceStatusHistory.serviceStatusHistoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ServiceStatusHistory.serviceStatusHistoryIndex ASC";
@@ -115,12 +116,17 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICESTATUSHISTORYINDEX_COLUMN_BITMASK = 2L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SERVICESTATUSHISTORYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -156,6 +162,7 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
             return null;
         }
         ServiceStatusHistory model = new ServiceStatusHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServiceStatusHistoryIndex(soapModel.getServiceStatusHistoryIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setServiceTransactionIndex(soapModel.getServiceTransactionIndex());
@@ -323,6 +330,8 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
     {
         Map<String, Function<ServiceStatusHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ServiceStatusHistory, Object>>();
         Map<String, BiConsumer<ServiceStatusHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ServiceStatusHistory, ?>>();
+        attributeGetterFunctions.put("companyId", ServiceStatusHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ServiceStatusHistory, Long>) ServiceStatusHistory::setCompanyId);
         attributeGetterFunctions.put("serviceStatusHistoryIndex", ServiceStatusHistory::getServiceStatusHistoryIndex);
         attributeSetterBiConsumers.put("serviceStatusHistoryIndex",
                 (BiConsumer<ServiceStatusHistory, Long>) ServiceStatusHistory::setServiceStatusHistoryIndex);
@@ -369,6 +378,36 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
         attributeSetterBiConsumers.put("customDate5", (BiConsumer<ServiceStatusHistory, Date>) ServiceStatusHistory::setCustomDate5);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -841,7 +880,7 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ServiceStatusHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ServiceStatusHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -869,6 +908,7 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
     public Object clone()
     {
         ServiceStatusHistoryImpl serviceStatusHistoryImpl = new ServiceStatusHistoryImpl();
+        serviceStatusHistoryImpl.setCompanyId(getCompanyId());
         serviceStatusHistoryImpl.setServiceStatusHistoryIndex(getServiceStatusHistoryIndex());
         serviceStatusHistoryImpl.setSubscriberIndex(getSubscriberIndex());
         serviceStatusHistoryImpl.setServiceTransactionIndex(getServiceTransactionIndex());
@@ -979,6 +1019,7 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
     public CacheModel<ServiceStatusHistory> toCacheModel()
     {
         ServiceStatusHistoryCacheModel serviceStatusHistoryCacheModel = new ServiceStatusHistoryCacheModel();
+        serviceStatusHistoryCacheModel.companyId = getCompanyId();
         serviceStatusHistoryCacheModel.serviceStatusHistoryIndex = getServiceStatusHistoryIndex();
         serviceStatusHistoryCacheModel.subscriberIndex = getSubscriberIndex();
         serviceStatusHistoryCacheModel.serviceTransactionIndex = getServiceTransactionIndex();
@@ -1129,6 +1170,7 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
         private static final Function<InvocationHandler, ServiceStatusHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _serviceStatusHistoryIndex;
     private long _subscriberIndex;
     private long _serviceTransactionIndex;
@@ -1180,6 +1222,7 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("serviceStatusHistoryIndex", _serviceStatusHistoryIndex);
         _columnOriginalValues.put("subscriberIndex", _subscriberIndex);
         _columnOriginalValues.put("serviceTransactionIndex", _serviceTransactionIndex);
@@ -1215,27 +1258,28 @@ public class ServiceStatusHistoryModelImpl extends BaseModelImpl<ServiceStatusHi
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("serviceStatusHistoryIndex", 1L);
-        columnBitmasks.put("subscriberIndex", 2L);
-        columnBitmasks.put("serviceTransactionIndex", 4L);
-        columnBitmasks.put("oldStatus", 8L);
-        columnBitmasks.put("newStatus", 16L);
-        columnBitmasks.put("eventDate", 32L);
-        columnBitmasks.put("customField1", 64L);
-        columnBitmasks.put("customField2", 128L);
-        columnBitmasks.put("customField3", 256L);
-        columnBitmasks.put("customField4", 512L);
-        columnBitmasks.put("customField5", 1024L);
-        columnBitmasks.put("customNumField1", 2048L);
-        columnBitmasks.put("customNumField2", 4096L);
-        columnBitmasks.put("customNumField3", 8192L);
-        columnBitmasks.put("customNumField4", 16384L);
-        columnBitmasks.put("customNumField5", 32768L);
-        columnBitmasks.put("customDate1", 65536L);
-        columnBitmasks.put("customDate2", 131072L);
-        columnBitmasks.put("customDate3", 262144L);
-        columnBitmasks.put("customDate4", 524288L);
-        columnBitmasks.put("customDate5", 1048576L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("serviceStatusHistoryIndex", 2L);
+        columnBitmasks.put("subscriberIndex", 4L);
+        columnBitmasks.put("serviceTransactionIndex", 8L);
+        columnBitmasks.put("oldStatus", 16L);
+        columnBitmasks.put("newStatus", 32L);
+        columnBitmasks.put("eventDate", 64L);
+        columnBitmasks.put("customField1", 128L);
+        columnBitmasks.put("customField2", 256L);
+        columnBitmasks.put("customField3", 512L);
+        columnBitmasks.put("customField4", 1024L);
+        columnBitmasks.put("customField5", 2048L);
+        columnBitmasks.put("customNumField1", 4096L);
+        columnBitmasks.put("customNumField2", 8192L);
+        columnBitmasks.put("customNumField3", 16384L);
+        columnBitmasks.put("customNumField4", 32768L);
+        columnBitmasks.put("customNumField5", 65536L);
+        columnBitmasks.put("customDate1", 131072L);
+        columnBitmasks.put("customDate2", 262144L);
+        columnBitmasks.put("customDate3", 524288L);
+        columnBitmasks.put("customDate4", 1048576L);
+        columnBitmasks.put("customDate5", 2097152L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

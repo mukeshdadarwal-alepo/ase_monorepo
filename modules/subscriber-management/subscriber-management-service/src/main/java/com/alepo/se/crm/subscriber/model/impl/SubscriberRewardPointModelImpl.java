@@ -74,11 +74,12 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
      * interface instead.
      */
     public static final String TABLE_NAME = "subscriberRewardPoints";
-    public static final Object[][] TABLE_COLUMNS = {{"rewardPointIndex", Types.BIGINT}, {"userIndex", Types.BIGINT}, {"earnedDate", Types.TIMESTAMP},
-            {"expiryDate", Types.TIMESTAMP}, {"rewardPoint", Types.BIGINT}, {"expired", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"rewardPointIndex", Types.BIGINT}, {"userIndex", Types.BIGINT},
+            {"earnedDate", Types.TIMESTAMP}, {"expiryDate", Types.TIMESTAMP}, {"rewardPoint", Types.BIGINT}, {"expired", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("rewardPointIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("userIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("earnedDate", Types.TIMESTAMP);
@@ -86,7 +87,7 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
         TABLE_COLUMNS_MAP.put("rewardPoint", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("expired", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table subscriberRewardPoints (rewardPointIndex LONG not null primary key,userIndex LONG,earnedDate DATE null,expiryDate DATE null,rewardPoint LONG,expired BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table subscriberRewardPoints (companyId LONG,rewardPointIndex LONG not null primary key,userIndex LONG,earnedDate DATE null,expiryDate DATE null,rewardPoint LONG,expired BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table subscriberRewardPoints";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberRewardPoint.expiryDate ASC";
     public static final String ORDER_BY_SQL = " ORDER BY subscriberRewardPoints.expiryDate ASC";
@@ -97,22 +98,27 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EXPIRED_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EXPIRYDATE_COLUMN_BITMASK = 2L;
+    public static final long EXPIRED_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long REWARDPOINT_COLUMN_BITMASK = 4L;
+    public static final long EXPIRYDATE_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 8L;
+    public static final long REWARDPOINT_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -148,6 +154,7 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
             return null;
         }
         SubscriberRewardPoint model = new SubscriberRewardPointImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRewardPointIndex(soapModel.getRewardPointIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setEarnedDate(soapModel.getEarnedDate());
@@ -300,6 +307,8 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
     {
         Map<String, Function<SubscriberRewardPoint, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubscriberRewardPoint, Object>>();
         Map<String, BiConsumer<SubscriberRewardPoint, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubscriberRewardPoint, ?>>();
+        attributeGetterFunctions.put("companyId", SubscriberRewardPoint::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SubscriberRewardPoint, Long>) SubscriberRewardPoint::setCompanyId);
         attributeGetterFunctions.put("rewardPointIndex", SubscriberRewardPoint::getRewardPointIndex);
         attributeSetterBiConsumers.put("rewardPointIndex", (BiConsumer<SubscriberRewardPoint, Long>) SubscriberRewardPoint::setRewardPointIndex);
         attributeGetterFunctions.put("subscriberIndex", SubscriberRewardPoint::getSubscriberIndex);
@@ -314,6 +323,36 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
         attributeSetterBiConsumers.put("expired", (BiConsumer<SubscriberRewardPoint, Boolean>) SubscriberRewardPoint::setExpired);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -507,7 +546,7 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SubscriberRewardPoint.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SubscriberRewardPoint.class.getName(), getPrimaryKey());
     }
 
 
@@ -535,6 +574,7 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
     public Object clone()
     {
         SubscriberRewardPointImpl subscriberRewardPointImpl = new SubscriberRewardPointImpl();
+        subscriberRewardPointImpl.setCompanyId(getCompanyId());
         subscriberRewardPointImpl.setRewardPointIndex(getRewardPointIndex());
         subscriberRewardPointImpl.setSubscriberIndex(getSubscriberIndex());
         subscriberRewardPointImpl.setEarnedDate(getEarnedDate());
@@ -624,6 +664,7 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
     public CacheModel<SubscriberRewardPoint> toCacheModel()
     {
         SubscriberRewardPointCacheModel subscriberRewardPointCacheModel = new SubscriberRewardPointCacheModel();
+        subscriberRewardPointCacheModel.companyId = getCompanyId();
         subscriberRewardPointCacheModel.rewardPointIndex = getRewardPointIndex();
         subscriberRewardPointCacheModel.subscriberIndex = getSubscriberIndex();
         Date earnedDate = getEarnedDate();
@@ -702,6 +743,7 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
         private static final Function<InvocationHandler, SubscriberRewardPoint> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _rewardPointIndex;
     private long _subscriberIndex;
     private Date _earnedDate;
@@ -739,6 +781,7 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("rewardPointIndex", _rewardPointIndex);
         _columnOriginalValues.put("userIndex", _subscriberIndex);
         _columnOriginalValues.put("earnedDate", _earnedDate);
@@ -766,12 +809,13 @@ public class SubscriberRewardPointModelImpl extends BaseModelImpl<SubscriberRewa
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("rewardPointIndex", 1L);
-        columnBitmasks.put("userIndex", 2L);
-        columnBitmasks.put("earnedDate", 4L);
-        columnBitmasks.put("expiryDate", 8L);
-        columnBitmasks.put("rewardPoint", 16L);
-        columnBitmasks.put("expired", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("rewardPointIndex", 2L);
+        columnBitmasks.put("userIndex", 4L);
+        columnBitmasks.put("earnedDate", 8L);
+        columnBitmasks.put("expiryDate", 16L);
+        columnBitmasks.put("rewardPoint", 32L);
+        columnBitmasks.put("expired", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

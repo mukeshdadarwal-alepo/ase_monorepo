@@ -33,6 +33,7 @@ public class ServicesTransactionsSoap implements Serializable
     public static ServicesTransactionsSoap toSoapModel(ServicesTransactions model)
     {
         ServicesTransactionsSoap soapModel = new ServicesTransactionsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceTransactionIndex(model.getServiceTransactionIndex());
         soapModel.setServiceIndex(model.getServiceIndex());
         soapModel.setUserIndex(model.getUserIndex());
@@ -155,6 +156,18 @@ public class ServicesTransactionsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setServiceTransactionIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -913,6 +926,7 @@ public class ServicesTransactionsSoap implements Serializable
         _regulatoryCode = regulatoryCode;
     }
 
+    private long _companyId;
     private long _serviceTransactionIndex;
     private int _serviceIndex;
     private long _userIndex;

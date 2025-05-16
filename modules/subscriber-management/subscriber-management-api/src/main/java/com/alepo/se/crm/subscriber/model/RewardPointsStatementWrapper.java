@@ -44,6 +44,7 @@ public class RewardPointsStatementWrapper extends BaseModelWrapper<RewardPointsS
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("historyIndex", getHistoryIndex());
         attributes.put("subscriberIndex", getSubscriberIndex());
         attributes.put("transactionValue", getTransactionValue());
@@ -62,6 +63,11 @@ public class RewardPointsStatementWrapper extends BaseModelWrapper<RewardPointsS
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long historyIndex = (Long) attributes.get("historyIndex");
         if (historyIndex != null)
         {
@@ -129,6 +135,18 @@ public class RewardPointsStatementWrapper extends BaseModelWrapper<RewardPointsS
     public String getComments()
     {
         return model.getComments();
+    }
+
+
+    /**
+     * Returns the company ID of this reward points statement.
+     *
+     * @return the company ID of this reward points statement
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -280,6 +298,18 @@ public class RewardPointsStatementWrapper extends BaseModelWrapper<RewardPointsS
     public void setComments(String comments)
     {
         model.setComments(comments);
+    }
+
+
+    /**
+     * Sets the company ID of this reward points statement.
+     *
+     * @param companyId the company ID of this reward points statement
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

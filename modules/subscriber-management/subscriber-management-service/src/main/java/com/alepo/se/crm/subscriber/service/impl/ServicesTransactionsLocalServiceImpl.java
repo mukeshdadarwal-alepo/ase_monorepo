@@ -71,6 +71,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
@@ -852,7 +853,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                 {
                     selectedServiceParameterForMultipleTransactions = serviceParameter;
                     selectedInputDataForMultipleTransactions = inputData;
-                    if (isNewTransaction && !selectedInputDataForMultipleTransactions.isEmpty() && null != selectedServiceParameterForMultipleTransactions)
+                    if (isNewTransaction && !selectedInputDataForMultipleTransactions.isEmpty()
+                            && null != selectedServiceParameterForMultipleTransactions)
                     {
                         createMultipleServiceTransaction(selectedInputDataForMultipleTransactions, servicesTransaction, servicesTransactionIndex,
                                 selectedServiceParameterForMultipleTransactions);
@@ -945,13 +947,12 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         {
             logger.info("processing boundel Inventory" + inputData);
             String boundelInventory = InventoryRepositoryLocalServiceUtil.procesBoundelInventory(defaultValue, subscriber.getSubscriberIndex());
-
             // Skip if boundelInventory is null or blank
-            if (StringUtils.isBlank(boundelInventory)) {
+            if (StringUtils.isBlank(boundelInventory))
+            {
                 logger.debug("Skipping parameter as boundelInventory is null or blank for defaultValue: " + defaultValue);
                 return shouldCreateMultipleDependentTransactions;
             }
-
             inputData = boundelInventory;
             // Handle dependent inventory allocation for bundled items when the main
             // inventory is not yet allocated
@@ -1178,8 +1179,10 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             SubscriberDetail subscriberDetail, String inputData)
             throws NumberFormatException, SystemException, PortalException, AlepoRollBackException
     {
-        if (inputData == null) {
-            if (GetterUtil.getString(parameter.getValidation()).equalsIgnoreCase("required")) {
+        if (inputData == null)
+        {
+            if (GetterUtil.getString(parameter.getValidation()).equalsIgnoreCase("required"))
+            {
                 throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, parameter.getParameterName());
             }
             logger.info("Skipping inventory allocation as inputData is null");
@@ -1255,8 +1258,9 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws NoSuchInventoryRepositoryException, SystemException, AlepoRollBackException
     {
         DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
-        //SER-12524 added check to skip in case of inventoryItem is blank
-        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()) && StringUtils.isNotBlank(inventoryItem))
+        // SER-12524 added check to skip in case of inventoryItem is blank
+        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode())
+                && StringUtils.isNotBlank(inventoryItem))
         {
             if (subscriberDetail.getAffiliateIndex() == 0)
             {
@@ -1725,7 +1729,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws PortalException, SystemException
     {
         List<ServicesTransactions> servicesTransactionList = this.servicesTransactionsPersistence.findByExpierServicesTransactions(subscriberIndex,
-                productIndex, new Date());
+                productIndex, new Date(), CompanyThreadLocal.getCompanyId());
         return servicesTransactionList;
     }
 
@@ -1746,7 +1750,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws PortalException, SystemException
     {
         List<ServicesTransactions> servicesTransactionList = this.servicesTransactionsPersistence.findByServicesTransactions(subscriberIndex,
-                productIndex, state);
+                productIndex, state, CompanyThreadLocal.getCompanyId());
         return servicesTransactionList;
     }
 
@@ -1795,7 +1799,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws PortalException, SystemException
     {
         List<ServicesTransactions> servicesTransactionList = this.servicesTransactionsPersistence
-                .findByServicesTransactionsStateNotEqual(subscriberIndex, productIndex, state);
+                .findByServicesTransactionsStateNotEqual(subscriberIndex, productIndex, state, CompanyThreadLocal.getCompanyId());
         return servicesTransactionList;
     }
 
@@ -1817,7 +1821,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws SystemException
     {
         return this.servicesTransactionsPersistence.findByServiceIndexAndUserIndexAndState(subscriberIndex, serviceIndex, planIndex,
-                ServiceState.CANCELLED.getIntValue());
+                ServiceState.CANCELLED.getIntValue(), CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -1839,7 +1843,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     public List<ServicesTransactions> getServicesTransactions(Long subscriberIndex, int serviceOptionIndex, int notEqualState) throws SystemException
     {
-        return this.servicesTransactionsPersistence.findByByServiceOptionIndex(subscriberIndex, serviceOptionIndex, notEqualState);
+        return this.servicesTransactionsPersistence.findByByServiceOptionIndex(subscriberIndex, serviceOptionIndex, notEqualState,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -2092,7 +2097,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                     .getServiceParameterByInventoryType(inventoryRepositoryTemp.getInventoryTypeIndex());
             logger.info("Number of service parameters with this inventory type " + serviceParameterByInventoryType.size());
             StringBuffer queryString = new StringBuffer(
-                    " SELECT SERVICETRANSACTIONINDEX,USERINDEX FROM SERVICESTRANSACTIONS WHERE USERINDEX = " + subscriberIndex + " AND (");
+                    " SELECT SERVICETRANSACTIONINDEX,USERINDEX FROM SERVICESTRANSACTIONS WHERE companyId=${CompanyId} and USERINDEX = "
+                            + subscriberIndex + " AND (");
             for (ServiceParameters serviceParameters : serviceParameterByInventoryType)
             {
                 logger.info("Iterating through service parameters by invnetory type");
@@ -2182,7 +2188,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     public List<ServicesTransactions> getServiceTransactions(long subscriberIndex, int serviceIndex, int serviceOptionIndex) throws SystemException
     {
-        return this.servicesTransactionsPersistence.findByServiceAndServiceOption(subscriberIndex, serviceIndex, serviceOptionIndex);
+        return this.servicesTransactionsPersistence.findByServiceAndServiceOption(subscriberIndex, serviceIndex, serviceOptionIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -2804,7 +2811,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     public List<ServicesTransactions> getServiceTransactions(long serviceIndex) throws SystemException
     {
-        return this.servicesTransactionsPersistence.findByServiceTransactionFromServiceIndex((int) serviceIndex);
+        return this.servicesTransactionsPersistence.findByServiceTransactionFromServiceIndex((int) serviceIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -2824,7 +2831,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     public List<ServicesTransactions> getServiceTransactions(long serviceIndex, long serviceOptionIndex) throws SystemException
     {
-        return this.servicesTransactionsPersistence.findByServiceTransactionFromServiceOptionIndex((int) serviceIndex, (int) serviceOptionIndex);
+        return this.servicesTransactionsPersistence.findByServiceTransactionFromServiceOptionIndex((int) serviceIndex, (int) serviceOptionIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -3403,9 +3411,9 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             String PLPMEMBER = inputParameters.get("PLPMEMBER");
             if (inputParameters.containsKey("PLPMEMBER") && StringUtils.isNotEmpty(PLPMEMBER))
             {
-                String plpDuplicateQuery = "select p.* from users u,subscriptions sb,PLPMembers p where u.userIndex=sb.subscriberId "
-                        + " and sb.SUBSCRIPTIONINDEX=p.SUBSCRIPTIONINDEX and u.userid='" + subscriber.getSubscriberId() + "' and p.PLPMEMBER='"
-                        + PLPMEMBER + "'";
+                String plpDuplicateQuery = "select p.* from users u,subscriptions sb,PLPMembers p where u.companyId=sb.companyId and p.companyId=sb.companyId and u.userIndex=sb.subscriberId "
+                        + " and sb.SUBSCRIPTIONINDEX=p.SUBSCRIPTIONINDEX and u.companyId=${CompanyId} and u.userid='" + subscriber.getSubscriberId()
+                        + "' and p.PLPMEMBER='" + PLPMEMBER + "'";
                 List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(plpDuplicateQuery, 1);
                 logger.debug("PlpDuplicateQuery ResultSet :" + queryResultSet.size());
                 if (!queryResultSet.isEmpty())
@@ -3432,7 +3440,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     public ServicesTransactions getServiceTransactionsBySubscriberAndService(long subscriberIndex, int serviceIndex)
             throws SystemException, NoSuchServicesTransactionsException
     {
-        return servicesTransactionsPersistence.findBySubscriberIndexAndServiceIndex(subscriberIndex, serviceIndex);
+        return servicesTransactionsPersistence.findBySubscriberIndexAndServiceIndex(subscriberIndex, serviceIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -3609,7 +3617,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     public List<ServicesTransactions> getServiceTransactionsBySubscriberIndex(long subscriberIndex)
             throws SystemException, NoSuchServicesTransactionsException
     {
-        return servicesTransactionsPersistence.findBySubscriberIndex(subscriberIndex);
+        return servicesTransactionsPersistence.findBySubscriberIndex(subscriberIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -3760,7 +3768,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     public List<ServicesTransactions> getServiceTransactionsBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex)
             throws SystemException, NoSuchServicesTransactionsException
     {
-        return servicesTransactionsPersistence.findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, ServiceState.CANCELLED.getIntValue());
+        return servicesTransactionsPersistence.findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, ServiceState.CANCELLED.getIntValue(),
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -3779,7 +3788,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     public List<ServicesTransactions> getServiceTransactionsBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state)
             throws SystemException
     {
-        return servicesTransactionsPersistence.findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state);
+        return servicesTransactionsPersistence.findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state,
+                CompanyThreadLocal.getCompanyId());
     }
 
 

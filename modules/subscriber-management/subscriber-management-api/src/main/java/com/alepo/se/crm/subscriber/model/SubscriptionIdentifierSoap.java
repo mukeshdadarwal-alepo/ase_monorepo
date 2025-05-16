@@ -32,6 +32,7 @@ public class SubscriptionIdentifierSoap implements Serializable
     public static SubscriptionIdentifierSoap toSoapModel(SubscriptionIdentifier model)
     {
         SubscriptionIdentifierSoap soapModel = new SubscriptionIdentifierSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSubscriptionIdentifierIndex(model.getSubscriptionIdentifierIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setIdentifierKey(model.getIdentifierKey());
@@ -99,6 +100,18 @@ public class SubscriptionIdentifierSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getSubscriptionIdentifierIndex()
     {
         return _subscriptionIdentifierIndex;
@@ -158,6 +171,7 @@ public class SubscriptionIdentifierSoap implements Serializable
         _subscriptionType = subscriptionType;
     }
 
+    private long _companyId;
     private long _subscriptionIdentifierIndex;
     private long _subscriberIndex;
     private String _identifierKey;

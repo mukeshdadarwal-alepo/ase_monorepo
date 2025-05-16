@@ -43,6 +43,188 @@ public interface CreditTransferHistoryPersistence extends BasePersistence<Credit
      * interface.
      */
     /**
+     * Returns all the credit transfer histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching credit transfer histories
+     */
+    public java.util.List<CreditTransferHistory> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the credit transfer histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>CreditTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer histories
+     * @param end the upper bound of the range of credit transfer histories (not
+     *            inclusive)
+     * @return the range of matching credit transfer histories
+     */
+    public java.util.List<CreditTransferHistory> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the credit transfer histories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>CreditTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer histories
+     * @param end the upper bound of the range of credit transfer histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching credit transfer histories
+     */
+    public java.util.List<CreditTransferHistory> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferHistory> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the credit transfer histories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>CreditTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer histories
+     * @param end the upper bound of the range of credit transfer histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching credit transfer histories
+     */
+    public java.util.List<CreditTransferHistory> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferHistory> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first credit transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching credit transfer history
+     * @throws NoSuchCreditTransferHistoryException if a matching credit transfer history
+     *             could not be found
+     */
+    public CreditTransferHistory findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferHistory> orderByComparator) throws NoSuchCreditTransferHistoryException;
+
+
+    /**
+     * Returns the first credit transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching credit transfer history, or <code>null</code> if a
+     *         matching credit transfer history could not be found
+     */
+    public CreditTransferHistory fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferHistory> orderByComparator);
+
+
+    /**
+     * Returns the last credit transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching credit transfer history
+     * @throws NoSuchCreditTransferHistoryException if a matching credit transfer history
+     *             could not be found
+     */
+    public CreditTransferHistory findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferHistory> orderByComparator) throws NoSuchCreditTransferHistoryException;
+
+
+    /**
+     * Returns the last credit transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching credit transfer history, or <code>null</code> if a
+     *         matching credit transfer history could not be found
+     */
+    public CreditTransferHistory fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferHistory> orderByComparator);
+
+
+    /**
+     * Returns the credit transfer histories before and after the current credit transfer
+     * history in the ordered set where companyId = &#63;.
+     *
+     * @param historyIndex the primary key of the current credit transfer history
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next credit transfer history
+     * @throws NoSuchCreditTransferHistoryException if a credit transfer history with the
+     *             primary key could not be found
+     */
+    public CreditTransferHistory[] findByCompanyId_PrevAndNext(long historyIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CreditTransferHistory> orderByComparator) throws NoSuchCreditTransferHistoryException;
+
+
+    /**
+     * Removes all the credit transfer histories where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of credit transfer histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching credit transfer histories
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the credit transfer history in the entity cache if it is enabled.
      *
      * @param creditTransferHistory the credit transfer history

@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface BillTestUsersModel extends BaseModel<BillTestUsers>
+public interface BillTestUsersModel extends BaseModel<BillTestUsers>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface BillTestUsersModel extends BaseModel<BillTestUsers>
      * @param primaryKey the primary key of this bill test users
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this bill test users.
+     *
+     * @return the company ID of this bill test users
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this bill test users.
+     *
+     * @param companyId the company ID of this bill test users
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

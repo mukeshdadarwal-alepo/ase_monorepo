@@ -33,6 +33,7 @@ public class FreezeRequestsSoap implements Serializable
     public static FreezeRequestsSoap toSoapModel(FreezeRequests model)
     {
         FreezeRequestsSoap soapModel = new FreezeRequestsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setFreezeRequestIndex(model.getFreezeRequestIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setFreezeRequestDate(model.getFreezeRequestDate());
@@ -104,6 +105,18 @@ public class FreezeRequestsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setFreezeRequestIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -250,6 +263,7 @@ public class FreezeRequestsSoap implements Serializable
         _responseMessage = responseMessage;
     }
 
+    private long _companyId;
     private long _freezeRequestIndex;
     private long _subscriberIndex;
     private Date _freezeRequestDate;

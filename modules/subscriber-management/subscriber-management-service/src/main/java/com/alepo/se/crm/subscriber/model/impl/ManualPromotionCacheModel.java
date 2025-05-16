@@ -64,8 +64,10 @@ public class ManualPromotionCacheModel implements CacheModel<ManualPromotion>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{manualPromotionIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", manualPromotionIndex=");
         sb.append(manualPromotionIndex);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -84,6 +86,7 @@ public class ManualPromotionCacheModel implements CacheModel<ManualPromotion>, E
     public ManualPromotion toEntityModel()
     {
         ManualPromotionImpl manualPromotionImpl = new ManualPromotionImpl();
+        manualPromotionImpl.setCompanyId(companyId);
         manualPromotionImpl.setManualPromotionIndex(manualPromotionIndex);
         manualPromotionImpl.setUserIndex(userIndex);
         manualPromotionImpl.setPromotionalOfferIndex(promotionalOfferIndex);
@@ -104,6 +107,7 @@ public class ManualPromotionCacheModel implements CacheModel<ManualPromotion>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         manualPromotionIndex = objectInput.readLong();
         userIndex = objectInput.readInt();
         promotionalOfferIndex = objectInput.readInt();
@@ -115,6 +119,7 @@ public class ManualPromotionCacheModel implements CacheModel<ManualPromotion>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(manualPromotionIndex);
         objectOutput.writeInt(userIndex);
         objectOutput.writeInt(promotionalOfferIndex);
@@ -122,6 +127,7 @@ public class ManualPromotionCacheModel implements CacheModel<ManualPromotion>, E
         objectOutput.writeLong(offerGivenDate);
     }
 
+    public long companyId;
     public long manualPromotionIndex;
     public int userIndex;
     public int promotionalOfferIndex;

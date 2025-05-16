@@ -31,6 +31,7 @@ public class CustomerPasswordPolicySoap implements Serializable
     public static CustomerPasswordPolicySoap toSoapModel(CustomerPasswordPolicy model)
     {
         CustomerPasswordPolicySoap soapModel = new CustomerPasswordPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPolicyIndex(model.getPolicyIndex());
         soapModel.setPattern(model.getPattern());
         soapModel.setUniquePasswordCount(model.getUniquePasswordCount());
@@ -102,6 +103,18 @@ public class CustomerPasswordPolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -260,6 +273,7 @@ public class CustomerPasswordPolicySoap implements Serializable
         _notificationPeriodUnit = notificationPeriodUnit;
     }
 
+    private long _companyId;
     private long _policyIndex;
     private String _pattern;
     private int _uniquePasswordCount;

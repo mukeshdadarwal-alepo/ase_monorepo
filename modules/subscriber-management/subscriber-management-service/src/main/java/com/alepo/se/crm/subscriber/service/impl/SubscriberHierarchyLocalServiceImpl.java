@@ -7,6 +7,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 import java.util.Map;
@@ -57,7 +58,7 @@ public class SubscriberHierarchyLocalServiceImpl extends SubscriberHierarchyLoca
     {
         try
         {
-            return this.subscriberHierarchyPersistence.findBySubscriberIndex(SubscriberIndex);
+            return this.subscriberHierarchyPersistence.findBySubscriberIndex(SubscriberIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException | NoSuchSubscriberHierarchyException e)
         {
@@ -81,7 +82,7 @@ public class SubscriberHierarchyLocalServiceImpl extends SubscriberHierarchyLoca
     {
         try
         {
-            return this.subscriberHierarchyPersistence.findBySubscriberId(subscriberId);
+            return this.subscriberHierarchyPersistence.findBySubscriberId(subscriberId, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException | NoSuchSubscriberHierarchyException e)
         {
@@ -107,7 +108,7 @@ public class SubscriberHierarchyLocalServiceImpl extends SubscriberHierarchyLoca
     {
         try
         {
-            return this.subscriberHierarchyPersistence.findByParentSubscriberIndex(parentSubscriberIndex);
+            return this.subscriberHierarchyPersistence.findByParentSubscriberIndex(parentSubscriberIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

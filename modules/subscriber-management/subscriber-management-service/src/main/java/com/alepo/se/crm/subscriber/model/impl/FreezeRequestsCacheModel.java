@@ -64,8 +64,10 @@ public class FreezeRequestsCacheModel implements CacheModel<FreezeRequests>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{freezeRequestIndex=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", freezeRequestIndex=");
         sb.append(freezeRequestIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -98,6 +100,7 @@ public class FreezeRequestsCacheModel implements CacheModel<FreezeRequests>, Ext
     public FreezeRequests toEntityModel()
     {
         FreezeRequestsImpl freezeRequestsImpl = new FreezeRequestsImpl();
+        freezeRequestsImpl.setCompanyId(companyId);
         freezeRequestsImpl.setFreezeRequestIndex(freezeRequestIndex);
         freezeRequestsImpl.setSubscriberIndex(subscriberIndex);
         if (freezeRequestDate == Long.MIN_VALUE)
@@ -174,6 +177,7 @@ public class FreezeRequestsCacheModel implements CacheModel<FreezeRequests>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         freezeRequestIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         freezeRequestDate = objectInput.readLong();
@@ -192,6 +196,7 @@ public class FreezeRequestsCacheModel implements CacheModel<FreezeRequests>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(freezeRequestIndex);
         objectOutput.writeLong(subscriberIndex);
         objectOutput.writeLong(freezeRequestDate);
@@ -234,6 +239,7 @@ public class FreezeRequestsCacheModel implements CacheModel<FreezeRequests>, Ext
         }
     }
 
+    public long companyId;
     public long freezeRequestIndex;
     public long subscriberIndex;
     public long freezeRequestDate;

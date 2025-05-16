@@ -43,6 +43,7 @@ public class SubscriberNotificationPreferencesWrapper extends BaseModelWrapper<S
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("eventName", getEventName());
         attributes.put("subscriberIndex", getSubscriberIndex());
         return attributes;
@@ -52,6 +53,11 @@ public class SubscriberNotificationPreferencesWrapper extends BaseModelWrapper<S
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         String eventName = (String) attributes.get("eventName");
         if (eventName != null)
         {
@@ -62,6 +68,18 @@ public class SubscriberNotificationPreferencesWrapper extends BaseModelWrapper<S
         {
             setSubscriberIndex(subscriberIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this subscriber notification preferences.
+     *
+     * @return the company ID of this subscriber notification preferences
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -105,6 +123,18 @@ public class SubscriberNotificationPreferencesWrapper extends BaseModelWrapper<S
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this subscriber notification preferences.
+     *
+     * @param companyId the company ID of this subscriber notification preferences
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

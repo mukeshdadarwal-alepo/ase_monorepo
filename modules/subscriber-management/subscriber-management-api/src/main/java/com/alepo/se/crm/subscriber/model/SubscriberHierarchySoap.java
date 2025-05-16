@@ -32,6 +32,7 @@ public class SubscriberHierarchySoap implements Serializable
     public static SubscriberHierarchySoap toSoapModel(SubscriberHierarchy model)
     {
         SubscriberHierarchySoap soapModel = new SubscriberHierarchySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setSubscriberId(model.getSubscriberId());
         soapModel.setSubscriberName(model.getSubscriberName());
@@ -99,6 +100,18 @@ public class SubscriberHierarchySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setSubscriberIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -197,6 +210,7 @@ public class SubscriberHierarchySoap implements Serializable
         _level = level;
     }
 
+    private long _companyId;
     private long _subscriberIndex;
     private String _subscriberId;
     private String _subscriberName;

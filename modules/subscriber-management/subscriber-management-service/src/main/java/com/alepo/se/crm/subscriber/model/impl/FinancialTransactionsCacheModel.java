@@ -64,8 +64,10 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(57);
-        sb.append("{financialTransactionIndex=");
+        StringBundler sb = new StringBundler(59);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", financialTransactionIndex=");
         sb.append(financialTransactionIndex);
         sb.append(", createDate=");
         sb.append(createDate);
@@ -130,6 +132,7 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
     public FinancialTransactions toEntityModel()
     {
         FinancialTransactionsImpl financialTransactionsImpl = new FinancialTransactionsImpl();
+        financialTransactionsImpl.setCompanyId(companyId);
         financialTransactionsImpl.setFinancialTransactionIndex(financialTransactionIndex);
         if (createDate == Long.MIN_VALUE)
         {
@@ -264,6 +267,7 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         financialTransactionIndex = objectInput.readLong();
         createDate = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
@@ -298,6 +302,7 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(financialTransactionIndex);
         objectOutput.writeLong(createDate);
         objectOutput.writeLong(subscriberIndex);
@@ -377,6 +382,7 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
         objectOutput.writeLong(lastUpdateDate);
     }
 
+    public long companyId;
     public long financialTransactionIndex;
     public long createDate;
     public long subscriberIndex;

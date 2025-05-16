@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.service.base.SwitchProductConfigEOPDetailsLocalServiceBaseImpl;
@@ -61,39 +58,48 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.petra.string.StringPool;
+
 
 /**
  * The implementation of the switch product config eop details local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalService</code>
+ * interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see SwitchProductConfigEOPDetailsLocalServiceBaseImpl
  */
-
-@Component(
-        property = "model.class.name=com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails",
-        service = AopService.class
-    )
+@Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails", service = AopService.class)
 public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProductConfigEOPDetailsLocalServiceBaseImpl
 {
     /*
      * NOTE FOR DEVELOPERS:
      *
-     * Never reference this class directly. Use <code>com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalServiceUtil</code>.
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalService
+     * </code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.
+     * SwitchProductConfigEOPDetailsLocalServiceUtil</code>.
      */
-    
+
     private static final Log LOGGER = LogFactoryUtil.getLog(SwitchProductConfigEOPDetailsLocalServiceImpl.class);
     private static final Map<String, Method> SWITCH_PRODUCT_CONFIG_EOP_DETAILS_METHODS = initializeSetterMethods(
             SwitchProductConfigEOPDetailsImpl.class);
     private static final Map<String, Method> SUBSCRIBER_GET_METHODS = initializeGetterMethods(SubscriberImpl.class);
     private static final Map<String, Method> SUBSCRIBER_DETAILS_GET_METHODS = initializeGetterMethods(SubscriberDetailImpl.class);
+
+
     private static Map<String, Method> initializeSetterMethods(Class<?> clazz)
     {
         try
@@ -107,6 +113,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
             return new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
         }
     }
+
+
     private static Map<String, Method> initializeGetterMethods(Class<?> clazz)
     {
         try
@@ -120,6 +128,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
             return new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
         }
     }
+
+
     @Override
     public SwitchProductConfigEOPDetails createSwitchProductConfigEOPDetails(Subscriber subscriber, SubscriberDetail subscriberDetail,
             ServiceOptions serviceOption, Map<String, String> inputDataParam, long servicesTransactionIndex)
@@ -133,6 +143,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
         mapServiceParameter(switchProduct, inputDataParam, serviceOption, subscriber, subscriberDetail, true, true);
         return switchProduct;
     }
+
+
     @Override
     public SwitchProductConfigEOPDetails createSwitchProductConfigEOPDetails(Subscriber subscriber, SubscriberDetail subscriberDetail,
             ServiceOptions serviceOption, Map<String, String> inputDataParam) throws SystemException, PortalException, AlepoRollBackException
@@ -140,6 +152,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
         LOGGER.debug("Creating SwitchProductConfigEOPDetails without servicesTransactionIndex");
         return createSwitchProductConfigEOPDetails(subscriber, subscriberDetail, serviceOption, inputDataParam, 0);
     }
+
+
     private void populateSwitchProductDetails(SwitchProductConfigEOPDetails switchProduct, Subscriber subscriber, ServiceOptions serviceOption,
             long servicesTransactionIndex) throws SystemException, PortalException, AlepoRollBackException
     {
@@ -147,11 +161,13 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
         switchProduct.setServiceIndex(serviceOption.getServiceIndex());
         switchProduct.setState(ServiceState.ACTIVE.getIntValue());
         switchProduct.setServiceTransactionIndex(servicesTransactionIndex);
-        switchProduct.setServiceOptionIndex((int)serviceOption.getServiceOptionIndex());
+        switchProduct.setServiceOptionIndex((int) serviceOption.getServiceOptionIndex());
         switchProduct.setRenewalOptions(ServicesTransactionsLocalServiceUtil.determineRenewalOptionValue(serviceOption));
         switchProduct.updateTokens(serviceOption);
         LOGGER.debug("Populated SwitchProductConfigEOPDetails: " + switchProduct);
     }
+
+
     public void storeParameterValue(String inputData, String columnName, String tableName, SwitchProductConfigEOPDetails switchProductConfig)
             throws AlepoRollBackException
     {
@@ -167,6 +183,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
             throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_FAIL_TO_STORE_VALUE, e);
         }
     }
+
+
     public void setParameterValueInColumn(String inputData, String storeValueIn, SwitchProductConfigEOPDetails switchProductConfig)
             throws AlepoRollBackException
     {
@@ -179,6 +197,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
         }
         LOGGER.debug("Parameter value set in column. SwitchProductConfig: " + switchProductConfig);
     }
+
+
     private void mapServiceParameter(SwitchProductConfigEOPDetails switchProductConfig, Map<String, String> inputDataParam,
             ServiceOptions serviceOption, Subscriber subscriber, SubscriberDetail subscriberDetail, boolean isNewTransaction,
             boolean isDependentRequest) throws SystemException, PortalException, AlepoRollBackException
@@ -200,6 +220,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
         }
         LOGGER.debug("Finished mapping service parameters. SwitchProductConfig: " + switchProductConfig);
     }
+
+
     private void processServiceParameter(SwitchProductConfigEOPDetails switchProductConfig, Map<String, String> inputDataParam, Subscriber subscriber,
             SubscriberDetail subscriberDetail, boolean isNewTransaction, String inputData, ServiceParameters serviceParameter,
             boolean isDependentRequest) throws NoSuchInventoryTypeException, SystemException, PortalException, AlepoRollBackException
@@ -218,6 +240,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
             processServiceIdentifier(inputData, serviceParameter, switchProductConfig, subscriber, subscriberDetail, isDependentRequest);
         }
     }
+
+
     private String processDefaultAndInventoryValues(String inputData, ServiceParameters serviceParameter, Subscriber subscriber)
             throws SystemException, PortalException
     {
@@ -237,6 +261,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
         }
         return inputData;
     }
+
+
     private void processInventoryIfNeeded(ServiceParameters serviceParameter, SwitchProductConfigEOPDetails switchProductConfig,
             Subscriber subscriber, SubscriberDetail subscriberDetail, String inputData)
             throws SystemException, PortalException, AlepoRollBackException
@@ -247,6 +273,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
             InventoryRepositoryLocalServiceUtil.allocateInventory(subscriber.getSubscriberIndex(), inputData, true);
         }
     }
+
+
     private void processStoreValueIn(String inputData, ServiceParameters serviceParameter, SwitchProductConfigEOPDetails switchProductConfig)
             throws SystemException, PortalException, AlepoRollBackException
     {
@@ -263,6 +291,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
             }
         }
     }
+
+
     private void processServiceIdentifier(String inputData, ServiceParameters serviceParameter, SwitchProductConfigEOPDetails switchProductConfig,
             Subscriber subscriber, SubscriberDetail subscriberDetail, boolean isDependentRequest)
             throws SystemException, PortalException, AlepoRollBackException
@@ -282,6 +312,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
             SubscriptionIdentifierLocalServiceUtil.manageSubscriptionIdentifierForAddon(serviceParameter, inputData, switchProductConfig);
         }
     }
+
+
     private String createMultipleServiceTransaction(String inputData, SwitchProductConfigEOPDetails switchProductConfig,
             ServiceParameters serviceParameter) throws SystemException, PortalException, AlepoRollBackException
     {
@@ -311,6 +343,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
         switchProductConfig.setItem(inputData);
         return inputData;
     }
+
+
     private String getInputDataForSubscriptionIdentifier(String storeValueIn, SwitchProductConfigEOPDetails switchProductConfig,
             Subscriber subscriber, SubscriberDetail subscriberDetail) throws PortalException, SystemException
     {
@@ -338,6 +372,8 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
         }
         return StringPool.BLANK;
     }
+
+
     private void processTokenParameter(SwitchProductConfigEOPDetails switchProductConfig, ServiceParameters serviceParameter,
             String externalProcessing, String inputData) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -354,105 +390,136 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
         }
     }
 
-    public static JSONObject parseJsonString(String jsonString) {
-        try {
+
+    public static JSONObject parseJsonString(String jsonString)
+    {
+        try
+        {
             // Parse the string into a JSONArray
             JSONArray jsonArray = new JSONArray(jsonString);
-
-            // Since the string contains a single object in an array, we get the first element
-
+            // Since the string contains a single object in an array, we get the first
+            // element
             return jsonArray.getJSONObject(0);
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             System.err.println("Error parsing JSON: " + e.getMessage());
             return null;
         }
     }
 
-    public static String setFeeAmount(JSONObject jsonObject, String newFeeAmount) {
-        if (jsonObject != null) {
+
+    public static String setFeeAmount(JSONObject jsonObject, String newFeeAmount)
+    {
+        if (jsonObject != null)
+        {
             // Set the new fee amount
             jsonObject.put("feeAmount", newFeeAmount);
-
             // Create a new JSONArray with the modified object
             JSONArray jsonArray = new JSONArray();
             jsonArray.put(jsonObject);
-
             // Convert back to string
             return jsonArray.toString();
         }
         return null;
     }
 
+
     @SuppressWarnings("removal")
     public void processSwitchProductDepositAmount(SwitchProductConfigEOPDetails switchProductConfigEOPDetails, ServiceOptions serviceOptions,
-            String waiverAmount, long contractIndex,String depositObjString) throws SystemException, AlepoRollBackException {
+            String waiverAmount, long contractIndex, String depositObjString) throws SystemException, AlepoRollBackException
+    {
         String depositFee = "";
         // If no contract attached with Plan then fetch the deposit which is assigned in
         // service option
-        if(waiverAmount.equalsIgnoreCase("")){
+        if (waiverAmount.equalsIgnoreCase(""))
+        {
             waiverAmount = waiverAmount.concat("0.0");
         }
-        if (contractIndex == 0) {
+        if (contractIndex == 0)
+        {
             ServiceOptionsFees serviceOptionDepositFee = ServiceOptionsFeesLocalServiceUtil
                     .findByServiceOptionAndFeeTypeGLCode(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.DEPOSIT_FEE);
-//        JSONObject depositFeeObj = parseJsonString();
-            if (serviceOptionDepositFee != null) {
+            // JSONObject depositFeeObj = parseJsonString();
+            if (serviceOptionDepositFee != null)
+            {
                 LOGGER.debug("Process Service Deposit Amount :" + serviceOptionDepositFee.getFeeAmount());
                 LOGGER.debug("Process Service Waiver Deposit Amount :" + waiverAmount);
                 depositFee = String.valueOf(serviceOptionDepositFee.getFeeAmount());
             }
-        } else {
+        }
+        else
+        {
             ServiceOptionContractFees contractDepositFee = ServiceOptionContractFeesLocalServiceUtil
                     .findByContractSpecificFee(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.DEPOSIT_FEE, contractIndex);
-            if (contractDepositFee != null) {
+            if (contractDepositFee != null)
+            {
                 LOGGER.debug("Process Service contract Deposit Amount :" + contractDepositFee.getFeeAmount());
                 LOGGER.debug("Process Service contract Waiver Deposit Amount :" + waiverAmount);
                 depositFee = String.valueOf(contractDepositFee.getFeeAmount());
             }
         }
-        if (Float.parseFloat(waiverAmount) > Float.parseFloat(depositFee)) {
+        if (Float.parseFloat(waiverAmount) > Float.parseFloat(depositFee))
+        {
             throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_DEPOSIT_FEE);
         }
         LOGGER.debug(parseJsonString(depositObjString));
         JSONObject parsedDepositObj = parseJsonString(depositObjString);
         float depositFeeAmount = 0;
-        if (parsedDepositObj != null) {
+        if (parsedDepositObj != null)
+        {
             depositFeeAmount = Float.parseFloat(parsedDepositObj.getString("feeAmount"));
         }
         String updatedJsonString = setFeeAmount(parsedDepositObj, String.valueOf(depositFeeAmount));
         switchProductConfigEOPDetails.setDeposit(updatedJsonString);
         switchProductConfigEOPDetails.setDepositWaiverAmount(waiverAmount);
     }
+
+
     public List<SwitchProductConfigEOPDetails> getByPlanChangeRequest(long planChangeRequestIndex) throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findByPlanChangeRequest(planChangeRequestIndex);
+        return switchProductConfigEOPDetailsPersistence.findByPlanChangeRequest(planChangeRequestIndex, CompanyThreadLocal.getCompanyId());
     }
+
+
     public SwitchProductConfigEOPDetails getByPlanChangeRequestIndexAndServiceTransactionIndex(long planChangeRequestIndex,
             long serviceTransactionIndex) throws SystemException, NoSuchSwitchProductConfigEOPDetailsException
     {
         return switchProductConfigEOPDetailsPersistence.findByPlanChangeRequestIndexAndServiceTransactionIndex(planChangeRequestIndex,
-                serviceTransactionIndex);
+                serviceTransactionIndex, CompanyThreadLocal.getCompanyId());
     }
+
+
     public SwitchProductConfigEOPDetails getByServiceTransactionIndex(long serviceTransactionIndex)
             throws SystemException, NoSuchSwitchProductConfigEOPDetailsException
     {
-        return switchProductConfigEOPDetailsPersistence.findByServiceTransactionIndex(serviceTransactionIndex);
+        return switchProductConfigEOPDetailsPersistence.findByServiceTransactionIndex(serviceTransactionIndex, CompanyThreadLocal.getCompanyId());
     }
+
+
     public List<SwitchProductConfigEOPDetails> getByUserIndex(long userIndex) throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findByUserIndex(userIndex);
+        return switchProductConfigEOPDetailsPersistence.findByUserIndex(userIndex, CompanyThreadLocal.getCompanyId());
     }
+
+
     public List<SwitchProductConfigEOPDetails> getByUserIndexAndCommandState(long userIndex, int commandState) throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findByUserIndexAndCommandState(userIndex, commandState);
+        return switchProductConfigEOPDetailsPersistence.findByUserIndexAndCommandState(userIndex, commandState, CompanyThreadLocal.getCompanyId());
     }
+
+
     public List<SwitchProductConfigEOPDetails> getBySubscriptionIdAndState(long subscriptionIdentifierIndex, int state) throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state);
+        return switchProductConfigEOPDetailsPersistence.findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state,
+                CompanyThreadLocal.getCompanyId());
     }
+
+
     public List<SwitchProductConfigEOPDetails> getByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex)
             throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex);
+        return switchProductConfigEOPDetailsPersistence.findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 }

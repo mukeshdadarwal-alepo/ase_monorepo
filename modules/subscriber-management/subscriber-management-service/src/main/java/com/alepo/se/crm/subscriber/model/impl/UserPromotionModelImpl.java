@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,12 +73,13 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
      * instead.
      */
     public static final String TABLE_NAME = "userPromotion";
-    public static final Object[][] TABLE_COLUMNS = {{"UserPromotionIndex", Types.BIGINT}, {"UserIndex", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"UserPromotionIndex", Types.BIGINT}, {"UserIndex", Types.INTEGER},
             {"PromotionOfferedDate", Types.TIMESTAMP}, {"PromotionalOfferIndex", Types.INTEGER}, {"Priority", Types.INTEGER},
             {"Purchased", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserPromotionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("PromotionOfferedDate", Types.TIMESTAMP);
@@ -85,7 +87,7 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
         TABLE_COLUMNS_MAP.put("Priority", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("Purchased", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table userPromotion (UserPromotionIndex LONG not null primary key,UserIndex INTEGER,PromotionOfferedDate DATE null,PromotionalOfferIndex INTEGER,Priority INTEGER,Purchased INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table userPromotion (companyId LONG,UserPromotionIndex LONG not null primary key,UserIndex INTEGER,PromotionOfferedDate DATE null,PromotionalOfferIndex INTEGER,Priority INTEGER,Purchased INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table userPromotion";
     public static final String ORDER_BY_JPQL = " ORDER BY userPromotion.userPromotionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY userPromotion.UserPromotionIndex ASC";
@@ -96,7 +98,12 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERPROMOTIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long USERPROMOTIONINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -132,6 +139,7 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
             return null;
         }
         UserPromotion model = new UserPromotionImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setUserPromotionIndex(soapModel.getUserPromotionIndex());
         model.setUserIndex(soapModel.getUserIndex());
         model.setPromotionOfferedDate(soapModel.getPromotionOfferedDate());
@@ -284,6 +292,8 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
     {
         Map<String, Function<UserPromotion, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<UserPromotion, Object>>();
         Map<String, BiConsumer<UserPromotion, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<UserPromotion, ?>>();
+        attributeGetterFunctions.put("companyId", UserPromotion::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<UserPromotion, Long>) UserPromotion::setCompanyId);
         attributeGetterFunctions.put("userPromotionIndex", UserPromotion::getUserPromotionIndex);
         attributeSetterBiConsumers.put("userPromotionIndex", (BiConsumer<UserPromotion, Long>) UserPromotion::setUserPromotionIndex);
         attributeGetterFunctions.put("userIndex", UserPromotion::getUserIndex);
@@ -298,6 +308,36 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
         attributeSetterBiConsumers.put("purchased", (BiConsumer<UserPromotion, Integer>) UserPromotion::setPurchased);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -439,7 +479,7 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, UserPromotion.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), UserPromotion.class.getName(), getPrimaryKey());
     }
 
 
@@ -467,6 +507,7 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
     public Object clone()
     {
         UserPromotionImpl userPromotionImpl = new UserPromotionImpl();
+        userPromotionImpl.setCompanyId(getCompanyId());
         userPromotionImpl.setUserPromotionIndex(getUserPromotionIndex());
         userPromotionImpl.setUserIndex(getUserIndex());
         userPromotionImpl.setPromotionOfferedDate(getPromotionOfferedDate());
@@ -562,6 +603,7 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
     public CacheModel<UserPromotion> toCacheModel()
     {
         UserPromotionCacheModel userPromotionCacheModel = new UserPromotionCacheModel();
+        userPromotionCacheModel.companyId = getCompanyId();
         userPromotionCacheModel.userPromotionIndex = getUserPromotionIndex();
         userPromotionCacheModel.userIndex = getUserIndex();
         Date promotionOfferedDate = getPromotionOfferedDate();
@@ -632,6 +674,7 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
         private static final Function<InvocationHandler, UserPromotion> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _userPromotionIndex;
     private int _userIndex;
     private Date _promotionOfferedDate;
@@ -669,6 +712,7 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("UserPromotionIndex", _userPromotionIndex);
         _columnOriginalValues.put("UserIndex", _userIndex);
         _columnOriginalValues.put("PromotionOfferedDate", _promotionOfferedDate);
@@ -701,12 +745,13 @@ public class UserPromotionModelImpl extends BaseModelImpl<UserPromotion> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("UserPromotionIndex", 1L);
-        columnBitmasks.put("UserIndex", 2L);
-        columnBitmasks.put("PromotionOfferedDate", 4L);
-        columnBitmasks.put("PromotionalOfferIndex", 8L);
-        columnBitmasks.put("Priority", 16L);
-        columnBitmasks.put("Purchased", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("UserPromotionIndex", 2L);
+        columnBitmasks.put("UserIndex", 4L);
+        columnBitmasks.put("PromotionOfferedDate", 8L);
+        columnBitmasks.put("PromotionalOfferIndex", 16L);
+        columnBitmasks.put("Priority", 32L);
+        columnBitmasks.put("Purchased", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -33,6 +33,7 @@ public class ManualPromotionSoap implements Serializable
     public static ManualPromotionSoap toSoapModel(ManualPromotion model)
     {
         ManualPromotionSoap soapModel = new ManualPromotionSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setManualPromotionIndex(model.getManualPromotionIndex());
         soapModel.setUserIndex(model.getUserIndex());
         soapModel.setPromotionalOfferIndex(model.getPromotionalOfferIndex());
@@ -100,6 +101,18 @@ public class ManualPromotionSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getManualPromotionIndex()
     {
         return _manualPromotionIndex;
@@ -159,6 +172,7 @@ public class ManualPromotionSoap implements Serializable
         _offerGivenDate = offerGivenDate;
     }
 
+    private long _companyId;
     private long _manualPromotionIndex;
     private int _userIndex;
     private int _promotionalOfferIndex;

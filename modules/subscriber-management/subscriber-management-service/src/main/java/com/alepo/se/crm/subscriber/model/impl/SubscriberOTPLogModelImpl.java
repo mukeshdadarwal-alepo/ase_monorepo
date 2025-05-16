@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,11 +73,13 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
      * instead.
      */
     public static final String TABLE_NAME = "SubscriberOTPLog";
-    public static final Object[][] TABLE_COLUMNS = {{"logIndex", Types.BIGINT}, {"subscriberIndex", Types.BIGINT}, {"emailOrMobile", Types.VARCHAR},
-            {"eventDate", Types.TIMESTAMP}, {"expiryDate", Types.TIMESTAMP}, {"resendAttempts", Types.INTEGER}, {"invalidAttempts", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"logIndex", Types.BIGINT}, {"subscriberIndex", Types.BIGINT},
+            {"emailOrMobile", Types.VARCHAR}, {"eventDate", Types.TIMESTAMP}, {"expiryDate", Types.TIMESTAMP}, {"resendAttempts", Types.INTEGER},
+            {"invalidAttempts", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("logIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("emailOrMobile", Types.VARCHAR);
@@ -85,7 +88,7 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
         TABLE_COLUMNS_MAP.put("resendAttempts", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("invalidAttempts", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table SubscriberOTPLog (logIndex LONG not null primary key,subscriberIndex LONG,emailOrMobile VARCHAR(75) null,eventDate DATE null,expiryDate DATE null,resendAttempts INTEGER,invalidAttempts INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table SubscriberOTPLog (companyId LONG,logIndex LONG not null primary key,subscriberIndex LONG,emailOrMobile VARCHAR(75) null,eventDate DATE null,expiryDate DATE null,resendAttempts INTEGER,invalidAttempts INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table SubscriberOTPLog";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberOTPLog.logIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY SubscriberOTPLog.logIndex ASC";
@@ -96,12 +99,17 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EMAILORMOBILE_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long LOGINDEX_COLUMN_BITMASK = 2L;
+    public static final long EMAILORMOBILE_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long LOGINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -137,6 +145,7 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
             return null;
         }
         SubscriberOTPLog model = new SubscriberOTPLogImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setLogIndex(soapModel.getLogIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setEmailOrMobile(soapModel.getEmailOrMobile());
@@ -290,6 +299,8 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
     {
         Map<String, Function<SubscriberOTPLog, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubscriberOTPLog, Object>>();
         Map<String, BiConsumer<SubscriberOTPLog, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubscriberOTPLog, ?>>();
+        attributeGetterFunctions.put("companyId", SubscriberOTPLog::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SubscriberOTPLog, Long>) SubscriberOTPLog::setCompanyId);
         attributeGetterFunctions.put("logIndex", SubscriberOTPLog::getLogIndex);
         attributeSetterBiConsumers.put("logIndex", (BiConsumer<SubscriberOTPLog, Long>) SubscriberOTPLog::setLogIndex);
         attributeGetterFunctions.put("subscriberIndex", SubscriberOTPLog::getSubscriberIndex);
@@ -306,6 +317,36 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
         attributeSetterBiConsumers.put("invalidAttempts", (BiConsumer<SubscriberOTPLog, Integer>) SubscriberOTPLog::setInvalidAttempts);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -484,7 +525,7 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SubscriberOTPLog.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SubscriberOTPLog.class.getName(), getPrimaryKey());
     }
 
 
@@ -512,6 +553,7 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
     public Object clone()
     {
         SubscriberOTPLogImpl subscriberOTPLogImpl = new SubscriberOTPLogImpl();
+        subscriberOTPLogImpl.setCompanyId(getCompanyId());
         subscriberOTPLogImpl.setLogIndex(getLogIndex());
         subscriberOTPLogImpl.setSubscriberIndex(getSubscriberIndex());
         subscriberOTPLogImpl.setEmailOrMobile(getEmailOrMobile());
@@ -608,6 +650,7 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
     public CacheModel<SubscriberOTPLog> toCacheModel()
     {
         SubscriberOTPLogCacheModel subscriberOTPLogCacheModel = new SubscriberOTPLogCacheModel();
+        subscriberOTPLogCacheModel.companyId = getCompanyId();
         subscriberOTPLogCacheModel.logIndex = getLogIndex();
         subscriberOTPLogCacheModel.subscriberIndex = getSubscriberIndex();
         subscriberOTPLogCacheModel.emailOrMobile = getEmailOrMobile();
@@ -692,6 +735,7 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
         private static final Function<InvocationHandler, SubscriberOTPLog> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _logIndex;
     private long _subscriberIndex;
     private String _emailOrMobile;
@@ -729,6 +773,7 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("logIndex", _logIndex);
         _columnOriginalValues.put("subscriberIndex", _subscriberIndex);
         _columnOriginalValues.put("emailOrMobile", _emailOrMobile);
@@ -750,13 +795,14 @@ public class SubscriberOTPLogModelImpl extends BaseModelImpl<SubscriberOTPLog> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("logIndex", 1L);
-        columnBitmasks.put("subscriberIndex", 2L);
-        columnBitmasks.put("emailOrMobile", 4L);
-        columnBitmasks.put("eventDate", 8L);
-        columnBitmasks.put("expiryDate", 16L);
-        columnBitmasks.put("resendAttempts", 32L);
-        columnBitmasks.put("invalidAttempts", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("logIndex", 2L);
+        columnBitmasks.put("subscriberIndex", 4L);
+        columnBitmasks.put("emailOrMobile", 8L);
+        columnBitmasks.put("eventDate", 16L);
+        columnBitmasks.put("expiryDate", 32L);
+        columnBitmasks.put("resendAttempts", 64L);
+        columnBitmasks.put("invalidAttempts", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

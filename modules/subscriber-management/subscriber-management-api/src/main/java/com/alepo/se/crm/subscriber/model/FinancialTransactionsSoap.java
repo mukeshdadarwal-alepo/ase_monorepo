@@ -32,6 +32,7 @@ public class FinancialTransactionsSoap implements Serializable
     public static FinancialTransactionsSoap toSoapModel(FinancialTransactions model)
     {
         FinancialTransactionsSoap soapModel = new FinancialTransactionsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setFinancialTransactionIndex(model.getFinancialTransactionIndex());
         soapModel.setCreateDate(model.getCreateDate());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
@@ -119,6 +120,18 @@ public class FinancialTransactionsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setFinancialTransactionIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -457,6 +470,7 @@ public class FinancialTransactionsSoap implements Serializable
         _lastUpdateDate = lastUpdateDate;
     }
 
+    private long _companyId;
     private long _financialTransactionIndex;
     private Date _createDate;
     private long _subscriberIndex;

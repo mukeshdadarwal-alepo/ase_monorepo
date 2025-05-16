@@ -71,17 +71,18 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
      * history model instance should use the <code>PinHistory</code> interface instead.
      */
     public static final String TABLE_NAME = "pinhistory";
-    public static final Object[][] TABLE_COLUMNS = {{"pinhistoryindex", Types.BIGINT}, {"subscriberindex", Types.BIGINT}, {"pin", Types.VARCHAR},
-            {"updatedtimestamp", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"pinhistoryindex", Types.BIGINT}, {"subscriberindex", Types.BIGINT},
+            {"pin", Types.VARCHAR}, {"updatedtimestamp", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("pinhistoryindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("pin", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("updatedtimestamp", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table pinhistory (pinhistoryindex LONG not null primary key,subscriberindex LONG,pin VARCHAR(75) null,updatedtimestamp DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table pinhistory (companyId LONG,pinhistoryindex LONG not null primary key,subscriberindex LONG,pin VARCHAR(75) null,updatedtimestamp DATE null)";
     public static final String TABLE_SQL_DROP = "drop table pinhistory";
     public static final String ORDER_BY_JPQL = " ORDER BY pinHistory.pinHistoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY pinhistory.pinhistoryindex ASC";
@@ -92,12 +93,17 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PINHISTORYINDEX_COLUMN_BITMASK = 2L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PINHISTORYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -133,6 +139,7 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
             return null;
         }
         PinHistory model = new PinHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPinHistoryIndex(soapModel.getPinHistoryIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setPin(soapModel.getPin());
@@ -283,6 +290,8 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
     {
         Map<String, Function<PinHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PinHistory, Object>>();
         Map<String, BiConsumer<PinHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PinHistory, ?>>();
+        attributeGetterFunctions.put("companyId", PinHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PinHistory, Long>) PinHistory::setCompanyId);
         attributeGetterFunctions.put("pinHistoryIndex", PinHistory::getPinHistoryIndex);
         attributeSetterBiConsumers.put("pinHistoryIndex", (BiConsumer<PinHistory, Long>) PinHistory::setPinHistoryIndex);
         attributeGetterFunctions.put("subscriberIndex", PinHistory::getSubscriberIndex);
@@ -293,6 +302,36 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
         attributeSetterBiConsumers.put("updatedTimeStamp", (BiConsumer<PinHistory, Date>) PinHistory::setUpdatedTimeStamp);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -414,7 +453,7 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PinHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PinHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -442,6 +481,7 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
     public Object clone()
     {
         PinHistoryImpl pinHistoryImpl = new PinHistoryImpl();
+        pinHistoryImpl.setCompanyId(getCompanyId());
         pinHistoryImpl.setPinHistoryIndex(getPinHistoryIndex());
         pinHistoryImpl.setSubscriberIndex(getSubscriberIndex());
         pinHistoryImpl.setPin(getPin());
@@ -535,6 +575,7 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
     public CacheModel<PinHistory> toCacheModel()
     {
         PinHistoryCacheModel pinHistoryCacheModel = new PinHistoryCacheModel();
+        pinHistoryCacheModel.companyId = getCompanyId();
         pinHistoryCacheModel.pinHistoryIndex = getPinHistoryIndex();
         pinHistoryCacheModel.subscriberIndex = getSubscriberIndex();
         pinHistoryCacheModel.pin = getPin();
@@ -608,6 +649,7 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
         private static final Function<InvocationHandler, PinHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _pinHistoryIndex;
     private long _subscriberIndex;
     private String _pin;
@@ -643,6 +685,7 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("pinhistoryindex", _pinHistoryIndex);
         _columnOriginalValues.put("subscriberindex", _subscriberIndex);
         _columnOriginalValues.put("pin", _pin);
@@ -670,10 +713,11 @@ public class PinHistoryModelImpl extends BaseModelImpl<PinHistory> implements Pi
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("pinhistoryindex", 1L);
-        columnBitmasks.put("subscriberindex", 2L);
-        columnBitmasks.put("pin", 4L);
-        columnBitmasks.put("updatedtimestamp", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("pinhistoryindex", 2L);
+        columnBitmasks.put("subscriberindex", 4L);
+        columnBitmasks.put("pin", 8L);
+        columnBitmasks.put("updatedtimestamp", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

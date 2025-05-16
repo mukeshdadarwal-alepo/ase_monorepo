@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,13 +73,15 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
      * interface instead.
      */
     public static final String TABLE_NAME = "creditTransferHistory";
-    public static final Object[][] TABLE_COLUMNS = {{"historyIndex", Types.BIGINT}, {"sourceSubscriberIndex", Types.BIGINT},
-            {"destSubscriberIndex", Types.BIGINT}, {"transferFee", Types.DOUBLE}, {"dataAllowance", Types.DOUBLE}, {"bankTypeIndex", Types.BIGINT},
-            {"balanceTransferred", Types.DOUBLE}, {"transactionDate", Types.TIMESTAMP}, {"remark", Types.VARCHAR}, {"comments", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"historyIndex", Types.BIGINT},
+            {"sourceSubscriberIndex", Types.BIGINT}, {"destSubscriberIndex", Types.BIGINT}, {"transferFee", Types.DOUBLE},
+            {"dataAllowance", Types.DOUBLE}, {"bankTypeIndex", Types.BIGINT}, {"balanceTransferred", Types.DOUBLE},
+            {"transactionDate", Types.TIMESTAMP}, {"remark", Types.VARCHAR}, {"comments", Types.VARCHAR},
             {"gifterSubscriptionIdentifier", Types.VARCHAR}, {"gifteeSubscriptionIdentifier", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("historyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("sourceSubscriberIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("destSubscriberIndex", Types.BIGINT);
@@ -92,7 +95,7 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
         TABLE_COLUMNS_MAP.put("gifterSubscriptionIdentifier", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("gifteeSubscriptionIdentifier", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table creditTransferHistory (historyIndex LONG not null primary key,sourceSubscriberIndex LONG,destSubscriberIndex LONG,transferFee DOUBLE,dataAllowance DOUBLE,bankTypeIndex LONG,balanceTransferred DOUBLE,transactionDate DATE null,remark VARCHAR(75) null,comments VARCHAR(75) null,gifterSubscriptionIdentifier VARCHAR(75) null,gifteeSubscriptionIdentifier VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table creditTransferHistory (companyId LONG,historyIndex LONG not null primary key,sourceSubscriberIndex LONG,destSubscriberIndex LONG,transferFee DOUBLE,dataAllowance DOUBLE,bankTypeIndex LONG,balanceTransferred DOUBLE,transactionDate DATE null,remark VARCHAR(75) null,comments VARCHAR(75) null,gifterSubscriptionIdentifier VARCHAR(75) null,gifteeSubscriptionIdentifier VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table creditTransferHistory";
     public static final String ORDER_BY_JPQL = " ORDER BY creditTransferHistory.historyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY creditTransferHistory.historyIndex ASC";
@@ -103,7 +106,12 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long HISTORYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long HISTORYINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -139,6 +147,7 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
             return null;
         }
         CreditTransferHistory model = new CreditTransferHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setHistoryIndex(soapModel.getHistoryIndex());
         model.setSourceSubscriberIndex(soapModel.getSourceSubscriberIndex());
         model.setDestSubscriberIndex(soapModel.getDestSubscriberIndex());
@@ -297,6 +306,8 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
     {
         Map<String, Function<CreditTransferHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CreditTransferHistory, Object>>();
         Map<String, BiConsumer<CreditTransferHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CreditTransferHistory, ?>>();
+        attributeGetterFunctions.put("companyId", CreditTransferHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CreditTransferHistory, Long>) CreditTransferHistory::setCompanyId);
         attributeGetterFunctions.put("historyIndex", CreditTransferHistory::getHistoryIndex);
         attributeSetterBiConsumers.put("historyIndex", (BiConsumer<CreditTransferHistory, Long>) CreditTransferHistory::setHistoryIndex);
         attributeGetterFunctions.put("sourceSubscriberIndex", CreditTransferHistory::getSourceSubscriberIndex);
@@ -328,6 +339,36 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
                 (BiConsumer<CreditTransferHistory, String>) CreditTransferHistory::setGifteeSubscriptionIdentifier);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -611,7 +652,7 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CreditTransferHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CreditTransferHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -639,6 +680,7 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
     public Object clone()
     {
         CreditTransferHistoryImpl creditTransferHistoryImpl = new CreditTransferHistoryImpl();
+        creditTransferHistoryImpl.setCompanyId(getCompanyId());
         creditTransferHistoryImpl.setHistoryIndex(getHistoryIndex());
         creditTransferHistoryImpl.setSourceSubscriberIndex(getSourceSubscriberIndex());
         creditTransferHistoryImpl.setDestSubscriberIndex(getDestSubscriberIndex());
@@ -740,6 +782,7 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
     public CacheModel<CreditTransferHistory> toCacheModel()
     {
         CreditTransferHistoryCacheModel creditTransferHistoryCacheModel = new CreditTransferHistoryCacheModel();
+        creditTransferHistoryCacheModel.companyId = getCompanyId();
         creditTransferHistoryCacheModel.historyIndex = getHistoryIndex();
         Long sourceSubscriberIndex = getSourceSubscriberIndex();
         if (sourceSubscriberIndex != null)
@@ -860,6 +903,7 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
         private static final Function<InvocationHandler, CreditTransferHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _historyIndex;
     private Long _sourceSubscriberIndex;
     private Long _destSubscriberIndex;
@@ -902,6 +946,7 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("historyIndex", _historyIndex);
         _columnOriginalValues.put("sourceSubscriberIndex", _sourceSubscriberIndex);
         _columnOriginalValues.put("destSubscriberIndex", _destSubscriberIndex);
@@ -928,18 +973,19 @@ public class CreditTransferHistoryModelImpl extends BaseModelImpl<CreditTransfer
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("historyIndex", 1L);
-        columnBitmasks.put("sourceSubscriberIndex", 2L);
-        columnBitmasks.put("destSubscriberIndex", 4L);
-        columnBitmasks.put("transferFee", 8L);
-        columnBitmasks.put("dataAllowance", 16L);
-        columnBitmasks.put("bankTypeIndex", 32L);
-        columnBitmasks.put("balanceTransferred", 64L);
-        columnBitmasks.put("transactionDate", 128L);
-        columnBitmasks.put("remark", 256L);
-        columnBitmasks.put("comments", 512L);
-        columnBitmasks.put("gifterSubscriptionIdentifier", 1024L);
-        columnBitmasks.put("gifteeSubscriptionIdentifier", 2048L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("historyIndex", 2L);
+        columnBitmasks.put("sourceSubscriberIndex", 4L);
+        columnBitmasks.put("destSubscriberIndex", 8L);
+        columnBitmasks.put("transferFee", 16L);
+        columnBitmasks.put("dataAllowance", 32L);
+        columnBitmasks.put("bankTypeIndex", 64L);
+        columnBitmasks.put("balanceTransferred", 128L);
+        columnBitmasks.put("transactionDate", 256L);
+        columnBitmasks.put("remark", 512L);
+        columnBitmasks.put("comments", 1024L);
+        columnBitmasks.put("gifterSubscriptionIdentifier", 2048L);
+        columnBitmasks.put("gifteeSubscriptionIdentifier", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

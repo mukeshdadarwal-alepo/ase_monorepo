@@ -73,13 +73,15 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
      * interface instead.
      */
     public static final String TABLE_NAME = "recurringgifttransfer";
-    public static final Object[][] TABLE_COLUMNS = {{"recurringGiftTransferIndex", Types.BIGINT}, {"GifterSubscriptionIdentifier", Types.VARCHAR},
-            {"gifterSubscriberIndex", Types.BIGINT}, {"gifteeSubscriptionIdentifier", Types.VARCHAR}, {"gifteeSubscriberIndex", Types.BIGINT},
-            {"bankTypeIndex", Types.BIGINT}, {"amountToTransfer", Types.BIGINT}, {"unit", Types.VARCHAR}, {"transactionDate", Types.TIMESTAMP},
-            {"Custominfo1", Types.VARCHAR}, {"Custominfo2", Types.VARCHAR}, {"accType", Types.VARCHAR}, {"comments", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"recurringGiftTransferIndex", Types.BIGINT},
+            {"GifterSubscriptionIdentifier", Types.VARCHAR}, {"gifterSubscriberIndex", Types.BIGINT}, {"gifteeSubscriptionIdentifier", Types.VARCHAR},
+            {"gifteeSubscriberIndex", Types.BIGINT}, {"bankTypeIndex", Types.BIGINT}, {"amountToTransfer", Types.BIGINT}, {"unit", Types.VARCHAR},
+            {"transactionDate", Types.TIMESTAMP}, {"Custominfo1", Types.VARCHAR}, {"Custominfo2", Types.VARCHAR}, {"accType", Types.VARCHAR},
+            {"comments", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("recurringGiftTransferIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("GifterSubscriptionIdentifier", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("gifterSubscriberIndex", Types.BIGINT);
@@ -94,7 +96,7 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
         TABLE_COLUMNS_MAP.put("accType", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("comments", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table recurringgifttransfer (recurringGiftTransferIndex LONG not null primary key,GifterSubscriptionIdentifier VARCHAR(75) null,gifterSubscriberIndex LONG,gifteeSubscriptionIdentifier VARCHAR(75) null,gifteeSubscriberIndex LONG,bankTypeIndex LONG,amountToTransfer LONG,unit VARCHAR(75) null,transactionDate DATE null,Custominfo1 VARCHAR(75) null,Custominfo2 VARCHAR(75) null,accType VARCHAR(75) null,comments VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table recurringgifttransfer (companyId LONG,recurringGiftTransferIndex LONG not null primary key,GifterSubscriptionIdentifier VARCHAR(75) null,gifterSubscriberIndex LONG,gifteeSubscriptionIdentifier VARCHAR(75) null,gifteeSubscriberIndex LONG,bankTypeIndex LONG,amountToTransfer LONG,unit VARCHAR(75) null,transactionDate DATE null,Custominfo1 VARCHAR(75) null,Custominfo2 VARCHAR(75) null,accType VARCHAR(75) null,comments VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table recurringgifttransfer";
     public static final String ORDER_BY_JPQL = " ORDER BY recurringGiftTransfer.recurringGiftTransferIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY recurringgifttransfer.recurringGiftTransferIndex ASC";
@@ -105,27 +107,32 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long GIFTEESUBSCRIBERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long GIFTEESUBSCRIPTIONIDENTIFIER_COLUMN_BITMASK = 2L;
+    public static final long GIFTEESUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long GIFTERSUBSCRIBERINDEX_COLUMN_BITMASK = 4L;
+    public static final long GIFTEESUBSCRIPTIONIDENTIFIER_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long GIFTERSUBSCRIPTIONIDENTIFIER_COLUMN_BITMASK = 8L;
+    public static final long GIFTERSUBSCRIBERINDEX_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RECURRINGGIFTTRANSFERINDEX_COLUMN_BITMASK = 16L;
+    public static final long GIFTERSUBSCRIPTIONIDENTIFIER_COLUMN_BITMASK = 16L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RECURRINGGIFTTRANSFERINDEX_COLUMN_BITMASK = 32L;
 
 
     /**
@@ -161,6 +168,7 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
             return null;
         }
         RecurringGiftTransfer model = new RecurringGiftTransferImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRecurringGiftTransferIndex(soapModel.getRecurringGiftTransferIndex());
         model.setGifterSubscriptionIdentifier(soapModel.getGifterSubscriptionIdentifier());
         model.setGifterSubscriberIndex(soapModel.getGifterSubscriberIndex());
@@ -320,6 +328,8 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
     {
         Map<String, Function<RecurringGiftTransfer, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RecurringGiftTransfer, Object>>();
         Map<String, BiConsumer<RecurringGiftTransfer, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RecurringGiftTransfer, ?>>();
+        attributeGetterFunctions.put("companyId", RecurringGiftTransfer::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RecurringGiftTransfer, Long>) RecurringGiftTransfer::setCompanyId);
         attributeGetterFunctions.put("recurringGiftTransferIndex", RecurringGiftTransfer::getRecurringGiftTransferIndex);
         attributeSetterBiConsumers.put("recurringGiftTransferIndex",
                 (BiConsumer<RecurringGiftTransfer, Long>) RecurringGiftTransfer::setRecurringGiftTransferIndex);
@@ -353,6 +363,36 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
         attributeSetterBiConsumers.put("comments", (BiConsumer<RecurringGiftTransfer, String>) RecurringGiftTransfer::setComments);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -720,7 +760,7 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, RecurringGiftTransfer.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), RecurringGiftTransfer.class.getName(), getPrimaryKey());
     }
 
 
@@ -748,6 +788,7 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
     public Object clone()
     {
         RecurringGiftTransferImpl recurringGiftTransferImpl = new RecurringGiftTransferImpl();
+        recurringGiftTransferImpl.setCompanyId(getCompanyId());
         recurringGiftTransferImpl.setRecurringGiftTransferIndex(getRecurringGiftTransferIndex());
         recurringGiftTransferImpl.setGifterSubscriptionIdentifier(getGifterSubscriptionIdentifier());
         recurringGiftTransferImpl.setGifterSubscriberIndex(getGifterSubscriberIndex());
@@ -850,6 +891,7 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
     public CacheModel<RecurringGiftTransfer> toCacheModel()
     {
         RecurringGiftTransferCacheModel recurringGiftTransferCacheModel = new RecurringGiftTransferCacheModel();
+        recurringGiftTransferCacheModel.companyId = getCompanyId();
         recurringGiftTransferCacheModel.recurringGiftTransferIndex = getRecurringGiftTransferIndex();
         recurringGiftTransferCacheModel.gifterSubscriptionIdentifier = getGifterSubscriptionIdentifier();
         String gifterSubscriptionIdentifier = recurringGiftTransferCacheModel.gifterSubscriptionIdentifier;
@@ -962,6 +1004,7 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
         private static final Function<InvocationHandler, RecurringGiftTransfer> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _recurringGiftTransferIndex;
     private String _gifterSubscriptionIdentifier;
     private long _gifterSubscriberIndex;
@@ -1006,6 +1049,7 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("recurringGiftTransferIndex", _recurringGiftTransferIndex);
         _columnOriginalValues.put("GifterSubscriptionIdentifier", _gifterSubscriptionIdentifier);
         _columnOriginalValues.put("gifterSubscriberIndex", _gifterSubscriberIndex);
@@ -1040,19 +1084,20 @@ public class RecurringGiftTransferModelImpl extends BaseModelImpl<RecurringGiftT
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("recurringGiftTransferIndex", 1L);
-        columnBitmasks.put("GifterSubscriptionIdentifier", 2L);
-        columnBitmasks.put("gifterSubscriberIndex", 4L);
-        columnBitmasks.put("gifteeSubscriptionIdentifier", 8L);
-        columnBitmasks.put("gifteeSubscriberIndex", 16L);
-        columnBitmasks.put("bankTypeIndex", 32L);
-        columnBitmasks.put("amountToTransfer", 64L);
-        columnBitmasks.put("unit", 128L);
-        columnBitmasks.put("transactionDate", 256L);
-        columnBitmasks.put("Custominfo1", 512L);
-        columnBitmasks.put("Custominfo2", 1024L);
-        columnBitmasks.put("accType", 2048L);
-        columnBitmasks.put("comments", 4096L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("recurringGiftTransferIndex", 2L);
+        columnBitmasks.put("GifterSubscriptionIdentifier", 4L);
+        columnBitmasks.put("gifterSubscriberIndex", 8L);
+        columnBitmasks.put("gifteeSubscriptionIdentifier", 16L);
+        columnBitmasks.put("gifteeSubscriberIndex", 32L);
+        columnBitmasks.put("bankTypeIndex", 64L);
+        columnBitmasks.put("amountToTransfer", 128L);
+        columnBitmasks.put("unit", 256L);
+        columnBitmasks.put("transactionDate", 512L);
+        columnBitmasks.put("Custominfo1", 1024L);
+        columnBitmasks.put("Custominfo2", 2048L);
+        columnBitmasks.put("accType", 4096L);
+        columnBitmasks.put("comments", 8192L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

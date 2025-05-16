@@ -30,6 +30,7 @@ public class RefillHistoryLogTable extends BaseTable<RefillHistoryLogTable>
 {
 
     public static final RefillHistoryLogTable INSTANCE = new RefillHistoryLogTable();
+    public final Column<RefillHistoryLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RefillHistoryLogTable, Long> refillhistoryindex = createColumn("refillhistoryindex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<RefillHistoryLogTable, String> pcofferid = createColumn("pcofferid", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

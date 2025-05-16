@@ -1,12 +1,13 @@
 package com.alepo.se.crm.subscriber.invoice;
 
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.billing.invoice.InvoiceTemplateInf;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.io.File;
 
@@ -49,7 +50,8 @@ public class InvoiceTemplate implements InvoiceTemplateInf
      */
     public String getDesignFile(Bills bills) throws PortalException, SystemException
     {
-        String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+        String outputfilePath = AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator + "templates"
+                + File.separator;
         Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber((long) bills.getUserIndex());
         String designFile = "invoice.rptdesign";
         if (StringUtils.isNotEmpty(subscriber.fetchBillingPolicy().getInvoiceTemplate())

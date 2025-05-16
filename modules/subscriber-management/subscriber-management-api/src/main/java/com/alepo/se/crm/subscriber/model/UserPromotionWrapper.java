@@ -41,6 +41,7 @@ public class UserPromotionWrapper extends BaseModelWrapper<UserPromotion> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("userPromotionIndex", getUserPromotionIndex());
         attributes.put("userIndex", getUserIndex());
         attributes.put("promotionOfferedDate", getPromotionOfferedDate());
@@ -54,6 +55,11 @@ public class UserPromotionWrapper extends BaseModelWrapper<UserPromotion> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long userPromotionIndex = (Long) attributes.get("userPromotionIndex");
         if (userPromotionIndex != null)
         {
@@ -84,6 +90,18 @@ public class UserPromotionWrapper extends BaseModelWrapper<UserPromotion> implem
         {
             setPurchased(purchased);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this user promotion.
+     *
+     * @return the company ID of this user promotion
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -175,6 +193,18 @@ public class UserPromotionWrapper extends BaseModelWrapper<UserPromotion> implem
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this user promotion.
+     *
+     * @param companyId the company ID of this user promotion
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -15,6 +15,7 @@ import com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPre
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SubscriberNotificationPreferencesModel extends BaseModel<SubscriberNotificationPreferences>
+public interface SubscriberNotificationPreferencesModel extends BaseModel<SubscriberNotificationPreferences>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface SubscriberNotificationPreferencesModel extends BaseModel<Subscr
      * @param primaryKey the primary key of this subscriber notification preferences
      */
     public void setPrimaryKey(SubscriberNotificationPreferencesPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this subscriber notification preferences.
+     *
+     * @return the company ID of this subscriber notification preferences
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this subscriber notification preferences.
+     *
+     * @param companyId the company ID of this subscriber notification preferences
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

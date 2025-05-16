@@ -33,6 +33,7 @@ public class PinHistorySoap implements Serializable
     public static PinHistorySoap toSoapModel(PinHistory model)
     {
         PinHistorySoap soapModel = new PinHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPinHistoryIndex(model.getPinHistoryIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setPin(model.getPin());
@@ -99,6 +100,18 @@ public class PinHistorySoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getPinHistoryIndex()
     {
         return _pinHistoryIndex;
@@ -146,6 +159,7 @@ public class PinHistorySoap implements Serializable
         _updatedTimeStamp = updatedTimeStamp;
     }
 
+    private long _companyId;
     private long _pinHistoryIndex;
     private long _subscriberIndex;
     private String _pin;

@@ -64,8 +64,10 @@ public class SubscriberOTPLogCacheModel implements CacheModel<SubscriberOTPLog>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{logIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", logIndex=");
         sb.append(logIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -88,6 +90,7 @@ public class SubscriberOTPLogCacheModel implements CacheModel<SubscriberOTPLog>,
     public SubscriberOTPLog toEntityModel()
     {
         SubscriberOTPLogImpl subscriberOTPLogImpl = new SubscriberOTPLogImpl();
+        subscriberOTPLogImpl.setCompanyId(companyId);
         subscriberOTPLogImpl.setLogIndex(logIndex);
         subscriberOTPLogImpl.setSubscriberIndex(subscriberIndex);
         if (emailOrMobile == null)
@@ -124,6 +127,7 @@ public class SubscriberOTPLogCacheModel implements CacheModel<SubscriberOTPLog>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         logIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         emailOrMobile = objectInput.readUTF();
@@ -137,6 +141,7 @@ public class SubscriberOTPLogCacheModel implements CacheModel<SubscriberOTPLog>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(logIndex);
         objectOutput.writeLong(subscriberIndex);
         if (emailOrMobile == null)
@@ -153,6 +158,7 @@ public class SubscriberOTPLogCacheModel implements CacheModel<SubscriberOTPLog>,
         objectOutput.writeInt(invalidAttempts);
     }
 
+    public long companyId;
     public long logIndex;
     public long subscriberIndex;
     public String emailOrMobile;

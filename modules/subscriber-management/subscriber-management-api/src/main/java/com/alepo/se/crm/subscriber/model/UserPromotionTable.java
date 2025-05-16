@@ -30,6 +30,7 @@ public class UserPromotionTable extends BaseTable<UserPromotionTable>
 {
 
     public static final UserPromotionTable INSTANCE = new UserPromotionTable();
+    public final Column<UserPromotionTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<UserPromotionTable, Long> userPromotionIndex = createColumn("UserPromotionIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<UserPromotionTable, Integer> userIndex = createColumn("UserIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);

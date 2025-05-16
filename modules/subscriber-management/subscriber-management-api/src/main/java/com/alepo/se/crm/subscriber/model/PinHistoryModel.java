@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface PinHistoryModel extends BaseModel<PinHistory>
+public interface PinHistoryModel extends BaseModel<PinHistory>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface PinHistoryModel extends BaseModel<PinHistory>
      * @param primaryKey the primary key of this pin history
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this pin history.
+     *
+     * @return the company ID of this pin history
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this pin history.
+     *
+     * @param companyId the company ID of this pin history
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

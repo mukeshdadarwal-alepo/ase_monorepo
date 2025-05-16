@@ -32,6 +32,7 @@ public class SubscriberRewardPointHistorySoap implements Serializable
     public static SubscriberRewardPointHistorySoap toSoapModel(SubscriberRewardPointHistory model)
     {
         SubscriberRewardPointHistorySoap soapModel = new SubscriberRewardPointHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRewardPointHistoryIndex(model.getRewardPointHistoryIndex());
         soapModel.setUserIndex(model.getUserIndex());
         soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
@@ -97,6 +98,18 @@ public class SubscriberRewardPointHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRewardPointHistoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -171,6 +184,7 @@ public class SubscriberRewardPointHistorySoap implements Serializable
         _rewardPoints = rewardPoints;
     }
 
+    private long _companyId;
     private long _rewardPointHistoryIndex;
     private long _userIndex;
     private long _serviceOptionIndex;

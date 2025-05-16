@@ -30,6 +30,7 @@ public class BillingAllowancePromotionTable extends BaseTable<BillingAllowancePr
 {
 
     public static final BillingAllowancePromotionTable INSTANCE = new BillingAllowancePromotionTable();
+    public final Column<BillingAllowancePromotionTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BillingAllowancePromotionTable, Long> promotionIndex = createColumn("PromotionIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<BillingAllowancePromotionTable, Long> subscriberIndex = createColumn("SubscriberIndex", Long.class, Types.BIGINT,

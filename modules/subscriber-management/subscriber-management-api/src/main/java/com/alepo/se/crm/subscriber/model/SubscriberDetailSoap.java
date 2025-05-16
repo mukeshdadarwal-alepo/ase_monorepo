@@ -33,6 +33,7 @@ public class SubscriberDetailSoap implements Serializable
     public static SubscriberDetailSoap toSoapModel(SubscriberDetail model)
     {
         SubscriberDetailSoap soapModel = new SubscriberDetailSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setUserIndex(model.getUserIndex());
         soapModel.setFirstName(model.getFirstName());
         soapModel.setMiddleName(model.getMiddleName());
@@ -194,6 +195,18 @@ public class SubscriberDetailSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setUserIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -1432,6 +1445,7 @@ public class SubscriberDetailSoap implements Serializable
         _taxExemptionCode = taxExemptionCode;
     }
 
+    private long _companyId;
     private long _userIndex;
     private String _firstName;
     private String _middleName;

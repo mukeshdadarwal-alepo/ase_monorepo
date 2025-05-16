@@ -65,8 +65,10 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(115);
-        sb.append("{historyIndex=");
+        StringBundler sb = new StringBundler(117);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", historyIndex=");
         sb.append(historyIndex);
         sb.append(", serviceTransactionIndex=");
         sb.append(serviceTransactionIndex);
@@ -189,6 +191,7 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
     public ServicesTransactionsUpdateHistory toEntityModel()
     {
         ServicesTransactionsUpdateHistoryImpl servicesTransactionsUpdateHistoryImpl = new ServicesTransactionsUpdateHistoryImpl();
+        servicesTransactionsUpdateHistoryImpl.setCompanyId(companyId);
         servicesTransactionsUpdateHistoryImpl.setHistoryIndex(historyIndex);
         servicesTransactionsUpdateHistoryImpl.setServiceTransactionIndex(serviceTransactionIndex);
         servicesTransactionsUpdateHistoryImpl.setServiceIndex(serviceIndex);
@@ -548,6 +551,7 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         historyIndex = objectInput.readLong();
         serviceTransactionIndex = objectInput.readLong();
         serviceIndex = objectInput.readInt();
@@ -611,6 +615,7 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(historyIndex);
         objectOutput.writeLong(serviceTransactionIndex);
         objectOutput.writeInt(serviceIndex);
@@ -922,6 +927,7 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
         objectOutput.writeInt(LasthistoryIndex);
     }
 
+    public long companyId;
     public long historyIndex;
     public long serviceTransactionIndex;
     public int serviceIndex;

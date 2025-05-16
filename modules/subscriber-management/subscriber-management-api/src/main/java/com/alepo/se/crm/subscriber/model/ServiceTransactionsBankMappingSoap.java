@@ -32,6 +32,7 @@ public class ServiceTransactionsBankMappingSoap implements Serializable
     public static ServiceTransactionsBankMappingSoap toSoapModel(ServiceTransactionsBankMapping model)
     {
         ServiceTransactionsBankMappingSoap soapModel = new ServiceTransactionsBankMappingSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceTransactionBankIndex(model.getServiceTransactionBankIndex());
         soapModel.setServiceTransactionIndex(model.getServiceTransactionIndex());
         soapModel.setBankInstanceIndex(model.getBankInstanceIndex());
@@ -97,6 +98,18 @@ public class ServiceTransactionsBankMappingSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getServiceTransactionBankIndex()
     {
         return _serviceTransactionBankIndex;
@@ -132,6 +145,7 @@ public class ServiceTransactionsBankMappingSoap implements Serializable
         _bankInstanceIndex = bankInstanceIndex;
     }
 
+    private long _companyId;
     private long _serviceTransactionBankIndex;
     private Long _serviceTransactionIndex;
     private Long _bankInstanceIndex;

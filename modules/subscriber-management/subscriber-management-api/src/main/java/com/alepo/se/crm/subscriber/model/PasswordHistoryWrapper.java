@@ -41,6 +41,7 @@ public class PasswordHistoryWrapper extends BaseModelWrapper<PasswordHistory> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("passwordHistoryIndex", getPasswordHistoryIndex());
         attributes.put("subscriberIndex", getSubscriberIndex());
         attributes.put("password", getPassword());
@@ -52,6 +53,11 @@ public class PasswordHistoryWrapper extends BaseModelWrapper<PasswordHistory> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long passwordHistoryIndex = (Long) attributes.get("passwordHistoryIndex");
         if (passwordHistoryIndex != null)
         {
@@ -75,6 +81,14 @@ public class PasswordHistoryWrapper extends BaseModelWrapper<PasswordHistory> im
     }
 
 
+    /**
+     * Decrypts the provided encrypted password and returns the plaintext version. This
+     * method uses the system's decryption algorithm configured for password security to
+     * convert an encrypted password back into its original plaintext form.
+     *
+     * @param password_ The encrypted password to be decrypted.
+     * @return The decrypted plaintext password. @AIGeneratedComment.
+     */
     @Override
     public String decryptPassword(String password_)
     {
@@ -82,10 +96,30 @@ public class PasswordHistoryWrapper extends BaseModelWrapper<PasswordHistory> im
     }
 
 
+    /**
+     * Encrypts the provided plaintext password and returns the encrypted version. This
+     * method uses the system's encryption algorithm configured for password security to
+     * convert a plaintext password into a secure, encrypted form.
+     *
+     * @param password_ The plaintext password to be encrypted.
+     * @return The encrypted password. @AIGeneratedComment.
+     */
     @Override
     public String enryptPassword(String password_)
     {
         return model.enryptPassword(password_);
+    }
+
+
+    /**
+     * Returns the company ID of this password history.
+     *
+     * @return the company ID of this password history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -153,6 +187,18 @@ public class PasswordHistoryWrapper extends BaseModelWrapper<PasswordHistory> im
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this password history.
+     *
+     * @param companyId the company ID of this password history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

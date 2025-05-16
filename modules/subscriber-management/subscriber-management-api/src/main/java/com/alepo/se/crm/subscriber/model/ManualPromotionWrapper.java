@@ -41,6 +41,7 @@ public class ManualPromotionWrapper extends BaseModelWrapper<ManualPromotion> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("manualPromotionIndex", getManualPromotionIndex());
         attributes.put("userIndex", getUserIndex());
         attributes.put("promotionalOfferIndex", getPromotionalOfferIndex());
@@ -53,6 +54,11 @@ public class ManualPromotionWrapper extends BaseModelWrapper<ManualPromotion> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long manualPromotionIndex = (Long) attributes.get("manualPromotionIndex");
         if (manualPromotionIndex != null)
         {
@@ -78,6 +84,18 @@ public class ManualPromotionWrapper extends BaseModelWrapper<ManualPromotion> im
         {
             setOfferGivenDate(offerGivenDate);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this manual promotion.
+     *
+     * @return the company ID of this manual promotion
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -157,6 +175,18 @@ public class ManualPromotionWrapper extends BaseModelWrapper<ManualPromotion> im
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this manual promotion.
+     *
+     * @param companyId the company ID of this manual promotion
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

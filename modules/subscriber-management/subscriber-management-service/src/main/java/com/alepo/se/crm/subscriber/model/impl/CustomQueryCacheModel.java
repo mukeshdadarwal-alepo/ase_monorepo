@@ -62,9 +62,12 @@ public class CustomQueryCacheModel implements CacheModel<CustomQuery>, Externali
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(3);
-        sb.append("{queryId=");
+        StringBundler sb = new StringBundler(5);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", queryId=");
         sb.append(queryId);
+        sb.append("}");
         return sb.toString();
     }
 
@@ -73,6 +76,7 @@ public class CustomQueryCacheModel implements CacheModel<CustomQuery>, Externali
     public CustomQuery toEntityModel()
     {
         CustomQueryImpl customQueryImpl = new CustomQueryImpl();
+        customQueryImpl.setCompanyId(companyId);
         customQueryImpl.setQueryId(queryId);
         customQueryImpl.resetOriginalValues();
         return customQueryImpl;
@@ -82,6 +86,7 @@ public class CustomQueryCacheModel implements CacheModel<CustomQuery>, Externali
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         queryId = objectInput.readLong();
     }
 
@@ -89,8 +94,10 @@ public class CustomQueryCacheModel implements CacheModel<CustomQuery>, Externali
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(queryId);
     }
 
+    public long companyId;
     public long queryId;
 }

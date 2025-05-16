@@ -30,6 +30,7 @@ public class ManualPromotionTable extends BaseTable<ManualPromotionTable>
 {
 
     public static final ManualPromotionTable INSTANCE = new ManualPromotionTable();
+    public final Column<ManualPromotionTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ManualPromotionTable, Long> manualPromotionIndex = createColumn("ManualPromotionIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ManualPromotionTable, Integer> userIndex = createColumn("UserIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);

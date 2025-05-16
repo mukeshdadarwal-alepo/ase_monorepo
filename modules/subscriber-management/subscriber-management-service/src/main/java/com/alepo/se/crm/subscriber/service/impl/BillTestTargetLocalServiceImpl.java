@@ -7,6 +7,7 @@ import com.alepo.se.crm.subscriber.service.base.BillTestTargetLocalServiceBaseIm
 import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -53,7 +54,7 @@ public class BillTestTargetLocalServiceImpl extends BillTestTargetLocalServiceBa
      */
     public BillTestTarget getByBillTestTargetName(String billTestTargetName) throws SystemException, NoSuchBillTestTargetException
     {
-        return billTestTargetPersistence.findByBillTestTargetByTargetName(billTestTargetName);
+        return billTestTargetPersistence.findByBillTestTargetByTargetName(billTestTargetName, CompanyThreadLocal.getCompanyId());
     }
 
 

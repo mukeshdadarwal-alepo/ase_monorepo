@@ -30,6 +30,7 @@ public class AirtimeTransferHistoryTable extends BaseTable<AirtimeTransferHistor
 {
 
     public static final AirtimeTransferHistoryTable INSTANCE = new AirtimeTransferHistoryTable();
+    public final Column<AirtimeTransferHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AirtimeTransferHistoryTable, Long> historyIndex = createColumn("historyIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<AirtimeTransferHistoryTable, String> transferFrom = createColumn("transferFrom", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

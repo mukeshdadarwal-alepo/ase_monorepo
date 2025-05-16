@@ -33,6 +33,7 @@ public class RewardPointsStatementSoap implements Serializable
     public static RewardPointsStatementSoap toSoapModel(RewardPointsStatement model)
     {
         RewardPointsStatementSoap soapModel = new RewardPointsStatementSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setHistoryIndex(model.getHistoryIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setTransactionValue(model.getTransactionValue());
@@ -103,6 +104,18 @@ public class RewardPointsStatementSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setHistoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -237,6 +250,7 @@ public class RewardPointsStatementSoap implements Serializable
         _paymentNumber = paymentNumber;
     }
 
+    private long _companyId;
     private long _historyIndex;
     private Long _subscriberIndex;
     private Long _transactionValue;

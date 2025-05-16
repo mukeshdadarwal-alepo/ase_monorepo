@@ -139,19 +139,21 @@ public class BankInstancesUtil
 
 
     /**
-     * Returns all the bank instanceses where crmSystemId = &#63;.
+     * Returns all the bank instanceses where crmSystemId = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @return the matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberBanks(String crmSystemId)
+    public static List<BankInstances> findBySubscriberBanks(String crmSystemId, long companyId)
     {
-        return getPersistence().findBySubscriberBanks(crmSystemId);
+        return getPersistence().findBySubscriberBanks(crmSystemId, companyId);
     }
 
 
     /**
-     * Returns a range of all the bank instanceses where crmSystemId = &#63;.
+     * Returns a range of all the bank instanceses where crmSystemId = &#63; and companyId
+     * = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -165,18 +167,20 @@ public class BankInstancesUtil
      * </p>
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @return the range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberBanks(String crmSystemId, int start, int end)
+    public static List<BankInstances> findBySubscriberBanks(String crmSystemId, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberBanks(crmSystemId, start, end);
+        return getPersistence().findBySubscriberBanks(crmSystemId, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the bank instanceses where crmSystemId = &#63;.
+     * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,21 +194,23 @@ public class BankInstancesUtil
      * </p>
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberBanks(String crmSystemId, int start, int end,
+    public static List<BankInstances> findBySubscriberBanks(String crmSystemId, long companyId, int start, int end,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().findBySubscriberBanks(crmSystemId, start, end, orderByComparator);
+        return getPersistence().findBySubscriberBanks(crmSystemId, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the bank instanceses where crmSystemId = &#63;.
+     * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -218,6 +224,7 @@ public class BankInstancesUtil
      * </p>
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -225,136 +232,150 @@ public class BankInstancesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberBanks(String crmSystemId, int start, int end,
+    public static List<BankInstances> findBySubscriberBanks(String crmSystemId, long companyId, int start, int end,
             OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberBanks(crmSystemId, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberBanks(crmSystemId, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first bank instances in the ordered set where crmSystemId = &#63;.
+     * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
+     * companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriberBanks_First(String crmSystemId, OrderByComparator<BankInstances> orderByComparator)
+    public static BankInstances findBySubscriberBanks_First(String crmSystemId, long companyId, OrderByComparator<BankInstances> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberBanks_First(crmSystemId, orderByComparator);
+        return getPersistence().findBySubscriberBanks_First(crmSystemId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first bank instances in the ordered set where crmSystemId = &#63;.
+     * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
+     * companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberBanks_First(String crmSystemId, OrderByComparator<BankInstances> orderByComparator)
+    public static BankInstances fetchBySubscriberBanks_First(String crmSystemId, long companyId, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberBanks_First(crmSystemId, orderByComparator);
+        return getPersistence().fetchBySubscriberBanks_First(crmSystemId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last bank instances in the ordered set where crmSystemId = &#63;.
+     * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
+     * companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriberBanks_Last(String crmSystemId, OrderByComparator<BankInstances> orderByComparator)
+    public static BankInstances findBySubscriberBanks_Last(String crmSystemId, long companyId, OrderByComparator<BankInstances> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberBanks_Last(crmSystemId, orderByComparator);
+        return getPersistence().findBySubscriberBanks_Last(crmSystemId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last bank instances in the ordered set where crmSystemId = &#63;.
+     * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
+     * companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberBanks_Last(String crmSystemId, OrderByComparator<BankInstances> orderByComparator)
+    public static BankInstances fetchBySubscriberBanks_Last(String crmSystemId, long companyId, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberBanks_Last(crmSystemId, orderByComparator);
+        return getPersistence().fetchBySubscriberBanks_Last(crmSystemId, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bank instanceses before and after the current bank instances in the
-     * ordered set where crmSystemId = &#63;.
+     * ordered set where crmSystemId = &#63; and companyId = &#63;.
      *
      * @param bankInstanceIndex the primary key of the current bank instances
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank instances
      * @throws NoSuchBankInstancesException if a bank instances with the primary key could
      *             not be found
      */
-    public static BankInstances[] findBySubscriberBanks_PrevAndNext(long bankInstanceIndex, String crmSystemId,
+    public static BankInstances[] findBySubscriberBanks_PrevAndNext(long bankInstanceIndex, String crmSystemId, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberBanks_PrevAndNext(bankInstanceIndex, crmSystemId, orderByComparator);
+        return getPersistence().findBySubscriberBanks_PrevAndNext(bankInstanceIndex, crmSystemId, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the bank instanceses where crmSystemId = &#63; from the database.
+     * Removes all the bank instanceses where crmSystemId = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberBanks(String crmSystemId)
+    public static void removeBySubscriberBanks(String crmSystemId, long companyId)
     {
-        getPersistence().removeBySubscriberBanks(crmSystemId);
+        getPersistence().removeBySubscriberBanks(crmSystemId, companyId);
     }
 
 
     /**
-     * Returns the number of bank instanceses where crmSystemId = &#63;.
+     * Returns the number of bank instanceses where crmSystemId = &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countBySubscriberBanks(String crmSystemId)
+    public static int countBySubscriberBanks(String crmSystemId, long companyId)
     {
-        return getPersistence().countBySubscriberBanks(crmSystemId);
+        return getPersistence().countBySubscriberBanks(crmSystemId, companyId);
     }
 
 
     /**
      * Returns all the bank instanceses where crmSystemId = &#63; and validityDate &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @return the matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberActiveBanks(String crmSystemId, Date validityDate)
+    public static List<BankInstances> findBySubscriberActiveBanks(String crmSystemId, Date validityDate, long companyId)
     {
-        return getPersistence().findBySubscriberActiveBanks(crmSystemId, validityDate);
+        return getPersistence().findBySubscriberActiveBanks(crmSystemId, validityDate, companyId);
     }
 
 
     /**
      * Returns a range of all the bank instanceses where crmSystemId = &#63; and
-     * validityDate &ge; &#63;.
+     * validityDate &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -369,19 +390,20 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @return the range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberActiveBanks(String crmSystemId, Date validityDate, int start, int end)
+    public static List<BankInstances> findBySubscriberActiveBanks(String crmSystemId, Date validityDate, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberActiveBanks(crmSystemId, validityDate, start, end);
+        return getPersistence().findBySubscriberActiveBanks(crmSystemId, validityDate, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * validityDate &ge; &#63;.
+     * validityDate &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -396,22 +418,23 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberActiveBanks(String crmSystemId, Date validityDate, int start, int end,
+    public static List<BankInstances> findBySubscriberActiveBanks(String crmSystemId, Date validityDate, long companyId, int start, int end,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().findBySubscriberActiveBanks(crmSystemId, validityDate, start, end, orderByComparator);
+        return getPersistence().findBySubscriberActiveBanks(crmSystemId, validityDate, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * validityDate &ge; &#63;.
+     * validityDate &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -426,6 +449,7 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -433,94 +457,100 @@ public class BankInstancesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberActiveBanks(String crmSystemId, Date validityDate, int start, int end,
+    public static List<BankInstances> findBySubscriberActiveBanks(String crmSystemId, Date validityDate, long companyId, int start, int end,
             OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberActiveBanks(crmSystemId, validityDate, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberActiveBanks(crmSystemId, validityDate, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &ge; &#63;.
+     * validityDate &ge; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriberActiveBanks_First(String crmSystemId, Date validityDate,
+    public static BankInstances findBySubscriberActiveBanks_First(String crmSystemId, Date validityDate, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberActiveBanks_First(crmSystemId, validityDate, orderByComparator);
+        return getPersistence().findBySubscriberActiveBanks_First(crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &ge; &#63;.
+     * validityDate &ge; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberActiveBanks_First(String crmSystemId, Date validityDate,
+    public static BankInstances fetchBySubscriberActiveBanks_First(String crmSystemId, Date validityDate, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberActiveBanks_First(crmSystemId, validityDate, orderByComparator);
+        return getPersistence().fetchBySubscriberActiveBanks_First(crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &ge; &#63;.
+     * validityDate &ge; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriberActiveBanks_Last(String crmSystemId, Date validityDate,
+    public static BankInstances findBySubscriberActiveBanks_Last(String crmSystemId, Date validityDate, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberActiveBanks_Last(crmSystemId, validityDate, orderByComparator);
+        return getPersistence().findBySubscriberActiveBanks_Last(crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &ge; &#63;.
+     * validityDate &ge; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberActiveBanks_Last(String crmSystemId, Date validityDate,
+    public static BankInstances fetchBySubscriberActiveBanks_Last(String crmSystemId, Date validityDate, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberActiveBanks_Last(crmSystemId, validityDate, orderByComparator);
+        return getPersistence().fetchBySubscriberActiveBanks_Last(crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bank instanceses before and after the current bank instances in the
-     * ordered set where crmSystemId = &#63; and validityDate &ge; &#63;.
+     * ordered set where crmSystemId = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param bankInstanceIndex the primary key of the current bank instances
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank instances
@@ -528,56 +558,60 @@ public class BankInstancesUtil
      *             not be found
      */
     public static BankInstances[] findBySubscriberActiveBanks_PrevAndNext(long bankInstanceIndex, String crmSystemId, Date validityDate,
-            OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+            long companyId, OrderByComparator<BankInstances> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberActiveBanks_PrevAndNext(bankInstanceIndex, crmSystemId, validityDate, orderByComparator);
+        return getPersistence().findBySubscriberActiveBanks_PrevAndNext(bankInstanceIndex, crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the bank instanceses where crmSystemId = &#63; and validityDate &ge;
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberActiveBanks(String crmSystemId, Date validityDate)
+    public static void removeBySubscriberActiveBanks(String crmSystemId, Date validityDate, long companyId)
     {
-        getPersistence().removeBySubscriberActiveBanks(crmSystemId, validityDate);
+        getPersistence().removeBySubscriberActiveBanks(crmSystemId, validityDate, companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and validityDate
-     * &ge; &#63;.
+     * &ge; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countBySubscriberActiveBanks(String crmSystemId, Date validityDate)
+    public static int countBySubscriberActiveBanks(String crmSystemId, Date validityDate, long companyId)
     {
-        return getPersistence().countBySubscriberActiveBanks(crmSystemId, validityDate);
+        return getPersistence().countBySubscriberActiveBanks(crmSystemId, validityDate, companyId);
     }
 
 
     /**
      * Returns all the bank instanceses where crmSystemId = &#63; and validityDate &lt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @return the matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberExpiredBanks(String crmSystemId, Date validityDate)
+    public static List<BankInstances> findBySubscriberExpiredBanks(String crmSystemId, Date validityDate, long companyId)
     {
-        return getPersistence().findBySubscriberExpiredBanks(crmSystemId, validityDate);
+        return getPersistence().findBySubscriberExpiredBanks(crmSystemId, validityDate, companyId);
     }
 
 
     /**
      * Returns a range of all the bank instanceses where crmSystemId = &#63; and
-     * validityDate &lt; &#63;.
+     * validityDate &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -592,19 +626,20 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @return the range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberExpiredBanks(String crmSystemId, Date validityDate, int start, int end)
+    public static List<BankInstances> findBySubscriberExpiredBanks(String crmSystemId, Date validityDate, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberExpiredBanks(crmSystemId, validityDate, start, end);
+        return getPersistence().findBySubscriberExpiredBanks(crmSystemId, validityDate, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * validityDate &lt; &#63;.
+     * validityDate &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -619,22 +654,23 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberExpiredBanks(String crmSystemId, Date validityDate, int start, int end,
+    public static List<BankInstances> findBySubscriberExpiredBanks(String crmSystemId, Date validityDate, long companyId, int start, int end,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().findBySubscriberExpiredBanks(crmSystemId, validityDate, start, end, orderByComparator);
+        return getPersistence().findBySubscriberExpiredBanks(crmSystemId, validityDate, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * validityDate &lt; &#63;.
+     * validityDate &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -649,6 +685,7 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -656,94 +693,100 @@ public class BankInstancesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberExpiredBanks(String crmSystemId, Date validityDate, int start, int end,
+    public static List<BankInstances> findBySubscriberExpiredBanks(String crmSystemId, Date validityDate, long companyId, int start, int end,
             OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberExpiredBanks(crmSystemId, validityDate, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberExpiredBanks(crmSystemId, validityDate, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &lt; &#63;.
+     * validityDate &lt; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriberExpiredBanks_First(String crmSystemId, Date validityDate,
+    public static BankInstances findBySubscriberExpiredBanks_First(String crmSystemId, Date validityDate, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberExpiredBanks_First(crmSystemId, validityDate, orderByComparator);
+        return getPersistence().findBySubscriberExpiredBanks_First(crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &lt; &#63;.
+     * validityDate &lt; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberExpiredBanks_First(String crmSystemId, Date validityDate,
+    public static BankInstances fetchBySubscriberExpiredBanks_First(String crmSystemId, Date validityDate, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberExpiredBanks_First(crmSystemId, validityDate, orderByComparator);
+        return getPersistence().fetchBySubscriberExpiredBanks_First(crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &lt; &#63;.
+     * validityDate &lt; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriberExpiredBanks_Last(String crmSystemId, Date validityDate,
+    public static BankInstances findBySubscriberExpiredBanks_Last(String crmSystemId, Date validityDate, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberExpiredBanks_Last(crmSystemId, validityDate, orderByComparator);
+        return getPersistence().findBySubscriberExpiredBanks_Last(crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &lt; &#63;.
+     * validityDate &lt; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberExpiredBanks_Last(String crmSystemId, Date validityDate,
+    public static BankInstances fetchBySubscriberExpiredBanks_Last(String crmSystemId, Date validityDate, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberExpiredBanks_Last(crmSystemId, validityDate, orderByComparator);
+        return getPersistence().fetchBySubscriberExpiredBanks_Last(crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bank instanceses before and after the current bank instances in the
-     * ordered set where crmSystemId = &#63; and validityDate &lt; &#63;.
+     * ordered set where crmSystemId = &#63; and validityDate &lt; &#63; and companyId =
+     * &#63;.
      *
      * @param bankInstanceIndex the primary key of the current bank instances
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank instances
@@ -751,221 +794,241 @@ public class BankInstancesUtil
      *             not be found
      */
     public static BankInstances[] findBySubscriberExpiredBanks_PrevAndNext(long bankInstanceIndex, String crmSystemId, Date validityDate,
-            OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+            long companyId, OrderByComparator<BankInstances> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberExpiredBanks_PrevAndNext(bankInstanceIndex, crmSystemId, validityDate, orderByComparator);
+        return getPersistence().findBySubscriberExpiredBanks_PrevAndNext(bankInstanceIndex, crmSystemId, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the bank instanceses where crmSystemId = &#63; and validityDate &lt;
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberExpiredBanks(String crmSystemId, Date validityDate)
+    public static void removeBySubscriberExpiredBanks(String crmSystemId, Date validityDate, long companyId)
     {
-        getPersistence().removeBySubscriberExpiredBanks(crmSystemId, validityDate);
+        getPersistence().removeBySubscriberExpiredBanks(crmSystemId, validityDate, companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and validityDate
-     * &lt; &#63;.
+     * &lt; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countBySubscriberExpiredBanks(String crmSystemId, Date validityDate)
+    public static int countBySubscriberExpiredBanks(String crmSystemId, Date validityDate, long companyId)
     {
-        return getPersistence().countBySubscriberExpiredBanks(crmSystemId, validityDate);
+        return getPersistence().countBySubscriberExpiredBanks(crmSystemId, validityDate, companyId);
     }
 
 
     /**
-     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; or
-     * throws a <code>NoSuchBankInstancesException</code> if it could not be found.
+     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchBankInstancesException</code> if it could
+     * not be found.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex)
+    public static BankInstances findBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex);
+        return getPersistence().findBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex, companyId);
     }
 
 
     /**
-     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex)
+    public static BankInstances fetchBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex, long companyId)
     {
-        return getPersistence().fetchBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex);
+        return getPersistence().fetchBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex, companyId);
     }
 
 
     /**
-     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex, boolean useFinderCache)
+    public static BankInstances fetchBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex, useFinderCache);
-    }
-
-
-    /**
-     * Removes the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; from
-     * the database.
-     *
-     * @param crmSystemId the crm system ID
-     * @param bankTypeIndex the bank type index
-     * @return the bank instances that was removed
-     */
-    public static BankInstances removeBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
-    {
-        return getPersistence().removeBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex);
-    }
-
-
-    /**
-     * Returns the number of bank instanceses where crmSystemId = &#63; and bankTypeIndex
-     * = &#63;.
-     *
-     * @param crmSystemId the crm system ID
-     * @param bankTypeIndex the bank type index
-     * @return the number of matching bank instanceses
-     */
-    public static int countBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex)
-    {
-        return getPersistence().countBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex);
-    }
-
-
-    /**
-     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
-     * associatedServices = &#63; or throws a <code>NoSuchBankInstancesException</code> if
-     * it could not be found.
-     *
-     * @param crmSystemId the crm system ID
-     * @param bankTypeIndex the bank type index
-     * @param associatedServices the associated services
-     * @return the matching bank instances
-     * @throws NoSuchBankInstancesException if a matching bank instances could not be
-     *             found
-     */
-    public static BankInstances findByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
-    {
-        return getPersistence().findByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices);
-    }
-
-
-    /**
-     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
-     * associatedServices = &#63; or returns <code>null</code> if it could not be found.
-     * Uses the finder cache.
-     *
-     * @param crmSystemId the crm system ID
-     * @param bankTypeIndex the bank type index
-     * @param associatedServices the associated services
-     * @return the matching bank instances, or <code>null</code> if a matching bank
-     *         instances could not be found
-     */
-    public static BankInstances fetchByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices)
-    {
-        return getPersistence().fetchByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices);
-    }
-
-
-    /**
-     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
-     * associatedServices = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
-     *
-     * @param crmSystemId the crm system ID
-     * @param bankTypeIndex the bank type index
-     * @param associatedServices the associated services
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching bank instances, or <code>null</code> if a matching bank
-     *         instances could not be found
-     */
-    public static BankInstances fetchByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices,
-            boolean useFinderCache)
-    {
-        return getPersistence().fetchByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices, useFinderCache);
+        return getPersistence().fetchBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
-     * associatedServices = &#63; from the database.
+     * companyId = &#63; from the database.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
-     * @param associatedServices the associated services
+     * @param companyId the company ID
      * @return the bank instances that was removed
      */
-    public static BankInstances removeByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices)
+    public static BankInstances removeBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().removeByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices);
+        return getPersistence().removeBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and bankTypeIndex
-     * = &#63; and associatedServices = &#63;.
+     * = &#63; and companyId = &#63;.
+     *
+     * @param crmSystemId the crm system ID
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the number of matching bank instanceses
+     */
+    public static int countBySubscriberBankOnBankTypeBase(String crmSystemId, long bankTypeIndex, long companyId)
+    {
+        return getPersistence().countBySubscriberBankOnBankTypeBase(crmSystemId, bankTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
+     * associatedServices = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchBankInstancesException</code> if it could not be found.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param associatedServices the associated services
+     * @param companyId the company ID
+     * @return the matching bank instances
+     * @throws NoSuchBankInstancesException if a matching bank instances could not be
+     *             found
+     */
+    public static BankInstances findByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices,
+            long companyId) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+    {
+        return getPersistence().findByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices, companyId);
+    }
+
+
+    /**
+     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
+     * associatedServices = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
+     *
+     * @param crmSystemId the crm system ID
+     * @param bankTypeIndex the bank type index
+     * @param associatedServices the associated services
+     * @param companyId the company ID
+     * @return the matching bank instances, or <code>null</code> if a matching bank
+     *         instances could not be found
+     */
+    public static BankInstances fetchByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices,
+            long companyId)
+    {
+        return getPersistence().fetchByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices, companyId);
+    }
+
+
+    /**
+     * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
+     * associatedServices = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
+     *
+     * @param crmSystemId the crm system ID
+     * @param bankTypeIndex the bank type index
+     * @param associatedServices the associated services
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bank instances, or <code>null</code> if a matching bank
+     *         instances could not be found
+     */
+    public static BankInstances fetchByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices,
+            long companyId, boolean useFinderCache)
+    {
+        return getPersistence().fetchByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices, companyId,
+                useFinderCache);
+    }
+
+
+    /**
+     * Removes the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
+     * associatedServices = &#63; and companyId = &#63; from the database.
+     *
+     * @param crmSystemId the crm system ID
+     * @param bankTypeIndex the bank type index
+     * @param associatedServices the associated services
+     * @param companyId the company ID
+     * @return the bank instances that was removed
+     */
+    public static BankInstances removeByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices,
+            long companyId) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+    {
+        return getPersistence().removeByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices, companyId);
+    }
+
+
+    /**
+     * Returns the number of bank instanceses where crmSystemId = &#63; and bankTypeIndex
+     * = &#63; and associatedServices = &#63; and companyId = &#63;.
+     *
+     * @param crmSystemId the crm system ID
+     * @param bankTypeIndex the bank type index
+     * @param associatedServices the associated services
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices)
+    public static int countByBankWithTypeAndServiceTransactionIndex(String crmSystemId, long bankTypeIndex, String associatedServices, long companyId)
     {
-        return getPersistence().countByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices);
+        return getPersistence().countByBankWithTypeAndServiceTransactionIndex(crmSystemId, bankTypeIndex, associatedServices, companyId);
     }
 
 
     /**
      * Returns all the bank instanceses where crmSystemId = &#63; and associatedServices =
-     * &#63; and subscriptionIdentifierIndex = &#63;.
+     * &#63; and subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @return the matching bank instanceses
      */
-    public static List<BankInstances> findByServiceTransactionIndex(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex)
+    public static List<BankInstances> findByServiceTransactionIndex(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex,
+            long companyId)
     {
-        return getPersistence().findByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex);
+        return getPersistence().findByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the bank instanceses where crmSystemId = &#63; and
-     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63;.
+     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -981,20 +1044,22 @@ public class BankInstancesUtil
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @return the range of matching bank instanceses
      */
     public static List<BankInstances> findByServiceTransactionIndex(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex,
-            int start, int end)
+            long companyId, int start, int end)
     {
-        return getPersistence().findByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex, start, end);
+        return getPersistence().findByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63;.
+     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1010,6 +1075,7 @@ public class BankInstancesUtil
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1017,16 +1083,17 @@ public class BankInstancesUtil
      * @return the ordered range of matching bank instanceses
      */
     public static List<BankInstances> findByServiceTransactionIndex(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex,
-            int start, int end, OrderByComparator<BankInstances> orderByComparator)
+            long companyId, int start, int end, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().findByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex, start, end,
+        return getPersistence().findByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId, start, end,
                 orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63;.
+     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1042,6 +1109,7 @@ public class BankInstancesUtil
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1050,20 +1118,22 @@ public class BankInstancesUtil
      * @return the ordered range of matching bank instanceses
      */
     public static List<BankInstances> findByServiceTransactionIndex(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex,
-            int start, int end, OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
+            long companyId, int start, int end, OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex, start, end,
+        return getPersistence().findByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId, start, end,
                 orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63;.
+     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances
@@ -1071,38 +1141,45 @@ public class BankInstancesUtil
      *             found
      */
     public static BankInstances findByServiceTransactionIndex_First(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex,
-            OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+            long companyId, OrderByComparator<BankInstances> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findByServiceTransactionIndex_First(crmSystemId, associatedServices, subscriptionIdentifierIndex, orderByComparator);
+        return getPersistence().findByServiceTransactionIndex_First(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63;.
+     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
     public static BankInstances fetchByServiceTransactionIndex_First(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex,
-            OrderByComparator<BankInstances> orderByComparator)
+            long companyId, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchByServiceTransactionIndex_First(crmSystemId, associatedServices, subscriptionIdentifierIndex, orderByComparator);
+        return getPersistence().fetchByServiceTransactionIndex_First(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63;.
+     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances
@@ -1110,40 +1187,46 @@ public class BankInstancesUtil
      *             found
      */
     public static BankInstances findByServiceTransactionIndex_Last(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex,
-            OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+            long companyId, OrderByComparator<BankInstances> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findByServiceTransactionIndex_Last(crmSystemId, associatedServices, subscriptionIdentifierIndex, orderByComparator);
+        return getPersistence().findByServiceTransactionIndex_Last(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63;.
+     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
     public static BankInstances fetchByServiceTransactionIndex_Last(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex,
-            OrderByComparator<BankInstances> orderByComparator)
+            long companyId, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchByServiceTransactionIndex_Last(crmSystemId, associatedServices, subscriptionIdentifierIndex, orderByComparator);
+        return getPersistence().fetchByServiceTransactionIndex_Last(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the bank instanceses before and after the current bank instances in the
      * ordered set where crmSystemId = &#63; and associatedServices = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * @param bankInstanceIndex the primary key of the current bank instances
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank instances
@@ -1151,59 +1234,66 @@ public class BankInstancesUtil
      *             not be found
      */
     public static BankInstances[] findByServiceTransactionIndex_PrevAndNext(long bankInstanceIndex, String crmSystemId, String associatedServices,
-            long subscriptionIdentifierIndex, OrderByComparator<BankInstances> orderByComparator)
+            long subscriptionIdentifierIndex, long companyId, OrderByComparator<BankInstances> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
         return getPersistence().findByServiceTransactionIndex_PrevAndNext(bankInstanceIndex, crmSystemId, associatedServices,
-                subscriptionIdentifierIndex, orderByComparator);
+                subscriptionIdentifierIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the bank instanceses where crmSystemId = &#63; and associatedServices =
-     * &#63; and subscriptionIdentifierIndex = &#63; from the database.
+     * &#63; and subscriptionIdentifierIndex = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      */
-    public static void removeByServiceTransactionIndex(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex)
+    public static void removeByServiceTransactionIndex(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex,
+            long companyId)
     {
-        getPersistence().removeByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex);
+        getPersistence().removeByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and
-     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63;.
+     * associatedServices = &#63; and subscriptionIdentifierIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param associatedServices the associated services
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countByServiceTransactionIndex(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex)
+    public static int countByServiceTransactionIndex(String crmSystemId, String associatedServices, long subscriptionIdentifierIndex, long companyId)
     {
-        return getPersistence().countByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex);
+        return getPersistence().countByServiceTransactionIndex(crmSystemId, associatedServices, subscriptionIdentifierIndex, companyId);
     }
 
 
     /**
-     * Returns all the bank instanceses where crmSystemId = &#63; and balance &lt; &#63;.
+     * Returns all the bank instanceses where crmSystemId = &#63; and balance &lt; &#63;
+     * and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @return the matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance)
+    public static List<BankInstances> findBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance, long companyId)
     {
-        return getPersistence().findBySubscriberBankofNagetiveBalance(crmSystemId, balance);
+        return getPersistence().findBySubscriberBankofNagetiveBalance(crmSystemId, balance, companyId);
     }
 
 
     /**
      * Returns a range of all the bank instanceses where crmSystemId = &#63; and balance
-     * &lt; &#63;.
+     * &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1218,19 +1308,20 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @return the range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance, int start, int end)
+    public static List<BankInstances> findBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberBankofNagetiveBalance(crmSystemId, balance, start, end);
+        return getPersistence().findBySubscriberBankofNagetiveBalance(crmSystemId, balance, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * balance &lt; &#63;.
+     * balance &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1245,22 +1336,23 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance, int start, int end,
+    public static List<BankInstances> findBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance, long companyId, int start, int end,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().findBySubscriberBankofNagetiveBalance(crmSystemId, balance, start, end, orderByComparator);
+        return getPersistence().findBySubscriberBankofNagetiveBalance(crmSystemId, balance, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * balance &lt; &#63;.
+     * balance &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1275,6 +1367,7 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1282,94 +1375,99 @@ public class BankInstancesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance, int start, int end,
+    public static List<BankInstances> findBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance, long companyId, int start, int end,
             OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberBankofNagetiveBalance(crmSystemId, balance, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberBankofNagetiveBalance(crmSystemId, balance, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * balance &lt; &#63;.
+     * balance &lt; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriberBankofNagetiveBalance_First(String crmSystemId, Double balance,
+    public static BankInstances findBySubscriberBankofNagetiveBalance_First(String crmSystemId, Double balance, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberBankofNagetiveBalance_First(crmSystemId, balance, orderByComparator);
+        return getPersistence().findBySubscriberBankofNagetiveBalance_First(crmSystemId, balance, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * balance &lt; &#63;.
+     * balance &lt; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberBankofNagetiveBalance_First(String crmSystemId, Double balance,
+    public static BankInstances fetchBySubscriberBankofNagetiveBalance_First(String crmSystemId, Double balance, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberBankofNagetiveBalance_First(crmSystemId, balance, orderByComparator);
+        return getPersistence().fetchBySubscriberBankofNagetiveBalance_First(crmSystemId, balance, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * balance &lt; &#63;.
+     * balance &lt; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriberBankofNagetiveBalance_Last(String crmSystemId, Double balance,
+    public static BankInstances findBySubscriberBankofNagetiveBalance_Last(String crmSystemId, Double balance, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberBankofNagetiveBalance_Last(crmSystemId, balance, orderByComparator);
+        return getPersistence().findBySubscriberBankofNagetiveBalance_Last(crmSystemId, balance, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * balance &lt; &#63;.
+     * balance &lt; &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriberBankofNagetiveBalance_Last(String crmSystemId, Double balance,
+    public static BankInstances fetchBySubscriberBankofNagetiveBalance_Last(String crmSystemId, Double balance, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberBankofNagetiveBalance_Last(crmSystemId, balance, orderByComparator);
+        return getPersistence().fetchBySubscriberBankofNagetiveBalance_Last(crmSystemId, balance, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bank instanceses before and after the current bank instances in the
-     * ordered set where crmSystemId = &#63; and balance &lt; &#63;.
+     * ordered set where crmSystemId = &#63; and balance &lt; &#63; and companyId = &#63;.
      *
      * @param bankInstanceIndex the primary key of the current bank instances
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank instances
@@ -1377,57 +1475,62 @@ public class BankInstancesUtil
      *             not be found
      */
     public static BankInstances[] findBySubscriberBankofNagetiveBalance_PrevAndNext(long bankInstanceIndex, String crmSystemId, Double balance,
-            OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+            long companyId, OrderByComparator<BankInstances> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriberBankofNagetiveBalance_PrevAndNext(bankInstanceIndex, crmSystemId, balance, orderByComparator);
+        return getPersistence().findBySubscriberBankofNagetiveBalance_PrevAndNext(bankInstanceIndex, crmSystemId, balance, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Removes all the bank instanceses where crmSystemId = &#63; and balance &lt; &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance)
+    public static void removeBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance, long companyId)
     {
-        getPersistence().removeBySubscriberBankofNagetiveBalance(crmSystemId, balance);
+        getPersistence().removeBySubscriberBankofNagetiveBalance(crmSystemId, balance, companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and balance &lt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param balance the balance
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance)
+    public static int countBySubscriberBankofNagetiveBalance(String crmSystemId, Double balance, long companyId)
     {
-        return getPersistence().countBySubscriberBankofNagetiveBalance(crmSystemId, balance);
+        return getPersistence().countBySubscriberBankofNagetiveBalance(crmSystemId, balance, companyId);
     }
 
 
     /**
      * Returns all the bank instanceses where crmSystemId = &#63; and validityDate &ge;
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching bank instanceses
      */
-    public static List<BankInstances> findByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex)
+    public static List<BankInstances> findByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId)
     {
-        return getPersistence().findByWalletBalance(crmSystemId, validityDate, bankTypeIndex);
+        return getPersistence().findByWalletBalance(crmSystemId, validityDate, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the bank instanceses where crmSystemId = &#63; and
-     * validityDate &ge; &#63; and bankTypeIndex = &#63;.
+     * validityDate &ge; &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1443,19 +1546,21 @@ public class BankInstancesUtil
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @return the range of matching bank instanceses
      */
-    public static List<BankInstances> findByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex, int start, int end)
+    public static List<BankInstances> findByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId, int start,
+            int end)
     {
-        return getPersistence().findByWalletBalance(crmSystemId, validityDate, bankTypeIndex, start, end);
+        return getPersistence().findByWalletBalance(crmSystemId, validityDate, bankTypeIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * validityDate &ge; &#63; and bankTypeIndex = &#63;.
+     * validityDate &ge; &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1471,22 +1576,23 @@ public class BankInstancesUtil
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex, int start, int end,
-            OrderByComparator<BankInstances> orderByComparator)
+    public static List<BankInstances> findByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId, int start,
+            int end, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().findByWalletBalance(crmSystemId, validityDate, bankTypeIndex, start, end, orderByComparator);
+        return getPersistence().findByWalletBalance(crmSystemId, validityDate, bankTypeIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * validityDate &ge; &#63; and bankTypeIndex = &#63;.
+     * validityDate &ge; &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1502,6 +1608,7 @@ public class BankInstancesUtil
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1509,100 +1616,106 @@ public class BankInstancesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex, int start, int end,
-            OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
+    public static List<BankInstances> findByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId, int start,
+            int end, OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByWalletBalance(crmSystemId, validityDate, bankTypeIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByWalletBalance(crmSystemId, validityDate, bankTypeIndex, companyId, start, end, orderByComparator,
+                useFinderCache);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &ge; &#63; and bankTypeIndex = &#63;.
+     * validityDate &ge; &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findByWalletBalance_First(String crmSystemId, Date validityDate, long bankTypeIndex,
+    public static BankInstances findByWalletBalance_First(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findByWalletBalance_First(crmSystemId, validityDate, bankTypeIndex, orderByComparator);
+        return getPersistence().findByWalletBalance_First(crmSystemId, validityDate, bankTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &ge; &#63; and bankTypeIndex = &#63;.
+     * validityDate &ge; &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchByWalletBalance_First(String crmSystemId, Date validityDate, long bankTypeIndex,
+    public static BankInstances fetchByWalletBalance_First(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchByWalletBalance_First(crmSystemId, validityDate, bankTypeIndex, orderByComparator);
+        return getPersistence().fetchByWalletBalance_First(crmSystemId, validityDate, bankTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &ge; &#63; and bankTypeIndex = &#63;.
+     * validityDate &ge; &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findByWalletBalance_Last(String crmSystemId, Date validityDate, long bankTypeIndex,
+    public static BankInstances findByWalletBalance_Last(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findByWalletBalance_Last(crmSystemId, validityDate, bankTypeIndex, orderByComparator);
+        return getPersistence().findByWalletBalance_Last(crmSystemId, validityDate, bankTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * validityDate &ge; &#63; and bankTypeIndex = &#63;.
+     * validityDate &ge; &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchByWalletBalance_Last(String crmSystemId, Date validityDate, long bankTypeIndex,
+    public static BankInstances fetchByWalletBalance_Last(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchByWalletBalance_Last(crmSystemId, validityDate, bankTypeIndex, orderByComparator);
+        return getPersistence().fetchByWalletBalance_Last(crmSystemId, validityDate, bankTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bank instanceses before and after the current bank instances in the
      * ordered set where crmSystemId = &#63; and validityDate &ge; &#63; and bankTypeIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param bankInstanceIndex the primary key of the current bank instances
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank instances
@@ -1610,58 +1723,63 @@ public class BankInstancesUtil
      *             not be found
      */
     public static BankInstances[] findByWalletBalance_PrevAndNext(long bankInstanceIndex, String crmSystemId, Date validityDate, long bankTypeIndex,
-            OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+            long companyId, OrderByComparator<BankInstances> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findByWalletBalance_PrevAndNext(bankInstanceIndex, crmSystemId, validityDate, bankTypeIndex, orderByComparator);
+        return getPersistence().findByWalletBalance_PrevAndNext(bankInstanceIndex, crmSystemId, validityDate, bankTypeIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Removes all the bank instanceses where crmSystemId = &#63; and validityDate &ge;
-     * &#63; and bankTypeIndex = &#63; from the database.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63; from the database.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      */
-    public static void removeByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex)
+    public static void removeByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId)
     {
-        getPersistence().removeByWalletBalance(crmSystemId, validityDate, bankTypeIndex);
+        getPersistence().removeByWalletBalance(crmSystemId, validityDate, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and validityDate
-     * &ge; &#63; and bankTypeIndex = &#63;.
+     * &ge; &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param validityDate the validity date
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex)
+    public static int countByWalletBalance(String crmSystemId, Date validityDate, long bankTypeIndex, long companyId)
     {
-        return getPersistence().countByWalletBalance(crmSystemId, validityDate, bankTypeIndex);
+        return getPersistence().countByWalletBalance(crmSystemId, validityDate, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @return the matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex)
+    public static List<BankInstances> findBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex, long companyId)
     {
-        return getPersistence().findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex);
+        return getPersistence().findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1676,19 +1794,21 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @return the range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex, int start, int end)
+    public static List<BankInstances> findBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex, long companyId,
+            int start, int end)
     {
-        return getPersistence().findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex, start, end);
+        return getPersistence().findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1703,22 +1823,23 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex, int start, int end,
-            OrderByComparator<BankInstances> orderByComparator)
+    public static List<BankInstances> findBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex, long companyId,
+            int start, int end, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex, start, end, orderByComparator);
+        return getPersistence().findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1733,6 +1854,7 @@ public class BankInstancesUtil
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1740,95 +1862,101 @@ public class BankInstancesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank instanceses
      */
-    public static List<BankInstances> findBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex, int start, int end,
-            OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
+    public static List<BankInstances> findBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex, long companyId,
+            int start, int end, OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex, start, end, orderByComparator,
+        return getPersistence().findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex, companyId, start, end, orderByComparator,
                 useFinderCache);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriptionIdentifierIndex_First(String crmSystemId, long subscriptionIdentifierIndex,
+    public static BankInstances findBySubscriptionIdentifierIndex_First(String crmSystemId, long subscriptionIdentifierIndex, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriptionIdentifierIndex_First(crmSystemId, subscriptionIdentifierIndex, orderByComparator);
+        return getPersistence().findBySubscriptionIdentifierIndex_First(crmSystemId, subscriptionIdentifierIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriptionIdentifierIndex_First(String crmSystemId, long subscriptionIdentifierIndex,
+    public static BankInstances fetchBySubscriptionIdentifierIndex_First(String crmSystemId, long subscriptionIdentifierIndex, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriptionIdentifierIndex_First(crmSystemId, subscriptionIdentifierIndex, orderByComparator);
+        return getPersistence().fetchBySubscriptionIdentifierIndex_First(crmSystemId, subscriptionIdentifierIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
-    public static BankInstances findBySubscriptionIdentifierIndex_Last(String crmSystemId, long subscriptionIdentifierIndex,
+    public static BankInstances findBySubscriptionIdentifierIndex_Last(String crmSystemId, long subscriptionIdentifierIndex, long companyId,
             OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriptionIdentifierIndex_Last(crmSystemId, subscriptionIdentifierIndex, orderByComparator);
+        return getPersistence().findBySubscriptionIdentifierIndex_Last(crmSystemId, subscriptionIdentifierIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
-    public static BankInstances fetchBySubscriptionIdentifierIndex_Last(String crmSystemId, long subscriptionIdentifierIndex,
+    public static BankInstances fetchBySubscriptionIdentifierIndex_Last(String crmSystemId, long subscriptionIdentifierIndex, long companyId,
             OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriptionIdentifierIndex_Last(crmSystemId, subscriptionIdentifierIndex, orderByComparator);
+        return getPersistence().fetchBySubscriptionIdentifierIndex_Last(crmSystemId, subscriptionIdentifierIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bank instanceses before and after the current bank instances in the
-     * ordered set where crmSystemId = &#63; and subscriptionIdentifierIndex = &#63;.
+     * ordered set where crmSystemId = &#63; and subscriptionIdentifierIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param bankInstanceIndex the primary key of the current bank instances
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank instances
@@ -1836,60 +1964,65 @@ public class BankInstancesUtil
      *             not be found
      */
     public static BankInstances[] findBySubscriptionIdentifierIndex_PrevAndNext(long bankInstanceIndex, String crmSystemId,
-            long subscriptionIdentifierIndex, OrderByComparator<BankInstances> orderByComparator)
+            long subscriptionIdentifierIndex, long companyId, OrderByComparator<BankInstances> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriptionIdentifierIndex_PrevAndNext(bankInstanceIndex, crmSystemId, subscriptionIdentifierIndex,
+        return getPersistence().findBySubscriptionIdentifierIndex_PrevAndNext(bankInstanceIndex, crmSystemId, subscriptionIdentifierIndex, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Removes all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; from the database.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63; from the database.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      */
-    public static void removeBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex)
+    public static void removeBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex, long companyId)
     {
-        getPersistence().removeBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex);
+        getPersistence().removeBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex, companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63;.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex)
+    public static int countBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex, long companyId)
     {
-        return getPersistence().countBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex);
+        return getPersistence().countBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex, companyId);
     }
 
 
     /**
      * Returns all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @return the matching bank instanceses
      */
     public static List<BankInstances> findBySubscriptionIdentifierIndexAndValidity(String crmSystemId, long subscriptionIdentifierIndex,
-            Date validityDate)
+            Date validityDate, long companyId)
     {
-        return getPersistence().findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate);
+        return getPersistence().findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId);
     }
 
 
     /**
      * Returns a range of all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1905,20 +2038,23 @@ public class BankInstancesUtil
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @return the range of matching bank instanceses
      */
     public static List<BankInstances> findBySubscriptionIdentifierIndexAndValidity(String crmSystemId, long subscriptionIdentifierIndex,
-            Date validityDate, int start, int end)
+            Date validityDate, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate, start, end);
+        return getPersistence().findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId, start,
+                end);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1934,6 +2070,7 @@ public class BankInstancesUtil
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1941,16 +2078,17 @@ public class BankInstancesUtil
      * @return the ordered range of matching bank instanceses
      */
     public static List<BankInstances> findBySubscriptionIdentifierIndexAndValidity(String crmSystemId, long subscriptionIdentifierIndex,
-            Date validityDate, int start, int end, OrderByComparator<BankInstances> orderByComparator)
+            Date validityDate, long companyId, int start, int end, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate, start, end,
-                orderByComparator);
+        return getPersistence().findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId, start,
+                end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1966,6 +2104,7 @@ public class BankInstancesUtil
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1974,20 +2113,22 @@ public class BankInstancesUtil
      * @return the ordered range of matching bank instanceses
      */
     public static List<BankInstances> findBySubscriptionIdentifierIndexAndValidity(String crmSystemId, long subscriptionIdentifierIndex,
-            Date validityDate, int start, int end, OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
+            Date validityDate, long companyId, int start, int end, OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate, start, end,
-                orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId, start,
+                end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances
@@ -1995,41 +2136,45 @@ public class BankInstancesUtil
      *             found
      */
     public static BankInstances findBySubscriptionIdentifierIndexAndValidity_First(String crmSystemId, long subscriptionIdentifierIndex,
-            Date validityDate, OrderByComparator<BankInstances> orderByComparator)
+            Date validityDate, long companyId, OrderByComparator<BankInstances> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriptionIdentifierIndexAndValidity_First(crmSystemId, subscriptionIdentifierIndex, validityDate,
+        return getPersistence().findBySubscriptionIdentifierIndexAndValidity_First(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
     public static BankInstances fetchBySubscriptionIdentifierIndexAndValidity_First(String crmSystemId, long subscriptionIdentifierIndex,
-            Date validityDate, OrderByComparator<BankInstances> orderByComparator)
+            Date validityDate, long companyId, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriptionIdentifierIndexAndValidity_First(crmSystemId, subscriptionIdentifierIndex, validityDate,
+        return getPersistence().fetchBySubscriptionIdentifierIndexAndValidity_First(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances
@@ -2037,30 +2182,32 @@ public class BankInstancesUtil
      *             found
      */
     public static BankInstances findBySubscriptionIdentifierIndexAndValidity_Last(String crmSystemId, long subscriptionIdentifierIndex,
-            Date validityDate, OrderByComparator<BankInstances> orderByComparator)
+            Date validityDate, long companyId, OrderByComparator<BankInstances> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findBySubscriptionIdentifierIndexAndValidity_Last(crmSystemId, subscriptionIdentifierIndex, validityDate,
+        return getPersistence().findBySubscriptionIdentifierIndexAndValidity_Last(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
     public static BankInstances fetchBySubscriptionIdentifierIndexAndValidity_Last(String crmSystemId, long subscriptionIdentifierIndex,
-            Date validityDate, OrderByComparator<BankInstances> orderByComparator)
+            Date validityDate, long companyId, OrderByComparator<BankInstances> orderByComparator)
     {
-        return getPersistence().fetchBySubscriptionIdentifierIndexAndValidity_Last(crmSystemId, subscriptionIdentifierIndex, validityDate,
+        return getPersistence().fetchBySubscriptionIdentifierIndexAndValidity_Last(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId,
                 orderByComparator);
     }
 
@@ -2068,12 +2215,13 @@ public class BankInstancesUtil
     /**
      * Returns the bank instanceses before and after the current bank instances in the
      * ordered set where crmSystemId = &#63; and subscriptionIdentifierIndex = &#63; and
-     * validityDate &ge; &#63;.
+     * validityDate &ge; &#63; and companyId = &#63;.
      *
      * @param bankInstanceIndex the primary key of the current bank instances
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank instances
@@ -2081,153 +2229,170 @@ public class BankInstancesUtil
      *             not be found
      */
     public static BankInstances[] findBySubscriptionIdentifierIndexAndValidity_PrevAndNext(long bankInstanceIndex, String crmSystemId,
-            long subscriptionIdentifierIndex, Date validityDate, OrderByComparator<BankInstances> orderByComparator)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId, OrderByComparator<BankInstances> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
         return getPersistence().findBySubscriptionIdentifierIndexAndValidity_PrevAndNext(bankInstanceIndex, crmSystemId, subscriptionIdentifierIndex,
-                validityDate, orderByComparator);
+                validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; from the database.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63; from the database.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      */
-    public static void removeBySubscriptionIdentifierIndexAndValidity(String crmSystemId, long subscriptionIdentifierIndex, Date validityDate)
+    public static void removeBySubscriptionIdentifierIndexAndValidity(String crmSystemId, long subscriptionIdentifierIndex, Date validityDate,
+            long companyId)
     {
-        getPersistence().removeBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate);
+        getPersistence().removeBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countBySubscriptionIdentifierIndexAndValidity(String crmSystemId, long subscriptionIdentifierIndex, Date validityDate)
+    public static int countBySubscriptionIdentifierIndexAndValidity(String crmSystemId, long subscriptionIdentifierIndex, Date validityDate,
+            long companyId)
     {
-        return getPersistence().countBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate);
+        return getPersistence().countBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, validityDate, companyId);
     }
 
 
     /**
      * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
-     * subscriptionIdentifierIndex = &#63; or throws a
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchBankInstancesException</code> if it could not be found.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @return the matching bank instances
      * @throws NoSuchBankInstancesException if a matching bank instances could not be
      *             found
      */
     public static BankInstances findByBankTypeIndexAndSubscriptionIdentifierIndex(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+            long subscriptionIdentifierIndex, long companyId) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().findByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex);
+        return getPersistence().findByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex, companyId);
     }
 
 
     /**
      * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
-     * subscriptionIdentifierIndex = &#63; or returns <code>null</code> if it could not be
-     * found. Uses the finder cache.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @return the matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
     public static BankInstances fetchByBankTypeIndexAndSubscriptionIdentifierIndex(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex)
+            long subscriptionIdentifierIndex, long companyId)
     {
-        return getPersistence().fetchByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex);
+        return getPersistence().fetchByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
+                companyId);
     }
 
 
     /**
      * Returns the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
-     * subscriptionIdentifierIndex = &#63; or returns <code>null</code> if it could not be
-     * found, optionally using the finder cache.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
     public static BankInstances fetchByBankTypeIndexAndSubscriptionIdentifierIndex(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, boolean useFinderCache)
+            long subscriptionIdentifierIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
+        return getPersistence().fetchByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex, companyId,
                 useFinderCache);
     }
 
 
     /**
      * Removes the bank instances where crmSystemId = &#63; and bankTypeIndex = &#63; and
-     * subscriptionIdentifierIndex = &#63; from the database.
+     * subscriptionIdentifierIndex = &#63; and companyId = &#63; from the database.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @return the bank instances that was removed
      */
     public static BankInstances removeByBankTypeIndexAndSubscriptionIdentifierIndex(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+            long subscriptionIdentifierIndex, long companyId) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
-        return getPersistence().removeByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex);
+        return getPersistence().removeByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
+                companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and bankTypeIndex
-     * = &#63; and subscriptionIdentifierIndex = &#63;.
+     * = &#63; and subscriptionIdentifierIndex = &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
-    public static int countByBankTypeIndexAndSubscriptionIdentifierIndex(String crmSystemId, long bankTypeIndex, long subscriptionIdentifierIndex)
+    public static int countByBankTypeIndexAndSubscriptionIdentifierIndex(String crmSystemId, long bankTypeIndex, long subscriptionIdentifierIndex,
+            long companyId)
     {
-        return getPersistence().countByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex);
+        return getPersistence().countByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
+                companyId);
     }
 
 
     /**
      * Returns all the bank instanceses where crmSystemId = &#63; and bankTypeIndex =
-     * &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and
+     * companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @return the matching bank instanceses
      */
     public static List<BankInstances> findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId)
     {
         return getPersistence().findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
-                validityDate);
+                validityDate, companyId);
     }
 
 
     /**
      * Returns a range of all the bank instanceses where crmSystemId = &#63; and
      * bankTypeIndex = &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2244,22 +2409,23 @@ public class BankInstancesUtil
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @return the range of matching bank instanceses
      */
     public static List<BankInstances> findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate, int start, int end)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId, int start, int end)
     {
         return getPersistence().findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
-                validityDate, start, end);
+                validityDate, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
      * bankTypeIndex = &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2276,6 +2442,7 @@ public class BankInstancesUtil
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2283,17 +2450,18 @@ public class BankInstancesUtil
      * @return the ordered range of matching bank instanceses
      */
     public static List<BankInstances> findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate, int start, int end, OrderByComparator<BankInstances> orderByComparator)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId, int start, int end,
+            OrderByComparator<BankInstances> orderByComparator)
     {
         return getPersistence().findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
-                validityDate, start, end, orderByComparator);
+                validityDate, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the bank instanceses where crmSystemId = &#63; and
      * bankTypeIndex = &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2310,6 +2478,7 @@ public class BankInstancesUtil
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank instanceses
      * @param end the upper bound of the range of bank instanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2318,23 +2487,24 @@ public class BankInstancesUtil
      * @return the ordered range of matching bank instanceses
      */
     public static List<BankInstances> findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate, int start, int end, OrderByComparator<BankInstances> orderByComparator,
-            boolean useFinderCache)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId, int start, int end,
+            OrderByComparator<BankInstances> orderByComparator, boolean useFinderCache)
     {
         return getPersistence().findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
-                validityDate, start, end, orderByComparator, useFinderCache);
+                validityDate, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
      * bankTypeIndex = &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances
@@ -2342,45 +2512,47 @@ public class BankInstancesUtil
      *             found
      */
     public static BankInstances findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_First(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate, OrderByComparator<BankInstances> orderByComparator)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId, OrderByComparator<BankInstances> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
         return getPersistence().findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_First(crmSystemId, bankTypeIndex,
-                subscriptionIdentifierIndex, validityDate, orderByComparator);
+                subscriptionIdentifierIndex, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first bank instances in the ordered set where crmSystemId = &#63; and
      * bankTypeIndex = &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
     public static BankInstances fetchByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_First(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate, OrderByComparator<BankInstances> orderByComparator)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId, OrderByComparator<BankInstances> orderByComparator)
     {
         return getPersistence().fetchByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_First(crmSystemId, bankTypeIndex,
-                subscriptionIdentifierIndex, validityDate, orderByComparator);
+                subscriptionIdentifierIndex, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
      * bankTypeIndex = &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances
@@ -2388,46 +2560,49 @@ public class BankInstancesUtil
      *             found
      */
     public static BankInstances findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_Last(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate, OrderByComparator<BankInstances> orderByComparator)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId, OrderByComparator<BankInstances> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
         return getPersistence().findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_Last(crmSystemId, bankTypeIndex,
-                subscriptionIdentifierIndex, validityDate, orderByComparator);
+                subscriptionIdentifierIndex, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bank instances in the ordered set where crmSystemId = &#63; and
      * bankTypeIndex = &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank instances, or <code>null</code> if a matching bank
      *         instances could not be found
      */
     public static BankInstances fetchByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_Last(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate, OrderByComparator<BankInstances> orderByComparator)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId, OrderByComparator<BankInstances> orderByComparator)
     {
         return getPersistence().fetchByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_Last(crmSystemId, bankTypeIndex,
-                subscriptionIdentifierIndex, validityDate, orderByComparator);
+                subscriptionIdentifierIndex, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bank instanceses before and after the current bank instances in the
      * ordered set where crmSystemId = &#63; and bankTypeIndex = &#63; and
-     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param bankInstanceIndex the primary key of the current bank instances
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank instances
@@ -2435,47 +2610,249 @@ public class BankInstancesUtil
      *             not be found
      */
     public static BankInstances[] findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_PrevAndNext(long bankInstanceIndex, String crmSystemId,
-            long bankTypeIndex, long subscriptionIdentifierIndex, Date validityDate, OrderByComparator<BankInstances> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+            long bankTypeIndex, long subscriptionIdentifierIndex, Date validityDate, long companyId,
+            OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
     {
         return getPersistence().findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity_PrevAndNext(bankInstanceIndex, crmSystemId,
-                bankTypeIndex, subscriptionIdentifierIndex, validityDate, orderByComparator);
+                bankTypeIndex, subscriptionIdentifierIndex, validityDate, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the bank instanceses where crmSystemId = &#63; and bankTypeIndex =
-     * &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; from the
-     * database.
+     * &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and
+     * companyId = &#63; from the database.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      */
     public static void removeByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId)
     {
         getPersistence().removeByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
-                validityDate);
+                validityDate, companyId);
     }
 
 
     /**
      * Returns the number of bank instanceses where crmSystemId = &#63; and bankTypeIndex
-     * = &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63;.
+     * = &#63; and subscriptionIdentifierIndex = &#63; and validityDate &ge; &#63; and
+     * companyId = &#63;.
      *
      * @param crmSystemId the crm system ID
      * @param bankTypeIndex the bank type index
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param validityDate the validity date
+     * @param companyId the company ID
      * @return the number of matching bank instanceses
      */
     public static int countByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(String crmSystemId, long bankTypeIndex,
-            long subscriptionIdentifierIndex, Date validityDate)
+            long subscriptionIdentifierIndex, Date validityDate, long companyId)
     {
         return getPersistence().countByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
-                validityDate);
+                validityDate, companyId);
+    }
+
+
+    /**
+     * Returns all the bank instanceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching bank instanceses
+     */
+    public static List<BankInstances> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the bank instanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankInstancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank instanceses
+     * @param end the upper bound of the range of bank instanceses (not inclusive)
+     * @return the range of matching bank instanceses
+     */
+    public static List<BankInstances> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bank instanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankInstancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank instanceses
+     * @param end the upper bound of the range of bank instanceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching bank instanceses
+     */
+    public static List<BankInstances> findByCompanyId(long companyId, int start, int end, OrderByComparator<BankInstances> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bank instanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankInstancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank instanceses
+     * @param end the upper bound of the range of bank instanceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching bank instanceses
+     */
+    public static List<BankInstances> findByCompanyId(long companyId, int start, int end, OrderByComparator<BankInstances> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first bank instances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank instances
+     * @throws NoSuchBankInstancesException if a matching bank instances could not be
+     *             found
+     */
+    public static BankInstances findByCompanyId_First(long companyId, OrderByComparator<BankInstances> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first bank instances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank instances, or <code>null</code> if a matching bank
+     *         instances could not be found
+     */
+    public static BankInstances fetchByCompanyId_First(long companyId, OrderByComparator<BankInstances> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bank instances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank instances
+     * @throws NoSuchBankInstancesException if a matching bank instances could not be
+     *             found
+     */
+    public static BankInstances findByCompanyId_Last(long companyId, OrderByComparator<BankInstances> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bank instances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank instances, or <code>null</code> if a matching bank
+     *         instances could not be found
+     */
+    public static BankInstances fetchByCompanyId_Last(long companyId, OrderByComparator<BankInstances> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the bank instanceses before and after the current bank instances in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param bankInstanceIndex the primary key of the current bank instances
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bank instances
+     * @throws NoSuchBankInstancesException if a bank instances with the primary key could
+     *             not be found
+     */
+    public static BankInstances[] findByCompanyId_PrevAndNext(long bankInstanceIndex, long companyId,
+            OrderByComparator<BankInstances> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(bankInstanceIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the bank instanceses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of bank instanceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching bank instanceses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

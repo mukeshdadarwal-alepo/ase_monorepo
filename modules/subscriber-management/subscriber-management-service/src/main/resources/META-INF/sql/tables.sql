@@ -1,4 +1,5 @@
 create table BillingAllowancePromotion (
+	companyId LONG,
 	PromotionIndex LONG not null primary key,
 	SubscriberIndex LONG,
 	OfferId VARCHAR(75) null,
@@ -9,10 +10,12 @@ create table BillingAllowancePromotion (
 );
 
 create table QustomQuery (
+	companyId LONG,
 	queryId LONG not null primary key
 );
 
 create table ServiceStatusHistory (
+	companyId LONG,
 	serviceStatusHistoryIndex LONG not null primary key,
 	subscriberIndex LONG,
 	serviceTransactionIndex LONG,
@@ -37,6 +40,7 @@ create table ServiceStatusHistory (
 );
 
 create table SubscriberOTPLog (
+	companyId LONG,
 	logIndex LONG not null primary key,
 	subscriberIndex LONG,
 	emailOrMobile VARCHAR(75) null,
@@ -47,6 +51,7 @@ create table SubscriberOTPLog (
 );
 
 create table airtimeTransferHistory (
+	companyId LONG,
 	historyIndex LONG not null primary key,
 	transferFrom VARCHAR(75) null,
 	transferTo VARCHAR(75) null,
@@ -80,6 +85,7 @@ create table airtimeTransferHistory (
 );
 
 create table bankinstances (
+	companyId LONG,
 	bankInstanceIndex LONG not null primary key,
 	subscriptionIndex LONG,
 	BankTypeIndex LONG,
@@ -100,6 +106,7 @@ create table bankinstances (
 );
 
 create table billTestTarget (
+	companyId LONG,
 	billTestTargetIndex LONG not null primary key,
 	billTestTargetName VARCHAR(75) null,
 	billTestTargetDescription VARCHAR(75) null,
@@ -125,6 +132,7 @@ create table billTestTarget (
 );
 
 create table billtestusers (
+	companyId LONG,
 	id LONG not null primary key,
 	billTestTargetIndex LONG,
 	userIndex LONG,
@@ -146,6 +154,7 @@ create table billtestusers (
 );
 
 create table blogs (
+	companyId LONG,
 	BlogIndex LONG not null primary key,
 	CNF1 LONG,
 	CNF2 INTEGER,
@@ -175,6 +184,7 @@ create table blogs (
 );
 
 create table chatbotlogs (
+	companyId LONG,
 	chatbotlogindex LONG not null primary key,
 	subscriberid VARCHAR(75) null,
 	subscriberindex LONG,
@@ -185,6 +195,7 @@ create table chatbotlogs (
 );
 
 create table creditLineStatements (
+	companyId LONG,
 	StatementIndex LONG not null primary key,
 	BankInstanceIndex LONG,
 	SubscriberIndex LONG,
@@ -201,6 +212,7 @@ create table creditLineStatements (
 );
 
 create table creditTransferHistory (
+	companyId LONG,
 	historyIndex LONG not null primary key,
 	sourceSubscriberIndex LONG,
 	destSubscriberIndex LONG,
@@ -216,6 +228,7 @@ create table creditTransferHistory (
 );
 
 create table customerpasswordpolicy (
+	companyId LONG,
 	policyindex LONG not null primary key,
 	pattern VARCHAR(75) null,
 	uniquepasswordcount INTEGER,
@@ -231,6 +244,7 @@ create table customerpasswordpolicy (
 );
 
 create table customerviewhistorytabs (
+	companyId LONG,
 	tabIndex LONG not null primary key,
 	tabName VARCHAR(75) null,
 	portletId VARCHAR(75) null,
@@ -238,6 +252,7 @@ create table customerviewhistorytabs (
 );
 
 create table customerviewtabs (
+	companyId LONG,
 	tabIndex LONG not null primary key,
 	tabName VARCHAR(75) null,
 	portletId VARCHAR(75) null,
@@ -246,6 +261,7 @@ create table customerviewtabs (
 );
 
 create table dunningnotificationlogs (
+	companyId LONG,
 	notificationLogIndex LONG not null primary key,
 	userIndex INTEGER,
 	hotLineStatus INTEGER,
@@ -254,6 +270,7 @@ create table dunningnotificationlogs (
 );
 
 create table financialTransactions (
+	companyId LONG,
 	financialTransactionIndex LONG not null primary key,
 	createDate DATE null,
 	userIndex LONG,
@@ -285,6 +302,7 @@ create table financialTransactions (
 );
 
 create table freezeRequests (
+	companyId LONG,
 	FreezeRequestIndex LONG not null primary key,
 	SubscriberIndex LONG,
 	FreezeRequestDate DATE null,
@@ -300,6 +318,7 @@ create table freezeRequests (
 );
 
 create table manualPromotion (
+	companyId LONG,
 	ManualPromotionIndex LONG not null primary key,
 	UserIndex INTEGER,
 	PromotionalOfferIndex INTEGER,
@@ -308,6 +327,7 @@ create table manualPromotion (
 );
 
 create table passwordhistory (
+	companyId LONG,
 	passwordHistoryIndex LONG not null primary key,
 	subscriberIndex LONG,
 	password VARCHAR(75) null,
@@ -315,6 +335,7 @@ create table passwordhistory (
 );
 
 create table pinhistory (
+	companyId LONG,
 	pinhistoryindex LONG not null primary key,
 	subscriberindex LONG,
 	pin VARCHAR(75) null,
@@ -369,6 +390,7 @@ create table portrequests (
 );
 
 create table qrcode (
+	companyId LONG,
 	QrCodeIndex LONG not null primary key,
 	GenerateDate DATE null,
 	ExpiryDate DATE null,
@@ -381,6 +403,7 @@ create table qrcode (
 );
 
 create table qrcodehistory (
+	companyId LONG,
 	QrCodeHistoryIndex LONG not null primary key,
 	HistoryDate DATE null,
 	QrCodeIndex LONG,
@@ -395,6 +418,7 @@ create table qrcodehistory (
 );
 
 create table recurringgifttransfer (
+	companyId LONG,
 	recurringGiftTransferIndex LONG not null primary key,
 	GifterSubscriptionIdentifier VARCHAR(75) null,
 	gifterSubscriberIndex LONG,
@@ -411,6 +435,7 @@ create table recurringgifttransfer (
 );
 
 create table refillhistoryallowance (
+	companyId LONG,
 	refillhistoryallowanceindex LONG not null primary key,
 	refillhistoryindex LONG,
 	allowances VARCHAR(75) null,
@@ -419,6 +444,7 @@ create table refillhistoryallowance (
 );
 
 create table refillhistorylog (
+	companyId LONG,
 	refillhistoryindex LONG not null primary key,
 	pcofferid VARCHAR(75) null,
 	offercost DOUBLE,
@@ -435,6 +461,7 @@ create table refillhistorylog (
 );
 
 create table rewardPointsStatement (
+	companyId LONG,
 	historyIndex LONG not null primary key,
 	subscriberIndex LONG,
 	transactionValue LONG,
@@ -449,12 +476,14 @@ create table rewardPointsStatement (
 );
 
 create table serviceTransactionBankMapping (
+	companyId LONG,
 	serviceTransactionBankIndex LONG not null primary key,
 	serviceTransactionIndex LONG,
 	bankInstanceIndex LONG
 );
 
 create table servicestransactions (
+	companyId LONG,
 	ServiceTransactionIndex LONG not null primary key,
 	ServiceIndex INTEGER,
 	userIndex LONG,
@@ -521,6 +550,7 @@ create table servicestransactions (
 );
 
 create table servicestransupdatehistory (
+	companyId LONG,
 	historyIndex LONG not null primary key,
 	ServiceTransactionIndex LONG,
 	ServiceIndex INTEGER,
@@ -581,6 +611,7 @@ create table servicestransupdatehistory (
 );
 
 create table smdprequestlogs (
+	companyId LONG,
 	smdpRequestLogIndex LONG not null primary key,
 	subscriberid VARCHAR(75) null,
 	subscriberindex LONG,
@@ -595,6 +626,7 @@ create table smdprequestlogs (
 );
 
 create table subscriberRewardPoints (
+	companyId LONG,
 	rewardPointIndex LONG not null primary key,
 	userIndex LONG,
 	earnedDate DATE null,
@@ -604,6 +636,7 @@ create table subscriberRewardPoints (
 );
 
 create table subscriberrewardpointhistory (
+	companyId LONG,
 	rewardpointhistoryindex LONG not null primary key,
 	userindex LONG,
 	serviceoptionindex LONG,
@@ -613,6 +646,7 @@ create table subscriberrewardpointhistory (
 );
 
 create table subscriptionIdentifier (
+	companyId LONG,
 	subscriptionIdentifierIndex LONG not null primary key,
 	subscriberIndex LONG,
 	identifierKey VARCHAR(75) null,
@@ -621,6 +655,7 @@ create table subscriptionIdentifier (
 );
 
 create table switchproductconfigeop (
+	companyId LONG,
 	PlanChangeRequestIndex LONG not null primary key,
 	UserIndex LONG,
 	PlanIndex LONG,
@@ -630,6 +665,7 @@ create table switchproductconfigeop (
 );
 
 create table switchproductconfigeopdetails (
+	companyId LONG,
 	PlanChangeDetailsIndex LONG not null primary key,
 	PlanChangeRequestIndex LONG,
 	ServiceTransactionIndex LONG,
@@ -694,12 +730,14 @@ create table switchproductconfigeopdetails (
 );
 
 create table userNotificationPreferences (
+	companyId LONG,
 	eventName VARCHAR(75) not null,
 	USERINDEX LONG not null,
 	primary key (eventName, USERINDEX)
 );
 
 create table userPromotion (
+	companyId LONG,
 	UserPromotionIndex LONG not null primary key,
 	UserIndex INTEGER,
 	PromotionOfferedDate DATE null,
@@ -709,6 +747,7 @@ create table userPromotion (
 );
 
 create table userbanklog (
+	companyId LONG,
 	UserBanklogIndex LONG not null primary key,
 	CreateDate DATE null,
 	UserIndex INTEGER,
@@ -721,6 +760,7 @@ create table userbanklog (
 );
 
 create table userdetails (
+	companyId LONG,
 	UserIndex LONG not null primary key,
 	Firstname VARCHAR(75) null,
 	MiddleName VARCHAR(75) null,
@@ -826,6 +866,7 @@ create table userdetails (
 );
 
 create table userdocuments (
+	companyId LONG,
 	DocumentIndex LONG not null primary key,
 	Document VARCHAR(75) null,
 	DocumentType VARCHAR(75) null,
@@ -845,6 +886,7 @@ create table userdocuments (
 );
 
 create table userhierarchy (
+	companyId LONG,
 	subscriberindex LONG not null primary key,
 	subscriberid VARCHAR(75) null,
 	subscribername VARCHAR(75) null,
@@ -856,6 +898,7 @@ create table userhierarchy (
 );
 
 create table users (
+	companyId LONG,
 	UserIndex LONG not null primary key,
 	UserId VARCHAR(75) null,
 	Location VARCHAR(75) null,

@@ -44,6 +44,7 @@ public class ServiceStatusHistoryWrapper extends BaseModelWrapper<ServiceStatusH
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("serviceStatusHistoryIndex", getServiceStatusHistoryIndex());
         attributes.put("subscriberIndex", getSubscriberIndex());
         attributes.put("serviceTransactionIndex", getServiceTransactionIndex());
@@ -72,6 +73,11 @@ public class ServiceStatusHistoryWrapper extends BaseModelWrapper<ServiceStatusH
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long serviceStatusHistoryIndex = (Long) attributes.get("serviceStatusHistoryIndex");
         if (serviceStatusHistoryIndex != null)
         {
@@ -177,6 +183,18 @@ public class ServiceStatusHistoryWrapper extends BaseModelWrapper<ServiceStatusH
         {
             setCustomDate5(customDate5);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this service status history.
+     *
+     * @return the company ID of this service status history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -448,6 +466,18 @@ public class ServiceStatusHistoryWrapper extends BaseModelWrapper<ServiceStatusH
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this service status history.
+     *
+     * @param companyId the company ID of this service status history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

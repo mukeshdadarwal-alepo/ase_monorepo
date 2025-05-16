@@ -41,6 +41,7 @@ public class UserBankLogWrapper extends BaseModelWrapper<UserBankLog> implements
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("userBanklogIndex", getUserBanklogIndex());
         attributes.put("createDate", getCreateDate());
         attributes.put("userIndex", getUserIndex());
@@ -57,6 +58,11 @@ public class UserBankLogWrapper extends BaseModelWrapper<UserBankLog> implements
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long userBanklogIndex = (Long) attributes.get("userBanklogIndex");
         if (userBanklogIndex != null)
         {
@@ -114,6 +120,18 @@ public class UserBankLogWrapper extends BaseModelWrapper<UserBankLog> implements
     public int getBankTypeIndex()
     {
         return model.getBankTypeIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this user bank log.
+     *
+     * @return the company ID of this user bank log
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -241,6 +259,18 @@ public class UserBankLogWrapper extends BaseModelWrapper<UserBankLog> implements
     public void setBankTypeIndex(int bankTypeIndex)
     {
         model.setBankTypeIndex(bankTypeIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this user bank log.
+     *
+     * @param companyId the company ID of this user bank log
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

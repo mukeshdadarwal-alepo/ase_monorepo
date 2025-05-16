@@ -62,8 +62,10 @@ public class CustomerPasswordPolicyCacheModel implements CacheModel<CustomerPass
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{policyIndex=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", policyIndex=");
         sb.append(policyIndex);
         sb.append(", pattern=");
         sb.append(pattern);
@@ -96,6 +98,7 @@ public class CustomerPasswordPolicyCacheModel implements CacheModel<CustomerPass
     public CustomerPasswordPolicy toEntityModel()
     {
         CustomerPasswordPolicyImpl customerPasswordPolicyImpl = new CustomerPasswordPolicyImpl();
+        customerPasswordPolicyImpl.setCompanyId(companyId);
         customerPasswordPolicyImpl.setPolicyIndex(policyIndex);
         if (pattern == null)
         {
@@ -123,6 +126,7 @@ public class CustomerPasswordPolicyCacheModel implements CacheModel<CustomerPass
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         policyIndex = objectInput.readLong();
         pattern = objectInput.readUTF();
         uniquePasswordCount = objectInput.readInt();
@@ -141,6 +145,7 @@ public class CustomerPasswordPolicyCacheModel implements CacheModel<CustomerPass
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(policyIndex);
         if (pattern == null)
         {
@@ -162,6 +167,7 @@ public class CustomerPasswordPolicyCacheModel implements CacheModel<CustomerPass
         objectOutput.writeInt(notificationPeriodUnit);
     }
 
+    public long companyId;
     public long policyIndex;
     public String pattern;
     public int uniquePasswordCount;

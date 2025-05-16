@@ -33,6 +33,7 @@ public class ChatbotLogsSoap implements Serializable
     public static ChatbotLogsSoap toSoapModel(ChatbotLogs model)
     {
         ChatbotLogsSoap soapModel = new ChatbotLogsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setChatbotLogIndex(model.getChatbotLogIndex());
         soapModel.setSubscriberId(model.getSubscriberId());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
@@ -99,6 +100,18 @@ public class ChatbotLogsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setChatbotLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -185,6 +198,7 @@ public class ChatbotLogsSoap implements Serializable
         _status = status;
     }
 
+    private long _companyId;
     private long _chatbotLogIndex;
     private String _subscriberId;
     private long _subscriberIndex;

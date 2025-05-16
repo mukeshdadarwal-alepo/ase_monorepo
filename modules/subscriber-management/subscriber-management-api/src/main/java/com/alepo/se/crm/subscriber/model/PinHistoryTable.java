@@ -30,6 +30,7 @@ public class PinHistoryTable extends BaseTable<PinHistoryTable>
 {
 
     public static final PinHistoryTable INSTANCE = new PinHistoryTable();
+    public final Column<PinHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PinHistoryTable, Long> pinHistoryIndex = createColumn("pinhistoryindex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PinHistoryTable, Long> subscriberIndex = createColumn("subscriberindex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PinHistoryTable, String> pin = createColumn("pin", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

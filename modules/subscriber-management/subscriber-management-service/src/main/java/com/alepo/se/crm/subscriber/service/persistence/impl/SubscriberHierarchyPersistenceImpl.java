@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -96,24 +97,28 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberId = &#63; or throws a
-     * <code>NoSuchSubscriberHierarchyException</code> if it could not be found.
+     * Returns the subscriber hierarchy where subscriberId = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchSubscriberHierarchyException</code> if it could not be
+     * found.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the matching subscriber hierarchy
      * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
      *             not be found
      */
     @Override
-    public SubscriberHierarchy findBySubscriberId(String subscriberId) throws NoSuchSubscriberHierarchyException
+    public SubscriberHierarchy findBySubscriberId(String subscriberId, long companyId) throws NoSuchSubscriberHierarchyException
     {
-        SubscriberHierarchy subscriberHierarchy = fetchBySubscriberId(subscriberId);
+        SubscriberHierarchy subscriberHierarchy = fetchBySubscriberId(subscriberId, companyId);
         if (subscriberHierarchy == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("subscriberId=");
             sb.append(subscriberId);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -126,37 +131,40 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberId = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscriber hierarchy where subscriberId = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
     @Override
-    public SubscriberHierarchy fetchBySubscriberId(String subscriberId)
+    public SubscriberHierarchy fetchBySubscriberId(String subscriberId, long companyId)
     {
-        return fetchBySubscriberId(subscriberId, true);
+        return fetchBySubscriberId(subscriberId, companyId, true);
     }
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberId = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscriber hierarchy where subscriberId = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
     @Override
-    public SubscriberHierarchy fetchBySubscriberId(String subscriberId, boolean useFinderCache)
+    public SubscriberHierarchy fetchBySubscriberId(String subscriberId, long companyId, boolean useFinderCache)
     {
         subscriberId = Objects.toString(subscriberId, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{subscriberId};
+            finderArgs = new Object[]{subscriberId, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -166,14 +174,14 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
         if (result instanceof SubscriberHierarchy)
         {
             SubscriberHierarchy subscriberHierarchy = (SubscriberHierarchy) result;
-            if (!Objects.equals(subscriberId, subscriberHierarchy.getSubscriberId()))
+            if (!Objects.equals(subscriberId, subscriberHierarchy.getSubscriberId()) || (companyId != subscriberHierarchy.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_SUBSCRIBERHIERARCHY_WHERE);
             boolean bindSubscriberId = false;
             if (subscriberId.isEmpty())
@@ -185,6 +193,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                 bindSubscriberId = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERID_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -196,6 +205,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                 {
                     queryPos.add(subscriberId);
                 }
+                queryPos.add(companyId);
                 List<SubscriberHierarchy> list = query.list();
                 if (list.isEmpty())
                 {
@@ -213,9 +223,9 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{subscriberId};
+                                finderArgs = new Object[]{subscriberId, companyId};
                             }
-                            _log.warn("SubscriberHierarchyPersistenceImpl.fetchBySubscriberId(String, boolean) with parameters ("
+                            _log.warn("SubscriberHierarchyPersistenceImpl.fetchBySubscriberId(String, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -246,35 +256,39 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
 
     /**
-     * Removes the subscriber hierarchy where subscriberId = &#63; from the database.
+     * Removes the subscriber hierarchy where subscriberId = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the subscriber hierarchy that was removed
      */
     @Override
-    public SubscriberHierarchy removeBySubscriberId(String subscriberId) throws NoSuchSubscriberHierarchyException
+    public SubscriberHierarchy removeBySubscriberId(String subscriberId, long companyId) throws NoSuchSubscriberHierarchyException
     {
-        SubscriberHierarchy subscriberHierarchy = findBySubscriberId(subscriberId);
+        SubscriberHierarchy subscriberHierarchy = findBySubscriberId(subscriberId, companyId);
         return remove(subscriberHierarchy);
     }
 
 
     /**
-     * Returns the number of subscriber hierarchies where subscriberId = &#63;.
+     * Returns the number of subscriber hierarchies where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the number of matching subscriber hierarchies
      */
     @Override
-    public int countBySubscriberId(String subscriberId)
+    public int countBySubscriberId(String subscriberId, long companyId)
     {
         subscriberId = Objects.toString(subscriberId, "");
         FinderPath finderPath = _finderPathCountBySubscriberId;
-        Object[] finderArgs = new Object[]{subscriberId};
+        Object[] finderArgs = new Object[]{subscriberId, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIBERHIERARCHY_WHERE);
             boolean bindSubscriberId = false;
             if (subscriberId.isEmpty())
@@ -286,6 +300,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                 bindSubscriberId = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERID_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -297,6 +312,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                 {
                     queryPos.add(subscriberId);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -312,31 +328,36 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2 = "subscriberHierarchy.subscriberId = ?";
-    private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_3 = "(subscriberHierarchy.subscriberId IS NULL OR subscriberHierarchy.subscriberId = '')";
+    private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2 = "subscriberHierarchy.subscriberId = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_3 = "(subscriberHierarchy.subscriberId IS NULL OR subscriberHierarchy.subscriberId = '') AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERID_COMPANYID_2 = "subscriberHierarchy.companyId = ?";
     private FinderPath _finderPathFetchBySubscriberIndex;
     private FinderPath _finderPathCountBySubscriberIndex;
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberIndex = &#63; or throws a
-     * <code>NoSuchSubscriberHierarchyException</code> if it could not be found.
+     * Returns the subscriber hierarchy where subscriberIndex = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchSubscriberHierarchyException</code> if it could not
+     * be found.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber hierarchy
      * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
      *             not be found
      */
     @Override
-    public SubscriberHierarchy findBySubscriberIndex(long subscriberIndex) throws NoSuchSubscriberHierarchyException
+    public SubscriberHierarchy findBySubscriberIndex(long subscriberIndex, long companyId) throws NoSuchSubscriberHierarchyException
     {
-        SubscriberHierarchy subscriberHierarchy = fetchBySubscriberIndex(subscriberIndex);
+        SubscriberHierarchy subscriberHierarchy = fetchBySubscriberIndex(subscriberIndex, companyId);
         if (subscriberHierarchy == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("subscriberIndex=");
             sb.append(subscriberIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -349,36 +370,39 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscriber hierarchy where subscriberIndex = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
     @Override
-    public SubscriberHierarchy fetchBySubscriberIndex(long subscriberIndex)
+    public SubscriberHierarchy fetchBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return fetchBySubscriberIndex(subscriberIndex, true);
+        return fetchBySubscriberIndex(subscriberIndex, companyId, true);
     }
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscriber hierarchy where subscriberIndex = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
     @Override
-    public SubscriberHierarchy fetchBySubscriberIndex(long subscriberIndex, boolean useFinderCache)
+    public SubscriberHierarchy fetchBySubscriberIndex(long subscriberIndex, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{subscriberIndex};
+            finderArgs = new Object[]{subscriberIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -388,16 +412,17 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
         if (result instanceof SubscriberHierarchy)
         {
             SubscriberHierarchy subscriberHierarchy = (SubscriberHierarchy) result;
-            if (subscriberIndex != subscriberHierarchy.getSubscriberIndex())
+            if ((subscriberIndex != subscriberHierarchy.getSubscriberIndex()) || (companyId != subscriberHierarchy.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_SUBSCRIBERHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -406,6 +431,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 List<SubscriberHierarchy> list = query.list();
                 if (list.isEmpty())
                 {
@@ -423,9 +449,9 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{subscriberIndex};
+                                finderArgs = new Object[]{subscriberIndex, companyId};
                             }
-                            _log.warn("SubscriberHierarchyPersistenceImpl.fetchBySubscriberIndex(long, boolean) with parameters ("
+                            _log.warn("SubscriberHierarchyPersistenceImpl.fetchBySubscriberIndex(long, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -456,36 +482,41 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
 
     /**
-     * Removes the subscriber hierarchy where subscriberIndex = &#63; from the database.
+     * Removes the subscriber hierarchy where subscriberIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the subscriber hierarchy that was removed
      */
     @Override
-    public SubscriberHierarchy removeBySubscriberIndex(long subscriberIndex) throws NoSuchSubscriberHierarchyException
+    public SubscriberHierarchy removeBySubscriberIndex(long subscriberIndex, long companyId) throws NoSuchSubscriberHierarchyException
     {
-        SubscriberHierarchy subscriberHierarchy = findBySubscriberIndex(subscriberIndex);
+        SubscriberHierarchy subscriberHierarchy = findBySubscriberIndex(subscriberIndex, companyId);
         return remove(subscriberHierarchy);
     }
 
 
     /**
-     * Returns the number of subscriber hierarchies where subscriberIndex = &#63;.
+     * Returns the number of subscriber hierarchies where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber hierarchies
      */
     @Override
-    public int countBySubscriberIndex(long subscriberIndex)
+    public int countBySubscriberIndex(long subscriberIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberIndex;
-        Object[] finderArgs = new Object[]{subscriberIndex};
+        Object[] finderArgs = new Object[]{subscriberIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIBERHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -494,6 +525,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -509,28 +541,31 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2 = "subscriberHierarchy.subscriberIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2 = "subscriberHierarchy.subscriberIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2 = "subscriberHierarchy.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByParentSubscriberIndex;
     private FinderPath _finderPathWithoutPaginationFindByParentSubscriberIndex;
     private FinderPath _finderPathCountByParentSubscriberIndex;
 
 
     /**
-     * Returns all the subscriber hierarchies where parentSubscriberIndex = &#63;.
+     * Returns all the subscriber hierarchies where parentSubscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber hierarchies
      */
     @Override
-    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex)
+    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, long companyId)
     {
-        return findByParentSubscriberIndex(parentSubscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByParentSubscriberIndex(parentSubscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the subscriber hierarchies where parentSubscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -544,20 +579,21 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
      * </p>
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber hierarchies
      * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
      * @return the range of matching subscriber hierarchies
      */
     @Override
-    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, int start, int end)
+    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, long companyId, int start, int end)
     {
-        return findByParentSubscriberIndex(parentSubscriberIndex, start, end, null);
+        return findByParentSubscriberIndex(parentSubscriberIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber hierarchies where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -571,6 +607,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
      * </p>
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber hierarchies
      * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -578,16 +615,16 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
      * @return the ordered range of matching subscriber hierarchies
      */
     @Override
-    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, int start, int end,
+    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberHierarchy> orderByComparator)
     {
-        return findByParentSubscriberIndex(parentSubscriberIndex, start, end, orderByComparator, true);
+        return findByParentSubscriberIndex(parentSubscriberIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber hierarchies where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -601,6 +638,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
      * </p>
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber hierarchies
      * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -609,7 +647,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
      * @return the ordered range of matching subscriber hierarchies
      */
     @Override
-    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, int start, int end,
+    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberHierarchy> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -619,13 +657,13 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByParentSubscriberIndex;
-                finderArgs = new Object[]{parentSubscriberIndex};
+                finderArgs = new Object[]{parentSubscriberIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByParentSubscriberIndex;
-            finderArgs = new Object[]{parentSubscriberIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{parentSubscriberIndex, companyId, start, end, orderByComparator};
         }
         List<SubscriberHierarchy> list = null;
         if (useFinderCache)
@@ -635,7 +673,8 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
             {
                 for (SubscriberHierarchy subscriberHierarchy : list)
                 {
-                    if (parentSubscriberIndex != subscriberHierarchy.getParentSubscriberIndex())
+                    if ((parentSubscriberIndex != subscriberHierarchy.getParentSubscriberIndex())
+                            || (companyId != subscriberHierarchy.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -648,14 +687,15 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SUBSCRIBERHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_PARENTSUBSCRIBERINDEX_PARENTSUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_PARENTSUBSCRIBERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -672,6 +712,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(parentSubscriberIndex);
+                queryPos.add(companyId);
                 list = (List<SubscriberHierarchy>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -694,9 +735,10 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
     /**
      * Returns the first subscriber hierarchy in the ordered set where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber hierarchy
@@ -704,18 +746,20 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
      *             not be found
      */
     @Override
-    public SubscriberHierarchy findByParentSubscriberIndex_First(long parentSubscriberIndex, OrderByComparator<SubscriberHierarchy> orderByComparator)
-            throws NoSuchSubscriberHierarchyException
+    public SubscriberHierarchy findByParentSubscriberIndex_First(long parentSubscriberIndex, long companyId,
+            OrderByComparator<SubscriberHierarchy> orderByComparator) throws NoSuchSubscriberHierarchyException
     {
-        SubscriberHierarchy subscriberHierarchy = fetchByParentSubscriberIndex_First(parentSubscriberIndex, orderByComparator);
+        SubscriberHierarchy subscriberHierarchy = fetchByParentSubscriberIndex_First(parentSubscriberIndex, companyId, orderByComparator);
         if (subscriberHierarchy != null)
         {
             return subscriberHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("parentSubscriberIndex=");
         sb.append(parentSubscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberHierarchyException(sb.toString());
     }
@@ -723,19 +767,20 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
     /**
      * Returns the first subscriber hierarchy in the ordered set where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
     @Override
-    public SubscriberHierarchy fetchByParentSubscriberIndex_First(long parentSubscriberIndex,
+    public SubscriberHierarchy fetchByParentSubscriberIndex_First(long parentSubscriberIndex, long companyId,
             OrderByComparator<SubscriberHierarchy> orderByComparator)
     {
-        List<SubscriberHierarchy> list = findByParentSubscriberIndex(parentSubscriberIndex, 0, 1, orderByComparator);
+        List<SubscriberHierarchy> list = findByParentSubscriberIndex(parentSubscriberIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -746,9 +791,10 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
     /**
      * Returns the last subscriber hierarchy in the ordered set where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber hierarchy
@@ -756,18 +802,20 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
      *             not be found
      */
     @Override
-    public SubscriberHierarchy findByParentSubscriberIndex_Last(long parentSubscriberIndex, OrderByComparator<SubscriberHierarchy> orderByComparator)
-            throws NoSuchSubscriberHierarchyException
+    public SubscriberHierarchy findByParentSubscriberIndex_Last(long parentSubscriberIndex, long companyId,
+            OrderByComparator<SubscriberHierarchy> orderByComparator) throws NoSuchSubscriberHierarchyException
     {
-        SubscriberHierarchy subscriberHierarchy = fetchByParentSubscriberIndex_Last(parentSubscriberIndex, orderByComparator);
+        SubscriberHierarchy subscriberHierarchy = fetchByParentSubscriberIndex_Last(parentSubscriberIndex, companyId, orderByComparator);
         if (subscriberHierarchy != null)
         {
             return subscriberHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("parentSubscriberIndex=");
         sb.append(parentSubscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberHierarchyException(sb.toString());
     }
@@ -775,23 +823,25 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
     /**
      * Returns the last subscriber hierarchy in the ordered set where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
     @Override
-    public SubscriberHierarchy fetchByParentSubscriberIndex_Last(long parentSubscriberIndex, OrderByComparator<SubscriberHierarchy> orderByComparator)
+    public SubscriberHierarchy fetchByParentSubscriberIndex_Last(long parentSubscriberIndex, long companyId,
+            OrderByComparator<SubscriberHierarchy> orderByComparator)
     {
-        int count = countByParentSubscriberIndex(parentSubscriberIndex);
+        int count = countByParentSubscriberIndex(parentSubscriberIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SubscriberHierarchy> list = findByParentSubscriberIndex(parentSubscriberIndex, count - 1, count, orderByComparator);
+        List<SubscriberHierarchy> list = findByParentSubscriberIndex(parentSubscriberIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -802,10 +852,12 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
     /**
      * Returns the subscriber hierarchies before and after the current subscriber
-     * hierarchy in the ordered set where parentSubscriberIndex = &#63;.
+     * hierarchy in the ordered set where parentSubscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the primary key of the current subscriber hierarchy
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber hierarchy
@@ -813,7 +865,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
      *             primary key could not be found
      */
     @Override
-    public SubscriberHierarchy[] findByParentSubscriberIndex_PrevAndNext(long subscriberIndex, long parentSubscriberIndex,
+    public SubscriberHierarchy[] findByParentSubscriberIndex_PrevAndNext(long subscriberIndex, long parentSubscriberIndex, long companyId,
             OrderByComparator<SubscriberHierarchy> orderByComparator) throws NoSuchSubscriberHierarchyException
     {
         SubscriberHierarchy subscriberHierarchy = findByPrimaryKey(subscriberIndex);
@@ -822,9 +874,11 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
         {
             session = openSession();
             SubscriberHierarchy[] array = new SubscriberHierarchyImpl[3];
-            array[0] = getByParentSubscriberIndex_PrevAndNext(session, subscriberHierarchy, parentSubscriberIndex, orderByComparator, true);
+            array[0] = getByParentSubscriberIndex_PrevAndNext(session, subscriberHierarchy, parentSubscriberIndex, companyId, orderByComparator,
+                    true);
             array[1] = subscriberHierarchy;
-            array[2] = getByParentSubscriberIndex_PrevAndNext(session, subscriberHierarchy, parentSubscriberIndex, orderByComparator, false);
+            array[2] = getByParentSubscriberIndex_PrevAndNext(session, subscriberHierarchy, parentSubscriberIndex, companyId, orderByComparator,
+                    false);
             return array;
         }
         catch (Exception exception)
@@ -839,20 +893,21 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
 
     protected SubscriberHierarchy getByParentSubscriberIndex_PrevAndNext(Session session, SubscriberHierarchy subscriberHierarchy,
-            long parentSubscriberIndex, OrderByComparator<SubscriberHierarchy> orderByComparator, boolean previous)
+            long parentSubscriberIndex, long companyId, OrderByComparator<SubscriberHierarchy> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SUBSCRIBERHIERARCHY_WHERE);
         sb.append(_FINDER_COLUMN_PARENTSUBSCRIBERINDEX_PARENTSUBSCRIBERINDEX_2);
+        sb.append(_FINDER_COLUMN_PARENTSUBSCRIBERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -927,6 +982,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(parentSubscriberIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriberHierarchy))
@@ -947,15 +1003,17 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
 
     /**
-     * Removes all the subscriber hierarchies where parentSubscriberIndex = &#63; from the
-     * database.
+     * Removes all the subscriber hierarchies where parentSubscriberIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByParentSubscriberIndex(long parentSubscriberIndex)
+    public void removeByParentSubscriberIndex(long parentSubscriberIndex, long companyId)
     {
-        for (SubscriberHierarchy subscriberHierarchy : findByParentSubscriberIndex(parentSubscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (SubscriberHierarchy subscriberHierarchy : findByParentSubscriberIndex(parentSubscriberIndex, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
         {
             remove(subscriberHierarchy);
         }
@@ -963,22 +1021,25 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
 
     /**
-     * Returns the number of subscriber hierarchies where parentSubscriberIndex = &#63;.
+     * Returns the number of subscriber hierarchies where parentSubscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber hierarchies
      */
     @Override
-    public int countByParentSubscriberIndex(long parentSubscriberIndex)
+    public int countByParentSubscriberIndex(long parentSubscriberIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByParentSubscriberIndex;
-        Object[] finderArgs = new Object[]{parentSubscriberIndex};
+        Object[] finderArgs = new Object[]{parentSubscriberIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIBERHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_PARENTSUBSCRIBERINDEX_PARENTSUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_PARENTSUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -987,6 +1048,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(parentSubscriberIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1002,7 +1064,491 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_PARENTSUBSCRIBERINDEX_PARENTSUBSCRIBERINDEX_2 = "subscriberHierarchy.parentSubscriberIndex = ?";
+    private static final String _FINDER_COLUMN_PARENTSUBSCRIBERINDEX_PARENTSUBSCRIBERINDEX_2 = "subscriberHierarchy.parentSubscriberIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PARENTSUBSCRIBERINDEX_COMPANYID_2 = "subscriberHierarchy.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the subscriber hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber hierarchies
+     */
+    @Override
+    public List<SubscriberHierarchy> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the subscriber hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber hierarchies
+     * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
+     * @return the range of matching subscriber hierarchies
+     */
+    @Override
+    public List<SubscriberHierarchy> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber hierarchies
+     * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber hierarchies
+     */
+    @Override
+    public List<SubscriberHierarchy> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberHierarchy> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber hierarchies
+     * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber hierarchies
+     */
+    @Override
+    public List<SubscriberHierarchy> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberHierarchy> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<SubscriberHierarchy> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SubscriberHierarchy>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (SubscriberHierarchy subscriberHierarchy : list)
+                {
+                    if (companyId != subscriberHierarchy.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SUBSCRIBERHIERARCHY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(SubscriberHierarchyModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<SubscriberHierarchy>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first subscriber hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber hierarchy
+     * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
+     *             not be found
+     */
+    @Override
+    public SubscriberHierarchy findByCompanyId_First(long companyId, OrderByComparator<SubscriberHierarchy> orderByComparator)
+            throws NoSuchSubscriberHierarchyException
+    {
+        SubscriberHierarchy subscriberHierarchy = fetchByCompanyId_First(companyId, orderByComparator);
+        if (subscriberHierarchy != null)
+        {
+            return subscriberHierarchy;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSubscriberHierarchyException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first subscriber hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber hierarchy, or <code>null</code> if a matching
+     *         subscriber hierarchy could not be found
+     */
+    @Override
+    public SubscriberHierarchy fetchByCompanyId_First(long companyId, OrderByComparator<SubscriberHierarchy> orderByComparator)
+    {
+        List<SubscriberHierarchy> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last subscriber hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber hierarchy
+     * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
+     *             not be found
+     */
+    @Override
+    public SubscriberHierarchy findByCompanyId_Last(long companyId, OrderByComparator<SubscriberHierarchy> orderByComparator)
+            throws NoSuchSubscriberHierarchyException
+    {
+        SubscriberHierarchy subscriberHierarchy = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (subscriberHierarchy != null)
+        {
+            return subscriberHierarchy;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSubscriberHierarchyException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last subscriber hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber hierarchy, or <code>null</code> if a matching
+     *         subscriber hierarchy could not be found
+     */
+    @Override
+    public SubscriberHierarchy fetchByCompanyId_Last(long companyId, OrderByComparator<SubscriberHierarchy> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<SubscriberHierarchy> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the subscriber hierarchies before and after the current subscriber
+     * hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param subscriberIndex the primary key of the current subscriber hierarchy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber hierarchy
+     * @throws NoSuchSubscriberHierarchyException if a subscriber hierarchy with the
+     *             primary key could not be found
+     */
+    @Override
+    public SubscriberHierarchy[] findByCompanyId_PrevAndNext(long subscriberIndex, long companyId,
+            OrderByComparator<SubscriberHierarchy> orderByComparator) throws NoSuchSubscriberHierarchyException
+    {
+        SubscriberHierarchy subscriberHierarchy = findByPrimaryKey(subscriberIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SubscriberHierarchy[] array = new SubscriberHierarchyImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, subscriberHierarchy, companyId, orderByComparator, true);
+            array[1] = subscriberHierarchy;
+            array[2] = getByCompanyId_PrevAndNext(session, subscriberHierarchy, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected SubscriberHierarchy getByCompanyId_PrevAndNext(Session session, SubscriberHierarchy subscriberHierarchy, long companyId,
+            OrderByComparator<SubscriberHierarchy> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SUBSCRIBERHIERARCHY_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(SubscriberHierarchyModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriberHierarchy))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<SubscriberHierarchy> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the subscriber hierarchies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (SubscriberHierarchy subscriberHierarchy : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(subscriberHierarchy);
+        }
+    }
+
+
+    /**
+     * Returns the number of subscriber hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber hierarchies
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SUBSCRIBERHIERARCHY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "subscriberHierarchy.companyId = ?";
 
 
     public SubscriberHierarchyPersistenceImpl()
@@ -1032,8 +1578,10 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
     public void cacheResult(SubscriberHierarchy subscriberHierarchy)
     {
         dummyEntityCache.putResult(SubscriberHierarchyImpl.class, subscriberHierarchy.getPrimaryKey(), subscriberHierarchy);
-        dummyFinderCache.putResult(_finderPathFetchBySubscriberId, new Object[]{subscriberHierarchy.getSubscriberId()}, subscriberHierarchy);
-        dummyFinderCache.putResult(_finderPathFetchBySubscriberIndex, new Object[]{subscriberHierarchy.getSubscriberIndex()}, subscriberHierarchy);
+        dummyFinderCache.putResult(_finderPathFetchBySubscriberId,
+                new Object[]{subscriberHierarchy.getSubscriberId(), subscriberHierarchy.getCompanyId()}, subscriberHierarchy);
+        dummyFinderCache.putResult(_finderPathFetchBySubscriberIndex,
+                new Object[]{subscriberHierarchy.getSubscriberIndex(), subscriberHierarchy.getCompanyId()}, subscriberHierarchy);
     }
 
 
@@ -1109,10 +1657,10 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
 
     protected void cacheUniqueFindersCache(SubscriberHierarchyModelImpl subscriberHierarchyModelImpl)
     {
-        Object[] args = new Object[]{subscriberHierarchyModelImpl.getSubscriberId()};
+        Object[] args = new Object[]{subscriberHierarchyModelImpl.getSubscriberId(), subscriberHierarchyModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySubscriberId, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySubscriberId, args, subscriberHierarchyModelImpl);
-        args = new Object[]{subscriberHierarchyModelImpl.getSubscriberIndex()};
+        args = new Object[]{subscriberHierarchyModelImpl.getSubscriberIndex(), subscriberHierarchyModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySubscriberIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySubscriberIndex, args, subscriberHierarchyModelImpl);
     }
@@ -1131,6 +1679,7 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
         SubscriberHierarchy subscriberHierarchy = new SubscriberHierarchyImpl();
         subscriberHierarchy.setNew(true);
         subscriberHierarchy.setPrimaryKey(subscriberIndex);
+        subscriberHierarchy.setCompanyId(CompanyThreadLocal.getCompanyId());
         return subscriberHierarchy;
     }
 
@@ -1573,21 +2122,30 @@ public class SubscriberHierarchyPersistenceImpl extends BasePersistenceImpl<Subs
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchBySubscriberId = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriberId", new String[]{String.class.getName()},
-                new String[]{"subscriberid"}, true);
+        _finderPathFetchBySubscriberId = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriberId",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"subscriberid", "companyId"}, true);
         _finderPathCountBySubscriberId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberId",
-                new String[]{String.class.getName()}, new String[]{"subscriberid"}, false);
-        _finderPathFetchBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriberIndex", new String[]{Long.class.getName()},
-                new String[]{"subscriberindex"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"subscriberid", "companyId"}, false);
+        _finderPathFetchBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriberIndex",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"subscriberindex", "companyId"}, true);
         _finderPathCountBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberIndex",
-                new String[]{Long.class.getName()}, new String[]{"subscriberindex"}, false);
-        _finderPathWithPaginationFindByParentSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByParentSubscriberIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"parentsubscriberindex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"subscriberindex", "companyId"}, false);
+        _finderPathWithPaginationFindByParentSubscriberIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByParentSubscriberIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"parentsubscriberindex", "companyId"}, true);
         _finderPathWithoutPaginationFindByParentSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByParentSubscriberIndex", new String[]{Long.class.getName()}, new String[]{"parentsubscriberindex"}, true);
+                "findByParentSubscriberIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"parentsubscriberindex", "companyId"}, true);
         _finderPathCountByParentSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByParentSubscriberIndex",
-                new String[]{Long.class.getName()}, new String[]{"parentsubscriberindex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"parentsubscriberindex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

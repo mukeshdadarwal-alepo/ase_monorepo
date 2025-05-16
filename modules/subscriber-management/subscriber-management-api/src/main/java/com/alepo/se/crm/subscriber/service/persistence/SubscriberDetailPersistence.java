@@ -42,122 +42,138 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the subscriber detail where mobile = &#63; or throws a
-     * <code>NoSuchSubscriberDetailException</code> if it could not be found.
+     * Returns the subscriber detail where mobile = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchSubscriberDetailException</code> if it could not be found.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public SubscriberDetail findByMobile(String mobile) throws NoSuchSubscriberDetailException;
+    public SubscriberDetail findByMobile(String mobile, long companyId) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the subscriber detail where mobile = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the subscriber detail where mobile = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByMobile(String mobile);
+    public SubscriberDetail fetchByMobile(String mobile, long companyId);
 
 
     /**
-     * Returns the subscriber detail where mobile = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the subscriber detail where mobile = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByMobile(String mobile, boolean useFinderCache);
+    public SubscriberDetail fetchByMobile(String mobile, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the subscriber detail where mobile = &#63; from the database.
+     * Removes the subscriber detail where mobile = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the subscriber detail that was removed
      */
-    public SubscriberDetail removeByMobile(String mobile) throws NoSuchSubscriberDetailException;
+    public SubscriberDetail removeByMobile(String mobile, long companyId) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the number of subscriber details where mobile = &#63;.
+     * Returns the number of subscriber details where mobile = &#63; and companyId =
+     * &#63;.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
-    public int countByMobile(String mobile);
+    public int countByMobile(String mobile, long companyId);
 
 
     /**
-     * Returns the subscriber detail where email = &#63; or throws a
+     * Returns the subscriber detail where email = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubscriberDetailException</code> if it could not be found.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public SubscriberDetail findByEmail(String email) throws NoSuchSubscriberDetailException;
+    public SubscriberDetail findByEmail(String email, long companyId) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the subscriber detail where email = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the subscriber detail where email = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByEmail(String email);
+    public SubscriberDetail fetchByEmail(String email, long companyId);
 
 
     /**
-     * Returns the subscriber detail where email = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the subscriber detail where email = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param email the email
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByEmail(String email, boolean useFinderCache);
+    public SubscriberDetail fetchByEmail(String email, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the subscriber detail where email = &#63; from the database.
+     * Removes the subscriber detail where email = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the subscriber detail that was removed
      */
-    public SubscriberDetail removeByEmail(String email) throws NoSuchSubscriberDetailException;
+    public SubscriberDetail removeByEmail(String email, long companyId) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the number of subscriber details where email = &#63;.
+     * Returns the number of subscriber details where email = &#63; and companyId = &#63;.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
-    public int countByEmail(String email);
+    public int countByEmail(String email, long companyId);
 
 
     /**
-     * Returns all the subscriber details where affiliateIndex = &#63;.
+     * Returns all the subscriber details where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex);
+    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId);
 
 
     /**
-     * Returns a range of all the subscriber details where affiliateIndex = &#63;.
+     * Returns a range of all the subscriber details where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -171,16 +187,17 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @return the range of matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end);
+    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the subscriber details where affiliateIndex =
-     * &#63;.
+     * Returns an ordered range of all the subscriber details where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -194,19 +211,20 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end,
+    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the subscriber details where affiliateIndex =
-     * &#63;.
+     * Returns an ordered range of all the subscriber details where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -220,6 +238,7 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -227,110 +246,124 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end,
+    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public SubscriberDetail findByAffiliateIndex_First(int affiliateIndex,
+    public SubscriberDetail findByAffiliateIndex_First(int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByAffiliateIndex_First(int affiliateIndex,
+    public SubscriberDetail fetchByAffiliateIndex_First(int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public SubscriberDetail findByAffiliateIndex_Last(int affiliateIndex,
+    public SubscriberDetail findByAffiliateIndex_Last(int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByAffiliateIndex_Last(int affiliateIndex,
+    public SubscriberDetail fetchByAffiliateIndex_Last(int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
 
 
     /**
      * Returns the subscriber details before and after the current subscriber detail in
-     * the ordered set where affiliateIndex = &#63;.
+     * the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the primary key of the current subscriber detail
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber detail
      * @throws NoSuchSubscriberDetailException if a subscriber detail with the primary key
      *             could not be found
      */
-    public SubscriberDetail[] findByAffiliateIndex_PrevAndNext(long userIndex, int affiliateIndex,
+    public SubscriberDetail[] findByAffiliateIndex_PrevAndNext(long userIndex, int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Removes all the subscriber details where affiliateIndex = &#63; from the database.
+     * Removes all the subscriber details where affiliateIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public void removeByAffiliateIndex(int affiliateIndex);
+    public void removeByAffiliateIndex(int affiliateIndex, long companyId);
 
 
     /**
-     * Returns the number of subscriber details where affiliateIndex = &#63;.
+     * Returns the number of subscriber details where affiliateIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
-    public int countByAffiliateIndex(int affiliateIndex);
+    public int countByAffiliateIndex(int affiliateIndex, long companyId);
 
 
     /**
-     * Returns all the subscriber details where mbrUserIndex = &#63;.
+     * Returns all the subscriber details where mbrUserIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @return the matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex);
+    public java.util.List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId);
 
 
     /**
-     * Returns a range of all the subscriber details where mbrUserIndex = &#63;.
+     * Returns a range of all the subscriber details where mbrUserIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -344,15 +377,17 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * </p>
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @return the range of matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, int start, int end);
+    public java.util.List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;.
+     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -366,18 +401,20 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * </p>
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, int start, int end,
+    public java.util.List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;.
+     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -391,6 +428,7 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * </p>
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -398,95 +436,277 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, int start, int end,
+    public java.util.List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public SubscriberDetail findByChlidSubscribers_First(int mbrUserIndex,
+    public SubscriberDetail findByChlidSubscribers_First(int mbrUserIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByChlidSubscribers_First(int mbrUserIndex,
+    public SubscriberDetail fetchByChlidSubscribers_First(int mbrUserIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public SubscriberDetail findByChlidSubscribers_Last(int mbrUserIndex,
+    public SubscriberDetail findByChlidSubscribers_Last(int mbrUserIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByChlidSubscribers_Last(int mbrUserIndex,
+    public SubscriberDetail fetchByChlidSubscribers_Last(int mbrUserIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
 
 
     /**
      * Returns the subscriber details before and after the current subscriber detail in
-     * the ordered set where mbrUserIndex = &#63;.
+     * the ordered set where mbrUserIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the primary key of the current subscriber detail
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber detail
      * @throws NoSuchSubscriberDetailException if a subscriber detail with the primary key
      *             could not be found
      */
-    public SubscriberDetail[] findByChlidSubscribers_PrevAndNext(long userIndex, int mbrUserIndex,
+    public SubscriberDetail[] findByChlidSubscribers_PrevAndNext(long userIndex, int mbrUserIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Removes all the subscriber details where mbrUserIndex = &#63; from the database.
+     * Removes all the subscriber details where mbrUserIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      */
-    public void removeByChlidSubscribers(int mbrUserIndex);
+    public void removeByChlidSubscribers(int mbrUserIndex, long companyId);
 
 
     /**
-     * Returns the number of subscriber details where mbrUserIndex = &#63;.
+     * Returns the number of subscriber details where mbrUserIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
-    public int countByChlidSubscribers(int mbrUserIndex);
+    public int countByChlidSubscribers(int mbrUserIndex, long companyId);
+
+
+    /**
+     * Returns all the subscriber details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber details
+     */
+    public java.util.List<SubscriberDetail> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the subscriber details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber details
+     * @param end the upper bound of the range of subscriber details (not inclusive)
+     * @return the range of matching subscriber details
+     */
+    public java.util.List<SubscriberDetail> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the subscriber details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber details
+     * @param end the upper bound of the range of subscriber details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber details
+     */
+    public java.util.List<SubscriberDetail> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the subscriber details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber details
+     * @param end the upper bound of the range of subscriber details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber details
+     */
+    public java.util.List<SubscriberDetail> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber detail
+     * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
+     *             be found
+     */
+    public SubscriberDetail findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
+
+
+    /**
+     * Returns the first subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber detail, or <code>null</code> if a matching
+     *         subscriber detail could not be found
+     */
+    public SubscriberDetail fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
+
+
+    /**
+     * Returns the last subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber detail
+     * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
+     *             be found
+     */
+    public SubscriberDetail findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator)
+            throws NoSuchSubscriberDetailException;
+
+
+    /**
+     * Returns the last subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber detail, or <code>null</code> if a matching
+     *         subscriber detail could not be found
+     */
+    public SubscriberDetail fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
+
+
+    /**
+     * Returns the subscriber details before and after the current subscriber detail in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param userIndex the primary key of the current subscriber detail
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber detail
+     * @throws NoSuchSubscriberDetailException if a subscriber detail with the primary key
+     *             could not be found
+     */
+    public SubscriberDetail[] findByCompanyId_PrevAndNext(long userIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
+
+
+    /**
+     * Removes all the subscriber details where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of subscriber details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber details
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

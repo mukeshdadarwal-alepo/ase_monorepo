@@ -64,8 +64,10 @@ public class UserPromotionCacheModel implements CacheModel<UserPromotion>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{userPromotionIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", userPromotionIndex=");
         sb.append(userPromotionIndex);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -86,6 +88,7 @@ public class UserPromotionCacheModel implements CacheModel<UserPromotion>, Exter
     public UserPromotion toEntityModel()
     {
         UserPromotionImpl userPromotionImpl = new UserPromotionImpl();
+        userPromotionImpl.setCompanyId(companyId);
         userPromotionImpl.setUserPromotionIndex(userPromotionIndex);
         userPromotionImpl.setUserIndex(userIndex);
         if (promotionOfferedDate == Long.MIN_VALUE)
@@ -107,6 +110,7 @@ public class UserPromotionCacheModel implements CacheModel<UserPromotion>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         userPromotionIndex = objectInput.readLong();
         userIndex = objectInput.readInt();
         promotionOfferedDate = objectInput.readLong();
@@ -119,6 +123,7 @@ public class UserPromotionCacheModel implements CacheModel<UserPromotion>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(userPromotionIndex);
         objectOutput.writeInt(userIndex);
         objectOutput.writeLong(promotionOfferedDate);
@@ -127,6 +132,7 @@ public class UserPromotionCacheModel implements CacheModel<UserPromotion>, Exter
         objectOutput.writeInt(purchased);
     }
 
+    public long companyId;
     public long userPromotionIndex;
     public int userIndex;
     public long promotionOfferedDate;

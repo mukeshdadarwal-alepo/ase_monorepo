@@ -3,6 +3,7 @@ package com.alepo.se.crm.subscriber.service.impl;
 import com.alepo.se.crm.subscriber.model.PasswordHistory;
 import com.alepo.se.crm.subscriber.service.base.PasswordHistoryLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -47,7 +48,7 @@ public class PasswordHistoryLocalServiceImpl extends PasswordHistoryLocalService
     {
         try
         {
-            return passwordHistoryPersistence.findBySubscriberIndex(subscriberIndex);
+            return passwordHistoryPersistence.findBySubscriberIndex(subscriberIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception e)
         {

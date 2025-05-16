@@ -33,6 +33,7 @@ public class ServiceStatusHistorySoap implements Serializable
     public static ServiceStatusHistorySoap toSoapModel(ServiceStatusHistory model)
     {
         ServiceStatusHistorySoap soapModel = new ServiceStatusHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceStatusHistoryIndex(model.getServiceStatusHistoryIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setServiceTransactionIndex(model.getServiceTransactionIndex());
@@ -113,6 +114,18 @@ public class ServiceStatusHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setServiceStatusHistoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -367,6 +380,7 @@ public class ServiceStatusHistorySoap implements Serializable
         _customDate5 = customDate5;
     }
 
+    private long _companyId;
     private long _serviceStatusHistoryIndex;
     private long _subscriberIndex;
     private long _serviceTransactionIndex;

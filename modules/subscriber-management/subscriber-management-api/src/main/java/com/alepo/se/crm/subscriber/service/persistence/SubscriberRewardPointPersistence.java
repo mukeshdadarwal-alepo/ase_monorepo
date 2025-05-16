@@ -46,19 +46,21 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      */
     /**
      * Returns all the subscriber reward points where subscriberIndex = &#63; and
-     * expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @return the matching subscriber reward points
      */
-    public java.util.List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint);
+    public java.util.List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint,
+            long companyId);
 
 
     /**
      * Returns a range of all the subscriber reward points where subscriberIndex = &#63;
-     * and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -75,17 +77,18 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @return the range of matching subscriber reward points
      */
     public java.util.List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint,
-            int start, int end);
+            long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -102,6 +105,7 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -109,12 +113,12 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      * @return the ordered range of matching subscriber reward points
      */
     public java.util.List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint,
-            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
+            long companyId, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -131,6 +135,7 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -139,84 +144,90 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      * @return the ordered range of matching subscriber reward points
      */
     public java.util.List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint,
-            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache);
+            long companyId, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator,
+            boolean useFinderCache);
 
 
     /**
      * Returns the first subscriber reward point in the ordered set where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point
      * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
      *             could not be found
      */
-    public SubscriberRewardPoint findBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint,
+    public SubscriberRewardPoint findBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException;
 
 
     /**
      * Returns the first subscriber reward point in the ordered set where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
-    public SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint,
+    public SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
 
 
     /**
      * Returns the last subscriber reward point in the ordered set where subscriberIndex =
-     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point
      * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
      *             could not be found
      */
-    public SubscriberRewardPoint findBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint,
+    public SubscriberRewardPoint findBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException;
 
 
     /**
      * Returns the last subscriber reward point in the ordered set where subscriberIndex =
-     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
-    public SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint,
+    public SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
 
 
     /**
      * Returns the subscriber reward points before and after the current subscriber reward
      * point in the ordered set where subscriberIndex = &#63; and expiryDate &ge; &#63;
-     * and rewardPoint &gt; &#63;.
+     * and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param rewardPointIndex the primary key of the current subscriber reward point
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber reward point
@@ -224,47 +235,51 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      *             primary key could not be found
      */
     public SubscriberRewardPoint[] findBySubscriberActiveRewardPoints_PrevAndNext(long rewardPointIndex, long subscriberIndex, Date expiryDate,
-            long rewardPoint, com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            long rewardPoint, long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator)
             throws NoSuchSubscriberRewardPointException;
 
 
     /**
      * Removes all the subscriber reward points where subscriberIndex = &#63; and
-     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; from the database.
+     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63; from the
+     * database.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      */
-    public void removeBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint);
+    public void removeBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId);
 
 
     /**
      * Returns the number of subscriber reward points where subscriberIndex = &#63; and
-     * expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @return the number of matching subscriber reward points
      */
-    public int countBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint);
+    public int countBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId);
 
 
     /**
      * Returns all the subscriber reward points where expiryDate &lt; &#63; and expired =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @return the matching subscriber reward points
      */
-    public java.util.List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired);
+    public java.util.List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId);
 
 
     /**
      * Returns a range of all the subscriber reward points where expiryDate &lt; &#63; and
-     * expired = &#63;.
+     * expired = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -280,16 +295,18 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @return the range of matching subscriber reward points
      */
-    public java.util.List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, int start, int end);
+    public java.util.List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId, int start,
+            int end);
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -305,19 +322,20 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscriber reward points
      */
-    public java.util.List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
+    public java.util.List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -333,6 +351,7 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -340,79 +359,85 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber reward points
      */
-    public java.util.List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache);
+    public java.util.List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point
      * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
      *             could not be found
      */
-    public SubscriberRewardPoint findBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired,
+    public SubscriberRewardPoint findBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException;
 
 
     /**
      * Returns the first subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
-    public SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired,
+    public SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
 
 
     /**
      * Returns the last subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point
      * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
      *             could not be found
      */
-    public SubscriberRewardPoint findBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired,
+    public SubscriberRewardPoint findBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException;
 
 
     /**
      * Returns the last subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
-    public SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired,
+    public SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
 
 
     /**
      * Returns the subscriber reward points before and after the current subscriber reward
-     * point in the ordered set where expiryDate &lt; &#63; and expired = &#63;.
+     * point in the ordered set where expiryDate &lt; &#63; and expired = &#63; and
+     * companyId = &#63;.
      *
      * @param rewardPointIndex the primary key of the current subscriber reward point
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber reward point
@@ -420,28 +445,209 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      *             primary key could not be found
      */
     public SubscriberRewardPoint[] findBySubscriberExpireRewardPoint_PrevAndNext(long rewardPointIndex, Date expiryDate, boolean expired,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException;
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            throws NoSuchSubscriberRewardPointException;
 
 
     /**
      * Removes all the subscriber reward points where expiryDate &lt; &#63; and expired =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      */
-    public void removeBySubscriberExpireRewardPoint(Date expiryDate, boolean expired);
+    public void removeBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId);
 
 
     /**
      * Returns the number of subscriber reward points where expiryDate &lt; &#63; and
-     * expired = &#63;.
+     * expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @return the number of matching subscriber reward points
      */
-    public int countBySubscriberExpireRewardPoint(Date expiryDate, boolean expired);
+    public int countBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId);
+
+
+    /**
+     * Returns all the subscriber reward points where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber reward points
+     */
+    public java.util.List<SubscriberRewardPoint> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the subscriber reward points where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward points
+     * @param end the upper bound of the range of subscriber reward points (not inclusive)
+     * @return the range of matching subscriber reward points
+     */
+    public java.util.List<SubscriberRewardPoint> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the subscriber reward points where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward points
+     * @param end the upper bound of the range of subscriber reward points (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber reward points
+     */
+    public java.util.List<SubscriberRewardPoint> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the subscriber reward points where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward points
+     * @param end the upper bound of the range of subscriber reward points (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber reward points
+     */
+    public java.util.List<SubscriberRewardPoint> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber reward point
+     * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
+     *             could not be found
+     */
+    public SubscriberRewardPoint findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException;
+
+
+    /**
+     * Returns the first subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber reward point, or <code>null</code> if a
+     *         matching subscriber reward point could not be found
+     */
+    public SubscriberRewardPoint fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
+
+
+    /**
+     * Returns the last subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber reward point
+     * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
+     *             could not be found
+     */
+    public SubscriberRewardPoint findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException;
+
+
+    /**
+     * Returns the last subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber reward point, or <code>null</code> if a
+     *         matching subscriber reward point could not be found
+     */
+    public SubscriberRewardPoint fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator);
+
+
+    /**
+     * Returns the subscriber reward points before and after the current subscriber reward
+     * point in the ordered set where companyId = &#63;.
+     *
+     * @param rewardPointIndex the primary key of the current subscriber reward point
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber reward point
+     * @throws NoSuchSubscriberRewardPointException if a subscriber reward point with the
+     *             primary key could not be found
+     */
+    public SubscriberRewardPoint[] findByCompanyId_PrevAndNext(long rewardPointIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException;
+
+
+    /**
+     * Removes all the subscriber reward points where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of subscriber reward points where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber reward points
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

@@ -42,6 +42,175 @@ public interface RefillHistoryLogPersistence extends BasePersistence<RefillHisto
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the refill history logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching refill history logs
+     */
+    public java.util.List<RefillHistoryLog> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the refill history logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of refill history logs
+     * @param end the upper bound of the range of refill history logs (not inclusive)
+     * @return the range of matching refill history logs
+     */
+    public java.util.List<RefillHistoryLog> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the refill history logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of refill history logs
+     * @param end the upper bound of the range of refill history logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching refill history logs
+     */
+    public java.util.List<RefillHistoryLog> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryLog> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the refill history logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of refill history logs
+     * @param end the upper bound of the range of refill history logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching refill history logs
+     */
+    public java.util.List<RefillHistoryLog> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryLog> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first refill history log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching refill history log
+     * @throws NoSuchRefillHistoryLogException if a matching refill history log could not
+     *             be found
+     */
+    public RefillHistoryLog findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryLog> orderByComparator) throws NoSuchRefillHistoryLogException;
+
+
+    /**
+     * Returns the first refill history log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching refill history log, or <code>null</code> if a matching
+     *         refill history log could not be found
+     */
+    public RefillHistoryLog fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryLog> orderByComparator);
+
+
+    /**
+     * Returns the last refill history log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching refill history log
+     * @throws NoSuchRefillHistoryLogException if a matching refill history log could not
+     *             be found
+     */
+    public RefillHistoryLog findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryLog> orderByComparator)
+            throws NoSuchRefillHistoryLogException;
+
+
+    /**
+     * Returns the last refill history log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching refill history log, or <code>null</code> if a matching
+     *         refill history log could not be found
+     */
+    public RefillHistoryLog fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryLog> orderByComparator);
+
+
+    /**
+     * Returns the refill history logs before and after the current refill history log in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param refillhistoryindex the primary key of the current refill history log
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next refill history log
+     * @throws NoSuchRefillHistoryLogException if a refill history log with the primary
+     *             key could not be found
+     */
+    public RefillHistoryLog[] findByCompanyId_PrevAndNext(long refillhistoryindex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryLog> orderByComparator) throws NoSuchRefillHistoryLogException;
+
+
+    /**
+     * Removes all the refill history logs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of refill history logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching refill history logs
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the refill history log in the entity cache if it is enabled.
      *
      * @param refillHistoryLog the refill history log

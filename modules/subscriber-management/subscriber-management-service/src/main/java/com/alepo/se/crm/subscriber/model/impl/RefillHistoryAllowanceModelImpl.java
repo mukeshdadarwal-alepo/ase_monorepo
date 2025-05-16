@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,18 +73,19 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
      * interface instead.
      */
     public static final String TABLE_NAME = "refillhistoryallowance";
-    public static final Object[][] TABLE_COLUMNS = {{"refillhistoryallowanceindex", Types.BIGINT}, {"refillhistoryindex", Types.BIGINT},
-            {"allowances", Types.VARCHAR}, {"validity", Types.TIMESTAMP}, {"banktypeindex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"refillhistoryallowanceindex", Types.BIGINT},
+            {"refillhistoryindex", Types.BIGINT}, {"allowances", Types.VARCHAR}, {"validity", Types.TIMESTAMP}, {"banktypeindex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("refillhistoryallowanceindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("refillhistoryindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("allowances", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("validity", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("banktypeindex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table refillhistoryallowance (refillhistoryallowanceindex LONG not null primary key,refillhistoryindex LONG,allowances VARCHAR(75) null,validity DATE null,banktypeindex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table refillhistoryallowance (companyId LONG,refillhistoryallowanceindex LONG not null primary key,refillhistoryindex LONG,allowances VARCHAR(75) null,validity DATE null,banktypeindex LONG)";
     public static final String TABLE_SQL_DROP = "drop table refillhistoryallowance";
     public static final String ORDER_BY_JPQL = " ORDER BY refillHistoryAllowance.refillhistoryallowanceindex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY refillhistoryallowance.refillhistoryallowanceindex ASC";
@@ -94,7 +96,12 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long REFILLHISTORYALLOWANCEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long REFILLHISTORYALLOWANCEINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -130,6 +137,7 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
             return null;
         }
         RefillHistoryAllowance model = new RefillHistoryAllowanceImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRefillhistoryallowanceindex(soapModel.getRefillhistoryallowanceindex());
         model.setRefillhistoryindex(soapModel.getRefillhistoryindex());
         model.setAllowances(soapModel.getAllowances());
@@ -283,6 +291,8 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
     {
         Map<String, Function<RefillHistoryAllowance, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RefillHistoryAllowance, Object>>();
         Map<String, BiConsumer<RefillHistoryAllowance, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RefillHistoryAllowance, ?>>();
+        attributeGetterFunctions.put("companyId", RefillHistoryAllowance::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RefillHistoryAllowance, Long>) RefillHistoryAllowance::setCompanyId);
         attributeGetterFunctions.put("refillhistoryallowanceindex", RefillHistoryAllowance::getRefillhistoryallowanceindex);
         attributeSetterBiConsumers.put("refillhistoryallowanceindex",
                 (BiConsumer<RefillHistoryAllowance, Long>) RefillHistoryAllowance::setRefillhistoryallowanceindex);
@@ -297,6 +307,36 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
         attributeSetterBiConsumers.put("banktypeindex", (BiConsumer<RefillHistoryAllowance, Long>) RefillHistoryAllowance::setBanktypeindex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -426,7 +466,7 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, RefillHistoryAllowance.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), RefillHistoryAllowance.class.getName(), getPrimaryKey());
     }
 
 
@@ -454,6 +494,7 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
     public Object clone()
     {
         RefillHistoryAllowanceImpl refillHistoryAllowanceImpl = new RefillHistoryAllowanceImpl();
+        refillHistoryAllowanceImpl.setCompanyId(getCompanyId());
         refillHistoryAllowanceImpl.setRefillhistoryallowanceindex(getRefillhistoryallowanceindex());
         refillHistoryAllowanceImpl.setRefillhistoryindex(getRefillhistoryindex());
         refillHistoryAllowanceImpl.setAllowances(getAllowances());
@@ -548,6 +589,7 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
     public CacheModel<RefillHistoryAllowance> toCacheModel()
     {
         RefillHistoryAllowanceCacheModel refillHistoryAllowanceCacheModel = new RefillHistoryAllowanceCacheModel();
+        refillHistoryAllowanceCacheModel.companyId = getCompanyId();
         refillHistoryAllowanceCacheModel.refillhistoryallowanceindex = getRefillhistoryallowanceindex();
         refillHistoryAllowanceCacheModel.refillhistoryindex = getRefillhistoryindex();
         refillHistoryAllowanceCacheModel.allowances = getAllowances();
@@ -626,6 +668,7 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
         private static final Function<InvocationHandler, RefillHistoryAllowance> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _refillhistoryallowanceindex;
     private long _refillhistoryindex;
     private String _allowances;
@@ -661,6 +704,7 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("refillhistoryallowanceindex", _refillhistoryallowanceindex);
         _columnOriginalValues.put("refillhistoryindex", _refillhistoryindex);
         _columnOriginalValues.put("allowances", _allowances);
@@ -680,11 +724,12 @@ public class RefillHistoryAllowanceModelImpl extends BaseModelImpl<RefillHistory
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("refillhistoryallowanceindex", 1L);
-        columnBitmasks.put("refillhistoryindex", 2L);
-        columnBitmasks.put("allowances", 4L);
-        columnBitmasks.put("validity", 8L);
-        columnBitmasks.put("banktypeindex", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("refillhistoryallowanceindex", 2L);
+        columnBitmasks.put("refillhistoryindex", 4L);
+        columnBitmasks.put("allowances", 8L);
+        columnBitmasks.put("validity", 16L);
+        columnBitmasks.put("banktypeindex", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

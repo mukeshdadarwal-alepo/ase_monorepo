@@ -64,8 +64,10 @@ public class CreditTransferHistoryCacheModel implements CacheModel<CreditTransfe
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{historyIndex=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", historyIndex=");
         sb.append(historyIndex);
         sb.append(", sourceSubscriberIndex=");
         sb.append(sourceSubscriberIndex);
@@ -98,6 +100,7 @@ public class CreditTransferHistoryCacheModel implements CacheModel<CreditTransfe
     public CreditTransferHistory toEntityModel()
     {
         CreditTransferHistoryImpl creditTransferHistoryImpl = new CreditTransferHistoryImpl();
+        creditTransferHistoryImpl.setCompanyId(companyId);
         creditTransferHistoryImpl.setHistoryIndex(historyIndex);
         creditTransferHistoryImpl.setSourceSubscriberIndex(sourceSubscriberIndex);
         creditTransferHistoryImpl.setDestSubscriberIndex(destSubscriberIndex);
@@ -153,6 +156,7 @@ public class CreditTransferHistoryCacheModel implements CacheModel<CreditTransfe
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         historyIndex = objectInput.readLong();
         sourceSubscriberIndex = objectInput.readLong();
         destSubscriberIndex = objectInput.readLong();
@@ -171,6 +175,7 @@ public class CreditTransferHistoryCacheModel implements CacheModel<CreditTransfe
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(historyIndex);
         objectOutput.writeLong(sourceSubscriberIndex);
         objectOutput.writeLong(destSubscriberIndex);
@@ -213,6 +218,7 @@ public class CreditTransferHistoryCacheModel implements CacheModel<CreditTransfe
         }
     }
 
+    public long companyId;
     public long historyIndex;
     public long sourceSubscriberIndex;
     public long destSubscriberIndex;

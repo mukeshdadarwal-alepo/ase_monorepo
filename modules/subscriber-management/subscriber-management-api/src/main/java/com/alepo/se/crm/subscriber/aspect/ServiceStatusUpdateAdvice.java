@@ -109,7 +109,8 @@ public class ServiceStatusUpdateAdvice
         logger.info("deleting entries of ServiceStatusHistory with subscriberIndex:" + subscriberIndex);
         try
         {
-            int count = CustomQueryLocalServiceUtil.queryExecute("delete from ServiceStatusHistory where SUBSCRIBERINDEX =" + subscriberIndex, null);
+            int count = CustomQueryLocalServiceUtil
+                    .queryExecute("delete from ServiceStatusHistory where companyId=${CompanyId} and SUBSCRIBERINDEX =" + subscriberIndex, null);
             logger.info("Total no of entries deleted :" + count);
         }
         catch (SystemException e)

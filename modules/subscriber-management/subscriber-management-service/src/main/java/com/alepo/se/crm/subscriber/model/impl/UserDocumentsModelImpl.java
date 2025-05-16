@@ -73,14 +73,15 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
      * instead.
      */
     public static final String TABLE_NAME = "userdocuments";
-    public static final Object[][] TABLE_COLUMNS = {{"DocumentIndex", Types.BIGINT}, {"Document", Types.VARCHAR}, {"DocumentType", Types.VARCHAR},
-            {"Description", Types.VARCHAR}, {"VerifiedBy", Types.VARCHAR}, {"FilePath", Types.VARCHAR}, {"ContentType", Types.VARCHAR},
-            {"ContentLength", Types.BIGINT}, {"VerificationStatus", Types.VARCHAR}, {"FileName", Types.VARCHAR}, {"SubscriberIndex", Types.BIGINT},
-            {"CreatedDate", Types.TIMESTAMP}, {"LastModifiedDate", Types.TIMESTAMP}, {"createdBy", Types.BIGINT}, {"lastUpdatedBy", Types.BIGINT},
-            {"isAffiliateDocument", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"DocumentIndex", Types.BIGINT}, {"Document", Types.VARCHAR},
+            {"DocumentType", Types.VARCHAR}, {"Description", Types.VARCHAR}, {"VerifiedBy", Types.VARCHAR}, {"FilePath", Types.VARCHAR},
+            {"ContentType", Types.VARCHAR}, {"ContentLength", Types.BIGINT}, {"VerificationStatus", Types.VARCHAR}, {"FileName", Types.VARCHAR},
+            {"SubscriberIndex", Types.BIGINT}, {"CreatedDate", Types.TIMESTAMP}, {"LastModifiedDate", Types.TIMESTAMP}, {"createdBy", Types.BIGINT},
+            {"lastUpdatedBy", Types.BIGINT}, {"isAffiliateDocument", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DocumentIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Document", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("DocumentType", Types.VARCHAR);
@@ -98,7 +99,7 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
         TABLE_COLUMNS_MAP.put("lastUpdatedBy", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("isAffiliateDocument", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table userdocuments (DocumentIndex LONG not null primary key,Document VARCHAR(75) null,DocumentType VARCHAR(75) null,Description VARCHAR(75) null,VerifiedBy VARCHAR(75) null,FilePath VARCHAR(75) null,ContentType VARCHAR(75) null,ContentLength LONG,VerificationStatus VARCHAR(75) null,FileName VARCHAR(75) null,SubscriberIndex LONG,CreatedDate DATE null,LastModifiedDate DATE null,createdBy LONG,lastUpdatedBy LONG,isAffiliateDocument BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table userdocuments (companyId LONG,DocumentIndex LONG not null primary key,Document VARCHAR(75) null,DocumentType VARCHAR(75) null,Description VARCHAR(75) null,VerifiedBy VARCHAR(75) null,FilePath VARCHAR(75) null,ContentType VARCHAR(75) null,ContentLength LONG,VerificationStatus VARCHAR(75) null,FileName VARCHAR(75) null,SubscriberIndex LONG,CreatedDate DATE null,LastModifiedDate DATE null,createdBy LONG,lastUpdatedBy LONG,isAffiliateDocument BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table userdocuments";
     public static final String ORDER_BY_JPQL = " ORDER BY userDocuments.documentIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY userdocuments.DocumentIndex ASC";
@@ -109,17 +110,22 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DOCUMENT_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
+    public static final long DOCUMENT_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DOCUMENTINDEX_COLUMN_BITMASK = 4L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long DOCUMENTINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -155,6 +161,7 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
             return null;
         }
         UserDocuments model = new UserDocumentsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setDocumentIndex(soapModel.getDocumentIndex());
         model.setDocument(soapModel.getDocument());
         model.setDocumentType(soapModel.getDocumentType());
@@ -317,6 +324,8 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
     {
         Map<String, Function<UserDocuments, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<UserDocuments, Object>>();
         Map<String, BiConsumer<UserDocuments, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<UserDocuments, ?>>();
+        attributeGetterFunctions.put("companyId", UserDocuments::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<UserDocuments, Long>) UserDocuments::setCompanyId);
         attributeGetterFunctions.put("documentIndex", UserDocuments::getDocumentIndex);
         attributeSetterBiConsumers.put("documentIndex", (BiConsumer<UserDocuments, Long>) UserDocuments::setDocumentIndex);
         attributeGetterFunctions.put("document", UserDocuments::getDocument);
@@ -351,6 +360,36 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
         attributeSetterBiConsumers.put("isAffiliateDocument", (BiConsumer<UserDocuments, Boolean>) UserDocuments::setIsAffiliateDocument);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -768,7 +807,7 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, UserDocuments.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), UserDocuments.class.getName(), getPrimaryKey());
     }
 
 
@@ -796,6 +835,7 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
     public Object clone()
     {
         UserDocumentsImpl userDocumentsImpl = new UserDocumentsImpl();
+        userDocumentsImpl.setCompanyId(getCompanyId());
         userDocumentsImpl.setDocumentIndex(getDocumentIndex());
         userDocumentsImpl.setDocument(getDocument());
         userDocumentsImpl.setDocumentType(getDocumentType());
@@ -901,6 +941,7 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
     public CacheModel<UserDocuments> toCacheModel()
     {
         UserDocumentsCacheModel userDocumentsCacheModel = new UserDocumentsCacheModel();
+        userDocumentsCacheModel.companyId = getCompanyId();
         userDocumentsCacheModel.documentIndex = getDocumentIndex();
         userDocumentsCacheModel.document = getDocument();
         String document = userDocumentsCacheModel.document;
@@ -1029,6 +1070,7 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
         private static final Function<InvocationHandler, UserDocuments> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _documentIndex;
     private String _document;
     private String _documentType;
@@ -1076,6 +1118,7 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("DocumentIndex", _documentIndex);
         _columnOriginalValues.put("Document", _document);
         _columnOriginalValues.put("DocumentType", _documentType);
@@ -1125,22 +1168,23 @@ public class UserDocumentsModelImpl extends BaseModelImpl<UserDocuments> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("DocumentIndex", 1L);
-        columnBitmasks.put("Document", 2L);
-        columnBitmasks.put("DocumentType", 4L);
-        columnBitmasks.put("Description", 8L);
-        columnBitmasks.put("VerifiedBy", 16L);
-        columnBitmasks.put("FilePath", 32L);
-        columnBitmasks.put("ContentType", 64L);
-        columnBitmasks.put("ContentLength", 128L);
-        columnBitmasks.put("VerificationStatus", 256L);
-        columnBitmasks.put("FileName", 512L);
-        columnBitmasks.put("SubscriberIndex", 1024L);
-        columnBitmasks.put("CreatedDate", 2048L);
-        columnBitmasks.put("LastModifiedDate", 4096L);
-        columnBitmasks.put("createdBy", 8192L);
-        columnBitmasks.put("lastUpdatedBy", 16384L);
-        columnBitmasks.put("isAffiliateDocument", 32768L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("DocumentIndex", 2L);
+        columnBitmasks.put("Document", 4L);
+        columnBitmasks.put("DocumentType", 8L);
+        columnBitmasks.put("Description", 16L);
+        columnBitmasks.put("VerifiedBy", 32L);
+        columnBitmasks.put("FilePath", 64L);
+        columnBitmasks.put("ContentType", 128L);
+        columnBitmasks.put("ContentLength", 256L);
+        columnBitmasks.put("VerificationStatus", 512L);
+        columnBitmasks.put("FileName", 1024L);
+        columnBitmasks.put("SubscriberIndex", 2048L);
+        columnBitmasks.put("CreatedDate", 4096L);
+        columnBitmasks.put("LastModifiedDate", 8192L);
+        columnBitmasks.put("createdBy", 16384L);
+        columnBitmasks.put("lastUpdatedBy", 32768L);
+        columnBitmasks.put("isAffiliateDocument", 65536L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

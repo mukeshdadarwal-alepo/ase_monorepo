@@ -138,6 +138,221 @@ public class DunningNotificationLogsUtil
 
 
     /**
+     * Returns all the dunning notification logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching dunning notification logses
+     */
+    public static List<DunningNotificationLogs> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the dunning notification logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>DunningNotificationLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dunning notification logses
+     * @param end the upper bound of the range of dunning notification logses (not
+     *            inclusive)
+     * @return the range of matching dunning notification logses
+     */
+    public static List<DunningNotificationLogs> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the dunning notification logses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>DunningNotificationLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dunning notification logses
+     * @param end the upper bound of the range of dunning notification logses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching dunning notification logses
+     */
+    public static List<DunningNotificationLogs> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<DunningNotificationLogs> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the dunning notification logses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>DunningNotificationLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dunning notification logses
+     * @param end the upper bound of the range of dunning notification logses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching dunning notification logses
+     */
+    public static List<DunningNotificationLogs> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<DunningNotificationLogs> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first dunning notification logs in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching dunning notification logs
+     * @throws NoSuchDunningNotificationLogsException if a matching dunning notification
+     *             logs could not be found
+     */
+    public static DunningNotificationLogs findByCompanyId_First(long companyId, OrderByComparator<DunningNotificationLogs> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchDunningNotificationLogsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first dunning notification logs in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching dunning notification logs, or <code>null</code> if a
+     *         matching dunning notification logs could not be found
+     */
+    public static DunningNotificationLogs fetchByCompanyId_First(long companyId, OrderByComparator<DunningNotificationLogs> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last dunning notification logs in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching dunning notification logs
+     * @throws NoSuchDunningNotificationLogsException if a matching dunning notification
+     *             logs could not be found
+     */
+    public static DunningNotificationLogs findByCompanyId_Last(long companyId, OrderByComparator<DunningNotificationLogs> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchDunningNotificationLogsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last dunning notification logs in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching dunning notification logs, or <code>null</code> if a
+     *         matching dunning notification logs could not be found
+     */
+    public static DunningNotificationLogs fetchByCompanyId_Last(long companyId, OrderByComparator<DunningNotificationLogs> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the dunning notification logses before and after the current dunning
+     * notification logs in the ordered set where companyId = &#63;.
+     *
+     * @param notificationLogIndex the primary key of the current dunning notification
+     *            logs
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next dunning notification logs
+     * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with
+     *             the primary key could not be found
+     */
+    public static DunningNotificationLogs[] findByCompanyId_PrevAndNext(long notificationLogIndex, long companyId,
+            OrderByComparator<DunningNotificationLogs> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchDunningNotificationLogsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(notificationLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the dunning notification logses where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of dunning notification logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching dunning notification logses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the dunning notification logs in the entity cache if it is enabled.
      *
      * @param dunningNotificationLogs the dunning notification logs

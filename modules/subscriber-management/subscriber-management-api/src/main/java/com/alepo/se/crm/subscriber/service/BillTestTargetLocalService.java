@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException;
 import com.alepo.se.crm.subscriber.model.BillTestTarget;
 
@@ -48,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface BillTestTargetLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -283,6 +284,20 @@ public interface BillTestTargetLocalService extends BaseLocalService, PersistedM
     public int getBillTestTargetsCount();
 
 
+    /**
+     * Retrieves a BillTestTarget entity based on its name.
+     *
+     * This method searches for a BillTestTarget entity with the specified name. If found,
+     * it returns the entity, otherwise, it throws a NoSuchBillTestTargetException. If the
+     * operation cannot be completed due to a system error, a SystemException is thrown.
+     *
+     * @param billTestTargetName The name of the BillTestTarget to retrieve.
+     * @return The BillTestTarget entity with the specified name.
+     * @throws SystemException If there is a system-level error that prevents the
+     *             operation.
+     * @throws NoSuchBillTestTargetException If no BillTestTarget is found with the given
+     *             name. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public BillTestTarget getByBillTestTargetName(String billTestTargetName) throws NoSuchBillTestTargetException, SystemException;
 

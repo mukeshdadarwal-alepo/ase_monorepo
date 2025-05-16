@@ -138,19 +138,22 @@ public class FreezeRequestsUtil
 
 
     /**
-     * Returns all the freeze requestses where subscriberIndex = &#63;.
+     * Returns all the freeze requestses where subscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching freeze requestses
      */
-    public static List<FreezeRequests> findBySubscriberRequests(long subscriberIndex)
+    public static List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, long companyId)
     {
-        return getPersistence().findBySubscriberRequests(subscriberIndex);
+        return getPersistence().findBySubscriberRequests(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the freeze requestses where subscriberIndex = &#63;.
+     * Returns a range of all the freeze requestses where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class FreezeRequestsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @return the range of matching freeze requestses
      */
-    public static List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, int start, int end)
+    public static List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberRequests(subscriberIndex, start, end);
+        return getPersistence().findBySubscriberRequests(subscriberIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze requestses where subscriberIndex =
-     * &#63;.
+     * Returns an ordered range of all the freeze requestses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class FreezeRequestsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching freeze requestses
      */
-    public static List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, int start, int end,
+    public static List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<FreezeRequests> orderByComparator)
     {
-        return getPersistence().findBySubscriberRequests(subscriberIndex, start, end, orderByComparator);
+        return getPersistence().findBySubscriberRequests(subscriberIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze requestses where subscriberIndex =
-     * &#63;.
+     * Returns an ordered range of all the freeze requestses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class FreezeRequestsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,133 +232,151 @@ public class FreezeRequestsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching freeze requestses
      */
-    public static List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, int start, int end,
+    public static List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<FreezeRequests> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberRequests(subscriberIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberRequests(subscriberIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze requests
      * @throws NoSuchFreezeRequestsException if a matching freeze requests could not be
      *             found
      */
-    public static FreezeRequests findBySubscriberRequests_First(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
+    public static FreezeRequests findBySubscriberRequests_First(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
     {
-        return getPersistence().findBySubscriberRequests_First(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberRequests_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze requests, or <code>null</code> if a matching
      *         freeze requests could not be found
      */
-    public static FreezeRequests fetchBySubscriberRequests_First(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public static FreezeRequests fetchBySubscriberRequests_First(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberRequests_First(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberRequests_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze requests
      * @throws NoSuchFreezeRequestsException if a matching freeze requests could not be
      *             found
      */
-    public static FreezeRequests findBySubscriberRequests_Last(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
+    public static FreezeRequests findBySubscriberRequests_Last(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
     {
-        return getPersistence().findBySubscriberRequests_Last(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberRequests_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze requests, or <code>null</code> if a matching
      *         freeze requests could not be found
      */
-    public static FreezeRequests fetchBySubscriberRequests_Last(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public static FreezeRequests fetchBySubscriberRequests_Last(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberRequests_Last(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberRequests_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the freeze requestses before and after the current freeze requests in the
-     * ordered set where subscriberIndex = &#63;.
+     * ordered set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param freezeRequestIndex the primary key of the current freeze requests
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next freeze requests
      * @throws NoSuchFreezeRequestsException if a freeze requests with the primary key
      *             could not be found
      */
-    public static FreezeRequests[] findBySubscriberRequests_PrevAndNext(long freezeRequestIndex, long subscriberIndex,
+    public static FreezeRequests[] findBySubscriberRequests_PrevAndNext(long freezeRequestIndex, long subscriberIndex, long companyId,
             OrderByComparator<FreezeRequests> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
     {
-        return getPersistence().findBySubscriberRequests_PrevAndNext(freezeRequestIndex, subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberRequests_PrevAndNext(freezeRequestIndex, subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the freeze requestses where subscriberIndex = &#63; from the database.
+     * Removes all the freeze requestses where subscriberIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberRequests(long subscriberIndex)
+    public static void removeBySubscriberRequests(long subscriberIndex, long companyId)
     {
-        getPersistence().removeBySubscriberRequests(subscriberIndex);
+        getPersistence().removeBySubscriberRequests(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of freeze requestses where subscriberIndex = &#63;.
+     * Returns the number of freeze requestses where subscriberIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching freeze requestses
      */
-    public static int countBySubscriberRequests(long subscriberIndex)
+    public static int countBySubscriberRequests(long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberRequests(subscriberIndex);
+        return getPersistence().countBySubscriberRequests(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns all the freeze requestses where subscriberIndex = &#63;.
+     * Returns all the freeze requestses where subscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching freeze requestses
      */
-    public static List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex)
+    public static List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, long companyId)
     {
-        return getPersistence().findBySubscriberActiveRequests(subscriberIndex);
+        return getPersistence().findBySubscriberActiveRequests(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the freeze requestses where subscriberIndex = &#63;.
+     * Returns a range of all the freeze requestses where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -366,19 +390,20 @@ public class FreezeRequestsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @return the range of matching freeze requestses
      */
-    public static List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, int start, int end)
+    public static List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberActiveRequests(subscriberIndex, start, end);
+        return getPersistence().findBySubscriberActiveRequests(subscriberIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze requestses where subscriberIndex =
-     * &#63;.
+     * Returns an ordered range of all the freeze requestses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -392,22 +417,23 @@ public class FreezeRequestsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching freeze requestses
      */
-    public static List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, int start, int end,
+    public static List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<FreezeRequests> orderByComparator)
     {
-        return getPersistence().findBySubscriberActiveRequests(subscriberIndex, start, end, orderByComparator);
+        return getPersistence().findBySubscriberActiveRequests(subscriberIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze requestses where subscriberIndex =
-     * &#63;.
+     * Returns an ordered range of all the freeze requestses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -421,6 +447,7 @@ public class FreezeRequestsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -428,116 +455,330 @@ public class FreezeRequestsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching freeze requestses
      */
-    public static List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, int start, int end,
+    public static List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<FreezeRequests> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberActiveRequests(subscriberIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberActiveRequests(subscriberIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze requests
      * @throws NoSuchFreezeRequestsException if a matching freeze requests could not be
      *             found
      */
-    public static FreezeRequests findBySubscriberActiveRequests_First(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
+    public static FreezeRequests findBySubscriberActiveRequests_First(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
     {
-        return getPersistence().findBySubscriberActiveRequests_First(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberActiveRequests_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze requests, or <code>null</code> if a matching
      *         freeze requests could not be found
      */
-    public static FreezeRequests fetchBySubscriberActiveRequests_First(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public static FreezeRequests fetchBySubscriberActiveRequests_First(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberActiveRequests_First(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberActiveRequests_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze requests
      * @throws NoSuchFreezeRequestsException if a matching freeze requests could not be
      *             found
      */
-    public static FreezeRequests findBySubscriberActiveRequests_Last(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
+    public static FreezeRequests findBySubscriberActiveRequests_Last(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
     {
-        return getPersistence().findBySubscriberActiveRequests_Last(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberActiveRequests_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze requests, or <code>null</code> if a matching
      *         freeze requests could not be found
      */
-    public static FreezeRequests fetchBySubscriberActiveRequests_Last(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public static FreezeRequests fetchBySubscriberActiveRequests_Last(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberActiveRequests_Last(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberActiveRequests_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the freeze requestses before and after the current freeze requests in the
-     * ordered set where subscriberIndex = &#63;.
+     * ordered set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param freezeRequestIndex the primary key of the current freeze requests
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next freeze requests
      * @throws NoSuchFreezeRequestsException if a freeze requests with the primary key
      *             could not be found
      */
-    public static FreezeRequests[] findBySubscriberActiveRequests_PrevAndNext(long freezeRequestIndex, long subscriberIndex,
+    public static FreezeRequests[] findBySubscriberActiveRequests_PrevAndNext(long freezeRequestIndex, long subscriberIndex, long companyId,
             OrderByComparator<FreezeRequests> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
     {
-        return getPersistence().findBySubscriberActiveRequests_PrevAndNext(freezeRequestIndex, subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberActiveRequests_PrevAndNext(freezeRequestIndex, subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the freeze requestses where subscriberIndex = &#63; from the database.
+     * Removes all the freeze requestses where subscriberIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberActiveRequests(long subscriberIndex)
+    public static void removeBySubscriberActiveRequests(long subscriberIndex, long companyId)
     {
-        getPersistence().removeBySubscriberActiveRequests(subscriberIndex);
+        getPersistence().removeBySubscriberActiveRequests(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of freeze requestses where subscriberIndex = &#63;.
+     * Returns the number of freeze requestses where subscriberIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching freeze requestses
      */
-    public static int countBySubscriberActiveRequests(long subscriberIndex)
+    public static int countBySubscriberActiveRequests(long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberActiveRequests(subscriberIndex);
+        return getPersistence().countBySubscriberActiveRequests(subscriberIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the freeze requestses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching freeze requestses
+     */
+    public static List<FreezeRequests> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the freeze requestses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeRequestsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze requestses
+     * @param end the upper bound of the range of freeze requestses (not inclusive)
+     * @return the range of matching freeze requestses
+     */
+    public static List<FreezeRequests> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the freeze requestses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeRequestsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze requestses
+     * @param end the upper bound of the range of freeze requestses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching freeze requestses
+     */
+    public static List<FreezeRequests> findByCompanyId(long companyId, int start, int end, OrderByComparator<FreezeRequests> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the freeze requestses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeRequestsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze requestses
+     * @param end the upper bound of the range of freeze requestses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching freeze requestses
+     */
+    public static List<FreezeRequests> findByCompanyId(long companyId, int start, int end, OrderByComparator<FreezeRequests> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first freeze requests in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching freeze requests
+     * @throws NoSuchFreezeRequestsException if a matching freeze requests could not be
+     *             found
+     */
+    public static FreezeRequests findByCompanyId_First(long companyId, OrderByComparator<FreezeRequests> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first freeze requests in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching freeze requests, or <code>null</code> if a matching
+     *         freeze requests could not be found
+     */
+    public static FreezeRequests fetchByCompanyId_First(long companyId, OrderByComparator<FreezeRequests> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last freeze requests in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching freeze requests
+     * @throws NoSuchFreezeRequestsException if a matching freeze requests could not be
+     *             found
+     */
+    public static FreezeRequests findByCompanyId_Last(long companyId, OrderByComparator<FreezeRequests> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last freeze requests in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching freeze requests, or <code>null</code> if a matching
+     *         freeze requests could not be found
+     */
+    public static FreezeRequests fetchByCompanyId_Last(long companyId, OrderByComparator<FreezeRequests> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the freeze requestses before and after the current freeze requests in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param freezeRequestIndex the primary key of the current freeze requests
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next freeze requests
+     * @throws NoSuchFreezeRequestsException if a freeze requests with the primary key
+     *             could not be found
+     */
+    public static FreezeRequests[] findByCompanyId_PrevAndNext(long freezeRequestIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchFreezeRequestsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(freezeRequestIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the freeze requestses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of freeze requestses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching freeze requestses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

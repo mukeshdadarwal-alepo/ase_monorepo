@@ -64,8 +64,10 @@ public class DunningNotificationLogsCacheModel implements CacheModel<DunningNoti
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{notificationLogIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", notificationLogIndex=");
         sb.append(notificationLogIndex);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -84,6 +86,7 @@ public class DunningNotificationLogsCacheModel implements CacheModel<DunningNoti
     public DunningNotificationLogs toEntityModel()
     {
         DunningNotificationLogsImpl dunningNotificationLogsImpl = new DunningNotificationLogsImpl();
+        dunningNotificationLogsImpl.setCompanyId(companyId);
         dunningNotificationLogsImpl.setNotificationLogIndex(notificationLogIndex);
         dunningNotificationLogsImpl.setUserIndex(userIndex);
         dunningNotificationLogsImpl.setHotLineStatus(hotLineStatus);
@@ -104,6 +107,7 @@ public class DunningNotificationLogsCacheModel implements CacheModel<DunningNoti
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         notificationLogIndex = objectInput.readLong();
         userIndex = objectInput.readInt();
         hotLineStatus = objectInput.readInt();
@@ -115,6 +119,7 @@ public class DunningNotificationLogsCacheModel implements CacheModel<DunningNoti
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(notificationLogIndex);
         objectOutput.writeInt(userIndex);
         objectOutput.writeInt(hotLineStatus);
@@ -122,6 +127,7 @@ public class DunningNotificationLogsCacheModel implements CacheModel<DunningNoti
         objectOutput.writeInt(isAcknowledged);
     }
 
+    public long companyId;
     public long notificationLogIndex;
     public int userIndex;
     public int hotLineStatus;

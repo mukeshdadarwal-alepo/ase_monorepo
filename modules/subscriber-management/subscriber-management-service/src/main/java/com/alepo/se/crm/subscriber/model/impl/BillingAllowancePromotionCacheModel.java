@@ -64,8 +64,10 @@ public class BillingAllowancePromotionCacheModel implements CacheModel<BillingAl
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{promotionIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", promotionIndex=");
         sb.append(promotionIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -88,6 +90,7 @@ public class BillingAllowancePromotionCacheModel implements CacheModel<BillingAl
     public BillingAllowancePromotion toEntityModel()
     {
         BillingAllowancePromotionImpl billingAllowancePromotionImpl = new BillingAllowancePromotionImpl();
+        billingAllowancePromotionImpl.setCompanyId(companyId);
         billingAllowancePromotionImpl.setPromotionIndex(promotionIndex);
         billingAllowancePromotionImpl.setSubscriberIndex(subscriberIndex);
         if (offerId == null)
@@ -124,6 +127,7 @@ public class BillingAllowancePromotionCacheModel implements CacheModel<BillingAl
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         promotionIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         offerId = objectInput.readUTF();
@@ -137,6 +141,7 @@ public class BillingAllowancePromotionCacheModel implements CacheModel<BillingAl
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(promotionIndex);
         objectOutput.writeLong(subscriberIndex);
         if (offerId == null)
@@ -153,6 +158,7 @@ public class BillingAllowancePromotionCacheModel implements CacheModel<BillingAl
         objectOutput.writeInt(retryCount);
     }
 
+    public long companyId;
     public long promotionIndex;
     public long subscriberIndex;
     public String offerId;

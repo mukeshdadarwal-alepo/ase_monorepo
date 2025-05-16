@@ -41,6 +41,7 @@ public class FreezeRequestsWrapper extends BaseModelWrapper<FreezeRequests> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("freezeRequestIndex", getFreezeRequestIndex());
         attributes.put("subscriberIndex", getSubscriberIndex());
         attributes.put("freezeRequestDate", getFreezeRequestDate());
@@ -60,6 +61,11 @@ public class FreezeRequestsWrapper extends BaseModelWrapper<FreezeRequests> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long freezeRequestIndex = (Long) attributes.get("freezeRequestIndex");
         if (freezeRequestIndex != null)
         {
@@ -120,6 +126,18 @@ public class FreezeRequestsWrapper extends BaseModelWrapper<FreezeRequests> impl
         {
             setResponseMessage(responseMessage);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this freeze requests.
+     *
+     * @return the company ID of this freeze requests
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -283,6 +301,18 @@ public class FreezeRequestsWrapper extends BaseModelWrapper<FreezeRequests> impl
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this freeze requests.
+     *
+     * @param companyId the company ID of this freeze requests
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

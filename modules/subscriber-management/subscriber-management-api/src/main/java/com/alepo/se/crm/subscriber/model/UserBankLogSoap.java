@@ -33,6 +33,7 @@ public class UserBankLogSoap implements Serializable
     public static UserBankLogSoap toSoapModel(UserBankLog model)
     {
         UserBankLogSoap soapModel = new UserBankLogSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setUserBanklogIndex(model.getUserBanklogIndex());
         soapModel.setCreateDate(model.getCreateDate());
         soapModel.setUserIndex(model.getUserIndex());
@@ -101,6 +102,18 @@ public class UserBankLogSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setUserBanklogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -211,6 +224,7 @@ public class UserBankLogSoap implements Serializable
         _operationsEventIndex = operationsEventIndex;
     }
 
+    private long _companyId;
     private long _userBanklogIndex;
     private Date _createDate;
     private int _userIndex;

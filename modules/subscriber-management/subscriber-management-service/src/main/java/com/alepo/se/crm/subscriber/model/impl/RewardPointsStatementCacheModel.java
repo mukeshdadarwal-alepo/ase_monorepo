@@ -64,8 +64,10 @@ public class RewardPointsStatementCacheModel implements CacheModel<RewardPointsS
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{historyIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", historyIndex=");
         sb.append(historyIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -96,6 +98,7 @@ public class RewardPointsStatementCacheModel implements CacheModel<RewardPointsS
     public RewardPointsStatement toEntityModel()
     {
         RewardPointsStatementImpl rewardPointsStatementImpl = new RewardPointsStatementImpl();
+        rewardPointsStatementImpl.setCompanyId(companyId);
         rewardPointsStatementImpl.setHistoryIndex(historyIndex);
         rewardPointsStatementImpl.setSubscriberIndex(subscriberIndex);
         rewardPointsStatementImpl.setTransactionValue(transactionValue);
@@ -157,6 +160,7 @@ public class RewardPointsStatementCacheModel implements CacheModel<RewardPointsS
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         historyIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         transactionValue = objectInput.readLong();
@@ -174,6 +178,7 @@ public class RewardPointsStatementCacheModel implements CacheModel<RewardPointsS
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(historyIndex);
         objectOutput.writeLong(subscriberIndex);
         objectOutput.writeLong(transactionValue);
@@ -215,6 +220,7 @@ public class RewardPointsStatementCacheModel implements CacheModel<RewardPointsS
         objectOutput.writeLong(paymentNumber);
     }
 
+    public long companyId;
     public long historyIndex;
     public long subscriberIndex;
     public long transactionValue;
