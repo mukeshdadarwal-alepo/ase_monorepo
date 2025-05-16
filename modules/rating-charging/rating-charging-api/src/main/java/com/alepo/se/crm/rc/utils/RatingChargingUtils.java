@@ -88,19 +88,23 @@ public final class RatingChargingUtils
             String query = "select RATINGTOKENS from serviceoptions where companyId=${CompanyId} and  ratingtokens != ''";
             for (Object token : CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null))
             {
-                String tokenStr = String.valueOf(ratingTokens);
+                String tokenStr = String.valueOf(token);
                 boolean isMatch = false;
                 // Handle JSON format
-                if (tokenStr.trim().startsWith("{")) {
-                    // Look for exact match with "Name":"validateString" followed by a delimiter
+                if (tokenStr.trim().startsWith("{"))
+                {
+                    // Look for exact match with "Name":"validateString" followed by a
+                    // delimiter
                     isMatch = tokenStr.matches(".*\"Name\":\"" + validateString + "\".*");
                 }
                 // Handle key=value format
-                else {
+                else
+                {
                     String[] dataArray = tokenStr.split(",");
                     for (String data : dataArray)
                     {
-                        if (data.contains("=")) {
+                        if (data.contains("="))
+                        {
                             String[] dataString = data.split("=");
                             if (dataString.length == 2 && (validateString.equals(dataString[0]) || validateString.equals(dataString[1])))
                             {
@@ -110,7 +114,8 @@ public final class RatingChargingUtils
                         }
                     }
                 }
-                if (isMatch) {
+                if (isMatch)
+                {
                     _log.debug(validateString + " is associated with RatingToken--" + tokenStr);
                     throw new AlepoRollBackException(RatingErrorKeys.KEY_SERVICEOPTIONS_DEPENDENT);
                 }
