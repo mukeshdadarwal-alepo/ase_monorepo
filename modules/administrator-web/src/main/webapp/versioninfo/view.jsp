@@ -96,8 +96,9 @@
 		<%} %>
 		<br />
 		<hr/>
-		<h3 class="px-2"><liferay-ui:message key="SUB_MODULES"/></h3>
 		<div class="alptablewrapper">
+		<div class="alepo-card-body">
+		<h3 class="px-2"><liferay-ui:message key="SUB_MODULES"/></h3>
 		<table
 		id="versioninfo-table"
 		class="display">
@@ -116,7 +117,7 @@
 		
 			<%
 			List<VersionInfo> versionInfoList =  (List<VersionInfo>)request.getAttribute("versionInfoList");
-			
+
 			    for (VersionInfo versionInfo : versionInfoList)
 			    {
 			        
@@ -134,6 +135,7 @@
 			%>
 		</tbody>
 	</table>
+	</div>
 	</div>
 	</div>
 </div>	
