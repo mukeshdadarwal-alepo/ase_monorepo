@@ -1,18 +1,20 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.subscriber.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
-
 
 /**
  * Provides a wrapper for {@link SubscriberDetailService}.
@@ -21,39 +23,38 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see SubscriberDetailService
  * @generated
  */
-public class SubscriberDetailServiceWrapper implements ServiceWrapper<SubscriberDetailService>, SubscriberDetailService
-{
+public class SubscriberDetailServiceWrapper
+	implements ServiceWrapper<SubscriberDetailService>,
+			   SubscriberDetailService {
 
-    public SubscriberDetailServiceWrapper(SubscriberDetailService subscriberDetailService)
-    {
-        _subscriberDetailService = subscriberDetailService;
-    }
+	public SubscriberDetailServiceWrapper(
+		SubscriberDetailService subscriberDetailService) {
 
+		_subscriberDetailService = subscriberDetailService;
+	}
 
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    @Override
-    public String getOSGiServiceIdentifier()
-    {
-        return _subscriberDetailService.getOSGiServiceIdentifier();
-    }
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	@Override
+	public String getOSGiServiceIdentifier() {
+		return _subscriberDetailService.getOSGiServiceIdentifier();
+	}
 
+	@Override
+	public SubscriberDetailService getWrappedService() {
+		return _subscriberDetailService;
+	}
 
-    @Override
-    public SubscriberDetailService getWrappedService()
-    {
-        return _subscriberDetailService;
-    }
+	@Override
+	public void setWrappedService(
+		SubscriberDetailService subscriberDetailService) {
 
+		_subscriberDetailService = subscriberDetailService;
+	}
 
-    @Override
-    public void setWrappedService(SubscriberDetailService subscriberDetailService)
-    {
-        _subscriberDetailService = subscriberDetailService;
-    }
+	private SubscriberDetailService _subscriberDetailService;
 
-    private SubscriberDetailService _subscriberDetailService;
 }
