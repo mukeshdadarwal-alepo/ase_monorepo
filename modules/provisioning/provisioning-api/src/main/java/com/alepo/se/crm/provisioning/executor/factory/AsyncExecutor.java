@@ -3,10 +3,12 @@ package com.alepo.se.crm.provisioning.executor.factory;
 import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
