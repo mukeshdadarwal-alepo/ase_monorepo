@@ -14,7 +14,7 @@
 							<br/>
 							<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 								<div class="input-group-prepend">
-                     		    	<select id="cityCheck" class="form-control append-right">  
+                     		    	<select id="cityCheck" class="form-control append-right mr-2">  
 										<option value="eq">Is</option>
 								   		<option value="sw">StartsWith</option>
 									   	<option value="ew">EndsWith</option>
@@ -31,7 +31,7 @@
 						    <br/>
 						    <div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 								<div class="input-group-prepend">
-								<select id="stateCheck" class="append-right">
+								<select id="stateCheck" class="append-right mr-2">
 								    <option value="eq">Is</option>
 								    <option value="sw">StartsWith</option>
 								    <option value="ew">EndsWith</option>
@@ -49,7 +49,7 @@
 						    <br/>
 						    <div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 								<div class="input-group-prepend">
-								    <select id="countryCheck" class="append-right">
+								    <select id="countryCheck" class="append-right mr-2">
 									    <option value="eq">Is</option>
 								    	<option value="sw">StartsWith</option>
 									    <option value="ew">EndsWith</option>
@@ -66,7 +66,7 @@
 							<br/>
 							<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 							    <div class="input-group-prepend">
-								    <select id="zipCheck" class="append-right">
+								    <select id="zipCheck" class="append-right mr-2">
 									    <option value="eq">Is</option>
 									    <option value="sw">StartsWith</option>
 									    <option value="ew">EndsWith</option>
@@ -84,7 +84,7 @@
 							<br/>
 							<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 								<div class="input-group-prepend">
-								    <select id="customInfo3Check" class="append-right">
+								    <select id="customInfo3Check" class="append-right mr-2">
 									    <option value="eq">Is</option>
 										<option value="sw">StartsWith</option>
 										<option value="ew">EndsWith</option>
@@ -101,7 +101,7 @@
 							<br/>
 							<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 								<div class="input-group-prepend">
-									<select id="customInfo4Check" class="append-right">
+									<select id="customInfo4Check" class="append-right mr-2">
 										<option value="eq">Is</option>
 										<option value="sw">StartsWith</option>
 										<option value="ew">EndsWith</option>

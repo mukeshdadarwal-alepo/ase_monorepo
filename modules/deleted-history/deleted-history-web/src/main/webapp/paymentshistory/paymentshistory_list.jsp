@@ -54,6 +54,8 @@ $(document).on('click', '.buttons-collection', function() {
 	</searchColumnCriterias>
 	<searchColumnCriterias columnName="table.UserCategory.ConfigValue">
 	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.UserDetailsHistory.userCategory">        
+	</searchColumnCriterias>
 	<searchColumnValues columnName="table.UserDetailsHistory.userCategory">
     	<%=SearchCriteriasHelper.getCriteriaByMap(userCategoryMap, true)%>
     </searchColumnValues>
