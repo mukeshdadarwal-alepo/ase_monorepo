@@ -3383,6 +3383,235 @@
     <changeSet author='shubham.mahajan' id='22April2025_12:20:00_tag'>
         <tagDatabase tag='12.3.3_22April2025_12:20:00' />
     </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_14:45:30'>
+        <comment>SER-13237 : Adding TaxExemptionCode column to userdetails table</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE userdetails ADD COLUMN TaxExemptionCode VARCHAR(32) NULL DEFAULT '00' AFTER LastAction;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE userdetails DROP COLUMN TaxExemptionCode;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_14:45:30_tag'>
+        <tagDatabase tag='12.3.4_07May2025_14:45:30' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_15:10:45'>
+        <comment>SER-13237 : Adding Tax Exemption Codes to systemconfigurations table</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('00', 'No Exemption', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0'); 
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('01', 'Federal government', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('02', 'State or local government', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('03', 'Tribal government', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('04', 'Foreign diplomat', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('05', 'Charitable organization', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('06', 'Religious or educational organization', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('12', 'Others', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('13', 'Non-Profit', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('15', 'Sales to Exemption certificate holders', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('16', 'Sales to Qualified Nonresidents', 'text', '1', 'TaxExemptionCodesForSubscriber', 'Tax exemption code in suretax external tax service', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'TaxExemptionCodesForSubscriber' AND CONFIGKEY IN ('00', '01', '02', '03', '04', '05', '06', '12', '13', '15', '16') AND SUBSYSTEMINDEX = '1';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_15:10:45_tag'>
+        <tagDatabase tag='12.3.4_07May2025_15:10:45' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='08May2025_15:25:12'>
+        <comment>SER-13237 : Adding Tax Exemption Codes on service level to systemconfigurations table</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('00', 'No Exemption', 'text', '1', 'TaxExemptionCode', 'Tax exemption code on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('19', 'Tax exempt products', 'text', '1', 'TaxExemptionCode', 'Tax exemption code on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('21', 'Warranty Sales', 'text', '1', 'TaxExemptionCode', 'Tax exemption code on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('23', 'Tax Exempt Services', 'text', '1', 'TaxExemptionCode', 'Tax exemption code on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('27', 'Trade ins for resale', 'text', '1', 'TaxExemptionCode', 'Tax exemption code on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('28', 'Cash Discounts', 'text', '1', 'TaxExemptionCode', 'Tax exemption code on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('29', 'Repair services', 'text', '1', 'TaxExemptionCode', 'Tax exemption code on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('30', 'Returns', 'text', '1', 'TaxExemptionCode', 'Tax exemption code on service level for suretax external tax service', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'TaxExemptionCode' AND CONFIGKEY IN ('00', '19', '21', '23', '27', '28', '29', '30') AND SUBSYSTEMINDEX = '1';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='08May2025_15:25:12_tag'>
+        <tagDatabase tag='12.3.4_08May2025_15:25:12' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_15:40:23'>
+        <comment>SER-13237 : Adding Tax Situs Rule configurations to systemconfigurations table</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('02', 'Billed to number', 'text', '1', 'TaxSitusRule', 'Tax Situs Options on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('03', 'Origination number', 'text', '1', 'TaxSitusRule', 'Tax Situs Options on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('14', 'VAT using origination country code', 'text', '1', 'TaxSitusRule', 'Tax Situs Options on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('15', 'VAT using destination country code', 'text', '1', 'TaxSitusRule', 'Tax Situs Options on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('23', 'Use only Ship To Address / Zip+4', 'text', '1', 'TaxSitusRule', 'Tax Situs Options on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('24', 'Use only ZIP+4 from the Billing Address', 'text', '1', 'TaxSitusRule', 'Tax Situs Options on service level for suretax external tax service', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'TaxSitusRule' AND CONFIGKEY IN ('02', '03', '14', '15', '23', '24') AND SUBSYSTEMINDEX = '1';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_15:40:23_tag'>
+        <tagDatabase tag='12.3.4_07May2025_15:40:23' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_15:55:47'>
+        <comment>SER-13237 : Adding Regulatory Code configurations to systemconfigurations table</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('00', 'ILEC', 'text', '1', 'RegulatoryCode', 'Regulatory Codes on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('01', 'IXC', 'text', '1', 'RegulatoryCode', 'Regulatory Codes on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('02', 'CLEC', 'text', '1', 'RegulatoryCode', 'Regulatory Codes on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('03', 'VoIP', 'text', '1', 'RegulatoryCode', 'Regulatory Codes on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('04', 'ISP', 'text', '1', 'RegulatoryCode', 'Regulatory Codes on service level for suretax external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('05', 'Wireless', 'text', '1', 'RegulatoryCode', 'Regulatory Codes on service level for suretax external tax service', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'RegulatoryCode' AND CONFIGKEY IN ('00', '01', '02', '03', '04', '05') AND SUBSYSTEMINDEX = '1';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_15:55:47_tag'>
+        <tagDatabase tag='12.3.4_07May2025_15:55:47' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_16:10:35'>
+        <comment>SER-13237 : Adding User Category and associated Sub-categories to systemconfigurations table required for external tax service </comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('R', 'Residential', 'text', '1', 'UserCategory', 'Subscriber Type for external tax service', '0', '0');	
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('B', 'Commercial', 'text', '1', 'UserCategory', 'Subscriber Type for external tax service', '0', '0');
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('H', 'Mobile Home - Residential', 'text', '1', 'UserCategory', 'Subscriber Type for external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('T', 'Retail', 'text', '1', 'UserCategory', 'Subscriber Type for external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('S', 'Senior Citizen', 'text', '1', 'UserCategory', 'Subscriber Type for external tax service', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION) VALUES ('R', 'AARP, Military & Veterans, Teachers,Nurses & Physicians, Unions, Students', 'text', '1', 'UserSubCategory', 'This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION) VALUES ('B', 'Small Business, Mid-Size Business, Enterprise, Non-Profit, Education, Healthcare, Hospitality, Retail, Professional Services, Property Management', 'text', '1', 'UserSubCategory', 'This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION) VALUES ('H', 'AARP, Military & Veterans, Teachers, Nurses & Physicians, Unions, Students', 'text', '1', 'UserSubCategory', 'This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION) VALUES ('T', 'Sole Proprietors, Storefronts, Service Providers, Franchises, Multi-Location, E-Commerce, Co-Working', 'text', '1', 'UserSubCategory', 'This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION) VALUES ('S', 'Independent Living, Assisted Living, Retirement Communities, Medicare Eligible, Fixed Income', 'text', '1', 'UserSubCategory', 'This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'UserCategory' AND CONFIGKEY IN ('R', 'B', 'H', 'T', 'S') AND SUBSYSTEMINDEX = '1';
+					DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'UserSubCategory' AND CONFIGKEY IN ('R', 'B', 'H', 'T', 'S') AND SUBSYSTEMINDEX = '1';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2025_16:10:35_tag'>
+        <tagDatabase tag='12.3.4_07May2025_16:10:35' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_16:30:00'>
+        <comment>SER-13241 : Adding tax and regulatory columns to servicestransactions table</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE servicestransactions 
+                ADD COLUMN TaxExemptionCode VARCHAR(32) NULL DEFAULT NULL AFTER billingActionPerformed,
+                ADD COLUMN TaxSitusRule VARCHAR(32) NULL DEFAULT NULL AFTER TaxExemptionCode,
+                ADD COLUMN RegulatoryCode VARCHAR(32) NULL DEFAULT NULL AFTER TaxSitusRule;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE servicestransactions 
+                    DROP COLUMN TaxExemptionCode,
+                    DROP COLUMN TaxSitusRule,
+                    DROP COLUMN RegulatoryCode;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_16:30:00_tag'>
+        <tagDatabase tag='12.3.4_12May2025_16:30:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_16:45:00'>
+        <comment>SER-13241 : Adding tax and regulatory columns to ServiceParameterDatasourceEntityColumn configuration</comment>
+        <sql>
+            <![CDATA[
+                UPDATE systemconfigurations SET CONFIGVALUE = 'INPUTDATA1,INPUTDATA2,INPUTDATA3,INPUTDATA4,INPUTDATA5,INPUTDATA6,INPUTDATA7,INPUTDATA8,INPUTDATA9,INPUTDATA10,INPUTDATA11,INPUTDATA12,INPUTDATA13,INPUTDATA14,INPUTDATA15,INPUTDATA16,INPUTDATA17,INPUTDATA18,INPUTDATA19,INPUTDATA20,INPUTDATA21,INPUTDATA22,INPUTDATA23,INPUTDATA24,INPUTDATA25,INPUTDATA26,INPUTDATA27,INPUTDATA28,INPUTDATA29,INPUTDATA30,BARRINGSTATUS,STARTDATE,ENDDATE,SERVICETOKENS,ITEM,TaxExemptionCode,TaxSitusRule,RegulatoryCode' 
+                WHERE (CONFIGKEY = 'ServicesTransactions') 
+                AND (CONFIGGROUP = 'ServiceParameterDatasourceEntityColumn') 
+                AND (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE systemconfigurations SET CONFIGVALUE = 'INPUTDATA1,INPUTDATA2,INPUTDATA3,INPUTDATA4,INPUTDATA5,INPUTDATA6,INPUTDATA7,INPUTDATA8,INPUTDATA9,INPUTDATA10,INPUTDATA11,INPUTDATA12,INPUTDATA13,INPUTDATA14,INPUTDATA15,INPUTDATA16,INPUTDATA17,INPUTDATA18,INPUTDATA19,INPUTDATA20,INPUTDATA21,INPUTDATA22,INPUTDATA23,INPUTDATA24,INPUTDATA25,INPUTDATA26,INPUTDATA27,INPUTDATA28,INPUTDATA29,INPUTDATA30,BARRINGSTATUS,STARTDATE,ENDDATE,SERVICETOKENS,ITEM' 
+                    WHERE (CONFIGKEY = 'ServicesTransactions') 
+                    AND (CONFIGGROUP = 'ServiceParameterDatasourceEntityColumn') 
+                    AND (SUBSYSTEMINDEX = '1');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_16:45:00_tag'>
+        <tagDatabase tag='12.3.4_12May2025_16:45:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_17:00:00'>
+        <comment>SER-13237 : Updating FIELDSUPDATED for addSubscriber operation</comment>
+        <sql>
+            <![CDATA[
+                UPDATE operationsevent SET FIELDSUPDATED = 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName,gender,taxExemptionCode' WHERE (COMMANDNAME= 'addSubscriber');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE operationsevent SET FIELDSUPDATED = 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName,gender' WHERE (COMMANDNAME= 'addSubscriber');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_17:00:00_tag'>
+        <tagDatabase tag='12.3.4_12May2025_17:00:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_17:15:00'>
+        <comment>SER-13185 : Increasing size of SERVICETRANSACTIONCOLUMN from VARCHAR(15) to VARCHAR(75)</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE serviceparameters CHANGE COLUMN SERVICETRANSACTIONCOLUMN SERVICETRANSACTIONCOLUMN VARCHAR(75) NULL DEFAULT NULL COMMENT 'This column is being used to map a service parameter value with ServiceTransactions.InputData (1-30) columns. ' ;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE serviceparameters CHANGE COLUMN SERVICETRANSACTIONCOLUMN SERVICETRANSACTIONCOLUMN VARCHAR(15) NULL DEFAULT NULL COMMENT 'This column is being used to map a service parameter value with ServiceTransactions.InputData (1-30) columns. ' ;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='12May2025_17:15:00_tag'>
+        <tagDatabase tag='12.3.4_12May2025_17:15:00' />
+    </changeSet>
 	<changeSet author='shubham.mahajan' id='15May2025_17:30:00'>
         <comment>SER-13205 : Adding UseExternalTaxService column to taxtypes table</comment>
         <sql>
