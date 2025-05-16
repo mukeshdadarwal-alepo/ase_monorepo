@@ -156,19 +156,19 @@
                         }
                     }
                     updateParentWindow(inventoryRepositoryIndex);
-                    closePopup('listsPopup');
+                   Liferay.Util.getWindow().destroy();
                 } else {
-                    closePopup('listsPopup');
+                   Liferay.Util.getWindow().destroy();
                 }
             },
             error: function(xhr, status, error) {
                 console.error("Error: " + error);
-                closePopup('listsPopup');
+               Liferay.Util.getWindow().destroy();
             }
         });
         <%} else {%>
         updateParentWindow(inventoryRepositoryIndex);
-        closePopup('listsPopup');
+       Liferay.Util.getWindow().destroy();
         <%}%>
     }
 
