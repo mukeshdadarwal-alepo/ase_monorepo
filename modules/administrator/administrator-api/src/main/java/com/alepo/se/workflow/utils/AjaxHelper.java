@@ -21,8 +21,11 @@ import java.lang.reflect.Method;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Calendar;
 import java.util.Collection;
@@ -30,6 +33,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
@@ -671,6 +675,45 @@ public class AjaxHelper
         return new SimpleDateFormat(getConfigDateFormat()).parse(dateToParse);
     }
 
+    /**
+     * @param date received by subscriber/subscriberdetails object
+     * @param timezone to which tenant belongs to
+     * @param date format captured by tenant
+     * 
+     * */
+    public static String getTenantDateTime(Date date, String tenantTimezone) {
+		
+    	Instant instant = date.toInstant();
+    	
+    	ZoneId defaultZoneId = ZoneId.systemDefault();
+    	LOGGER.info("defaultZoneId - "+ defaultZoneId);
+    	
+    	ZonedDateTime deafaultZonedDateTime = instant.atZone(defaultZoneId);
+    	LOGGER.info("deafaultZonedDateTime - "+ deafaultZonedDateTime);
+    	
+    	ZonedDateTime gmtDateTime = null;
+    	if(!defaultZoneId.equals(ZoneId.of("GMT"))) {
+    		gmtDateTime = deafaultZonedDateTime.withZoneSameInstant(ZoneId.of("GMT"));
+    	} else {
+    		gmtDateTime = deafaultZonedDateTime;
+    	}
+    	LOGGER.info("gmtDateTime - "+ gmtDateTime);
+    	
+    	ZonedDateTime tenantDateTime = gmtDateTime.withZoneSameInstant(ZoneId.of(tenantTimezone));
+    	LOGGER.info("tenantDateTime - "+ tenantDateTime);
+    	
+    	StringBuilder sb = new StringBuilder();
+    	sb.append(getGlobalDateFormat()).append(StringPool.SPACE).append(getGlobalTimeFormat());
+    	String expectedDateTimeFormat = sb.toString();
+    	LOGGER.info("expectedDateTimeFormat - "+expectedDateTimeFormat);
+    	
+    	String returnValue = new SimpleDateFormat(expectedDateTimeFormat).format(Date.from(tenantDateTime.toInstant()));
+    	LOGGER.info("UI value - "+returnValue);
+        
+    	return returnValue;
+    	
+    }
+    
 
     /**
      * Fetches a value from an entity based on a specified condition. This method is used

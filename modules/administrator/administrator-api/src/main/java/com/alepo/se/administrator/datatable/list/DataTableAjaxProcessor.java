@@ -5,19 +5,27 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.specs.QueryContext;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.context.QueryContextImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -27,6 +35,7 @@ import java.util.stream.Collectors;
 import java.util.StringJoiner;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONArray;
@@ -358,60 +367,68 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      *
      * @AIGeneratedComment.
      */
-    @SuppressWarnings("rawtypes")
-    protected JSONArray getJSONOArray(HttpServletRequest request, List<String> sColumns, List items, List<String> dataColumnName)
-            throws RuntimeException
-    {
-        String formatter = "%.2f";
-        JSONArray array = new JSONArray();
-        for (Object item : items)
-        {
-            Object obj = item;
-            JSONObject jsonObject = new JSONObject();
-            int resultArrayIndex = 0;
-            for (int i = 0; i < sColumns.size(); i++)
-            {
-                String columnName = sColumns.get(i);
-                String entityAttr = columnName;
-                Object[] values = (Object[]) obj;
-                if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[aip]table.")
-                        || entityAttr.startsWith("[d]table."))
-                {
-                    if (values[resultArrayIndex] == null)
-                    {
-                        jsonObject.put(dataColumnName.get(i), valueToDisplay(entityAttr, ""));
-                    }
-                    else if (entityAttr.equalsIgnoreCase("table.a.kbDeducted"))
-                    {
-                        String dbValue = (values[resultArrayIndex]).toString();
-                        Double valDouble = Double.parseDouble(dbValue);
-                        valDouble = valDouble / 1024;
-                        valDouble = valDouble / 1024;
-                        String output = String.format(formatter, valDouble);
-                        jsonObject.put(dataColumnName.get(i), output);
-                    }
-                    else
-                    {
-                        jsonObject.put(dataColumnName.get(i), valueToDisplay(entityAttr, String.valueOf(values[resultArrayIndex])));
-                    }
-                    resultArrayIndex++;
-                }
-                else
-                {
-                    if (entityAttr.equalsIgnoreCase("currentTime"))
-                    {
-                        Date dt = new Date();
-                        String currentDate = DateUtil.getDate(dt, "dd MMM yyyy HH:mm:ss", Locale.getDefault());
-                        jsonObject.put(dataColumnName.get(i), currentDate);
-                    }
-                    else
-                    {
-                        jsonObject.put(dataColumnName.get(i), "");
-                    }
-                }
-            }
-            array.put(jsonObject);
-        }
-        return array;
-    }
+	@SuppressWarnings("rawtypes")
+	protected JSONArray getJSONOArray(HttpServletRequest request, List<String> sColumns, List items, List<String> dataColumnName) throws RuntimeException {
+		logger.info("sColumns - "+ sColumns);
+		logger.info("items - "+ items);
+		logger.info("dataColumnName - "+ dataColumnName);
+		
+		String formatter = "%.2f";
+		JSONArray array = new JSONArray();
+		for (Object item : items) {
+			Object obj = item;
+			JSONObject jsonObject = new JSONObject();
+			int resultArrayIndex = 0;
+			for (int i = 0; i < sColumns.size(); i++) {
+				String columnName = sColumns.get(i);
+				String entityAttr = columnName;
+				Object[] values = (Object[]) obj;
+				logger.info("values - "+ Arrays.toString(values) + "for "+item);
+				if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[aip]table.") || entityAttr.startsWith("[d]table.")) {
+					if (values[resultArrayIndex] == null) {
+						jsonObject.put(dataColumnName.get(i), valueToDisplay(entityAttr, ""));
+					} else if (entityAttr.equalsIgnoreCase("table.a.kbDeducted")) {
+						String dbValue = (values[resultArrayIndex]).toString();
+						Double valDouble = Double.parseDouble(dbValue);
+						valDouble = valDouble / 1024;
+						valDouble = valDouble / 1024;
+						String output = String.format(formatter, valDouble);
+						jsonObject.put(dataColumnName.get(i), output);
+					} else {
+						jsonObject.put(dataColumnName.get(i), valueToDisplay(entityAttr, String.valueOf(values[resultArrayIndex])));
+					}
+					resultArrayIndex++;
+				}
+				/*
+				 * else { if (entityAttr.equalsIgnoreCase("currentTime")) { Date dt = new
+				 * Date(); String currentDate = DateUtil.getDate(dt, "dd MMM yyyy HH:mm:ss",
+				 * Locale.getDefault()); jsonObject.put(dataColumnName.get(i), currentDate); }
+				 * else { jsonObject.put(dataColumnName.get(i), ""); } }
+				 */
+					
+
+				//TODO:
+				if (entityAttr.contains("Date") || entityAttr.contains("Expiry") || entityAttr.contains("Time") || entityAttr.contains("Modify")) {
+					
+					User u = UserObjectThreadLocal.getObject().getUser();
+					logger.info("userTimeZone - "+u.getTimeZoneId());
+					logger.info("values[resultArrayIndex] - "+values[resultArrayIndex]);
+					logger.info("values[i] - "+values[i]);
+			        SimpleDateFormat dbFormatter = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss");
+			        Date dbDate = new Date();
+					try {
+						dbDate = dbFormatter.parse(values[i].toString());
+					} catch (ParseException e) {
+						e.printStackTrace();
+					}
+					logger.info("dbDate - "+dbDate);
+					jsonObject.put(dataColumnName.get(i), AjaxHelper.getTenantDateTime(dbDate, u.getTimeZoneId()));
+				}
+				 
+
+			}
+			array.put(jsonObject);
+		}
+		return array;
+	}
 }
