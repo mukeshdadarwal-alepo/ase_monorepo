@@ -90,7 +90,8 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
             {"PlanIndex", Types.BIGINT}, {"ServiceTokens", Types.VARCHAR}, {"RatingTokens", Types.VARCHAR}, {"PriorityTokens", Types.VARCHAR},
             {"SuspendDate", Types.TIMESTAMP}, {"barringStatus", Types.INTEGER}, {"Deposit", Types.VARCHAR}, {"DepositWaiverAmount", Types.VARCHAR},
             {"subscriptionIdentifierIndex", Types.BIGINT}, {"SetupFeeWaiverAmount", Types.VARCHAR}, {"billingActionPerformed", Types.INTEGER},
-            {"LastModify", Types.TIMESTAMP}, {"SubscriptionIndex", Types.INTEGER}, {"LasthistoryIndex", Types.INTEGER}};
+            {"LastModify", Types.TIMESTAMP}, {"SubscriptionIndex", Types.INTEGER}, {"LasthistoryIndex", Types.INTEGER},
+            {"TaxExemptionCode", Types.VARCHAR}, {"TaxSitusRule", Types.VARCHAR}, {"RegulatoryCode", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -152,8 +153,11 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
         TABLE_COLUMNS_MAP.put("LastModify", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("SubscriptionIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("LasthistoryIndex", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("TaxExemptionCode", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("TaxSitusRule", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("RegulatoryCode", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table servicestransupdatehistory (companyId LONG,historyIndex LONG not null primary key,ServiceTransactionIndex LONG,ServiceIndex INTEGER,userIndex LONG,ServicePurchaseDate DATE null,ServiceActivationDate DATE null,StartDate DATE null,EndDate DATE null,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,ProvisioningStatus INTEGER,State INTEGER,ServiceCycleCount INTEGER,AlertsCount INTEGER,ServiceOptionIndex INTEGER,inputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,PlanIndex LONG,ServiceTokens VARCHAR(75) null,RatingTokens VARCHAR(75) null,PriorityTokens VARCHAR(75) null,SuspendDate DATE null,barringStatus INTEGER,Deposit VARCHAR(75) null,DepositWaiverAmount VARCHAR(75) null,subscriptionIdentifierIndex LONG,SetupFeeWaiverAmount VARCHAR(75) null,billingActionPerformed INTEGER,LastModify DATE null,SubscriptionIndex INTEGER,LasthistoryIndex INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table servicestransupdatehistory (companyId LONG,historyIndex LONG not null primary key,ServiceTransactionIndex LONG,ServiceIndex INTEGER,userIndex LONG,ServicePurchaseDate DATE null,ServiceActivationDate DATE null,StartDate DATE null,EndDate DATE null,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,ProvisioningStatus INTEGER,State INTEGER,ServiceCycleCount INTEGER,AlertsCount INTEGER,ServiceOptionIndex INTEGER,inputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,PlanIndex LONG,ServiceTokens VARCHAR(75) null,RatingTokens VARCHAR(75) null,PriorityTokens VARCHAR(75) null,SuspendDate DATE null,barringStatus INTEGER,Deposit VARCHAR(75) null,DepositWaiverAmount VARCHAR(75) null,subscriptionIdentifierIndex LONG,SetupFeeWaiverAmount VARCHAR(75) null,billingActionPerformed INTEGER,LastModify DATE null,SubscriptionIndex INTEGER,LasthistoryIndex INTEGER,TaxExemptionCode VARCHAR(75) null,TaxSitusRule VARCHAR(75) null,RegulatoryCode VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table servicestransupdatehistory";
     public static final String ORDER_BY_JPQL = " ORDER BY servicesTransactionsUpdateHistory.historyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY servicestransupdatehistory.historyIndex ASC";
@@ -263,6 +267,9 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
         model.setLastModify(soapModel.getLastModify());
         model.setSubscriptionIndex(soapModel.getSubscriptionIndex());
         model.setLasthistoryIndex(soapModel.getLasthistoryIndex());
+        model.setTaxExemptionCode(soapModel.getTaxExemptionCode());
+        model.setTaxSitusRule(soapModel.getTaxSitusRule());
+        model.setRegulatoryCode(soapModel.getRegulatoryCode());
         return model;
     }
 
@@ -584,6 +591,15 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
         attributeGetterFunctions.put("LasthistoryIndex", ServicesTransactionsUpdateHistory::getLasthistoryIndex);
         attributeSetterBiConsumers.put("LasthistoryIndex",
                 (BiConsumer<ServicesTransactionsUpdateHistory, Integer>) ServicesTransactionsUpdateHistory::setLasthistoryIndex);
+        attributeGetterFunctions.put("taxExemptionCode", ServicesTransactionsUpdateHistory::getTaxExemptionCode);
+        attributeSetterBiConsumers.put("taxExemptionCode",
+                (BiConsumer<ServicesTransactionsUpdateHistory, String>) ServicesTransactionsUpdateHistory::setTaxExemptionCode);
+        attributeGetterFunctions.put("taxSitusRule", ServicesTransactionsUpdateHistory::getTaxSitusRule);
+        attributeSetterBiConsumers.put("taxSitusRule",
+                (BiConsumer<ServicesTransactionsUpdateHistory, String>) ServicesTransactionsUpdateHistory::setTaxSitusRule);
+        attributeGetterFunctions.put("regulatoryCode", ServicesTransactionsUpdateHistory::getRegulatoryCode);
+        attributeSetterBiConsumers.put("regulatoryCode",
+                (BiConsumer<ServicesTransactionsUpdateHistory, String>) ServicesTransactionsUpdateHistory::setRegulatoryCode);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -1954,6 +1970,84 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
     }
 
 
+    @JSON
+    @Override
+    public String getTaxExemptionCode()
+    {
+        if (_taxExemptionCode == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _taxExemptionCode;
+        }
+    }
+
+
+    @Override
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _taxExemptionCode = taxExemptionCode;
+    }
+
+
+    @JSON
+    @Override
+    public String getTaxSitusRule()
+    {
+        if (_taxSitusRule == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _taxSitusRule;
+        }
+    }
+
+
+    @Override
+    public void setTaxSitusRule(String taxSitusRule)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _taxSitusRule = taxSitusRule;
+    }
+
+
+    @JSON
+    @Override
+    public String getRegulatoryCode()
+    {
+        if (_regulatoryCode == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _regulatoryCode;
+        }
+    }
+
+
+    @Override
+    public void setRegulatoryCode(String regulatoryCode)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _regulatoryCode = regulatoryCode;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -2064,6 +2158,9 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
         servicesTransactionsUpdateHistoryImpl.setLastModify(getLastModify());
         servicesTransactionsUpdateHistoryImpl.setSubscriptionIndex(getSubscriptionIndex());
         servicesTransactionsUpdateHistoryImpl.setLasthistoryIndex(getLasthistoryIndex());
+        servicesTransactionsUpdateHistoryImpl.setTaxExemptionCode(getTaxExemptionCode());
+        servicesTransactionsUpdateHistoryImpl.setTaxSitusRule(getTaxSitusRule());
+        servicesTransactionsUpdateHistoryImpl.setRegulatoryCode(getRegulatoryCode());
         servicesTransactionsUpdateHistoryImpl.resetOriginalValues();
         return servicesTransactionsUpdateHistoryImpl;
     }
@@ -2443,6 +2540,24 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
         }
         servicesTransactionsUpdateHistoryCacheModel.SubscriptionIndex = getSubscriptionIndex();
         servicesTransactionsUpdateHistoryCacheModel.LasthistoryIndex = getLasthistoryIndex();
+        servicesTransactionsUpdateHistoryCacheModel.taxExemptionCode = getTaxExemptionCode();
+        String taxExemptionCode = servicesTransactionsUpdateHistoryCacheModel.taxExemptionCode;
+        if ((taxExemptionCode != null) && (taxExemptionCode.length() == 0))
+        {
+            servicesTransactionsUpdateHistoryCacheModel.taxExemptionCode = null;
+        }
+        servicesTransactionsUpdateHistoryCacheModel.taxSitusRule = getTaxSitusRule();
+        String taxSitusRule = servicesTransactionsUpdateHistoryCacheModel.taxSitusRule;
+        if ((taxSitusRule != null) && (taxSitusRule.length() == 0))
+        {
+            servicesTransactionsUpdateHistoryCacheModel.taxSitusRule = null;
+        }
+        servicesTransactionsUpdateHistoryCacheModel.regulatoryCode = getRegulatoryCode();
+        String regulatoryCode = servicesTransactionsUpdateHistoryCacheModel.regulatoryCode;
+        if ((regulatoryCode != null) && (regulatoryCode.length() == 0))
+        {
+            servicesTransactionsUpdateHistoryCacheModel.regulatoryCode = null;
+        }
         return servicesTransactionsUpdateHistoryCacheModel;
     }
 
@@ -2557,6 +2672,9 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
     private Date _LastModify;
     private int _SubscriptionIndex;
     private int _LasthistoryIndex;
+    private String _taxExemptionCode;
+    private String _taxSitusRule;
+    private String _regulatoryCode;
 
 
     public <T> T getColumnValue(String columnName)
@@ -2646,6 +2764,9 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
         _columnOriginalValues.put("LastModify", _LastModify);
         _columnOriginalValues.put("SubscriptionIndex", _SubscriptionIndex);
         _columnOriginalValues.put("LasthistoryIndex", _LasthistoryIndex);
+        _columnOriginalValues.put("TaxExemptionCode", _taxExemptionCode);
+        _columnOriginalValues.put("TaxSitusRule", _taxSitusRule);
+        _columnOriginalValues.put("RegulatoryCode", _regulatoryCode);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -2701,6 +2822,9 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
         attributeNames.put("DepositWaiverAmount", "depositWaiverAmount");
         attributeNames.put("SetupFeeWaiverAmount", "setupFeeWaiverAmount");
         attributeNames.put("billingActionPerformed", "billingActionCode");
+        attributeNames.put("TaxExemptionCode", "taxExemptionCode");
+        attributeNames.put("TaxSitusRule", "taxSitusRule");
+        attributeNames.put("RegulatoryCode", "regulatoryCode");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -2773,6 +2897,9 @@ public class ServicesTransactionsUpdateHistoryModelImpl extends BaseModelImpl<Se
         columnBitmasks.put("LastModify", 36028797018963968L);
         columnBitmasks.put("SubscriptionIndex", 72057594037927936L);
         columnBitmasks.put("LasthistoryIndex", 144115188075855872L);
+        columnBitmasks.put("TaxExemptionCode", 288230376151711744L);
+        columnBitmasks.put("TaxSitusRule", 576460752303423488L);
+        columnBitmasks.put("RegulatoryCode", 1152921504606846976L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

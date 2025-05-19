@@ -607,7 +607,10 @@ create table servicestransupdatehistory (
 	billingActionPerformed INTEGER,
 	LastModify DATE null,
 	SubscriptionIndex INTEGER,
-	LasthistoryIndex INTEGER
+	LasthistoryIndex INTEGER,
+	TaxExemptionCode VARCHAR(75) null,
+	TaxSitusRule VARCHAR(75) null,
+	RegulatoryCode VARCHAR(75) null
 );
 
 create table smdprequestlogs (

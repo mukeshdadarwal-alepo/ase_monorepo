@@ -512,6 +512,9 @@
 		<column name="LastModify" type="Date" db-name="LastModify" />
 		<column name="SubscriptionIndex" type="int" db-name="SubscriptionIndex" />
 		<column name="LasthistoryIndex" type="int" db-name="LasthistoryIndex" />
+		<column name="taxExemptionCode" type="String" db-name="TaxExemptionCode" />
+		<column name="taxSitusRule" type="String" db-name="TaxSitusRule" />
+		<column name="regulatoryCode" type="String" db-name="RegulatoryCode" />
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
