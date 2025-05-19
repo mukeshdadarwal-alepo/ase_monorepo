@@ -52,8 +52,8 @@ $(document).ready(function() {
 		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_DESTINATIONPARTYADDRESS' /></label></td><td>" + row['DestinationPartyAddress'] + "</td>";
 		sOut += "</tr>";
 		sOut += "<tr>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_LOGIN_TIME' /></label></td><td>" + toDateTimeFormat(row['StartTime']) + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_ACCT_DATE' /></label></td><td>" + toDateTimeFormat(row['EndTime']) + "</td>";	
+		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_LOGIN_TIME' /></label></td><td>" + row['StartTime'] + "</td>";
+		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_ACCT_DATE' /></label></td><td>" + row['EndTime'] + "</td>";	
 		sOut += "</tr>";
 		sOut += "<tr>";
 		sOut += "<td width='5%'><label><liferay-ui:message key='sessionCalls_eventType' /></label></td><td>" + row['EventType'] + "</td>";
@@ -212,10 +212,10 @@ $(document).ready(function() {
 			<%=SearchCriteriasHelper.getCriteriaByMap(eventTypes, true) %>
 	</searchColumnValues>
 	<fnrender columnIndex="4">
-		return toDateTimeFormat(row['StartTime']);
+		return row['StartTime'];
 	</fnrender>
 	<fnrender columnIndex="5">
-		return toDateTimeFormat(row['EndTime']);
+		return row['EndTime'];
 	</fnrender>
 
 </alepo-datatable:datatable>
