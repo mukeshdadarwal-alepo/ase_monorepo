@@ -1,5 +1,3 @@
-
-
 function onRefresh(){
     if (performance.navigation.type === 1) {
         $('#smartwizard').smartWizard("goToStep", 0);
@@ -284,7 +282,15 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
                                 '<div class="parameter-pair" style="width: 25%; margin-bottom: 5px;">' +
                                     '<span id="parameterName_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'">'+$(this).val()+'</span>: ' +
                                     '<span id="parameterValue_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'">' +
-                                        $('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']').val() +
+                                        (function() {
+                                            var element = $('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']');
+                                            // Check if the element is a select/dropdown
+                                            if (element.is('select')) {
+                                                return element.find('option:selected').text();
+                                            } else {
+                                                return element.val();
+                                            }
+                                        }.call(this)) +
                                     '</span>' +
                                 '</div>';
                         }
