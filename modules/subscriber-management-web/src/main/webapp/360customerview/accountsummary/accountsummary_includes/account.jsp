@@ -626,7 +626,7 @@
 						</div>
 					</alepo-core:div>
 				</c:if>
-				<alepo-core:div id="taxExemptionCode">
+				<alepo-core:div id="taxExemptionCode" dependson="taxExemptionCode">
                     <div class="row nowrap pb-2 mb-1"  id="block1_taxExemptionCode">
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
                             <label class="pull-text-right"><liferay-ui:message key="TAX_EXEMPTION_CODE" /></label>
