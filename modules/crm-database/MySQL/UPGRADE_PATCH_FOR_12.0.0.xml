@@ -3691,4 +3691,24 @@
     <changeSet author='shubham.mahajan' id='19May2025_17:45:00_tag'>
         <tagDatabase tag='12.3.4_19May2025_17:45:00' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='19May2025_18:00:00'>
+        <comment>SER-13270 : Adding TaxExemptionCode column to userdetailshistory table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE userdetailshistory 
+                ADD COLUMN TaxExemptionCode VARCHAR(32) NULL DEFAULT '00' AFTER LastAction;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE userdetailshistory 
+                    DROP COLUMN TaxExemptionCode;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19May2025_18:00:00_tag'>
+        <tagDatabase tag='12.3.4_19May2025_18:00:00' />
+    </changeSet>
 </databaseChangeLog>
