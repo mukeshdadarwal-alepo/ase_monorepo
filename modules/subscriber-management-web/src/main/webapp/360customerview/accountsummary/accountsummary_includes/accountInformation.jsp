@@ -32,6 +32,7 @@
 	String strUserId = SubscriberLocalServiceUtil.getSubscriber(new Long(recId)).getSubscriberId();
 	String planIndex = SubscriberLocalServiceUtil.getSubscriber(new Long(recId)).getProductIndex();
 	
+	
 	PortletURL openPageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	openPageURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	openPageURL.setParameter("recId", recId);	
@@ -233,7 +234,7 @@
 		<%if(subscriber.isLockout()==true){ %>
 		<alepo-core:tr>
 			<alepo-core:td ><label><liferay-ui:message key="LOCKOUT_TIME"/></label></alepo-core:td>
-			<alepo-core:td class="lockoutTime"><%=AjaxHelper.formatDate(subscriber.getLockoutTime()) %></alepo-core:td>
+			<alepo-core:td class="lockoutTime"><%=AjaxHelper.getTenantDateTime(subscriber.getLockoutTime(), tenantTimezone) %></alepo-core:td>
 		</alepo-core:tr>
 		<%} %>
 		<alepo-core:tr>
@@ -258,7 +259,7 @@
 			<%if(prePaySuspension){ %>
 			       <label><liferay-ui:message key="PREPAID_EXPIRY_DATE" /></label> <%}else{%>  <label><liferay-ui:message key="POSTPAID_EXPIRY_DATE" /></label><%} %>
 			 </alepo-core:td>
-			<alepo-core:td ><%=AjaxHelper.formatDate(subscriber.getExpiryDate()) %></alepo-core:td>
+			<alepo-core:td ><%=AjaxHelper.getTenantDateTime(subscriber.getExpiryDate(), tenantTimezone) %></alepo-core:td>
 		</alepo-core:tr>
 		
 	<%if(prePaySuspension && currentState != SubscriberState.FINALIZED && currentState != SubscriberState.UNAPPROVED && currentState != SubscriberState.NOT_STARTED && currentState != SubscriberState.BLOCKED){ %>
@@ -296,8 +297,15 @@
 <%}%>
 		<alepo-core:tr> 
 			<alepo-core:td ><label><liferay-ui:message key="ACTIVATION_DATE"/></label>	</alepo-core:td>
-			<alepo-core:td class="activationDate"> <%=AjaxHelper.formatDate(subscriberDetail.getCreateDate())%> </alepo-core:td>
+			<alepo-core:td class="activationDate"> 
+				<% 
+					Date date = subscriberDetail.getCreateDate();
+					String tenantTimezone = UserLocalServiceUtil.getUserByScreenName(subscriberDetail.getCompanyId, GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), "")).getTimeZoneId();
+				%>
+				<%=AjaxHelper.getTenantDateTime(date, tenantTimezone)%> 
+			</alepo-core:td>
 		</alepo-core:tr> 
+		
 		<alepo-core:tr> 
 			<alepo-core:td ><label><liferay-ui:message key="LAST_MODIFIED" /></label></alepo-core:td>
 			<alepo-core:td class="lastModified"><%
@@ -311,10 +319,10 @@
 				    usersDetailTime = subscriberDetail.getLastModify().getTime();
 				}
 				if (usersTime >= usersDetailTime ){
-				    displayDate = AjaxHelper.formatDate(subscriber.getLastModify());
+				    displayDate = AjaxHelper.getTenantDateTime(subscriberDetail.getLastModify(), tenantTimezone);
 				}
 				else if (usersDetailTime >= usersTime){
-				    displayDate = AjaxHelper.formatDate(subscriberDetail.getLastModify());	
+				    displayDate = AjaxHelper.getTenantDateTime(subscriberDetail.getLastModify(), tenantTimezone);	
 				}
 				%>
 				<%=displayDate%>				
@@ -360,13 +368,13 @@
 		<%if(suspendDateFlagToShowSupendDate){%>
 		<alepo-core:tr>
 			<alepo-core:td ><label><liferay-ui:message key="SUSPEND_DATE"/></label>	</alepo-core:td>
-			<alepo-core:td class="suspendDate"> <%=AjaxHelper.formatDate(subscriber.getSuspendDate())%> </alepo-core:td>
+			<alepo-core:td class="suspendDate"> <%=AjaxHelper.getTenantDateTime(subscriber.getSuspendDate(), tenantTimezone)%> </alepo-core:td>
 	    </alepo-core:tr>
 	    <%}%>
 	    <%if(accountStatusDateFlagToShowDate){%>
 		<alepo-core:tr>
 			<alepo-core:td ><label><liferay-ui:message key="Blocked Date"/></label>	</alepo-core:td>
-			<alepo-core:td class="accountStatusDate"> <%=AjaxHelper.formatDate(subscriber.getAccountStatusDate())%> </alepo-core:td>
+			<alepo-core:td class="accountStatusDate"> <%=AjaxHelper.getTenantDateTime(subscriber.getAccountStatusDate(), tenantTimezone)%> </alepo-core:td>
 	    </alepo-core:tr>
 	    <%}%>
 		<alepo-core:tr>
@@ -399,7 +407,7 @@
 		</alepo-core:tr>
 		<alepo-core:tr>
 			<alepo-core:td><label><liferay-ui:message key="GRACE_PERIOD_DATE"/></label></alepo-core:td>
-			<alepo-core:td class="gracePeriodDate"><%=AjaxHelper.formatDate(subscriber.getGracePeriodExpiration()) %></alepo-core:td>
+			<alepo-core:td class="gracePeriodDate"><%=AjaxHelper.getTenantDateTime(subscriber.getGracePeriodExpiration(), tenantTimezone) %></alepo-core:td>
 		</alepo-core:tr>
 		<alepo-core:tr>
 			<alepo-core:td ><label><liferay-ui:message key="USER_ACCOUNT_TYPE"/></label></alepo-core:td>

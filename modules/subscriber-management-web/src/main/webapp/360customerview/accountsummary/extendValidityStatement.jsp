@@ -78,7 +78,7 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
 
 
     <fnrender columnIndex="2">
-        return toDateTimeFormat(row['ADJUSTEDONDATE']);
+        return row['ADJUSTEDONDATE'];
     </fnrender>
 
     <fnrender columnIndex="3">

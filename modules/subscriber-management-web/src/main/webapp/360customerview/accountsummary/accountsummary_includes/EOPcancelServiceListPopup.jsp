@@ -66,10 +66,10 @@
     beforecallbackfunction="getUserIndex"
     deleteVisible="false">
     <fnrender columnIndex="7">
-		return toDateTimeFormat(row['createDate']);
+		return row['createDate'];
 	</fnrender>
 	<fnrender columnIndex="8"> 
-		return toDateTimeFormat(row['effectiveDate']);
+		return row['effectiveDate'];
     </fnrender>	
     <fnrender columnIndex="10"> 
 		return returnOneMenu(row);

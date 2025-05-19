@@ -491,7 +491,7 @@
 		  if(row['perpetual']==1){
 			  return 'Perpetual';
 		  }else{
-			  return toDateTimeFormat(row['enddate']);
+			  return row['enddate'];
 		  }
 	  </fnrender>
 	  <fnrender columnIndex="11"> 

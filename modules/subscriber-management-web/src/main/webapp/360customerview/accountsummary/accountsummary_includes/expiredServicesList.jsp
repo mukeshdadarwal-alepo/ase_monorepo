@@ -74,10 +74,10 @@
 		aaSorting="[[ 9, 'dsc' ]]">
 
 		<fnrender columnIndex="8">
-        	return toDateTimeFormat(row["startdate"]);
+        	return row["startdate"];
     	</fnrender>
 		<fnrender columnIndex="11">
-			return toDateTimeFormat(row["enddate"]);
+			return row["enddate"];
     	</fnrender>
     	<fnrender columnIndex="12">
         	var actionString = "";

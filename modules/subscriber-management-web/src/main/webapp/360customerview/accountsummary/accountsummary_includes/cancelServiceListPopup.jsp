@@ -47,10 +47,10 @@
 		aaSorting="[[ 9, 'dsc' ]]">
 
 		<fnrender columnIndex="8">
-        	return toDateTimeFormat(row["startdate"]);
+        	return row["startdate"];
     	</fnrender>
 		<fnrender columnIndex="9">
-			return toDateTimeFormat(row["enddate"]);
+			return row["enddate"];
     	</fnrender>
 		<actionHTML>	
 			<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">

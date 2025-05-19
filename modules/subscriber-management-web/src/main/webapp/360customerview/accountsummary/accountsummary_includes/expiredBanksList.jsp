@@ -118,7 +118,7 @@ jQuery(document).ready(function() {
 		}	
 	</fnrender>
 	<fnrender columnIndex="5">
-		return toDateTimeFormat(row['validityDate']);
+		return row['validityDate'];
 	</fnrender>
 	
 	<actionHTML>

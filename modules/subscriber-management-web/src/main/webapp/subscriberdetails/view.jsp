@@ -46,7 +46,7 @@ function callSearch()
 	<liferay-ui:section>
 		<alepo-core:div class="row px-3">
 			<alepo-core:div class="col-md-12 px-0 pb-2">
-				<jsp:include page="/subscriberdetails/subscriberdetails_list.jsp" />
+				<jsp:include page="subscriberdetails_list.jsp" />
 			</alepo-core:div>
 		</alepo-core:div>
 	</liferay-ui:section>	
