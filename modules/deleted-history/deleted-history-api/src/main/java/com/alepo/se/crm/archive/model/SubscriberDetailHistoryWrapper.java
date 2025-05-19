@@ -148,6 +148,7 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
         attributes.put("shippingcountry", getShippingcountry());
         attributes.put("shippingzip", getShippingzip());
         attributes.put("tags", getTags());
+        attributes.put("taxExemptionCode", getTaxExemptionCode());
         return attributes;
     }
 
@@ -674,6 +675,11 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
         if (tags != null)
         {
             setTags(tags);
+        }
+        String taxExemptionCode = (String) attributes.get("taxExemptionCode");
+        if (taxExemptionCode != null)
+        {
+            setTaxExemptionCode(taxExemptionCode);
         }
     }
 
@@ -1827,6 +1833,18 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
     public String getTags()
     {
         return model.getTags();
+    }
+
+
+    /**
+     * Returns the tax exemption code of this subscriber detail history.
+     *
+     * @return the tax exemption code of this subscriber detail history
+     */
+    @Override
+    public String getTaxExemptionCode()
+    {
+        return model.getTaxExemptionCode();
     }
 
 
@@ -3111,6 +3129,18 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
     public void setTags(String tags)
     {
         model.setTags(tags);
+    }
+
+
+    /**
+     * Sets the tax exemption code of this subscriber detail history.
+     *
+     * @param taxExemptionCode the tax exemption code of this subscriber detail history
+     */
+    @Override
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        model.setTaxExemptionCode(taxExemptionCode);
     }
 
 

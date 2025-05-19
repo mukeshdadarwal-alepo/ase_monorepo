@@ -1820,4 +1820,21 @@ public interface SubscriberDetailHistoryModel extends BaseModel<SubscriberDetail
      * @param tags the tags of this subscriber detail history
      */
     public void setTags(String tags);
+
+
+    /**
+     * Returns the tax exemption code of this subscriber detail history.
+     *
+     * @return the tax exemption code of this subscriber detail history
+     */
+    @AutoEscape
+    public String getTaxExemptionCode();
+
+
+    /**
+     * Sets the tax exemption code of this subscriber detail history.
+     *
+     * @param taxExemptionCode the tax exemption code of this subscriber detail history
+     */
+    public void setTaxExemptionCode(String taxExemptionCode);
 }

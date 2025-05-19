@@ -210,6 +210,8 @@ public class SubscriberDetailHistoryTable extends BaseTable<SubscriberDetailHist
     public final Column<SubscriberDetailHistoryTable, String> shippingzip = createColumn("ShippingZip", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, String> tags = createColumn("tags", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> taxExemptionCode = createColumn("TaxExemptionCode", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
 
 
     private SubscriberDetailHistoryTable()

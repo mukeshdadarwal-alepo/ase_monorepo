@@ -686,6 +686,7 @@ public class SubscriberDetailHistoryPersistenceImpl extends BasePersistenceImpl<
         dbColumnNames.put("shippingstate", "ShippingState");
         dbColumnNames.put("shippingcountry", "ShippingCountry");
         dbColumnNames.put("shippingzip", "ShippingZip");
+        dbColumnNames.put("taxExemptionCode", "TaxExemptionCode");
         setDBColumnNames(dbColumnNames);
         setModelClass(SubscriberDetailHistory.class);
         setModelImplClass(SubscriberDetailHistoryImpl.class);
@@ -1299,7 +1300,8 @@ public class SubscriberDetailHistoryPersistenceImpl extends BasePersistenceImpl<
             "mbrUserIndex", "isMbr", "affiliateIndex", "paymentMethod", "token", "bankName", "bankAddress", "bankAccountName", "bankAccountNumber",
             "transferCurrencyType", "newPlanIndex", "language", "preferredCurrency", "userCategory", "userSubCategory", "userIdentificationNo",
             "mobile", "securityQuestion", "securityAnswer", "faxHome", "salutation", "dateOfBirth", "gender", "userFieldsUpdateFor",
-            "lastRenewalDate", "shippingaddress1", "shippingaddress2", "shippingcity", "shippingstate", "shippingcountry", "shippingzip"});
+            "lastRenewalDate", "shippingaddress1", "shippingaddress2", "shippingcity", "shippingstate", "shippingcountry", "shippingzip",
+            "taxExemptionCode"});
 
 
     @Override
