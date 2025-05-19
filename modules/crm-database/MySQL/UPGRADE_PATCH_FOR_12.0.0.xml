@@ -3667,4 +3667,28 @@
     <changeSet author='shubham.mahajan' id='15May2025_17:30:00_tag'>
         <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='19May2025_17:45:00'>
+        <comment>SER-13270 : Adding tax and regulatory columns to servicestransupdatehistory table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE servicestransupdatehistory 
+                ADD COLUMN TaxExemptionCode VARCHAR(32) NULL DEFAULT NULL AFTER billingActionPerformed,
+                ADD COLUMN TaxSitusRule VARCHAR(32) NULL DEFAULT NULL AFTER TaxExemptionCode,
+                ADD COLUMN RegulatoryCode VARCHAR(32) NULL DEFAULT NULL AFTER TaxSitusRule;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE servicestransupdatehistory 
+                    DROP COLUMN TaxExemptionCode,
+                    DROP COLUMN TaxSitusRule,
+                    DROP COLUMN RegulatoryCode;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19May2025_17:45:00_tag'>
+        <tagDatabase tag='12.3.4_19May2025_17:45:00' />
+    </changeSet>
 </databaseChangeLog>
