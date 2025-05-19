@@ -3711,4 +3711,28 @@
     <changeSet author='shubham.mahajan' id='19May2025_18:00:00_tag'>
         <tagDatabase tag='12.3.4_19May2025_18:00:00' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='19May2025_18:15:00'>
+        <comment>SER-13269 : Adding taxExemptionCode fields to portletfieldstable</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('addcustomerwizard_WAR_subscribermanagement5231', 'UserDetails_taxExemptionCode', 'text', 'taxExemptionCode', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'UserDetails_taxExemptionCode', 'text', 'taxExemptionCode', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM portletfieldstable 
+                    WHERE (PORTLETNAME = 'addcustomerwizard_WAR_subscribermanagement5231' AND CONTROLLKEY = 'taxExemptionCode' AND CONTROLLNAME = 'UserDetails_taxExemptionCode')
+                    OR (PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLKEY = 'taxExemptionCode' AND CONTROLLNAME = 'UserDetails_taxExemptionCode');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19May2025_18:15:00_tag'>
+        <tagDatabase tag='12.3.4_19May2025_18:15:00' />
+    </changeSet>
 </databaseChangeLog>
