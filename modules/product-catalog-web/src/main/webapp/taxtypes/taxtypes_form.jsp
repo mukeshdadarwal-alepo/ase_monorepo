@@ -48,6 +48,35 @@
 		        }
 		    });
 	    }
+
+		// Handle external tax service checkbox
+		function toggleTaxServiceFields() {
+			if($('#enableExternalTax').is(':checked')) {
+				$('#internalTaxServiceDiv').hide();
+				$('#stateFieldContainer').hide(); // Hide state field container using ID
+				$('#taxInclusiveDiv').removeClass('pt-2').addClass('pt-4');
+				$('#taxInclusiveRow').addClass('pt-1');
+				
+				// Disable all form elements inside the internal tax service div and state field
+				$('#internalTaxServiceDiv input, #internalTaxServiceDiv select, #internalTaxServiceDiv :checkbox').prop('disabled', true);
+			} else {
+				$('#internalTaxServiceDiv').show();
+				$('#stateFieldContainer').show(); // Show state field container using ID
+				$('#taxInclusiveDiv').removeClass('pt-4').addClass('pt-2'); // Change padding class
+				$('#taxInclusiveRow').removeClass('pt-1');
+				
+				// Re-enable all form elements inside the internal tax service div and state field
+				$('#internalTaxServiceDiv input, #internalTaxServiceDiv select, #internalTaxServiceDiv :checkbox').prop('disabled', false);
+			}
+		}
+
+		// Initial state on page load
+		toggleTaxServiceFields();
+
+		// Handle checkbox change
+		$('#enableExternalTax').on('change', function() {
+			toggleTaxServiceFields();
+		});
 	});
 
 	function diplayTaxSlabs() {
