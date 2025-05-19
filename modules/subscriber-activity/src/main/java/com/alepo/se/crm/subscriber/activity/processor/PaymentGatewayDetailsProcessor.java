@@ -22,7 +22,7 @@ import org.osgi.service.component.annotations.Component;
  * This processor updates only the following fields: - paymentGatewayIndex -
  * isAutoDebitEnabled - paymentGatewayCustomerId - paymentGatewayTokenId
  *
- * @author your.name
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PaymentGatewayDetailsProcessor extends RequestProcessorAbstract
