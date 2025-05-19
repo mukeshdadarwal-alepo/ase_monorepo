@@ -86,7 +86,7 @@ jQuery(document).ready(function() {
 		</searchColumnValues>
 		
 		<fnrender columnIndex="1">
-			return toDateTimeFormat(row['actionTime']);
+			return row['actionTime'];
 		</fnrender>
 		
 		<fnrender columnIndex="3">
