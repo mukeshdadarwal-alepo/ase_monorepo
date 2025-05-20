@@ -63,7 +63,7 @@
 			<br>
 			<br>
 			<br>
-			<div class="col-md-12  d-flex flex-row border-top card-border-color justify-content-center mx-0 pt-4">
+			<div class="col-md-12  d-flex flex-row border-top card-border-color justify-content-center mx-0 pt-2">
 				<a href="javascript: modalPopup('<liferay-ui:message key="SERVER_INFORMATION" />', '<%=licenseDetailURL.toString()%>',600);"><liferay-ui:message key="SHOW_LICENSE_INFORMATION" /></a>
 			</div>
 		</div>
@@ -120,7 +120,7 @@
 			<br>
 			<br>
 			<br>
-			<div class="col-md-12  d-flex flex-row border-top card-border-color justify-content-center mx-0 pt-4">
+			<div class="col-md-12  d-flex flex-row border-top card-border-color justify-content-center mx-0 pt-2">
 				<a href="javascript: modalPopup('<liferay-ui:message key="SERVER_INFORMATION" />', '<%=licenseDetailURL.toString()%>',600);"><liferay-ui:message key="SHOW_LICENSE_INFORMATION" /></a>
 			</div>
 		</div>
