@@ -3,6 +3,7 @@ package com.alepo.se.workflow.utils;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
@@ -23,6 +24,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -648,14 +650,12 @@ public class AjaxHelper
      */
     public static String formatDate(Date d)
     {
-        try
-        {
-            return new SimpleDateFormat(getConfigDateFormat()).format(d);
-        }
-        catch (Exception e)
-        {
-            return StringPool.BLANK;
-        }
+    	String timeZoneId = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+    	return getTenantDateTime(d, timeZoneId);
+		/*
+		 * try { return new SimpleDateFormat(getConfigDateFormat()).format(d); } catch
+		 * (Exception e) { return StringPool.BLANK; }
+		 */
     }
 
 
@@ -691,30 +691,42 @@ public class AjaxHelper
     	ZonedDateTime deafaultZonedDateTime = instant.atZone(defaultZoneId);
     	LOGGER.info("deafaultZonedDateTime - "+ deafaultZonedDateTime);
     	
-    	ZonedDateTime gmtDateTime = null;
-    	if(!defaultZoneId.equals(ZoneId.of("GMT"))) {
-    		gmtDateTime = deafaultZonedDateTime.withZoneSameInstant(ZoneId.of("GMT"));
-    	} else {
-    		gmtDateTime = deafaultZonedDateTime;
+    	ZonedDateTime gmtDateTime = deafaultZonedDateTime;
+    	if(!defaultZoneId.equals(ZoneId.of("UTC"))) {
+    		gmtDateTime = deafaultZonedDateTime.withZoneSameInstant(ZoneId.of("UTC"));
     	}
     	LOGGER.info("gmtDateTime - "+ gmtDateTime);
     	
     	ZonedDateTime tenantDateTime = gmtDateTime.withZoneSameInstant(ZoneId.of(tenantTimezone));
     	LOGGER.info("tenantDateTime - "+ tenantDateTime);
     	
-    	StringBuilder sb = new StringBuilder();
-    	sb.append(getGlobalDateFormat()).append(StringPool.SPACE).append(getGlobalTimeFormat());
-    	String expectedDateTimeFormat = sb.toString();
-    	LOGGER.info("expectedDateTimeFormat - "+expectedDateTimeFormat);
-    	
-    	String returnValue = new SimpleDateFormat(expectedDateTimeFormat).format(Date.from(tenantDateTime.toInstant()));
+    	String returnValue = new SimpleDateFormat(getConfigDateFormat()).format(Date.from(tenantDateTime.toInstant()));
     	LOGGER.info("UI value - "+returnValue);
         
     	return returnValue;
+    }
+    
+    public static String getCurrentDateTimeAsString(String tenantTimezone) {
+    	LocalDateTime localDateTime = LocalDateTime.now();
+    	DateTimeFormatter formatter = DateTimeFormatter.ofPattern(getConfigDateFormat());
+        ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault()).withZoneSameInstant(ZoneId.of(tenantTimezone));
+    	
+    	return formatter.format(zonedDateTime);
     	
     }
     
-
+    public static Date getCurrentDateTime(String tenantTimezone) {
+    	
+        String str = getCurrentDateTimeAsString(tenantTimezone);
+        try {
+			return new SimpleDateFormat(getConfigDateFormat()).parse(str);
+		} catch (ParseException e) {
+			e.printStackTrace();
+			return new Date();
+		}
+    }
+    
+    
     /**
      * Fetches a value from an entity based on a specified condition. This method is used
      * to retrieve a specific value from an entity where the search condition matches. It
@@ -985,12 +997,9 @@ public class AjaxHelper
      * Validates the provided date string and parses it into a Date object. If the date
      * string is not in a valid format, an AlepoCustomException is thrown.
      *
-     * @param dateToValidate The string representation of the date to be validated and
-     *            parsed.
-     * @return The Date object parsed from the input string.
-     * @throws AlepoCustomException If the date string is invalid or cannot be parsed.
-     *
-     * @AIGeneratedComment.
+     * @param dateToValidate The string representation of the date to be validated and parsed
+     * @return The Date object parsed from the input string
+     * @throws AlepoCustomException If the date string is invalid, empty, or cannot be parsed
      */
     @Deprecated
     public static Date validateAndParseDate(String dateToValidate) throws AlepoCustomException

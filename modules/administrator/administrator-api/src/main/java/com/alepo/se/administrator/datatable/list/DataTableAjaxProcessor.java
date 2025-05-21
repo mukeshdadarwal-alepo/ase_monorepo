@@ -405,24 +405,29 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 				 * Locale.getDefault()); jsonObject.put(dataColumnName.get(i), currentDate); }
 				 * else { jsonObject.put(dataColumnName.get(i), ""); } }
 				 */
-					
-
+				String timeZoneId = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+				
 				//TODO:
 				if (entityAttr.contains("Date") || entityAttr.contains("Expiry") || entityAttr.contains("Time") || entityAttr.contains("Modify")) {
 					
-					User u = UserObjectThreadLocal.getObject().getUser();
-					logger.info("userTimeZone - "+u.getTimeZoneId());
+					logger.info("userTimeZone - "+timeZoneId);
 					logger.info("values[resultArrayIndex] - "+values[resultArrayIndex]);
 					logger.info("values[i] - "+values[i]);
-			        SimpleDateFormat dbFormatter = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss");
-			        Date dbDate = new Date();
+			        Date dbDate = null;
 					try {
-						dbDate = dbFormatter.parse(values[i].toString());
+						dbDate = AjaxHelper.parseDate(values[i].toString());
 					} catch (ParseException e) {
 						e.printStackTrace();
+						dbDate = new Date();
 					}
 					logger.info("dbDate - "+dbDate);
-					jsonObject.put(dataColumnName.get(i), AjaxHelper.getTenantDateTime(dbDate, u.getTimeZoneId()));
+					jsonObject.put(dataColumnName.get(i), AjaxHelper.getTenantDateTime(dbDate, timeZoneId));
+				}
+				if (entityAttr.equalsIgnoreCase("currentTime") || entityAttr.equalsIgnoreCase("currentDate")) {
+					
+					//Date dt = new Date();
+					//String currentDate = DateUtil.getDate(dt, "dd MMM yyyy HH:mm:ss", Locale.getDefault());
+					jsonObject.put(dataColumnName.get(i), AjaxHelper.getCurrentDateTimeAsString(timeZoneId)/*currentDate*/);
 				}
 				 
 
