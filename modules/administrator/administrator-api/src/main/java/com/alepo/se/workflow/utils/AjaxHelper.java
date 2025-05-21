@@ -652,19 +652,22 @@ public class AjaxHelper
 	public static String formatDate(Date d) {
 		 User  user = UserObjectThreadLocal.getObject().getUser();
 		if(user != null) {
+			LOGGER.info("Got the user !!");
 			 String timeZoneId = user.getTimeZoneId();
-				if (timeZoneId != null && (timeZoneId.isEmpty() || timeZoneId.trim().length() == 0)) {
+				if (timeZoneId == null || timeZoneId.isEmpty()) {
 					timeZoneId = "Asia/Kolkata";
 				}
 				LOGGER.info("Timezone to be passed is " + timeZoneId);
 				return getTenantDateTime(d, timeZoneId);	
 			
 		} else {
+			LOGGER.info("not able to get user !!");
+			SimpleDateFormat sdt = new SimpleDateFormat(getConfigDateFormat());
 			try {
-				return new SimpleDateFormat(getConfigDateFormat()).format(d);
+				return sdt.format(d);
 			} catch (Exception e) {
 				LOGGER.error("Exception:" + e.getMessage());
-				return new SimpleDateFormat(getConfigDateFormat()).format(new Date());
+				return sdt.format(new Date());
 			}
 		}
 		
