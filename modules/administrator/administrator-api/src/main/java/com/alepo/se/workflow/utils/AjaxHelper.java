@@ -650,7 +650,9 @@ public class AjaxHelper
      * @AIGeneratedComment.
      */
 	public static String formatDate(Date d) {
-		 User  user = UserObjectThreadLocal.getObject().getUser();
+		LOGGER.info("before!!"); 
+		User  user = UserObjectThreadLocal.getObject().getUser();
+		 LOGGER.info("after !!");
 		if(user != null) {
 			LOGGER.info("Got the user !!");
 			 String timeZoneId = user.getTimeZoneId();

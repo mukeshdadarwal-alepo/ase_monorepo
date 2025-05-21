@@ -405,11 +405,11 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 				 * Locale.getDefault()); jsonObject.put(dataColumnName.get(i), currentDate); }
 				 * else { jsonObject.put(dataColumnName.get(i), ""); } }
 				 */
-				String timeZoneId = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+				
 				
 				//TODO:
 				if (entityAttr.contains("Date") || entityAttr.contains("Expiry") || entityAttr.contains("Time") || entityAttr.contains("Modify")) {
-					
+					String timeZoneId = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
 					logger.info("userTimeZone - "+timeZoneId);
 					logger.info("values[resultArrayIndex] - "+values[resultArrayIndex]);
 					logger.info("values[i] - "+values[i]);
@@ -427,9 +427,9 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 					
 					//Date dt = new Date();
 					//String currentDate = DateUtil.getDate(dt, "dd MMM yyyy HH:mm:ss", Locale.getDefault());
+					String timeZoneId = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
 					jsonObject.put(dataColumnName.get(i), AjaxHelper.getCurrentDateTimeAsString(timeZoneId)/*currentDate*/);
 				}
-				 
 
 			}
 			array.put(jsonObject);
