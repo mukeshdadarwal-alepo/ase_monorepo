@@ -3062,3 +3062,8 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 
 [autoDataTopUp]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|AutodatatopupFixedinterval|false|false
+
+[updateSubscriberDetailPayment]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.PaymentGatewayDetailsProcessor@|@
