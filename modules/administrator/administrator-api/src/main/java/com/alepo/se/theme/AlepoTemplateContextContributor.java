@@ -197,7 +197,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         catch (Exception e)
         {
             LOGGER.error("Administrator module not initialized ! Exception:" + e.getMessage());
-            dateFormat = "First Login";
+            //dateFormat = "First Login";
+            dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
         }
         return dateFormat;
     }

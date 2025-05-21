@@ -15,6 +15,7 @@ import com.liferay.portal.kernel.dao.orm.Junction;
 import com.liferay.portal.kernel.dao.orm.Property;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.TextFormatter;
 
@@ -648,15 +649,26 @@ public class AjaxHelper
      *
      * @AIGeneratedComment.
      */
-    public static String formatDate(Date d)
-    {
-    	String timeZoneId = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
-    	return getTenantDateTime(d, timeZoneId);
-		/*
-		 * try { return new SimpleDateFormat(getConfigDateFormat()).format(d); } catch
-		 * (Exception e) { return StringPool.BLANK; }
-		 */
-    }
+	public static String formatDate(Date d) {
+		 User  user = UserObjectThreadLocal.getObject().getUser();
+		if(user != null) {
+			 String timeZoneId = user.getTimeZoneId();
+				if (timeZoneId != null && (timeZoneId.isEmpty() || timeZoneId.trim().length() == 0)) {
+					timeZoneId = "Asia/Kolkata";
+				}
+				LOGGER.info("Timezone to be passed is " + timeZoneId);
+				return getTenantDateTime(d, timeZoneId);	
+			
+		} else {
+			try {
+				return new SimpleDateFormat(getConfigDateFormat()).format(d);
+			} catch (Exception e) {
+				LOGGER.error("Exception:" + e.getMessage());
+				return new SimpleDateFormat(getConfigDateFormat()).format(new Date());
+			}
+		}
+		
+	}
 
 
     /**
@@ -700,7 +712,8 @@ public class AjaxHelper
     	ZonedDateTime tenantDateTime = gmtDateTime.withZoneSameInstant(ZoneId.of(tenantTimezone));
     	LOGGER.info("tenantDateTime - "+ tenantDateTime);
     	
-    	String returnValue = new SimpleDateFormat(getConfigDateFormat()).format(Date.from(tenantDateTime.toInstant()));
+    	//String returnValue = new SimpleDateFormat(getConfigDateFormat()).format(Date.from(tenantDateTime.toInstant()));
+    	String returnValue = tenantDateTime.toLocalDateTime().format(DateTimeFormatter.ofPattern(getConfigDateFormat()));
     	LOGGER.info("UI value - "+returnValue);
         
     	return returnValue;
