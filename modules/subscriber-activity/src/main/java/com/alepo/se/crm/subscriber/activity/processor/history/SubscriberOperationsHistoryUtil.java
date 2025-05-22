@@ -32,7 +32,9 @@ import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
@@ -44,6 +46,7 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
@@ -140,6 +143,8 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 MDCHelper.put("RequestId", requestId);
                 MDCHelper.put("companyId", Long.toString(companyId));
                 MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
+                Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                        .ifPresent(webId -> MDCHelper.put("webId", webId));
                 logger_.debug("Setting the companyId : " + companyId + " to log the Operation History");
                 CompanyThreadLocal.setCompanyId(companyId);
                 validateIpAddress();

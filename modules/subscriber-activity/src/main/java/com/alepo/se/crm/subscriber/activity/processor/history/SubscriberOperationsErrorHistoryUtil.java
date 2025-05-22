@@ -16,10 +16,13 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
+import java.util.Optional;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -227,6 +230,8 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
                 MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
                 MDCHelper.put("companyId", Long.toString(companyId));
                 logger_.debug("Setting the companyId : " + companyId + " to log the Operation Error History");
+                Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                        .ifPresent(webId -> MDCHelper.put("webId", webId));
                 CompanyThreadLocal.setCompanyId(companyId);
                 UserObjectThreadLocal.setObject(this.userThreadObject);
                 // find out if we have to write operation history...
