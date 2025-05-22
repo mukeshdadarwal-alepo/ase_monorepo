@@ -9,8 +9,12 @@ import com.alepo.se.workflow.handler.DelegateFactory;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Optional;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -134,6 +138,8 @@ class SubTask implements Runnable
         MDCHelper.put("subscriberId", this.subscriberId);
         MDCHelper.put("RequestId", this.requestId);
         MDCHelper.put("companyId", String.valueOf(this.companyId));
+        Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                .ifPresent(webId -> MDCHelper.put("webId", webId));
         UserObjectThreadLocal.setObject(this.userThreadObject);
         this.processor_.process(this.delegateContext);
     }
