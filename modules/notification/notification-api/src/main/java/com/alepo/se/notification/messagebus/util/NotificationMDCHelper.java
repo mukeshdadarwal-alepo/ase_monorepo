@@ -12,6 +12,8 @@ import java.util.Optional;
 import javax.jms.JMSException;
 import javax.jms.ObjectMessage;
 
+import org.apache.commons.lang.math.NumberUtils;
+
 
 /**
  * The NotificationMDCHelper class provides static utility methods for transferring MDC
@@ -63,7 +65,7 @@ public class NotificationMDCHelper
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
         MDCHelper.put("companyId", companyId);
-        Optional.ofNullable(Long.parseLong(companyId)).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
                 .ifPresent(webId -> MDCHelper.put("webId", webId));
     }
 
@@ -110,5 +112,7 @@ public class NotificationMDCHelper
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
         MDCHelper.put("companyId", companyId);
+        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                .ifPresent(webId -> MDCHelper.put("webId", webId));
     }
 }
