@@ -384,7 +384,8 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 				String entityAttr = columnName;
 				Object[] values = (Object[]) obj;
 				logger.info("values - "+ Arrays.toString(values) + "for "+item);
-				if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[aip]table.") || entityAttr.startsWith("[d]table.")) {
+				if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.")
+						|| entityAttr.startsWith("[aip]table.") /* || entityAttr.startsWith("[d]table.") */) {
 					if (values[resultArrayIndex] == null) {
 						jsonObject.put(dataColumnName.get(i), valueToDisplay(entityAttr, ""));
 					} else if (entityAttr.equalsIgnoreCase("table.a.kbDeducted")) {
@@ -415,10 +416,9 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 					logger.info("values[i] - "+values[i]);
 			        Date dbDate = null;
 					try {
-						dbDate = AjaxHelper.parseDate(values[i].toString());
+						dbDate = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(String.valueOf(values[i]));
 					} catch (ParseException e) {
-						e.printStackTrace();
-						dbDate = new Date();
+						logger.error("error while parsing "+e.getMessage());
 					}
 					logger.info("dbDate - "+dbDate);
 					jsonObject.put(dataColumnName.get(i), AjaxHelper.getTenantDateTime(dbDate, timeZoneId));

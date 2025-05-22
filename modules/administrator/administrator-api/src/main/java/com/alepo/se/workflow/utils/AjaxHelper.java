@@ -700,6 +700,10 @@ public class AjaxHelper
      * */
     public static String getTenantDateTime(Date date, String tenantTimezone) {
 		
+    	if(tenantTimezone == null) {
+    		tenantTimezone = getTenantTimezone();
+    	} 
+    	
     	Instant instant = date.toInstant();
     	
     	ZoneId defaultZoneId = ZoneId.systemDefault();
@@ -724,6 +728,12 @@ public class AjaxHelper
     	return returnValue;
     }
     
+    
+	public static String getTenantTimezone() {
+		String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+		return tenantTimezone;
+	}
+	
     public static String getCurrentDateTimeAsString(String tenantTimezone) {
     	LocalDateTime localDateTime = LocalDateTime.now();
     	DateTimeFormatter formatter = DateTimeFormatter.ofPattern(getConfigDateFormat());
