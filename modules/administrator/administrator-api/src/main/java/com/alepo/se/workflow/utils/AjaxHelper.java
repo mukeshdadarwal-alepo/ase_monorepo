@@ -650,11 +650,9 @@ public class AjaxHelper
      * @AIGeneratedComment.
      */
 	public static String formatDate(Date d) {
-		LOGGER.info("before!!"); 
+		
 		User  user = UserObjectThreadLocal.getObject().getUser();
-		 LOGGER.info("after !!");
 		if(user != null) {
-			LOGGER.info("Got the user !!");
 			 String timeZoneId = user.getTimeZoneId();
 				if (timeZoneId == null || timeZoneId.isEmpty()) {
 					timeZoneId = "Asia/Kolkata";
@@ -699,11 +697,7 @@ public class AjaxHelper
      * 
      * */
     public static String getTenantDateTime(Date date, String tenantTimezone) {
-		
-    	if(tenantTimezone == null) {
-    		tenantTimezone = getTenantTimezone();
-    	} 
-    	
+		    	
     	Instant instant = date.toInstant();
     	
     	ZoneId defaultZoneId = ZoneId.systemDefault();
@@ -729,18 +723,16 @@ public class AjaxHelper
     }
     
     
-	public static String getTenantTimezone() {
+	public static String getTenantDateTime(Date date) {
 		String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
-		return tenantTimezone;
+		return getTenantDateTime(date, tenantTimezone);
 	}
 	
     public static String getCurrentDateTimeAsString(String tenantTimezone) {
     	LocalDateTime localDateTime = LocalDateTime.now();
     	DateTimeFormatter formatter = DateTimeFormatter.ofPattern(getConfigDateFormat());
         ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault()).withZoneSameInstant(ZoneId.of(tenantTimezone));
-    	
     	return formatter.format(zonedDateTime);
-    	
     }
     
     public static Date getCurrentDateTime(String tenantTimezone) {
