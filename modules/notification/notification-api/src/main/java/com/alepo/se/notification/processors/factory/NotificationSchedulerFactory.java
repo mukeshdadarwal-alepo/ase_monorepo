@@ -2,6 +2,7 @@ package com.alepo.se.notification.processors.factory;
 
 import com.alepo.notification.processors.vo.SchedulerRequestNotification;
 import com.alepo.se.utils.constants.CronExpressionExt;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -188,7 +189,7 @@ public final class NotificationSchedulerFactory
      */
     public void scheduleEvent(String eventIdentifier, String cronText, String eventProcessingClass) throws SchedulerException
     {
-        scheduleEvent(eventIdentifier, cronText, new Date(), DateUtils.addYears(new Date(), 40), eventProcessingClass);
+        scheduleEvent(eventIdentifier, cronText, new Date(), DateUtils.addYears(AjaxHelper.getCurrentDateTime()/*new Date()*/, 40), eventProcessingClass);
     }
 
 
