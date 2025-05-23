@@ -40,7 +40,7 @@ CREATE UNIQUE INDEX UQ_PROVISIONINGSCRIPT_NAME_COMPANY ON ProvisioningScripts(sc
 
 INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED) VALUES ("PROVISIONINGSCRIPT.LIST", "Select SELECT_CLAUSE From ProvisioningScripts where companyId = ${CompanyId} AND WHERE_CLAUSE", "ALL", "This query is used to fetch tenant Specific Provisioning Script", "0");
 
-DELETE FROM customerviewtabs WHERE tabname IN ('USAGE','VIEW_EDR','CUSTOMER_INSIGHT','SCHEDULED_FREEZE','DUNNING_ACTIVITIES','VIEW_USER_HIERARCHY');
+UPDATE customerviewtabs SET ACTIVE = 0 WHERE tabname IN ('USAGE','VIEW_EDR','CUSTOMER_INSIGHT','SCHEDULED_FREEZE','DUNNING_ACTIVITIES','VIEW_USER_HIERARCHY');
 UPDATE customfieldsentity SET enabled = 0 WHERE entityName = 'Subscriber' AND fieldname not IN ('CUSTOMFIELD1','CUSTOMFIELD2');
 UPDATE customfieldsentity SET enabled = 0 WHERE entityName = 'SubscriberDetail' AND fieldname not IN ('CUSTOMINFO1','CUSTOMINFO2');
 
