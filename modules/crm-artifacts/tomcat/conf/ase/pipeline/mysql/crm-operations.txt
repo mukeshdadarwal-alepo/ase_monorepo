@@ -3086,3 +3086,7 @@ JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookDeadLetterProcess
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@tableName
 JavaProcessor@|@com.alepo.se.crm.provisioning.processor.DatabaseSchemaProcessor@|@
 
+[updateSubscriberDetailPayment]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.PaymentGatewayDetailsProcessor@|@
