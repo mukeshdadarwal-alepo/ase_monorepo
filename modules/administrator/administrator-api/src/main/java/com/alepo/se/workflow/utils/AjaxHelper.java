@@ -690,14 +690,19 @@ public class AjaxHelper
         return new SimpleDateFormat(getConfigDateFormat()).parse(dateToParse);
     }
 
+
+    /*
+     * Utility Methods to support Time Zones - Start
+     * */
+
     /**
      * @param date received by subscriber/subscriberdetails object
      * @param timezone to which tenant belongs to
-     * @param date format captured by tenant
      * 
      * */
-    public static String getTenantDateTime(Date date, String tenantTimezone) {
-		    	
+    
+    public static LocalDateTime getTenantLocalDateTime(Date date, String tenantTimezone){
+    	
     	Instant instant = date.toInstant();
     	
     	ZoneId defaultZoneId = ZoneId.systemDefault();
@@ -714,18 +719,46 @@ public class AjaxHelper
     	
     	ZonedDateTime tenantDateTime = gmtDateTime.withZoneSameInstant(ZoneId.of(tenantTimezone));
     	LOGGER.info("tenantDateTime - "+ tenantDateTime);
-    	
-    	//String returnValue = new SimpleDateFormat(getConfigDateFormat()).format(Date.from(tenantDateTime.toInstant()));
-    	String returnValue = tenantDateTime.toLocalDateTime().format(DateTimeFormatter.ofPattern(getConfigDateFormat()));
+    
+    	return tenantDateTime.toLocalDateTime();
+    }
+    
+    public static LocalDateTime getTenantLocalDateTime(Date date){
+    	String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+    	return getTenantLocalDateTime(date, tenantTimezone);
+    }
+    
+    public static String getTenantDateTime(Date date, String tenantTimezone) {
+    	LocalDateTime localDateTime = getTenantLocalDateTime(date, tenantTimezone);	
+    	String returnValue = localDateTime.format(DateTimeFormatter.ofPattern(getConfigDateFormat()));
     	LOGGER.info("UI value - "+returnValue);
         
     	return returnValue;
     }
     
-    
 	public static String getTenantDateTime(Date date) {
 		String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
 		return getTenantDateTime(date, tenantTimezone);
+	}
+	
+	public static Date getTenantDateTimeAsDate(Date date, String tenantTimezone) {
+		String strDate = getTenantDateTime(date, tenantTimezone);
+		try {
+			return new SimpleDateFormat(getConfigDateFormat()).parse(strDate);
+		} catch (ParseException e) {
+			e.printStackTrace();
+			return new Date();
+		}
+	}
+	
+	public static Date getTenantDateTimeAsDate(Date date) {
+		String strDate = getTenantDateTime(date);
+		try {
+			return new SimpleDateFormat(getConfigDateFormat()).parse(strDate);
+		} catch (ParseException e) {
+			e.printStackTrace();
+			return new Date();
+		}
 	}
 	
     public static String getCurrentDateTimeAsString(String tenantTimezone) {
@@ -737,15 +770,22 @@ public class AjaxHelper
     
     public static Date getCurrentDateTime(String tenantTimezone) {
     	
-        String str = getCurrentDateTimeAsString(tenantTimezone);
+        String strDate = getCurrentDateTimeAsString(tenantTimezone);
         try {
-			return new SimpleDateFormat(getConfigDateFormat()).parse(str);
+			return new SimpleDateFormat(getConfigDateFormat()).parse(strDate);
 		} catch (ParseException e) {
 			e.printStackTrace();
 			return new Date();
 		}
     }
     
+    public static Date getCurrentDateTime(){
+    	String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+    	return getCurrentDateTime(tenantTimezone);
+    }
+    /*
+     * Utility Methods to support Time Zones - Stop
+     * */
     
     /**
      * Fetches a value from an entity based on a specified condition. This method is used
