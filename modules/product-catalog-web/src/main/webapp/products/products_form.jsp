@@ -302,6 +302,37 @@
 								<alepo-core:textarea name="tagToken" id="tagToken">${tags}</alepo-core:textarea>
 							</alepo-core:div>
 						</alepo-core:div>
+						<alepo-core:div class="col-md-12 pb-4">
+							<alepo-core:div dependson="productLocation" class="row">
+								<label><alepo-core:message key="ALLOWED_LOCATIONS" dependson="productLocation"/></label>
+							</alepo-core:div>
+						<% 	if (mode.equals("form") || mode.equals("360")) { %>
+								<alepo-core:div dependson="productLocation" class="row">
+									<alepo-core:select name="productLocations" multiple="multiple" class="">
+									<option  selected value="All">All</option>
+								<% 	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
+								allowedLocations.remove("All","All");															
+									for(Map.Entry<String,String> entry : allowedLocations.entrySet()) 
+									{%>	
+										<option value="<%=entry.getValue()%>"> <%=entry.getKey() %> </option>
+									<%} %>
+									</alepo-core:select>
+								</alepo-core:div>
+						<% } else { %>
+								<alepo-core:div dependson="productLocation" class="row">
+									<alepo-core:select name="productLocations"  multiple="multiple" class="">
+									<option value="All" <%= locationList.contains(Long.parseLong("0")) ? "selected" :"" %>> All</option>
+								<%	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
+								allowedLocations.remove("All","All");								
+									for(Map.Entry<String,String> entry : allowedLocations.entrySet()) 
+									{
+								    %>  
+											<option value="<%=entry.getValue()%>" <%= locationList.contains(Long.parseLong(entry.getValue())) ? "selected" :"" %>> <%=entry.getKey() %> </option>
+								    <%} %> 											
+								</alepo-core:select>
+							</alepo-core:div>
+						<%	}	%>
+						</alepo-core:div>
 					</alepo-core:div>
 				</fieldset>
 			</alepo-core:div>	
@@ -355,37 +386,6 @@
 					</alepo-core:div>
 					<alepo-core:div id="alepo-products-fm-lowerpart" >
 					<alepo-core:div class="taglib-search-iterator row px-4 pb-2"  >
-						<alepo-core:div class="col-md-12 pb-4" style="display: none;">
-							<alepo-core:div dependson="productLocation" class="row">
-								<label><alepo-core:message key="ALLOWED_LOCATIONS" dependson="productLocation"/></label>
-							</alepo-core:div>
-						<% 	if (mode.equals("form") || mode.equals("360")) { %>
-								<alepo-core:div dependson="productLocation" class="row">
-									<alepo-core:select name="productLocations" multiple="multiple" class="">
-									<option  selected value="All">All</option>
-								<% 	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
-								allowedLocations.remove("All","All");															
-									for(Map.Entry<String,String> entry : allowedLocations.entrySet()) 
-									{%>	
-										<option value="<%=entry.getValue()%>"> <%=entry.getKey() %> </option>
-									<%} %>
-									</alepo-core:select>
-								</alepo-core:div>
-						<% } else { %>
-								<alepo-core:div dependson="productLocation" class="row">
-									<alepo-core:select name="productLocations"  multiple="multiple" class="">
-									<option value="All" <%= locationList.contains(Long.parseLong("0")) ? "selected" :"" %>> All</option>
-								<%	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
-								allowedLocations.remove("All","All");								
-									for(Map.Entry<String,String> entry : allowedLocations.entrySet()) 
-									{
-								    %>  
-											<option value="<%=entry.getValue()%>" <%= locationList.contains(Long.parseLong(entry.getValue())) ? "selected" :"" %>> <%=entry.getKey() %> </option>
-								    <%} %> 											
-								</alepo-core:select>
-							</alepo-core:div>
-						<%	}	%>
-						</alepo-core:div>
 						<alepo-core:div class="col-md-12 pb-4" style="display: none;">
 							<alepo-core:div dependson="productAffiliates" class="row">
 								<label><alepo-core:message key="ALLOWED_AFFILIATES"/></label>
