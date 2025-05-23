@@ -643,6 +643,14 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         sb.append(getUserSubCategory());
         sb.append(",taxExemptionCode=");
         sb.append(getTaxExemptionCode());
+        sb.append(",paymentGatewayIndex=");
+        sb.append(getPaymentGatewayIndex());
+        sb.append(",isAutoDebitEnabled=");
+        sb.append(getIsAutoDebitEnabled());
+        sb.append(",paymentGatewayCustomerId=");
+        sb.append(getPaymentGatewayCustomerId());
+        sb.append(",paymentGatewayTokenId=");
+        sb.append(getPaymentGatewayTokenId());
         sb.append("}");
         return sb.toString();
     }
