@@ -3004,3 +3004,25 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
  
 [deleteProvisioningScripts][This operation is delete Provisioning Scripts]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScripts","command":"delete"}
+
+[addWebhook]
+JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.WebhookConfig","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"name"}
+
+[updateWebhook]
+JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.WebhookConfig","command":"update"}
+
+[deleteWebhook]
+JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.WebhookConfig","command":"delete"}
+
+[RetryWebhook]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@webhooklogId
+JavaProcessor@|@com.alepo.se.crm.provisioning.processor.WebhookDeadLetterProcessor@|@
+
+[getSchemaDetails]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@tableName
+JavaProcessor@|@com.alepo.se.crm.provisioning.processor.DatabaseSchemaProcessor@|@
+
+[updateSubscriberDetailPayment]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.PaymentGatewayDetailsProcessor@|@
