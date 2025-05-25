@@ -1,0 +1,6 @@
+com.alepo.report.birt.model.impl
+com.alepo.report.birt.service.base
+com.alepo.report.birt.service.http
+com.alepo.report.birt.service.impl
+com.alepo.report.birt.service.persistence.impl
+com.alepo.report.birt.service.persistence.impl.constants
