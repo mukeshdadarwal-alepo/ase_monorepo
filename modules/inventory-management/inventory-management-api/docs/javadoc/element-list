@@ -1,0 +1,10 @@
+com.alepo.se.crm.inventory.constants
+com.alepo.se.crm.inventory.enums
+com.alepo.se.crm.inventory.exception
+com.alepo.se.crm.inventory.model
+com.alepo.se.crm.inventory.processor
+com.alepo.se.crm.inventory.service
+com.alepo.se.crm.inventory.service.persistence
+com.alepo.se.crm.inventory.threadlocal
+com.alepo.se.crm.inventory.util
+com.alepo.se.crm.inventory.wrapper
