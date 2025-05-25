@@ -1,0 +1,1 @@
+memberSearchIndex = [{"p":"com.alepo.se.crm.billing.web","c":"ViewInvoicePortlet","l":"serveResource(ResourceRequest, ResourceResponse)","url":"serveResource(javax.portlet.ResourceRequest,javax.portlet.ResourceResponse)"},{"p":"com.alepo.se.crm.billing.web","c":"ViewInvoicePortlet","l":"ViewInvoicePortlet()","url":"%3Cinit%3E()"}]
