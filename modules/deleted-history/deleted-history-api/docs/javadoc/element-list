@@ -1,0 +1,6 @@
+com.alepo.se.crm.archive.exception
+com.alepo.se.crm.archive.model
+com.alepo.se.crm.archive.processor
+com.alepo.se.crm.archive.service
+com.alepo.se.crm.archive.service.persistence
+com.alepo.se.crm.archive.wrapper
