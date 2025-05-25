@@ -1,0 +1,10 @@
+com.alepo.se.crm.rc.cachereload
+com.alepo.se.crm.rc.constants
+com.alepo.se.crm.rc.exception
+com.alepo.se.crm.rc.model
+com.alepo.se.crm.rc.processor
+com.alepo.se.crm.rc.service
+com.alepo.se.crm.rc.service.persistence
+com.alepo.se.crm.rc.utils
+com.alepo.se.crm.rc.utils.tools.ajax
+com.alepo.se.crm.rc.wrapper
