@@ -1,0 +1,7 @@
+com.alepo.se.notification.aspect
+com.alepo.se.notification.model.impl
+com.alepo.se.notification.service.base
+com.alepo.se.notification.service.http
+com.alepo.se.notification.service.impl
+com.alepo.se.notification.service.persistence.impl
+com.alepo.se.notification.service.persistence.impl.constants
