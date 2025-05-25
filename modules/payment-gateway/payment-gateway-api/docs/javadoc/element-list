@@ -1,0 +1,12 @@
+com.alepo.se.crm.pg.cron
+com.alepo.se.crm.pg.directdebit
+com.alepo.se.crm.pg.directdebit.pojo
+com.alepo.se.crm.pg.errorcodes
+com.alepo.se.crm.pg.exception
+com.alepo.se.crm.pg.model
+com.alepo.se.crm.pg.processors
+com.alepo.se.crm.pg.response
+com.alepo.se.crm.pg.service
+com.alepo.se.crm.pg.service.persistence
+com.alepo.se.crm.pg.util
+com.alepo.se.crm.pg.wrapper
