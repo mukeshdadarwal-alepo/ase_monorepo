@@ -1,0 +1,14 @@
+com.alepo.se.batchjob.bulkprocess
+com.alepo.se.batchjob.bulkprocess.util
+com.alepo.se.batchjob.bulkprocess.vo
+com.alepo.se.batchjob.exception
+com.alepo.se.batchjob.importutil
+com.alepo.se.batchjob.importutil.exception
+com.alepo.se.batchjob.importutil.export.ems
+com.alepo.se.batchjob.importutil.helper
+com.alepo.se.batchjob.importutil.vo
+com.alepo.se.batchjob.model
+com.alepo.se.batchjob.processor
+com.alepo.se.batchjob.service
+com.alepo.se.batchjob.service.persistence
+com.alepo.se.batchjob.wrapper
