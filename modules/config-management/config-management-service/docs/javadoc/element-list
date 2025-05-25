@@ -1,0 +1,6 @@
+com.alepo.se.config.management.model.impl
+com.alepo.se.config.management.service.base
+com.alepo.se.config.management.service.http
+com.alepo.se.config.management.service.impl
+com.alepo.se.config.management.service.persistence.impl
+com.alepo.se.config.management.service.persistence.impl.constants

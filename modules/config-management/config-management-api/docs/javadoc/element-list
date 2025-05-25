@@ -1,0 +1,10 @@
+com.alepo.se.config.management.cm.hooks
+com.alepo.se.config.management.cm.notify
+com.alepo.se.config.management.exception
+com.alepo.se.config.management.factory
+com.alepo.se.config.management.helpers
+com.alepo.se.config.management.intf
+com.alepo.se.config.management.model
+com.alepo.se.config.management.service
+com.alepo.se.config.management.service.persistence
+com.alepo.se.config.management.wrapper
