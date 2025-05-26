@@ -8,16 +8,16 @@ import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.dao.orm.ORMException;
 import com.liferay.portal.kernel.model.Region;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.RegionServiceUtil;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
@@ -119,7 +119,9 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
                 if (!ctx.containsKey("state"))
                 {
                     String state = "Agrigento";
-                    List<Region> regions = RegionServiceUtil.getRegions(true);
+                    long companyId = CompanyThreadLocal.getCompanyId();
+                    List<Region> regions = RegionServiceUtil.getRegions(true).stream().filter(region -> region.getCompanyId() == companyId)
+                            .collect(Collectors.toList());
                     for (Region region : regions)
                     {
                         if (region.getName().equalsIgnoreCase(state))
@@ -129,6 +131,11 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
                             break;
                         }
                     }
+                }
+                // Reset GL codes in case of external tax service
+                if (taxTypes.isUseExternalTaxService())
+                {
+                    resetTaxTypeGlCodes(ctx);
                 }
             }
         }
@@ -158,6 +165,21 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
             throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_INVALID_PARAMETER_VALUE, invoTarget,
                     invoTarget.getMessage());
         }
+    }
+
+
+    /**
+     * Resets the GL codes for tax types to 0. This method resets taxOneGlCode,
+     * taxTwoGlCode and taxThreeGlCode fields when external tax service is used.
+     *
+     * @param taxTypes The tax types object containing GL codes to reset.
+     */
+    private void resetTaxTypeGlCodes(DelegateContext ctx)
+    {
+        ctx.setValue("taxOneGlCode", "0");
+        ctx.setValue("taxTwoGlCode", "0");
+        ctx.setValue("taxThreeGlCode", "0");
+        logger_.info("Reset tax GL codes to 0 for external tax service");
     }
 
 
