@@ -385,7 +385,7 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 				Object[] values = (Object[]) obj;
 				logger.info("values - "+ Arrays.toString(values) + "for "+item);
 				if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.")
-						|| entityAttr.startsWith("[aip]table.") /* || entityAttr.startsWith("[d]table.") */) {
+						|| entityAttr.startsWith("[aip]table.")/* || entityAttr.startsWith("[d]table.") */) {
 					if (values[resultArrayIndex] == null) {
 						jsonObject.put(dataColumnName.get(i), valueToDisplay(entityAttr, ""));
 					} else if (entityAttr.equalsIgnoreCase("table.a.kbDeducted")) {
