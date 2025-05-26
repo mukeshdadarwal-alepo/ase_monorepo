@@ -16,7 +16,9 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -26,6 +28,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Optional;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -108,6 +111,8 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
             MDCHelper.put("subscriberId", this.subscriberId);
             MDCHelper.put("RequestId", this.requestId);
             MDCHelper.put("companyId", String.valueOf(this.companyId));
+            Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                    .ifPresent(webId -> MDCHelper.put("webId", webId));
             CompanyThreadLocal.setCompanyId(this.companyId);
             while (actionLogList != null && !actionLogList.isEmpty())
             {

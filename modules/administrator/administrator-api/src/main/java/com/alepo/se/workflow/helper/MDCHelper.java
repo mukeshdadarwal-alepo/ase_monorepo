@@ -2,10 +2,13 @@ package com.alepo.se.workflow.helper;
 
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.apache.commons.lang.StringUtils;
@@ -33,6 +36,7 @@ public class MDCHelper
     public static String USER_ID = "userId";
     public static String TRANSACTION_ID = "transactionId";
     public static String COMPANY_ID = "companyId";
+    public static String WEB_ID = "webId";
 
 
     /**
@@ -51,6 +55,8 @@ public class MDCHelper
         MDC.put(SUBSCRIBER_ID, subscriberId);
         MDC.put(REQUEST_ID, getRequestId(context));
         MDC.put(COMPANY_ID, String.valueOf(CompanyThreadLocal.getCompanyId()));
+        Optional.ofNullable(CompanyThreadLocal.getCompanyId()).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                .ifPresent(webId -> MDCHelper.put("webId", webId));
     }
 
 
@@ -101,6 +107,7 @@ public class MDCHelper
         MDC.remove(SUBSCRIBER_ID);
         MDC.remove(REQUEST_ID);
         MDC.remove(COMPANY_ID);
+        MDC.remove(WEB_ID);
     }
 
 
