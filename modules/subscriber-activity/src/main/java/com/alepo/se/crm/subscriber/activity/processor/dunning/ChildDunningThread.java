@@ -8,10 +8,13 @@ import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
@@ -81,6 +84,8 @@ public class ChildDunningThread extends Thread
             MDCHelper.put("RequestId", transactionId);
             MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
             MDCHelper.put("companyId", Long.toString(companyId));
+            Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                    .ifPresent(webId -> MDCHelper.put("webId", webId));
             UserObjectThreadLocal.setObject(this.userThreadObject);
             CompanyThreadLocal.setCompanyId(companyId);
             String operationType = String.valueOf(ctx.getStringValue("operationType"));

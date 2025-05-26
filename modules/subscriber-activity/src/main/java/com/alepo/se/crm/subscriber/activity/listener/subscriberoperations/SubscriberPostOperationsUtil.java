@@ -12,7 +12,11 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
+
+import java.util.Optional;
 
 
 /**
@@ -55,6 +59,8 @@ public class SubscriberPostOperationsUtil implements Runnable
         MDCHelper.put("RequestId", requestId);
         MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
         MDCHelper.put("companyId", Long.toString(companyId));
+        Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                .ifPresent(webId -> MDCHelper.put("webId", webId));
         this.companyId = companyId;
     }
 

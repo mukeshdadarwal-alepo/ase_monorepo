@@ -35,13 +35,16 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Map.Entry;
 import java.util.UUID;
 
@@ -112,6 +115,8 @@ public class InitiatePromotionalOfferProcessor implements Runnable
         {
             MDCHelper.put("RequestId", requestId);
             MDCHelper.put("companyId", Long.toString(companyId));
+            Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                    .ifPresent(webId -> MDCHelper.put("webId", webId));
             CompanyThreadLocal.setCompanyId(companyId);
             UserObjectThreadLocal.setObject(this.userThreadObject);
             InitiatePromotionalOfferProcessor.initiatePromotionalOffer(ctx);
