@@ -144,6 +144,10 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
         attributes.put("tags", getTags());
         attributes.put("userSubCategory", getUserSubCategory());
         attributes.put("taxExemptionCode", getTaxExemptionCode());
+        attributes.put("paymentGatewayIndex", getPaymentGatewayIndex());
+        attributes.put("isAutoDebitEnabled", isIsAutoDebitEnabled());
+        attributes.put("paymentGatewayCustomerId", getPaymentGatewayCustomerId());
+        attributes.put("paymentGatewayTokenId", getPaymentGatewayTokenId());
         return attributes;
     }
 
@@ -665,6 +669,26 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
         if (taxExemptionCode != null)
         {
             setTaxExemptionCode(taxExemptionCode);
+        }
+        String paymentGatewayIndex = (String) attributes.get("paymentGatewayIndex");
+        if (paymentGatewayIndex != null)
+        {
+            setPaymentGatewayIndex(paymentGatewayIndex);
+        }
+        Boolean isAutoDebitEnabled = (Boolean) attributes.get("isAutoDebitEnabled");
+        if (isAutoDebitEnabled != null)
+        {
+            setIsAutoDebitEnabled(isAutoDebitEnabled);
+        }
+        String paymentGatewayCustomerId = (String) attributes.get("paymentGatewayCustomerId");
+        if (paymentGatewayCustomerId != null)
+        {
+            setPaymentGatewayCustomerId(paymentGatewayCustomerId);
+        }
+        String paymentGatewayTokenId = (String) attributes.get("paymentGatewayTokenId");
+        if (paymentGatewayTokenId != null)
+        {
+            setPaymentGatewayTokenId(paymentGatewayTokenId);
         }
     }
 
@@ -1494,6 +1518,18 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
 
 
     /**
+     * Returns the is auto debit enabled of this subscriber detail.
+     *
+     * @return the is auto debit enabled of this subscriber detail
+     */
+    @Override
+    public boolean getIsAutoDebitEnabled()
+    {
+        return model.getIsAutoDebitEnabled();
+    }
+
+
+    /**
      * Checks if the current date is the birthday of the user associated with this object.
      * This method can be used to trigger birthday specific promotions or messages.
      *
@@ -1688,6 +1724,42 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     public String getParentUserID()
     {
         return model.getParentUserID();
+    }
+
+
+    /**
+     * Returns the payment gateway customer ID of this subscriber detail.
+     *
+     * @return the payment gateway customer ID of this subscriber detail
+     */
+    @Override
+    public String getPaymentGatewayCustomerId()
+    {
+        return model.getPaymentGatewayCustomerId();
+    }
+
+
+    /**
+     * Returns the payment gateway index of this subscriber detail.
+     *
+     * @return the payment gateway index of this subscriber detail
+     */
+    @Override
+    public String getPaymentGatewayIndex()
+    {
+        return model.getPaymentGatewayIndex();
+    }
+
+
+    /**
+     * Returns the payment gateway token ID of this subscriber detail.
+     *
+     * @return the payment gateway token ID of this subscriber detail
+     */
+    @Override
+    public String getPaymentGatewayTokenId()
+    {
+        return model.getPaymentGatewayTokenId();
     }
 
 
@@ -2114,6 +2186,19 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {
         return model.isAffiliateSubscriber();
+    }
+
+
+    /**
+     * Returns <code>true</code> if this subscriber detail is is auto debit enabled.
+     *
+     * @return <code>true</code> if this subscriber detail is is auto debit enabled;
+     *         <code>false</code> otherwise
+     */
+    @Override
+    public boolean isIsAutoDebitEnabled()
+    {
+        return model.isIsAutoDebitEnabled();
     }
 
 
@@ -2934,6 +3019,18 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
 
 
     /**
+     * Sets whether this subscriber detail is is auto debit enabled.
+     *
+     * @param isAutoDebitEnabled the is auto debit enabled of this subscriber detail
+     */
+    @Override
+    public void setIsAutoDebitEnabled(boolean isAutoDebitEnabled)
+    {
+        model.setIsAutoDebitEnabled(isAutoDebitEnabled);
+    }
+
+
+    /**
      * Sets whether this subscriber detail is is mbr.
      *
      * @param isMbr the is mbr of this subscriber detail
@@ -3100,6 +3197,43 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     public void setParentUserID(String parentUserID)
     {
         model.setParentUserID(parentUserID);
+    }
+
+
+    /**
+     * Sets the payment gateway customer ID of this subscriber detail.
+     *
+     * @param paymentGatewayCustomerId the payment gateway customer ID of this subscriber
+     *            detail
+     */
+    @Override
+    public void setPaymentGatewayCustomerId(String paymentGatewayCustomerId)
+    {
+        model.setPaymentGatewayCustomerId(paymentGatewayCustomerId);
+    }
+
+
+    /**
+     * Sets the payment gateway index of this subscriber detail.
+     *
+     * @param paymentGatewayIndex the payment gateway index of this subscriber detail
+     */
+    @Override
+    public void setPaymentGatewayIndex(String paymentGatewayIndex)
+    {
+        model.setPaymentGatewayIndex(paymentGatewayIndex);
+    }
+
+
+    /**
+     * Sets the payment gateway token ID of this subscriber detail.
+     *
+     * @param paymentGatewayTokenId the payment gateway token ID of this subscriber detail
+     */
+    @Override
+    public void setPaymentGatewayTokenId(String paymentGatewayTokenId)
+    {
+        model.setPaymentGatewayTokenId(paymentGatewayTokenId);
     }
 
 

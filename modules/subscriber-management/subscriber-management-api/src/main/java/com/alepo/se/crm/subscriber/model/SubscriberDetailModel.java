@@ -1806,4 +1806,81 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>, Shar
      * @param taxExemptionCode the tax exemption code of this subscriber detail
      */
     public void setTaxExemptionCode(String taxExemptionCode);
+
+
+    /**
+     * Returns the payment gateway index of this subscriber detail.
+     *
+     * @return the payment gateway index of this subscriber detail
+     */
+    @AutoEscape
+    public String getPaymentGatewayIndex();
+
+
+    /**
+     * Sets the payment gateway index of this subscriber detail.
+     *
+     * @param paymentGatewayIndex the payment gateway index of this subscriber detail
+     */
+    public void setPaymentGatewayIndex(String paymentGatewayIndex);
+
+
+    /**
+     * Returns the is auto debit enabled of this subscriber detail.
+     *
+     * @return the is auto debit enabled of this subscriber detail
+     */
+    public boolean getIsAutoDebitEnabled();
+
+
+    /**
+     * Returns <code>true</code> if this subscriber detail is is auto debit enabled.
+     *
+     * @return <code>true</code> if this subscriber detail is is auto debit enabled;
+     *         <code>false</code> otherwise
+     */
+    public boolean isIsAutoDebitEnabled();
+
+
+    /**
+     * Sets whether this subscriber detail is is auto debit enabled.
+     *
+     * @param isAutoDebitEnabled the is auto debit enabled of this subscriber detail
+     */
+    public void setIsAutoDebitEnabled(boolean isAutoDebitEnabled);
+
+
+    /**
+     * Returns the payment gateway customer ID of this subscriber detail.
+     *
+     * @return the payment gateway customer ID of this subscriber detail
+     */
+    @AutoEscape
+    public String getPaymentGatewayCustomerId();
+
+
+    /**
+     * Sets the payment gateway customer ID of this subscriber detail.
+     *
+     * @param paymentGatewayCustomerId the payment gateway customer ID of this subscriber
+     *            detail
+     */
+    public void setPaymentGatewayCustomerId(String paymentGatewayCustomerId);
+
+
+    /**
+     * Returns the payment gateway token ID of this subscriber detail.
+     *
+     * @return the payment gateway token ID of this subscriber detail
+     */
+    @AutoEscape
+    public String getPaymentGatewayTokenId();
+
+
+    /**
+     * Sets the payment gateway token ID of this subscriber detail.
+     *
+     * @param paymentGatewayTokenId the payment gateway token ID of this subscriber detail
+     */
+    public void setPaymentGatewayTokenId(String paymentGatewayTokenId);
 }

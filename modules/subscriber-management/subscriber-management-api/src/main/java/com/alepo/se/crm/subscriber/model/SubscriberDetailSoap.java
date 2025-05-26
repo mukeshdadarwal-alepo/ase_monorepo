@@ -136,6 +136,10 @@ public class SubscriberDetailSoap implements Serializable
         soapModel.setTags(model.getTags());
         soapModel.setUserSubCategory(model.getUserSubCategory());
         soapModel.setTaxExemptionCode(model.getTaxExemptionCode());
+        soapModel.setPaymentGatewayIndex(model.getPaymentGatewayIndex());
+        soapModel.setIsAutoDebitEnabled(model.isIsAutoDebitEnabled());
+        soapModel.setPaymentGatewayCustomerId(model.getPaymentGatewayCustomerId());
+        soapModel.setPaymentGatewayTokenId(model.getPaymentGatewayTokenId());
         return soapModel;
     }
 
@@ -1445,6 +1449,60 @@ public class SubscriberDetailSoap implements Serializable
         _taxExemptionCode = taxExemptionCode;
     }
 
+
+    public String getPaymentGatewayIndex()
+    {
+        return _paymentGatewayIndex;
+    }
+
+
+    public void setPaymentGatewayIndex(String paymentGatewayIndex)
+    {
+        _paymentGatewayIndex = paymentGatewayIndex;
+    }
+
+
+    public boolean getIsAutoDebitEnabled()
+    {
+        return _isAutoDebitEnabled;
+    }
+
+
+    public boolean isIsAutoDebitEnabled()
+    {
+        return _isAutoDebitEnabled;
+    }
+
+
+    public void setIsAutoDebitEnabled(boolean isAutoDebitEnabled)
+    {
+        _isAutoDebitEnabled = isAutoDebitEnabled;
+    }
+
+
+    public String getPaymentGatewayCustomerId()
+    {
+        return _paymentGatewayCustomerId;
+    }
+
+
+    public void setPaymentGatewayCustomerId(String paymentGatewayCustomerId)
+    {
+        _paymentGatewayCustomerId = paymentGatewayCustomerId;
+    }
+
+
+    public String getPaymentGatewayTokenId()
+    {
+        return _paymentGatewayTokenId;
+    }
+
+
+    public void setPaymentGatewayTokenId(String paymentGatewayTokenId)
+    {
+        _paymentGatewayTokenId = paymentGatewayTokenId;
+    }
+
     private long _companyId;
     private long _userIndex;
     private String _firstName;
@@ -1548,4 +1606,8 @@ public class SubscriberDetailSoap implements Serializable
     private String _tags;
     private String _userSubCategory;
     private String _taxExemptionCode;
+    private String _paymentGatewayIndex;
+    private boolean _isAutoDebitEnabled;
+    private String _paymentGatewayCustomerId;
+    private String _paymentGatewayTokenId;
 }
