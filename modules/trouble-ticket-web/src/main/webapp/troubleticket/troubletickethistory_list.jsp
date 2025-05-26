@@ -63,14 +63,14 @@ $(document).ready(function() {
 
 <alepo-datatable:datatable tableIdentifier="oTableTroubleTicketsHistory"
 	datatableColumns="
-		[d]table.TROUBLETICKETS.historyDate,
+		table.TROUBLETICKETS.historyDate,
 		table.TROUBLETICKETS.operator,
 		table.TROUBLETICKETS.problemDescription,
 		table.TROUBLETICKETS.resoultionDescription,
 		table.TROUBLETICKETS.severity,
 		table.TROUBLETICKETS.status,
-		[d]table.TROUBLETICKETS.lastStatusUpdateTime,
-		[d]table.TROUBLETICKETS.createDate,
+		table.TROUBLETICKETS.lastStatusUpdateTime,
+		table.TROUBLETICKETS.createDate,
 		table.TROUBLETICKETS.createdBy,
 		table.CATEGORY.TTCATEGORYNAME,
 		table.ASSIGNEDUSER.SCREENNAME,

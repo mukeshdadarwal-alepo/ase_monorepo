@@ -53,7 +53,7 @@ function attachmentDetails(row){
 	datatableColumns="
 		checkbox,
 		table.ticketattachments.attachmentIndex,
-		[d]table.ticketattachments.createdDate,
+		table.ticketattachments.createdDate,
 		table.ticketattachments.description,
 		table.ticketattachments.filename,
 		table.ticketattachments.contentLength,
