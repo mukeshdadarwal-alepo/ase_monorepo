@@ -536,6 +536,9 @@
 		<field name="LastModify" type="Date" />
 		<field name="SubscriptionIndex" type="int" />
 		<field name="LasthistoryIndex" type="int" />
+		<field name="taxExemptionCode" type="String" />
+		<field name="taxSitusRule" type="String" />
+		<field name="regulatoryCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping">
 		<field name="companyId" type="long" />
