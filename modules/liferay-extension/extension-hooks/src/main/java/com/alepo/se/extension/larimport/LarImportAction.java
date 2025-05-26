@@ -102,6 +102,7 @@ public class LarImportAction
     private ExportImportService _exportImportService;
     private static final Log _logger = LogFactoryUtil.getLog(LarImportAction.class);
     static final String ALEPO_DEFAULT_GROUP_NAME = "admin";
+    public static final String LEGACY_APPLICATION = "legacy.application";
 
 
     public void processLarImport(Company company)
@@ -134,8 +135,11 @@ public class LarImportAction
 
     private void processAdminLarImport(String larBasePath, Company company)
     {
-        File adminLarFile = new File(larBasePath + File.separator + "AdminSite.lar");
-        File importedAdminLarFile = new File(adminLarFile.getParent() + File.separator + "imported" + File.separator + "AdminSite.lar");
+        boolean isLegacyApplication = Boolean.parseBoolean(PropsUtil.get(LEGACY_APPLICATION));
+        boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
+        String larFileName = (isLegacyApplication && !isDefaultTenant) ? "AdminLegacySite.lar" : "AdminSite.lar";
+        File adminLarFile = new File(larBasePath + File.separator + larFileName);
+        File importedAdminLarFile = new File(adminLarFile.getParent() + File.separator + "imported" + File.separator + larFileName);
         if (adminLarFile.exists() && !importedAdminLarFile.exists())
         {
             _logger.info("Lar file found for 'Admin' Site, importing - " + adminLarFile.getAbsolutePath());

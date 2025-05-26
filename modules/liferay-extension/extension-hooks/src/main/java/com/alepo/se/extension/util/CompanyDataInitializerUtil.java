@@ -14,8 +14,8 @@ import com.liferay.portal.kernel.util.StringUtil;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 
@@ -25,6 +25,7 @@ public class CompanyDataInitializerUtil
     private static final Log LOGGER = LogFactoryUtil.getLog(CompanyDataInitializerUtil.class);
     private static final String DB_NAME = getDatabaseName();
     private static final long DEFAULT_COMPANY_ID = 0;
+    private static final String LEGACY_APPLICATION = "legacy.application";
 
 
     private static List<String> getSeedTables()
@@ -147,6 +148,10 @@ public class CompanyDataInitializerUtil
             {
                 updateEventTypeReferences();
             }
+            else if (Boolean.parseBoolean(PropsUtil.get(LEGACY_APPLICATION)) && tableName.equalsIgnoreCase("customerviewtabs"))
+            {
+                activateCustomerViewTabs();
+            }
         }
         catch (Exception e)
         {
@@ -159,6 +164,24 @@ public class CompanyDataInitializerUtil
                 LOGGER.error("Error initializing data for table " + tableName, e);
                 throw e;
             }
+        }
+    }
+
+
+    private static void activateCustomerViewTabs()
+    {
+        try
+        {
+            StringBuilder queryBuilder = new StringBuilder();
+            queryBuilder.append("UPDATE customerviewtabs SET ACTIVE = 1 ");
+            queryBuilder.append("WHERE companyId = ").append(CompanyThreadLocal.getCompanyId());
+            String updateQuery = queryBuilder.toString();
+            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            LOGGER.info("Successfully activated customer view tabs");
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error activating customer view tabs: ", e);
         }
     }
 
