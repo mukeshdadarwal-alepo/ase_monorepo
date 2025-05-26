@@ -926,68 +926,40 @@
     </preConditions>
     
     <!-- Add parentBillSectionIndex column to BillsSections -->
-    <addColumn tableName="BillsSections">
-        <column name="parentBillSectionIndex" type="SMALLINT(6)" defaultValueNumeric="-1"/>
-    </addColumn>
+    <sql><![CDATA[
+        ALTER TABLE BillsSections ADD COLUMN parentBillSectionIndex SMALLINT(6) DEFAULT -1;
+    ]]></sql>
     
     <!-- Add parentBillSectionIndex column to TestBillsSections -->
-    <addColumn tableName="TestBillsSections">
-        <column name="parentBillSectionIndex" type="SMALLINT(6)" defaultValueNumeric="-1"/>
-    </addColumn>
-    
-    <!-- Add UseExternalTaxService flag to TaxTypes -->
-    <addColumn tableName="TaxTypes">
-        <column name="UseExternalTaxService" type="TINYINT(4)" defaultValueNumeric="0"/>
-    </addColumn>
-    
-    <!-- Add TaxExemptionCode column to UserDetails -->
-    <addColumn tableName="UserDetails">
-        <column name="TaxExemptionCode" type="VARCHAR(128)" defaultValue="'00'"/>
-    </addColumn>
+    <sql><![CDATA[
+        ALTER TABLE TestBillsSections ADD COLUMN parentBillSectionIndex SMALLINT(6) DEFAULT -1;
+    ]]></sql>
     
     <!-- Adds taxTransId column to Bills table with VARCHAR(128) and default NULL. -->
-    <addColumn tableName="Bills">
-        <column name="taxTransId" type="VARCHAR(128)" defaultValue="NULL">
-            <constraints nullable="true"/>
-        </column>
-    </addColumn>
+    <sql><![CDATA[
+        ALTER TABLE Bills ADD COLUMN taxTransId VARCHAR(128) DEFAULT NULL;
+    ]]></sql>
     
     <!-- Adds taxTransId column to TestBills table with VARCHAR(128) and default NULL. -->
-    <addColumn tableName="TestBills">
-        <column name="taxTransId" type="VARCHAR(128)" defaultValue="NULL">
-            <constraints nullable="true"/>
-        </column>
-    </addColumn>
+    <sql><![CDATA[
+        ALTER TABLE TestBills ADD COLUMN taxTransId VARCHAR(128) DEFAULT NULL;
+    ]]></sql>
 
-    <!-- Add tax columns to ServicesTransactions -->
-    <addColumn tableName="ServicesTransactions">
-        <column name="TaxExemptionCode" type="VARCHAR(32)" defaultValue="NULL">
-            <constraints nullable="true"/>
-        </column>
-        <column name="TaxSitusRule" type="VARCHAR(32)" defaultValue="NULL">
-            <constraints nullable="true"/>
-        </column>
-        <column name="RegulatoryCode" type="VARCHAR(32)" defaultValue="NULL">
-            <constraints nullable="true"/>
-        </column>
-    </addColumn>
-   
     <!-- Increase length of Remark column -->
-    <modifyDataType tableName="BillsSections" columnName="Remark" newDataType="VARCHAR(512)"/> 
-    <modifyDataType tableName="TestBillsSections" columnName="Remark" newDataType="VARCHAR(512)"/> 
+    <sql><![CDATA[
+        ALTER TABLE BillsSections MODIFY COLUMN Remark VARCHAR(512);
+        ALTER TABLE TestBillsSections MODIFY COLUMN Remark VARCHAR(512);
+    ]]></sql> 
     
     <rollback>
-        <dropColumn tableName="BillsSections" columnName="parentBillSectionIndex"/>
-        <dropColumn tableName="TestBillsSections" columnName="parentBillSectionIndex"/>
-        <dropColumn tableName="TaxTypes" columnName="UseExternalTaxService"/>
-        <dropColumn tableName="UserDetails" columnName="TaxExemptionCode"/>
-        <dropColumn tableName="Bills" columnName="taxTransId"/>
-        <dropColumn tableName="TestBills" columnName="taxTransId"/>
-        <dropColumn tableName="ServicesTransactions" columnName="TaxExemptionCode"/>
-        <dropColumn tableName="ServicesTransactions" columnName="TaxSitusRule"/>
-        <dropColumn tableName="ServicesTransactions" columnName="RegulatoryCode"/>
-        <modifyDataType tableName="BillsSections" columnName="Remark" newDataType="VARCHAR(128)"/>
-        <modifyDataType tableName="TestBillsSections" columnName="Remark" newDataType="VARCHAR(128)"/>
+        <sql><![CDATA[
+            ALTER TABLE BillsSections DROP COLUMN parentBillSectionIndex;
+            ALTER TABLE TestBillsSections DROP COLUMN parentBillSectionIndex;
+            ALTER TABLE Bills DROP COLUMN taxTransId;
+            ALTER TABLE TestBills DROP COLUMN taxTransId;
+            ALTER TABLE BillsSections MODIFY COLUMN Remark VARCHAR(128);
+            ALTER TABLE TestBillsSections MODIFY COLUMN Remark VARCHAR(128);
+        ]]></sql>
     </rollback>
 </changeSet>
 
@@ -1001,48 +973,101 @@
     
     <comment>Creating table for mapping GL codes to external tax service transaction type codes</comment>
     
-    <createTable tableName="gltranstypemap">
-        <column name="id" type="INT UNSIGNED" autoIncrement="true">
-            <constraints primaryKey="true" nullable="false"/>
-        </column>
-        <column name="glCode" type="INT" remarks="GL code for the fee">
-            <constraints nullable="false"/>
-        </column>
-        <column name="feeName" type="VARCHAR(100)" remarks="Descriptive name of the fee">
-            <constraints nullable="false"/>
-        </column>
-        <column name="companyId" type="BIGINT" remarks="Company identifier">
-            <constraints nullable="false"/>
-        </column>
-        <column name="taxEngine" type="ENUM('suretax', 'avalara', 'onesource', 'custom')" remarks="Tax engine this mapping applies to">
-            <constraints nullable="false"/>
-        </column>
-        <column name="transTypeCode" type="VARCHAR(20)" remarks="Transaction type code used by the tax engine">
-            <constraints nullable="false"/>
-        </column>
-        <column name="description" type="TEXT" remarks="Detailed description of this mapping">
-            <constraints nullable="true"/>
-        </column>
-        <column name="createdAt" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
-            <constraints nullable="false"/>
-        </column>
-        <column name="updatedAt" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP">
-            <constraints nullable="false"/>
-        </column>
-    </createTable>
+    <sql><![CDATA[
+        CREATE TABLE gltranstypemap (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            glCode INT NOT NULL COMMENT 'GL code for the fee',
+            feeName VARCHAR(100) NOT NULL COMMENT 'Descriptive name of the fee',
+            companyId BIGINT NOT NULL COMMENT 'Company identifier',
+            taxEngine ENUM('suretax', 'avalara', 'onesource', 'custom') NOT NULL COMMENT 'Tax engine this mapping applies to',
+            transTypeCode VARCHAR(20) NOT NULL COMMENT 'Transaction type code used by the tax engine',
+            description TEXT COMMENT 'Detailed description of this mapping',
+            createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updatedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        );
+    ]]></sql>
     
-    <createIndex tableName="gltranstypemap" indexName="idxGlCompany" unique="true">
-        <column name="glCode"/>
-        <column name="feeName"/>
-        <column name="companyId"/>
-    </createIndex>
-    
-    <createIndex tableName="gltranstypemap" indexName="idxTransTypeCode">
-        <column name="transTypeCode"/>
-    </createIndex>
+    <sql><![CDATA[
+        CREATE UNIQUE INDEX idxGlCompany ON gltranstypemap (glCode, feeName, companyId);
+        CREATE INDEX idxTransTypeCode ON gltranstypemap (transTypeCode);
+    ]]></sql>
     
     <rollback>
-        <dropTable tableName="gltranstypemap"/>
+        <sql><![CDATA[
+            DROP TABLE IF EXISTS gltranstypemap;
+        ]]></sql>
+    </rollback>
+</changeSet>
+
+<!-- Company Bill Ranges Data Population -->
+<changeSet id="populate-company-bill-ranges-data" author="mangesh.sawant">
+    <preConditions onFail="MARK_RAN">
+        <tableExists tableName="CompanyBillRanges"/>
+        <sqlCheck expectedResult="0">
+            SELECT COUNT(*) FROM CompanyBillRanges WHERE companyId BETWEEN 1001 AND 1050
+        </sqlCheck>
+    </preConditions>
+    
+    <comment>Populating CompanyBillRanges with data for companies 1001-1050</comment>
+    
+    <sql><![CDATA[
+        INSERT INTO CompanyBillRanges (companyId, startRange, nextBillIndex, nextTestBillIndex, endRange) VALUES
+        (1001, 1, 1, 1, 1000000000),
+        (1002, 1000000001, 1000000001, 1000000001, 2000000000),
+        (1003, 2000000001, 2000000001, 2000000001, 3000000000),
+        (1004, 3000000001, 3000000001, 3000000001, 4000000000),
+        (1005, 4000000001, 4000000001, 4000000001, 5000000000),
+        (1006, 5000000001, 5000000001, 5000000001, 6000000000),
+        (1007, 6000000001, 6000000001, 6000000001, 7000000000),
+        (1008, 7000000001, 7000000001, 7000000001, 8000000000),
+        (1009, 8000000001, 8000000001, 8000000001, 9000000000),
+        (1010, 9000000001, 9000000001, 9000000001, 10000000000),
+        (1011, 10000000001, 10000000001, 10000000001, 11000000000),
+        (1012, 11000000001, 11000000001, 11000000001, 12000000000),
+        (1013, 12000000001, 12000000001, 12000000001, 13000000000),
+        (1014, 13000000001, 13000000001, 13000000001, 14000000000),
+        (1015, 14000000001, 14000000001, 14000000001, 15000000000),
+        (1016, 15000000001, 15000000001, 15000000001, 16000000000),
+        (1017, 16000000001, 16000000001, 16000000001, 17000000000),
+        (1018, 17000000001, 17000000001, 17000000001, 18000000000),
+        (1019, 18000000001, 18000000001, 18000000001, 19000000000),
+        (1020, 19000000001, 19000000001, 19000000001, 20000000000),
+        (1021, 20000000001, 20000000001, 20000000001, 21000000000),
+        (1022, 21000000001, 21000000001, 21000000001, 22000000000),
+        (1023, 22000000001, 22000000001, 22000000001, 23000000000),
+        (1024, 23000000001, 23000000001, 23000000001, 24000000000),
+        (1025, 24000000001, 24000000001, 24000000001, 25000000000),
+        (1026, 25000000001, 25000000001, 25000000001, 26000000000),
+        (1027, 26000000001, 26000000001, 26000000001, 27000000000),
+        (1028, 27000000001, 27000000001, 27000000001, 28000000000),
+        (1029, 28000000001, 28000000001, 28000000001, 29000000000),
+        (1030, 29000000001, 29000000001, 29000000001, 30000000000),
+        (1031, 30000000001, 30000000001, 30000000001, 31000000000),
+        (1032, 31000000001, 31000000001, 31000000001, 32000000000),
+        (1033, 32000000001, 32000000001, 32000000001, 33000000000),
+        (1034, 33000000001, 33000000001, 33000000001, 34000000000),
+        (1035, 34000000001, 34000000001, 34000000001, 35000000000),
+        (1036, 35000000001, 35000000001, 35000000001, 36000000000),
+        (1037, 36000000001, 36000000001, 36000000001, 37000000000),
+        (1038, 37000000001, 37000000001, 37000000001, 38000000000),
+        (1039, 38000000001, 38000000001, 38000000001, 39000000000),
+        (1040, 39000000001, 39000000001, 39000000001, 40000000000),
+        (1041, 40000000001, 40000000001, 40000000001, 41000000000),
+        (1042, 41000000001, 41000000001, 41000000001, 42000000000),
+        (1043, 42000000001, 42000000001, 42000000001, 43000000000),
+        (1044, 43000000001, 43000000001, 43000000001, 44000000000),
+        (1045, 44000000001, 44000000001, 44000000001, 45000000000),
+        (1046, 45000000001, 45000000001, 45000000001, 46000000000),
+        (1047, 46000000001, 46000000001, 46000000001, 47000000000),
+        (1048, 47000000001, 47000000001, 47000000001, 48000000000),
+        (1049, 48000000001, 48000000001, 48000000001, 49000000000),
+        (1050, 49000000001, 49000000001, 49000000001, 50000000000);
+    ]]></sql>
+    
+    <rollback>
+       <sql><![CDATA[
+            DELETE FROM CompanyBillRanges WHERE companyId BETWEEN 1001 AND 1050;
+        ]]></sql>
     </rollback>
 </changeSet>
 
