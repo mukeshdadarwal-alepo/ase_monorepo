@@ -2138,13 +2138,11 @@
 		<sql>
 			<![CDATA[
 				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('8', 'eSIM:0', 1, 'InventoryCategories', 'Configured parameters for eSIM', '', 0, 'Authorized System User,SI');
-				INSERT INTO provisioningtargetparameters (TARGETPARAMETERNAME,PROVISIONINGTARGETINDEX,DESCRIPTION) VALUES  ('ICCID',13,'ICCID'), ('IMSI',13,'IMSI'),('EID',13,'EID'),('MSISDN',13,'MSISDN'), ('ESIM',13,'ESIM');
 			]]>
 		</sql>
 		<rollback>
 			<sql><![CDATA[
 				DELETE FROM systemconfigurations WHERE CONFIGKEY = '8' and CONFIGGROUP = 'InventoryCategories';
-				DELETE FROM provisioningtargetparameters where PROVISIONINGTARGETINDEX = 13;
 			]]>
 			</sql>
 		</rollback>
@@ -2985,35 +2983,19 @@
     <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00_tag'>
         <tagDatabase tag='12.3.3_23Jan2025_16:50:00' />
     </changeSet>
-    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00'>
-        <comment>SER-12504 : Setting column 'PROVISIONINGTARGETINDEX' to auto increment in table provisioningtargets</comment>
-        <sql>
-            <![CDATA[
-            	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL AUTO_INCREMENT;
-            ]]>
-        </sql>
-        <rollback>
-            <sql>
-                <![CDATA[
-                	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL;
-                ]]>
-            </sql>
-        </rollback>
-    </changeSet>
-    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00_tag'>
-        <tagDatabase tag='12.3.3_28Jan2025_12:05:00' />
-    </changeSet>
     <changeSet author='shubham.mahajan' id='28Jan2025_12:10:00'>
         <comment>SER-10737 : Added new Provisioning Target for SM-DP+ server to activate eSIM</comment>
         <sql>
             <![CDATA[
-            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('SMDP Server', 'SMDP Server', 'SMDP Server API configuration', '11', '${smdp.endpoint}/gsma/rsp2/es2plus', '${smdp.username}', '${smdp.password}', '7', '0', '1', '0');
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES (13, 'SMDP Server', 'SMDP Server', 'SMDP Server API configuration', '11', '${smdp.endpoint}/gsma/rsp2/es2plus', '${smdp.username}', '${smdp.password}', '7', '0', '1', '0');
+            	INSERT INTO provisioningtargetparameters (TARGETPARAMETERNAME,PROVISIONINGTARGETINDEX,DESCRIPTION) VALUES  ('ICCID',13,'ICCID'), ('IMSI',13,'IMSI'),('EID',13,'EID'),('MSISDN',13,'MSISDN'), ('ESIM',13,'ESIM');
             ]]>
         </sql>
         <rollback>
             <sql>
                 <![CDATA[
                 	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'SMDP Server';
+                	DELETE FROM provisioningtargetparameters where PROVISIONINGTARGETINDEX = 13;
                 ]]>
             </sql>
         </rollback>
@@ -3025,7 +3007,7 @@
         <comment>SER-12504 : Added new Provisioning Target for Port-In Agent to which Port-In request details would be sent</comment>
         <sql>
             <![CDATA[
-            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('PortInAgent', 'PortInAgent', 'Port-In Agent', '12', '${portInAgent.endpoint}', '${portInAgent.username}', '${portInAgent.password}', '7', '0', '1', '0');
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES (14, 'PortInAgent', 'PortInAgent', 'Port-In Agent', '12', '${portInAgent.endpoint}', '${portInAgent.username}', '${portInAgent.password}', '7', '0', '1', '0');
             ]]>
         </sql>
         <rollback>
@@ -3420,6 +3402,25 @@
     <changeSet author='mukesh.dadarwal' id='26Dec2024_20:20:00_tag'>
         <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
+    
+    <changeSet author='shubham.mahajan' id='22April2025_12:20:00'>
+        <comment>SER-13093 : Updated webServiceEndpoint for AAA Provisioning Target</comment>
+        <sql>
+            <![CDATA[
+            	UPDATE provisioningtargets SET WEBSERVICEENDPOINT = 'http://${EMS_IP}:${EMS_PORT}/o/aaa-ems/v12.0/' WHERE (PROVISIONINGTARGETINDEX = '1');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	UPDATE provisioningtargets SET WEBSERVICEENDPOINT = 'http://172.17.10.90:7080/tunnel-web/axis/Portlet_ase_BusinessDomainService' WHERE (PROVISIONINGTARGETINDEX = '1');
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='22April2025_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_22April2025_12:20:00' />
+    </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_14:45:30'>
         <comment>SER-13237 : Adding TaxExemptionCode column to userdetails table</comment>
         <sql>
@@ -3734,5 +3735,47 @@
     </changeSet>
     <changeSet author='shubham.mahajan' id='19May2025_18:15:00_tag'>
         <tagDatabase tag='12.3.4_19May2025_18:15:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='16May2025_14:30:00'>
+        <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE userdetails ADD COLUMN paymentGatewayIndex VARCHAR(50); 
+                ALTER TABLE userdetails ADD COLUMN isAutoDebitEnabled TINYINT(4) DEFAULT 0; 
+                ALTER TABLE userdetails ADD COLUMN paymentGatewayCustomerId VARCHAR(50);
+                ALTER TABLE userdetails ADD COLUMN paymentGatewayTokenId VARCHAR(50);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE userdetails DROP COLUMN paymentGatewayIndex; 
+                    ALTER TABLE userdetails DROP COLUMN isAutoDebitEnabled; 
+                    ALTER TABLE userdetails DROP COLUMN paymentGatewayCustomerId; 
+                    ALTER TABLE userdetails DROP COLUMN paymentGatewayTokenId;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='16May2025_14:30:00_tag'>
+        <tagDatabase tag='12.3.4_16May2025_14:30:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='20May2025_10:15:30'>
+        <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('updateSubscriberDetailPayment', 'Update payment related details to subscriber details', 'paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId', 'com.alepo.se.crm.subscriber.model.SubscriberDetail', '0', '0', '1', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'updateSubscriberDetailPayment';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='20May2025_10:15:30_tag'>
+        <tagDatabase tag='13.3.4_20May2025_10:15:30' />
     </changeSet>
 </databaseChangeLog>
