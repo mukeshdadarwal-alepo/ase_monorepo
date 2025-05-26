@@ -3,10 +3,16 @@ package com.alepo.se.notification.messagebus.util;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.messaging.Message;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Optional;
 
 import javax.jms.JMSException;
 import javax.jms.ObjectMessage;
+
+import org.apache.commons.lang.math.NumberUtils;
 
 
 /**
@@ -59,6 +65,8 @@ public class NotificationMDCHelper
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
         MDCHelper.put("companyId", companyId);
+        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                .ifPresent(webId -> MDCHelper.put("webId", webId));
     }
 
 
@@ -104,5 +112,7 @@ public class NotificationMDCHelper
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
         MDCHelper.put("companyId", companyId);
+        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                .ifPresent(webId -> MDCHelper.put("webId", webId));
     }
 }
