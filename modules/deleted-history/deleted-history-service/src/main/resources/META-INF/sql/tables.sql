@@ -433,7 +433,8 @@ create table userdetailshistory (
 	ShippingState VARCHAR(75) null,
 	ShippingCountry VARCHAR(75) null,
 	ShippingZip VARCHAR(75) null,
-	tags VARCHAR(75) null
+	tags VARCHAR(75) null,
+	TaxExemptionCode VARCHAR(75) null
 );
 
 create table usershistory (

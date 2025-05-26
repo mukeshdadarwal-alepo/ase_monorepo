@@ -64,7 +64,7 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(209);
+        StringBundler sb = new StringBundler(211);
         sb.append("{companyId=");
         sb.append(companyId);
         sb.append(", historyDate=");
@@ -273,6 +273,8 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
         sb.append(shippingzip);
         sb.append(", tags=");
         sb.append(tags);
+        sb.append(", taxExemptionCode=");
+        sb.append(taxExemptionCode);
         sb.append("}");
         return sb.toString();
     }
@@ -995,6 +997,14 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
         {
             subscriberDetailHistoryImpl.setTags(tags);
         }
+        if (taxExemptionCode == null)
+        {
+            subscriberDetailHistoryImpl.setTaxExemptionCode("");
+        }
+        else
+        {
+            subscriberDetailHistoryImpl.setTaxExemptionCode(taxExemptionCode);
+        }
         subscriberDetailHistoryImpl.resetOriginalValues();
         return subscriberDetailHistoryImpl;
     }
@@ -1107,6 +1117,7 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
         shippingcountry = objectInput.readUTF();
         shippingzip = objectInput.readUTF();
         tags = objectInput.readUTF();
+        taxExemptionCode = objectInput.readUTF();
     }
 
 
@@ -1749,6 +1760,14 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
         {
             objectOutput.writeUTF(tags);
         }
+        if (taxExemptionCode == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(taxExemptionCode);
+        }
     }
 
     public long companyId;
@@ -1855,4 +1874,5 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     public String shippingcountry;
     public String shippingzip;
     public String tags;
+    public String taxExemptionCode;
 }

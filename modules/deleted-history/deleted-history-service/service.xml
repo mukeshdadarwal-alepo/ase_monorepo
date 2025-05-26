@@ -111,6 +111,7 @@
 		<column name="shippingcountry" type="String" db-name="ShippingCountry" />
 		<column name="shippingzip" type="String" db-name="ShippingZip" />
 		<column name="tags" type="String" db-name="tags" />
+		<column name="taxExemptionCode" type="String" db-name="TaxExemptionCode" />
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />

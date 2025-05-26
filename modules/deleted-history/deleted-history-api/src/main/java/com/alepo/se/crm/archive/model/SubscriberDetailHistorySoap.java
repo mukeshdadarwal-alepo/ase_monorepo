@@ -137,6 +137,7 @@ public class SubscriberDetailHistorySoap implements Serializable
         soapModel.setShippingcountry(model.getShippingcountry());
         soapModel.setShippingzip(model.getShippingzip());
         soapModel.setTags(model.getTags());
+        soapModel.setTaxExemptionCode(model.getTaxExemptionCode());
         return soapModel;
     }
 
@@ -1452,6 +1453,18 @@ public class SubscriberDetailHistorySoap implements Serializable
         _tags = tags;
     }
 
+
+    public String getTaxExemptionCode()
+    {
+        return _taxExemptionCode;
+    }
+
+
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        _taxExemptionCode = taxExemptionCode;
+    }
+
     private long _companyId;
     private Date _historyDate;
     private long _userIndex;
@@ -1556,4 +1569,5 @@ public class SubscriberDetailHistorySoap implements Serializable
     private String _shippingcountry;
     private String _shippingzip;
     private String _tags;
+    private String _taxExemptionCode;
 }

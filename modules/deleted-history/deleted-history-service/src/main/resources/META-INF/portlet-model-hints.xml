@@ -127,6 +127,7 @@
 		<field name="shippingcountry" type="String" />
 		<field name="shippingzip" type="String" />
 		<field name="tags" type="String" />
+		<field name="taxExemptionCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.archive.model.SubscriberHistory">
 		<field name="companyId" type="long" />
