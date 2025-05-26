@@ -1,6 +1,7 @@
 package com.alepo.se.crm.provisioning.webhook.listener;
 
 import com.alepo.se.administrator.utils.Result;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.alepo.se.crm.provisioning.webhook.producer.EventMessageProducer;
 import com.alepo.se.crm.subscriber.constants.ProvisioningConstants;
@@ -18,6 +19,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.osgi.framework.BundleContext;
@@ -63,10 +65,10 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
                 eventName = "subscriber.updated";
                 className = Subscriber.class.getName();
             }
-            else if (ctx.containsKey("event.create.service"))
+            if (ctx.containsKey("event.create.service"))
             {
                 eventName = "servicetransaction.purchased";
-                className = ServicesTransactions.class.getName();
+                className = "com.alepo.se.crm.subscriber.model.Service";
             }
             else if (ctx.containsKey("event.update.service"))
             {
@@ -94,9 +96,15 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             }
             if (ctx.containsKey(ServicesTransactions.class.getName()))
             {
-                ServicesTransactions servicesTransactions = (ServicesTransactions) ctx.getValue(ServicesTransactions.class.getName());
-                modelData.putAll(servicesTransactions.getModelAttributes());
-                subscriber = SubscriberLocalServiceUtil.getSubscriber(servicesTransactions.getUserIndex());
+                @SuppressWarnings("unchecked")
+                List<ServicesTransactions> servicesTransactionsList = (List<ServicesTransactions>) ctx.getValue(ServicesTransactions.class.getName());
+                int idx = 1;
+                for (ServicesTransactions servicesTransactions : servicesTransactionsList)
+                {
+                    modelData.put("service" + idx, servicesTransactions.getServiceTransactionIndex());
+                    idx++;
+                }
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(servicesTransactionsList.get(0).getUserIndex());
             }
             logger.info("Subscriber created: " + subscriber.getSubscriberId());
             Map<String, Object> subscriberAttributes = extractModelData(subscriber);
