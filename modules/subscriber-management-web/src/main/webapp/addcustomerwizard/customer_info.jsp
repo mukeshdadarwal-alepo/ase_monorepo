@@ -193,7 +193,7 @@
                                 class="email"/>
                         </alepo-core:div>
                     </alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="col-md-6 pb-2" dependson="taxExemptionCode">
     					<alepo-core:div class="row">
         					<label><alepo-core:message key="TAX_EXEMPTION_CODE"/></label>
     					</alepo-core:div>
