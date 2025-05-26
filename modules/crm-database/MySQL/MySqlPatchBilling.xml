@@ -926,40 +926,40 @@
     </preConditions>
     
     <!-- Add parentBillSectionIndex column to BillsSections -->
-    <addColumn tableName="BillsSections">
-        <column name="parentBillSectionIndex" type="SMALLINT(6)" defaultValueNumeric="-1"/>
-    </addColumn>
+    <sql><![CDATA[
+        ALTER TABLE BillsSections ADD COLUMN parentBillSectionIndex SMALLINT(6) DEFAULT -1;
+    ]]></sql>
     
     <!-- Add parentBillSectionIndex column to TestBillsSections -->
-    <addColumn tableName="TestBillsSections">
-        <column name="parentBillSectionIndex" type="SMALLINT(6)" defaultValueNumeric="-1"/>
-    </addColumn>
+    <sql><![CDATA[
+        ALTER TABLE TestBillsSections ADD COLUMN parentBillSectionIndex SMALLINT(6) DEFAULT -1;
+    ]]></sql>
     
     <!-- Adds taxTransId column to Bills table with VARCHAR(128) and default NULL. -->
-    <addColumn tableName="Bills">
-        <column name="taxTransId" type="VARCHAR(128)" defaultValue="NULL">
-            <constraints nullable="true"/>
-        </column>
-    </addColumn>
+    <sql><![CDATA[
+        ALTER TABLE Bills ADD COLUMN taxTransId VARCHAR(128) DEFAULT NULL;
+    ]]></sql>
     
     <!-- Adds taxTransId column to TestBills table with VARCHAR(128) and default NULL. -->
-    <addColumn tableName="TestBills">
-        <column name="taxTransId" type="VARCHAR(128)" defaultValue="NULL">
-            <constraints nullable="true"/>
-        </column>
-    </addColumn>
+    <sql><![CDATA[
+        ALTER TABLE TestBills ADD COLUMN taxTransId VARCHAR(128) DEFAULT NULL;
+    ]]></sql>
 
     <!-- Increase length of Remark column -->
-    <modifyDataType tableName="BillsSections" columnName="Remark" newDataType="VARCHAR(512)"/> 
-    <modifyDataType tableName="TestBillsSections" columnName="Remark" newDataType="VARCHAR(512)"/> 
+    <sql><![CDATA[
+        ALTER TABLE BillsSections MODIFY COLUMN Remark VARCHAR(512);
+        ALTER TABLE TestBillsSections MODIFY COLUMN Remark VARCHAR(512);
+    ]]></sql> 
     
     <rollback>
-        <dropColumn tableName="BillsSections" columnName="parentBillSectionIndex"/>
-        <dropColumn tableName="TestBillsSections" columnName="parentBillSectionIndex"/>
-        <dropColumn tableName="Bills" columnName="taxTransId"/>
-        <dropColumn tableName="TestBills" columnName="taxTransId"/>
-        <modifyDataType tableName="BillsSections" columnName="Remark" newDataType="VARCHAR(128)"/>
-        <modifyDataType tableName="TestBillsSections" columnName="Remark" newDataType="VARCHAR(128)"/>
+        <sql><![CDATA[
+            ALTER TABLE BillsSections DROP COLUMN parentBillSectionIndex;
+            ALTER TABLE TestBillsSections DROP COLUMN parentBillSectionIndex;
+            ALTER TABLE Bills DROP COLUMN taxTransId;
+            ALTER TABLE TestBills DROP COLUMN taxTransId;
+            ALTER TABLE BillsSections MODIFY COLUMN Remark VARCHAR(128);
+            ALTER TABLE TestBillsSections MODIFY COLUMN Remark VARCHAR(128);
+        ]]></sql>
     </rollback>
 </changeSet>
 
@@ -973,48 +973,29 @@
     
     <comment>Creating table for mapping GL codes to external tax service transaction type codes</comment>
     
-    <createTable tableName="gltranstypemap">
-        <column name="id" type="INT UNSIGNED" autoIncrement="true">
-            <constraints primaryKey="true" nullable="false"/>
-        </column>
-        <column name="glCode" type="INT" remarks="GL code for the fee">
-            <constraints nullable="false"/>
-        </column>
-        <column name="feeName" type="VARCHAR(100)" remarks="Descriptive name of the fee">
-            <constraints nullable="false"/>
-        </column>
-        <column name="companyId" type="BIGINT" remarks="Company identifier">
-            <constraints nullable="false"/>
-        </column>
-        <column name="taxEngine" type="ENUM('suretax', 'avalara', 'onesource', 'custom')" remarks="Tax engine this mapping applies to">
-            <constraints nullable="false"/>
-        </column>
-        <column name="transTypeCode" type="VARCHAR(20)" remarks="Transaction type code used by the tax engine">
-            <constraints nullable="false"/>
-        </column>
-        <column name="description" type="TEXT" remarks="Detailed description of this mapping">
-            <constraints nullable="true"/>
-        </column>
-        <column name="createdAt" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
-            <constraints nullable="false"/>
-        </column>
-        <column name="updatedAt" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP">
-            <constraints nullable="false"/>
-        </column>
-    </createTable>
+    <sql><![CDATA[
+        CREATE TABLE gltranstypemap (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            glCode INT NOT NULL COMMENT 'GL code for the fee',
+            feeName VARCHAR(100) NOT NULL COMMENT 'Descriptive name of the fee',
+            companyId BIGINT NOT NULL COMMENT 'Company identifier',
+            taxEngine ENUM('suretax', 'avalara', 'onesource', 'custom') NOT NULL COMMENT 'Tax engine this mapping applies to',
+            transTypeCode VARCHAR(20) NOT NULL COMMENT 'Transaction type code used by the tax engine',
+            description TEXT COMMENT 'Detailed description of this mapping',
+            createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updatedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        );
+    ]]></sql>
     
-    <createIndex tableName="gltranstypemap" indexName="idxGlCompany" unique="true">
-        <column name="glCode"/>
-        <column name="feeName"/>
-        <column name="companyId"/>
-    </createIndex>
-    
-    <createIndex tableName="gltranstypemap" indexName="idxTransTypeCode">
-        <column name="transTypeCode"/>
-    </createIndex>
+    <sql><![CDATA[
+        CREATE UNIQUE INDEX idxGlCompany ON gltranstypemap (glCode, feeName, companyId);
+        CREATE INDEX idxTransTypeCode ON gltranstypemap (transTypeCode);
+    ]]></sql>
     
     <rollback>
-        <dropTable tableName="gltranstypemap"/>
+        <sql><![CDATA[
+            DROP TABLE IF EXISTS gltranstypemap;
+        ]]></sql>
     </rollback>
 </changeSet>
 
@@ -1029,415 +1010,64 @@
     
     <comment>Populating CompanyBillRanges with data for companies 1001-1050</comment>
     
-    <!-- Companies 1001-1010 -->
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1001"/>
-        <column name="startRange" valueNumeric="1"/>
-        <column name="nextBillIndex" valueNumeric="1"/>
-        <column name="nextTestBillIndex" valueNumeric="1"/>
-        <column name="endRange" valueNumeric="1000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1002"/>
-        <column name="startRange" valueNumeric="1000000001"/>
-        <column name="nextBillIndex" valueNumeric="1000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="1000000001"/>
-        <column name="endRange" valueNumeric="2000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1003"/>
-        <column name="startRange" valueNumeric="2000000001"/>
-        <column name="nextBillIndex" valueNumeric="2000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="2000000001"/>
-        <column name="endRange" valueNumeric="3000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1004"/>
-        <column name="startRange" valueNumeric="3000000001"/>
-        <column name="nextBillIndex" valueNumeric="3000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="3000000001"/>
-        <column name="endRange" valueNumeric="4000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1005"/>
-        <column name="startRange" valueNumeric="4000000001"/>
-        <column name="nextBillIndex" valueNumeric="4000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="4000000001"/>
-        <column name="endRange" valueNumeric="5000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1006"/>
-        <column name="startRange" valueNumeric="5000000001"/>
-        <column name="nextBillIndex" valueNumeric="5000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="5000000001"/>
-        <column name="endRange" valueNumeric="6000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1007"/>
-        <column name="startRange" valueNumeric="6000000001"/>
-        <column name="nextBillIndex" valueNumeric="6000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="6000000001"/>
-        <column name="endRange" valueNumeric="7000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1008"/>
-        <column name="startRange" valueNumeric="7000000001"/>
-        <column name="nextBillIndex" valueNumeric="7000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="7000000001"/>
-        <column name="endRange" valueNumeric="8000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1009"/>
-        <column name="startRange" valueNumeric="8000000001"/>
-        <column name="nextBillIndex" valueNumeric="8000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="8000000001"/>
-        <column name="endRange" valueNumeric="9000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1010"/>
-        <column name="startRange" valueNumeric="9000000001"/>
-        <column name="nextBillIndex" valueNumeric="9000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="9000000001"/>
-        <column name="endRange" valueNumeric="10000000000"/>
-    </insert>
-    
-    <!-- Companies 1011-1020 -->
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1011"/>
-        <column name="startRange" valueNumeric="10000000001"/>
-        <column name="nextBillIndex" valueNumeric="10000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="10000000001"/>
-        <column name="endRange" valueNumeric="11000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1012"/>
-        <column name="startRange" valueNumeric="11000000001"/>
-        <column name="nextBillIndex" valueNumeric="11000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="11000000001"/>
-        <column name="endRange" valueNumeric="12000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1013"/>
-        <column name="startRange" valueNumeric="12000000001"/>
-        <column name="nextBillIndex" valueNumeric="12000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="12000000001"/>
-        <column name="endRange" valueNumeric="13000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1014"/>
-        <column name="startRange" valueNumeric="13000000001"/>
-        <column name="nextBillIndex" valueNumeric="13000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="13000000001"/>
-        <column name="endRange" valueNumeric="14000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1015"/>
-        <column name="startRange" valueNumeric="14000000001"/>
-        <column name="nextBillIndex" valueNumeric="14000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="14000000001"/>
-        <column name="endRange" valueNumeric="15000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1016"/>
-        <column name="startRange" valueNumeric="15000000001"/>
-        <column name="nextBillIndex" valueNumeric="15000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="15000000001"/>
-        <column name="endRange" valueNumeric="16000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1017"/>
-        <column name="startRange" valueNumeric="16000000001"/>
-        <column name="nextBillIndex" valueNumeric="16000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="16000000001"/>
-        <column name="endRange" valueNumeric="17000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1018"/>
-        <column name="startRange" valueNumeric="17000000001"/>
-        <column name="nextBillIndex" valueNumeric="17000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="17000000001"/>
-        <column name="endRange" valueNumeric="18000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1019"/>
-        <column name="startRange" valueNumeric="18000000001"/>
-        <column name="nextBillIndex" valueNumeric="18000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="18000000001"/>
-        <column name="endRange" valueNumeric="19000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1020"/>
-        <column name="startRange" valueNumeric="19000000001"/>
-        <column name="nextBillIndex" valueNumeric="19000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="19000000001"/>
-        <column name="endRange" valueNumeric="20000000000"/>
-    </insert>
-    
-    <!-- Companies 1021-1030 -->
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1021"/>
-        <column name="startRange" valueNumeric="20000000001"/>
-        <column name="nextBillIndex" valueNumeric="20000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="20000000001"/>
-        <column name="endRange" valueNumeric="21000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1022"/>
-        <column name="startRange" valueNumeric="21000000001"/>
-        <column name="nextBillIndex" valueNumeric="21000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="21000000001"/>
-        <column name="endRange" valueNumeric="22000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1023"/>
-        <column name="startRange" valueNumeric="22000000001"/>
-        <column name="nextBillIndex" valueNumeric="22000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="22000000001"/>
-        <column name="endRange" valueNumeric="23000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1024"/>
-        <column name="startRange" valueNumeric="23000000001"/>
-        <column name="nextBillIndex" valueNumeric="23000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="23000000001"/>
-        <column name="endRange" valueNumeric="24000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1025"/>
-        <column name="startRange" valueNumeric="24000000001"/>
-        <column name="nextBillIndex" valueNumeric="24000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="24000000001"/>
-        <column name="endRange" valueNumeric="25000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1026"/>
-        <column name="startRange" valueNumeric="25000000001"/>
-        <column name="nextBillIndex" valueNumeric="25000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="25000000001"/>
-        <column name="endRange" valueNumeric="26000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1027"/>
-        <column name="startRange" valueNumeric="26000000001"/>
-        <column name="nextBillIndex" valueNumeric="26000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="26000000001"/>
-        <column name="endRange" valueNumeric="27000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1028"/>
-        <column name="startRange" valueNumeric="27000000001"/>
-        <column name="nextBillIndex" valueNumeric="27000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="27000000001"/>
-        <column name="endRange" valueNumeric="28000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1029"/>
-        <column name="startRange" valueNumeric="28000000001"/>
-        <column name="nextBillIndex" valueNumeric="28000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="28000000001"/>
-        <column name="endRange" valueNumeric="29000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1030"/>
-        <column name="startRange" valueNumeric="29000000001"/>
-        <column name="nextBillIndex" valueNumeric="29000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="29000000001"/>
-        <column name="endRange" valueNumeric="30000000000"/>
-    </insert>
-    
-    <!-- Companies 1031-1040 -->
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1031"/>
-        <column name="startRange" valueNumeric="30000000001"/>
-        <column name="nextBillIndex" valueNumeric="30000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="30000000001"/>
-        <column name="endRange" valueNumeric="31000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1032"/>
-        <column name="startRange" valueNumeric="31000000001"/>
-        <column name="nextBillIndex" valueNumeric="31000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="31000000001"/>
-        <column name="endRange" valueNumeric="32000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1033"/>
-        <column name="startRange" valueNumeric="32000000001"/>
-        <column name="nextBillIndex" valueNumeric="32000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="32000000001"/>
-        <column name="endRange" valueNumeric="33000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1034"/>
-        <column name="startRange" valueNumeric="33000000001"/>
-        <column name="nextBillIndex" valueNumeric="33000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="33000000001"/>
-        <column name="endRange" valueNumeric="34000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1035"/>
-        <column name="startRange" valueNumeric="34000000001"/>
-        <column name="nextBillIndex" valueNumeric="34000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="34000000001"/>
-        <column name="endRange" valueNumeric="35000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1036"/>
-        <column name="startRange" valueNumeric="35000000001"/>
-        <column name="nextBillIndex" valueNumeric="35000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="35000000001"/>
-        <column name="endRange" valueNumeric="36000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1037"/>
-        <column name="startRange" valueNumeric="36000000001"/>
-        <column name="nextBillIndex" valueNumeric="36000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="36000000001"/>
-        <column name="endRange" valueNumeric="37000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1038"/>
-        <column name="startRange" valueNumeric="37000000001"/>
-        <column name="nextBillIndex" valueNumeric="37000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="37000000001"/>
-        <column name="endRange" valueNumeric="38000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1039"/>
-        <column name="startRange" valueNumeric="38000000001"/>
-        <column name="nextBillIndex" valueNumeric="38000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="38000000001"/>
-        <column name="endRange" valueNumeric="39000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1040"/>
-        <column name="startRange" valueNumeric="39000000001"/>
-        <column name="nextBillIndex" valueNumeric="39000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="39000000001"/>
-        <column name="endRange" valueNumeric="40000000000"/>
-    </insert>
-    
-    <!-- Companies 1041-1050 -->
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1041"/>
-        <column name="startRange" valueNumeric="40000000001"/>
-        <column name="nextBillIndex" valueNumeric="40000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="40000000001"/>
-        <column name="endRange" valueNumeric="41000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1042"/>
-        <column name="startRange" valueNumeric="41000000001"/>
-        <column name="nextBillIndex" valueNumeric="41000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="41000000001"/>
-        <column name="endRange" valueNumeric="42000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1043"/>
-        <column name="startRange" valueNumeric="42000000001"/>
-        <column name="nextBillIndex" valueNumeric="42000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="42000000001"/>
-        <column name="endRange" valueNumeric="43000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1044"/>
-        <column name="startRange" valueNumeric="43000000001"/>
-        <column name="nextBillIndex" valueNumeric="43000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="43000000001"/>
-        <column name="endRange" valueNumeric="44000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1045"/>
-        <column name="startRange" valueNumeric="44000000001"/>
-        <column name="nextBillIndex" valueNumeric="44000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="44000000001"/>
-        <column name="endRange" valueNumeric="45000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1046"/>
-        <column name="startRange" valueNumeric="45000000001"/>
-        <column name="nextBillIndex" valueNumeric="45000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="45000000001"/>
-        <column name="endRange" valueNumeric="46000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1047"/>
-        <column name="startRange" valueNumeric="46000000001"/>
-        <column name="nextBillIndex" valueNumeric="46000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="46000000001"/>
-        <column name="endRange" valueNumeric="47000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1048"/>
-        <column name="startRange" valueNumeric="47000000001"/>
-        <column name="nextBillIndex" valueNumeric="47000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="47000000001"/>
-        <column name="endRange" valueNumeric="48000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1049"/>
-        <column name="startRange" valueNumeric="48000000001"/>
-        <column name="nextBillIndex" valueNumeric="48000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="48000000001"/>
-        <column name="endRange" valueNumeric="49000000000"/>
-    </insert>
-    
-    <insert tableName="CompanyBillRanges">
-        <column name="companyId" valueNumeric="1050"/>
-        <column name="startRange" valueNumeric="49000000001"/>
-        <column name="nextBillIndex" valueNumeric="49000000001"/>
-        <column name="nextTestBillIndex" valueNumeric="49000000001"/>
-        <column name="endRange" valueNumeric="50000000000"/>
-    </insert>
+    <sql><![CDATA[
+        INSERT INTO CompanyBillRanges (companyId, startRange, nextBillIndex, nextTestBillIndex, endRange) VALUES
+        (1001, 1, 1, 1, 1000000000),
+        (1002, 1000000001, 1000000001, 1000000001, 2000000000),
+        (1003, 2000000001, 2000000001, 2000000001, 3000000000),
+        (1004, 3000000001, 3000000001, 3000000001, 4000000000),
+        (1005, 4000000001, 4000000001, 4000000001, 5000000000),
+        (1006, 5000000001, 5000000001, 5000000001, 6000000000),
+        (1007, 6000000001, 6000000001, 6000000001, 7000000000),
+        (1008, 7000000001, 7000000001, 7000000001, 8000000000),
+        (1009, 8000000001, 8000000001, 8000000001, 9000000000),
+        (1010, 9000000001, 9000000001, 9000000001, 10000000000),
+        (1011, 10000000001, 10000000001, 10000000001, 11000000000),
+        (1012, 11000000001, 11000000001, 11000000001, 12000000000),
+        (1013, 12000000001, 12000000001, 12000000001, 13000000000),
+        (1014, 13000000001, 13000000001, 13000000001, 14000000000),
+        (1015, 14000000001, 14000000001, 14000000001, 15000000000),
+        (1016, 15000000001, 15000000001, 15000000001, 16000000000),
+        (1017, 16000000001, 16000000001, 16000000001, 17000000000),
+        (1018, 17000000001, 17000000001, 17000000001, 18000000000),
+        (1019, 18000000001, 18000000001, 18000000001, 19000000000),
+        (1020, 19000000001, 19000000001, 19000000001, 20000000000),
+        (1021, 20000000001, 20000000001, 20000000001, 21000000000),
+        (1022, 21000000001, 21000000001, 21000000001, 22000000000),
+        (1023, 22000000001, 22000000001, 22000000001, 23000000000),
+        (1024, 23000000001, 23000000001, 23000000001, 24000000000),
+        (1025, 24000000001, 24000000001, 24000000001, 25000000000),
+        (1026, 25000000001, 25000000001, 25000000001, 26000000000),
+        (1027, 26000000001, 26000000001, 26000000001, 27000000000),
+        (1028, 27000000001, 27000000001, 27000000001, 28000000000),
+        (1029, 28000000001, 28000000001, 28000000001, 29000000000),
+        (1030, 29000000001, 29000000001, 29000000001, 30000000000),
+        (1031, 30000000001, 30000000001, 30000000001, 31000000000),
+        (1032, 31000000001, 31000000001, 31000000001, 32000000000),
+        (1033, 32000000001, 32000000001, 32000000001, 33000000000),
+        (1034, 33000000001, 33000000001, 33000000001, 34000000000),
+        (1035, 34000000001, 34000000001, 34000000001, 35000000000),
+        (1036, 35000000001, 35000000001, 35000000001, 36000000000),
+        (1037, 36000000001, 36000000001, 36000000001, 37000000000),
+        (1038, 37000000001, 37000000001, 37000000001, 38000000000),
+        (1039, 38000000001, 38000000001, 38000000001, 39000000000),
+        (1040, 39000000001, 39000000001, 39000000001, 40000000000),
+        (1041, 40000000001, 40000000001, 40000000001, 41000000000),
+        (1042, 41000000001, 41000000001, 41000000001, 42000000000),
+        (1043, 42000000001, 42000000001, 42000000001, 43000000000),
+        (1044, 43000000001, 43000000001, 43000000001, 44000000000),
+        (1045, 44000000001, 44000000001, 44000000001, 45000000000),
+        (1046, 45000000001, 45000000001, 45000000001, 46000000000),
+        (1047, 46000000001, 46000000001, 46000000001, 47000000000),
+        (1048, 47000000001, 47000000001, 47000000001, 48000000000),
+        (1049, 48000000001, 48000000001, 48000000001, 49000000000),
+        (1050, 49000000001, 49000000001, 49000000001, 50000000000);
+    ]]></sql>
     
     <rollback>
-        <delete tableName="CompanyBillRanges">
-            <where>companyId BETWEEN 1001 AND 1050</where>
-        </delete>
+       <sql><![CDATA[
+            DELETE FROM CompanyBillRanges WHERE companyId BETWEEN 1001 AND 1050;
+        ]]></sql>
     </rollback>
 </changeSet>
 
