@@ -1,0 +1,6 @@
+com.alepo.se.crm.archive.model.impl
+com.alepo.se.crm.archive.service.base
+com.alepo.se.crm.archive.service.http
+com.alepo.se.crm.archive.service.impl
+com.alepo.se.crm.archive.service.persistence.impl
+com.alepo.se.crm.archive.service.persistence.impl.constants
