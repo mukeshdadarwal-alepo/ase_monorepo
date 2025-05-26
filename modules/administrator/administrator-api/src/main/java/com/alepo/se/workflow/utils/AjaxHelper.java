@@ -771,7 +771,10 @@ public class AjaxHelper
 		}
 	}
 	
-	
+	public static String getCurrentDateTimeAsString() {
+    	String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+    	return getCurrentDateTimeAsString(tenantTimezone);
+    }
 	
     public static String getCurrentDateTimeAsString(String tenantTimezone) {
     	LocalDateTime localDateTime = LocalDateTime.now();
@@ -780,28 +783,25 @@ public class AjaxHelper
     	return formatter.format(zonedDateTime);
     }
     
-    public static String getCurrentDateTimeAsString() {
-    	String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
-    	return getCurrentDateTimeAsString(tenantTimezone);
-    }
-    
-    
-    public static Date getCurrentDateTime(String tenantTimezone) {
-    	
-        String strDate = getCurrentDateTimeAsString(tenantTimezone);
-        try {
-			return new SimpleDateFormat(getConfigDateFormat()).parse(strDate);
-		} catch (ParseException e) {
-			LOGGER.error(e);
-			return new Date();
-		}
-    }
-    
     public static Date getCurrentDateTime(){
     	String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
     	return getCurrentDateTime(tenantTimezone);
     }
     
+    public static Date getCurrentDateTime(String tenantTimezone) {
+        String strDate = getCurrentDateTimeAsString(tenantTimezone);
+		return getCurrentDateTime (strDate, new SimpleDateFormat(getConfigDateFormat()));
+    }
+    
+    public static Date getCurrentDateTime(String tenantTimezone, SimpleDateFormat sdf) {
+        String strDate = getCurrentDateTimeAsString(tenantTimezone);
+        try {
+			return sdf.parse(strDate);
+		} catch (ParseException e) {
+			LOGGER.error(e);
+			return new Date();
+		}
+    }
     
     /*
      * Utility Methods to support Time Zones - Stop
