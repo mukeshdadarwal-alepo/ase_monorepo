@@ -3668,6 +3668,74 @@
     <changeSet author='shubham.mahajan' id='15May2025_17:30:00_tag'>
         <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='19May2025_17:45:00'>
+        <comment>SER-13270 : Adding tax and regulatory columns to servicestransupdatehistory table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE servicestransupdatehistory 
+                ADD COLUMN TaxExemptionCode VARCHAR(32) NULL DEFAULT NULL AFTER billingActionPerformed,
+                ADD COLUMN TaxSitusRule VARCHAR(32) NULL DEFAULT NULL AFTER TaxExemptionCode,
+                ADD COLUMN RegulatoryCode VARCHAR(32) NULL DEFAULT NULL AFTER TaxSitusRule;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE servicestransupdatehistory 
+                    DROP COLUMN TaxExemptionCode,
+                    DROP COLUMN TaxSitusRule,
+                    DROP COLUMN RegulatoryCode;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19May2025_17:45:00_tag'>
+        <tagDatabase tag='12.3.4_19May2025_17:45:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='19May2025_18:00:00'>
+        <comment>SER-13270 : Adding TaxExemptionCode column to userdetailshistory table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE userdetailshistory 
+                ADD COLUMN TaxExemptionCode VARCHAR(32) NULL DEFAULT '00' AFTER LastAction;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE userdetailshistory 
+                    DROP COLUMN TaxExemptionCode;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19May2025_18:00:00_tag'>
+        <tagDatabase tag='12.3.4_19May2025_18:00:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='19May2025_18:15:00'>
+        <comment>SER-13269 : Adding taxExemptionCode fields to portletfieldstable</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('addcustomerwizard_WAR_subscribermanagement5231', 'UserDetails_taxExemptionCode', 'text', 'taxExemptionCode', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'UserDetails_taxExemptionCode', 'text', 'taxExemptionCode', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM portletfieldstable 
+                    WHERE (PORTLETNAME = 'addcustomerwizard_WAR_subscribermanagement5231' AND CONTROLLKEY = 'taxExemptionCode' AND CONTROLLNAME = 'UserDetails_taxExemptionCode')
+                    OR (PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLKEY = 'taxExemptionCode' AND CONTROLLNAME = 'UserDetails_taxExemptionCode');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19May2025_18:15:00_tag'>
+        <tagDatabase tag='12.3.4_19May2025_18:15:00' />
+    </changeSet>
 	<changeSet author='ruhi.sharma' id='16May2025_14:30:00'>
         <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
         <sql>
