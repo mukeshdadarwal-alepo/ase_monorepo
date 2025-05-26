@@ -3650,4 +3650,64 @@
     <changeSet author='shubham.mahajan' id='12May2025_17:15:00_tag'>
         <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='15May2025_17:30:00'>
+        <comment>SER-13205 : Adding UseExternalTaxService column to taxtypes table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE taxtypes ADD COLUMN UseExternalTaxService TINYINT(4) NULL DEFAULT 0 AFTER INCLUSIVE;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE taxtypes DROP COLUMN UseExternalTaxService;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='15May2025_17:30:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='16May2025_14:30:00'>
+        <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE userdetails ADD COLUMN paymentGatewayIndex VARCHAR(50); 
+                ALTER TABLE userdetails ADD COLUMN isAutoDebitEnabled TINYINT(4) DEFAULT 0; 
+                ALTER TABLE userdetails ADD COLUMN paymentGatewayCustomerId VARCHAR(50);
+                ALTER TABLE userdetails ADD COLUMN paymentGatewayTokenId VARCHAR(50);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE userdetails DROP COLUMN paymentGatewayIndex; 
+                    ALTER TABLE userdetails DROP COLUMN isAutoDebitEnabled; 
+                    ALTER TABLE userdetails DROP COLUMN paymentGatewayCustomerId; 
+                    ALTER TABLE userdetails DROP COLUMN paymentGatewayTokenId;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='16May2025_14:30:00_tag'>
+        <tagDatabase tag='12.3.4_16May2025_14:30:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='20May2025_10:15:30'>
+        <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('updateSubscriberDetailPayment', 'Update payment related details to subscriber details', 'paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId', 'com.alepo.se.crm.subscriber.model.SubscriberDetail', '0', '0', '1', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'updateSubscriberDetailPayment';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='20May2025_10:15:30_tag'>
+        <tagDatabase tag='13.3.4_20May2025_10:15:30' />
+    </changeSet>
 </databaseChangeLog>
