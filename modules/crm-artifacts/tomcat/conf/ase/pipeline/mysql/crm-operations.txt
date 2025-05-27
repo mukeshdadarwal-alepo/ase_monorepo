@@ -1869,6 +1869,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.channel.ListPCCha
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.ListPCOfferProcessor@|@onlineOffers
 
 [GetSystemUsersOfAffiliate][This will provide the System Users Of Affiliate]
+JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateHierarchyValidatorProcessor@|@
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"affiliateName:affiliates.affiliateName:eq;resellerIndex:affiliates.AFFILIATEINDEX:eq;","response":"user_.userId:userId;user_.createDate:createDate;user_.screenName:screenName;user_.emailAddress:emailAddress;user_.firstName:firstName;user_.middleName:middleName;user_.lastName:lastName;user_.status:active_;systemuserextended.AFFILIATEINDEX:AFFILIATEINDEX;","query":"select [SELECT_CLAUSE] from affiliates affiliates JOIN systemuserextended systemuserextended ON (affiliates.AFFILIATEINDEX=systemuserextended.AFFILIATEINDEX) JOIN user_ user_ ON (user_.userId=systemuserextended.USERID) where 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
 
 [GetTroubleTicketHistory][This operation is to get Trouble ticket History.]
