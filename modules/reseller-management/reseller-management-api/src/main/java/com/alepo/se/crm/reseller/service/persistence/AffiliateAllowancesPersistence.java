@@ -43,79 +43,88 @@ public interface AffiliateAllowancesPersistence extends BasePersistence<Affiliat
      */
     /**
      * Returns the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; or throws a <code>NoSuchAffiliateAllowancesException</code> if it could not
-     * be found.
+     * &#63; and companyId = &#63; or throws a
+     * <code>NoSuchAffiliateAllowancesException</code> if it could not be found.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching affiliate allowances
      * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
      *             not be found
      */
-    public AffiliateAllowances findByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex)
+    public AffiliateAllowances findByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
             throws NoSuchAffiliateAllowancesException;
 
 
     /**
      * Returns the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found.
+     * Uses the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
-    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex);
+    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId);
 
 
     /**
      * Returns the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
-    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, boolean useFinderCache);
+    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId, boolean useFinderCache);
 
 
     /**
      * Removes the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the affiliate allowances that was removed
      */
-    public AffiliateAllowances removeByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex)
+    public AffiliateAllowances removeByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
             throws NoSuchAffiliateAllowancesException;
 
 
     /**
      * Returns the number of affiliate allowanceses where affiliateIndex = &#63; and
-     * bankTypeIndex = &#63;.
+     * bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the number of matching affiliate allowanceses
      */
-    public int countByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex);
+    public int countByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId);
 
 
     /**
-     * Returns all the affiliate allowanceses where affiliateIndex = &#63;.
+     * Returns all the affiliate allowanceses where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching affiliate allowanceses
      */
-    public java.util.List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex);
+    public java.util.List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId);
 
 
     /**
-     * Returns a range of all the affiliate allowanceses where affiliateIndex = &#63;.
+     * Returns a range of all the affiliate allowanceses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -129,16 +138,17 @@ public interface AffiliateAllowancesPersistence extends BasePersistence<Affiliat
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate allowanceses
      * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
      * @return the range of matching affiliate allowanceses
      */
-    public java.util.List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, int start, int end);
+    public java.util.List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the affiliate allowanceses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -152,19 +162,20 @@ public interface AffiliateAllowancesPersistence extends BasePersistence<Affiliat
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate allowanceses
      * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliate allowanceses
      */
-    public java.util.List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, int start, int end,
+    public java.util.List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the affiliate allowanceses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -178,6 +189,7 @@ public interface AffiliateAllowancesPersistence extends BasePersistence<Affiliat
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate allowanceses
      * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -185,100 +197,277 @@ public interface AffiliateAllowancesPersistence extends BasePersistence<Affiliat
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliate allowanceses
      */
-    public java.util.List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, int start, int end,
+    public java.util.List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate allowances
      * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
      *             not be found
      */
-    public AffiliateAllowances findByAffiliateIndex_First(Long affiliateIndex,
+    public AffiliateAllowances findByAffiliateIndex_First(Long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException;
 
 
     /**
      * Returns the first affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
-    public AffiliateAllowances fetchByAffiliateIndex_First(Long affiliateIndex,
+    public AffiliateAllowances fetchByAffiliateIndex_First(Long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator);
 
 
     /**
      * Returns the last affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate allowances
      * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
      *             not be found
      */
-    public AffiliateAllowances findByAffiliateIndex_Last(Long affiliateIndex,
+    public AffiliateAllowances findByAffiliateIndex_Last(Long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException;
 
 
     /**
      * Returns the last affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
-    public AffiliateAllowances fetchByAffiliateIndex_Last(Long affiliateIndex,
+    public AffiliateAllowances fetchByAffiliateIndex_Last(Long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator);
 
 
     /**
      * Returns the affiliate allowanceses before and after the current affiliate
-     * allowances in the ordered set where affiliateIndex = &#63;.
+     * allowances in the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param bankInstanceIndex the primary key of the current affiliate allowances
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate allowances
      * @throws NoSuchAffiliateAllowancesException if a affiliate allowances with the
      *             primary key could not be found
      */
-    public AffiliateAllowances[] findByAffiliateIndex_PrevAndNext(long bankInstanceIndex, Long affiliateIndex,
+    public AffiliateAllowances[] findByAffiliateIndex_PrevAndNext(long bankInstanceIndex, Long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException;
 
 
     /**
-     * Removes all the affiliate allowanceses where affiliateIndex = &#63; from the
-     * database.
+     * Removes all the affiliate allowanceses where affiliateIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public void removeByAffiliateIndex(Long affiliateIndex);
+    public void removeByAffiliateIndex(Long affiliateIndex, long companyId);
 
 
     /**
-     * Returns the number of affiliate allowanceses where affiliateIndex = &#63;.
+     * Returns the number of affiliate allowanceses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching affiliate allowanceses
      */
-    public int countByAffiliateIndex(Long affiliateIndex);
+    public int countByAffiliateIndex(Long affiliateIndex, long companyId);
+
+
+    /**
+     * Returns all the affiliate allowanceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliate allowanceses
+     */
+    public java.util.List<AffiliateAllowances> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the affiliate allowanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @return the range of matching affiliate allowanceses
+     */
+    public java.util.List<AffiliateAllowances> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the affiliate allowanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate allowanceses
+     */
+    public java.util.List<AffiliateAllowances> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the affiliate allowanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate allowanceses
+     */
+    public java.util.List<AffiliateAllowances> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate allowances
+     * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
+     *             not be found
+     */
+    public AffiliateAllowances findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException;
+
+
+    /**
+     * Returns the first affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate allowances, or <code>null</code> if a matching
+     *         affiliate allowances could not be found
+     */
+    public AffiliateAllowances fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator);
+
+
+    /**
+     * Returns the last affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate allowances
+     * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
+     *             not be found
+     */
+    public AffiliateAllowances findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException;
+
+
+    /**
+     * Returns the last affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate allowances, or <code>null</code> if a matching
+     *         affiliate allowances could not be found
+     */
+    public AffiliateAllowances fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator);
+
+
+    /**
+     * Returns the affiliate allowanceses before and after the current affiliate
+     * allowances in the ordered set where companyId = &#63;.
+     *
+     * @param bankInstanceIndex the primary key of the current affiliate allowances
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate allowances
+     * @throws NoSuchAffiliateAllowancesException if a affiliate allowances with the
+     *             primary key could not be found
+     */
+    public AffiliateAllowances[] findByCompanyId_PrevAndNext(long bankInstanceIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateAllowances> orderByComparator) throws NoSuchAffiliateAllowancesException;
+
+
+    /**
+     * Removes all the affiliate allowanceses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of affiliate allowanceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliate allowanceses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

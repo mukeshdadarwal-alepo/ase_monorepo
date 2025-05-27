@@ -6,6 +6,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Collections;
 import java.util.List;
@@ -53,7 +54,8 @@ public class AffiliateAllowancesLocalServiceImpl extends AffiliateAllowancesLoca
     {
         try
         {
-            return affiliateAllowancesPersistence.fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+            return affiliateAllowancesPersistence.fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -77,7 +79,7 @@ public class AffiliateAllowancesLocalServiceImpl extends AffiliateAllowancesLoca
     {
         try
         {
-            return affiliateAllowancesPersistence.findByAffiliateIndex(affiliateIndex);
+            return affiliateAllowancesPersistence.findByAffiliateIndex(affiliateIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

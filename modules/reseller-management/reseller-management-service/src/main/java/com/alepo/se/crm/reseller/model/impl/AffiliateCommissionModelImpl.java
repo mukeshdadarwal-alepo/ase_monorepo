@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,12 +73,13 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
      * instead.
      */
     public static final String TABLE_NAME = "AffiliateCommission";
-    public static final Object[][] TABLE_COLUMNS = {{"AffiliateCommissionIndex", Types.BIGINT}, {"AffiliateUserIndex", Types.INTEGER},
-            {"BillIndex", Types.INTEGER}, {"UserIndex", Types.INTEGER}, {"CommissionAmount", Types.FLOAT}, {"CreateDate", Types.TIMESTAMP},
-            {"CommissionPer", Types.INTEGER}, {"locationId", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"AffiliateCommissionIndex", Types.BIGINT},
+            {"AffiliateUserIndex", Types.INTEGER}, {"BillIndex", Types.INTEGER}, {"UserIndex", Types.INTEGER}, {"CommissionAmount", Types.FLOAT},
+            {"CreateDate", Types.TIMESTAMP}, {"CommissionPer", Types.INTEGER}, {"locationId", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("AffiliateCommissionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("AffiliateUserIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("BillIndex", Types.INTEGER);
@@ -87,7 +89,7 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
         TABLE_COLUMNS_MAP.put("CommissionPer", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("locationId", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table AffiliateCommission (AffiliateCommissionIndex LONG not null primary key,AffiliateUserIndex INTEGER,BillIndex INTEGER,UserIndex INTEGER,CommissionAmount DOUBLE,CreateDate DATE null,CommissionPer INTEGER,locationId INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table AffiliateCommission (companyId LONG,AffiliateCommissionIndex LONG not null primary key,AffiliateUserIndex INTEGER,BillIndex INTEGER,UserIndex INTEGER,CommissionAmount DOUBLE,CreateDate DATE null,CommissionPer INTEGER,locationId INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table AffiliateCommission";
     public static final String ORDER_BY_JPQL = " ORDER BY affiliateCommission.affiliateCommissionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY AffiliateCommission.AffiliateCommissionIndex ASC";
@@ -98,7 +100,12 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long AFFILIATECOMMISSIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long AFFILIATECOMMISSIONINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -134,6 +141,7 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
             return null;
         }
         AffiliateCommission model = new AffiliateCommissionImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAffiliateCommissionIndex(soapModel.getAffiliateCommissionIndex());
         model.setAffiliateUserIndex(soapModel.getAffiliateUserIndex());
         model.setBillIndex(soapModel.getBillIndex());
@@ -288,6 +296,8 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
     {
         Map<String, Function<AffiliateCommission, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AffiliateCommission, Object>>();
         Map<String, BiConsumer<AffiliateCommission, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AffiliateCommission, ?>>();
+        attributeGetterFunctions.put("companyId", AffiliateCommission::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AffiliateCommission, Long>) AffiliateCommission::setCompanyId);
         attributeGetterFunctions.put("affiliateCommissionIndex", AffiliateCommission::getAffiliateCommissionIndex);
         attributeSetterBiConsumers.put("affiliateCommissionIndex",
                 (BiConsumer<AffiliateCommission, Long>) AffiliateCommission::setAffiliateCommissionIndex);
@@ -307,6 +317,36 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
         attributeSetterBiConsumers.put("locationId", (BiConsumer<AffiliateCommission, Integer>) AffiliateCommission::setLocationId);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -486,7 +526,7 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AffiliateCommission.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AffiliateCommission.class.getName(), getPrimaryKey());
     }
 
 
@@ -514,6 +554,7 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
     public Object clone()
     {
         AffiliateCommissionImpl affiliateCommissionImpl = new AffiliateCommissionImpl();
+        affiliateCommissionImpl.setCompanyId(getCompanyId());
         affiliateCommissionImpl.setAffiliateCommissionIndex(getAffiliateCommissionIndex());
         affiliateCommissionImpl.setAffiliateUserIndex(getAffiliateUserIndex());
         affiliateCommissionImpl.setBillIndex(getBillIndex());
@@ -611,6 +652,7 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
     public CacheModel<AffiliateCommission> toCacheModel()
     {
         AffiliateCommissionCacheModel affiliateCommissionCacheModel = new AffiliateCommissionCacheModel();
+        affiliateCommissionCacheModel.companyId = getCompanyId();
         affiliateCommissionCacheModel.affiliateCommissionIndex = getAffiliateCommissionIndex();
         affiliateCommissionCacheModel.affiliateUserIndex = getAffiliateUserIndex();
         affiliateCommissionCacheModel.billIndex = getBillIndex();
@@ -683,6 +725,7 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
         private static final Function<InvocationHandler, AffiliateCommission> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _affiliateCommissionIndex;
     private int _affiliateUserIndex;
     private int _billIndex;
@@ -722,6 +765,7 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("AffiliateCommissionIndex", _affiliateCommissionIndex);
         _columnOriginalValues.put("AffiliateUserIndex", _affiliateUserIndex);
         _columnOriginalValues.put("BillIndex", _billIndex);
@@ -757,14 +801,15 @@ public class AffiliateCommissionModelImpl extends BaseModelImpl<AffiliateCommiss
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("AffiliateCommissionIndex", 1L);
-        columnBitmasks.put("AffiliateUserIndex", 2L);
-        columnBitmasks.put("BillIndex", 4L);
-        columnBitmasks.put("UserIndex", 8L);
-        columnBitmasks.put("CommissionAmount", 16L);
-        columnBitmasks.put("CreateDate", 32L);
-        columnBitmasks.put("CommissionPer", 64L);
-        columnBitmasks.put("locationId", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("AffiliateCommissionIndex", 2L);
+        columnBitmasks.put("AffiliateUserIndex", 4L);
+        columnBitmasks.put("BillIndex", 8L);
+        columnBitmasks.put("UserIndex", 16L);
+        columnBitmasks.put("CommissionAmount", 32L);
+        columnBitmasks.put("CreateDate", 64L);
+        columnBitmasks.put("CommissionPer", 128L);
+        columnBitmasks.put("locationId", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

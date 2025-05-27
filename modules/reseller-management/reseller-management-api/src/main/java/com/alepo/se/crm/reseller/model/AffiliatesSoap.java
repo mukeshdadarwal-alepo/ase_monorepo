@@ -33,6 +33,7 @@ public class AffiliatesSoap implements Serializable
     public static AffiliatesSoap toSoapModel(Affiliates model)
     {
         AffiliatesSoap soapModel = new AffiliatesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAffiliateIndex(model.getAffiliateIndex());
         soapModel.setAffiliateName(model.getAffiliateName());
         soapModel.setAddress(model.getAddress());
@@ -129,6 +130,18 @@ public class AffiliatesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAffiliateIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -575,6 +588,7 @@ public class AffiliatesSoap implements Serializable
         _assignTicketOnEscalationTo = assignTicketOnEscalationTo;
     }
 
+    private long _companyId;
     private long _affiliateIndex;
     private String _affiliateName;
     private String _address;

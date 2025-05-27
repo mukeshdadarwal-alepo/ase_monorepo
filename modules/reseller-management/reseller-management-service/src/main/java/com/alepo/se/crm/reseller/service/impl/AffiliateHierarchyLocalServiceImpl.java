@@ -13,6 +13,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -482,7 +483,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         List<AffiliateHierarchy> list = new ArrayList<>();
         try
         {
-            list = affiliateHierarchyPersistence.findByParentAffiliateIndex(affiliateIndex);
+            list = affiliateHierarchyPersistence.findByParentAffiliateIndex(affiliateIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -512,7 +513,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
             List<String> hierarchyDataList = new ArrayList<String>();
             if (affiliateIndex <= 0)
             {
-                List<AffiliateHierarchy> rootAffiliate = affiliateHierarchyPersistence.findByIsRoot(true);
+                List<AffiliateHierarchy> rootAffiliate = affiliateHierarchyPersistence.findByIsRoot(true, CompanyThreadLocal.getCompanyId());
                 for (AffiliateHierarchy affiliateHierarchy : rootAffiliate)
                 {
                     hierarchyDataList.add(affiliateHierarchy.getChildHierarchyData());
@@ -553,7 +554,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
     public void getChildAffiliate(Long parentAffiliateIndex, Set<Long> childAffiliateSet) throws SystemException
     {
         logger.debug("parentRole is ------------------------------------" + parentAffiliateIndex);
-        List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex);
+        List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex,
+                CompanyThreadLocal.getCompanyId());
         parentAffiliateList.forEach(affiliate -> childAffiliateSet.add(affiliate.getAffiliateIndex()));
         parentAffiliateList.forEach(hierarchy -> {
             try
@@ -601,7 +603,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
             throws SystemException
     {
         logger.debug("parentRole is ------------------------------------" + parentAffiliateIndex);
-        List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex);
+        List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex,
+                CompanyThreadLocal.getCompanyId());
         parentAffiliateList.forEach(affiliate -> {
             if (affiliate.getNoOfChildAllowed() >= numberOfAllowedChild)
             {
@@ -669,7 +672,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         List<AffiliateHierarchy> affiliateList = new ArrayList<>();
         try
         {
-            affiliateList = affiliateHierarchyPersistence.findByRootParentAndLevel(rootAffiliateIndex, level);
+            affiliateList = affiliateHierarchyPersistence.findByRootParentAndLevel(rootAffiliateIndex, level, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -728,7 +731,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         {
             while (isRootNotReached)
             {
-                List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex);
+                List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex,
+                        CompanyThreadLocal.getCompanyId());
                 for (AffiliateHierarchy affiliate : parentAffiliateList)
                 {
                     Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(affiliate.getAffiliateIndex());
@@ -808,7 +812,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
     {
         try
         {
-            return affiliateHierarchyPersistence.findByRootParent(rootParent);
+            return affiliateHierarchyPersistence.findByRootParent(rootParent, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -832,7 +836,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         List<AffiliateHierarchy> affiliateList = null;
         try
         {
-            affiliateList = affiliateHierarchyPersistence.findByNoOfChildAllowed(0);
+            affiliateList = affiliateHierarchyPersistence.findByNoOfChildAllowed(0, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -856,17 +860,18 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         List<AffiliateHierarchy> affiliateList = null;
         try
         {
-            affiliateList = affiliateHierarchyPersistence.findByNoOfChildAllowed(0).stream().filter(affiliateHierarchichList -> {
-                try
-                {
-                    return AffiliatesLocalServiceUtil.isCurrentStatus(affiliateHierarchichList.getAffiliateIndex(), 0);
-                }
-                catch (PortalException | SystemException e)
-                {
-                    logger.info(e.getMessage());
-                }
-                return false;
-            }).collect(Collectors.toList());
+            affiliateList = affiliateHierarchyPersistence.findByNoOfChildAllowed(0, CompanyThreadLocal.getCompanyId()).stream()
+                    .filter(affiliateHierarchichList -> {
+                        try
+                        {
+                            return AffiliatesLocalServiceUtil.isCurrentStatus(affiliateHierarchichList.getAffiliateIndex(), 0);
+                        }
+                        catch (PortalException | SystemException e)
+                        {
+                            logger.info(e.getMessage());
+                        }
+                        return false;
+                    }).collect(Collectors.toList());
         }
         catch (SystemException e)
         {
@@ -895,7 +900,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         logger.debug("parentRole is ------------------------------------" + parentAffiliateIndex + "::" + endPointAffiliateIndex);
         try
         {
-            List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAndChildAllowed(parentAffiliateIndex, 0);
+            List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAndChildAllowed(parentAffiliateIndex, 0,
+                    CompanyThreadLocal.getCompanyId());
             for (AffiliateHierarchy affiliate : parentAffiliateList)
             {
                 boolean isActive = AffiliatesLocalServiceUtil.isCurrentStatus(affiliate.getAffiliateIndex(), 0);
@@ -959,7 +965,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         logger.debug("parentRole is ------------------------------------" + parentAffiliateIndex);
         try
         {
-            List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex);
+            List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex,
+                    CompanyThreadLocal.getCompanyId());
             for (AffiliateHierarchy affiliate : parentAffiliateList)
             {
                 int currentStatus = AffiliatesLocalServiceUtil.getAffiliates(affiliate.getAffiliateIndex()).getAccountStatus();
@@ -1005,7 +1012,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         logger.debug("parentRole is ------------------------------------" + parentAffiliateIndex);
         try
         {
-            List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex);
+            List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex,
+                    CompanyThreadLocal.getCompanyId());
             for (AffiliateHierarchy affiliate : parentAffiliateList)
             {
                 Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(affiliate.getAffiliateIndex());
@@ -1040,7 +1048,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         logger.debug("parentRole is ------------------------------------" + parentAffiliateIndex);
         try
         {
-            List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex);
+            List<AffiliateHierarchy> parentAffiliateList = affiliateHierarchyPersistence.findByParentAffiliateIndex(parentAffiliateIndex,
+                    CompanyThreadLocal.getCompanyId());
             for (AffiliateHierarchy affiliate : parentAffiliateList)
             {
                 Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(affiliate.getAffiliateIndex());

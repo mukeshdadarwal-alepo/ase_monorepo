@@ -139,97 +139,107 @@ public class AffiliateAllowancesUtil
 
     /**
      * Returns the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; or throws a <code>NoSuchAffiliateAllowancesException</code> if it could not
-     * be found.
+     * &#63; and companyId = &#63; or throws a
+     * <code>NoSuchAffiliateAllowancesException</code> if it could not be found.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching affiliate allowances
      * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
      *             not be found
      */
-    public static AffiliateAllowances findByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex)
+    public static AffiliateAllowances findByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
             throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
     {
-        return getPersistence().findByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+        return getPersistence().findByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found.
+     * Uses the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
-    public static AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex)
+    public static AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
     {
-        return getPersistence().fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+        return getPersistence().fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
-    public static AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, boolean useFinderCache)
+    public static AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, useFinderCache);
+        return getPersistence().fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the affiliate allowances where affiliateIndex = &#63; and bankTypeIndex =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the affiliate allowances that was removed
      */
-    public static AffiliateAllowances removeByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex)
+    public static AffiliateAllowances removeByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
             throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
     {
-        return getPersistence().removeByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+        return getPersistence().removeByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns the number of affiliate allowanceses where affiliateIndex = &#63; and
-     * bankTypeIndex = &#63;.
+     * bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the number of matching affiliate allowanceses
      */
-    public static int countByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex)
+    public static int countByAffiliateIndexAndBankTypeIndex(Long affiliateIndex, Long bankTypeIndex, long companyId)
     {
-        return getPersistence().countByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+        return getPersistence().countByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex, companyId);
     }
 
 
     /**
-     * Returns all the affiliate allowanceses where affiliateIndex = &#63;.
+     * Returns all the affiliate allowanceses where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching affiliate allowanceses
      */
-    public static List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex)
+    public static List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId)
     {
-        return getPersistence().findByAffiliateIndex(affiliateIndex);
+        return getPersistence().findByAffiliateIndex(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the affiliate allowanceses where affiliateIndex = &#63;.
+     * Returns a range of all the affiliate allowanceses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -243,19 +253,20 @@ public class AffiliateAllowancesUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate allowanceses
      * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
      * @return the range of matching affiliate allowanceses
      */
-    public static List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, int start, int end)
+    public static List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByAffiliateIndex(affiliateIndex, start, end);
+        return getPersistence().findByAffiliateIndex(affiliateIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate allowanceses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -269,22 +280,23 @@ public class AffiliateAllowancesUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate allowanceses
      * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliate allowanceses
      */
-    public static List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, int start, int end,
+    public static List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<AffiliateAllowances> orderByComparator)
     {
-        return getPersistence().findByAffiliateIndex(affiliateIndex, start, end, orderByComparator);
+        return getPersistence().findByAffiliateIndex(affiliateIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate allowanceses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -298,6 +310,7 @@ public class AffiliateAllowancesUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate allowanceses
      * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -305,121 +318,331 @@ public class AffiliateAllowancesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliate allowanceses
      */
-    public static List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, int start, int end,
+    public static List<AffiliateAllowances> findByAffiliateIndex(Long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<AffiliateAllowances> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByAffiliateIndex(affiliateIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByAffiliateIndex(affiliateIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate allowances
      * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
      *             not be found
      */
-    public static AffiliateAllowances findByAffiliateIndex_First(Long affiliateIndex, OrderByComparator<AffiliateAllowances> orderByComparator)
-            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
+    public static AffiliateAllowances findByAffiliateIndex_First(Long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
     {
-        return getPersistence().findByAffiliateIndex_First(affiliateIndex, orderByComparator);
+        return getPersistence().findByAffiliateIndex_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
-    public static AffiliateAllowances fetchByAffiliateIndex_First(Long affiliateIndex, OrderByComparator<AffiliateAllowances> orderByComparator)
+    public static AffiliateAllowances fetchByAffiliateIndex_First(Long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator)
     {
-        return getPersistence().fetchByAffiliateIndex_First(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByAffiliateIndex_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate allowances
      * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
      *             not be found
      */
-    public static AffiliateAllowances findByAffiliateIndex_Last(Long affiliateIndex, OrderByComparator<AffiliateAllowances> orderByComparator)
-            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
+    public static AffiliateAllowances findByAffiliateIndex_Last(Long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
     {
-        return getPersistence().findByAffiliateIndex_Last(affiliateIndex, orderByComparator);
+        return getPersistence().findByAffiliateIndex_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last affiliate allowances in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate allowances, or <code>null</code> if a matching
      *         affiliate allowances could not be found
      */
-    public static AffiliateAllowances fetchByAffiliateIndex_Last(Long affiliateIndex, OrderByComparator<AffiliateAllowances> orderByComparator)
+    public static AffiliateAllowances fetchByAffiliateIndex_Last(Long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator)
     {
-        return getPersistence().fetchByAffiliateIndex_Last(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByAffiliateIndex_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the affiliate allowanceses before and after the current affiliate
-     * allowances in the ordered set where affiliateIndex = &#63;.
+     * allowances in the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param bankInstanceIndex the primary key of the current affiliate allowances
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate allowances
      * @throws NoSuchAffiliateAllowancesException if a affiliate allowances with the
      *             primary key could not be found
      */
-    public static AffiliateAllowances[] findByAffiliateIndex_PrevAndNext(long bankInstanceIndex, Long affiliateIndex,
+    public static AffiliateAllowances[] findByAffiliateIndex_PrevAndNext(long bankInstanceIndex, Long affiliateIndex, long companyId,
             OrderByComparator<AffiliateAllowances> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
     {
-        return getPersistence().findByAffiliateIndex_PrevAndNext(bankInstanceIndex, affiliateIndex, orderByComparator);
+        return getPersistence().findByAffiliateIndex_PrevAndNext(bankInstanceIndex, affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the affiliate allowanceses where affiliateIndex = &#63; from the
-     * database.
+     * Removes all the affiliate allowanceses where affiliateIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public static void removeByAffiliateIndex(Long affiliateIndex)
+    public static void removeByAffiliateIndex(Long affiliateIndex, long companyId)
     {
-        getPersistence().removeByAffiliateIndex(affiliateIndex);
+        getPersistence().removeByAffiliateIndex(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns the number of affiliate allowanceses where affiliateIndex = &#63;.
+     * Returns the number of affiliate allowanceses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching affiliate allowanceses
      */
-    public static int countByAffiliateIndex(Long affiliateIndex)
+    public static int countByAffiliateIndex(Long affiliateIndex, long companyId)
     {
-        return getPersistence().countByAffiliateIndex(affiliateIndex);
+        return getPersistence().countByAffiliateIndex(affiliateIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the affiliate allowanceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliate allowanceses
+     */
+    public static List<AffiliateAllowances> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate allowanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @return the range of matching affiliate allowanceses
+     */
+    public static List<AffiliateAllowances> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate allowanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate allowanceses
+     */
+    public static List<AffiliateAllowances> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<AffiliateAllowances> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate allowanceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate allowanceses
+     */
+    public static List<AffiliateAllowances> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<AffiliateAllowances> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate allowances
+     * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
+     *             not be found
+     */
+    public static AffiliateAllowances findByCompanyId_First(long companyId, OrderByComparator<AffiliateAllowances> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate allowances, or <code>null</code> if a matching
+     *         affiliate allowances could not be found
+     */
+    public static AffiliateAllowances fetchByCompanyId_First(long companyId, OrderByComparator<AffiliateAllowances> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate allowances
+     * @throws NoSuchAffiliateAllowancesException if a matching affiliate allowances could
+     *             not be found
+     */
+    public static AffiliateAllowances findByCompanyId_Last(long companyId, OrderByComparator<AffiliateAllowances> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate allowances in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate allowances, or <code>null</code> if a matching
+     *         affiliate allowances could not be found
+     */
+    public static AffiliateAllowances fetchByCompanyId_Last(long companyId, OrderByComparator<AffiliateAllowances> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the affiliate allowanceses before and after the current affiliate
+     * allowances in the ordered set where companyId = &#63;.
+     *
+     * @param bankInstanceIndex the primary key of the current affiliate allowances
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate allowances
+     * @throws NoSuchAffiliateAllowancesException if a affiliate allowances with the
+     *             primary key could not be found
+     */
+    public static AffiliateAllowances[] findByCompanyId_PrevAndNext(long bankInstanceIndex, long companyId,
+            OrderByComparator<AffiliateAllowances> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateAllowancesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(bankInstanceIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the affiliate allowanceses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of affiliate allowanceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliate allowanceses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

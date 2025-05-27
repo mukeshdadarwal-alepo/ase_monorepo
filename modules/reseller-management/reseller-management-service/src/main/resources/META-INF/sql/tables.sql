@@ -1,4 +1,5 @@
 create table AffiliateCommission (
+	companyId LONG,
 	AffiliateCommissionIndex LONG not null primary key,
 	AffiliateUserIndex INTEGER,
 	BillIndex INTEGER,
@@ -10,6 +11,7 @@ create table AffiliateCommission (
 );
 
 create table affiliateAllowances (
+	companyId LONG,
 	bankInstanceIndex LONG not null primary key,
 	affiliateIndex LONG,
 	bankTypeIndex LONG,
@@ -27,6 +29,7 @@ create table affiliateAllowances (
 );
 
 create table affiliateHierarchy (
+	companyId LONG,
 	affiliateIndex LONG not null primary key,
 	affiliateName VARCHAR(75) null,
 	parentAffiliateIndex LONG,
@@ -38,6 +41,7 @@ create table affiliateHierarchy (
 );
 
 create table affiliates (
+	companyId LONG,
 	affiliateIndex LONG not null primary key,
 	affiliateName VARCHAR(75) null,
 	address VARCHAR(75) null,
@@ -78,6 +82,7 @@ create table affiliates (
 );
 
 create table airtimereversalpolicy (
+	companyId LONG,
 	airtimereversalpolicyindex LONG not null primary key,
 	policyname VARCHAR(75) null,
 	description VARCHAR(75) null,

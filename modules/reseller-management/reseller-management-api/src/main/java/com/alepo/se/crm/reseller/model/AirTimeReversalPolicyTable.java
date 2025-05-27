@@ -28,6 +28,7 @@ public class AirTimeReversalPolicyTable extends BaseTable<AirTimeReversalPolicyT
 {
 
     public static final AirTimeReversalPolicyTable INSTANCE = new AirTimeReversalPolicyTable();
+    public final Column<AirTimeReversalPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AirTimeReversalPolicyTable, Long> airtimeReversalPolicyIndex = createColumn("airtimereversalpolicyindex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<AirTimeReversalPolicyTable, String> policyName = createColumn("policyname", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
