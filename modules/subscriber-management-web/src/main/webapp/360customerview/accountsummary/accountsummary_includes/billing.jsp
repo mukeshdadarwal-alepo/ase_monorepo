@@ -384,7 +384,7 @@
 				    </div>
 				    <div class="d-flex align-items-center col-4 pb-2 pl-1">
 					    <label class="switch" style="top: 0 !important;">
-					        <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
+					        <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();" disabled>
 					        <div class="slider round"></div>
 					    </label>
 					    <div class="ml-2 direct-debit-status mb-1">
@@ -399,7 +399,7 @@
 				</alepo-core:div>
 
 				<c:if test="${cusPojo.subscriber.paymentType eq 1}">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_directDebitStatus" dependson="status">
+					<alepo-core:div class="row nowrap pb-2 mb-1 d-none" id="block2_directDebitStatus" dependson="status">
 						<div class="col-4 pb-2">
 							<label class="pull-text-right"><liferay-ui:message key="DIRECT_DEBIT_STATUS"/></label>
 						</div>
@@ -461,7 +461,7 @@
 					</alepo-core:div>
 				</c:if>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_itemizedBill" dependson="itemizedBill">
+				<alepo-core:div class="row nowrap pb-2 mb-1 d-none" id="block2_itemizedBill" dependson="itemizedBill">
 					<div class="col-4 pb-2">
 						<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
 					</div>
