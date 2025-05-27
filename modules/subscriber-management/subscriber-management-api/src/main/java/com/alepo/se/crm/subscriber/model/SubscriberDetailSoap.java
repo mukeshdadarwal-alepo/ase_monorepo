@@ -140,6 +140,7 @@ public class SubscriberDetailSoap implements Serializable
         soapModel.setIsAutoDebitEnabled(model.isIsAutoDebitEnabled());
         soapModel.setPaymentGatewayCustomerId(model.getPaymentGatewayCustomerId());
         soapModel.setPaymentGatewayTokenId(model.getPaymentGatewayTokenId());
+        soapModel.setPaymentTransactionIdentifier(model.getPaymentTransactionIdentifier());
         return soapModel;
     }
 
@@ -1503,6 +1504,18 @@ public class SubscriberDetailSoap implements Serializable
         _paymentGatewayTokenId = paymentGatewayTokenId;
     }
 
+
+    public String getPaymentTransactionIdentifier()
+    {
+        return _paymentTransactionIdentifier;
+    }
+
+
+    public void setPaymentTransactionIdentifier(String paymentTransactionIdentifier)
+    {
+        _paymentTransactionIdentifier = paymentTransactionIdentifier;
+    }
+
     private long _companyId;
     private long _userIndex;
     private String _firstName;
@@ -1610,4 +1623,5 @@ public class SubscriberDetailSoap implements Serializable
     private boolean _isAutoDebitEnabled;
     private String _paymentGatewayCustomerId;
     private String _paymentGatewayTokenId;
+    private String _paymentTransactionIdentifier;
 }

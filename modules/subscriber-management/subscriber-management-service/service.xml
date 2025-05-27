@@ -170,6 +170,7 @@
 		<column name="isAutoDebitEnabled" type="boolean" db-name="isAutoDebitEnabled" />
 		<column name="paymentGatewayCustomerId" type="String" db-name="paymentGatewayCustomerId" />
 		<column name="paymentGatewayTokenId" type="String" db-name="paymentGatewayTokenId" />
+		<column name="paymentTransactionIdentifier" type="String" db-name="paymentTransactionIdentifier" />
 		<finder return-type="SubscriberDetail" name="Mobile">
 			<finder-column name="mobile" />
 			<finder-column name="companyId" />

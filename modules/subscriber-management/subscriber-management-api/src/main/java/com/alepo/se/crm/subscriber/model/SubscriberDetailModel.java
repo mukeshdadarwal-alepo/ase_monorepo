@@ -1883,4 +1883,22 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>, Shar
      * @param paymentGatewayTokenId the payment gateway token ID of this subscriber detail
      */
     public void setPaymentGatewayTokenId(String paymentGatewayTokenId);
+
+
+    /**
+     * Returns the payment transaction identifier of this subscriber detail.
+     *
+     * @return the payment transaction identifier of this subscriber detail
+     */
+    @AutoEscape
+    public String getPaymentTransactionIdentifier();
+
+
+    /**
+     * Sets the payment transaction identifier of this subscriber detail.
+     *
+     * @param paymentTransactionIdentifier the payment transaction identifier of this
+     *            subscriber detail
+     */
+    public void setPaymentTransactionIdentifier(String paymentTransactionIdentifier);
 }
