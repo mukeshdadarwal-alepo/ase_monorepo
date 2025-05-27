@@ -149,6 +149,11 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
         attributes.put("shippingzip", getShippingzip());
         attributes.put("tags", getTags());
         attributes.put("taxExemptionCode", getTaxExemptionCode());
+        attributes.put("paymentGatewayIndex", getPaymentGatewayIndex());
+        attributes.put("isAutoDebitEnabled", isIsAutoDebitEnabled());
+        attributes.put("paymentGatewayCustomerId", getPaymentGatewayCustomerId());
+        attributes.put("paymentGatewayTokenId", getPaymentGatewayTokenId());
+        attributes.put("paymentTransactionIdentifier", getPaymentTransactionIdentifier());
         return attributes;
     }
 
@@ -680,6 +685,31 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
         if (taxExemptionCode != null)
         {
             setTaxExemptionCode(taxExemptionCode);
+        }
+        String paymentGatewayIndex = (String) attributes.get("paymentGatewayIndex");
+        if (paymentGatewayIndex != null)
+        {
+            setPaymentGatewayIndex(paymentGatewayIndex);
+        }
+        Boolean isAutoDebitEnabled = (Boolean) attributes.get("isAutoDebitEnabled");
+        if (isAutoDebitEnabled != null)
+        {
+            setIsAutoDebitEnabled(isAutoDebitEnabled);
+        }
+        String paymentGatewayCustomerId = (String) attributes.get("paymentGatewayCustomerId");
+        if (paymentGatewayCustomerId != null)
+        {
+            setPaymentGatewayCustomerId(paymentGatewayCustomerId);
+        }
+        String paymentGatewayTokenId = (String) attributes.get("paymentGatewayTokenId");
+        if (paymentGatewayTokenId != null)
+        {
+            setPaymentGatewayTokenId(paymentGatewayTokenId);
+        }
+        String paymentTransactionIdentifier = (String) attributes.get("paymentTransactionIdentifier");
+        if (paymentTransactionIdentifier != null)
+        {
+            setPaymentTransactionIdentifier(paymentTransactionIdentifier);
         }
     }
 
@@ -1465,6 +1495,18 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
 
 
     /**
+     * Returns the is auto debit enabled of this subscriber detail history.
+     *
+     * @return the is auto debit enabled of this subscriber detail history
+     */
+    @Override
+    public boolean getIsAutoDebitEnabled()
+    {
+        return model.getIsAutoDebitEnabled();
+    }
+
+
+    /**
      * Returns the is mbr of this subscriber detail history.
      *
      * @return the is mbr of this subscriber detail history
@@ -1621,6 +1663,42 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
 
 
     /**
+     * Returns the payment gateway customer ID of this subscriber detail history.
+     *
+     * @return the payment gateway customer ID of this subscriber detail history
+     */
+    @Override
+    public String getPaymentGatewayCustomerId()
+    {
+        return model.getPaymentGatewayCustomerId();
+    }
+
+
+    /**
+     * Returns the payment gateway index of this subscriber detail history.
+     *
+     * @return the payment gateway index of this subscriber detail history
+     */
+    @Override
+    public String getPaymentGatewayIndex()
+    {
+        return model.getPaymentGatewayIndex();
+    }
+
+
+    /**
+     * Returns the payment gateway token ID of this subscriber detail history.
+     *
+     * @return the payment gateway token ID of this subscriber detail history
+     */
+    @Override
+    public String getPaymentGatewayTokenId()
+    {
+        return model.getPaymentGatewayTokenId();
+    }
+
+
+    /**
      * Returns the payment method of this subscriber detail history.
      *
      * @return the payment method of this subscriber detail history
@@ -1641,6 +1719,18 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
     public int getPaymentResponsible()
     {
         return model.getPaymentResponsible();
+    }
+
+
+    /**
+     * Returns the payment transaction identifier of this subscriber detail history.
+     *
+     * @return the payment transaction identifier of this subscriber detail history
+     */
+    @Override
+    public String getPaymentTransactionIdentifier()
+    {
+        return model.getPaymentTransactionIdentifier();
     }
 
 
@@ -1953,6 +2043,20 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
     public String getZip()
     {
         return model.getZip();
+    }
+
+
+    /**
+     * Returns <code>true</code> if this subscriber detail history is is auto debit
+     * enabled.
+     *
+     * @return <code>true</code> if this subscriber detail history is is auto debit
+     *         enabled; <code>false</code> otherwise
+     */
+    @Override
+    public boolean isIsAutoDebitEnabled()
+    {
+        return model.isIsAutoDebitEnabled();
     }
 
 
@@ -2761,6 +2865,19 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
 
 
     /**
+     * Sets whether this subscriber detail history is is auto debit enabled.
+     *
+     * @param isAutoDebitEnabled the is auto debit enabled of this subscriber detail
+     *            history
+     */
+    @Override
+    public void setIsAutoDebitEnabled(boolean isAutoDebitEnabled)
+    {
+        model.setIsAutoDebitEnabled(isAutoDebitEnabled);
+    }
+
+
+    /**
      * Sets whether this subscriber detail history is is mbr.
      *
      * @param isMbr the is mbr of this subscriber detail history
@@ -2917,6 +3034,45 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
 
 
     /**
+     * Sets the payment gateway customer ID of this subscriber detail history.
+     *
+     * @param paymentGatewayCustomerId the payment gateway customer ID of this subscriber
+     *            detail history
+     */
+    @Override
+    public void setPaymentGatewayCustomerId(String paymentGatewayCustomerId)
+    {
+        model.setPaymentGatewayCustomerId(paymentGatewayCustomerId);
+    }
+
+
+    /**
+     * Sets the payment gateway index of this subscriber detail history.
+     *
+     * @param paymentGatewayIndex the payment gateway index of this subscriber detail
+     *            history
+     */
+    @Override
+    public void setPaymentGatewayIndex(String paymentGatewayIndex)
+    {
+        model.setPaymentGatewayIndex(paymentGatewayIndex);
+    }
+
+
+    /**
+     * Sets the payment gateway token ID of this subscriber detail history.
+     *
+     * @param paymentGatewayTokenId the payment gateway token ID of this subscriber detail
+     *            history
+     */
+    @Override
+    public void setPaymentGatewayTokenId(String paymentGatewayTokenId)
+    {
+        model.setPaymentGatewayTokenId(paymentGatewayTokenId);
+    }
+
+
+    /**
      * Sets the payment method of this subscriber detail history.
      *
      * @param paymentMethod the payment method of this subscriber detail history
@@ -2937,6 +3093,19 @@ public class SubscriberDetailHistoryWrapper extends BaseModelWrapper<SubscriberD
     public void setPaymentResponsible(int paymentResponsible)
     {
         model.setPaymentResponsible(paymentResponsible);
+    }
+
+
+    /**
+     * Sets the payment transaction identifier of this subscriber detail history.
+     *
+     * @param paymentTransactionIdentifier the payment transaction identifier of this
+     *            subscriber detail history
+     */
+    @Override
+    public void setPaymentTransactionIdentifier(String paymentTransactionIdentifier)
+    {
+        model.setPaymentTransactionIdentifier(paymentTransactionIdentifier);
     }
 
 
