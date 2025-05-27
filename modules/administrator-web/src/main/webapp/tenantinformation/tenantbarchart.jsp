@@ -6,7 +6,9 @@
 <%@page import="com.liferay.portal.kernel.json.JSONArray"%>
 
 <%
-	List<Object> perTenantUserCountList = CustomQueryLocalServiceUtil.queryResultSet("SELECT company.webId, COUNT(DISTINCT users.USERINDEX) FROM company LEFT JOIN users ON company.companyId = users.companyId AND users.isAffiliate = 0 WHERE company.webId != 'alepo.com' GROUP BY company.webId ORDER BY company.webId", null, null, null);
+	List<Object> perTenantUserCountList = CustomQueryLocalServiceUtil.queryResultSet(
+	        "SELECT company.webId, COUNT(DISTINCT users.USERINDEX) FROM company LEFT JOIN users ON company.companyId = users.companyId AND users.isAffiliate = 0 WHERE company.webId != '"
+	                + PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID) + "' GROUP BY company.webId ORDER BY company.webId",null, null, null);
 	JSONArray dataArray = JSONFactoryUtil.createJSONArray();
 	for (Object obj : perTenantUserCountList) {
 	    Object[] row = (Object[]) obj;
