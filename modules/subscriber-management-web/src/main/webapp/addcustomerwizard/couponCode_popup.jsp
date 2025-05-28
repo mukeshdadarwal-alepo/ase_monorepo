@@ -167,7 +167,10 @@ td, th {
 }
 tr:nth-child(even) {
   background-color: #dddddd;
-
+}
+.card-header-padding {
+  padding: 12px 25px 12px 20px !important;
+}
 </style>
 	
 <form id="alepo-promotionalcouponcode-fm">

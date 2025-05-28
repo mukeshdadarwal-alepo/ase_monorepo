@@ -143,7 +143,7 @@ function getUser360User(userIndex, userId) {
 }
 
 function showSubscriberAddedAlert(formId, statusText,url,userId,password) {
-	console.log('alert html parsed ',formId, statusText,url,userId,password);
+    resetTagsComponent();
 	let html = `<div class="alert alert-dismissible alert-success" role="alert">
 		  <div class="alert-autofit-row autofit-row">
 		    <div class="autofit-col">

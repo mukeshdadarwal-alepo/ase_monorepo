@@ -53,12 +53,14 @@
 
 </script>
 	
-	<% if (isAlreadyScheduled) { %>
-    	<br/>  
-	    <div class="note-message">
-	        <liferay-ui:message key="IMMEDIATE_CANCEL_REVOKES_EOP"/>
-	    </div>
-	    <br/>
+	<% if (isAlreadyScheduled) { %>    	
+		<div class="container mb-2">
+			<div class="row">
+			  <div class="col">
+				<label><liferay-ui:message key="IMMEDIATE_CANCEL_REVOKES_EOP"/></label>
+			  </div>
+			</div>
+		  </div>
 	<% } %>
 	
      
@@ -68,12 +70,12 @@
 		<div class="taglib-search-iterator row px-4">
 			<div class="col-md-6 pb-2">
 				<div class="row"><label><liferay-ui:message key="SERVICE_NAME" /></label>
-				<b> : <%=serviceName%></b>
+				<span> : <%=serviceName%></span>
 				<input type="hidden"  name="serviceName" value="<%=serviceName%>"/></div>
 			</div>
 			<div class="col-md-6 pb-2">
 				<div class="row"><label><liferay-ui:message key="Service Option Name" /></label>
-				<b> : <%=serviceOptionName%> </b>
+				<span> : <%=serviceOptionName%> </span>
 					<input type="hidden" name="serviceOptionName" value="<%=serviceOptionName%>"> 
 					<input type="hidden" name="serviceTransactionIndex" value="<%=serviceTransactionIndex%>"></div>
 			</div>

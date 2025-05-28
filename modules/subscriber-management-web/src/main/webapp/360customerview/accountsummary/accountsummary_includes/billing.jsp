@@ -146,7 +146,7 @@
 		$('.billingInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('postPaymentURL')>-1){
-		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','<%=postPaymentURL%>',1100,850);
+		    	modalPopup('<liferay-ui:message key="ACCOUNT_ADJUSTMENT" />','<%=postPaymentURL%>',1100,850);
 		    }else if($(this).parent().attr('class').indexOf('viewInvoice')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','<%=viewInvoiceURL%>',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransferredInvoices')>-1){
@@ -158,7 +158,7 @@
 		    }else if($(this).parent().attr('class').indexOf('balanceAdjustment')>-1){
 		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','<%=balanceAdjustment%>',550,480);
 		    }else if($(this).parent().attr('class').indexOf('raiseOTCCharges')>-1){
-		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',500,450);
+		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',700,310);
 		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){
 		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','<%=listOTCCharges%>',1000,670);
 		    }  
@@ -188,7 +188,7 @@
 						<c:choose>
 						  		<c:when test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
 						    		<%if(isShowable("postPaymentURL")) {%>
-						    			<liferay-ui:icon  message="POSTPAYMENTS" target="_blank" id="postPaymentURL" cssClass="postPaymentURL" url="#"/>
+						    			<liferay-ui:icon  message="ACCOUNT_ADJUSTMENT" target="_blank" id="postPaymentURL" cssClass="postPaymentURL" url="#"/>
 						    		<%} %>
 						  		</c:when>
 						</c:choose>
@@ -444,7 +444,7 @@
 					<div class="col-4 pb-2 pl-1">
 						<label for="autoDataTopup"><%=autoTopUpValue%></label>
 						<% if(autoTopUpValue == "Yes") { %>
-							<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="AUTO_DATA_TOP_UP_DETAILS"/>', '${openPageUrl}&CMD=autoTopupDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/autoTopupDetails.jsp', 400, 300);">
+							<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange mt-3" onclick="modalPopup('<liferay-ui:message key="AUTO_DATA_TOP_UP_DETAILS"/>', '${openPageUrl}&CMD=autoTopupDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/autoTopupDetails.jsp', 400, 300);">
 								View Details
 							</a>
 						<%}%>
@@ -506,9 +506,8 @@
 							<alepo-core:span   dependson="invoicePreference">
 							   <a href="javascript: void(0);" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="UPDATE_INVOICE_PREFERENCE" />', '${openPageUrl}&CMD=InvoicePreferenceEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/invoicePreferenceEdit.jsp', 400, 300);">
 								<i id="block2_edit_invoicePreference" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-							   </a>
-							</alepo-core:span>
-						</div>
+							</a>
+						</alepo-core:span>
 					</div>
 				</alepo-core:div>
 			</alepo-core:div>

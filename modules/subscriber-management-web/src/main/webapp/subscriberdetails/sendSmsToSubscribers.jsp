@@ -139,7 +139,7 @@ function showHideToField(val){
 			$('#fileupload').rules("add", {
 		 				required: true,
 		 				messages: {
-						   required: "Required input"
+						   required: "This field is required."
 						   }
 			});
 		}
@@ -155,7 +155,7 @@ function showHideToField(val){
 	 				required: true,
 	 				multipleMobiles : true,
 					 messages: {
-					   required: "Required input",
+					   required: "This field is required.",
 					   multipleMobiles : "Invalid Mobile Number(s)"
 					 }
 			});
@@ -230,7 +230,7 @@ function populateSearch(){
 			<alepo-core:div class="col-md-12 pb-2 tofield">
 				<alepo-core:div class="row px-4">
 					<alepo-core:div class="col-md-12 pb-2">
-						<input type="text" id="tomobile" name="toMobile" size="65" maxlength="10000" />
+						<input type="text" id="tomobile" name="toMobile" size="65" maxlength="10000" class="required" />
 					</alepo-core:div>	
 				</alepo-core:div>
 			</alepo-core:div>

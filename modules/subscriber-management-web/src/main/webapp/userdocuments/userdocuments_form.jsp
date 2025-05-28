@@ -163,8 +163,8 @@ document.addEventListener('DOMContentLoaded', function() {
 			<div class="taglib-search-iterator row px-4">
 				<alepo-core:div class="col pb-2">
 					<alepo-core:div class="row">
-						<div class="taglib-search-iterator row px-4">
-							<alepo-core:div class="col-md-6 pb-2" dependson="documentType">
+						<div class="taglib-search-iterator row">
+							<alepo-core:div class="col-sm-6 pb-2" dependson="documentType">
 									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="documentType"/></label>
 									</alepo-core:div>
@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
 									<%} %>
 									</alepo-core:div>
 							</alepo-core:div>						
-							<alepo-core:div class="col-md-6 pb-2" dependson="document">		
+							<alepo-core:div class="col-sm-6 pb-2" dependson="document">
 									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="document"/></label>
 									</alepo-core:div>
@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', function() {
 									</alepo-core:div>
 							</alepo-core:div>
 							<%if(!isUser360){%>
-							<alepo-core:div class="col-md-6 pb-2" dependson="subscriberIndex">
+							<alepo-core:div class="col-sm-6 pb-2" dependson="subscriberIndex">
 								<alepo-core:div class="row">
 							      <label><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
 							   </alepo-core:div>
@@ -228,14 +228,14 @@ document.addEventListener('DOMContentLoaded', function() {
 							   </alepo-core:div>
 							</alepo-core:div>
 							<%}else{%>
-							<alepo-core:div class="col-md-6 pt-4" dependson="subscriberIndex">
+							<alepo-core:div class="col-sm-6 pt-4" dependson="subscriberIndex">
 							   <alepo-core:div class="row">
 							      <label class="mr-3"><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
 							      <label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
 							   </alepo-core:div>
 							</alepo-core:div>
 							<%}%>
-							<alepo-core:div class="col-md-6 pb-2" dependson="dataFile">		
+							<alepo-core:div class="col-sm-6 pb-2" dependson="dataFile">
 								<alepo-core:div class="row">
 									<label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="dataFile"/> <font color="red">*</font></label>
 								</alepo-core:div>
@@ -259,8 +259,8 @@ document.addEventListener('DOMContentLoaded', function() {
 						</div>
 					</alepo-core:div>
 					<alepo-core:div class="row" valign="top">
-						<div class="taglib-search-iterator row px-4">
-							<alepo-core:div class="col-md-6 pb-2" dependson="verificationStatus">
+						<div class="taglib-search-iterator row">
+							<alepo-core:div class="col-sm-6 pb-2" dependson="verificationStatus">
 									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="verificationStatus"/></label>
 									</alepo-core:div>
@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function() {
 										</select>
 									</alepo-core:div>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2" dependson="description">
+							<alepo-core:div class="col-sm-6 pb-2" dependson="description">
 								<alepo-core:div class="row">
 									<label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION" dependson="description"/></label>
 								</alepo-core:div>
