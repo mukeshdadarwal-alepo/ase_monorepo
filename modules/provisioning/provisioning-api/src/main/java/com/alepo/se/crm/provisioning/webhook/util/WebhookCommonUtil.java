@@ -242,7 +242,7 @@ public class WebhookCommonUtil
         }
         catch (Exception e)
         {
-            _log.error("Error processing subscriberId field: " + e.getMessage(), e);
+            _log.error("Error processing subscriberId field: " + e.getMessage());
         }
         return template;
     }
