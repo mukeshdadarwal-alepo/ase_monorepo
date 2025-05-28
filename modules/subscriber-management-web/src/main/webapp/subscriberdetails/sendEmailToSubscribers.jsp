@@ -233,9 +233,12 @@
 </script>
 <style>
  textarea.form-control{
-		height:35px ;
-		overflow-y:auto;
-	}
+    height:35px ;
+	overflow-y:auto;
+ }
+ .moon .cke_skin_kama .cke_contents iframe {
+    background-color: var(--alepo-dark950) !important;
+ }   	
 </style>
 
 

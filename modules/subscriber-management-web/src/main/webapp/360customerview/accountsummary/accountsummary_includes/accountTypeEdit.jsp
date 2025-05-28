@@ -182,7 +182,7 @@ function activateSubmitButton(){
    <form id="accountTypeEdit-fm" action="<%=accountInforUpdateURL%>" method="POST">
    <legend id="errorMsg"></legend>
       <alepo-core:div class="row px-4" id="updateAccountTypeTable">
-         <alepo-core:div class="col-md-12 pb-4 pt-2 px-0">
+         <alepo-core:div class="col-md-12 pb-2 px-0">
             <div class="row">
             <%if (request.getAttribute("mbrParentIndex") == null){%>
             <div class="col-4 d-flex">
@@ -201,8 +201,8 @@ function activateSubmitButton(){
                <%}%>
             </div>
          </alepo-core:div>
-         <alepo-core:div class="col-md-12 pb-4" id="mbrUserContainer">
-            <div class="row" id="parentBlock">
+         <alepo-core:div class="col-md-12 pb-2" id="mbrUserContainer">
+            <div class="row pb-2" id="parentBlock">
                <b class="pt-2" for="mbrUserIndex"><liferay-ui:message key="PARENT_ACCOUNT" /></b>
                <input type="hidden" name="mbrUserIndex" id="index" value="<%=""%>">
                <%
@@ -214,7 +214,7 @@ function activateSubmitButton(){
                   <portlet:param name="mvcPath" value="/360customerview/accountsummary/userpopup.jsp" />
                   <portlet:param name="CMD" value="user_popup" />
                </portlet:renderURL>
-               <alepo-core:buttonsearch id="name" readOnly="readonly" preJs="activateSubmitButton();" buttonName="search" buttonClass="" iconClass="" name="mbrUserName" popuptitle="PARENT_USER" modalurl="<%=mbrSearchUrl.toString()%>" popupwidth="700" popupheight="600" popupId="listsPopup" />
+               <alepo-core:buttonsearch id="name" readOnly="readonly" preJs="activateSubmitButton();" buttonName="search" buttonClass="" iconClass="" name="mbrUserName" popuptitle="PARENT_USER" modalurl="<%=mbrSearchUrl.toString()%>" popupwidth="900" popupheight="600" popupId="listsPopup" />
             </div>
             <div class="row" id="paymentResponsibleBlock" style="display:none">
                <input type="checkbox" id="payRes"/>&nbsp;

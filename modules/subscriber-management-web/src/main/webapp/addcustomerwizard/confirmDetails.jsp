@@ -151,7 +151,7 @@ $(document).ready(function() {
                     <div class="accordion w-100 mx-2" id="subscriptionInformationAccordion">
                         <div class="card">
                             <div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color" data-toggle="collapse" data-target="#collapseSubscriptionInfo" aria-expanded="true">
-                                <a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#subscriptionInformationAccordion" href="#collapseSubscriptionInfo">
+                                <a class="accordion-toggle font-weight-bold generic-text-color" data-toggle="collapse" data-parent="#subscriptionInformationAccordion" href="#collapseSubscriptionInfo">
                                     <alepo-core:message key="SUBSCRIPTION_INFORMATION" />
                                 </a>
                             </div>

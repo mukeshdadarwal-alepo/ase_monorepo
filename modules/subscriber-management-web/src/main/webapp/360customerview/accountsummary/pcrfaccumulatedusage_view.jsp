@@ -797,7 +797,8 @@
 												<th class="DataMB">Used (MB)</th>
 												<th class="DataGB">Remaining (GB)</th>
 												<th class="DataMB">Remaining (MB)</th>
-												<th >Valid Till</th>            
+												<th >Valid Till</th>
+												<th></th>            
 				                            </tr>
 				                        </thead>
 				                        <tbody></tbody>

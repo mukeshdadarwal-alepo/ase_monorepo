@@ -22,20 +22,28 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 %>
 <input type="hidden"  name="<portlet:namespace/>subscriberId" value="<%=userIdd%>"/>
 <input type="hidden"  name="<portlet:namespace/>serviceTransactionIndex" value="<%=serviceTransactionIndex%>"> 
-	<div id="service-renderer" class="alptablewrapper">
-		<table class="taglib-search-iterator">
-			<tr>
-				<td width="40%"><label><liferay-ui:message key="SERVICE_NAME" /></label></td>
-				<td width="60%"><b class="ml-2"><%=serviceName%></b>
-								<input type="hidden" name="<portlet:namespace/>serviceName" value="<%=serviceName%>"> </td>	
-			</tr>
-			<tr>
-				<td width="40%"><label><liferay-ui:message key="Service Option Name" /></label></td>
-				<td width="60%"><b class="ml-2 service-option"><%=serviceOptionName%></b>
-								<input type="hidden"  name="<portlet:namespace/>serviceOptionName" value="<%=serviceOptionName%>"> </td>
-								<input type="hidden" name="service_<%=serviceName%>" value="<%=serviceOptionName%>">
-                                <input type="hidden" name="<%=serviceName%>_identifier" value="<%=serviceTransactionIndex%>">
-			</tr>
+	<div id="service-renderer" class="alptablewrapper container">
+			<div class="row my-2">
+    			<div class="col-5">
+      				<label><liferay-ui:message key="SERVICE_NAME" /></label>
+    			</div>
+    			<div class="col-7">
+      				<b><%=serviceName%></b>
+      				<input type="hidden" name="<portlet:namespace/>serviceName" value="<%=serviceName%>">
+    			</div>
+  			</div>
+  			
+  			<div class="row my-2">
+    			<div class="col-5">
+      				<label><liferay-ui:message key="Service Option Name" /></label>
+    			</div>
+    			<div class="col-7">
+      				<b class="service-option"><%=serviceOptionName%></b>
+      				<input type="hidden"  name="<portlet:namespace/>serviceOptionName" value="<%=serviceOptionName%>">
+    			</div>
+    			<input type="hidden" name="service_<%=serviceName%>" value="<%=serviceOptionName%>">
+                <input type="hidden" name="<%=serviceName%>_identifier" value="<%=serviceTransactionIndex%>">
+  			</div>
 		<%
 					if(rowMap!=null)
 				    for (int index = 0; index < rowMap.length; index++)
@@ -92,17 +100,19 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 										    regexClass=" RegularExpression";
 										    expression="expression='"+regex+"'";										    
 										}
-										%>								
-									<tr style="display:<%=displayType.equals("4")?"none":"" %>">
-										<td width="40%"><label> <%=parameterName%>  </label> 									
-											<input type="hidden"  name="<portlet:namespace/>serviceParameterName" value="<%=parameterName%>"> 											
-											</td>
-										<td width="60%" style="white-space: normal;">							
+										if(!valueInputControl.equals("10")){
+										%>
+									<div class="row my-2" style="display:<%=displayType.equals("4")?"none":"" %>">
+    									<div class="col-5 my-2">
+      										<label> <%=parameterName%> </label>
+      										<input type="hidden"  name="<portlet:namespace/>serviceParameterName" value="<%=parameterName%>">
+    									</div>
+    									<div class="col-7">				
 											<%
 										
 											if(valueInputControl.equals("1") && keyValueMap.get("isIdentifierForAddon").equalsIgnoreCase("true")){										
 												%>
-													<select id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" style="width: 170px;" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>		
+													<select id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>		
 														<%
 															if(subscriberIndex > 0){
 																
@@ -131,9 +141,9 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 													%>
 										</select> 
 										<%}else if(valueInputControl.equals("1")){%>
-									 		<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> class='<%=keyValueMap.get("validation").replaceAll(","," ") +" "+regexClass%> my-2' <%=expression %> id="<%=parameterName%>_<%=serviceOptionIndex%>" maxlength="<%= keyValueMap.get("maxLength") %>"  id="outputDataId<%=counter%>" style="width: 230px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+									 		<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> class='<%=keyValueMap.get("validation").replaceAll(","," ") +" "+regexClass%> ' <%=expression %> id="<%=parameterName%>_<%=serviceOptionIndex%>" maxlength="<%= keyValueMap.get("maxLength") %>"  id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
 										<%}else if(valueInputControl.equals("2")){ %>
-										<select name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" style="width: 230px"  multiple="multiple" size="5" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+										<select name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" multiple="multiple" size="5" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
 										<%	//values from database
 											String serviceTransactionColumnValue=stiValue;
 											//values from service configuration
@@ -156,16 +166,19 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 											<%}%>
 										</select>
 										<%}else if(valueInputControl.equals("3")){%>
-									 		<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 230px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %> my-2' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>							
+									 		<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %> ' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>							
 										<%}else if(valueInputControl.equals("9")){%>
-									 		<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> class='<%=keyValueMap.get("validation").replaceAll(","," ") %> my-2' id="<%=parameterName%>_<%=serviceOptionIndex%>" maxlength="<%= keyValueMap.get("maxLength") %>"  id="outputDataId<%=counter%>" style="width: 230px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
-										<%String autoGeneratedServiceParam="";/*}else if(valueInputControl.equals("10")){
-										    String autoGenerateServiceParam = ConfUtil.get("AutoServiceParameter");
-											String autoGeneratedServiceParam = VanillaSubscriberDelegate.getInstance().generateRandomServiceParameter(autoGenerateServiceParam, true);
-										*/%>
-									 		<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> class='<%=keyValueMap.get("validation").replaceAll(","," ") %> my-2' id="<%=parameterName%>_<%=serviceOptionIndex%>" maxlength="<%= keyValueMap.get("maxLength") %>"  id="outputDataId<%=counter%>" style="width: 230px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=autoGeneratedServiceParam%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
-										<%}else if(valueInputControl.equals("12")){%>
-									 		<textarea <%=displayType.equals("3")?"readonly":"" %> class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' id="<%=parameterName%>_<%=serviceOptionIndex%>" id="outputDataId<%=counter%>" style="width: 230px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><%=stiValue%></textarea>
+									 		<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> class='<%=keyValueMap.get("validation").replaceAll(","," ") %> ' id="<%=parameterName%>_<%=serviceOptionIndex%>" maxlength="<%= keyValueMap.get("maxLength") %>"  id="outputDataId<%=counter%>"  name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+										<%String autoGeneratedServiceParam="";
+										/*
+											}else if(valueInputControl.equals("10")){
+										    	String autoGenerateServiceParam = ConfUtil.get("AutoServiceParameter");
+												String autoGeneratedServiceParam = VanillaSubscriberDelegate.getInstance().generateRandomServiceParameter(autoGenerateServiceParam, true);
+												%>
+									 		<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> class='<%=keyValueMap.get("validation").replaceAll(","," ") %> ' id="<%=parameterName%>_<%=serviceOptionIndex%>" maxlength="<%= keyValueMap.get("maxLength") %>"  id="outputDataId<%=counter%>"  name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=autoGeneratedServiceParam%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+											<%
+											*/}else if(valueInputControl.equals("12")){%>
+									 		<textarea <%=displayType.equals("3")?"readonly":"" %> class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' id="<%=parameterName%>_<%=serviceOptionIndex%>" id="outputDataId<%=counter%>"  name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><%=stiValue%></textarea>
 										<%}else if(valueInputControl.equals("11") && keyValueMap.get("externalProcessor").equals("inventorylist"))
 										{
 												String inventoryName=keyValueMap.get("inventoryItem");
@@ -187,14 +200,12 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 												counter++;						
 												url.setParameter("counter", counter+"");%>							
 												<%if(!inventorytypeIndex.equals("0")){%>
-													<table class="w-100"><tr><td class="pr-0">
-												    <div class="search-input-container">
-													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' >
-													<button type="button" class="search-icon-button"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
+													<div class="search-input-container">
+														<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %> w-100' >
+														<button type="button" class="search-icon-button"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
 													</div>
-													</td></tr></table>
 												<%}else{%>								
-													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 230px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %> my-2' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'> 
+													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>"  name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %> ' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'> 
 												<%} %>		
 											<%
 										    }else if(valueInputControl.equals("11") && keyValueMap.get("externalProcessor").equals("listAccessprofiletemplate")){
@@ -203,13 +214,11 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 												
 												counter++;						
 												%>	
-												<table><tr><td>
-												     <div class="search-input-container">
-													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style=""
+												<div class="search-input-container">
+													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" 
 													 name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
 													<button type="button" class="search-icon-button"  onclick="openExternalPopup('<%=counter%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
-													</div>
-													</td></tr></table>
+												</div>
 											<%
 								 		    
 											} else if(valueInputControl.equals("11") && keyValueMap.get("externalProcessor").equals("CUGLIst")){
@@ -217,52 +226,46 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 												String parameter="";
 												counter++;						
 												%>	
-												<table><tr><td>
-												    <div class="search-input-container">
-													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 120px;"
-													 name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
-													 </td><td>
-													<button type="button" class="search-icon-button search-button"  onclick="openCUGLISTPopup('<%=counter%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
-													</div>
-													</td></tr></table>
+												<div class="search-input-container">
+													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>"
+														name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+													<button type="button" class="search-icon-button"  onclick="openCUGLISTPopup('<%=counter%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
+												</div>
 											<%
 										    } else if(valueInputControl.equals("11") && keyValueMap.get("externalProcessor").equals("PackageList")){
 												String packageName = keyValueMap.get("packageName");
 												stiValue = keyValueMap.get("defaultValue");
 												counter++;
 												logger.info("addOnService_content.jsp.................................PackageList ");%>
-													<table>
-													<tr>
-														<td>
-															<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 120px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' >
-														</td>
-														<td> 
-														<%if(StringUtils.isNotEmpty(keyValueMap.get("defaultValue"))){%>
-															<input type="button" class="button" value="Show" onclick="viewDetailsChannelList('<%=packageName%>');">
+														
+												<%if(StringUtils.isNotEmpty(keyValueMap.get("defaultValue"))){%>
+													<div class="row mx-0">
+														<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %> width60' >
+														<button type="button" class="btn btn-outline-danger" onclick="viewDetailsChannelList('<%=packageName%>');"><i class="fa-solid fa-eye btn-outline-icon"></i><liferay-ui:message key='SHOW'/></button>
+													</div>
 														<%}else{%>
-															<input type="button" class="search-button"  onclick="showChannels('<%=packageName%>','<%=counter%>','<%=serviceOptionIndex%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+															<div class="search-input-container">
+																<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' >
+																<button type="button" class="search-icon-button"  onclick="showChannels('<%=packageName%>','<%=counter%>','<%=serviceOptionIndex%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
+															</div>
 														<%}%>
-														</td>
-													</tr>
-												</table>
-
 											<%
 										    }%>									
-										</td>
-									</tr>
-									<%}
+										</div>
+  									</div>
+									<%}}
 								}
 							} 
 		}%>		
-		<tr>
-			<td><label><liferay-ui:message key="Comments"/><font color="red">*</font></label>
-			</td>
-			<td class="pl-2 mr-2">
-			<textarea name="<portlet:namespace/>operationComment" 
-				class="w-85 required" maxchars="750"></textarea>
-			</td>
-		</tr>
-		</table>
+		
+		<div class="row my-2">
+    		<div class="col-5 my-2">
+      			<label><liferay-ui:message key="Comments"/><font color="red">*</font></label>
+    		</div>
+    		<div class="col-7">
+      			<textarea name="<portlet:namespace/>operationComment" class="required" maxchars="750"></textarea>
+    		</div>
+  		</div>
 		</div>
 		<%
 			String pName = "services_WAR_ocsbusinessconfig";
@@ -279,7 +282,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 			cugListURL.setParameter("mvcPath", "/cug/cug_list.jsp");
 			cugListURL.setParameter("showAddButton","false");
 
-			String pChannelName = "cug_WAR_ratingcharging";			
+			String pChannelName = "services_WAR_productcatalog";			
 			long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,pChannelName);
 			PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 			channelListURL.setWindowState(LiferayWindowState.POP_UP);
@@ -316,13 +319,14 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 					var channelNames = jQuery('#service-renderer #outputDataId'+appendCounterId).val();
 					var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel=' + channelNames+'&serviceOptionIndex='+serviceOptionIndex;
 					var popupWindowTitle='Select Channel';
-					modalPopup(popupWindowTitle,url);	
+					modalPopup(popupWindowTitle,url, 600, 500,'listsPopup');
 			}
 			
 			function viewDetailsChannelList(packageName){
 				var popupWindowTitle='Item List';
 				url = '<%=getChannelListURL%>&packageName='+packageName;
-				modalPopup(popupWindowTitle,url);
+				modalPopup(popupWindowTitle,url, 500, 500,'listsPopup');	
+
 			}
 
 		</script>

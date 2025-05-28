@@ -116,6 +116,7 @@
         <br/>
 <% } %>
 
+<div class="container-fluid">
 <form id="alepo-manageservice-fm" name="<portlet:namespace/>mangeservice-fm" action="<%=updateURL%>" method="POST">
 	
 	<%@ include file="addonservices_content.jsp"%>
@@ -126,3 +127,4 @@
         </button>
 	</div>
 </form>
+</div>

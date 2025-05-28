@@ -131,13 +131,16 @@ $('#verifiedBy1').show();
 										</alepo-core:select>
 									</alepo-core:div>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div class="row">
+							<alepo-core:div class="col-md-6 pb-2 px-0">
+								<alepo-core:div class="row px-0 pb-2 mt-1">
+									<alepo-core:div class="col-3">
 									<label><alepo-core:message key="USERDOCUMENTS_FILE"/></label>
-								</alepo-core:div>
-								<alepo-core:div class="row">
+									</alepo-core:div>
+									<alepo-core:div class="col-6">
 									<b> <%=document.getFilename()%>  </b>
 								</alepo-core:div>
+								</alepo-core:div>
+								
 							</alepo-core:div>
 
 							<alepo-core:div class="col-md-6 pb-2" dependson="verificationStatus">
