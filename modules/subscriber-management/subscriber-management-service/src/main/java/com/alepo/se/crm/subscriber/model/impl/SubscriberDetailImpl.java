@@ -651,6 +651,8 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         sb.append(getPaymentGatewayCustomerId());
         sb.append(",paymentGatewayTokenId=");
         sb.append(getPaymentGatewayTokenId());
+        sb.append(",paymentTransactionIdentifier=");
+        sb.append(getPaymentTransactionIdentifier());
         sb.append("}");
         return sb.toString();
     }
