@@ -169,6 +169,16 @@
     .currencyBreak {
         word-break: break-all;
     }
+
+    /* Style for disabled auto pay toggle */
+    input[type="checkbox"]:disabled + .slider {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .switch input:disabled {
+        cursor: not-allowed;
+    }
 </style>
 <alepo-core:div id="block2" dependson="billingInformation"  class="customer360card billingInformationCard mb-3">
 		<div class="customer-card-header">
@@ -379,24 +389,25 @@
 				
 			
 				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_paymentType" dependson="paymentType">
-				    <div class="col-4 pb-2">
-				        <label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
-				    </div>
-				    <div class="d-flex align-items-center col-4 pb-2 pl-1">
-					    <label class="switch" style="top: 0 !important;">
-					        <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();" disabled>
-					        <div class="slider round"></div>
-					    </label>
-					    <div class="ml-2 direct-debit-status mb-1">
-					        <span id="status-enrolled" style="display:none; color:#31B404;">
-					        	<liferay-ui:message key="ENROLLED"/>
-					        </span>
-					        <span id="status-not-enrolled" style="display:none; color:#980000;">
-					            <liferay-ui:message key="NOT_ENROLLED"/>
-					        </span>
-					    </div>
-					</div>
-				</alepo-core:div>
+                    <div class="col-4 pb-2">
+                        <label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
+                    </div>
+                    <div class="d-flex align-items-center col-4 pb-2 pl-1">
+                        <label class="switch" style="top: 0 !important;">
+                            <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();"
+                                   <%=subscriberObj.getPaymentType() == 0 ? "disabled" : ""%>>
+                            <div class="slider round"></div>
+                        </label>
+                        <div class="ml-2 direct-debit-status mb-1">
+                            <span id="status-enrolled" style="display:none; color:#31B404;">
+                                <liferay-ui:message key="ENROLLED"/>
+                            </span>
+                            <span id="status-not-enrolled" style="display:none; color:#980000;">
+                                <liferay-ui:message key="NOT_ENROLLED"/>
+                            </span>
+                        </div>
+                    </div>
+                </alepo-core:div>
 
 				<c:if test="${cusPojo.subscriber.paymentType eq 1}">
 					<alepo-core:div class="row nowrap pb-2 mb-1 d-none" id="block2_directDebitStatus" dependson="status">
@@ -494,16 +505,21 @@
 	</alepo-core:div>
 
 	<script type="text/javascript">
-	   
+
         jQuery(document).ready(function() {
-            if('<%=subscriberObj.getPaymentType()%>' == 0) {
+            // Set default payment type to disabled (0) if not already set
+            var currentPaymentType = '<%=subscriberObj.getPaymentType()%>';
+
+            if(currentPaymentType == '0' || currentPaymentType == '' || currentPaymentType == 'null') {
                 $("#paymentType").val(0);
                 $("#paymentType").removeAttr('checked');
+                $("#paymentType").prop('disabled', true); // Disable toggle when not enrolled
                 $("#status-enrolled").hide();
                 $("#status-not-enrolled").show();
             } else {
                 $("#paymentType").val(1);
                 $("#paymentType").attr('checked', 'checked');
+                $("#paymentType").prop('disabled', false); // Enable toggle when enrolled (can be disabled)
                 $("#status-enrolled").show();
                 $("#status-not-enrolled").hide();
             }
@@ -517,6 +533,8 @@
                     $("#paymentType").val(0);
                     $("#status-enrolled").hide();
                     $("#status-not-enrolled").show();
+                    // Once disabled, prevent re-enabling from CRM
+                    $("#paymentType").prop('disabled', true);
                 }
             });
 
@@ -538,17 +556,32 @@
         });
 
         function changePaymentType() {
+            // Only allow disabling, not enabling
+            var currentPaymentType = '<%=subscriberObj.getPaymentType()%>';
+
             if ($('#paymentType').is(':checked')) {
+                // This should not happen due to UI restrictions, but safety check
+                if(currentPaymentType == '0') {
+                    // Prevent enabling from CRM
+                    $("#paymentType").prop('checked', false);
+                    $("#paymentType").val(0);
+                    return false;
+                }
                 $("#paymentType").val(1);
             } else {
+                // Allow disabling
                 $("#paymentType").val(0);
+                // Once disabled, prevent re-enabling
+                $("#paymentType").prop('disabled', true);
+                $("#status-disabled-info").show();
             }
 
             var paymentType = $("input[name='paymentType']").val();
             var postData = {};
             var url = '<%=editSubscriberAccount%>' + '&paymentType='+ paymentType;
+
             $.ajax({
-                url:  url,
+                url: url,
                 type: 'POST',
                 dataType: 'json',
                 data: postData,
@@ -557,10 +590,23 @@
                     return true;
                 },
                 success: function(data) {
-                    // Handle success
+                    // Handle success - reload page or update UI to reflect changes
+                    if(paymentType == '0') {
+                        $("#status-enrolled").hide();
+                        $("#status-not-enrolled").show();
+                        $("#status-disabled-info").show();
+                    }
                 },
                 error: function(data) {
-                    // Handle error
+                    // Handle error - revert UI state
+                    if(paymentType == '0') {
+                        $("#paymentType").prop('checked', true);
+                        $("#paymentType").val(1);
+                        $("#paymentType").prop('disabled', false);
+                        $("#status-enrolled").show();
+                        $("#status-not-enrolled").hide();
+                        $("#status-disabled-info").hide();
+                    }
                 }
             });
         }
@@ -576,7 +622,7 @@
             var postData = {};
             var url = '<%=editItemizedBill%>' + '&itemizedBill='+ itemizedBill;
             $.ajax({
-                url:  url,
+                url: url,
                 type: 'POST',
                 dataType: 'json',
                 data: postData,
