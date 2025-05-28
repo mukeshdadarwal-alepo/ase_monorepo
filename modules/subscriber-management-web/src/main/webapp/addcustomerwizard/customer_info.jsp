@@ -367,7 +367,7 @@
                                     <input type="hidden" id="tags" name="tags" value=""/>
                                 </alepo-core:div>
                             </alepo-core:div>
-                            <alepo-core:div class="col-md-6 pb-2" dependson="updateAffiliate">
+                            <alepo-core:div class="col-md-6 pb-2 d-none" dependson="updateAffiliate">
                                 <alepo-core:div class="row"><label> <alepo-core:message key="AFFILIATE_ID" /></label></alepo-core:div>
                                 <alepo-core:div class="row">
                                 <div class="search-input-container">
