@@ -1,7 +1,6 @@
 package com.alepo.se.crm.provisioning.webhook.listener;
 
 import com.alepo.se.administrator.utils.Result;
-import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.alepo.se.crm.provisioning.webhook.producer.EventMessageProducer;
 import com.alepo.se.crm.subscriber.constants.ProvisioningConstants;
@@ -147,7 +146,9 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
 
     protected Map<String, Object> extractModelData(Subscriber subscriber)
     {
-        return subscriber.getModelAttributes();
+        Map<String, Object> subscriberObject = subscriber.getModelAttributes();
+        subscriberObject.put("password", subscriber.getPassword());
+        return subscriberObject;
     }
 
 
