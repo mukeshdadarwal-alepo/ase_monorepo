@@ -9,6 +9,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.util.GetterUtil;
+
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
@@ -133,6 +134,11 @@ public class PaymentGatewayDetailsProcessor extends RequestProcessorAbstract
             subscriberDetail.setPaymentGatewayTokenId(ctx.getStringValue("paymentGatewayTokenId"));
             updated = true;
         }
+        if (ctx.containsKey("paymentTransactionIdentifier") && StringUtils.isNotBlank(ctx.getStringValue("paymentTransactionIdentifier")))
+        {
+            subscriberDetail.setPaymentTransactionIdentifier(ctx.getStringValue("paymentTransactionIdentifier"));
+            updated = true;
+        }
         if (updated)
         {
             ctx.setValue("newSubscriberDetail", subscriberDetail);
@@ -161,7 +167,7 @@ public class PaymentGatewayDetailsProcessor extends RequestProcessorAbstract
             String strValue = String.valueOf(autoDebitValue).toLowerCase().trim();
             if (!("true".equals(strValue) || "false".equals(strValue) || "1".equals(strValue) || "0".equals(strValue)))
             {
-                throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_DATA_RECEIVED,autoDebit,strValue);
+                throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_DATA_RECEIVED, autoDebit, strValue);
             }
         }
     }
