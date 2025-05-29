@@ -658,7 +658,7 @@ public class AjaxHelper
 					timeZoneId = "Asia/Kolkata";
 				}
 				LOGGER.info("Timezone to be passed is " + timeZoneId);
-				return getTenantDateTime(d, timeZoneId);	
+				return getTenantDateTime(d, getConfigDateFormat());	
 			
 		} else {
 			LOGGER.info("not able to get user !!");
