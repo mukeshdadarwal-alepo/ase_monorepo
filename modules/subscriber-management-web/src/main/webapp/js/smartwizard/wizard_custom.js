@@ -158,7 +158,7 @@ function showSubscriberAddedAlert(formId, statusText,url,userId,password) {
 		    <div class="autofit-col autofit-col-expand">
 		      <div class="autofit-section">
 		        <div class="aleposewrapper">
-		          <strong class="lead">Success: ${statusText}</strong>  User Id: <a href="${url}">${userId}</a> Password: ${password}
+		          <strong class="lead">Success:</strong>  User <a href="${url}">${userId}</a> created and password for selfcare login is emailed to the customer.
 		        </div>
 		      </div>
 		    </div>
