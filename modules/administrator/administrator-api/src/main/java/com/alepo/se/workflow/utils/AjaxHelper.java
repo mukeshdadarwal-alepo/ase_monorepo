@@ -711,12 +711,6 @@ public class AjaxHelper
 		(str)()
 		(str)(format)
      * */
-
-    /**
-     * @param date received by subscriber/subscriberdetails object
-     * @param timezone to which tenant belongs to
-     * 
-     * */
     
     public static LocalDateTime getTenantLocalDateTime(Date date, String tenantTimezone){
     	
