@@ -423,12 +423,8 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 					logger.info("dbDate - "+dbDate);
 					jsonObject.put(dataColumnName.get(i), AjaxHelper.getTenantDateTime(dbDate, timeZoneId));
 				}
-				if (entityAttr.equalsIgnoreCase("currentTime") || entityAttr.equalsIgnoreCase("currentDate")) {
-					
-					//Date dt = new Date();
-					//String currentDate = DateUtil.getDate(dt, "dd MMM yyyy HH:mm:ss", Locale.getDefault());
-					String timeZoneId = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
-					jsonObject.put(dataColumnName.get(i), AjaxHelper.getCurrentDateTimeAsString(timeZoneId)/*currentDate*/);
+				if (entityAttr.contains("current")/* || entityAttr.equalsIgnoreCase("currentDate")*/) {
+					jsonObject.put(dataColumnName.get(i), AjaxHelper.getCurrentDateTimeAsString());
 				}
 
 			}
