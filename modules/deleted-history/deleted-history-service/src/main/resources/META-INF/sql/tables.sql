@@ -434,7 +434,12 @@ create table userdetailshistory (
 	ShippingCountry VARCHAR(75) null,
 	ShippingZip VARCHAR(75) null,
 	tags VARCHAR(75) null,
-	TaxExemptionCode VARCHAR(75) null
+	TaxExemptionCode VARCHAR(75) null,
+	paymentGatewayIndex VARCHAR(75) null,
+	isAutoDebitEnabled BOOLEAN,
+	paymentGatewayCustomerId VARCHAR(75) null,
+	paymentGatewayTokenId VARCHAR(75) null,
+	paymentTransactionIdentifier VARCHAR(75) null
 );
 
 create table usershistory (

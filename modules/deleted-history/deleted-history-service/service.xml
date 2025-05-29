@@ -112,6 +112,11 @@
 		<column name="shippingzip" type="String" db-name="ShippingZip" />
 		<column name="tags" type="String" db-name="tags" />
 		<column name="taxExemptionCode" type="String" db-name="TaxExemptionCode" />
+		<column name="paymentGatewayIndex" type="String" db-name="paymentGatewayIndex" />
+		<column name="isAutoDebitEnabled" type="boolean" db-name="isAutoDebitEnabled" />
+		<column name="paymentGatewayCustomerId" type="String" db-name="paymentGatewayCustomerId" />
+		<column name="paymentGatewayTokenId" type="String" db-name="paymentGatewayTokenId" />
+		<column name="paymentTransactionIdentifier" type="String" db-name="paymentTransactionIdentifier" />
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />

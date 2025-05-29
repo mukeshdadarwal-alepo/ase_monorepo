@@ -212,6 +212,16 @@ public class SubscriberDetailHistoryTable extends BaseTable<SubscriberDetailHist
     public final Column<SubscriberDetailHistoryTable, String> tags = createColumn("tags", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, String> taxExemptionCode = createColumn("TaxExemptionCode", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> paymentGatewayIndex = createColumn("paymentGatewayIndex", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, Boolean> isAutoDebitEnabled = createColumn("isAutoDebitEnabled", Boolean.class, Types.BOOLEAN,
+            Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> paymentGatewayCustomerId = createColumn("paymentGatewayCustomerId", String.class,
+            Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> paymentGatewayTokenId = createColumn("paymentGatewayTokenId", String.class,
+            Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> paymentTransactionIdentifier = createColumn("paymentTransactionIdentifier",
+            String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 
     private SubscriberDetailHistoryTable()
