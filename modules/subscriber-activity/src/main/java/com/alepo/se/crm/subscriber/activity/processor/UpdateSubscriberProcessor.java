@@ -254,6 +254,8 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
                     {
                         return response;
                     }
+                    // Skip updating sensitive payment fields
+                    protectSensitivePaymentFields(ctx, oldObject, actualImplObj);
                 }
                 logger_.debug("updateMethod=" + updateMethod.getName());
                 updateMethod.invoke(null, actualImplObj);
@@ -584,6 +586,59 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
         if (!taxExemptionCodeMap.containsKey(taxExemptionCode))
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, taxExemptionCode, "taxExemptionCode");
+        }
+    }
+
+
+    /**
+     * Protects sensitive payment fields from being updated by preserving their original
+     * values. This method ensures that critical payment information cannot be modified
+     * through general subscriber update operations.
+     *
+     * @param ctx The delegate context containing the update request
+     * @param oldObject The original object before updates
+     * @param actualImplObj The object being updated
+     *
+     * @AIGeneratedComment.
+     */
+    private void protectSensitivePaymentFields(DelegateContext ctx, Object oldObject, Object actualImplObj)
+    {
+        // Define sensitive payment fields as a static set for better performance
+        final Set<String> SENSITIVE_PAYMENT_FIELDS = Set.of("paymentGatewayIndex", "isAutoDebitEnabled", "paymentGatewayCustomerId",
+                "paymentGatewayTokenId", "paymentTransactionIdentifier");
+        // Early return if no sensitive fields are present in the request
+        boolean hasSensitiveFields = SENSITIVE_PAYMENT_FIELDS.stream().anyMatch(ctx::containsKey);
+        if (!hasSensitiveFields)
+        {
+            return;
+        }
+        // Process only the sensitive fields that are present in the context
+        SENSITIVE_PAYMENT_FIELDS.stream().filter(ctx::containsKey)
+                .forEach(sensitiveField -> restoreOriginalFieldValue(ctx, oldObject, actualImplObj, sensitiveField));
+    }
+
+
+    /**
+     * Restores the original value of a sensitive field to prevent unauthorized updates.
+     *
+     * @param ctx The delegate context
+     * @param oldObject The original object
+     * @param actualImplObj The object being updated
+     * @param fieldName The name of the field to restore
+     */
+    private void restoreOriginalFieldValue(DelegateContext ctx, Object oldObject, Object actualImplObj, String fieldName)
+    {
+        try
+        {
+            logger_.info("Skipping update of sensitive payment field: " + fieldName);
+            Object oldValue = BeanUtils.getProperty(oldObject, fieldName);
+            BeanUtils.setProperty(actualImplObj, fieldName, oldValue);
+            // Update context map to maintain consistency
+            ctx.getKeyparamMap().put(fieldName, oldValue);
+        }
+        catch (Exception e)
+        {
+            logger_.error("Error while skipping update of sensitive field: " + fieldName);
         }
     }
 }
