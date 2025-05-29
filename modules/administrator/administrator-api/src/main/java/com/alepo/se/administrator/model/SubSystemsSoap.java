@@ -31,6 +31,7 @@ public class SubSystemsSoap implements Serializable
     public static SubSystemsSoap toSoapModel(SubSystems model)
     {
         SubSystemsSoap soapModel = new SubSystemsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSubSystemIndex(model.getSubSystemIndex());
         soapModel.setSubSystemId(model.getSubSystemId());
         soapModel.setSubSystemType(model.getSubSystemType());
@@ -96,6 +97,18 @@ public class SubSystemsSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getSubSystemIndex()
     {
         return _subSystemIndex;
@@ -131,6 +144,7 @@ public class SubSystemsSoap implements Serializable
         _subSystemType = subSystemType;
     }
 
+    private long _companyId;
     private long _subSystemIndex;
     private String _subSystemId;
     private String _subSystemType;

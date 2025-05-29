@@ -62,8 +62,10 @@ public class OperationsEventCacheModel implements CacheModel<OperationsEvent>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{operationsEventIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", operationsEventIndex=");
         sb.append(operationsEventIndex);
         sb.append(", commandName=");
         sb.append(commandName);
@@ -94,6 +96,7 @@ public class OperationsEventCacheModel implements CacheModel<OperationsEvent>, E
     public OperationsEvent toEntityModel()
     {
         OperationsEventImpl operationsEventImpl = new OperationsEventImpl();
+        operationsEventImpl.setCompanyId(companyId);
         operationsEventImpl.setOperationsEventIndex(operationsEventIndex);
         if (commandName == null)
         {
@@ -155,6 +158,7 @@ public class OperationsEventCacheModel implements CacheModel<OperationsEvent>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         operationsEventIndex = objectInput.readLong();
         commandName = objectInput.readUTF();
         displayEventName = objectInput.readUTF();
@@ -172,6 +176,7 @@ public class OperationsEventCacheModel implements CacheModel<OperationsEvent>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(operationsEventIndex);
         if (commandName == null)
         {
@@ -227,6 +232,7 @@ public class OperationsEventCacheModel implements CacheModel<OperationsEvent>, E
         objectOutput.writeBoolean(operationHistorySupported);
     }
 
+    public long companyId;
     public long operationsEventIndex;
     public String commandName;
     public String displayEventName;

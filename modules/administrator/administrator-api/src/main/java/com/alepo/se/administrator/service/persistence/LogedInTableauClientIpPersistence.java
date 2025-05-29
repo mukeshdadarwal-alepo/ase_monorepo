@@ -43,56 +43,247 @@ public interface LogedInTableauClientIpPersistence extends BasePersistence<Loged
      * interface.
      */
     /**
-     * Returns the loged in tableau client ip where clientIp = &#63; or throws a
-     * <code>NoSuchLogedInTableauClientIpException</code> if it could not be found.
+     * Returns the loged in tableau client ip where clientIp = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchLogedInTableauClientIpException</code> if it could not be
+     * found.
      *
      * @param clientIp the client ip
+     * @param companyId the company ID
      * @return the matching loged in tableau client ip
      * @throws NoSuchLogedInTableauClientIpException if a matching loged in tableau client
      *             ip could not be found
      */
-    public LogedInTableauClientIp findByClientIp(String clientIp) throws NoSuchLogedInTableauClientIpException;
+    public LogedInTableauClientIp findByClientIp(String clientIp, long companyId) throws NoSuchLogedInTableauClientIpException;
 
 
     /**
-     * Returns the loged in tableau client ip where clientIp = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the loged in tableau client ip where clientIp = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param clientIp the client ip
+     * @param companyId the company ID
      * @return the matching loged in tableau client ip, or <code>null</code> if a matching
      *         loged in tableau client ip could not be found
      */
-    public LogedInTableauClientIp fetchByClientIp(String clientIp);
+    public LogedInTableauClientIp fetchByClientIp(String clientIp, long companyId);
 
 
     /**
-     * Returns the loged in tableau client ip where clientIp = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the loged in tableau client ip where clientIp = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param clientIp the client ip
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching loged in tableau client ip, or <code>null</code> if a matching
      *         loged in tableau client ip could not be found
      */
-    public LogedInTableauClientIp fetchByClientIp(String clientIp, boolean useFinderCache);
+    public LogedInTableauClientIp fetchByClientIp(String clientIp, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the loged in tableau client ip where clientIp = &#63; from the database.
+     * Removes the loged in tableau client ip where clientIp = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param clientIp the client ip
+     * @param companyId the company ID
      * @return the loged in tableau client ip that was removed
      */
-    public LogedInTableauClientIp removeByClientIp(String clientIp) throws NoSuchLogedInTableauClientIpException;
+    public LogedInTableauClientIp removeByClientIp(String clientIp, long companyId) throws NoSuchLogedInTableauClientIpException;
 
 
     /**
-     * Returns the number of loged in tableau client ips where clientIp = &#63;.
+     * Returns the number of loged in tableau client ips where clientIp = &#63; and
+     * companyId = &#63;.
      *
      * @param clientIp the client ip
+     * @param companyId the company ID
      * @return the number of matching loged in tableau client ips
      */
-    public int countByClientIp(String clientIp);
+    public int countByClientIp(String clientIp, long companyId);
+
+
+    /**
+     * Returns all the loged in tableau client ips where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching loged in tableau client ips
+     */
+    public java.util.List<LogedInTableauClientIp> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the loged in tableau client ips where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>LogedInTableauClientIpModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of loged in tableau client ips
+     * @param end the upper bound of the range of loged in tableau client ips (not
+     *            inclusive)
+     * @return the range of matching loged in tableau client ips
+     */
+    public java.util.List<LogedInTableauClientIp> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the loged in tableau client ips where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>LogedInTableauClientIpModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of loged in tableau client ips
+     * @param end the upper bound of the range of loged in tableau client ips (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching loged in tableau client ips
+     */
+    public java.util.List<LogedInTableauClientIp> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<LogedInTableauClientIp> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the loged in tableau client ips where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>LogedInTableauClientIpModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of loged in tableau client ips
+     * @param end the upper bound of the range of loged in tableau client ips (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching loged in tableau client ips
+     */
+    public java.util.List<LogedInTableauClientIp> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<LogedInTableauClientIp> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first loged in tableau client ip in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching loged in tableau client ip
+     * @throws NoSuchLogedInTableauClientIpException if a matching loged in tableau client
+     *             ip could not be found
+     */
+    public LogedInTableauClientIp findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<LogedInTableauClientIp> orderByComparator) throws NoSuchLogedInTableauClientIpException;
+
+
+    /**
+     * Returns the first loged in tableau client ip in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching loged in tableau client ip, or <code>null</code> if a
+     *         matching loged in tableau client ip could not be found
+     */
+    public LogedInTableauClientIp fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<LogedInTableauClientIp> orderByComparator);
+
+
+    /**
+     * Returns the last loged in tableau client ip in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching loged in tableau client ip
+     * @throws NoSuchLogedInTableauClientIpException if a matching loged in tableau client
+     *             ip could not be found
+     */
+    public LogedInTableauClientIp findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<LogedInTableauClientIp> orderByComparator) throws NoSuchLogedInTableauClientIpException;
+
+
+    /**
+     * Returns the last loged in tableau client ip in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching loged in tableau client ip, or <code>null</code> if a
+     *         matching loged in tableau client ip could not be found
+     */
+    public LogedInTableauClientIp fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<LogedInTableauClientIp> orderByComparator);
+
+
+    /**
+     * Returns the loged in tableau client ips before and after the current loged in
+     * tableau client ip in the ordered set where companyId = &#63;.
+     *
+     * @param clientIp the primary key of the current loged in tableau client ip
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next loged in tableau client ip
+     * @throws NoSuchLogedInTableauClientIpException if a loged in tableau client ip with
+     *             the primary key could not be found
+     */
+    public LogedInTableauClientIp[] findByCompanyId_PrevAndNext(String clientIp, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<LogedInTableauClientIp> orderByComparator) throws NoSuchLogedInTableauClientIpException;
+
+
+    /**
+     * Removes all the loged in tableau client ips where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of loged in tableau client ips where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching loged in tableau client ips
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

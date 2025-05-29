@@ -64,8 +64,10 @@ public class OperationsErrorHistoryCacheModel implements CacheModel<OperationsEr
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{eventLogIndex=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", eventLogIndex=");
         sb.append(eventLogIndex);
         sb.append(", userId=");
         sb.append(userId);
@@ -98,6 +100,7 @@ public class OperationsErrorHistoryCacheModel implements CacheModel<OperationsEr
     public OperationsErrorHistory toEntityModel()
     {
         OperationsErrorHistoryImpl operationsErrorHistoryImpl = new OperationsErrorHistoryImpl();
+        operationsErrorHistoryImpl.setCompanyId(companyId);
         operationsErrorHistoryImpl.setEventLogIndex(eventLogIndex);
         if (userId == null)
         {
@@ -188,6 +191,7 @@ public class OperationsErrorHistoryCacheModel implements CacheModel<OperationsEr
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         eventLogIndex = objectInput.readLong();
         userId = objectInput.readUTF();
         operationsEventIndex = objectInput.readLong();
@@ -206,6 +210,7 @@ public class OperationsErrorHistoryCacheModel implements CacheModel<OperationsEr
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(eventLogIndex);
         if (userId == null)
         {
@@ -283,6 +288,7 @@ public class OperationsErrorHistoryCacheModel implements CacheModel<OperationsEr
         }
     }
 
+    public long companyId;
     public long eventLogIndex;
     public String userId;
     public long operationsEventIndex;

@@ -41,6 +41,7 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -99,6 +100,7 @@ public class PipelineWorkflowUtil
     {
         try
         {
+            long companyId = CompanyThreadLocal.getCompanyId() == 0 ? PortalUtil.getDefaultCompanyId() : CompanyThreadLocal.getCompanyId();
             String query = null;
             if (cls.getSimpleName().equals("PipelineOperations"))
             {
@@ -108,7 +110,7 @@ public class PipelineWorkflowUtil
             {
                 query = "select max(processorIndex),1 from pipelineprocessors";
             }
-            CounterLocalServiceUtil.reset(cls.getName());
+            CounterLocalServiceUtil.reset(companyId + "_" + cls.getName());
             List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, 0, 1);
             long counterVal = 0L;
             for (Object item : items)
@@ -117,17 +119,17 @@ public class PipelineWorkflowUtil
                 counterVal = GetterUtil.getLong(String.valueOf(values[0]));
                 try
                 {
-                    String updateQuery = "update counter set currentId=" + counterVal + " where name = '" + cls.getName() + "'";
+                    String updateQuery = "update counter set currentId=" + counterVal + " where name = '${companyId}_" + cls.getName() + "'";
                     int queryExecute = CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
                     if (queryExecute == 0)
                     {
-                        String insertQuery = "insert into counter (name,currentId) values('" + cls.getName() + "'," + counterVal + ")";
+                        String insertQuery = "insert into counter (name,currentId) values('${companyId}_" + cls.getName() + "'," + counterVal + ")";
                         CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                     }
                 }
                 catch (Exception ex)
                 {
-                    String insertQuery = "insert into counter (name,currentId) values('" + cls.getName() + "'," + counterVal + ")";
+                    String insertQuery = "insert into counter (name,currentId) values('${companyId}_" + cls.getName() + "'," + counterVal + ")";
                     CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                 }
             }
@@ -539,7 +541,7 @@ public class PipelineWorkflowUtil
         }
         else
         {
-            user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+            user = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
         }
         ctx.setUser(user);
         ctx.setPerformedBy(user.getUserId());

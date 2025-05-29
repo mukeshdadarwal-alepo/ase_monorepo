@@ -138,72 +138,281 @@ public class PipelineOperationsUtil
 
 
     /**
-     * Returns the pipeline operations where operationName = &#63; or throws a
-     * <code>NoSuchPipelineOperationsException</code> if it could not be found.
+     * Returns the pipeline operations where operationName = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchPipelineOperationsException</code> if it could not be
+     * found.
      *
      * @param operationName the operation name
+     * @param companyId the company ID
      * @return the matching pipeline operations
      * @throws NoSuchPipelineOperationsException if a matching pipeline operations could
      *             not be found
      */
-    public static PipelineOperations findByOperationName(String operationName)
+    public static PipelineOperations findByOperationName(String operationName, long companyId)
             throws com.alepo.se.administrator.exception.NoSuchPipelineOperationsException
     {
-        return getPersistence().findByOperationName(operationName);
+        return getPersistence().findByOperationName(operationName, companyId);
     }
 
 
     /**
-     * Returns the pipeline operations where operationName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the pipeline operations where operationName = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param operationName the operation name
+     * @param companyId the company ID
      * @return the matching pipeline operations, or <code>null</code> if a matching
      *         pipeline operations could not be found
      */
-    public static PipelineOperations fetchByOperationName(String operationName)
+    public static PipelineOperations fetchByOperationName(String operationName, long companyId)
     {
-        return getPersistence().fetchByOperationName(operationName);
+        return getPersistence().fetchByOperationName(operationName, companyId);
     }
 
 
     /**
-     * Returns the pipeline operations where operationName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the pipeline operations where operationName = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param operationName the operation name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching pipeline operations, or <code>null</code> if a matching
      *         pipeline operations could not be found
      */
-    public static PipelineOperations fetchByOperationName(String operationName, boolean useFinderCache)
+    public static PipelineOperations fetchByOperationName(String operationName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByOperationName(operationName, useFinderCache);
+        return getPersistence().fetchByOperationName(operationName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the pipeline operations where operationName = &#63; from the database.
+     * Removes the pipeline operations where operationName = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param operationName the operation name
+     * @param companyId the company ID
      * @return the pipeline operations that was removed
      */
-    public static PipelineOperations removeByOperationName(String operationName)
+    public static PipelineOperations removeByOperationName(String operationName, long companyId)
             throws com.alepo.se.administrator.exception.NoSuchPipelineOperationsException
     {
-        return getPersistence().removeByOperationName(operationName);
+        return getPersistence().removeByOperationName(operationName, companyId);
     }
 
 
     /**
-     * Returns the number of pipeline operationses where operationName = &#63;.
+     * Returns the number of pipeline operationses where operationName = &#63; and
+     * companyId = &#63;.
      *
      * @param operationName the operation name
+     * @param companyId the company ID
      * @return the number of matching pipeline operationses
      */
-    public static int countByOperationName(String operationName)
+    public static int countByOperationName(String operationName, long companyId)
     {
-        return getPersistence().countByOperationName(operationName);
+        return getPersistence().countByOperationName(operationName, companyId);
+    }
+
+
+    /**
+     * Returns all the pipeline operationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching pipeline operationses
+     */
+    public static List<PipelineOperations> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the pipeline operationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PipelineOperationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of pipeline operationses
+     * @param end the upper bound of the range of pipeline operationses (not inclusive)
+     * @return the range of matching pipeline operationses
+     */
+    public static List<PipelineOperations> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the pipeline operationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PipelineOperationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of pipeline operationses
+     * @param end the upper bound of the range of pipeline operationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching pipeline operationses
+     */
+    public static List<PipelineOperations> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<PipelineOperations> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the pipeline operationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PipelineOperationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of pipeline operationses
+     * @param end the upper bound of the range of pipeline operationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching pipeline operationses
+     */
+    public static List<PipelineOperations> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<PipelineOperations> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first pipeline operations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching pipeline operations
+     * @throws NoSuchPipelineOperationsException if a matching pipeline operations could
+     *             not be found
+     */
+    public static PipelineOperations findByCompanyId_First(long companyId, OrderByComparator<PipelineOperations> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchPipelineOperationsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first pipeline operations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching pipeline operations, or <code>null</code> if a matching
+     *         pipeline operations could not be found
+     */
+    public static PipelineOperations fetchByCompanyId_First(long companyId, OrderByComparator<PipelineOperations> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last pipeline operations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching pipeline operations
+     * @throws NoSuchPipelineOperationsException if a matching pipeline operations could
+     *             not be found
+     */
+    public static PipelineOperations findByCompanyId_Last(long companyId, OrderByComparator<PipelineOperations> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchPipelineOperationsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last pipeline operations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching pipeline operations, or <code>null</code> if a matching
+     *         pipeline operations could not be found
+     */
+    public static PipelineOperations fetchByCompanyId_Last(long companyId, OrderByComparator<PipelineOperations> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the pipeline operationses before and after the current pipeline operations
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param operationIndex the primary key of the current pipeline operations
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next pipeline operations
+     * @throws NoSuchPipelineOperationsException if a pipeline operations with the primary
+     *             key could not be found
+     */
+    public static PipelineOperations[] findByCompanyId_PrevAndNext(long operationIndex, long companyId,
+            OrderByComparator<PipelineOperations> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchPipelineOperationsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(operationIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the pipeline operationses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of pipeline operationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching pipeline operationses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

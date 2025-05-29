@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.List;
@@ -98,7 +99,12 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
     {
         if (addMode)
         {
-            pipelineOperations.setOperationIndex(CounterLocalServiceUtil.increment(PipelineOperations.class.getName()));
+            if (pipelineOperations.getOperationIndex() == 0)
+            {
+                logger.info("OperationIndex is 0 so Setting OperationIndex in the PipelineOperations from the Counter table ");
+                pipelineOperations.setOperationIndex(
+                        CounterLocalServiceUtil.increment(CompanyThreadLocal.getCompanyId() + "_" + PipelineOperations.class.getName()));
+            }
             pipelineOperations = addPipelineOperations(pipelineOperations);
         }
         else
@@ -228,8 +234,8 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
     {
         for (int i = 0; i < processorArrays.length(); i++)
         {
-            PipelineProcessors processor = PipelineProcessorsLocalServiceUtil
-                    .createPipelineProcessors(CounterLocalServiceUtil.increment(PipelineProcessors.class.getName()));
+            PipelineProcessors processor = PipelineProcessorsLocalServiceUtil.createPipelineProcessors(
+                    CounterLocalServiceUtil.increment(CompanyThreadLocal.getCompanyId() + "_" + PipelineProcessors.class.getName()));
             long parentProcessorIndexTmp = processor.getProcessorIndex();
             JSONObject obj = processorArrays.getJSONObject(i);
             String processorType = obj.getString("processor");
@@ -286,7 +292,7 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
     {
         try
         {
-            return this.pipelineOperationsPersistence.findByOperationName(operationName);
+            return this.pipelineOperationsPersistence.findByOperationName(operationName, CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchPipelineOperationsException e)
         {

@@ -7,12 +7,14 @@
 	<!-- CustomQuery -->
 	<entity name="CustomQuery" table="QustomQuery"
 		local-service="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="queryId" type="long" primary="true" />
 	</entity>
 
 	<!-- TransactionHandler -->
 	<entity name="TransactionHandler" table="TransactionHandler"
 		local-service="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="queryId" type="long" primary="true" />
 	</entity>
 
@@ -20,6 +22,7 @@
 	<!-- LoginHistory -->
 	<entity name="ActionLog" table="actionlog" local-service="true"
 		cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="actionLogIndex" type="long" primary="true"
 			db-name="ActionLogIndex" />
 		<column name="actionTime" type="Date" db-name="ActionTime" />
@@ -34,10 +37,15 @@
 			db-name="actionLogData" />
 		<column name="reason" type="String" db-name="Reason" />
 		<column name="sourceIp" type="String" db-name="SourceIp" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- OperationsEvent -->
 	<entity name="OperationsEvent" table="operationsevent"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="operationsEventIndex" type="long" primary="true"
 			db-name="OperationsEventIndex" />
 		<column name="commandName" type="String" db-name="CommandName" />
@@ -55,11 +63,17 @@
 		<column name="operationHistorySupported" type="boolean" />
 		<finder return-type="OperationsEvent" name="CommandName">
 			<finder-column name="commandName" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- OperationLimits -->
 	<entity name="OperationLimits" table="operationlimits"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="operationLimitIndex" type="long" primary="true"
 			db-name="OperationLimitIndex" />
 		<column name="operationsEventIndex" type="long"
@@ -72,12 +86,18 @@
 		<column name="description" type="String" db-name="Description" />
 		<finder return-type="Collection" name="OperationsEvent">
 			<finder-column name="operationsEventIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- OperationsHistory -->
 	<entity name="OperationsHistory" table="operationshistory"
 		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="eventLogIndex" type="long" primary="true"
 			db-name="EventLogIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
@@ -98,12 +118,18 @@
 		<finder return-type="Collection" name="UserAndEventIndex">
 			<finder-column name="userIndex" />
 			<finder-column name="operationsEventIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="OperationsErrorHistory"
 		table="operationsErrorhistory" local-service="true"
 		cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="eventLogIndex" type="long" primary="true"
 			db-name="EventLogIndex" />
 		<column name="userId" type="String" db-name="userId" />
@@ -122,11 +148,16 @@
 			db-name="transactionID" />
 		<column name="channelId" type="String" db-name="ChannelId" />
 		<column name="instanceId" type="String" db-name="instanceId" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- SystemConfigurations -->
 	<entity name="SystemConfigurations" table="systemconfigurations"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="subSystemIndex" type="long" primary="true"
 			db-name="SubSystemIndex"></column>
 		<column name="configGroup" type="String" primary="true"
@@ -144,12 +175,18 @@
 			return-type="Collection">
 			<finder-column name="configGroup" />
 			<finder-column name="subSystemIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- language resources -->
 	<entity name="LanguageResources" table="languageresources"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="languageKey" type="String" primary="true" />
 		<column name="content" type="String" />
 		<column name="locale" type="String" primary="true" />
@@ -158,6 +195,7 @@
 	<!-- SqlQuery -->
 	<entity name="SqlQuery" table="sqlquery" local-service="true"
 		cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="sqlid" type="long" primary="true" />
 		<column name="queryid" type="String" />
 		<column name="sqlquery" type="String" />
@@ -166,24 +204,36 @@
 		<column name="exportEnabled" type="boolean" />
 		<finder name="DatabaseType" return-type="Collection">
 			<finder-column name="databasetype" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- workflow entities -->
 	<!-- PipelineOperations -->
 	<entity name="PipelineOperations" table="pipelineoperations"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="operationIndex" type="long" primary="true" />
 		<column name="operationName" type="String" />
 		<column name="operationDescription" type="String" />
 		<finder name="OperationName" return-type="PipelineOperations">
 			<finder-column name="operationName" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- PipelineProcessors -->
 	<entity name="PipelineProcessors" table="pipelineprocessors"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="processorIndex" type="long" primary="true" />
 		<column name="operationIndex" type="long" />
 		<column name="processorType" type="String" />
@@ -191,18 +241,28 @@
 		<column name="processorArguments" type="String" />
 		<column name="parentProcessorIndex" type="long" />
 		<column name="returnExecution" type="boolean" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- PipelineBeanShells -->
 	<entity name="PipelineBeanShells" table="pipelinebeanshells"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="processorIndex" type="long" primary="true" />
 		<column name="beanShellScript" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- ASE -->
 	<!-- CustomFieldsEntity -->
 	<entity name="CustomFieldsEntity" table="customFieldsEntity"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="entityName" type="String" primary="true"
 			db-name="entityName" />
 		<column name="fieldName" type="String" primary="true"
@@ -220,7 +280,12 @@
 		<column name="orderNumber" type="int" db-name="OrderNumber" />
 		<finder name="EntityName" return-type="Collection">
 			<finder-column name="entityName" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- role-restrictions -->
@@ -228,6 +293,7 @@
 	<entity name="DataTableViewPreferences"
 		table="DataTableViewPreferences" local-service="true"
 		cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="plId" type="long" primary="true" db-name="plId" />
 		<column name="userId" type="long" primary="true"
 			db-name="userid" />
@@ -238,19 +304,29 @@
 		<column name="searchColumns" type="String"
 			db-name="searchColumns" />
 		<column name="columnOrder" type="String" db-name="columnOrder" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ServerNode" table="servernodes"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="serverIp" type="long" db-name="ip" primary="true" />
 		<column name="serverName" type="String" db-name="servername" />
 		<column name="port" type="int" db-name="port" />
 		<column name="secret" type="String" db-name="secret" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- LogedInTableauClientIp -->
 	<entity name="LogedInTableauClientIp"
 		table="logedInTableauClientIp" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="clientIp" type="String" db-name="ClientIp"
 			primary="true" />
 		<column name="tableauTicket" type="String"
@@ -258,12 +334,18 @@
 		<column name="accessCount" type="int" db-name="AccessCount" />
 		<finder name="ClientIp" return-type="LogedInTableauClientIp">
 			<finder-column name="clientIp" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<!-- SubSystems entiry added from EMS  -->
 	<entity name="SubSystems" table="subsystems"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="subSystemIndex" type="long" primary="true"
 			db-name="SubSystemIndex"></column>
 		<column name="subSystemId" type="String" db-name="SubSystemId"></column>
@@ -271,6 +353,11 @@
 			db-name="SubSystemType"></column>
 		<finder name="SubSystemId" return-type="SubSystems">
 			<finder-column name="subSystemId" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>

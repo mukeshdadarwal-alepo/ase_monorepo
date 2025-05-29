@@ -1,12 +1,15 @@
 package com.alepo.se.administrator.service.impl;
 
-import com.alepo.se.administrator.service.persistence.SqlQueryUtil;
 import com.alepo.se.administrator.model.SqlQuery;
 import com.alepo.se.administrator.service.base.SqlQueryLocalServiceBaseImpl;
+import com.alepo.se.administrator.service.persistence.SqlQueryUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,12 +72,20 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
          * To handle both types of data, the code has been modified to get all the queries
          * having Database type as both "all" and "ALL".
          */
+        // default seed data
         List<SqlQuery> queriesListAll = new ArrayList<SqlQuery>();
-        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("all"));
-        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("ALL"));
-        List<SqlQuery> queriesListDatabaseSpecific = SqlQueryUtil.findByDatabaseType(databaseType);
+        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("all", 0));
+        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("ALL", 0));
+        List<SqlQuery> queriesListDatabaseSpecific = SqlQueryUtil.findByDatabaseType(databaseType, 0);
         allSqlQueries.addAll(queriesListAll);
         allSqlQueries.addAll(queriesListDatabaseSpecific);
+        List<Company> allCompanies = CompanyLocalServiceUtil.getCompanies();
+        for (Company company : allCompanies)
+        {
+            allSqlQueries.addAll(SqlQueryUtil.findByDatabaseType("all", company.getCompanyId()));
+            allSqlQueries.addAll(SqlQueryUtil.findByDatabaseType("ALL", company.getCompanyId()));
+            allSqlQueries.addAll(SqlQueryUtil.findByDatabaseType(databaseType, company.getCompanyId()));
+        }
         return allSqlQueries;
     }
 
@@ -99,7 +110,14 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
         List<SqlQuery> queriesList = findByDatabaseType(databaseType);
         for (SqlQuery queryRecord : queriesList)
         {
-            queryMap.put(queryRecord.getQueryid(), queryRecord.getSqlquery());
+            if (queryRecord.getCompanyId() > 0)
+            {
+                queryMap.put(queryRecord.getCompanyId() + StringPool.UNDERLINE + queryRecord.getQueryid(), queryRecord.getSqlquery());
+            }
+            else
+            {
+                queryMap.put(queryRecord.getQueryid(), queryRecord.getSqlquery());
+            }
         }
         return queryMap;
     }

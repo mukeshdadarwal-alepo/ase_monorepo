@@ -39,6 +39,29 @@ public interface CustomFieldsEntity extends CustomFieldsEntityModel, PersistedMo
      * <code>com.alepo.se.administrator.model.impl.CustomFieldsEntityImpl</code> and rerun
      * ServiceBuilder to automatically copy the method declarations to this interface.
      */
+    public static final Accessor<CustomFieldsEntity, Long> COMPANY_ID_ACCESSOR = new Accessor<CustomFieldsEntity, Long>()
+    {
+
+        @Override
+        public Long get(CustomFieldsEntity customFieldsEntity)
+        {
+            return customFieldsEntity.getCompanyId();
+        }
+
+
+        @Override
+        public Class<Long> getAttributeClass()
+        {
+            return Long.class;
+        }
+
+
+        @Override
+        public Class<CustomFieldsEntity> getTypeClass()
+        {
+            return CustomFieldsEntity.class;
+        }
+    };
     public static final Accessor<CustomFieldsEntity, String> ENTITY_NAME_ACCESSOR = new Accessor<CustomFieldsEntity, String>()
     {
 

@@ -42,56 +42,232 @@ public interface OperationsEventPersistence extends BasePersistence<OperationsEv
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the operations event where commandName = &#63; or throws a
-     * <code>NoSuchOperationsEventException</code> if it could not be found.
+     * Returns the operations event where commandName = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchOperationsEventException</code> if it could not be found.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @return the matching operations event
      * @throws NoSuchOperationsEventException if a matching operations event could not be
      *             found
      */
-    public OperationsEvent findByCommandName(String commandName) throws NoSuchOperationsEventException;
+    public OperationsEvent findByCommandName(String commandName, long companyId) throws NoSuchOperationsEventException;
 
 
     /**
-     * Returns the operations event where commandName = &#63; or returns <code>null</code>
-     * if it could not be found. Uses the finder cache.
+     * Returns the operations event where commandName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @return the matching operations event, or <code>null</code> if a matching
      *         operations event could not be found
      */
-    public OperationsEvent fetchByCommandName(String commandName);
+    public OperationsEvent fetchByCommandName(String commandName, long companyId);
 
 
     /**
-     * Returns the operations event where commandName = &#63; or returns <code>null</code>
-     * if it could not be found, optionally using the finder cache.
+     * Returns the operations event where commandName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching operations event, or <code>null</code> if a matching
      *         operations event could not be found
      */
-    public OperationsEvent fetchByCommandName(String commandName, boolean useFinderCache);
+    public OperationsEvent fetchByCommandName(String commandName, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the operations event where commandName = &#63; from the database.
+     * Removes the operations event where commandName = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @return the operations event that was removed
      */
-    public OperationsEvent removeByCommandName(String commandName) throws NoSuchOperationsEventException;
+    public OperationsEvent removeByCommandName(String commandName, long companyId) throws NoSuchOperationsEventException;
 
 
     /**
-     * Returns the number of operations events where commandName = &#63;.
+     * Returns the number of operations events where commandName = &#63; and companyId =
+     * &#63;.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @return the number of matching operations events
      */
-    public int countByCommandName(String commandName);
+    public int countByCommandName(String commandName, long companyId);
+
+
+    /**
+     * Returns all the operations events where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching operations events
+     */
+    public java.util.List<OperationsEvent> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the operations events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations events
+     * @param end the upper bound of the range of operations events (not inclusive)
+     * @return the range of matching operations events
+     */
+    public java.util.List<OperationsEvent> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the operations events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations events
+     * @param end the upper bound of the range of operations events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching operations events
+     */
+    public java.util.List<OperationsEvent> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<OperationsEvent> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the operations events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations events
+     * @param end the upper bound of the range of operations events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching operations events
+     */
+    public java.util.List<OperationsEvent> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<OperationsEvent> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first operations event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching operations event
+     * @throws NoSuchOperationsEventException if a matching operations event could not be
+     *             found
+     */
+    public OperationsEvent findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<OperationsEvent> orderByComparator)
+            throws NoSuchOperationsEventException;
+
+
+    /**
+     * Returns the first operations event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching operations event, or <code>null</code> if a matching
+     *         operations event could not be found
+     */
+    public OperationsEvent fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<OperationsEvent> orderByComparator);
+
+
+    /**
+     * Returns the last operations event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching operations event
+     * @throws NoSuchOperationsEventException if a matching operations event could not be
+     *             found
+     */
+    public OperationsEvent findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<OperationsEvent> orderByComparator)
+            throws NoSuchOperationsEventException;
+
+
+    /**
+     * Returns the last operations event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching operations event, or <code>null</code> if a matching
+     *         operations event could not be found
+     */
+    public OperationsEvent fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<OperationsEvent> orderByComparator);
+
+
+    /**
+     * Returns the operations events before and after the current operations event in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param operationsEventIndex the primary key of the current operations event
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next operations event
+     * @throws NoSuchOperationsEventException if a operations event with the primary key
+     *             could not be found
+     */
+    public OperationsEvent[] findByCompanyId_PrevAndNext(long operationsEventIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<OperationsEvent> orderByComparator) throws NoSuchOperationsEventException;
+
+
+    /**
+     * Removes all the operations events where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of operations events where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching operations events
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

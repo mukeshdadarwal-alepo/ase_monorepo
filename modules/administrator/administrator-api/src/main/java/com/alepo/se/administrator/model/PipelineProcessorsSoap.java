@@ -32,6 +32,7 @@ public class PipelineProcessorsSoap implements Serializable
     public static PipelineProcessorsSoap toSoapModel(PipelineProcessors model)
     {
         PipelineProcessorsSoap soapModel = new PipelineProcessorsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setProcessorIndex(model.getProcessorIndex());
         soapModel.setOperationIndex(model.getOperationIndex());
         soapModel.setProcessorType(model.getProcessorType());
@@ -98,6 +99,18 @@ public class PipelineProcessorsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setProcessorIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -190,6 +203,7 @@ public class PipelineProcessorsSoap implements Serializable
         _returnExecution = returnExecution;
     }
 
+    private long _companyId;
     private long _processorIndex;
     private long _operationIndex;
     private String _processorType;

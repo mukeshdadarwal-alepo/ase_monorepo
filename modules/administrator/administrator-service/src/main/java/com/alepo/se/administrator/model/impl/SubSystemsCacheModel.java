@@ -62,8 +62,10 @@ public class SubSystemsCacheModel implements CacheModel<SubSystems>, Externaliza
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{subSystemIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", subSystemIndex=");
         sb.append(subSystemIndex);
         sb.append(", subSystemId=");
         sb.append(subSystemId);
@@ -78,6 +80,7 @@ public class SubSystemsCacheModel implements CacheModel<SubSystems>, Externaliza
     public SubSystems toEntityModel()
     {
         SubSystemsImpl subSystemsImpl = new SubSystemsImpl();
+        subSystemsImpl.setCompanyId(companyId);
         subSystemsImpl.setSubSystemIndex(subSystemIndex);
         if (subSystemId == null)
         {
@@ -103,6 +106,7 @@ public class SubSystemsCacheModel implements CacheModel<SubSystems>, Externaliza
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         subSystemIndex = objectInput.readLong();
         subSystemId = objectInput.readUTF();
         subSystemType = objectInput.readUTF();
@@ -112,6 +116,7 @@ public class SubSystemsCacheModel implements CacheModel<SubSystems>, Externaliza
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(subSystemIndex);
         if (subSystemId == null)
         {
@@ -131,6 +136,7 @@ public class SubSystemsCacheModel implements CacheModel<SubSystems>, Externaliza
         }
     }
 
+    public long companyId;
     public long subSystemIndex;
     public String subSystemId;
     public String subSystemType;

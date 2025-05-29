@@ -24,6 +24,7 @@ import java.io.Serializable;
 public class CustomFieldsEntityPK implements Comparable<CustomFieldsEntityPK>, Serializable
 {
 
+    public long companyId;
     public String entityName;
     public String fieldName;
 
@@ -33,10 +34,23 @@ public class CustomFieldsEntityPK implements Comparable<CustomFieldsEntityPK>, S
     }
 
 
-    public CustomFieldsEntityPK(String entityName, String fieldName)
+    public CustomFieldsEntityPK(long companyId, String entityName, String fieldName)
     {
+        this.companyId = companyId;
         this.entityName = entityName;
         this.fieldName = fieldName;
+    }
+
+
+    public long getCompanyId()
+    {
+        return companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        this.companyId = companyId;
     }
 
 
@@ -72,6 +86,22 @@ public class CustomFieldsEntityPK implements Comparable<CustomFieldsEntityPK>, S
             return -1;
         }
         int value = 0;
+        if (companyId < pk.companyId)
+        {
+            value = -1;
+        }
+        else if (companyId > pk.companyId)
+        {
+            value = 1;
+        }
+        else
+        {
+            value = 0;
+        }
+        if (value != 0)
+        {
+            return value;
+        }
         value = entityName.compareTo(pk.entityName);
         if (value != 0)
         {
@@ -98,7 +128,7 @@ public class CustomFieldsEntityPK implements Comparable<CustomFieldsEntityPK>, S
             return false;
         }
         CustomFieldsEntityPK pk = (CustomFieldsEntityPK) object;
-        if (entityName.equals(pk.entityName) && fieldName.equals(pk.fieldName))
+        if ((companyId == pk.companyId) && entityName.equals(pk.entityName) && fieldName.equals(pk.fieldName))
         {
             return true;
         }
@@ -113,6 +143,7 @@ public class CustomFieldsEntityPK implements Comparable<CustomFieldsEntityPK>, S
     public int hashCode()
     {
         int hashCode = 0;
+        hashCode = HashUtil.hash(hashCode, companyId);
         hashCode = HashUtil.hash(hashCode, entityName);
         hashCode = HashUtil.hash(hashCode, fieldName);
         return hashCode;
@@ -122,9 +153,11 @@ public class CustomFieldsEntityPK implements Comparable<CustomFieldsEntityPK>, S
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append("{");
-        sb.append("entityName=");
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append(", entityName=");
         sb.append(entityName);
         sb.append(", fieldName=");
         sb.append(fieldName);

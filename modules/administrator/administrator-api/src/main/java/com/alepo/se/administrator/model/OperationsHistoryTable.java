@@ -30,6 +30,7 @@ public class OperationsHistoryTable extends BaseTable<OperationsHistoryTable>
 {
 
     public static final OperationsHistoryTable INSTANCE = new OperationsHistoryTable();
+    public final Column<OperationsHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<OperationsHistoryTable, Long> eventLogIndex = createColumn("EventLogIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<OperationsHistoryTable, Long> userIndex = createColumn("UserIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<OperationsHistoryTable, Long> operationsEventIndex = createColumn("OperationsEventIndex", Long.class, Types.BIGINT,

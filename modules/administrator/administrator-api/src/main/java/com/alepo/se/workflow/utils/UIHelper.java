@@ -698,7 +698,7 @@ public final class UIHelper
         Map<String, Method> methods = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
         Method[] mth = obj.getClass().getMethods();
         for (Method method : mth)
-        {  // Using enhanced for loop for better readability
+        { // Using enhanced for loop for better readability
             String methodName = method.getName();
             if (isValidGetterMethod(methodName))
             {

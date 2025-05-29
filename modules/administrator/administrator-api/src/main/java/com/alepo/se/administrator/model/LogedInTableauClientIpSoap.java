@@ -32,6 +32,7 @@ public class LogedInTableauClientIpSoap implements Serializable
     public static LogedInTableauClientIpSoap toSoapModel(LogedInTableauClientIp model)
     {
         LogedInTableauClientIpSoap soapModel = new LogedInTableauClientIpSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setClientIp(model.getClientIp());
         soapModel.setTableauTicket(model.getTableauTicket());
         soapModel.setAccessCount(model.getAccessCount());
@@ -97,6 +98,18 @@ public class LogedInTableauClientIpSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public String getClientIp()
     {
         return _clientIp;
@@ -132,6 +145,7 @@ public class LogedInTableauClientIpSoap implements Serializable
         _accessCount = accessCount;
     }
 
+    private long _companyId;
     private String _clientIp;
     private String _tableauTicket;
     private int _accessCount;

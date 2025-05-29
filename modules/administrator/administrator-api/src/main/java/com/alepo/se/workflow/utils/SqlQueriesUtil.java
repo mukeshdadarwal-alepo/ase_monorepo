@@ -3,10 +3,12 @@ package com.alepo.se.workflow.utils;
 import com.alepo.se.administrator.cache.ClusteredCacheManager;
 import com.alepo.se.administrator.model.SqlQuery;
 import com.alepo.se.administrator.service.SqlQueryLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.util.PropsValues;
 
 import java.util.Map;
@@ -177,7 +179,9 @@ public final class SqlQueriesUtil
         if (StringUtils.isBlank(dbspecificFetchedQuery))
         {
             _logger.trace(DBManagerUtil.getDB().getDBType().getName() + " Database Specific Query is not configured using default one");
-            query = queryMap.get(_queryId);
+            query = StringUtils.isBlank(queryMap.get(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + _queryId))
+                    ? queryMap.get(_queryId)
+                    : queryMap.get(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + _queryId);
         }
         if (StringUtils.isBlank(query))
         {

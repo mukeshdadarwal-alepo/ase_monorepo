@@ -138,70 +138,279 @@ public class OperationsEventUtil
 
 
     /**
-     * Returns the operations event where commandName = &#63; or throws a
-     * <code>NoSuchOperationsEventException</code> if it could not be found.
+     * Returns the operations event where commandName = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchOperationsEventException</code> if it could not be found.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @return the matching operations event
      * @throws NoSuchOperationsEventException if a matching operations event could not be
      *             found
      */
-    public static OperationsEvent findByCommandName(String commandName) throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
+    public static OperationsEvent findByCommandName(String commandName, long companyId)
+            throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
     {
-        return getPersistence().findByCommandName(commandName);
+        return getPersistence().findByCommandName(commandName, companyId);
     }
 
 
     /**
-     * Returns the operations event where commandName = &#63; or returns <code>null</code>
-     * if it could not be found. Uses the finder cache.
+     * Returns the operations event where commandName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @return the matching operations event, or <code>null</code> if a matching
      *         operations event could not be found
      */
-    public static OperationsEvent fetchByCommandName(String commandName)
+    public static OperationsEvent fetchByCommandName(String commandName, long companyId)
     {
-        return getPersistence().fetchByCommandName(commandName);
+        return getPersistence().fetchByCommandName(commandName, companyId);
     }
 
 
     /**
-     * Returns the operations event where commandName = &#63; or returns <code>null</code>
-     * if it could not be found, optionally using the finder cache.
+     * Returns the operations event where commandName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching operations event, or <code>null</code> if a matching
      *         operations event could not be found
      */
-    public static OperationsEvent fetchByCommandName(String commandName, boolean useFinderCache)
+    public static OperationsEvent fetchByCommandName(String commandName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByCommandName(commandName, useFinderCache);
+        return getPersistence().fetchByCommandName(commandName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the operations event where commandName = &#63; from the database.
+     * Removes the operations event where commandName = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @return the operations event that was removed
      */
-    public static OperationsEvent removeByCommandName(String commandName) throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
+    public static OperationsEvent removeByCommandName(String commandName, long companyId)
+            throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
     {
-        return getPersistence().removeByCommandName(commandName);
+        return getPersistence().removeByCommandName(commandName, companyId);
     }
 
 
     /**
-     * Returns the number of operations events where commandName = &#63;.
+     * Returns the number of operations events where commandName = &#63; and companyId =
+     * &#63;.
      *
      * @param commandName the command name
+     * @param companyId the company ID
      * @return the number of matching operations events
      */
-    public static int countByCommandName(String commandName)
+    public static int countByCommandName(String commandName, long companyId)
     {
-        return getPersistence().countByCommandName(commandName);
+        return getPersistence().countByCommandName(commandName, companyId);
+    }
+
+
+    /**
+     * Returns all the operations events where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching operations events
+     */
+    public static List<OperationsEvent> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the operations events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations events
+     * @param end the upper bound of the range of operations events (not inclusive)
+     * @return the range of matching operations events
+     */
+    public static List<OperationsEvent> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the operations events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations events
+     * @param end the upper bound of the range of operations events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching operations events
+     */
+    public static List<OperationsEvent> findByCompanyId(long companyId, int start, int end, OrderByComparator<OperationsEvent> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the operations events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of operations events
+     * @param end the upper bound of the range of operations events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching operations events
+     */
+    public static List<OperationsEvent> findByCompanyId(long companyId, int start, int end, OrderByComparator<OperationsEvent> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first operations event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching operations event
+     * @throws NoSuchOperationsEventException if a matching operations event could not be
+     *             found
+     */
+    public static OperationsEvent findByCompanyId_First(long companyId, OrderByComparator<OperationsEvent> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first operations event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching operations event, or <code>null</code> if a matching
+     *         operations event could not be found
+     */
+    public static OperationsEvent fetchByCompanyId_First(long companyId, OrderByComparator<OperationsEvent> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last operations event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching operations event
+     * @throws NoSuchOperationsEventException if a matching operations event could not be
+     *             found
+     */
+    public static OperationsEvent findByCompanyId_Last(long companyId, OrderByComparator<OperationsEvent> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last operations event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching operations event, or <code>null</code> if a matching
+     *         operations event could not be found
+     */
+    public static OperationsEvent fetchByCompanyId_Last(long companyId, OrderByComparator<OperationsEvent> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the operations events before and after the current operations event in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param operationsEventIndex the primary key of the current operations event
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next operations event
+     * @throws NoSuchOperationsEventException if a operations event with the primary key
+     *             could not be found
+     */
+    public static OperationsEvent[] findByCompanyId_PrevAndNext(long operationsEventIndex, long companyId,
+            OrderByComparator<OperationsEvent> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(operationsEventIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the operations events where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of operations events where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching operations events
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

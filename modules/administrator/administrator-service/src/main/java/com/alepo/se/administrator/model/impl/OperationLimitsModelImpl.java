@@ -67,12 +67,13 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
      * instead.
      */
     public static final String TABLE_NAME = "operationlimits";
-    public static final Object[][] TABLE_COLUMNS = {{"OperationLimitIndex", Types.BIGINT}, {"OperationsEventIndex", Types.BIGINT},
-            {"ApplyLimitFor", Types.INTEGER}, {"RoleId", Types.BIGINT}, {"LimitType", Types.INTEGER}, {"LimitConfiguration", Types.VARCHAR},
-            {"Description", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"OperationLimitIndex", Types.BIGINT},
+            {"OperationsEventIndex", Types.BIGINT}, {"ApplyLimitFor", Types.INTEGER}, {"RoleId", Types.BIGINT}, {"LimitType", Types.INTEGER},
+            {"LimitConfiguration", Types.VARCHAR}, {"Description", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("OperationLimitIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("OperationsEventIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ApplyLimitFor", Types.INTEGER);
@@ -81,7 +82,7 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
         TABLE_COLUMNS_MAP.put("LimitConfiguration", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table operationlimits (OperationLimitIndex LONG not null primary key,OperationsEventIndex LONG,ApplyLimitFor INTEGER,RoleId LONG,LimitType INTEGER,LimitConfiguration VARCHAR(75) null,Description VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table operationlimits (companyId LONG,OperationLimitIndex LONG not null primary key,OperationsEventIndex LONG,ApplyLimitFor INTEGER,RoleId LONG,LimitType INTEGER,LimitConfiguration VARCHAR(75) null,Description VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table operationlimits";
     public static final String ORDER_BY_JPQL = " ORDER BY operationLimits.operationLimitIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY operationlimits.OperationLimitIndex ASC";
@@ -92,12 +93,17 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long OPERATIONSEVENTINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long OPERATIONLIMITINDEX_COLUMN_BITMASK = 2L;
+    public static final long OPERATIONSEVENTINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long OPERATIONLIMITINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -237,6 +243,8 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
     {
         Map<String, Function<OperationLimits, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<OperationLimits, Object>>();
         Map<String, BiConsumer<OperationLimits, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<OperationLimits, ?>>();
+        attributeGetterFunctions.put("companyId", OperationLimits::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<OperationLimits, Long>) OperationLimits::setCompanyId);
         attributeGetterFunctions.put("operationLimitIndex", OperationLimits::getOperationLimitIndex);
         attributeSetterBiConsumers.put("operationLimitIndex", (BiConsumer<OperationLimits, Long>) OperationLimits::setOperationLimitIndex);
         attributeGetterFunctions.put("operationsEventIndex", OperationLimits::getOperationsEventIndex);
@@ -253,6 +261,35 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
         attributeSetterBiConsumers.put("description", (BiConsumer<OperationLimits, String>) OperationLimits::setDescription);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -431,7 +468,7 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, OperationLimits.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), OperationLimits.class.getName(), getPrimaryKey());
     }
 
 
@@ -459,6 +496,7 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
     public Object clone()
     {
         OperationLimitsImpl operationLimitsImpl = new OperationLimitsImpl();
+        operationLimitsImpl.setCompanyId(getCompanyId());
         operationLimitsImpl.setOperationLimitIndex(getOperationLimitIndex());
         operationLimitsImpl.setOperationsEventIndex(getOperationsEventIndex());
         operationLimitsImpl.setApplyLimitFor(getApplyLimitFor());
@@ -555,6 +593,7 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
     public CacheModel<OperationLimits> toCacheModel()
     {
         OperationLimitsCacheModel operationLimitsCacheModel = new OperationLimitsCacheModel();
+        operationLimitsCacheModel.companyId = getCompanyId();
         operationLimitsCacheModel.operationLimitIndex = getOperationLimitIndex();
         operationLimitsCacheModel.operationsEventIndex = getOperationsEventIndex();
         operationLimitsCacheModel.applyLimitFor = getApplyLimitFor();
@@ -628,6 +667,7 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
         private static final Function<InvocationHandler, OperationLimits> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _operationLimitIndex;
     private long _operationsEventIndex;
     private int _applyLimitFor;
@@ -666,6 +706,7 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("OperationLimitIndex", _operationLimitIndex);
         _columnOriginalValues.put("OperationsEventIndex", _operationsEventIndex);
         _columnOriginalValues.put("ApplyLimitFor", _applyLimitFor);
@@ -700,13 +741,14 @@ public class OperationLimitsModelImpl extends BaseModelImpl<OperationLimits> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("OperationLimitIndex", 1L);
-        columnBitmasks.put("OperationsEventIndex", 2L);
-        columnBitmasks.put("ApplyLimitFor", 4L);
-        columnBitmasks.put("RoleId", 8L);
-        columnBitmasks.put("LimitType", 16L);
-        columnBitmasks.put("LimitConfiguration", 32L);
-        columnBitmasks.put("Description", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("OperationLimitIndex", 2L);
+        columnBitmasks.put("OperationsEventIndex", 4L);
+        columnBitmasks.put("ApplyLimitFor", 8L);
+        columnBitmasks.put("RoleId", 16L);
+        columnBitmasks.put("LimitType", 32L);
+        columnBitmasks.put("LimitConfiguration", 64L);
+        columnBitmasks.put("Description", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

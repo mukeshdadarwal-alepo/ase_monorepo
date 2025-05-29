@@ -18,6 +18,7 @@ import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.lang.reflect.Method;
 import java.util.Date;
@@ -101,6 +102,7 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
             DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
             String reason = "[Operation=" + context.getOperationCode() + "]";
             actionLog.setComments(reason);
+            actionLog.setCompanyId(CompanyThreadLocal.getCompanyId());
             return super.addActionLog(actionLog);
         }
         return null;

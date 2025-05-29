@@ -50,19 +50,12 @@ import org.apache.commons.lang.StringUtils;
 public class AjaxHelper
 {
 
-    private static TreeMap<String, String> miscMap = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Misc");
-    public static String GLOBAL_DATE_FORMAT = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
-    public static String GLOBAL_TIME_FORMAT = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
-    public static final String CONFIG_DATE_FORMAT = GLOBAL_DATE_FORMAT + StringPool.SPACE + GLOBAL_TIME_FORMAT;
     private static final Log LOGGER = LogFactoryUtil.getLog(AjaxHelper.class);
     public static String DATABASE_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
     //
     public static String ORACLE_TO_MARIADB_DATE_FORMAT = "MMM dd, yyyy HH:mm:ss";
     public static String ORACLE_TO_JAVA_DATE_FORMAT = "dd-MMM-yyyy HH:mm:ss";
     public static final String SERVICE_PACKAGE = "com.alepo.se.administrator.service.";
-    //
-    public static final String API_DATE_FORMAT = GetterUtil.getString(miscMap.get("api.date.format"), GLOBAL_DATE_FORMAT);
-    public static final String API_TIME_FORMAT = GetterUtil.getString(miscMap.get("api.time.format"), GLOBAL_TIME_FORMAT);
     //
     private static final String MARIADB_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "%M %d, %Y %H:%i:%s";
     private static final String ORACLE_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "dd-Mon-yyyy HH24:MI:SS";
@@ -76,6 +69,42 @@ public class AjaxHelper
      */
     // TODO: this needs to be fixed by checking the commits in 11.3.6.10
     private static final DateFormat SQL_DABABASE_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+
+    public static TreeMap<String, String> getMiscMap()
+    {
+        return (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Misc");
+    }
+
+
+    public static String getGlobalDateFormat()
+    {
+        return GetterUtil.getString(getMiscMap().get("admin.date.format")).trim();
+    }
+
+
+    public static String getGlobalTimeFormat()
+    {
+        return GetterUtil.getString(getMiscMap().get("admin.time.format")).trim();
+    }
+
+
+    public static String getApiDateFormat()
+    {
+        return GetterUtil.getString(getMiscMap().get("api.date.format"), getGlobalDateFormat());
+    }
+
+
+    public static String getApiTimeFormat()
+    {
+        return GetterUtil.getString(getMiscMap().get("api.time.format"), getGlobalTimeFormat());
+    }
+
+
+    public static String getConfigDateFormat()
+    {
+        return getGlobalDateFormat() + StringPool.SPACE + getGlobalTimeFormat();
+    }
 
 
     /**
@@ -238,7 +267,7 @@ public class AjaxHelper
         }
         else if (returnType.equals(Date.class))
         {
-            value = GetterUtil.getDate(searchValue, new SimpleDateFormat(AjaxHelper.CONFIG_DATE_FORMAT));
+            value = GetterUtil.getDate(searchValue, new SimpleDateFormat(getConfigDateFormat()));
         }
         else if (returnType.getSimpleName().endsWith("PK"))
         {
@@ -617,7 +646,7 @@ public class AjaxHelper
     {
         try
         {
-            return new SimpleDateFormat(AjaxHelper.CONFIG_DATE_FORMAT).format(d);
+            return new SimpleDateFormat(getConfigDateFormat()).format(d);
         }
         catch (Exception e)
         {
@@ -639,7 +668,7 @@ public class AjaxHelper
      */
     public static Date parseDate(String dateToParse) throws ParseException
     {
-        return new SimpleDateFormat(AjaxHelper.CONFIG_DATE_FORMAT).parse(dateToParse);
+        return new SimpleDateFormat(getConfigDateFormat()).parse(dateToParse);
     }
 
 
@@ -779,7 +808,7 @@ public class AjaxHelper
         Date date = null;
         try
         {
-            date = new SimpleDateFormat(AjaxHelper.CONFIG_DATE_FORMAT, Locale.getDefault()).parse(dateValue);
+            date = new SimpleDateFormat(getConfigDateFormat(), Locale.getDefault()).parse(dateValue);
         }
         catch (ParseException e)
         {
@@ -809,7 +838,7 @@ public class AjaxHelper
      */
     public static String getAlepoDateTimeFormat()
     {
-        return AjaxHelper.CONFIG_DATE_FORMAT;
+        return getConfigDateFormat();
     }
 
 
@@ -933,7 +962,7 @@ public class AjaxHelper
                 dateToValidate = dateToValidate + " " + "00:00:00";
             }
             SimpleDateFormat format = new SimpleDateFormat();
-            format = new SimpleDateFormat(API_DATE_FORMAT + " " + API_TIME_FORMAT);
+            format = new SimpleDateFormat(getApiDateFormat() + " " + getApiTimeFormat());
             format.setLenient(false);
             date = format.parse(dateToValidate);
         }

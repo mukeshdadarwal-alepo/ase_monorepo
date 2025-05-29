@@ -4,6 +4,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.PipelineOperations;
 import com.alepo.se.administrator.model.PipelineProcessors;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.workflow.handler.DelegateHandler;
@@ -11,17 +12,27 @@ import com.alepo.se.workflow.service.PipelineWorkflowUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.FileUtil;
+import com.liferay.portal.kernel.util.PropsKeys;
+import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.File;
+import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.json.JSONObject;
 
@@ -43,7 +54,6 @@ public class PipelineImportHelper
 {
 
     private static final Log _log = LogFactoryUtil.getLog(PipelineImportHelper.class);
-    String ASE_HOME;
 
 
     /**
@@ -55,7 +65,122 @@ public class PipelineImportHelper
      */
     public PipelineImportHelper()
     {
-        ASE_HOME = System.getProperty("catalina.base");
+    }
+
+
+    public void processStartUpPipelineImport()
+    {
+        _log.info("Starting pipeline import for all companies");
+        List<Company> companies = CompanyLocalServiceUtil.getCompanies();
+        CountDownLatch importLatch = new CountDownLatch(companies.size());
+        AtomicInteger activeImports = new AtomicInteger(0);
+        int MAX_CONCURRENT_IMPORTS = 1;
+        for (Company company : companies)
+        {
+            try
+            {
+                while (activeImports.get() >= MAX_CONCURRENT_IMPORTS)
+                {
+                    Thread.sleep(5000);
+                }
+                _log.info("Starting pipeline import for company: " + company.getWebId());
+                activeImports.incrementAndGet();
+                processPipelineImport(company.getCompanyId(), () -> {
+                    activeImports.decrementAndGet();
+                    importLatch.countDown();
+                    _log.info("Completed pipeline import for company: " + company.getWebId() + ". Remaining companies: " + importLatch.getCount());
+                });
+            }
+            catch (InterruptedException e)
+            {
+                _log.error("Pipeline import interrupted for company: " + company.getWebId(), e);
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+        try
+        {
+            boolean allCompleted = importLatch.await(companies.size() * 30, TimeUnit.MINUTES);
+            if (!allCompleted)
+            {
+                _log.warn("Not all pipeline imports completed within the timeout period");
+            }
+        }
+        catch (InterruptedException e)
+        {
+            _log.error("Interrupted while waiting for pipeline imports to complete", e);
+            Thread.currentThread().interrupt();
+        }
+    }
+
+
+    private void processPipelineImport(long companyId, Runnable onComplete)
+    {
+        _log.info("Processing pipeline import for company: " + companyId);
+        try
+        {
+            Thread thread = new Thread(() -> {
+                try
+                {
+                    CompanyThreadLocal.setCompanyId(companyId);
+                    _log.info("Starting pipeline import process");
+                    PipelineImportHelper helper = new PipelineImportHelper();
+                    helper.importPipeline();
+                    _log.info("Pipeline import process completed successfully");
+                }
+                catch (Exception e)
+                {
+                    _log.error("Error during pipeline import process for company: " + companyId, e);
+                }
+                finally
+                {
+                    CompanyThreadLocal.setCompanyId(0L);
+                    if (onComplete != null)
+                    {
+                        onComplete.run();
+                    }
+                }
+            });
+            thread.setName("Pipeline-Import-Thread-" + companyId);
+            thread.start();
+        }
+        catch (Exception e)
+        {
+            _log.error("Failed to start pipeline import process for company: " + companyId, e);
+            if (onComplete != null)
+            {
+                onComplete.run();
+            }
+        }
+    }
+
+
+    public void processImportPipeline(long companyId)
+    {
+        _log.info("Processing pipeline import for company: " + companyId);
+        try
+        {
+            Thread thread = new Thread(() -> {
+                try
+                {
+                    CompanyThreadLocal.setCompanyId(companyId);
+                    _log.info("Starting pipeline import process");
+                    PipelineImportHelper helper = new PipelineImportHelper();
+                    helper.importPipeline();
+                    _log.info("Pipeline import process completed successfully");
+                }
+                catch (Exception e)
+                {
+                    _log.error("Error during pipeline import process for company: " + companyId, e);
+                }
+            });
+            thread.setName("Pipeline-Import-Thread-" + companyId);
+            thread.start();
+        }
+        catch (Exception e)
+        {
+            _log.error("Failed to start pipeline import process for company: " + companyId, e);
+        }
     }
 
 
@@ -72,18 +197,22 @@ public class PipelineImportHelper
         try
         {
             String exportFolder = getDBSpecificPipelineExportFolder();
-            DateFormat dateFormat = new SimpleDateFormat("yyyyMMdd");
-            String dir = ASE_HOME + File.separator + "conf" + File.separator + "ase" + File.separator + "pipeline" + File.separator + exportFolder;
-            String importedpipeline = dir + File.separator + "importedpipeline";
+            Company company = CompanyLocalServiceUtil.getCompany(CompanyThreadLocal.getCompanyId());
+            boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
+            String pipelineDirName = isDefaultTenant
+                    ? AdminConstants.ASE_FOLDER + File.separator + "pipeline" + File.separator + exportFolder
+                    : AdminConstants.ASE_FOLDER + File.separator + company.getCompanyId() + File.separator + "pipeline" + File.separator
+                            + exportFolder;
+            File pipelineDirectory = new File(pipelineDirName);
+            String importedpipeline = pipelineDirName + File.separator + "imported";
             File importedpipelineDir = new File(importedpipeline);
             boolean isCreated = importedpipelineDir.mkdirs();
             if (!isCreated)
             {
                 _log.warn("Import directory is not present , it will create" + importedpipelineDir.getAbsolutePath());
             }
-            _log.info("Searching pipeline files in folder :" + dir);
-            File directory = new File(dir);
-            File[] listFiles = directory.listFiles();
+            _log.info("Searching pipeline files in folder :" + pipelineDirName);
+            File[] listFiles = pipelineDirectory.listFiles();
             Arrays.sort(listFiles);
             for (File srcFile : listFiles)
             {
@@ -128,9 +257,7 @@ public class PipelineImportHelper
                     _log.fatal("Pipeline Import Logs :\n" + logBuffer.toString());
                     if (response.getStatusCode() == 0)
                     {
-                        _log.fatal(srcFile.getName() + " file imported successfully!");
-                        FileUtil.move(srcFile, new File(importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__"
-                                + dateFormat.format(new Date()) + ".txt"));
+                        moveFile(srcFile, importedpipeline);
                     }
                     else
                     {
@@ -141,6 +268,7 @@ public class PipelineImportHelper
                 else
                 {
                     _log.fatal("No export*.txt file exist to import !");
+                    initializePipeline();
                 }
             }
         }
@@ -152,7 +280,16 @@ public class PipelineImportHelper
         {
             _log.error(t);
         }
-        _log.fatal("Pipeline Import ends here ________________________");
+        _log.fatal("Pipeline Import Completed successfully !");
+    }
+
+
+    private void moveFile(File srcFile, String importedpipeline)
+    {
+        DateFormat dateFormat = new SimpleDateFormat("yyyyMMdd");
+        FileUtil.move(srcFile,
+                new File(importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__" + dateFormat.format(new Date()) + ".txt"));
+        _log.fatal(srcFile.getName() + " file imported successfully!");
     }
 
 

@@ -64,15 +64,17 @@ public class LanguageResourcesModelImpl extends BaseModelImpl<LanguageResources>
      * instead.
      */
     public static final String TABLE_NAME = "languageresources";
-    public static final Object[][] TABLE_COLUMNS = {{"languageKey", Types.VARCHAR}, {"content", Types.VARCHAR}, {"locale", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"languageKey", Types.VARCHAR}, {"content", Types.VARCHAR},
+            {"locale", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("languageKey", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("content", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("locale", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table languageresources (languageKey VARCHAR(75) not null,content VARCHAR(75) null,locale VARCHAR(75) not null,primary key (languageKey, locale))";
+    public static final String TABLE_SQL_CREATE = "create table languageresources (companyId LONG,languageKey VARCHAR(75) not null,content VARCHAR(75) null,locale VARCHAR(75) not null,primary key (languageKey, locale))";
     public static final String TABLE_SQL_DROP = "drop table languageresources";
     public static final String ORDER_BY_JPQL = " ORDER BY languageResources.id.languageKey ASC, languageResources.id.locale ASC";
     public static final String ORDER_BY_SQL = " ORDER BY languageresources.languageKey ASC, languageresources.locale ASC";
@@ -229,6 +231,8 @@ public class LanguageResourcesModelImpl extends BaseModelImpl<LanguageResources>
     {
         Map<String, Function<LanguageResources, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<LanguageResources, Object>>();
         Map<String, BiConsumer<LanguageResources, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<LanguageResources, ?>>();
+        attributeGetterFunctions.put("companyId", LanguageResources::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<LanguageResources, Long>) LanguageResources::setCompanyId);
         attributeGetterFunctions.put("languageKey", LanguageResources::getLanguageKey);
         attributeSetterBiConsumers.put("languageKey", (BiConsumer<LanguageResources, String>) LanguageResources::setLanguageKey);
         attributeGetterFunctions.put("content", LanguageResources::getContent);
@@ -237,6 +241,24 @@ public class LanguageResourcesModelImpl extends BaseModelImpl<LanguageResources>
         attributeSetterBiConsumers.put("locale", (BiConsumer<LanguageResources, String>) LanguageResources::setLocale);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
     }
 
 
@@ -352,6 +374,7 @@ public class LanguageResourcesModelImpl extends BaseModelImpl<LanguageResources>
     public Object clone()
     {
         LanguageResourcesImpl languageResourcesImpl = new LanguageResourcesImpl();
+        languageResourcesImpl.setCompanyId(getCompanyId());
         languageResourcesImpl.setLanguageKey(getLanguageKey());
         languageResourcesImpl.setContent(getContent());
         languageResourcesImpl.setLocale(getLocale());
@@ -434,6 +457,7 @@ public class LanguageResourcesModelImpl extends BaseModelImpl<LanguageResources>
     {
         LanguageResourcesCacheModel languageResourcesCacheModel = new LanguageResourcesCacheModel();
         languageResourcesCacheModel.languageResourcesPK = getPrimaryKey();
+        languageResourcesCacheModel.companyId = getCompanyId();
         languageResourcesCacheModel.languageKey = getLanguageKey();
         String languageKey = languageResourcesCacheModel.languageKey;
         if ((languageKey != null) && (languageKey.length() == 0))
@@ -508,6 +532,7 @@ public class LanguageResourcesModelImpl extends BaseModelImpl<LanguageResources>
         private static final Function<InvocationHandler, LanguageResources> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private String _languageKey;
     private String _content;
     private String _locale;
@@ -541,6 +566,7 @@ public class LanguageResourcesModelImpl extends BaseModelImpl<LanguageResources>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("languageKey", _languageKey);
         _columnOriginalValues.put("content", _content);
         _columnOriginalValues.put("locale", _locale);
@@ -558,9 +584,10 @@ public class LanguageResourcesModelImpl extends BaseModelImpl<LanguageResources>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("languageKey", 1L);
-        columnBitmasks.put("content", 2L);
-        columnBitmasks.put("locale", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("languageKey", 2L);
+        columnBitmasks.put("content", 4L);
+        columnBitmasks.put("locale", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

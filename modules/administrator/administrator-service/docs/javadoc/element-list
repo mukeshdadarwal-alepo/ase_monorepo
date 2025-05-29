@@ -1,0 +1,7 @@
+com.alepo.se.administrator.model.impl
+com.alepo.se.administrator.service.base
+com.alepo.se.administrator.service.http
+com.alepo.se.administrator.service.impl
+com.alepo.se.administrator.service.persistence.impl
+com.alepo.se.administrator.service.persistence.impl.constants
+com.alepo.se.workflow.handler.aspect

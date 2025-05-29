@@ -40,6 +40,7 @@ public class SqlQueryWrapper extends BaseModelWrapper<SqlQuery> implements Model
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("sqlid", getSqlid());
         attributes.put("queryid", getQueryid());
         attributes.put("sqlquery", getSqlquery());
@@ -53,6 +54,11 @@ public class SqlQueryWrapper extends BaseModelWrapper<SqlQuery> implements Model
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long sqlid = (Long) attributes.get("sqlid");
         if (sqlid != null)
         {
@@ -83,6 +89,18 @@ public class SqlQueryWrapper extends BaseModelWrapper<SqlQuery> implements Model
         {
             setExportEnabled(exportEnabled);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this sql query.
+     *
+     * @return the company ID of this sql query
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -187,6 +205,18 @@ public class SqlQueryWrapper extends BaseModelWrapper<SqlQuery> implements Model
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this sql query.
+     *
+     * @param companyId the company ID of this sql query
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

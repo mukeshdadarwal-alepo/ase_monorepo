@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -65,13 +66,14 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
      * event model instance should use the <code>OperationsEvent</code> interface instead.
      */
     public static final String TABLE_NAME = "operationsevent";
-    public static final Object[][] TABLE_COLUMNS = {{"OperationsEventIndex", Types.BIGINT}, {"CommandName", Types.VARCHAR},
-            {"DisplayEventName", Types.VARCHAR}, {"FieldsUpdated", Types.VARCHAR}, {"EntityClass", Types.VARCHAR}, {"AllowInsert", Types.BOOLEAN},
-            {"relative", Types.BOOLEAN}, {"rolesLimit", Types.VARCHAR}, {"rollBackSupported", Types.BOOLEAN}, {"fieldPermissionKey", Types.VARCHAR},
-            {"operationHistorySupported", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"OperationsEventIndex", Types.BIGINT},
+            {"CommandName", Types.VARCHAR}, {"DisplayEventName", Types.VARCHAR}, {"FieldsUpdated", Types.VARCHAR}, {"EntityClass", Types.VARCHAR},
+            {"AllowInsert", Types.BOOLEAN}, {"relative", Types.BOOLEAN}, {"rolesLimit", Types.VARCHAR}, {"rollBackSupported", Types.BOOLEAN},
+            {"fieldPermissionKey", Types.VARCHAR}, {"operationHistorySupported", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("OperationsEventIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CommandName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("DisplayEventName", Types.VARCHAR);
@@ -84,7 +86,7 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
         TABLE_COLUMNS_MAP.put("fieldPermissionKey", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("operationHistorySupported", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table operationsevent (OperationsEventIndex LONG not null primary key,CommandName VARCHAR(75) null,DisplayEventName VARCHAR(75) null,FieldsUpdated VARCHAR(75) null,EntityClass VARCHAR(75) null,AllowInsert BOOLEAN,relative BOOLEAN,rolesLimit VARCHAR(75) null,rollBackSupported BOOLEAN,fieldPermissionKey VARCHAR(75) null,operationHistorySupported BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table operationsevent (companyId LONG,OperationsEventIndex LONG not null primary key,CommandName VARCHAR(75) null,DisplayEventName VARCHAR(75) null,FieldsUpdated VARCHAR(75) null,EntityClass VARCHAR(75) null,AllowInsert BOOLEAN,relative BOOLEAN,rolesLimit VARCHAR(75) null,rollBackSupported BOOLEAN,fieldPermissionKey VARCHAR(75) null,operationHistorySupported BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table operationsevent";
     public static final String ORDER_BY_JPQL = " ORDER BY operationsEvent.operationsEventIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY operationsevent.OperationsEventIndex ASC";
@@ -100,7 +102,12 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long OPERATIONSEVENTINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long OPERATIONSEVENTINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -240,6 +247,8 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
     {
         Map<String, Function<OperationsEvent, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<OperationsEvent, Object>>();
         Map<String, BiConsumer<OperationsEvent, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<OperationsEvent, ?>>();
+        attributeGetterFunctions.put("companyId", OperationsEvent::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<OperationsEvent, Long>) OperationsEvent::setCompanyId);
         attributeGetterFunctions.put("operationsEventIndex", OperationsEvent::getOperationsEventIndex);
         attributeSetterBiConsumers.put("operationsEventIndex", (BiConsumer<OperationsEvent, Long>) OperationsEvent::setOperationsEventIndex);
         attributeGetterFunctions.put("commandName", OperationsEvent::getCommandName);
@@ -265,6 +274,35 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
                 (BiConsumer<OperationsEvent, Boolean>) OperationsEvent::setOperationHistorySupported);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -571,7 +609,7 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, OperationsEvent.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), OperationsEvent.class.getName(), getPrimaryKey());
     }
 
 
@@ -599,6 +637,7 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
     public Object clone()
     {
         OperationsEventImpl operationsEventImpl = new OperationsEventImpl();
+        operationsEventImpl.setCompanyId(getCompanyId());
         operationsEventImpl.setOperationsEventIndex(getOperationsEventIndex());
         operationsEventImpl.setCommandName(getCommandName());
         operationsEventImpl.setDisplayEventName(getDisplayEventName());
@@ -699,6 +738,7 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
     public CacheModel<OperationsEvent> toCacheModel()
     {
         OperationsEventCacheModel operationsEventCacheModel = new OperationsEventCacheModel();
+        operationsEventCacheModel.companyId = getCompanyId();
         operationsEventCacheModel.operationsEventIndex = getOperationsEventIndex();
         operationsEventCacheModel.commandName = getCommandName();
         String commandName = operationsEventCacheModel.commandName;
@@ -796,6 +836,7 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
         private static final Function<InvocationHandler, OperationsEvent> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _operationsEventIndex;
     private String _commandName;
     private String _displayEventName;
@@ -838,6 +879,7 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("OperationsEventIndex", _operationsEventIndex);
         _columnOriginalValues.put("CommandName", _commandName);
         _columnOriginalValues.put("DisplayEventName", _displayEventName);
@@ -875,17 +917,18 @@ public class OperationsEventModelImpl extends BaseModelImpl<OperationsEvent> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("OperationsEventIndex", 1L);
-        columnBitmasks.put("CommandName", 2L);
-        columnBitmasks.put("DisplayEventName", 4L);
-        columnBitmasks.put("FieldsUpdated", 8L);
-        columnBitmasks.put("EntityClass", 16L);
-        columnBitmasks.put("AllowInsert", 32L);
-        columnBitmasks.put("relative", 64L);
-        columnBitmasks.put("rolesLimit", 128L);
-        columnBitmasks.put("rollBackSupported", 256L);
-        columnBitmasks.put("fieldPermissionKey", 512L);
-        columnBitmasks.put("operationHistorySupported", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("OperationsEventIndex", 2L);
+        columnBitmasks.put("CommandName", 4L);
+        columnBitmasks.put("DisplayEventName", 8L);
+        columnBitmasks.put("FieldsUpdated", 16L);
+        columnBitmasks.put("EntityClass", 32L);
+        columnBitmasks.put("AllowInsert", 64L);
+        columnBitmasks.put("relative", 128L);
+        columnBitmasks.put("rolesLimit", 256L);
+        columnBitmasks.put("rollBackSupported", 512L);
+        columnBitmasks.put("fieldPermissionKey", 1024L);
+        columnBitmasks.put("operationHistorySupported", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -8,6 +8,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -97,7 +98,8 @@ public class OperationsHistoryLocalServiceImpl extends OperationsHistoryLocalSer
         OperationsHistory operationsHistory = new OperationsHistoryImpl();
         try
         {
-            operationsHistoryList.addAll(operationsHistoryPersistence.findByUserAndEventIndex(userIndex, operationsEventIndex));
+            operationsHistoryList
+                    .addAll(operationsHistoryPersistence.findByUserAndEventIndex(userIndex, operationsEventIndex, CompanyThreadLocal.getCompanyId()));
             logger_.error("Getting user and operation index:" + userIndex + " and " + operationsEventIndex);
             if (operationsHistoryList.size() > 0)
             {

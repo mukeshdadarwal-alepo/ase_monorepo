@@ -15,6 +15,7 @@ import com.alepo.se.administrator.service.persistence.LanguageResourcesPK;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface LanguageResourcesModel extends BaseModel<LanguageResources>
+public interface LanguageResourcesModel extends BaseModel<LanguageResources>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface LanguageResourcesModel extends BaseModel<LanguageResources>
      * @param primaryKey the primary key of this language resources
      */
     public void setPrimaryKey(LanguageResourcesPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this language resources.
+     *
+     * @return the company ID of this language resources
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this language resources.
+     *
+     * @param companyId the company ID of this language resources
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

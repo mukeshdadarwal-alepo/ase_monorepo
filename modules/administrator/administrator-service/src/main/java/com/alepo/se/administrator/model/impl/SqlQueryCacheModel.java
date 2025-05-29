@@ -62,8 +62,10 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{sqlid=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", sqlid=");
         sb.append(sqlid);
         sb.append(", queryid=");
         sb.append(queryid);
@@ -84,6 +86,7 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
     public SqlQuery toEntityModel()
     {
         SqlQueryImpl sqlQueryImpl = new SqlQueryImpl();
+        sqlQueryImpl.setCompanyId(companyId);
         sqlQueryImpl.setSqlid(sqlid);
         if (queryid == null)
         {
@@ -126,6 +129,7 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         sqlid = objectInput.readLong();
         queryid = objectInput.readUTF();
         sqlquery = objectInput.readUTF();
@@ -138,6 +142,7 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(sqlid);
         if (queryid == null)
         {
@@ -174,6 +179,7 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
         objectOutput.writeBoolean(exportEnabled);
     }
 
+    public long companyId;
     public long sqlid;
     public String queryid;
     public String sqlquery;

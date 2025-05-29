@@ -138,19 +138,22 @@ public class CustomFieldsEntityUtil
 
 
     /**
-     * Returns all the custom fields entities where entityName = &#63;.
+     * Returns all the custom fields entities where entityName = &#63; and companyId =
+     * &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @return the matching custom fields entities
      */
-    public static List<CustomFieldsEntity> findByEntityName(String entityName)
+    public static List<CustomFieldsEntity> findByEntityName(String entityName, long companyId)
     {
-        return getPersistence().findByEntityName(entityName);
+        return getPersistence().findByEntityName(entityName, companyId);
     }
 
 
     /**
-     * Returns a range of all the custom fields entities where entityName = &#63;.
+     * Returns a range of all the custom fields entities where entityName = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class CustomFieldsEntityUtil
      * </p>
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param start the lower bound of the range of custom fields entities
      * @param end the upper bound of the range of custom fields entities (not inclusive)
      * @return the range of matching custom fields entities
      */
-    public static List<CustomFieldsEntity> findByEntityName(String entityName, int start, int end)
+    public static List<CustomFieldsEntity> findByEntityName(String entityName, long companyId, int start, int end)
     {
-        return getPersistence().findByEntityName(entityName, start, end);
+        return getPersistence().findByEntityName(entityName, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the custom fields entities where entityName =
-     * &#63;.
+     * Returns an ordered range of all the custom fields entities where entityName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class CustomFieldsEntityUtil
      * </p>
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param start the lower bound of the range of custom fields entities
      * @param end the upper bound of the range of custom fields entities (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching custom fields entities
      */
-    public static List<CustomFieldsEntity> findByEntityName(String entityName, int start, int end,
+    public static List<CustomFieldsEntity> findByEntityName(String entityName, long companyId, int start, int end,
             OrderByComparator<CustomFieldsEntity> orderByComparator)
     {
-        return getPersistence().findByEntityName(entityName, start, end, orderByComparator);
+        return getPersistence().findByEntityName(entityName, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the custom fields entities where entityName =
-     * &#63;.
+     * Returns an ordered range of all the custom fields entities where entityName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class CustomFieldsEntityUtil
      * </p>
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param start the lower bound of the range of custom fields entities
      * @param end the upper bound of the range of custom fields entities (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,116 +232,331 @@ public class CustomFieldsEntityUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching custom fields entities
      */
-    public static List<CustomFieldsEntity> findByEntityName(String entityName, int start, int end,
+    public static List<CustomFieldsEntity> findByEntityName(String entityName, long companyId, int start, int end,
             OrderByComparator<CustomFieldsEntity> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByEntityName(entityName, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByEntityName(entityName, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first custom fields entity in the ordered set where entityName = &#63;.
+     * Returns the first custom fields entity in the ordered set where entityName = &#63;
+     * and companyId = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching custom fields entity
      * @throws NoSuchCustomFieldsEntityException if a matching custom fields entity could
      *             not be found
      */
-    public static CustomFieldsEntity findByEntityName_First(String entityName, OrderByComparator<CustomFieldsEntity> orderByComparator)
-            throws com.alepo.se.administrator.exception.NoSuchCustomFieldsEntityException
+    public static CustomFieldsEntity findByEntityName_First(String entityName, long companyId,
+            OrderByComparator<CustomFieldsEntity> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchCustomFieldsEntityException
     {
-        return getPersistence().findByEntityName_First(entityName, orderByComparator);
+        return getPersistence().findByEntityName_First(entityName, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first custom fields entity in the ordered set where entityName = &#63;.
+     * Returns the first custom fields entity in the ordered set where entityName = &#63;
+     * and companyId = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching custom fields entity, or <code>null</code> if a matching
      *         custom fields entity could not be found
      */
-    public static CustomFieldsEntity fetchByEntityName_First(String entityName, OrderByComparator<CustomFieldsEntity> orderByComparator)
+    public static CustomFieldsEntity fetchByEntityName_First(String entityName, long companyId,
+            OrderByComparator<CustomFieldsEntity> orderByComparator)
     {
-        return getPersistence().fetchByEntityName_First(entityName, orderByComparator);
+        return getPersistence().fetchByEntityName_First(entityName, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last custom fields entity in the ordered set where entityName = &#63;.
+     * Returns the last custom fields entity in the ordered set where entityName = &#63;
+     * and companyId = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching custom fields entity
      * @throws NoSuchCustomFieldsEntityException if a matching custom fields entity could
      *             not be found
      */
-    public static CustomFieldsEntity findByEntityName_Last(String entityName, OrderByComparator<CustomFieldsEntity> orderByComparator)
+    public static CustomFieldsEntity findByEntityName_Last(String entityName, long companyId, OrderByComparator<CustomFieldsEntity> orderByComparator)
             throws com.alepo.se.administrator.exception.NoSuchCustomFieldsEntityException
     {
-        return getPersistence().findByEntityName_Last(entityName, orderByComparator);
+        return getPersistence().findByEntityName_Last(entityName, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last custom fields entity in the ordered set where entityName = &#63;.
+     * Returns the last custom fields entity in the ordered set where entityName = &#63;
+     * and companyId = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching custom fields entity, or <code>null</code> if a matching
      *         custom fields entity could not be found
      */
-    public static CustomFieldsEntity fetchByEntityName_Last(String entityName, OrderByComparator<CustomFieldsEntity> orderByComparator)
+    public static CustomFieldsEntity fetchByEntityName_Last(String entityName, long companyId,
+            OrderByComparator<CustomFieldsEntity> orderByComparator)
     {
-        return getPersistence().fetchByEntityName_Last(entityName, orderByComparator);
+        return getPersistence().fetchByEntityName_Last(entityName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the custom fields entities before and after the current custom fields
-     * entity in the ordered set where entityName = &#63;.
+     * entity in the ordered set where entityName = &#63; and companyId = &#63;.
      *
      * @param customFieldsEntityPK the primary key of the current custom fields entity
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next custom fields entity
      * @throws NoSuchCustomFieldsEntityException if a custom fields entity with the
      *             primary key could not be found
      */
-    public static CustomFieldsEntity[] findByEntityName_PrevAndNext(CustomFieldsEntityPK customFieldsEntityPK, String entityName,
+    public static CustomFieldsEntity[] findByEntityName_PrevAndNext(CustomFieldsEntityPK customFieldsEntityPK, String entityName, long companyId,
             OrderByComparator<CustomFieldsEntity> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchCustomFieldsEntityException
     {
-        return getPersistence().findByEntityName_PrevAndNext(customFieldsEntityPK, entityName, orderByComparator);
+        return getPersistence().findByEntityName_PrevAndNext(customFieldsEntityPK, entityName, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the custom fields entities where entityName = &#63; from the database.
+     * Removes all the custom fields entities where entityName = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      */
-    public static void removeByEntityName(String entityName)
+    public static void removeByEntityName(String entityName, long companyId)
     {
-        getPersistence().removeByEntityName(entityName);
+        getPersistence().removeByEntityName(entityName, companyId);
     }
 
 
     /**
-     * Returns the number of custom fields entities where entityName = &#63;.
+     * Returns the number of custom fields entities where entityName = &#63; and companyId
+     * = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @return the number of matching custom fields entities
      */
-    public static int countByEntityName(String entityName)
+    public static int countByEntityName(String entityName, long companyId)
     {
-        return getPersistence().countByEntityName(entityName);
+        return getPersistence().countByEntityName(entityName, companyId);
+    }
+
+
+    /**
+     * Returns all the custom fields entities where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching custom fields entities
+     */
+    public static List<CustomFieldsEntity> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the custom fields entities where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomFieldsEntityModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of custom fields entities
+     * @param end the upper bound of the range of custom fields entities (not inclusive)
+     * @return the range of matching custom fields entities
+     */
+    public static List<CustomFieldsEntity> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the custom fields entities where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomFieldsEntityModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of custom fields entities
+     * @param end the upper bound of the range of custom fields entities (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching custom fields entities
+     */
+    public static List<CustomFieldsEntity> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<CustomFieldsEntity> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the custom fields entities where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomFieldsEntityModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of custom fields entities
+     * @param end the upper bound of the range of custom fields entities (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching custom fields entities
+     */
+    public static List<CustomFieldsEntity> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<CustomFieldsEntity> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first custom fields entity in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching custom fields entity
+     * @throws NoSuchCustomFieldsEntityException if a matching custom fields entity could
+     *             not be found
+     */
+    public static CustomFieldsEntity findByCompanyId_First(long companyId, OrderByComparator<CustomFieldsEntity> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchCustomFieldsEntityException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first custom fields entity in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching custom fields entity, or <code>null</code> if a matching
+     *         custom fields entity could not be found
+     */
+    public static CustomFieldsEntity fetchByCompanyId_First(long companyId, OrderByComparator<CustomFieldsEntity> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last custom fields entity in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching custom fields entity
+     * @throws NoSuchCustomFieldsEntityException if a matching custom fields entity could
+     *             not be found
+     */
+    public static CustomFieldsEntity findByCompanyId_Last(long companyId, OrderByComparator<CustomFieldsEntity> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchCustomFieldsEntityException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last custom fields entity in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching custom fields entity, or <code>null</code> if a matching
+     *         custom fields entity could not be found
+     */
+    public static CustomFieldsEntity fetchByCompanyId_Last(long companyId, OrderByComparator<CustomFieldsEntity> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the custom fields entities before and after the current custom fields
+     * entity in the ordered set where companyId = &#63;.
+     *
+     * @param customFieldsEntityPK the primary key of the current custom fields entity
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next custom fields entity
+     * @throws NoSuchCustomFieldsEntityException if a custom fields entity with the
+     *             primary key could not be found
+     */
+    public static CustomFieldsEntity[] findByCompanyId_PrevAndNext(CustomFieldsEntityPK customFieldsEntityPK, long companyId,
+            OrderByComparator<CustomFieldsEntity> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchCustomFieldsEntityException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(customFieldsEntityPK, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the custom fields entities where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of custom fields entities where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching custom fields entities
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

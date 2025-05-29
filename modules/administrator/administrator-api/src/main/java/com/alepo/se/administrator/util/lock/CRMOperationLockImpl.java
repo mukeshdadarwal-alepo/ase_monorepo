@@ -12,6 +12,7 @@ import com.liferay.portal.kernel.dao.orm.Session;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Arrays;
@@ -149,7 +150,9 @@ public class CRMOperationLockImpl implements OperationLockService
             if (lockObject.isEmpty())
             {
                 logger_.info("Creating lock object for userIndex " + userIndex);
-                CustomQueryLocalServiceUtil.queryExecute("insert into useroperationlock (userindex) values (" + userIndex + ")", null);
+                CustomQueryLocalServiceUtil.queryExecute(
+                        "insert into useroperationlock (userindex, companyId) values (" + userIndex + "," + CompanyThreadLocal.getCompanyId() + ")",
+                        null);
             }
         }
     }
@@ -219,7 +222,8 @@ public class CRMOperationLockImpl implements OperationLockService
      */
     private long getSubscriberIndexFromSubscriberId(String subscriberId) throws SystemException
     {
-        List<Object> userList_ = CustomQueryLocalServiceUtil.queryResultSet("Select userIndex from users where userId=\'" + subscriberId + "\'", null,
+        List<Object> userList_ = CustomQueryLocalServiceUtil.queryResultSet(
+                "Select userIndex from users where companyId = " + CompanyThreadLocal.getCompanyId() + " and userId=\'" + subscriberId + "\'", null,
                 null, null, 1);
         if (userList_ != null && !userList_.isEmpty())
         {

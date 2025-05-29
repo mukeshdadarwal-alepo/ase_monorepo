@@ -42,55 +42,227 @@ public interface SubSystemsPersistence extends BasePersistence<SubSystems>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the sub systems where subSystemId = &#63; or throws a
+     * Returns the sub systems where subSystemId = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubSystemsException</code> if it could not be found.
      *
      * @param subSystemId the sub system ID
+     * @param companyId the company ID
      * @return the matching sub systems
      * @throws NoSuchSubSystemsException if a matching sub systems could not be found
      */
-    public SubSystems findBySubSystemId(String subSystemId) throws NoSuchSubSystemsException;
+    public SubSystems findBySubSystemId(String subSystemId, long companyId) throws NoSuchSubSystemsException;
 
 
     /**
-     * Returns the sub systems where subSystemId = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the sub systems where subSystemId = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subSystemId the sub system ID
+     * @param companyId the company ID
      * @return the matching sub systems, or <code>null</code> if a matching sub systems
      *         could not be found
      */
-    public SubSystems fetchBySubSystemId(String subSystemId);
+    public SubSystems fetchBySubSystemId(String subSystemId, long companyId);
 
 
     /**
-     * Returns the sub systems where subSystemId = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the sub systems where subSystemId = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param subSystemId the sub system ID
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching sub systems, or <code>null</code> if a matching sub systems
      *         could not be found
      */
-    public SubSystems fetchBySubSystemId(String subSystemId, boolean useFinderCache);
+    public SubSystems fetchBySubSystemId(String subSystemId, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the sub systems where subSystemId = &#63; from the database.
+     * Removes the sub systems where subSystemId = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param subSystemId the sub system ID
+     * @param companyId the company ID
      * @return the sub systems that was removed
      */
-    public SubSystems removeBySubSystemId(String subSystemId) throws NoSuchSubSystemsException;
+    public SubSystems removeBySubSystemId(String subSystemId, long companyId) throws NoSuchSubSystemsException;
 
 
     /**
-     * Returns the number of sub systemses where subSystemId = &#63;.
+     * Returns the number of sub systemses where subSystemId = &#63; and companyId =
+     * &#63;.
      *
      * @param subSystemId the sub system ID
+     * @param companyId the company ID
      * @return the number of matching sub systemses
      */
-    public int countBySubSystemId(String subSystemId);
+    public int countBySubSystemId(String subSystemId, long companyId);
+
+
+    /**
+     * Returns all the sub systemses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching sub systemses
+     */
+    public java.util.List<SubSystems> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the sub systemses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubSystemsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sub systemses
+     * @param end the upper bound of the range of sub systemses (not inclusive)
+     * @return the range of matching sub systemses
+     */
+    public java.util.List<SubSystems> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the sub systemses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubSystemsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sub systemses
+     * @param end the upper bound of the range of sub systemses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching sub systemses
+     */
+    public java.util.List<SubSystems> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubSystems> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the sub systemses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubSystemsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sub systemses
+     * @param end the upper bound of the range of sub systemses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching sub systemses
+     */
+    public java.util.List<SubSystems> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubSystems> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first sub systems in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sub systems
+     * @throws NoSuchSubSystemsException if a matching sub systems could not be found
+     */
+    public SubSystems findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubSystems> orderByComparator)
+            throws NoSuchSubSystemsException;
+
+
+    /**
+     * Returns the first sub systems in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sub systems, or <code>null</code> if a matching sub
+     *         systems could not be found
+     */
+    public SubSystems fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubSystems> orderByComparator);
+
+
+    /**
+     * Returns the last sub systems in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sub systems
+     * @throws NoSuchSubSystemsException if a matching sub systems could not be found
+     */
+    public SubSystems findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubSystems> orderByComparator)
+            throws NoSuchSubSystemsException;
+
+
+    /**
+     * Returns the last sub systems in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sub systems, or <code>null</code> if a matching sub
+     *         systems could not be found
+     */
+    public SubSystems fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubSystems> orderByComparator);
+
+
+    /**
+     * Returns the sub systemses before and after the current sub systems in the ordered
+     * set where companyId = &#63;.
+     *
+     * @param subSystemIndex the primary key of the current sub systems
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next sub systems
+     * @throws NoSuchSubSystemsException if a sub systems with the primary key could not
+     *             be found
+     */
+    public SubSystems[] findByCompanyId_PrevAndNext(long subSystemIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubSystems> orderByComparator) throws NoSuchSubSystemsException;
+
+
+    /**
+     * Removes all the sub systemses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of sub systemses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching sub systemses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**
