@@ -1,3 +1,4 @@
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@ page isELIgnored ="false" %>
 <%@ include file="../init.jsp"%>
@@ -11,7 +12,7 @@
 	String []recVal = StringUtils.split(ParamUtil.getString(request,"recId",StringPool.BLANK),StringPool.COMMA);
 	String entityName = recVal[0];
 	String fieldName = recVal[1];
-	CustomFieldsEntity record = CustomFieldsEntityLocalServiceUtil.getCustomFieldsEntity(new CustomFieldsEntityPK(entityName,fieldName));
+	CustomFieldsEntity record = CustomFieldsEntityLocalServiceUtil.getCustomFieldsEntity(new CustomFieldsEntityPK(CompanyThreadLocal.getCompanyId(),entityName,fieldName));
 	request.setAttribute("record",record);
 %>
 <script>
