@@ -150,7 +150,7 @@
                          </alepo-core:div>
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 pb-2" dependson="userCategory">
-                        <div class="row"><label><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory" /></label></div>
+                        <div class="row"> <label> <alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory"/> </label> </div>
                         <alepo-core:div class="row">
                             <alepo-core:select name="userCategory" class="alepo-customtag-element" id="userCategory" onchange="populateSubType(this)" >
                                 <%
