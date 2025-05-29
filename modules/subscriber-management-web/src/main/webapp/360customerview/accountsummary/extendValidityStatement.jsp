@@ -41,7 +41,7 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
          <alepo-datatable:datatable tableIdentifier="oTableUserAccumulate" datatableColumns="
 		table.USERACCUMULATEDAYS.ACCUMULATEDAYSINDEX,
 		table.Users.USERID,
-		[d]table.USERACCUMULATEDAYS.ADJUSTEDONDATE,
+		table.USERACCUMULATEDAYS.ADJUSTEDONDATE,
 		table.USERACCUMULATEDAYS.TRANSACTIONTYPE,
 		table.USERACCUMULATEDAYS.SERVICEINDICES,
 		table.USERACCUMULATEDAYS.SERVICEIDENTIFIER,
@@ -54,7 +54,7 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
 	searchColumns="
 		table.USERS.USERID=userId,
 		table.USERACCUMULATEDAYS.TRANSACTIONTYPE,
-		[d]table.USERACCUMULATEDAYS.ADJUSTEDONDATE"
+		table.USERACCUMULATEDAYS.ADJUSTEDONDATE"
 
  		queryId="USERACCUMULATEWITHOUTBANK.LIST"
 

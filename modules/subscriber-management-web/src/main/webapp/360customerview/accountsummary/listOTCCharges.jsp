@@ -26,12 +26,12 @@
 				table.users.USERID,
 				table.cp.CHARGEPOLICYNAME,
 				table.mb.CHARGE,
-				[d]table.mb.CREATEDATE,
+				table.mb.CREATEDATE,
 				table.mb.Status,
 				table.mb.remark" 
 		searchColumns="
 				table.cp.CHARGEPOLICYNAME,
-				[d]table.mb.CREATEDATE"
+				table.mb.CREATEDATE"
 		queryId="VIEWONETIMECHARGE" 
 		pushVariables="<%=pushVariables%>"
 		entityClass="<%=ManualBilling.class.getName() %>"

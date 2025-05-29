@@ -128,8 +128,8 @@
 	table.bt.bankName,
 	table.bt.bankCategory,
 	table.af.balance,
-	[d]table.af.startDate,
-	[d]table.af.validityDate,
+	table.af.startDate,
+	table.af.validityDate,
 	table.af.isUnlimitedBank,
 	table.bt.isExternalBank,
 	Adjust"

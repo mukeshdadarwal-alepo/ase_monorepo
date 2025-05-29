@@ -29,7 +29,7 @@ jQuery(document).ready(function() {
 		table.bt.bankCategory,
 		table.bi.balance,
 		table.bi.accumulatedusage,
-		[d]table.bi.validityDate,
+		table.bi.validityDate,
 		table.bi.isUnlimitedBank"
 	queryId="expiredBanks.list" 	
 	languageKeyPrefix="BANKTYPES"

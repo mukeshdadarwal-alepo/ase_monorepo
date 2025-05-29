@@ -14,6 +14,7 @@ import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -85,8 +86,10 @@ public class ViewInvoiceAction extends GenericPortlet
                 {
                     userIndex = ParamUtil.getLong(actionRequest, "userIndex");
                     logger.info("userIndex " + userIndex);
-                    SimpleDateFormat dateFormat1 = new SimpleDateFormat("yyyy-MM-dd");
-                    createDate = dateFormat1.parse(GetterUtil.getString(actionRequest.getParameter("createDate")));
+                    String dateFormat1 = "yyyy-MM-dd";
+                    createDate = AjaxHelper.getTenantDateTimeAsDate(GetterUtil.getString(actionRequest.getParameter("createDate")), dateFormat1);
+                    
+                    //createDate = dateFormat1.parse(GetterUtil.getString(actionRequest.getParameter("createDate")));
                     logger.info("createDate " + createDate);
                     invoicePath = GetterUtil.getString(actionRequest.getParameter("invoicePath"));
                 }
@@ -190,7 +193,7 @@ public class ViewInvoiceAction extends GenericPortlet
                 super.serveResource(actionRequest, actionResponse);
             }
         }
-        catch (ParseException | PortalException | AlepoCustomException | PortletException e)
+        catch (PortalException | AlepoCustomException | PortletException e)
         {
             throw new PortletException(e.getMessage());
         }

@@ -667,7 +667,7 @@ $(document).ready(function() {
 				table.userDetails.usercategory,
 				table.plans.planName,
 				table.affiliates.affiliateName,
-				[d]table.users.lastModify,
+				table.users.lastModify,
 				table.users.userIndex,
 				table.userhierarchy.isparent,
 				table.userDetails.company,
