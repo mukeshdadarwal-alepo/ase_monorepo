@@ -150,7 +150,7 @@
                          </alepo-core:div>
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 pb-2" dependson="userCategory">
-                        <div class="row"><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory" /></label></div>
+                        <div class="row"><label><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory" /></label></div>
                         <alepo-core:div class="row">
                             <alepo-core:select name="userCategory" class="alepo-customtag-element" id="userCategory" onchange="populateSubType(this)" >
                                 <%
@@ -193,7 +193,7 @@
                                 class="email"/>
                         </alepo-core:div>
                     </alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="col-md-6 pb-2" dependson="taxExemptionCode">
     					<alepo-core:div class="row">
         					<label><alepo-core:message key="TAX_EXEMPTION_CODE"/></label>
     					</alepo-core:div>
@@ -367,7 +367,7 @@
                                     <input type="hidden" id="tags" name="tags" value=""/>
                                 </alepo-core:div>
                             </alepo-core:div>
-                            <alepo-core:div class="col-md-6 pb-2" dependson="updateAffiliate">
+                            <alepo-core:div class="col-md-6 pb-2 d-none" dependson="updateAffiliate">
                                 <alepo-core:div class="row"><label> <alepo-core:message key="AFFILIATE_ID" /></label></alepo-core:div>
                                 <alepo-core:div class="row">
                                 <div class="search-input-container">

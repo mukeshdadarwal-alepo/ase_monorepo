@@ -195,9 +195,9 @@
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
 		    	confirmFreezeDialog("Freeze",400,375);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
-		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,310);
+		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,240);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
-		    	modalPopup('<liferay-ui:message key="FINALISE_USER" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,310);
+		    	modalPopup('<liferay-ui:message key="FINALISE_USER" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,240);
 		    }else if($(this).parent().attr('class').indexOf('revokeSuspendDunning')>-1){
 		    	revokeSuspendDunningPopup();
 		    }else if($(this).parent().attr('class').indexOf('resumeDunning')>-1){
@@ -626,7 +626,7 @@
 						</div>
 					</alepo-core:div>
 				</c:if>
-				<alepo-core:div id="taxExemptionCode">
+				<alepo-core:div id="taxExemptionCode" dependson="taxExemptionCode">
                     <div class="row nowrap pb-2 mb-1"  id="block1_taxExemptionCode">
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
                             <label class="pull-text-right"><liferay-ui:message key="TAX_EXEMPTION_CODE" /></label>
@@ -644,7 +644,7 @@
 
                 <div class="h-line"></div>
                 <alepo-core:div  dependson="startDate" id="startDate">
-                    <div class="row nowrap pb-2 mb-1"  id="block1_StartDate">
+                    <div class="row nowrap pb-2 mb-1" dependson="startDate" id="block1_StartDate">
                         <div class="col-lg-6 col-md-6 col-xs-6">
                             <label class="pull-text-right"><liferay-ui:message key="START_DATE" /></label>
                         </div>
@@ -664,8 +664,8 @@
 	                    </div>
 	                </div>
                 </alepo-core:div>
-                
-				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="rewardpoints" id="block1_rewardpoints">
+
+				<alepo-core:div class="row nowrap pb-2 mb-1 d-none"  dependson="rewardpoints" id="block1_rewardpoints">
 					<div class="col-lg-6 col-md-6 col-xs-6 ">
 						<label class="pull-text-right"><liferay-ui:message key="REWARD_POINTS"/></label>
 					</div>
@@ -707,7 +707,7 @@
 								<label class="pull-text-right"><liferay-ui:message key="PARENT_MBR_USER"/></label>
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 ">
-								<a href="javascript: void(0);" style="float: left;" class="parentMbrUsers" onClick="getURL('${cusPojo.subscriberDetail.parentMbrSubscriberId}', '${cusPojo.subscriberDetail.mbrUserIndex}');">
+								<a href="javascript: void(0);" style="float: left;" class="parentMbrUsers text-ellipsis" onClick="getURL('${cusPojo.subscriberDetail.parentMbrSubscriberId}', '${cusPojo.subscriberDetail.mbrUserIndex}');">
 									${cusPojo.subscriberDetail.parentMbrSubscriberId}
 								</a>
 							</div>
@@ -722,7 +722,7 @@
 								<label class="pull-text-right"><liferay-ui:message key="ROOT_MBR_USER"/></label>
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 ">
-								<a href="javascript: void(0);" style=";float: left;" class="parentMbrUsers" onClick="getURL('<%=rootId%>', '<%=rootIndex%>');">
+								<a href="javascript: void(0);" style=";float: left;" class="parentMbrUsers text-ellipsis" onClick="getURL('<%=rootId%>', '<%=rootIndex%>');">
 									<%=rootId%>
 								</a>
 							</div>
@@ -751,3 +751,12 @@
 			</alepo-core:div>
 		</div>
 	</alepo-core:div>
+<style type="text/css">
+    .text-ellipsis {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+</style>

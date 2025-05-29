@@ -1,5 +1,3 @@
-
-
 function onRefresh(){
     if (performance.navigation.type === 1) {
         $('#smartwizard').smartWizard("goToStep", 0);
@@ -18,6 +16,26 @@ function onConfirm() {
         }
 
         $('#smartwizard').smartWizard("unsetState", [4], 'error');
+    }
+}
+
+function resetTagsComponent() {
+    // Get the tags container
+    var tagsContainer = document.querySelector('#myTags');
+    if (tagsContainer) {
+        // Clear the tags list
+        var tagsList = tagsContainer.querySelector('ul');
+        if (tagsList) {
+            tagsList.innerHTML = '';
+        }
+
+        // Reset the hidden input value
+        document.getElementById('tags').value = '';
+
+        // Recreate the tags component
+        if (typeof availableGlobalTagsArray !== 'undefined') {
+            new Tags('#myTags', [], availableGlobalTagsArray, 'tags');
+        }
     }
 }
 
@@ -109,7 +127,7 @@ function showConfirm() {
 var customFieldsHtml = '<div class="accordion" id="additionalDetailsAccordion">' +
     '<div class="card">' +
     '<div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color" data-toggle="collapse" data-target="#collapseAdditionalDetails" aria-expanded="true">' +
-    '<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#additionalDetailsAccordion" href="#collapseAdditionalDetails">' +
+    '<a class="accordion-toggle font-weight-bold generic-text-color" data-toggle="collapse" data-parent="#additionalDetailsAccordion" href="#collapseAdditionalDetails">' +
     'Additional Details' +
     '</a>' +
     '</div>' +
@@ -284,7 +302,15 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
                                 '<div class="parameter-pair" style="width: 25%; margin-bottom: 5px;">' +
                                     '<span id="parameterName_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'">'+$(this).val()+'</span>: ' +
                                     '<span id="parameterValue_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'">' +
-                                        $('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']').val() +
+                                        (function() {
+                                            var element = $('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']');
+                                            // Check if the element is a select/dropdown
+                                            if (element.is('select')) {
+                                                return element.find('option:selected').text();
+                                            } else {
+                                                return element.val();
+                                            }
+                                        }.call(this)) +
                                     '</span>' +
                                 '</div>';
                         }

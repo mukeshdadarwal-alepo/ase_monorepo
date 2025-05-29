@@ -16,6 +16,30 @@
 %>
 
 <script type="text/javascript">
+(function() {
+	  // Add CSS override with high specificity to avoid lexicon menu to overflow
+	  document.head.insertAdjacentHTML('beforeend', 
+	    '<style>' +
+	    '.yui3-widget.overlay, .lfr-icon-menu-open { z-index: 900 !important; }' +
+	    '</style>'
+	  );
+	  
+	  // Create observer to watch for YUI overlays being added to DOM
+	  new MutationObserver(function(mutations) {
+	    document.querySelectorAll('.yui3-widget.overlay').forEach(function(el) {
+	      el.style.setProperty('z-index', '900', 'important');
+	    });
+	  }).observe(document.body, { childList: true, subtree: true });
+	  
+	  // force z-index on page load events
+	  ['DOMContentLoaded', 'load'].forEach(function(event) {
+	    window.addEventListener(event, function() {
+	      document.querySelectorAll('.yui3-widget.overlay').forEach(function(el) {
+	        el.style.setProperty('z-index', '900', 'important');
+	      });
+	    });
+	  });
+})();
 function openDeletePopupLink() {
 	modalPopup('Delete User', '<%=openDeletePopup.toString() %>','440','310');
 }

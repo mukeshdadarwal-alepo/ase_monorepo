@@ -33,6 +33,45 @@
 %>
 
 <script type="text/javascript">
+	$(document).ready(function() {
+	    $('.alepo-list-search[data-target="#collapse-oTableAddonServices-Acc-searchtab"]').on('click', function(e) {
+	        e.preventDefault();
+	        e.stopPropagation();
+	        var $target = $('#collapse-oTableAddonServices-Acc-searchtab');
+	        $target.toggleClass('collapse show');
+	        $(this).toggleClass('collapsed');
+	        var isExpanded = $target.hasClass('show');
+	        $(this).attr('aria-expanded', isExpanded);
+	        var $anchor = $(this).find('.accordion-toggle');
+	        $anchor.toggleClass('collapsed');
+	        $anchor.attr('aria-expanded', isExpanded);
+	        var $icon = $(this).find('.fa-angle-down, .fa-angle-up');
+	        if ($icon.length) {
+	            $icon.toggleClass('fa-angle-down fa-angle-up');
+	        }
+	    });
+	    
+	    $('#collapse-oTableAddonServices-Acc-searchtab').on('hide.bs.collapse show.bs.collapse', function(e) {
+	        var $header = $('.alepo-list-search[data-target="#collapse-oTableAddonServices-Acc-searchtab"]');
+	        var $anchor = $header.find('.accordion-toggle');
+	        
+	        if (e.type === 'hide') {
+	            setTimeout(function() {
+	                $header.addClass('collapsed');
+	                $header.attr('aria-expanded', 'false');
+	                $anchor.addClass('collapsed');
+	                $anchor.attr('aria-expanded', 'false');
+	            }, 0);
+	        } else if (e.type === 'show') {
+	            setTimeout(function() {
+	                $header.removeClass('collapsed');
+	                $header.attr('aria-expanded', 'true');
+	                $anchor.removeClass('collapsed');
+	                $anchor.attr('aria-expanded', 'true');
+	            }, 0);
+	        }
+	    });
+	});
 	var subscriptionTypeMap = new Map();
 	<% for (Map.Entry<String, String> entry : subscriptionType.entrySet()) {%>
          subscriptionTypeMap.set('<%=entry.getKey()%>','<%=entry.getValue()%>');                                          
