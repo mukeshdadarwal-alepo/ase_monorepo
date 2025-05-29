@@ -1522,27 +1522,45 @@ $.validator.addMethod( "ipAddress", function( value, element ) {
 	return this.optional( element ) || /^(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$/i.test( value );
 }, "Please enter a valid IP v4 address." );
 
-$.validator.addMethod("notPastDate", function(value, element) {	
-	 if(value!=""){
-		 var date = $.datepicker.parseDate('d-M-yy', value.split(" ")[0]);	
-		 var timestamp = (value.split(" ")[1]).split(":");	
-		 var hour = timestamp[0];
-		 var min = timestamp[1];
-		 var sec = timestamp[2];
-		 date.setHours(hour,min,sec,'00');	
-	 }
-	  return this.optional(element) || (new Date().getTime() - date.getTime()) < 0;
+$.validator.addMethod("notPastDate", function(value, element) {
+    if (value == "") {
+        return true; 
+    }
+    try {
+        var format = calendarDateFormat || "dd-M-yy"; 
+        var dateParts = value.split(" ");
+        var date = $.datepicker.parseDate(format, dateParts[0]);
+        if (dateParts.length > 1) {
+            var timestamp = dateParts[1].split(":");
+            var hour = parseInt(timestamp[0] || 0);
+            var min = parseInt(timestamp[1] || 0);
+            var sec = parseInt(timestamp[2] || 0);
+            date.setHours(hour, min, sec, 0);
+        } else {
+            date.setHours(23, 59, 59, 999);
+        }
+        return (new Date().getTime() - date.getTime()) < 0;
+    } catch (e) {
+        console.error('Date validation error:', e);
+        return false;
+    }
 }, "Date should not be in past");
 
-$.validator.addMethod("notFutureDate", function(value, element) {	
-	 if(value!=""){
-		 var date = $.datepicker.parseDate('d-M-yy', value);	
-		 var hour = 0;
-		 var min = 0;
-		 var sec = 0;
-		 date.setHours(0,min,sec,'00');	
-	 }
-	  return this.optional(element) || (new Date().getTime() - date.getTime()) > 0;
+$.validator.addMethod("notFutureDate", function(value, element) {
+    if (value == "") {
+        return true; 
+    }
+    try {
+        var format = calendarDateFormat || "dd-M-yy"; 
+        var date = $.datepicker.parseDate(format, value);
+
+        date.setHours(0, 0, 0, 0);
+
+        return (new Date().getTime() - date.getTime()) > 0;
+    } catch (e) {
+        console.error('Date validation error:', e);
+        return false;
+    }
 }, "Date should be in past");
 
 jQuery.validator.addMethod("regex", function(value, element, regexval) {
@@ -1650,5 +1668,92 @@ $.validator.addMethod("greaterThanZero", function(value, element) {
     return this.optional(element) || (parseFloat(value) > 0);
   }, "Please enter a value greater than zero.");
 
+
+/**
+ * Comprehensive validation method for US mobile phone numbers
+ *
+ * Validates a wide range of common US phone number formats including:
+ *
+ * Basic formats:
+ * - (123) 456-7890
+ * - (123)456-7890
+ * - 123-456-7890
+ * - 123.456.7890
+ * - 1234567890
+ * - 123 456-7890
+ *
+ * With country code (1):
+ * - 1 (123) 456-7890
+ * - 1(123)456-7890
+ * - 1-123-456-7890
+ * - 1.123.456.7890
+ *
+ * With + country code:
+ * - +1 (123) 456-7890
+ * - +1(123)456-7890
+ * - +1 123-456-7890
+ * - +1-123-456-7890
+ * - +1.123.456.7890
+ *
+ * Validation ensures area code and exchange code don't start with 0 or 1
+ *
+ * @return {Boolean} True if phone number is valid, false otherwise
+ */
+$.validator.addMethod("mobileUS", function(phone_number, element) {
+  if (this.optional(element)) {
+    return true;
+  }
+
+  // Extract digits to check area code and exchange code
+  var digits = phone_number.replace(/\D/g, "");
+
+  // Basic length check
+  if (digits.length !== 10 && digits.length !== 11) {
+    return false;
+  }
+
+  // For 11-digit numbers, first digit must be 1 (US country code)
+  if (digits.length === 11 && digits.charAt(0) !== '1') {
+    return false;
+  }
+
+  // Get positions of area code and exchange code
+  var areaCodeStart = digits.length === 11 ? 1 : 0;
+  var exchangeCodeStart = areaCodeStart + 3;
+
+  // Area code cannot start with 0 or 1
+  if (digits.charAt(areaCodeStart) === '0' || digits.charAt(areaCodeStart) === '1') {
+    return false;
+  }
+
+  // Exchange code cannot start with 0 or 1
+  if (digits.charAt(exchangeCodeStart) === '0' || digits.charAt(exchangeCodeStart) === '1') {
+    return false;
+  }
+
+  // Check against allowed formats - these are the specific formats we accept
+  return (
+    // Basic formats (no country code)
+    /^\(\d{3}\)\s\d{3}-\d{4}$/.test(phone_number) ||     // (123) 456-7890
+    /^\(\d{3}\)\d{3}-\d{4}$/.test(phone_number) ||       // (123)456-7890
+    /^\d{3}-\d{3}-\d{4}$/.test(phone_number) ||          // 123-456-7890
+    /^\d{3}\.\d{3}\.\d{4}$/.test(phone_number) ||        // 123.456.7890
+    /^\d{10}$/.test(phone_number) ||                     // 1234567890
+    /^\d{3}\s\d{3}-\d{4}$/.test(phone_number) ||         // 123 456-7890
+
+    // With country code "1" (no plus)
+    /^1\s\(\d{3}\)\s\d{3}-\d{4}$/.test(phone_number) ||  // 1 (123) 456-7890
+    /^1\(\d{3}\)\d{3}-\d{4}$/.test(phone_number) ||      // 1(123)456-7890
+    /^1-\d{3}-\d{3}-\d{4}$/.test(phone_number) ||        // 1-123-456-7890
+    /^1\.\d{3}\.\d{3}\.\d{4}$/.test(phone_number) ||     // 1.123.456.7890
+
+    // With plus and country code "+1"
+    /^\+1\s\(\d{3}\)\s\d{3}-\d{4}$/.test(phone_number) || // +1 (123) 456-7890
+    /^\+1\(\d{3}\)\d{3}-\d{4}$/.test(phone_number) ||     // +1(123)456-7890
+    /^\+1\s\d{3}-\d{3}-\d{4}$/.test(phone_number) ||      // +1 123-456-7890
+    /^\+1-\d{3}-\d{3}-\d{4}$/.test(phone_number) ||       // +1-123-456-7890
+    /^\+1\.\d{3}\.\d{3}\.\d{4}$/.test(phone_number)       // +1.123.456.7890
+  );
+}, "Please enter a valid US mobile number");
 return $;
 }));
