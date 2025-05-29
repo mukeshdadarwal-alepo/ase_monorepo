@@ -47,6 +47,7 @@ BUILD_DIST_PATH=$WORKSPACE/build/dist
 PATCH_PATH=$WORKSPACE/build/patch
 PATCH_PIPELINE=$PATCH_PATH/$TOMCAT_VERSION/conf/ase/pipeline/$DBVENDOR
 PATCH_CONTENT=$PATCH_PATH/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content
+PATCH_BIN=$PATCH_PATH/$TOMCAT_VERSION/bin
 PATCH_PROV_SCRIPT=$PATCH_PATH/$TOMCAT_VERSION/conf/ase/templates/provisioning_script
 PATCH_EVENT_SCRIPT=$PATCH_PATH/$TOMCAT_VERSION/conf/ase/scripts
 PATCH_LAR=$PATCH_PATH/$TOMCAT_VERSION/conf/ase/menu
@@ -75,11 +76,16 @@ copy_artifacts_files() {
         printf "Copying file $MODULES/$modulePath/$changedFile to ${GREEN}$targetDir${NC}\n"
         cp "$MODULES/$modulePath/$changedFile" "$targetDir/"
         echo "$TOMCAT_VERSION/conf/ase/templates/$(basename $changedFile)" >> $PATCH_PATH/backup-file-list.txt
-    elif [[ $changedFile == *content/Language.properties ]]; then
+    elif [[ $changedFile == *content/*.properties ]]; then
         mkdir -p $PATCH_CONTENT
         printf "Copying file $MODULES/$modulePath/$changedFile to ${GREEN}$PATCH_CONTENT/${NC}\n"
         cp "$MODULES/$modulePath/$changedFile" "$PATCH_CONTENT/"
-        echo "$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/Language.properties" >> $PATCH_PATH/backup-file-list.txt
+        echo "$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/$(basename $changedFile)" >> $PATCH_PATH/backup-file-list.txt
+    elif [[ $changedFile == *bin/* ]]; then
+        mkdir -p $PATCH_BIN
+        printf "Copying file $MODULES/$modulePath/$changedFile to ${GREEN}$PATCH_BIN/${NC}\n"
+        cp "$MODULES/$modulePath/$changedFile" "$PATCH_BIN/"
+        echo "$TOMCAT_VERSION/bin/$(basename $changedFile)" >> $PATCH_PATH/backup-file-list.txt
     else
         printf "${ORANGE}Unhandled file type for $moduleName: ${GREEN}$changedFile${NC}\n"
     fi

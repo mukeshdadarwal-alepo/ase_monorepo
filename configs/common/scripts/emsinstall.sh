@@ -115,7 +115,7 @@ configuremariadb(){
 	echo -en "Please enter Schema Name: "
 		read DATABASE_SCHEMA
 
-	MARIA_DB_URL="jdbc:mariadb://${DATABASE_IP}:${DATABASE_PORT}/${DATABASE_SCHEMA}?useUnicode=true\&amp;characterEncoding=UTF-8\&amp;useFastDateParsing=false\&amp;zeroDateTimeBehavior=convertToNull\&amp;useOldAliasMetadataBehavior=true"
+	MARIA_DB_URL="jdbc:mariadb://${DATABASE_IP}:${DATABASE_PORT}/${DATABASE_SCHEMA}?useUnicode=true\&amp;characterEncoding=UTF-8\&amp;useFastDateParsing=false\&amp;zeroDateTimeBehavior=convertToNull\&amp;useOldAliasMetadataBehavior=true\&amp;allowPublicKeyRetrieval=true"
 
 	`sed -i "s,WRITE_DB_URL,${MARIA_DB_URL},g"  $SERVERXML_FILE`
 	`sed -i "s,READ_DB_URL,${MARIA_DB_URL},g"  $SERVERXML_FILE`
@@ -141,7 +141,7 @@ configuremariadb(){
 	echo -en "Please enter Secondary Database Schema Name: "
 	read DATABASE_SCHEMA
 
-	MARIA_DB_URL="jdbc:mariadb://${DATABASE_IP}:${DATABASE_PORT}/${DATABASE_SCHEMA}?useUnicode=true\&amp;characterEncoding=UTF-8\&amp;useFastDateParsing=false\&amp;zeroDateTimeBehavior=convertToNull\&amp;useOldAliasMetadataBehavior=true"
+	MARIA_DB_URL="jdbc:mariadb://${DATABASE_IP}:${DATABASE_PORT}/${DATABASE_SCHEMA}?useUnicode=true\&amp;characterEncoding=UTF-8\&amp;useFastDateParsing=false\&amp;zeroDateTimeBehavior=convertToNull\&amp;useOldAliasMetadataBehavior=true\&amp;allowPublicKeyRetrieval=true"
 	`sed -i "s,SECONDARY_DB_URL,${MARIA_DB_URL},g"  $SERVERXML_FILE`
 
 	echo -en "Please enter Secondary Database Username: "
