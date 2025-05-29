@@ -148,6 +148,7 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
         attributes.put("isAutoDebitEnabled", isIsAutoDebitEnabled());
         attributes.put("paymentGatewayCustomerId", getPaymentGatewayCustomerId());
         attributes.put("paymentGatewayTokenId", getPaymentGatewayTokenId());
+        attributes.put("paymentTransactionIdentifier", getPaymentTransactionIdentifier());
         return attributes;
     }
 
@@ -689,6 +690,11 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
         if (paymentGatewayTokenId != null)
         {
             setPaymentGatewayTokenId(paymentGatewayTokenId);
+        }
+        String paymentTransactionIdentifier = (String) attributes.get("paymentTransactionIdentifier");
+        if (paymentTransactionIdentifier != null)
+        {
+            setPaymentTransactionIdentifier(paymentTransactionIdentifier);
         }
     }
 
@@ -1784,6 +1790,18 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     public boolean getPaymentResponsible()
     {
         return model.getPaymentResponsible();
+    }
+
+
+    /**
+     * Returns the payment transaction identifier of this subscriber detail.
+     *
+     * @return the payment transaction identifier of this subscriber detail
+     */
+    @Override
+    public String getPaymentTransactionIdentifier()
+    {
+        return model.getPaymentTransactionIdentifier();
     }
 
 
@@ -3258,6 +3276,19 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     public void setPaymentResponsible(boolean paymentResponsible)
     {
         model.setPaymentResponsible(paymentResponsible);
+    }
+
+
+    /**
+     * Sets the payment transaction identifier of this subscriber detail.
+     *
+     * @param paymentTransactionIdentifier the payment transaction identifier of this
+     *            subscriber detail
+     */
+    @Override
+    public void setPaymentTransactionIdentifier(String paymentTransactionIdentifier)
+    {
+        model.setPaymentTransactionIdentifier(paymentTransactionIdentifier);
     }
 
 

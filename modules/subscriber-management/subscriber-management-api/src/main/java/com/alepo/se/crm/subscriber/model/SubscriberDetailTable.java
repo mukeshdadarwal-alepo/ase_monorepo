@@ -174,6 +174,8 @@ public class SubscriberDetailTable extends BaseTable<SubscriberDetailTable>
             Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailTable, String> paymentGatewayTokenId = createColumn("paymentGatewayTokenId", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailTable, String> paymentTransactionIdentifier = createColumn("paymentTransactionIdentifier", String.class,
+            Types.VARCHAR, Column.FLAG_DEFAULT);
 
 
     private SubscriberDetailTable()

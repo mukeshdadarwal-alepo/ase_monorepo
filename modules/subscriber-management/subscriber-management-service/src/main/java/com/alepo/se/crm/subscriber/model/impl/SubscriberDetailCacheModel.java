@@ -64,7 +64,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(215);
+        StringBundler sb = new StringBundler(217);
         sb.append("{companyId=");
         sb.append(companyId);
         sb.append(", userIndex=");
@@ -279,6 +279,8 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         sb.append(paymentGatewayCustomerId);
         sb.append(", paymentGatewayTokenId=");
         sb.append(paymentGatewayTokenId);
+        sb.append(", paymentTransactionIdentifier=");
+        sb.append(paymentTransactionIdentifier);
         sb.append("}");
         return sb.toString();
     }
@@ -1011,6 +1013,14 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             subscriberDetailImpl.setPaymentGatewayTokenId(paymentGatewayTokenId);
         }
+        if (paymentTransactionIdentifier == null)
+        {
+            subscriberDetailImpl.setPaymentTransactionIdentifier("");
+        }
+        else
+        {
+            subscriberDetailImpl.setPaymentTransactionIdentifier(paymentTransactionIdentifier);
+        }
         subscriberDetailImpl.resetOriginalValues();
         return subscriberDetailImpl;
     }
@@ -1126,6 +1136,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         isAutoDebitEnabled = objectInput.readBoolean();
         paymentGatewayCustomerId = objectInput.readUTF();
         paymentGatewayTokenId = objectInput.readUTF();
+        paymentTransactionIdentifier = objectInput.readUTF();
     }
 
 
@@ -1785,6 +1796,14 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             objectOutput.writeUTF(paymentGatewayTokenId);
         }
+        if (paymentTransactionIdentifier == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(paymentTransactionIdentifier);
+        }
     }
 
     public long companyId;
@@ -1894,4 +1913,5 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     public boolean isAutoDebitEnabled;
     public String paymentGatewayCustomerId;
     public String paymentGatewayTokenId;
+    public String paymentTransactionIdentifier;
 }

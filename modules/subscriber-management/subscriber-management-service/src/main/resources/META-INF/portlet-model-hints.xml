@@ -774,6 +774,7 @@
 		<field name="isAutoDebitEnabled" type="boolean" />
 		<field name="paymentGatewayCustomerId" type="String" />
 		<field name="paymentGatewayTokenId" type="String" />
+		<field name="paymentTransactionIdentifier" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberHierarchy">
 		<field name="companyId" type="long" />
