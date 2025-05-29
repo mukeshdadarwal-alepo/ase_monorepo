@@ -392,16 +392,6 @@
                     <div class="col-4 pb-2">
                         <label class="pull-text-right">
                             <liferay-ui:message key="ENABLE_DIRECT_DEBIT"/>
-                            <i class="fa-solid fa-circle-info gray-icon ml-1"
-                               id="autoPayInfoIcon"
-                               data-toggle="popover"
-                               data-placement="right"
-                               data-content="Autopay can be enabled only by subscriber from self care"
-                               data-trigger="hover"
-                               tabindex="0"
-                               role="button"
-                               style="display: none;">
-                            </i>
                         </label>
                     </div>
                     <div class="d-flex align-items-center col-4 pb-2 pl-1">
@@ -416,6 +406,16 @@
                             </span>
                             <span id="status-not-enrolled" style="display:none; color:#980000;">
                                 <liferay-ui:message key="NOT_ENROLLED"/>
+                                <i class="fa-solid fa-circle-info gray-icon ml-1"
+                                   id="autoPayInfoIcon"
+                                   data-toggle="popover"
+                                   data-placement="right"
+                                   data-content="Autopay can be enabled only by subscriber from self care"
+                                   data-trigger="hover"
+                                   tabindex="0"
+                                   role="button"
+                                   style="display: none;">
+                                </i>
                             </span>
                         </div>
                     </div>
