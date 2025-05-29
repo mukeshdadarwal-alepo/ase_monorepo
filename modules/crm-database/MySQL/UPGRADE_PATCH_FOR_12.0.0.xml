@@ -3740,10 +3740,10 @@
         <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
         <sql>
             <![CDATA[
-				ALTER TABLE userdetails ADD COLUMN paymentGatewayIndex VARCHAR(50); 
-                ALTER TABLE userdetails ADD COLUMN isAutoDebitEnabled TINYINT(4) DEFAULT 0; 
-                ALTER TABLE userdetails ADD COLUMN paymentGatewayCustomerId VARCHAR(50);
-                ALTER TABLE userdetails ADD COLUMN paymentGatewayTokenId VARCHAR(50);
+				ALTER TABLE userdetails ADD COLUMN paymentGatewayIndex VARCHAR(50) AFTER TaxExemptionCode; 
+                ALTER TABLE userdetails ADD COLUMN isAutoDebitEnabled TINYINT(4) DEFAULT 0 AFTER paymentGatewayIndex; 
+                ALTER TABLE userdetails ADD COLUMN paymentGatewayCustomerId VARCHAR(50) AFTER isAutoDebitEnabled;
+                ALTER TABLE userdetails ADD COLUMN paymentGatewayTokenId VARCHAR(50) AFTER paymentGatewayCustomerId;
 			]]>
         </sql>
         <rollback>
@@ -3764,7 +3764,7 @@
         <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
         <sql>
             <![CDATA[
-				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('updateSubscriberDetailPayment', 'Update payment related details to subscriber details', 'paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId', 'com.alepo.se.crm.subscriber.model.SubscriberDetail', '0', '0', '1', '0');
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('updateSubscriberDetailPayment', 'Update payment related details to subscriber details', 'paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId, paymentTransactionIdentifier', 'com.alepo.se.crm.subscriber.model.SubscriberDetail', '0', '0', '1', '0');
 			]]>
         </sql>
         <rollback>
@@ -3777,5 +3777,33 @@
     </changeSet>
     <changeSet author='ruhi.sharma' id='20May2025_10:15:30_tag'>
         <tagDatabase tag='13.3.4_20May2025_10:15:30' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28May2025_12:45:30'>
+        <comment>SER-13336: Adding payment-related columns to userdetails and userdetailshistory tables</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE userdetails ADD COLUMN paymentTransactionIdentifier VARCHAR(50) NULL DEFAULT NULL AFTER paymentGatewayTokenId;
+                ALTER TABLE userdetailshistory ADD COLUMN paymentGatewayIndex VARCHAR(50) AFTER TaxExemptionCode; 
+                ALTER TABLE userdetailshistory ADD COLUMN isAutoDebitEnabled TINYINT(4) DEFAULT 0 AFTER paymentGatewayIndex; 
+                ALTER TABLE userdetailshistory ADD COLUMN paymentGatewayCustomerId VARCHAR(50) AFTER isAutoDebitEnabled;
+                ALTER TABLE userdetailshistory ADD COLUMN paymentGatewayTokenId VARCHAR(50) AFTER paymentGatewayCustomerId;
+                ALTER TABLE userdetailshistory ADD COLUMN paymentTransactionIdentifier VARCHAR(50) AFTER paymentGatewayTokenId;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE userdetailshistory DROP COLUMN paymentTransactionIdentifier;
+                    ALTER TABLE userdetailshistory DROP COLUMN paymentGatewayTokenId;
+                    ALTER TABLE userdetailshistory DROP COLUMN paymentGatewayCustomerId;
+                    ALTER TABLE userdetailshistory DROP COLUMN isAutoDebitEnabled;
+                    ALTER TABLE userdetailshistory DROP COLUMN paymentGatewayIndex;
+                    ALTER TABLE userdetails DROP COLUMN paymentTransactionIdentifier;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28May2025_12:45:30_tag'>
+        <tagDatabase tag='12.3.4_28May2025_12:45:30' />
     </changeSet>
 </databaseChangeLog>
