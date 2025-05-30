@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,10 +73,10 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
      * interface instead.
      */
     public static final String TABLE_NAME = "userdetailshistory";
-    public static final Object[][] TABLE_COLUMNS = {{"HistoryDate", Types.TIMESTAMP}, {"UserIndex", Types.BIGINT}, {"Firstname", Types.VARCHAR},
-            {"MiddleName", Types.VARCHAR}, {"LastName", Types.VARCHAR}, {"Company", Types.VARCHAR}, {"Address1", Types.VARCHAR},
-            {"Address2", Types.VARCHAR}, {"City", Types.VARCHAR}, {"State", Types.VARCHAR}, {"Country", Types.BIGINT}, {"Zip", Types.VARCHAR},
-            {"PhoneHome", Types.VARCHAR}, {"PhoneWork", Types.VARCHAR}, {"PhoneFax", Types.VARCHAR}, {"Email", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"HistoryDate", Types.TIMESTAMP}, {"UserIndex", Types.BIGINT},
+            {"Firstname", Types.VARCHAR}, {"MiddleName", Types.VARCHAR}, {"LastName", Types.VARCHAR}, {"Company", Types.VARCHAR},
+            {"Address1", Types.VARCHAR}, {"Address2", Types.VARCHAR}, {"City", Types.VARCHAR}, {"State", Types.VARCHAR}, {"Country", Types.BIGINT},
+            {"Zip", Types.VARCHAR}, {"PhoneHome", Types.VARCHAR}, {"PhoneWork", Types.VARCHAR}, {"PhoneFax", Types.VARCHAR}, {"Email", Types.VARCHAR},
             {"CreateDate", Types.TIMESTAMP}, {"LastModify", Types.TIMESTAMP}, {"NewUser", Types.INTEGER}, {"TaxType", Types.INTEGER},
             {"CreditCardType", Types.INTEGER}, {"CreditCardNumber", Types.VARCHAR}, {"CCEncryptionMethod", Types.VARCHAR},
             {"CreditExpiration", Types.INTEGER}, {"CreditHolderName", Types.VARCHAR}, {"CreditHolderAddress", Types.VARCHAR},
@@ -100,10 +101,13 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
             {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP},
             {"invoicePreference", Types.INTEGER}, {"ShippingAddress1", Types.VARCHAR}, {"ShippingAddress2", Types.VARCHAR},
             {"ShippingCity", Types.VARCHAR}, {"ShippingState", Types.VARCHAR}, {"ShippingCountry", Types.VARCHAR}, {"ShippingZip", Types.VARCHAR},
-            {"tags", Types.VARCHAR}};
+            {"tags", Types.VARCHAR}, {"TaxExemptionCode", Types.VARCHAR}, {"paymentGatewayIndex", Types.VARCHAR},
+            {"isAutoDebitEnabled", Types.BOOLEAN}, {"paymentGatewayCustomerId", Types.VARCHAR}, {"paymentGatewayTokenId", Types.VARCHAR},
+            {"paymentTransactionIdentifier", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("HistoryDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Firstname", Types.VARCHAR);
@@ -207,8 +211,14 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         TABLE_COLUMNS_MAP.put("ShippingCountry", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ShippingZip", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("tags", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("TaxExemptionCode", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("paymentGatewayIndex", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("isAutoDebitEnabled", Types.BOOLEAN);
+        TABLE_COLUMNS_MAP.put("paymentGatewayCustomerId", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("paymentGatewayTokenId", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("paymentTransactionIdentifier", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table userdetailshistory (HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country LONG,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserSubCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,Gender INTEGER,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,LastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,invoicePreference INTEGER,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,tags VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table userdetailshistory (companyId LONG,HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country LONG,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserSubCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,Gender INTEGER,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,LastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,invoicePreference INTEGER,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,tags VARCHAR(75) null,TaxExemptionCode VARCHAR(75) null,paymentGatewayIndex VARCHAR(75) null,isAutoDebitEnabled BOOLEAN,paymentGatewayCustomerId VARCHAR(75) null,paymentGatewayTokenId VARCHAR(75) null,paymentTransactionIdentifier VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table userdetailshistory";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberDetailHistory.userIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY userdetailshistory.UserIndex ASC";
@@ -250,6 +260,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
             return null;
         }
         SubscriberDetailHistory model = new SubscriberDetailHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setHistoryDate(soapModel.getHistoryDate());
         model.setUserIndex(soapModel.getUserIndex());
         model.setFirstName(soapModel.getFirstName());
@@ -353,6 +364,12 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         model.setShippingcountry(soapModel.getShippingcountry());
         model.setShippingzip(soapModel.getShippingzip());
         model.setTags(soapModel.getTags());
+        model.setTaxExemptionCode(soapModel.getTaxExemptionCode());
+        model.setPaymentGatewayIndex(soapModel.getPaymentGatewayIndex());
+        model.setIsAutoDebitEnabled(soapModel.isIsAutoDebitEnabled());
+        model.setPaymentGatewayCustomerId(soapModel.getPaymentGatewayCustomerId());
+        model.setPaymentGatewayTokenId(soapModel.getPaymentGatewayTokenId());
+        model.setPaymentTransactionIdentifier(soapModel.getPaymentTransactionIdentifier());
         return model;
     }
 
@@ -501,6 +518,8 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
     {
         Map<String, Function<SubscriberDetailHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubscriberDetailHistory, Object>>();
         Map<String, BiConsumer<SubscriberDetailHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubscriberDetailHistory, ?>>();
+        attributeGetterFunctions.put("companyId", SubscriberDetailHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SubscriberDetailHistory, Long>) SubscriberDetailHistory::setCompanyId);
         attributeGetterFunctions.put("historyDate", SubscriberDetailHistory::getHistoryDate);
         attributeSetterBiConsumers.put("historyDate", (BiConsumer<SubscriberDetailHistory, Date>) SubscriberDetailHistory::setHistoryDate);
         attributeGetterFunctions.put("userIndex", SubscriberDetailHistory::getUserIndex);
@@ -727,8 +746,56 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         attributeSetterBiConsumers.put("shippingzip", (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setShippingzip);
         attributeGetterFunctions.put("tags", SubscriberDetailHistory::getTags);
         attributeSetterBiConsumers.put("tags", (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setTags);
+        attributeGetterFunctions.put("taxExemptionCode", SubscriberDetailHistory::getTaxExemptionCode);
+        attributeSetterBiConsumers.put("taxExemptionCode",
+                (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setTaxExemptionCode);
+        attributeGetterFunctions.put("paymentGatewayIndex", SubscriberDetailHistory::getPaymentGatewayIndex);
+        attributeSetterBiConsumers.put("paymentGatewayIndex",
+                (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setPaymentGatewayIndex);
+        attributeGetterFunctions.put("isAutoDebitEnabled", SubscriberDetailHistory::getIsAutoDebitEnabled);
+        attributeSetterBiConsumers.put("isAutoDebitEnabled",
+                (BiConsumer<SubscriberDetailHistory, Boolean>) SubscriberDetailHistory::setIsAutoDebitEnabled);
+        attributeGetterFunctions.put("paymentGatewayCustomerId", SubscriberDetailHistory::getPaymentGatewayCustomerId);
+        attributeSetterBiConsumers.put("paymentGatewayCustomerId",
+                (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setPaymentGatewayCustomerId);
+        attributeGetterFunctions.put("paymentGatewayTokenId", SubscriberDetailHistory::getPaymentGatewayTokenId);
+        attributeSetterBiConsumers.put("paymentGatewayTokenId",
+                (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setPaymentGatewayTokenId);
+        attributeGetterFunctions.put("paymentTransactionIdentifier", SubscriberDetailHistory::getPaymentTransactionIdentifier);
+        attributeSetterBiConsumers.put("paymentTransactionIdentifier",
+                (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setPaymentTransactionIdentifier);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -3229,10 +3296,167 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
     }
 
 
+    @JSON
+    @Override
+    public String getTaxExemptionCode()
+    {
+        if (_taxExemptionCode == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _taxExemptionCode;
+        }
+    }
+
+
+    @Override
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _taxExemptionCode = taxExemptionCode;
+    }
+
+
+    @JSON
+    @Override
+    public String getPaymentGatewayIndex()
+    {
+        if (_paymentGatewayIndex == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _paymentGatewayIndex;
+        }
+    }
+
+
+    @Override
+    public void setPaymentGatewayIndex(String paymentGatewayIndex)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _paymentGatewayIndex = paymentGatewayIndex;
+    }
+
+
+    @JSON
+    @Override
+    public boolean getIsAutoDebitEnabled()
+    {
+        return _isAutoDebitEnabled;
+    }
+
+
+    @JSON
+    @Override
+    public boolean isIsAutoDebitEnabled()
+    {
+        return _isAutoDebitEnabled;
+    }
+
+
+    @Override
+    public void setIsAutoDebitEnabled(boolean isAutoDebitEnabled)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _isAutoDebitEnabled = isAutoDebitEnabled;
+    }
+
+
+    @JSON
+    @Override
+    public String getPaymentGatewayCustomerId()
+    {
+        if (_paymentGatewayCustomerId == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _paymentGatewayCustomerId;
+        }
+    }
+
+
+    @Override
+    public void setPaymentGatewayCustomerId(String paymentGatewayCustomerId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _paymentGatewayCustomerId = paymentGatewayCustomerId;
+    }
+
+
+    @JSON
+    @Override
+    public String getPaymentGatewayTokenId()
+    {
+        if (_paymentGatewayTokenId == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _paymentGatewayTokenId;
+        }
+    }
+
+
+    @Override
+    public void setPaymentGatewayTokenId(String paymentGatewayTokenId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _paymentGatewayTokenId = paymentGatewayTokenId;
+    }
+
+
+    @JSON
+    @Override
+    public String getPaymentTransactionIdentifier()
+    {
+        if (_paymentTransactionIdentifier == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _paymentTransactionIdentifier;
+        }
+    }
+
+
+    @Override
+    public void setPaymentTransactionIdentifier(String paymentTransactionIdentifier)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _paymentTransactionIdentifier = paymentTransactionIdentifier;
+    }
+
+
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SubscriberDetailHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SubscriberDetailHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -3260,6 +3484,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
     public Object clone()
     {
         SubscriberDetailHistoryImpl subscriberDetailHistoryImpl = new SubscriberDetailHistoryImpl();
+        subscriberDetailHistoryImpl.setCompanyId(getCompanyId());
         subscriberDetailHistoryImpl.setHistoryDate(getHistoryDate());
         subscriberDetailHistoryImpl.setUserIndex(getUserIndex());
         subscriberDetailHistoryImpl.setFirstName(getFirstName());
@@ -3363,6 +3588,12 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         subscriberDetailHistoryImpl.setShippingcountry(getShippingcountry());
         subscriberDetailHistoryImpl.setShippingzip(getShippingzip());
         subscriberDetailHistoryImpl.setTags(getTags());
+        subscriberDetailHistoryImpl.setTaxExemptionCode(getTaxExemptionCode());
+        subscriberDetailHistoryImpl.setPaymentGatewayIndex(getPaymentGatewayIndex());
+        subscriberDetailHistoryImpl.setIsAutoDebitEnabled(isIsAutoDebitEnabled());
+        subscriberDetailHistoryImpl.setPaymentGatewayCustomerId(getPaymentGatewayCustomerId());
+        subscriberDetailHistoryImpl.setPaymentGatewayTokenId(getPaymentGatewayTokenId());
+        subscriberDetailHistoryImpl.setPaymentTransactionIdentifier(getPaymentTransactionIdentifier());
         subscriberDetailHistoryImpl.resetOriginalValues();
         return subscriberDetailHistoryImpl;
     }
@@ -3451,6 +3682,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
     public CacheModel<SubscriberDetailHistory> toCacheModel()
     {
         SubscriberDetailHistoryCacheModel subscriberDetailHistoryCacheModel = new SubscriberDetailHistoryCacheModel();
+        subscriberDetailHistoryCacheModel.companyId = getCompanyId();
         Date historyDate = getHistoryDate();
         if (historyDate != null)
         {
@@ -4026,6 +4258,37 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         {
             subscriberDetailHistoryCacheModel.tags = null;
         }
+        subscriberDetailHistoryCacheModel.taxExemptionCode = getTaxExemptionCode();
+        String taxExemptionCode = subscriberDetailHistoryCacheModel.taxExemptionCode;
+        if ((taxExemptionCode != null) && (taxExemptionCode.length() == 0))
+        {
+            subscriberDetailHistoryCacheModel.taxExemptionCode = null;
+        }
+        subscriberDetailHistoryCacheModel.paymentGatewayIndex = getPaymentGatewayIndex();
+        String paymentGatewayIndex = subscriberDetailHistoryCacheModel.paymentGatewayIndex;
+        if ((paymentGatewayIndex != null) && (paymentGatewayIndex.length() == 0))
+        {
+            subscriberDetailHistoryCacheModel.paymentGatewayIndex = null;
+        }
+        subscriberDetailHistoryCacheModel.isAutoDebitEnabled = isIsAutoDebitEnabled();
+        subscriberDetailHistoryCacheModel.paymentGatewayCustomerId = getPaymentGatewayCustomerId();
+        String paymentGatewayCustomerId = subscriberDetailHistoryCacheModel.paymentGatewayCustomerId;
+        if ((paymentGatewayCustomerId != null) && (paymentGatewayCustomerId.length() == 0))
+        {
+            subscriberDetailHistoryCacheModel.paymentGatewayCustomerId = null;
+        }
+        subscriberDetailHistoryCacheModel.paymentGatewayTokenId = getPaymentGatewayTokenId();
+        String paymentGatewayTokenId = subscriberDetailHistoryCacheModel.paymentGatewayTokenId;
+        if ((paymentGatewayTokenId != null) && (paymentGatewayTokenId.length() == 0))
+        {
+            subscriberDetailHistoryCacheModel.paymentGatewayTokenId = null;
+        }
+        subscriberDetailHistoryCacheModel.paymentTransactionIdentifier = getPaymentTransactionIdentifier();
+        String paymentTransactionIdentifier = subscriberDetailHistoryCacheModel.paymentTransactionIdentifier;
+        if ((paymentTransactionIdentifier != null) && (paymentTransactionIdentifier.length() == 0))
+        {
+            subscriberDetailHistoryCacheModel.paymentTransactionIdentifier = null;
+        }
         return subscriberDetailHistoryCacheModel;
     }
 
@@ -4082,6 +4345,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         private static final Function<InvocationHandler, SubscriberDetailHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private Date _historyDate;
     private long _userIndex;
     private String _firstName;
@@ -4185,6 +4449,12 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
     private String _shippingcountry;
     private String _shippingzip;
     private String _tags;
+    private String _taxExemptionCode;
+    private String _paymentGatewayIndex;
+    private boolean _isAutoDebitEnabled;
+    private String _paymentGatewayCustomerId;
+    private String _paymentGatewayTokenId;
+    private String _paymentTransactionIdentifier;
 
 
     public <T> T getColumnValue(String columnName)
@@ -4216,6 +4486,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("HistoryDate", _historyDate);
         _columnOriginalValues.put("UserIndex", _userIndex);
         _columnOriginalValues.put("Firstname", _firstName);
@@ -4319,6 +4590,12 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         _columnOriginalValues.put("ShippingCountry", _shippingcountry);
         _columnOriginalValues.put("ShippingZip", _shippingzip);
         _columnOriginalValues.put("tags", _tags);
+        _columnOriginalValues.put("TaxExemptionCode", _taxExemptionCode);
+        _columnOriginalValues.put("paymentGatewayIndex", _paymentGatewayIndex);
+        _columnOriginalValues.put("isAutoDebitEnabled", _isAutoDebitEnabled);
+        _columnOriginalValues.put("paymentGatewayCustomerId", _paymentGatewayCustomerId);
+        _columnOriginalValues.put("paymentGatewayTokenId", _paymentGatewayTokenId);
+        _columnOriginalValues.put("paymentTransactionIdentifier", _paymentTransactionIdentifier);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -4419,6 +4696,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         attributeNames.put("ShippingState", "shippingstate");
         attributeNames.put("ShippingCountry", "shippingcountry");
         attributeNames.put("ShippingZip", "shippingzip");
+        attributeNames.put("TaxExemptionCode", "taxExemptionCode");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;

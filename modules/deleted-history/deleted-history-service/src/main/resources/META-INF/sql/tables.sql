@@ -101,6 +101,7 @@ create table accountingloghistory (
 );
 
 create table bankinstanceshistory (
+	companyId LONG,
 	BankInstanceIndex LONG not null primary key,
 	SubscriptionIndex LONG,
 	BankTypeIndex LONG,
@@ -329,6 +330,7 @@ create table userbankloghistory (
 );
 
 create table userdetailshistory (
+	companyId LONG,
 	HistoryDate DATE null,
 	UserIndex LONG not null primary key,
 	Firstname VARCHAR(75) null,
@@ -431,10 +433,17 @@ create table userdetailshistory (
 	ShippingState VARCHAR(75) null,
 	ShippingCountry VARCHAR(75) null,
 	ShippingZip VARCHAR(75) null,
-	tags VARCHAR(75) null
+	tags VARCHAR(75) null,
+	TaxExemptionCode VARCHAR(75) null,
+	paymentGatewayIndex VARCHAR(75) null,
+	isAutoDebitEnabled BOOLEAN,
+	paymentGatewayCustomerId VARCHAR(75) null,
+	paymentGatewayTokenId VARCHAR(75) null,
+	paymentTransactionIdentifier VARCHAR(75) null
 );
 
 create table usershistory (
+	companyId LONG,
 	HistoryDate DATE null,
 	UserIndex LONG not null primary key,
 	UserId VARCHAR(75) null,

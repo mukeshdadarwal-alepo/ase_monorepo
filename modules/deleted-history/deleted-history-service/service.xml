@@ -7,6 +7,7 @@
 
 	<!-- SubscriberDetailHistory -->
 	<entity name="SubscriberDetailHistory" table="userdetailshistory" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="historyDate" type="Date" db-name="HistoryDate" />
 		<column name="userIndex" type="long" db-name="UserIndex" primary="true" />
 		<column name="firstName" type="String" db-name="Firstname" />
@@ -110,10 +111,21 @@
 		<column name="shippingcountry" type="String" db-name="ShippingCountry" />
 		<column name="shippingzip" type="String" db-name="ShippingZip" />
 		<column name="tags" type="String" db-name="tags" />
+		<column name="taxExemptionCode" type="String" db-name="TaxExemptionCode" />
+		<column name="paymentGatewayIndex" type="String" db-name="paymentGatewayIndex" />
+		<column name="isAutoDebitEnabled" type="boolean" db-name="isAutoDebitEnabled" />
+		<column name="paymentGatewayCustomerId" type="String" db-name="paymentGatewayCustomerId" />
+		<column name="paymentGatewayTokenId" type="String" db-name="paymentGatewayTokenId" />
+		<column name="paymentTransactionIdentifier" type="String" db-name="paymentTransactionIdentifier" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- SubscriberHistory -->
 	<entity name="SubscriberHistory" table="usershistory" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="historyDate" type="Date" db-name="HistoryDate" />
 		<column name="userIndex" type="long" db-name="UserIndex" primary="true" />
 		<column name="userId" type="String" db-name="UserId" />
@@ -189,10 +201,15 @@
 		<column name="frequency" type="int" db-name="Frequency" />
 		<column name="nextUpcomingTopupDate" type="Date" db-name="NextUpcomingTopupDate" />
 		<column name="isAffiliate" type="boolean" db-name="isAffiliate" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<!-- BankInstancesHistory -->
 	<entity name="BankInstancesHistory" table="bankinstanceshistory" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="bankInstanceIndex" type="long" db-name="BankInstanceIndex" primary="true" />
 		<column name="subscriptionIndex" type="long" db-name="SubscriptionIndex" />
 		<column name="bankTypeIndex" type="long" db-name="BankTypeIndex" />
@@ -211,6 +228,10 @@
 		<column name="previousBalance" type="float" db-name="PreviousBalance" />
 		<column name="recurringBalance" type="float" db-name="RecurringBalance" />
 		<column name="historyDate" type="Date" db-name="HistoryDate" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 </service-builder>

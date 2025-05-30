@@ -64,8 +64,10 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(207);
-        sb.append("{historyDate=");
+        StringBundler sb = new StringBundler(221);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", historyDate=");
         sb.append(historyDate);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -271,6 +273,18 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
         sb.append(shippingzip);
         sb.append(", tags=");
         sb.append(tags);
+        sb.append(", taxExemptionCode=");
+        sb.append(taxExemptionCode);
+        sb.append(", paymentGatewayIndex=");
+        sb.append(paymentGatewayIndex);
+        sb.append(", isAutoDebitEnabled=");
+        sb.append(isAutoDebitEnabled);
+        sb.append(", paymentGatewayCustomerId=");
+        sb.append(paymentGatewayCustomerId);
+        sb.append(", paymentGatewayTokenId=");
+        sb.append(paymentGatewayTokenId);
+        sb.append(", paymentTransactionIdentifier=");
+        sb.append(paymentTransactionIdentifier);
         sb.append("}");
         return sb.toString();
     }
@@ -280,6 +294,7 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     public SubscriberDetailHistory toEntityModel()
     {
         SubscriberDetailHistoryImpl subscriberDetailHistoryImpl = new SubscriberDetailHistoryImpl();
+        subscriberDetailHistoryImpl.setCompanyId(companyId);
         if (historyDate == Long.MIN_VALUE)
         {
             subscriberDetailHistoryImpl.setHistoryDate(null);
@@ -992,6 +1007,47 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
         {
             subscriberDetailHistoryImpl.setTags(tags);
         }
+        if (taxExemptionCode == null)
+        {
+            subscriberDetailHistoryImpl.setTaxExemptionCode("");
+        }
+        else
+        {
+            subscriberDetailHistoryImpl.setTaxExemptionCode(taxExemptionCode);
+        }
+        if (paymentGatewayIndex == null)
+        {
+            subscriberDetailHistoryImpl.setPaymentGatewayIndex("");
+        }
+        else
+        {
+            subscriberDetailHistoryImpl.setPaymentGatewayIndex(paymentGatewayIndex);
+        }
+        subscriberDetailHistoryImpl.setIsAutoDebitEnabled(isAutoDebitEnabled);
+        if (paymentGatewayCustomerId == null)
+        {
+            subscriberDetailHistoryImpl.setPaymentGatewayCustomerId("");
+        }
+        else
+        {
+            subscriberDetailHistoryImpl.setPaymentGatewayCustomerId(paymentGatewayCustomerId);
+        }
+        if (paymentGatewayTokenId == null)
+        {
+            subscriberDetailHistoryImpl.setPaymentGatewayTokenId("");
+        }
+        else
+        {
+            subscriberDetailHistoryImpl.setPaymentGatewayTokenId(paymentGatewayTokenId);
+        }
+        if (paymentTransactionIdentifier == null)
+        {
+            subscriberDetailHistoryImpl.setPaymentTransactionIdentifier("");
+        }
+        else
+        {
+            subscriberDetailHistoryImpl.setPaymentTransactionIdentifier(paymentTransactionIdentifier);
+        }
         subscriberDetailHistoryImpl.resetOriginalValues();
         return subscriberDetailHistoryImpl;
     }
@@ -1000,6 +1056,7 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         historyDate = objectInput.readLong();
         userIndex = objectInput.readLong();
         firstName = objectInput.readUTF();
@@ -1103,12 +1160,19 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
         shippingcountry = objectInput.readUTF();
         shippingzip = objectInput.readUTF();
         tags = objectInput.readUTF();
+        taxExemptionCode = objectInput.readUTF();
+        paymentGatewayIndex = objectInput.readUTF();
+        isAutoDebitEnabled = objectInput.readBoolean();
+        paymentGatewayCustomerId = objectInput.readUTF();
+        paymentGatewayTokenId = objectInput.readUTF();
+        paymentTransactionIdentifier = objectInput.readUTF();
     }
 
 
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(historyDate);
         objectOutput.writeLong(userIndex);
         if (firstName == null)
@@ -1744,8 +1808,50 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
         {
             objectOutput.writeUTF(tags);
         }
+        if (taxExemptionCode == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(taxExemptionCode);
+        }
+        if (paymentGatewayIndex == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(paymentGatewayIndex);
+        }
+        objectOutput.writeBoolean(isAutoDebitEnabled);
+        if (paymentGatewayCustomerId == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(paymentGatewayCustomerId);
+        }
+        if (paymentGatewayTokenId == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(paymentGatewayTokenId);
+        }
+        if (paymentTransactionIdentifier == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(paymentTransactionIdentifier);
+        }
     }
 
+    public long companyId;
     public long historyDate;
     public long userIndex;
     public String firstName;
@@ -1849,4 +1955,10 @@ public class SubscriberDetailHistoryCacheModel implements CacheModel<SubscriberD
     public String shippingcountry;
     public String shippingzip;
     public String tags;
+    public String taxExemptionCode;
+    public String paymentGatewayIndex;
+    public boolean isAutoDebitEnabled;
+    public String paymentGatewayCustomerId;
+    public String paymentGatewayTokenId;
+    public String paymentTransactionIdentifier;
 }

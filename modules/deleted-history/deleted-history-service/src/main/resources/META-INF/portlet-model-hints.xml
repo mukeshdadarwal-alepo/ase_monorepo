@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.archive.model.BankInstancesHistory">
+		<field name="companyId" type="long" />
 		<field name="bankInstanceIndex" type="long" />
 		<field name="subscriptionIndex" type="long" />
 		<field name="bankTypeIndex" type="long" />
@@ -22,6 +23,7 @@
 		<field name="historyDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.archive.model.SubscriberDetailHistory">
+		<field name="companyId" type="long" />
 		<field name="historyDate" type="Date" />
 		<field name="userIndex" type="long" />
 		<field name="firstName" type="String" />
@@ -125,8 +127,15 @@
 		<field name="shippingcountry" type="String" />
 		<field name="shippingzip" type="String" />
 		<field name="tags" type="String" />
+		<field name="taxExemptionCode" type="String" />
+		<field name="paymentGatewayIndex" type="String" />
+		<field name="isAutoDebitEnabled" type="boolean" />
+		<field name="paymentGatewayCustomerId" type="String" />
+		<field name="paymentGatewayTokenId" type="String" />
+		<field name="paymentTransactionIdentifier" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.archive.model.SubscriberHistory">
+		<field name="companyId" type="long" />
 		<field name="historyDate" type="Date" />
 		<field name="userIndex" type="long" />
 		<field name="userId" type="String" />

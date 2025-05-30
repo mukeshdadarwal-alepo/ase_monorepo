@@ -30,6 +30,7 @@ public class SubscriberDetailHistoryTable extends BaseTable<SubscriberDetailHist
 {
 
     public static final SubscriberDetailHistoryTable INSTANCE = new SubscriberDetailHistoryTable();
+    public final Column<SubscriberDetailHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, Date> historyDate = createColumn("HistoryDate", Date.class, Types.TIMESTAMP,
             Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, Long> userIndex = createColumn("UserIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
@@ -209,6 +210,18 @@ public class SubscriberDetailHistoryTable extends BaseTable<SubscriberDetailHist
     public final Column<SubscriberDetailHistoryTable, String> shippingzip = createColumn("ShippingZip", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, String> tags = createColumn("tags", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> taxExemptionCode = createColumn("TaxExemptionCode", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> paymentGatewayIndex = createColumn("paymentGatewayIndex", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, Boolean> isAutoDebitEnabled = createColumn("isAutoDebitEnabled", Boolean.class, Types.BOOLEAN,
+            Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> paymentGatewayCustomerId = createColumn("paymentGatewayCustomerId", String.class,
+            Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> paymentGatewayTokenId = createColumn("paymentGatewayTokenId", String.class,
+            Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, String> paymentTransactionIdentifier = createColumn("paymentTransactionIdentifier",
+            String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 
     private SubscriberDetailHistoryTable()

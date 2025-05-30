@@ -42,6 +42,179 @@ public interface BankInstancesHistoryPersistence extends BasePersistence<BankIns
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the bank instances histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching bank instances histories
+     */
+    public java.util.List<BankInstancesHistory> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the bank instances histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankInstancesHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank instances histories
+     * @param end the upper bound of the range of bank instances histories (not inclusive)
+     * @return the range of matching bank instances histories
+     */
+    public java.util.List<BankInstancesHistory> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the bank instances histories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankInstancesHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank instances histories
+     * @param end the upper bound of the range of bank instances histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching bank instances histories
+     */
+    public java.util.List<BankInstancesHistory> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<BankInstancesHistory> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the bank instances histories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankInstancesHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank instances histories
+     * @param end the upper bound of the range of bank instances histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching bank instances histories
+     */
+    public java.util.List<BankInstancesHistory> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<BankInstancesHistory> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first bank instances history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank instances history
+     * @throws NoSuchBankInstancesHistoryException if a matching bank instances history
+     *             could not be found
+     */
+    public BankInstancesHistory findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankInstancesHistory> orderByComparator) throws NoSuchBankInstancesHistoryException;
+
+
+    /**
+     * Returns the first bank instances history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank instances history, or <code>null</code> if a
+     *         matching bank instances history could not be found
+     */
+    public BankInstancesHistory fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankInstancesHistory> orderByComparator);
+
+
+    /**
+     * Returns the last bank instances history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank instances history
+     * @throws NoSuchBankInstancesHistoryException if a matching bank instances history
+     *             could not be found
+     */
+    public BankInstancesHistory findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankInstancesHistory> orderByComparator) throws NoSuchBankInstancesHistoryException;
+
+
+    /**
+     * Returns the last bank instances history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank instances history, or <code>null</code> if a
+     *         matching bank instances history could not be found
+     */
+    public BankInstancesHistory fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankInstancesHistory> orderByComparator);
+
+
+    /**
+     * Returns the bank instances histories before and after the current bank instances
+     * history in the ordered set where companyId = &#63;.
+     *
+     * @param bankInstanceIndex the primary key of the current bank instances history
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bank instances history
+     * @throws NoSuchBankInstancesHistoryException if a bank instances history with the
+     *             primary key could not be found
+     */
+    public BankInstancesHistory[] findByCompanyId_PrevAndNext(long bankInstanceIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankInstancesHistory> orderByComparator) throws NoSuchBankInstancesHistoryException;
+
+
+    /**
+     * Removes all the bank instances histories where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of bank instances histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching bank instances histories
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the bank instances history in the entity cache if it is enabled.
      *
      * @param bankInstancesHistory the bank instances history

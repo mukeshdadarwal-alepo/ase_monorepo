@@ -13,6 +13,7 @@ package com.alepo.se.crm.archive.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SubscriberDetailHistoryModel extends BaseModel<SubscriberDetailHistory>
+public interface SubscriberDetailHistoryModel extends BaseModel<SubscriberDetailHistory>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface SubscriberDetailHistoryModel extends BaseModel<SubscriberDetail
      * @param primaryKey the primary key of this subscriber detail history
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this subscriber detail history.
+     *
+     * @return the company ID of this subscriber detail history
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this subscriber detail history.
+     *
+     * @param companyId the company ID of this subscriber detail history
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
@@ -1801,4 +1820,120 @@ public interface SubscriberDetailHistoryModel extends BaseModel<SubscriberDetail
      * @param tags the tags of this subscriber detail history
      */
     public void setTags(String tags);
+
+
+    /**
+     * Returns the tax exemption code of this subscriber detail history.
+     *
+     * @return the tax exemption code of this subscriber detail history
+     */
+    @AutoEscape
+    public String getTaxExemptionCode();
+
+
+    /**
+     * Sets the tax exemption code of this subscriber detail history.
+     *
+     * @param taxExemptionCode the tax exemption code of this subscriber detail history
+     */
+    public void setTaxExemptionCode(String taxExemptionCode);
+
+
+    /**
+     * Returns the payment gateway index of this subscriber detail history.
+     *
+     * @return the payment gateway index of this subscriber detail history
+     */
+    @AutoEscape
+    public String getPaymentGatewayIndex();
+
+
+    /**
+     * Sets the payment gateway index of this subscriber detail history.
+     *
+     * @param paymentGatewayIndex the payment gateway index of this subscriber detail
+     *            history
+     */
+    public void setPaymentGatewayIndex(String paymentGatewayIndex);
+
+
+    /**
+     * Returns the is auto debit enabled of this subscriber detail history.
+     *
+     * @return the is auto debit enabled of this subscriber detail history
+     */
+    public boolean getIsAutoDebitEnabled();
+
+
+    /**
+     * Returns <code>true</code> if this subscriber detail history is is auto debit
+     * enabled.
+     *
+     * @return <code>true</code> if this subscriber detail history is is auto debit
+     *         enabled; <code>false</code> otherwise
+     */
+    public boolean isIsAutoDebitEnabled();
+
+
+    /**
+     * Sets whether this subscriber detail history is is auto debit enabled.
+     *
+     * @param isAutoDebitEnabled the is auto debit enabled of this subscriber detail
+     *            history
+     */
+    public void setIsAutoDebitEnabled(boolean isAutoDebitEnabled);
+
+
+    /**
+     * Returns the payment gateway customer ID of this subscriber detail history.
+     *
+     * @return the payment gateway customer ID of this subscriber detail history
+     */
+    @AutoEscape
+    public String getPaymentGatewayCustomerId();
+
+
+    /**
+     * Sets the payment gateway customer ID of this subscriber detail history.
+     *
+     * @param paymentGatewayCustomerId the payment gateway customer ID of this subscriber
+     *            detail history
+     */
+    public void setPaymentGatewayCustomerId(String paymentGatewayCustomerId);
+
+
+    /**
+     * Returns the payment gateway token ID of this subscriber detail history.
+     *
+     * @return the payment gateway token ID of this subscriber detail history
+     */
+    @AutoEscape
+    public String getPaymentGatewayTokenId();
+
+
+    /**
+     * Sets the payment gateway token ID of this subscriber detail history.
+     *
+     * @param paymentGatewayTokenId the payment gateway token ID of this subscriber detail
+     *            history
+     */
+    public void setPaymentGatewayTokenId(String paymentGatewayTokenId);
+
+
+    /**
+     * Returns the payment transaction identifier of this subscriber detail history.
+     *
+     * @return the payment transaction identifier of this subscriber detail history
+     */
+    @AutoEscape
+    public String getPaymentTransactionIdentifier();
+
+
+    /**
+     * Sets the payment transaction identifier of this subscriber detail history.
+     *
+     * @param paymentTransactionIdentifier the payment transaction identifier of this
+     *            subscriber detail history
+     */
+    public void setPaymentTransactionIdentifier(String paymentTransactionIdentifier);
 }
