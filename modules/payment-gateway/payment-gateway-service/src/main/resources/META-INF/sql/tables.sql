@@ -1,4 +1,5 @@
 create table PaymentGatewayConfig (
+	companyId LONG,
 	gatewayIndex LONG not null primary key,
 	gatewayName VARCHAR(75) null,
 	gatewayURL VARCHAR(75) null,
@@ -57,6 +58,7 @@ create table PaymentGatewayConfig (
 );
 
 create table PaymentGatewayParameters (
+	companyId LONG,
 	parameterIndex LONG not null primary key,
 	gatewayIndex LONG,
 	parameterName VARCHAR(75) null,
@@ -65,6 +67,7 @@ create table PaymentGatewayParameters (
 );
 
 create table WebPaymentLogs (
+	companyId LONG,
 	paymentLogIndex LONG not null primary key,
 	version LONG,
 	gatewayIndex LONG,
@@ -86,6 +89,7 @@ create table WebPaymentLogs (
 );
 
 create table WebPaymentRequestParams (
+	companyId LONG,
 	paymentLogIndex LONG,
 	parameterIndex LONG not null primary key,
 	parameterName VARCHAR(75) null,
@@ -93,6 +97,7 @@ create table WebPaymentRequestParams (
 );
 
 create table WebPaymentResponseParams (
+	companyId LONG,
 	paymentLogIndex LONG,
 	parameterIndex LONG not null primary key,
 	parameterName VARCHAR(75) null,
@@ -100,6 +105,7 @@ create table WebPaymentResponseParams (
 );
 
 create table WebPaymentRetryResponse (
+	companyId LONG,
 	responseLogIndex LONG not null primary key,
 	paymentLogIndex LONG,
 	responseString VARCHAR(75) null,

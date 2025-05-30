@@ -43,16 +43,19 @@ public interface PaymentGatewayParametersPersistence extends BasePersistence<Pay
      * interface.
      */
     /**
-     * Returns all the payment gateway parameterses where gatewayIndex = &#63;.
+     * Returns all the payment gateway parameterses where gatewayIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @return the matching payment gateway parameterses
      */
-    public java.util.List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex);
+    public java.util.List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, long companyId);
 
 
     /**
-     * Returns a range of all the payment gateway parameterses where gatewayIndex = &#63;.
+     * Returns a range of all the payment gateway parameterses where gatewayIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -67,17 +70,18 @@ public interface PaymentGatewayParametersPersistence extends BasePersistence<Pay
      * </p>
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment gateway parameterses
      * @param end the upper bound of the range of payment gateway parameterses (not
      *            inclusive)
      * @return the range of matching payment gateway parameterses
      */
-    public java.util.List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, int start, int end);
+    public java.util.List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the payment gateway parameterses where gatewayIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -92,6 +96,7 @@ public interface PaymentGatewayParametersPersistence extends BasePersistence<Pay
      * </p>
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment gateway parameterses
      * @param end the upper bound of the range of payment gateway parameterses (not
      *            inclusive)
@@ -99,13 +104,13 @@ public interface PaymentGatewayParametersPersistence extends BasePersistence<Pay
      *            <code>null</code>)
      * @return the ordered range of matching payment gateway parameterses
      */
-    public java.util.List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, int start, int end,
+    public java.util.List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the payment gateway parameterses where gatewayIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -120,6 +125,7 @@ public interface PaymentGatewayParametersPersistence extends BasePersistence<Pay
      * </p>
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment gateway parameterses
      * @param end the upper bound of the range of payment gateway parameterses (not
      *            inclusive)
@@ -128,103 +134,297 @@ public interface PaymentGatewayParametersPersistence extends BasePersistence<Pay
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching payment gateway parameterses
      */
-    public java.util.List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, int start, int end,
+    public java.util.List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first payment gateway parameters in the ordered set where gatewayIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payment gateway parameters
      * @throws NoSuchPaymentGatewayParametersException if a matching payment gateway
      *             parameters could not be found
      */
-    public PaymentGatewayParameters findByfetchByGatewayIndex_First(long gatewayIndex,
+    public PaymentGatewayParameters findByfetchByGatewayIndex_First(long gatewayIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator)
             throws NoSuchPaymentGatewayParametersException;
 
 
     /**
      * Returns the first payment gateway parameters in the ordered set where gatewayIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payment gateway parameters, or <code>null</code> if a
      *         matching payment gateway parameters could not be found
      */
-    public PaymentGatewayParameters fetchByfetchByGatewayIndex_First(long gatewayIndex,
+    public PaymentGatewayParameters fetchByfetchByGatewayIndex_First(long gatewayIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator);
 
 
     /**
      * Returns the last payment gateway parameters in the ordered set where gatewayIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payment gateway parameters
      * @throws NoSuchPaymentGatewayParametersException if a matching payment gateway
      *             parameters could not be found
      */
-    public PaymentGatewayParameters findByfetchByGatewayIndex_Last(long gatewayIndex,
+    public PaymentGatewayParameters findByfetchByGatewayIndex_Last(long gatewayIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator)
             throws NoSuchPaymentGatewayParametersException;
 
 
     /**
      * Returns the last payment gateway parameters in the ordered set where gatewayIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payment gateway parameters, or <code>null</code> if a
      *         matching payment gateway parameters could not be found
      */
-    public PaymentGatewayParameters fetchByfetchByGatewayIndex_Last(long gatewayIndex,
+    public PaymentGatewayParameters fetchByfetchByGatewayIndex_Last(long gatewayIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator);
 
 
     /**
      * Returns the payment gateway parameterses before and after the current payment
-     * gateway parameters in the ordered set where gatewayIndex = &#63;.
+     * gateway parameters in the ordered set where gatewayIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param parameterIndex the primary key of the current payment gateway parameters
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payment gateway parameters
      * @throws NoSuchPaymentGatewayParametersException if a payment gateway parameters
      *             with the primary key could not be found
      */
-    public PaymentGatewayParameters[] findByfetchByGatewayIndex_PrevAndNext(long parameterIndex, long gatewayIndex,
+    public PaymentGatewayParameters[] findByfetchByGatewayIndex_PrevAndNext(long parameterIndex, long gatewayIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator)
             throws NoSuchPaymentGatewayParametersException;
 
 
     /**
-     * Removes all the payment gateway parameterses where gatewayIndex = &#63; from the
-     * database.
+     * Removes all the payment gateway parameterses where gatewayIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      */
-    public void removeByfetchByGatewayIndex(long gatewayIndex);
+    public void removeByfetchByGatewayIndex(long gatewayIndex, long companyId);
 
 
     /**
-     * Returns the number of payment gateway parameterses where gatewayIndex = &#63;.
+     * Returns the number of payment gateway parameterses where gatewayIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @return the number of matching payment gateway parameterses
      */
-    public int countByfetchByGatewayIndex(long gatewayIndex);
+    public int countByfetchByGatewayIndex(long gatewayIndex, long companyId);
+
+
+    /**
+     * Returns all the payment gateway parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching payment gateway parameterses
+     */
+    public java.util.List<PaymentGatewayParameters> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the payment gateway parameterses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentGatewayParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment gateway parameterses
+     * @param end the upper bound of the range of payment gateway parameterses (not
+     *            inclusive)
+     * @return the range of matching payment gateway parameterses
+     */
+    public java.util.List<PaymentGatewayParameters> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the payment gateway parameterses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentGatewayParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment gateway parameterses
+     * @param end the upper bound of the range of payment gateway parameterses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching payment gateway parameterses
+     */
+    public java.util.List<PaymentGatewayParameters> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the payment gateway parameterses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentGatewayParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment gateway parameterses
+     * @param end the upper bound of the range of payment gateway parameterses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching payment gateway parameterses
+     */
+    public java.util.List<PaymentGatewayParameters> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first payment gateway parameters in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment gateway parameters
+     * @throws NoSuchPaymentGatewayParametersException if a matching payment gateway
+     *             parameters could not be found
+     */
+    public PaymentGatewayParameters findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator)
+            throws NoSuchPaymentGatewayParametersException;
+
+
+    /**
+     * Returns the first payment gateway parameters in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment gateway parameters, or <code>null</code> if a
+     *         matching payment gateway parameters could not be found
+     */
+    public PaymentGatewayParameters fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator);
+
+
+    /**
+     * Returns the last payment gateway parameters in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment gateway parameters
+     * @throws NoSuchPaymentGatewayParametersException if a matching payment gateway
+     *             parameters could not be found
+     */
+    public PaymentGatewayParameters findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator)
+            throws NoSuchPaymentGatewayParametersException;
+
+
+    /**
+     * Returns the last payment gateway parameters in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment gateway parameters, or <code>null</code> if a
+     *         matching payment gateway parameters could not be found
+     */
+    public PaymentGatewayParameters fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator);
+
+
+    /**
+     * Returns the payment gateway parameterses before and after the current payment
+     * gateway parameters in the ordered set where companyId = &#63;.
+     *
+     * @param parameterIndex the primary key of the current payment gateway parameters
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next payment gateway parameters
+     * @throws NoSuchPaymentGatewayParametersException if a payment gateway parameters
+     *             with the primary key could not be found
+     */
+    public PaymentGatewayParameters[] findByCompanyId_PrevAndNext(long parameterIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentGatewayParameters> orderByComparator)
+            throws NoSuchPaymentGatewayParametersException;
+
+
+    /**
+     * Removes all the payment gateway parameterses where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of payment gateway parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching payment gateway parameterses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

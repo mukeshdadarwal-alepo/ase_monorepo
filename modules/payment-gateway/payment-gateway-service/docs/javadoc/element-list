@@ -1,0 +1,5 @@
+com.alepo.se.crm.pg.model.impl
+com.alepo.se.crm.pg.service.base
+com.alepo.se.crm.pg.service.impl
+com.alepo.se.crm.pg.service.persistence.impl
+com.alepo.se.crm.pg.service.persistence.impl.constants

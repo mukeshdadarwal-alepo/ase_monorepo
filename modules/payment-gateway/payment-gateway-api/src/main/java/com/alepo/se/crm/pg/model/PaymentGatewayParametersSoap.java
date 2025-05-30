@@ -31,6 +31,7 @@ public class PaymentGatewayParametersSoap implements Serializable
     public static PaymentGatewayParametersSoap toSoapModel(PaymentGatewayParameters model)
     {
         PaymentGatewayParametersSoap soapModel = new PaymentGatewayParametersSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setParameterIndex(model.getParameterIndex());
         soapModel.setGatewayIndex(model.getGatewayIndex());
         soapModel.setParameterName(model.getParameterName());
@@ -95,6 +96,18 @@ public class PaymentGatewayParametersSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setParameterIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -163,6 +176,7 @@ public class PaymentGatewayParametersSoap implements Serializable
         _requestParam = requestParam;
     }
 
+    private long _companyId;
     private long _parameterIndex;
     private long _gatewayIndex;
     private String _parameterName;

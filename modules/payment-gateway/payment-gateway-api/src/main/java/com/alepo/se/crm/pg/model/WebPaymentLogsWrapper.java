@@ -41,6 +41,7 @@ public class WebPaymentLogsWrapper extends BaseModelWrapper<WebPaymentLogs> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("paymentLogIndex", getPaymentLogIndex());
         attributes.put("version", getVersion());
         attributes.put("gatewayIndex", getGatewayIndex());
@@ -66,6 +67,11 @@ public class WebPaymentLogsWrapper extends BaseModelWrapper<WebPaymentLogs> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long paymentLogIndex = (Long) attributes.get("paymentLogIndex");
         if (paymentLogIndex != null)
         {
@@ -168,6 +174,18 @@ public class WebPaymentLogsWrapper extends BaseModelWrapper<WebPaymentLogs> impl
     public double getAmount()
     {
         return model.getAmount();
+    }
+
+
+    /**
+     * Returns the company ID of this web payment logs.
+     *
+     * @return the company ID of this web payment logs
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -403,6 +421,18 @@ public class WebPaymentLogsWrapper extends BaseModelWrapper<WebPaymentLogs> impl
     public void setAmount(double amount)
     {
         model.setAmount(amount);
+    }
+
+
+    /**
+     * Sets the company ID of this web payment logs.
+     *
+     * @param companyId the company ID of this web payment logs
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

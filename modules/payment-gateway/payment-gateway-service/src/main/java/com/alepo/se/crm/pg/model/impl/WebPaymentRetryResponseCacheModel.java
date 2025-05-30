@@ -64,8 +64,10 @@ public class WebPaymentRetryResponseCacheModel implements CacheModel<WebPaymentR
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{responseLogIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", responseLogIndex=");
         sb.append(responseLogIndex);
         sb.append(", paymentLogIndex=");
         sb.append(paymentLogIndex);
@@ -82,6 +84,7 @@ public class WebPaymentRetryResponseCacheModel implements CacheModel<WebPaymentR
     public WebPaymentRetryResponse toEntityModel()
     {
         WebPaymentRetryResponseImpl webPaymentRetryResponseImpl = new WebPaymentRetryResponseImpl();
+        webPaymentRetryResponseImpl.setCompanyId(companyId);
         webPaymentRetryResponseImpl.setResponseLogIndex(responseLogIndex);
         webPaymentRetryResponseImpl.setPaymentLogIndex(paymentLogIndex);
         if (responseString == null)
@@ -108,6 +111,7 @@ public class WebPaymentRetryResponseCacheModel implements CacheModel<WebPaymentR
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         responseLogIndex = objectInput.readLong();
         paymentLogIndex = objectInput.readLong();
         responseString = objectInput.readUTF();
@@ -118,6 +122,7 @@ public class WebPaymentRetryResponseCacheModel implements CacheModel<WebPaymentR
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(responseLogIndex);
         objectOutput.writeLong(paymentLogIndex);
         if (responseString == null)
@@ -131,6 +136,7 @@ public class WebPaymentRetryResponseCacheModel implements CacheModel<WebPaymentR
         objectOutput.writeLong(processingDate);
     }
 
+    public long companyId;
     public long responseLogIndex;
     public long paymentLogIndex;
     public String responseString;

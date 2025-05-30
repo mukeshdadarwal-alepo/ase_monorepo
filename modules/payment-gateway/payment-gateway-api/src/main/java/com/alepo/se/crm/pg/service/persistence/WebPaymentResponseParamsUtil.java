@@ -138,19 +138,279 @@ public class WebPaymentResponseParamsUtil
 
 
     /**
-     * Returns all the web payment response paramses where paymentLogIndex = &#63;.
+     * Returns all the web payment response paramses where paymentLogIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @return the matching web payment response paramses
      */
-    public static List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex)
+    public static List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId)
     {
-        return getPersistence().findByfetchByPaymentLogIndex(paymentLogIndex);
+        return getPersistence().findByfetchByPaymentLogIndex(paymentLogIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the web payment response paramses where paymentLogIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @return the range of matching web payment response paramses
+     */
+    public static List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId, int start, int end)
+    {
+        return getPersistence().findByfetchByPaymentLogIndex(paymentLogIndex, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the web payment response paramses where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching web payment response paramses
+     */
+    public static List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId, int start, int end,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    {
+        return getPersistence().findByfetchByPaymentLogIndex(paymentLogIndex, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the web payment response paramses where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching web payment response paramses
+     */
+    public static List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId, int start, int end,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByfetchByPaymentLogIndex(paymentLogIndex, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first web payment response params in the ordered set where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching web payment response params
+     * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
+     *             params could not be found
+     */
+    public static WebPaymentResponseParams findByfetchByPaymentLogIndex_First(long paymentLogIndex, long companyId,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+            throws com.alepo.se.crm.pg.exception.NoSuchWebPaymentResponseParamsException
+    {
+        return getPersistence().findByfetchByPaymentLogIndex_First(paymentLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first web payment response params in the ordered set where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching web payment response params, or <code>null</code> if a
+     *         matching web payment response params could not be found
+     */
+    public static WebPaymentResponseParams fetchByfetchByPaymentLogIndex_First(long paymentLogIndex, long companyId,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    {
+        return getPersistence().fetchByfetchByPaymentLogIndex_First(paymentLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last web payment response params in the ordered set where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching web payment response params
+     * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
+     *             params could not be found
+     */
+    public static WebPaymentResponseParams findByfetchByPaymentLogIndex_Last(long paymentLogIndex, long companyId,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+            throws com.alepo.se.crm.pg.exception.NoSuchWebPaymentResponseParamsException
+    {
+        return getPersistence().findByfetchByPaymentLogIndex_Last(paymentLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last web payment response params in the ordered set where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching web payment response params, or <code>null</code> if a
+     *         matching web payment response params could not be found
+     */
+    public static WebPaymentResponseParams fetchByfetchByPaymentLogIndex_Last(long paymentLogIndex, long companyId,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    {
+        return getPersistence().fetchByfetchByPaymentLogIndex_Last(paymentLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the web payment response paramses before and after the current web payment
+     * response params in the ordered set where paymentLogIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param parameterIndex the primary key of the current web payment response params
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next web payment response params
+     * @throws NoSuchWebPaymentResponseParamsException if a web payment response params
+     *             with the primary key could not be found
+     */
+    public static WebPaymentResponseParams[] findByfetchByPaymentLogIndex_PrevAndNext(long parameterIndex, long paymentLogIndex, long companyId,
+            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+            throws com.alepo.se.crm.pg.exception.NoSuchWebPaymentResponseParamsException
+    {
+        return getPersistence().findByfetchByPaymentLogIndex_PrevAndNext(parameterIndex, paymentLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the web payment response paramses where paymentLogIndex = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     */
+    public static void removeByfetchByPaymentLogIndex(long paymentLogIndex, long companyId)
+    {
+        getPersistence().removeByfetchByPaymentLogIndex(paymentLogIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of web payment response paramses where paymentLogIndex = &#63;
+     * and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @return the number of matching web payment response paramses
+     */
+    public static int countByfetchByPaymentLogIndex(long paymentLogIndex, long companyId)
+    {
+        return getPersistence().countByfetchByPaymentLogIndex(paymentLogIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the web payment response paramses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching web payment response paramses
+     */
+    public static List<WebPaymentResponseParams> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the web payment response paramses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @return the range of matching web payment response paramses
+     */
+    public static List<WebPaymentResponseParams> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the web payment response paramses where companyId =
      * &#63;.
      *
      * <p>
@@ -165,35 +425,7 @@ public class WebPaymentResponseParamsUtil
      * <code>WebPaymentResponseParamsModelImpl</code>.
      * </p>
      *
-     * @param paymentLogIndex the payment log index
-     * @param start the lower bound of the range of web payment response paramses
-     * @param end the upper bound of the range of web payment response paramses (not
-     *            inclusive)
-     * @return the range of matching web payment response paramses
-     */
-    public static List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, int start, int end)
-    {
-        return getPersistence().findByfetchByPaymentLogIndex(paymentLogIndex, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the web payment response paramses where
-     * paymentLogIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>WebPaymentResponseParamsModelImpl</code>.
-     * </p>
-     *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param start the lower bound of the range of web payment response paramses
      * @param end the upper bound of the range of web payment response paramses (not
      *            inclusive)
@@ -201,16 +433,16 @@ public class WebPaymentResponseParamsUtil
      *            <code>null</code>)
      * @return the ordered range of matching web payment response paramses
      */
-    public static List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, int start, int end,
+    public static List<WebPaymentResponseParams> findByCompanyId(long companyId, int start, int end,
             OrderByComparator<WebPaymentResponseParams> orderByComparator)
     {
-        return getPersistence().findByfetchByPaymentLogIndex(paymentLogIndex, start, end, orderByComparator);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the web payment response paramses where
-     * paymentLogIndex = &#63;.
+     * Returns an ordered range of all the web payment response paramses where companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -224,7 +456,7 @@ public class WebPaymentResponseParamsUtil
      * <code>WebPaymentResponseParamsModelImpl</code>.
      * </p>
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param start the lower bound of the range of web payment response paramses
      * @param end the upper bound of the range of web payment response paramses (not
      *            inclusive)
@@ -233,126 +465,122 @@ public class WebPaymentResponseParamsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching web payment response paramses
      */
-    public static List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, int start, int end,
+    public static List<WebPaymentResponseParams> findByCompanyId(long companyId, int start, int end,
             OrderByComparator<WebPaymentResponseParams> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByfetchByPaymentLogIndex(paymentLogIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * Returns the first web payment response params in the ordered set where companyId =
+     * &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching web payment response params
      * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
      *             params could not be found
      */
-    public static WebPaymentResponseParams findByfetchByPaymentLogIndex_First(long paymentLogIndex,
-            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    public static WebPaymentResponseParams findByCompanyId_First(long companyId, OrderByComparator<WebPaymentResponseParams> orderByComparator)
             throws com.alepo.se.crm.pg.exception.NoSuchWebPaymentResponseParamsException
     {
-        return getPersistence().findByfetchByPaymentLogIndex_First(paymentLogIndex, orderByComparator);
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * Returns the first web payment response params in the ordered set where companyId =
+     * &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching web payment response params, or <code>null</code> if a
      *         matching web payment response params could not be found
      */
-    public static WebPaymentResponseParams fetchByfetchByPaymentLogIndex_First(long paymentLogIndex,
-            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    public static WebPaymentResponseParams fetchByCompanyId_First(long companyId, OrderByComparator<WebPaymentResponseParams> orderByComparator)
     {
-        return getPersistence().fetchByfetchByPaymentLogIndex_First(paymentLogIndex, orderByComparator);
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * Returns the last web payment response params in the ordered set where companyId =
+     * &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching web payment response params
      * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
      *             params could not be found
      */
-    public static WebPaymentResponseParams findByfetchByPaymentLogIndex_Last(long paymentLogIndex,
-            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    public static WebPaymentResponseParams findByCompanyId_Last(long companyId, OrderByComparator<WebPaymentResponseParams> orderByComparator)
             throws com.alepo.se.crm.pg.exception.NoSuchWebPaymentResponseParamsException
     {
-        return getPersistence().findByfetchByPaymentLogIndex_Last(paymentLogIndex, orderByComparator);
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * Returns the last web payment response params in the ordered set where companyId =
+     * &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching web payment response params, or <code>null</code> if a
      *         matching web payment response params could not be found
      */
-    public static WebPaymentResponseParams fetchByfetchByPaymentLogIndex_Last(long paymentLogIndex,
-            OrderByComparator<WebPaymentResponseParams> orderByComparator)
+    public static WebPaymentResponseParams fetchByCompanyId_Last(long companyId, OrderByComparator<WebPaymentResponseParams> orderByComparator)
     {
-        return getPersistence().fetchByfetchByPaymentLogIndex_Last(paymentLogIndex, orderByComparator);
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
      * Returns the web payment response paramses before and after the current web payment
-     * response params in the ordered set where paymentLogIndex = &#63;.
+     * response params in the ordered set where companyId = &#63;.
      *
      * @param parameterIndex the primary key of the current web payment response params
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next web payment response params
      * @throws NoSuchWebPaymentResponseParamsException if a web payment response params
      *             with the primary key could not be found
      */
-    public static WebPaymentResponseParams[] findByfetchByPaymentLogIndex_PrevAndNext(long parameterIndex, long paymentLogIndex,
+    public static WebPaymentResponseParams[] findByCompanyId_PrevAndNext(long parameterIndex, long companyId,
             OrderByComparator<WebPaymentResponseParams> orderByComparator)
             throws com.alepo.se.crm.pg.exception.NoSuchWebPaymentResponseParamsException
     {
-        return getPersistence().findByfetchByPaymentLogIndex_PrevAndNext(parameterIndex, paymentLogIndex, orderByComparator);
+        return getPersistence().findByCompanyId_PrevAndNext(parameterIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the web payment response paramses where paymentLogIndex = &#63; from
-     * the database.
+     * Removes all the web payment response paramses where companyId = &#63; from the
+     * database.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      */
-    public static void removeByfetchByPaymentLogIndex(long paymentLogIndex)
+    public static void removeByCompanyId(long companyId)
     {
-        getPersistence().removeByfetchByPaymentLogIndex(paymentLogIndex);
+        getPersistence().removeByCompanyId(companyId);
     }
 
 
     /**
-     * Returns the number of web payment response paramses where paymentLogIndex = &#63;.
+     * Returns the number of web payment response paramses where companyId = &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @return the number of matching web payment response paramses
      */
-    public static int countByfetchByPaymentLogIndex(long paymentLogIndex)
+    public static int countByCompanyId(long companyId)
     {
-        return getPersistence().countByfetchByPaymentLogIndex(paymentLogIndex);
+        return getPersistence().countByCompanyId(companyId);
     }
 
 
