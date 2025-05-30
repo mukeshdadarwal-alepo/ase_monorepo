@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes","url":"allclasses-index.html"},{"p":"com.alepo.se.crm.pg.web.portlet","l":"PaymentGatewayAction"}]
