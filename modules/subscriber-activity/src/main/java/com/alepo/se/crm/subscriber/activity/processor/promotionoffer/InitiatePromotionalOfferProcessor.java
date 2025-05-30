@@ -30,21 +30,25 @@ import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Map.Entry;
 import java.util.UUID;
 
 import org.apache.commons.collections.CollectionUtils;
-import org.apache.log4j.MDC;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -72,6 +76,7 @@ public class InitiatePromotionalOfferProcessor implements Runnable
     private DelegateContext ctx = new DelegateContext();
     private UserThreadObject userThreadObject;
     private String requestId;
+    private long companyId;
 
 
     /**
@@ -87,11 +92,12 @@ public class InitiatePromotionalOfferProcessor implements Runnable
      * @AIGeneratedComment.
      */
     public InitiatePromotionalOfferProcessor(DelegateContext context, DelegateResponse delegateResponse, String requestId,
-            UserThreadObject userThreadObject)
+            UserThreadObject userThreadObject, long companyId)
     {
         this.ctx = context;
         this.requestId = requestId;
         this.userThreadObject = userThreadObject;
+        this.companyId = companyId;
     }
 
 
@@ -105,9 +111,25 @@ public class InitiatePromotionalOfferProcessor implements Runnable
     @Override
     public void run()
     {
-        MDC.put("RequestId", requestId);
-        UserObjectThreadLocal.setObject(this.userThreadObject);
-        InitiatePromotionalOfferProcessor.initiatePromotionalOffer(ctx);
+        try
+        {
+            MDCHelper.put("RequestId", requestId);
+            MDCHelper.put("companyId", Long.toString(companyId));
+            Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                    .ifPresent(webId -> MDCHelper.put("webId", webId));
+            CompanyThreadLocal.setCompanyId(companyId);
+            UserObjectThreadLocal.setObject(this.userThreadObject);
+            InitiatePromotionalOfferProcessor.initiatePromotionalOffer(ctx);
+        }
+        finally
+        {
+            this.requestId = null;
+            this.companyId = 0;
+            this.userThreadObject = null;
+            this.ctx = null;
+            CompanyThreadLocal.setCompanyId(0L);
+            UserObjectThreadLocal.remove();
+        }
     }
 
 

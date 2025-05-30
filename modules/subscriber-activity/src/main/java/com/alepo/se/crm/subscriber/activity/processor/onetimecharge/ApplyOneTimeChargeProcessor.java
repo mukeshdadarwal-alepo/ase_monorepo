@@ -17,6 +17,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.osgi.service.component.annotations.Component;
@@ -107,7 +108,7 @@ public class ApplyOneTimeChargeProcessor extends RequestProcessorAbstract
             else
             {
                 String chargeName = String.valueOf(ctx.getValue("ChargePolicyName"));
-                ChargePolicy charge = ChargePolicyUtil.findByChargePolicyName(chargeName);
+                ChargePolicy charge = ChargePolicyUtil.findByChargePolicyName(chargeName, CompanyThreadLocal.getCompanyId());
                 if (totalcharge < 0)
                 {
                     totalcharge = (float) charge.getCharge();

@@ -2,22 +2,24 @@ package com.alepo.se.crm.subscriber.activity.processor.dunning;
 
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
-
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 
 
 /**
@@ -37,10 +39,11 @@ public class ChildDunningBatchThread implements Runnable
     List<Subscriber> subSetOfChilds;
     String operationName, operationType, action, transactionId;
     private UserThreadObject userThreadObject;
+    private long companyId;
 
 
     ChildDunningBatchThread(List<Subscriber> subSetOfChilds, String operationName, String operationType, String action, String transactionId,
-            UserThreadObject userThreadObject)
+            UserThreadObject userThreadObject, long companyId)
     {
         this.subSetOfChilds = subSetOfChilds;
         this.operationName = operationName;
@@ -49,6 +52,7 @@ public class ChildDunningBatchThread implements Runnable
         this.transactionId = transactionId;
         //
         this.userThreadObject = userThreadObject;
+        this.companyId = companyId;
     }
 
 
@@ -62,35 +66,54 @@ public class ChildDunningBatchThread implements Runnable
     @Override
     public void run()
     {
-        MDC.put("RequestId", this.transactionId);
-        MDC.put("instanceId", Subsystem.INSTANCE_ID);
-        UserObjectThreadLocal.setObject(this.userThreadObject);
-        for (Subscriber childSubscriber : subSetOfChilds)
+        try
         {
-            try
+            MDCHelper.put("RequestId", this.transactionId);
+            MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
+            MDCHelper.put("companyId", Long.toString(companyId));
+            Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                    .ifPresent(webId -> MDCHelper.put("webId", webId));
+            CompanyThreadLocal.setCompanyId(companyId);
+            UserObjectThreadLocal.setObject(this.userThreadObject);
+            for (Subscriber childSubscriber : subSetOfChilds)
             {
-                logger.info("ChildSubscriber :" + childSubscriber.getSubscriberId() + " transactionId: " + this.transactionId);
-                SubscriberDetail childSubscriberDetail = childSubscriber.fetchSubscriberDetail();
-                if (!childSubscriberDetail.isPaymentResponsible())
+                try
                 {
-                    DelegateContext childDunningCtx = new DelegateContext();
-                    childDunningCtx.setOperationCode(operationName);
-                    childDunningCtx.setValue("subscriberId", childSubscriber.getSubscriberId());
-                    childDunningCtx.setValue("operationCommand", operationType);
-                    childDunningCtx.setValue("operationComment", "Dunning operation called for " + operationType);
-                    childDunningCtx.setValue("transactionId", this.transactionId);
-                    if (StringUtils.isNotEmpty(action))
+                    logger.info("ChildSubscriber :" + childSubscriber.getSubscriberId() + " transactionId: " + this.transactionId);
+                    SubscriberDetail childSubscriberDetail = childSubscriber.fetchSubscriberDetail();
+                    if (!childSubscriberDetail.isPaymentResponsible())
                     {
-                        childDunningCtx.setValue("action", action);
+                        DelegateContext childDunningCtx = new DelegateContext();
+                        childDunningCtx.setOperationCode(operationName);
+                        childDunningCtx.setValue("subscriberId", childSubscriber.getSubscriberId());
+                        childDunningCtx.setValue("operationCommand", operationType);
+                        childDunningCtx.setValue("operationComment", "Dunning operation called for " + operationType);
+                        childDunningCtx.setValue("transactionId", this.transactionId);
+                        if (StringUtils.isNotEmpty(action))
+                        {
+                            childDunningCtx.setValue("action", action);
+                        }
+                        DelegateHandler.getInstance().process(childDunningCtx, "setChildDunningStatus");
                     }
-                    DelegateHandler.getInstance().process(childDunningCtx, "setChildDunningStatus");
+                }
+                catch (PortalException | SystemException e)
+                {
+                    logger.error(" Error occurred while processing child subscriber");
+                    logger.debug(" Child Subscriber Dunning Failed For : " + childSubscriber.getSubscriberId());
                 }
             }
-            catch (PortalException | SystemException e)
-            {
-                logger.error(" Error occurred while processing child subscriber");
-                logger.debug(" Child Subscriber Dunning Failed For : " + childSubscriber.getSubscriberId());
-            }
+        }
+        finally
+        {
+            this.companyId = 0;
+            this.userThreadObject = null;
+            this.subSetOfChilds = null;
+            this.operationName = null;
+            this.operationType = null;
+            this.action = null;
+            this.transactionId = null;
+            CompanyThreadLocal.setCompanyId(0L);
+            UserObjectThreadLocal.remove();
         }
     }
 }

@@ -125,7 +125,7 @@ public class CheckAndValidateValuesProcessor extends RequestProcessorAbstract
                 }
             }
         }
-        if(!StringUtils.isEmpty(ctx.getStringValue("ConfirmPassword")))
+        if (!StringUtils.isEmpty(ctx.getStringValue("ConfirmPassword")))
         {
             if (!ctx.getStringValue("Password").equals(ctx.getStringValue("ConfirmPassword")))
             {
@@ -172,12 +172,9 @@ public class CheckAndValidateValuesProcessor extends RequestProcessorAbstract
                 String userSubCategory = ctx.getStringValue("userSubCategory");
                 if (StringUtils.isNotBlank(userSubCategory))
                 {
-                    // Check if any of these subcategories match the input
-                    // subcategory. If match found, set the category as subCategoryKey
-                    String subCategoryKey = userSubCategoryMap.entrySet().stream()
-                            .filter(e -> Arrays.asList(e.getValue().split(",")).contains(userSubCategory)).map(Map.Entry::getKey).findFirst()
-                            .orElse(StringPool.BLANK);
-                    if (StringUtils.isBlank(subCategoryKey) || !userCategory.equals(subCategoryKey))
+                    String subCategories = userSubCategoryMap.get(userCategory);
+                    if (StringUtils.isBlank(subCategories)
+                            || !Arrays.asList(subCategories.split(",")).stream().map(String::trim).anyMatch(sc -> sc.equals(userSubCategory.trim())))
                     {
                         logger.debug("User subcategory not configured with category.");
                         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_USER_SUBCATEGORY_NOT_CONFIGURED_WITH_CATAGORY);

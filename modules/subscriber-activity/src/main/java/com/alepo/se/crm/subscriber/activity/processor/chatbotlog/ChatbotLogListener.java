@@ -9,6 +9,7 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Arrays;
 import java.util.List;
@@ -95,7 +96,7 @@ public class ChatbotLogListener implements DelegatePostOperationListener
                 if (chatbotOperationsList.contains(operation))
                 {
                     logger.info("Called ChatbotLogListener");
-                    ChatbotLogProcessor chatbotLogProcessor = new ChatbotLogProcessor(ctx, response);
+                    ChatbotLogProcessor chatbotLogProcessor = new ChatbotLogProcessor(ctx, response, CompanyThreadLocal.getCompanyId());
                     executor.execute(chatbotLogProcessor);
                 }
             }

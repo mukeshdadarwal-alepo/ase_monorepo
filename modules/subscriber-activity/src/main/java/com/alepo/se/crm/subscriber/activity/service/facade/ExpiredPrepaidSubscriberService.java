@@ -6,6 +6,7 @@ import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.DateFormat;
@@ -147,7 +148,8 @@ public class ExpiredPrepaidSubscriberService
         {
             for (int i = 0; i < maxCount; i += perThreadRecords)
             {
-                executor.execute(new ExpirePrepaidSubscriberServiceExecutor(i, perThreadRecords, schedulerRunOn, queryId));
+                executor.execute(
+                        new ExpirePrepaidSubscriberServiceExecutor(i, perThreadRecords, schedulerRunOn, queryId, CompanyThreadLocal.getCompanyId()));
             }
         }
         executor.shutdown();

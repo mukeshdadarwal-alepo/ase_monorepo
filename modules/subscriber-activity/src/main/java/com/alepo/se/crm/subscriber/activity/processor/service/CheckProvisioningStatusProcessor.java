@@ -143,7 +143,7 @@ public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
     public void checkProvStatusForCommand(String provisioningCommand, Subscriber subscriber) throws SystemException, AlepoRollBackException
     {
         List<Object> provisioningParameters = CustomQueryLocalServiceUtil
-                .queryResultSet("SELECT PROVISIONINGTARGETINDEX  FROM provisioningtargets where ACTIVE=1", 50);
+                .queryResultSet("SELECT PROVISIONINGTARGETINDEX  FROM provisioningtargets where companyId=${CompanyId} and ACTIVE=1", 50);
         String provisioningStatusQuery = SqlQueriesUtil.getInstance().getQuery("PROVISIONINGSTATUS.COMMAND");
         long subscriberIndex = subscriber.getSubscriberIndex();
         provisioningStatusQuery = provisioningStatusQuery.replace("@USERINDEX@", "" + subscriberIndex);

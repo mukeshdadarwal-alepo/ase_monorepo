@@ -287,10 +287,10 @@ public class SwitchProductEOPFacade
             throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_ROLLOVER_BALANCE);
         }
     }
-    
+
+
     public DelegateResponse prepareSwitchProductConfigContextForEOP(DelegateContext ctx)
     {
         return new SwitchProductFacade(ctx.getOperationCode()).createContextToGetCancellableService(ctx);
     }
-
 }

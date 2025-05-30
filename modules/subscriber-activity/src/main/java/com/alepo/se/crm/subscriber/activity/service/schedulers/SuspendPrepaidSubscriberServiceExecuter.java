@@ -15,6 +15,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
@@ -46,6 +47,7 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
     private String queryId;
     private int prepaidAccountFullSuspensionAfterDays;
     String subscriptionTypesForPartialSuspension = ConfUtil.getInstance().getKeyValue("Misc", "subscriptionTypesForPartialSuspension", "admin.conf");
+    private long companyId;
 
 
     /**
@@ -64,13 +66,14 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
      * @AIGeneratedComment.
      */
     public SuspendPrepaidSubscriberServiceExecuter(int startIndex, int endIndex, Date schedulerRunOn, String queryId,
-            int prepaidAccountFullSuspensionAfterDays)
+            int prepaidAccountFullSuspensionAfterDays, long companyId)
     {
         this.offset = startIndex;
         this.limit = endIndex;
         this.queryId = queryId;
         this.schedulerRunOn = schedulerRunOn;
         this.prepaidAccountFullSuspensionAfterDays = prepaidAccountFullSuspensionAfterDays;
+        this.companyId = companyId;
     }
 
 
@@ -105,6 +108,7 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             List<Object[]> extractedList = getSuspendServicesList();
             logger.trace("extracted list for qualified records" + extractedList.size());
             Long userIndex;
@@ -149,6 +153,16 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
         catch (Exception e)
         {
             logger.error("erorr in expireing subscriber service " + e.getMessage());
+        }
+        finally
+        {
+            this.offset = 0;
+            this.limit = 0;
+            this.queryId = null;
+            this.schedulerRunOn = null;
+            this.prepaidAccountFullSuspensionAfterDays = 0;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 

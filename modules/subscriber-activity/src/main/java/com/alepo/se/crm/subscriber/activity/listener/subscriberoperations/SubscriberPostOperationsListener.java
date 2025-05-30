@@ -5,16 +5,17 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.apache.log4j.MDC;
 import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -94,8 +95,8 @@ public class SubscriberPostOperationsListener implements DelegatePostOperationLi
         logger.debug("SubscriberPostOperationsListener called");
         if (response != null && response.getStatusCode() != null && response.getStatusCode() == 0)
         {
-            String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
-            SubscriberPostOperationsUtil util = new SubscriberPostOperationsUtil(ctx, requestId);
+            String requestId = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
+            SubscriberPostOperationsUtil util = new SubscriberPostOperationsUtil(ctx, requestId, CompanyThreadLocal.getCompanyId());
             CompletableFuture.runAsync(util, executor);
         }
     }

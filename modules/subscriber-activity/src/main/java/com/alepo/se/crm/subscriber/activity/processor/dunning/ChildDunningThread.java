@@ -1,23 +1,25 @@
 package com.alepo.se.crm.subscriber.activity.processor.dunning;
 
 import com.alepo.se.crm.subscriber.model.Subscriber;
-
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
-
-import org.apache.log4j.MDC;
 
 
 /**
@@ -36,6 +38,7 @@ public class ChildDunningThread extends Thread
     DelegateContext ctx;
     Subscriber parentSubscriber;
     String transactionId;
+    private long companyId;
     //
     private UserThreadObject userThreadObject;
 
@@ -53,12 +56,14 @@ public class ChildDunningThread extends Thread
      *
      * @AIGeneratedComment.
      */
-    public ChildDunningThread(Subscriber parentSubscriber, DelegateContext ctx, String transactionId, UserThreadObject userThreadObject)
+    public ChildDunningThread(Subscriber parentSubscriber, DelegateContext ctx, String transactionId, UserThreadObject userThreadObject,
+            long companyId)
     {
         this.ctx = ctx;
         this.parentSubscriber = parentSubscriber;
         this.transactionId = transactionId;
         this.userThreadObject = userThreadObject;
+        this.companyId = companyId;
     }
 
 
@@ -72,49 +77,63 @@ public class ChildDunningThread extends Thread
     @Override
     public void run()
     {
-        MDC.put("subscriberIndex", parentSubscriber.getSubscriberIndex());
-        MDC.put("subscriberId", parentSubscriber.getSubscriberId());
-        MDC.put("RequestId", transactionId);
-        MDC.put("instanceId", Subsystem.INSTANCE_ID);
-        UserObjectThreadLocal.setObject(this.userThreadObject);
-        //
-        String operationType = String.valueOf(ctx.getStringValue("operationType"));
-        String operationName = String.valueOf(ctx.getStringValue("operationType"));
-        String action = String.valueOf(ctx.getStringValue("action"));
-        if (operationType.equalsIgnoreCase("dunning") || operationType.equalsIgnoreCase("serviceDeactivation")
-                || "revokeSuspention".equalsIgnoreCase(ctx.getStringValue("operationName")))
+        try
         {
-            operationName = String.valueOf(ctx.getStringValue("operationName"));
-        }
-        logger.info("Dunning processing childs Of " + parentSubscriber.getSubscriberId());
-        List<Subscriber> fetchChlidSubscribersList = parentSubscriber.fetchChlidSubscribers();
-        ExecutorService executor = Executors.newFixedThreadPool(5, new ChildDunningThreadFactory());
-        int minCount = 0;
-        int maxCount = fetchChlidSubscribersList.size();
-        int perThreadCount = 10;
-        for (int i = minCount; i < maxCount; i += perThreadCount)
-        {
-            List<Subscriber> subSetOfChilds = new ArrayList<>();
-            try
+            MDCHelper.put("subscriberIndex", Long.toString(parentSubscriber.getSubscriberIndex()));
+            MDCHelper.put("subscriberId", parentSubscriber.getSubscriberId());
+            MDCHelper.put("RequestId", transactionId);
+            MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
+            MDCHelper.put("companyId", Long.toString(companyId));
+            Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                    .ifPresent(webId -> MDCHelper.put("webId", webId));
+            UserObjectThreadLocal.setObject(this.userThreadObject);
+            CompanyThreadLocal.setCompanyId(companyId);
+            String operationType = String.valueOf(ctx.getStringValue("operationType"));
+            String operationName = String.valueOf(ctx.getStringValue("operationType"));
+            String action = String.valueOf(ctx.getStringValue("action"));
+            if (operationType.equalsIgnoreCase("dunning") || operationType.equalsIgnoreCase("serviceDeactivation")
+                    || "revokeSuspention".equalsIgnoreCase(ctx.getStringValue("operationName")))
             {
-                int endIndex = (i - 1) + perThreadCount;
-                logger.debug("Start : " + i + " 1 maxCount " + maxCount + " endIndex :" + endIndex);
-                if (maxCount < endIndex)
+                operationName = String.valueOf(ctx.getStringValue("operationName"));
+            }
+            logger.info("Dunning processing childs Of " + parentSubscriber.getSubscriberId());
+            List<Subscriber> fetchChlidSubscribersList = parentSubscriber.fetchChlidSubscribers();
+            ExecutorService executor = Executors.newFixedThreadPool(5, new ChildDunningThreadFactory());
+            int minCount = 0;
+            int maxCount = fetchChlidSubscribersList.size();
+            int perThreadCount = 10;
+            for (int i = minCount; i < maxCount; i += perThreadCount)
+            {
+                List<Subscriber> subSetOfChilds = new ArrayList<>();
+                try
                 {
-                    logger.debug("In If");
-                    endIndex = maxCount - 1;
+                    int endIndex = (i - 1) + perThreadCount;
+                    logger.debug("Start : " + i + " 1 maxCount " + maxCount + " endIndex :" + endIndex);
+                    if (maxCount < endIndex)
+                    {
+                        logger.debug("In If");
+                        endIndex = maxCount - 1;
+                    }
+                    logger.debug("2 maxCount " + maxCount + " endIndex :" + endIndex);
+                    subSetOfChilds = this.getSubSetOfChilds(fetchChlidSubscribersList, i, endIndex);
+                    executor.execute(new ChildDunningBatchThread(subSetOfChilds, operationName, operationType, action, this.transactionId,
+                            this.userThreadObject, CompanyThreadLocal.getCompanyId()));
                 }
-                logger.debug("2 maxCount " + maxCount + " endIndex :" + endIndex);
-                subSetOfChilds = this.getSubSetOfChilds(fetchChlidSubscribersList, i, endIndex);
-                executor.execute(
-                        new ChildDunningBatchThread(subSetOfChilds, operationName, operationType, action, this.transactionId, this.userThreadObject));
+                catch (RuntimeException e)
+                {
+                    logger.error("RuntimeException exception occurred while processing " + parentSubscriber + subSetOfChilds);
+                }
             }
-            catch (RuntimeException e)
-            {
-                logger.error("RuntimeException exception occurred while processing " + parentSubscriber + subSetOfChilds);
-            }
+            executor.shutdown();
         }
-        executor.shutdown();
+        finally
+        {
+            this.companyId = 0;
+            this.ctx = null;
+            this.transactionId = null;
+            UserObjectThreadLocal.remove();
+            CompanyThreadLocal.setCompanyId(0L);
+        }
     }
 
 

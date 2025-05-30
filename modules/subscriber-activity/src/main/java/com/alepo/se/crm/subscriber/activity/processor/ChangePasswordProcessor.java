@@ -65,9 +65,9 @@ public class ChangePasswordProcessor extends RequestProcessorAbstract
         try
         {
             String newPassword = ctx.getStringValue("password");
-
             // Add password length validation
-            if (newPassword != null && newPassword.length() > 60) {
+            if (newPassword != null && newPassword.length() > 60)
+            {
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PASSWORD_LENGTH_EXCEEDED);
                 return response;
             }

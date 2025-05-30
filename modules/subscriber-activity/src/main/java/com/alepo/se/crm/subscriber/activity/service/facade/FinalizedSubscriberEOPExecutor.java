@@ -6,6 +6,7 @@ import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.UUID;
 
@@ -28,10 +29,11 @@ import org.json.JSONException;
 public class FinalizedSubscriberEOPExecutor implements Runnable
 {
 
-    Object[] string;
-    AlepoRESTClient alepoRest;
-    ProvisioningTargets provisioningTarget;
-    String ffmJobDefiniation;
+    private Object[] string;
+    private AlepoRESTClient alepoRest;
+    private ProvisioningTargets provisioningTarget;
+    private String ffmJobDefiniation;
+    private long companyId;
     private Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
@@ -49,12 +51,13 @@ public class FinalizedSubscriberEOPExecutor implements Runnable
      * @AIGeneratedComment.
      */
     public FinalizedSubscriberEOPExecutor(Object[] string, AlepoRESTClient alepoRest, ProvisioningTargets provisioningTarget,
-            String ffmJobDefiniation)
+            String ffmJobDefiniation, long companyId)
     {
         this.string = string;
         this.alepoRest = alepoRest;
         this.provisioningTarget = provisioningTarget;
         this.ffmJobDefiniation = ffmJobDefiniation;
+        this.companyId = companyId;
     }
 
 
@@ -69,6 +72,7 @@ public class FinalizedSubscriberEOPExecutor implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             com.liferay.portal.kernel.json.JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
             jsonObject.put("SUBSCRIBERINDEX", string[0]);
             jsonObject.put("transactionId", UUID.randomUUID().toString());
@@ -80,6 +84,15 @@ public class FinalizedSubscriberEOPExecutor implements Runnable
         catch (JSONException e)
         {
             logger.error(e.getMessage());
+        }
+        finally
+        {
+            this.string = null;
+            this.alepoRest = null;
+            this.provisioningTarget = null;
+            this.ffmJobDefiniation = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 }

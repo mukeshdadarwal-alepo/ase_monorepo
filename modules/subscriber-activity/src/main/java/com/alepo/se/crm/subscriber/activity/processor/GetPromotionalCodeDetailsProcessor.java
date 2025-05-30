@@ -128,8 +128,8 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessorAbstract
                     for (String PT : planTagList)
                         tokenArray.put(PT);
                     planObj.getPlanIndex();
-                    String query = "select serviceoptions.PROVIDESTOKENS from serviceoptions left join planserviceoptions on serviceoptions.SERVICEOPTIONINDEX=planserviceoptions.SERVICEOPTIONINDEX\r\n"
-                            + "where  planserviceoptions.PLANINDEX=" + planObj.getPlanIndex();
+                    String query = "select serviceoptions.PROVIDESTOKENS from serviceoptions left join planserviceoptions on serviceoptions.SERVICEOPTIONINDEX=planserviceoptions.SERVICEOPTIONINDEX and serviceoptions.companyId = planserviceoptions.companyId where serviceoptions.companyId = ${CompanyId} and planserviceoptions.PLANINDEX="
+                            + planObj.getPlanIndex();
                     List<String> subscripTionTOKENS = (List) CustomQueryLocalServiceUtil.queryResultSet(query, 1000);
                     for (String sToken : subscripTionTOKENS)
                     {

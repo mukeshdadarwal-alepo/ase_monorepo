@@ -11,6 +11,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Collections;
@@ -40,9 +41,9 @@ public final class PrepaidSubscriberPromotionalAllowances
 
     // class memory resources
     private static Log logger = LogFactoryUtil.getLog(PrepaidSubscriberPromotionalAllowances.class);
-    private static String usersQuery = "select us.userIndex , opt.SERVICEOPTIONNAME , txn.STARTDATE from users us join servicestransactions txn on txn.USERINDEX=us.userIndex join serviceoptions opt on opt.SERVICEOPTIONINDEX=txn.SERVICEOPTIONINDEX where us.AccountStatus not in (5,10,11) and txn.STATE = 0 and date(us.EXPIRYDATE) > date(now()) and opt.SERVICEOPTIONNAME in (";
-    private static String instancesQuery = "select instance.BANKINSTANCEINDEX , bkt.BANKNAME , instance.VALIDITYDATE , instance.balance ,instance.STARTDATE from bankinstances instance join banktypes bkt on bkt.BANKTYPEINDEX=instance.BANKTYPEINDEX where instance.ISUNLIMITEDBANK=0 and date(now()) >= date(instance.VALIDITYDATE) and instance.CRMSYSTEMID=";
-    private static String usersCountQuery = "select count(*) from users us join servicestransactions txn on txn.USERINDEX=us.userIndex join serviceoptions opt on opt.SERVICEOPTIONINDEX=txn.SERVICEOPTIONINDEX where us.AccountStatus not in (5,10,11) and txn.STATE = 0 and date(us.EXPIRYDATE) > date(now()) and opt.SERVICEOPTIONNAME in (";
+    private static String usersQuery = "select us.userIndex, opt.SERVICEOPTIONNAME, txn.STARTDATE from users us join servicestransactions txn on txn.USERINDEX=us.userIndex join serviceoptions opt on opt.SERVICEOPTIONINDEX=txn.SERVICEOPTIONINDEX where us.companyId = ${CompanyId} and txn.companyId = ${CompanyId} and opt.companyId = ${CompanyId} and us.AccountStatus not in (5,10,11) and txn.STATE = 0 and date(us.EXPIRYDATE) > date(now()) and opt.SERVICEOPTIONNAME in (";
+    private static String instancesQuery = "select instance.BANKINSTANCEINDEX, bkt.BANKNAME, instance.VALIDITYDATE, instance.balance, instance.STARTDATE from bankinstances instance join banktypes bkt on bkt.BANKTYPEINDEX=instance.BANKTYPEINDEX where instance.companyId = ${CompanyId} and bkt.companyId = ${CompanyId} and instance.ISUNLIMITEDBANK=0 and date(now()) >= date(instance.VALIDITYDATE) and instance.CRMSYSTEMID=";
+    private static String usersCountQuery = "select count(*) from users us join servicestransactions txn on txn.USERINDEX=us.userIndex join serviceoptions opt on opt.SERVICEOPTIONINDEX=txn.SERVICEOPTIONINDEX where us.companyId = ${CompanyId} and txn.companyId = ${CompanyId} and opt.companyId = ${CompanyId} and us.AccountStatus not in (5,10,11) and txn.STATE = 0 and date(us.EXPIRYDATE) > date(now()) and opt.SERVICEOPTIONNAME in (";
     private static OperationsEvent event;
     /**
      * An AtomicInteger used for maintaining a thread-safe incremental count. This may be
@@ -159,9 +160,11 @@ public final class PrepaidSubscriberPromotionalAllowances
         for (int startLimit = 0; startLimit < usersCount; startLimit += batchSize)
         {
             List<Object> usersList = fetchUsersToProcess(startLimit, batchSize);
+            long companyId = CompanyThreadLocal.getCompanyId();
             for (Object user : usersList)
             {
-                this.executor.execute(new PromotionalAllowancesExecutor(instancesQuery, event, user, serviceOptNameAndBanksMap, userThreadObject));
+                this.executor.execute(
+                        new PromotionalAllowancesExecutor(instancesQuery, event, user, serviceOptNameAndBanksMap, userThreadObject, companyId));
             }
         }
         this.executor.shutdown();
@@ -191,7 +194,7 @@ public final class PrepaidSubscriberPromotionalAllowances
             String queryToExecute = usersCountQuery + promotionalServiceOpts + " )";
             logger.debug("Query To Execute : " + queryToExecute);
             List<Object> count = CustomQueryLocalServiceUtil.queryResultSet(queryToExecute, 1);
-            return count.isEmpty() ? 0 : GetterUtil.getInteger(String.valueOf(count.get(0)));
+            return count.isEmpty() ? 0 : GetterUtil.getInteger(String.valueOf(count));
         }
         catch (SystemException e)
         {

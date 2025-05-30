@@ -8,6 +8,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -33,7 +34,7 @@ public class BatchSubscriberTagHandler
 {
 
     private static Log logger = LogFactoryUtil.getLog(BatchSubscriberTagHandler.class);
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
+    private int threadCount;
 
 
     /**
@@ -45,6 +46,7 @@ public class BatchSubscriberTagHandler
      */
     private BatchSubscriberTagHandler()
     {
+        threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     }
 
 
@@ -117,7 +119,7 @@ public class BatchSubscriberTagHandler
             for (long i = minCount; i <= maxCount; i += perThreadUpdates)
             {
                 DelegateContext deepCopyContext = cloneContext(context);
-                executor.execute(new SubscriberTagThread(tag, i, ((i - 1) + perThreadUpdates), deepCopyContext));
+                executor.execute(new SubscriberTagThread(tag, i, ((i - 1) + perThreadUpdates), deepCopyContext, CompanyThreadLocal.getCompanyId()));
             }
         }
         executor.shutdown();
@@ -228,18 +230,6 @@ public class BatchSubscriberTagHandler
          * @AIGeneratedComment.
          */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
-        /**
-         * Constructor for the UpdateThreadFactory class. Initializes a new instance of
-         * the factory used for creating threads.
-         *
-         * @AIGeneratedComment.
-         */
-        public UpdateThreadFactory()
-        {
-            logger.info("Initialized Provisioning ExecutorService with [" + threadCount + "] threads");
-        }
 
 
         /**

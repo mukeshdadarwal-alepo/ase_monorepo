@@ -45,6 +45,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 
@@ -94,7 +95,7 @@ public class InventoryTransferFacade
      */
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     private static final String inventoryLockInsert = "insert into inventoryLockRecords values ";
-    private static final String inventoryLockDelete = "delete from inventoryLockRecords where inventoryIndex in (";
+    private static final String inventoryLockDelete = "delete from inventoryLockRecords where companyId=${CompanyId} and inventoryIndex in (";
 
 
     /**
@@ -373,7 +374,7 @@ public class InventoryTransferFacade
                 inventoryTransferTaskExecutor.shutdownNow();
                 throw new AlepoCustomException(context.getOperationCode(), inventoryTransferTaskData.getErrorMessageKey());
             }
-            InventoryTransferTask inventoryTransferTask = new InventoryTransferTask(inventoryIndex);
+            InventoryTransferTask inventoryTransferTask = new InventoryTransferTask(inventoryIndex, CompanyThreadLocal.getCompanyId());
             inventoryTransferTaskExecutor.execute(inventoryTransferTask);
         }
         try
@@ -621,55 +622,59 @@ public class InventoryTransferFacade
      *
      * @AIGeneratedComment.
      */
-    public void validateTransferAllowed(DelegateContext ctx) throws SystemException, AlepoCustomException {
+    public void validateTransferAllowed(DelegateContext ctx) throws SystemException, AlepoCustomException
+    {
         Affiliates transferFrom = null, transferTo = null;
-        try {
+        try
+        {
             String transferFromValue = String.valueOf(ctx.getValue("transferFrom", ""));
             String transferToValue = String.valueOf(ctx.getValue("transferTo", ""));
             transferFrom = AffiliatesLocalServiceUtil.getAffiliates(transferFromValue);
             transferTo = AffiliatesLocalServiceUtil.getAffiliates(transferToValue);
-        } catch (SystemException e) {
+        }
+        catch (SystemException e)
+        {
             logger_.info("SystemException occurred while retrieving affiliates: " + e.getMessage());
         }
-
-        if (transferFrom != null && transferTo != null) {
-            if (transferFrom.getAffiliateName().equals(transferTo.getAffiliateName())) {
+        if (transferFrom != null && transferTo != null)
+        {
+            if (transferFrom.getAffiliateName().equals(transferTo.getAffiliateName()))
+            {
                 throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_AIRTIME_TRANSFER_SAME_AFFILIATE);
             }
             boolean isExternalToInternal = transferFrom.getPartnerType() == 3 && transferTo.getPartnerType() == 1;
             final Affiliates finalTransferTo = transferTo;
-            
             List<Affiliates> upwardHierarchyList = AffiliateHierarchyLocalServiceUtil.getUpwardsAffiliateHierarchy(transferFrom.getAffiliateIndex());
             logger_.info("Upward Hierarchy Affiliates for transferFrom (" + transferFrom.getAffiliateIndex() + "):");
-            
-            for (Affiliates affiliate : upwardHierarchyList) {
+            for (Affiliates affiliate : upwardHierarchyList)
+            {
                 logger_.info("Affiliate in Upward Hierarchy: " + affiliate.getAffiliateName());
             }
-            
             boolean isDestinationInUpwardHierarchy = upwardHierarchyList.stream()
                     .anyMatch(affiliate -> affiliate.getAffiliateName().equals(finalTransferTo.getAffiliateName()));
             String childHierarchyData = AffiliateHierarchyLocalServiceUtil.getChildHierarchyData(transferFrom.getAffiliateIndex());
             boolean isDestinationChildAffiliate = childHierarchyData.contains(finalTransferTo.getAffiliateName());
-
             if (!isDestinationInUpwardHierarchy && !isDestinationChildAffiliate
-                    && !StockTransferPolicyLocalServiceUtil.isAllowedOutsideHierarchcy(transferFrom.getAffiliateIndex())) {
+                    && !StockTransferPolicyLocalServiceUtil.isAllowedOutsideHierarchcy(transferFrom.getAffiliateIndex()))
+            {
                 throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_OUTSIDE_HIERARCHY);
             }
-            
-            if (isDestinationInUpwardHierarchy && !StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex())) {
+            if (isDestinationInUpwardHierarchy
+                    && !StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
+            {
                 throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
             }
-            
-            if (isExternalToInternal && !StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex())) {
+            if (isExternalToInternal && !StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()))
+            {
                 throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_EXTERNAL_TO_INTERNAL);
             }
-            
             ctx.setValue("subscriberId", ctx.getStringValue("transferTo"));
-        } else {
+        }
+        else
+        {
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_AFFILIATE_NOT_FOUND);
         }
     }
-
 
 
     /**
@@ -954,11 +959,14 @@ public class InventoryTransferFacade
     {
         StringBuilder query = new StringBuilder(inventoryLockInsert);
         String inventories = ctx.getStringValue("inventoryIndex");
+        long companyId = CompanyThreadLocal.getCompanyId();
         for (String index : inventories.split(","))
         {
             query.append(StringPool.COMMA);
             query.append(StringPool.OPEN_PARENTHESIS);
             query.append(index);
+            query.append(StringPool.COMMA);
+            query.append(companyId);
             query.append(StringPool.CLOSE_PARENTHESIS);
         }
         String queryToexecute = query.toString().replaceFirst(",", "");

@@ -28,6 +28,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -70,6 +71,7 @@ public class MauticUpdateSubscriberExecutor implements Runnable
     private String dataBalance;
     private String smsBalance;
     private String mmsBalance;
+    private long companyId;
 
 
     /**
@@ -86,13 +88,14 @@ public class MauticUpdateSubscriberExecutor implements Runnable
      * @AIGeneratedComment.
      */
     public MauticUpdateSubscriberExecutor(AlepoRESTClient ffmClient, ProvisioningTargets provisioningTarget, String mauticParam, int startIndex,
-            int endIndex)
+            int endIndex, long companyId)
     {
         this.ffmClient = ffmClient;
         this.provisioningTarget = provisioningTarget;
         this.mauticParam = mauticParam;
         this.offset = startIndex;
         this.limit = endIndex;
+        this.companyId = companyId;
     }
 
 
@@ -107,7 +110,21 @@ public class MauticUpdateSubscriberExecutor implements Runnable
     @Override
     public void run()
     {
-        fetchAndUpdateSubscriberOnMautic();
+        try
+        {
+            CompanyThreadLocal.setCompanyId(this.companyId);
+            fetchAndUpdateSubscriberOnMautic();
+        }
+        finally
+        {
+            this.ffmClient = null;
+            this.provisioningTarget = null;
+            this.mauticParam = null;
+            this.offset = 0;
+            this.limit = 0;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
+        }
     }
 
 

@@ -135,6 +135,7 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
         return response;
     }
 
+
     /**
      * Adds the service identifier to the response map for a specific service transaction.
      * The service identifier is retrieved from the subscription identifier table and
@@ -149,20 +150,19 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
         {
             ServicesTransactions servicesTransactions = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
             long subscriptionIdentifierIndex = servicesTransactions.getSubscriptionIdentifierIndex();
-
             if (subscriptionIdentifierIndex > 0)
             {
-                SubscriptionIdentifier subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil.getSubscriptionIdentifier(subscriptionIdentifierIndex);
+                SubscriptionIdentifier subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil
+                        .getSubscriptionIdentifier(subscriptionIdentifierIndex);
                 if (subscriptionIdentifier != null)
                 {
                     String identifierValue = subscriptionIdentifier.getIdentifierValue();
                     String identifierKey = subscriptionIdentifier.getIdentifierKey();
-
                     if (!StringUtils.isEmpty(identifierValue) && !StringUtils.isEmpty(identifierKey))
                     {
                         tempMap.put("serviceIdentifier", identifierValue + "-" + identifierKey);
-                        logger.debug("Added service identifier [" + identifierValue + "-" + identifierKey + "] for service transaction " +
-                                serviceTransactionIndex);
+                        logger.debug("Added service identifier [" + identifierValue + "-" + identifierKey + "] for service transaction "
+                                + serviceTransactionIndex);
                     }
                     else
                     {
@@ -181,7 +181,8 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
         }
         catch (SystemException | PortalException e)
         {
-            logger.error("Error while adding the service identifier for service transaction index " + serviceTransactionIndex + " : " + e.getMessage());
+            logger.error(
+                    "Error while adding the service identifier for service transaction index " + serviceTransactionIndex + " : " + e.getMessage());
         }
     }
 

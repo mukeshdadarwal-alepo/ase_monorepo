@@ -10,6 +10,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 import java.util.UUID;
@@ -34,9 +35,10 @@ public final class PostSwitchPlanRequests
 {
 
     private Log logger = LogFactoryUtil.getLog(this.getClass());
-    ProvisioningTargets provisioningTarget;
-    AlepoRESTClient alepoRest;
-    ExecutorService switchPlanEOPExecutor;
+    private ProvisioningTargets provisioningTarget;
+    private AlepoRESTClient alepoRest;
+    private ExecutorService switchPlanEOPExecutor;
+    private long companyId;
     private static String COUNT_QUERY = "SWITCHPLANEOP_SUBSCRIBER.COUNT";
 
 
@@ -55,9 +57,10 @@ public final class PostSwitchPlanRequests
     {
         try
         {
-            provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(provisioningTargetName);
-            alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
-            switchPlanEOPExecutor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
+            this.provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(provisioningTargetName);
+            this.alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
+            this.switchPlanEOPExecutor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
+            this.companyId = CompanyThreadLocal.getCompanyId();
         }
         catch (Exception e)
         {
@@ -215,6 +218,7 @@ public final class PostSwitchPlanRequests
             @Override
             public void run()
             {
+                CompanyThreadLocal.setCompanyId(companyId);
                 com.liferay.portal.kernel.json.JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
                 try
                 {

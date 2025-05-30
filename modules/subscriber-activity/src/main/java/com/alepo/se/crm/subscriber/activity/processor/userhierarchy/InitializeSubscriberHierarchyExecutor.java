@@ -12,6 +12,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.math.BigInteger;
 import java.util.Arrays;
@@ -39,6 +40,7 @@ public class InitializeSubscriberHierarchyExecutor implements Runnable
     private final String USERDETAILS_MBRDATA = "MBRDATA.QUERY";
     private int offset;
     private int limit;
+    private long companyId;
 
 
     /**
@@ -51,10 +53,11 @@ public class InitializeSubscriberHierarchyExecutor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public InitializeSubscriberHierarchyExecutor(int offset, int limit)
+    public InitializeSubscriberHierarchyExecutor(int offset, int limit, long companyId)
     {
         this.offset = offset;
         this.limit = limit;
+        this.companyId = companyId;
     }
 
 
@@ -69,7 +72,18 @@ public class InitializeSubscriberHierarchyExecutor implements Runnable
     @Override
     public void run()
     {
-        initializeHierarchy();
+        try
+        {
+            CompanyThreadLocal.setCompanyId(this.companyId);
+            initializeHierarchy();
+        }
+        finally
+        {
+            this.offset = 0;
+            this.limit = 0;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
+        }
     }
 
 

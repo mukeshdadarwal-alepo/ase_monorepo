@@ -9,18 +9,22 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
+import java.util.Optional;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 
 
 /**
@@ -61,6 +65,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
     private String subscriberIndex;
     private String subscriberId;
     private String requestId;
+    private long companyId;
 
 
     /**
@@ -90,7 +95,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
      * @AIGeneratedComment.
      */
     public SubscriberOperationsErrorHistoryUtil(DelegateContext context, DelegateResponse response, String requestId,
-            UserThreadObject userThreadObject)
+            UserThreadObject userThreadObject, long companyId)
     {
         this.ctx = context;
         this.response = response;
@@ -101,6 +106,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
         this.subscriberId = subscriberId;
         this.requestId = requestId;
         this.userThreadObject = userThreadObject;
+        this.companyId = companyId;
     }
 
 
@@ -162,11 +168,12 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
                 }
                 else
                 {
-                    transactionID = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+                    transactionID = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
                     ctx.setValue("transactionId", transactionID);
                 }
                 operationsErrorHistory.setTransactionID(transactionID);
-                operationsErrorHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
+                operationsErrorHistory.setInstanceId(UIHelper.getNonNullStringValue(MDCHelper.get("instanceId")));
+                operationsErrorHistory.setCompanyId(CompanyThreadLocal.getCompanyId());
                 OperationsErrorHistoryLocalServiceUtil.addOperationsErrorHistory(operationsErrorHistory);
                 logger_.debug("operationsErrorHistory : " + operationsErrorHistory);
             }
@@ -213,16 +220,34 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
     public void run()
     {
         OperationsEvent operationsEvent = ctx.getOperationEvent();
-        if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
+        try
         {
-            MDC.put("subscriberIndex", subscriberIndex);
-            MDC.put("subscriberId", subscriberId);
-            MDC.put("RequestId", requestId);
-            MDC.put("instanceId", Subsystem.INSTANCE_ID);
-            UserObjectThreadLocal.setObject(this.userThreadObject);
-            // find out if we have to write operation history...
-            writeErrorHistory(ctx, response);
+            if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
+            {
+                MDCHelper.put("subscriberIndex", subscriberIndex);
+                MDCHelper.put("subscriberId", subscriberId);
+                MDCHelper.put("RequestId", requestId);
+                MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
+                MDCHelper.put("companyId", Long.toString(companyId));
+                logger_.debug("Setting the companyId : " + companyId + " to log the Operation Error History");
+                Optional.ofNullable(companyId).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                        .ifPresent(webId -> MDCHelper.put("webId", webId));
+                CompanyThreadLocal.setCompanyId(companyId);
+                UserObjectThreadLocal.setObject(this.userThreadObject);
+                // find out if we have to write operation history...
+                writeErrorHistory(ctx, response);
+            }
+        }
+        finally
+        {
             UserObjectThreadLocal.remove();
+            this.ctx = null;
+            this.userThreadObject = null;
+            this.subscriberIndex = null;
+            this.subscriberId = null;
+            this.companyId = 0;
+            this.requestId = null;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 }

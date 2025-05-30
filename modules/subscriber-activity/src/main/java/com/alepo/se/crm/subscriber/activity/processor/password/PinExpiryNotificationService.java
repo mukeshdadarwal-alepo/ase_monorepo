@@ -7,6 +7,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -126,7 +127,7 @@ public class PinExpiryNotificationService
                     LOGGER.debug("Count : " + subscriberPinExpiry.size() + " Offset:Limit : " + page + ":" + threadCount);
                     if (!CollectionUtils.isEmpty(subscriberPinExpiry))
                     {
-                        executor.execute(new PinExpiryNotificationExecutor(subscriberPinExpiry, validity));
+                        executor.execute(new PinExpiryNotificationExecutor(subscriberPinExpiry, validity, CompanyThreadLocal.getCompanyId()));
                         page = page + threadCount + 1;
                     }
                     else

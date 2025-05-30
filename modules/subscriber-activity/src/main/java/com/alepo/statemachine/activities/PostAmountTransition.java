@@ -183,7 +183,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                 ctx.setValue("REMARK", ctx.getValue("Comment"));
                 ctx.setValue("AMOUNT", String.valueOf(amount));
                 ctx.setValue("CREATEDATE", ctx.getStringValue("process_dateStamp"));
-                DelegateResponse response = DelegateHandler.getInstance().process((DelegateContext)ctx,"notificationEventPaymentReversal");
+                DelegateResponse response = DelegateHandler.getInstance().process((DelegateContext) ctx, "notificationEventPaymentReversal");
                 logger.debug("Response:" + response.getStatusCode() + ":" + response.getStatusMessage());
             }
             else if (transactionType.equalsIgnoreCase("Credit"))

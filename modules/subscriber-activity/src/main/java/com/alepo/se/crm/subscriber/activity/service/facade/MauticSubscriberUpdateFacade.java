@@ -14,6 +14,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -109,12 +110,13 @@ public final class MauticSubscriberUpdateFacade
             String countString = String.valueOf(subscriberCount.get(0));
             logger.debug("Count :" + countString);
             Integer maxCount = Integer.valueOf(countString);
+            long companyId = CompanyThreadLocal.getCompanyId();
             ExecutorService executor = Executors.newFixedThreadPool(threadCount);
             if (maxCount > 0)
             {
                 for (int i = 0; i < maxCount; i += threadCount)
                 {
-                    executor.execute(new MauticUpdateSubscriberExecutor(ffmClient, provisioningTarget, mauticParam, i, threadCount));
+                    executor.execute(new MauticUpdateSubscriberExecutor(ffmClient, provisioningTarget, mauticParam, i, threadCount, companyId));
                 }
             }
             executor.shutdown();
