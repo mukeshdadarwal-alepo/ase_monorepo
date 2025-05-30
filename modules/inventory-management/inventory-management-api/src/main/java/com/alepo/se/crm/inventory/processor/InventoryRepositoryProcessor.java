@@ -49,7 +49,6 @@ public class InventoryRepositoryProcessor extends RequestProcessor
     private Map<String, String> inventoryTypeMethod = null;
     private String[] configurations = null;
     private String paramater = null;
-    private static Map<String, String> states = ConfUtil.getConfiguration("admin", "", "InventoryStatus");
 
 
     /**
@@ -172,6 +171,7 @@ public class InventoryRepositoryProcessor extends RequestProcessor
         {
             try
             {
+                Map<String, String> states = ConfUtil.getConfiguration("admin", "", "InventoryStatus");
                 Method method = methods.get(iter.next());
                 String fieldName = method.getName();
                 fieldName = UIHelper.firstCharectorToLower(method.getName().replace("get", ""));

@@ -14,6 +14,7 @@ package com.alepo.se.crm.inventory.model;
 import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPK;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -36,7 +37,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface StockTransferPolicyDetailModel extends BaseModel<StockTransferPolicyDetail>
+public interface StockTransferPolicyDetailModel extends BaseModel<StockTransferPolicyDetail>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface StockTransferPolicyDetailModel extends BaseModel<StockTransferP
      * @param primaryKey the primary key of this stock transfer policy detail
      */
     public void setPrimaryKey(StockTransferPolicyDetailPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this stock transfer policy detail.
+     *
+     * @return the company ID of this stock transfer policy detail
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this stock transfer policy detail.
+     *
+     * @param companyId the company ID of this stock transfer policy detail
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

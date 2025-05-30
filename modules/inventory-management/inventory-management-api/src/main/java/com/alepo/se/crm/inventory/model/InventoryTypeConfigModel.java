@@ -13,6 +13,7 @@ package com.alepo.se.crm.inventory.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface InventoryTypeConfigModel extends BaseModel<InventoryTypeConfig>
+public interface InventoryTypeConfigModel extends BaseModel<InventoryTypeConfig>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface InventoryTypeConfigModel extends BaseModel<InventoryTypeConfig>
      * @param primaryKey the primary key of this inventory type config
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this inventory type config.
+     *
+     * @return the company ID of this inventory type config
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this inventory type config.
+     *
+     * @param companyId the company ID of this inventory type config
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

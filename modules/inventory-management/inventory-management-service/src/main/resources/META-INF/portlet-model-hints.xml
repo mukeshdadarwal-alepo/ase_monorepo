@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.inventory.model.AirtimeReversals">
+		<field name="companyId" type="long" />
 		<field name="airtimeReversalIndex" type="long" />
 		<field name="salesOrderIndex" type="long" />
 		<field name="dispatchOrderDetailIndex" type="long" />
@@ -17,6 +18,7 @@
 		<field name="rewardPoints" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.AirtimeTransaction">
+		<field name="companyId" type="long" />
 		<field name="airtimeTransactionIndex" type="long" />
 		<field name="historyIndex" type="long" />
 		<field name="afiliateIndex" type="long" />
@@ -50,9 +52,11 @@
 		<field name="taxTypeIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.CustomQuery">
+		<field name="companyId" type="long" />
 		<field name="queryId" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.DispatchOrder">
+		<field name="companyId" type="long" />
 		<field name="dispatchOrderIndex" type="long" />
 		<field name="DispatchDate" type="Date" />
 		<field name="salesOrderIndex" type="long" />
@@ -74,6 +78,7 @@
 		<field name="paymentMethodsDetails" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.DispatchOrderDetail">
+		<field name="companyId" type="long" />
 		<field name="dispatchOrderDetailIndex" type="long" />
 		<field name="dispatchOrderIndex" type="long" />
 		<field name="inventoryTypeIndex" type="long" />
@@ -92,12 +97,14 @@
 		<field name="taxTypeIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.InventoryDepletionThreshold">
+		<field name="companyId" type="long" />
 		<field name="thresholdIndex" type="long" />
 		<field name="inventoryTypeIndex" type="long" />
 		<field name="affiliateIndex" type="long" />
 		<field name="depletionAlertThreshold" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.InventoryRepository">
+		<field name="companyId" type="long" />
 		<field name="inventoryRepositoryIndex" type="long" />
 		<field name="inventoryItem" type="String" />
 		<field name="userIndex" type="long" />
@@ -148,6 +155,7 @@
 		<field name="esimStatus" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.InventoryRepositoryHistory">
+		<field name="companyId" type="long" />
 		<field name="inventoryRepositoryHistoryIndex" type="long" />
 		<field name="inventoryRepositoryIndex" type="long" />
 		<field name="quarantinePeriod" type="int" />
@@ -181,6 +189,7 @@
 		<field name="customDate5" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.InventoryType">
+		<field name="companyId" type="long" />
 		<field name="inventoryTypeIndex" type="long" />
 		<field name="inventoryTypeName" type="String" />
 		<field name="description" type="String" />
@@ -225,6 +234,7 @@
 		<field name="isAutoAccept" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.InventoryTypeConfig">
+		<field name="companyId" type="long" />
 		<field name="configIndex" type="long" />
 		<field name="inventorySalesConfigName" type="String" />
 		<field name="description" type="String" />
@@ -234,6 +244,7 @@
 		<field name="stateTaxPolicyIndex" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.SalesOrder">
+		<field name="companyId" type="long" />
 		<field name="salesOrderIndex" type="long" />
 		<field name="salesOrderDate" type="Date" />
 		<field name="customerName" type="String" />
@@ -243,6 +254,7 @@
 		<field name="dispatched" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.SalesOrderDetail">
+		<field name="companyId" type="long" />
 		<field name="salesOrderDetailIndex" type="long" />
 		<field name="salesOrderIndex" type="long" />
 		<field name="inventoryTypeIndex" type="long" />
@@ -257,6 +269,7 @@
 		<field name="taxTypeIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.SalesReturn">
+		<field name="companyId" type="long" />
 		<field name="returnIndex" type="long" />
 		<field name="dispatchOrderIndex" type="long" />
 		<field name="refundTotal" type="double" />
@@ -265,6 +278,7 @@
 		<field name="downloadFilePath" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.SalesReturnDetail">
+		<field name="companyId" type="long" />
 		<field name="returnDetailIndex" type="long" />
 		<field name="returnIndex" type="long" />
 		<field name="dispatchOrderItemIndex" type="long" />
@@ -273,6 +287,7 @@
 		<field name="refund" type="double" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.StockTransferHistory">
+		<field name="companyId" type="long" />
 		<field name="id" type="long" />
 		<field name="stockTransferId" type="long" />
 		<field name="status" type="int" />
@@ -280,11 +295,13 @@
 		<field name="performedBy" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.StockTransferItems">
+		<field name="companyId" type="long" />
 		<field name="transferItemIndex" type="long" />
 		<field name="itemIndex" type="long" />
 		<field name="noteIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.StockTransferNoteDetail">
+		<field name="companyId" type="long" />
 		<field name="stockTransferNoteDetailIndex" type="long" />
 		<field name="noteIndex" type="long" />
 		<field name="inventoryTypeIndex" type="long" />
@@ -301,6 +318,7 @@
 		<field name="taxTypeIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.StockTransferNotes">
+		<field name="companyId" type="long" />
 		<field name="noteIndex" type="long" />
 		<field name="transferType" type="String" />
 		<field name="creationTime" type="Date" />
@@ -314,6 +332,7 @@
 		<field name="comment" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.StockTransferPolicy">
+		<field name="companyId" type="long" />
 		<field name="policyIndex" type="long" />
 		<field name="affiliateIndex" type="long" />
 		<field name="description" type="String" />
@@ -324,6 +343,7 @@
 		<field name="allowTransfersUpwardsInHierarchy" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.StockTransferPolicyDetail">
+		<field name="companyId" type="long" />
 		<field name="policyDetailIndex" type="long" />
 		<field name="policyIndex" type="long" />
 		<field name="taxTypeIndex" type="long" />

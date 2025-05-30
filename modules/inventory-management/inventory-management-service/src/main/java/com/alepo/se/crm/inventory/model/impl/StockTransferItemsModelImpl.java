@@ -72,15 +72,17 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
      * interface instead.
      */
     public static final String TABLE_NAME = "StockTransferItems";
-    public static final Object[][] TABLE_COLUMNS = {{"TransferItemIndex", Types.BIGINT}, {"ItemIndex", Types.BIGINT}, {"NoteIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"TransferItemIndex", Types.BIGINT}, {"ItemIndex", Types.BIGINT},
+            {"NoteIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TransferItemIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ItemIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("NoteIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table StockTransferItems (TransferItemIndex LONG not null primary key,ItemIndex LONG,NoteIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table StockTransferItems (companyId LONG,TransferItemIndex LONG not null primary key,ItemIndex LONG,NoteIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table StockTransferItems";
     public static final String ORDER_BY_JPQL = " ORDER BY stockTransferItems.transferItemIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY StockTransferItems.TransferItemIndex ASC";
@@ -91,12 +93,17 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NOTEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TRANSFERITEMINDEX_COLUMN_BITMASK = 2L;
+    public static final long NOTEINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TRANSFERITEMINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -132,6 +139,7 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
             return null;
         }
         StockTransferItems model = new StockTransferItemsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTransferItemIndex(soapModel.getTransferItemIndex());
         model.setItemIndex(soapModel.getItemIndex());
         model.setNoteIndex(soapModel.getNoteIndex());
@@ -281,6 +289,8 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
     {
         Map<String, Function<StockTransferItems, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<StockTransferItems, Object>>();
         Map<String, BiConsumer<StockTransferItems, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<StockTransferItems, ?>>();
+        attributeGetterFunctions.put("companyId", StockTransferItems::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<StockTransferItems, Long>) StockTransferItems::setCompanyId);
         attributeGetterFunctions.put("transferItemIndex", StockTransferItems::getTransferItemIndex);
         attributeSetterBiConsumers.put("transferItemIndex", (BiConsumer<StockTransferItems, Long>) StockTransferItems::setTransferItemIndex);
         attributeGetterFunctions.put("itemIndex", StockTransferItems::getItemIndex);
@@ -289,6 +299,36 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
         attributeSetterBiConsumers.put("noteIndex", (BiConsumer<StockTransferItems, Long>) StockTransferItems::setNoteIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -384,7 +424,7 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, StockTransferItems.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), StockTransferItems.class.getName(), getPrimaryKey());
     }
 
 
@@ -412,6 +452,7 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
     public Object clone()
     {
         StockTransferItemsImpl stockTransferItemsImpl = new StockTransferItemsImpl();
+        stockTransferItemsImpl.setCompanyId(getCompanyId());
         stockTransferItemsImpl.setTransferItemIndex(getTransferItemIndex());
         stockTransferItemsImpl.setItemIndex(getItemIndex());
         stockTransferItemsImpl.setNoteIndex(getNoteIndex());
@@ -504,6 +545,7 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
     public CacheModel<StockTransferItems> toCacheModel()
     {
         StockTransferItemsCacheModel stockTransferItemsCacheModel = new StockTransferItemsCacheModel();
+        stockTransferItemsCacheModel.companyId = getCompanyId();
         stockTransferItemsCacheModel.transferItemIndex = getTransferItemIndex();
         stockTransferItemsCacheModel.itemIndex = getItemIndex();
         stockTransferItemsCacheModel.noteIndex = getNoteIndex();
@@ -563,6 +605,7 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
         private static final Function<InvocationHandler, StockTransferItems> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _transferItemIndex;
     private long _itemIndex;
     private long _noteIndex;
@@ -597,6 +640,7 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("TransferItemIndex", _transferItemIndex);
         _columnOriginalValues.put("ItemIndex", _itemIndex);
         _columnOriginalValues.put("NoteIndex", _noteIndex);
@@ -623,9 +667,10 @@ public class StockTransferItemsModelImpl extends BaseModelImpl<StockTransferItem
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("TransferItemIndex", 1L);
-        columnBitmasks.put("ItemIndex", 2L);
-        columnBitmasks.put("NoteIndex", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("TransferItemIndex", 2L);
+        columnBitmasks.put("ItemIndex", 4L);
+        columnBitmasks.put("NoteIndex", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

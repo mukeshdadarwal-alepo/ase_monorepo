@@ -138,19 +138,22 @@ public class StockTransferHistoryUtil
 
 
     /**
-     * Returns all the stock transfer histories where stockTransferId = &#63;.
+     * Returns all the stock transfer histories where stockTransferId = &#63; and
+     * companyId = &#63;.
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @return the matching stock transfer histories
      */
-    public static List<StockTransferHistory> findByStockTransferHistory(long stockTransferId)
+    public static List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, long companyId)
     {
-        return getPersistence().findByStockTransferHistory(stockTransferId);
+        return getPersistence().findByStockTransferHistory(stockTransferId, companyId);
     }
 
 
     /**
-     * Returns a range of all the stock transfer histories where stockTransferId = &#63;.
+     * Returns a range of all the stock transfer histories where stockTransferId = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class StockTransferHistoryUtil
      * </p>
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer histories
      * @param end the upper bound of the range of stock transfer histories (not inclusive)
      * @return the range of matching stock transfer histories
      */
-    public static List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, int start, int end)
+    public static List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, long companyId, int start, int end)
     {
-        return getPersistence().findByStockTransferHistory(stockTransferId, start, end);
+        return getPersistence().findByStockTransferHistory(stockTransferId, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the stock transfer histories where stockTransferId
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class StockTransferHistoryUtil
      * </p>
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer histories
      * @param end the upper bound of the range of stock transfer histories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching stock transfer histories
      */
-    public static List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, int start, int end,
+    public static List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, long companyId, int start, int end,
             OrderByComparator<StockTransferHistory> orderByComparator)
     {
-        return getPersistence().findByStockTransferHistory(stockTransferId, start, end, orderByComparator);
+        return getPersistence().findByStockTransferHistory(stockTransferId, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the stock transfer histories where stockTransferId
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class StockTransferHistoryUtil
      * </p>
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer histories
      * @param end the upper bound of the range of stock transfer histories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,123 +232,335 @@ public class StockTransferHistoryUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching stock transfer histories
      */
-    public static List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, int start, int end,
+    public static List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, long companyId, int start, int end,
             OrderByComparator<StockTransferHistory> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByStockTransferHistory(stockTransferId, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByStockTransferHistory(stockTransferId, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first stock transfer history in the ordered set where stockTransferId =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer history
      * @throws NoSuchStockTransferHistoryException if a matching stock transfer history
      *             could not be found
      */
-    public static StockTransferHistory findByStockTransferHistory_First(long stockTransferId,
+    public static StockTransferHistory findByStockTransferHistory_First(long stockTransferId, long companyId,
             OrderByComparator<StockTransferHistory> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferHistoryException
     {
-        return getPersistence().findByStockTransferHistory_First(stockTransferId, orderByComparator);
+        return getPersistence().findByStockTransferHistory_First(stockTransferId, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first stock transfer history in the ordered set where stockTransferId =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer history, or <code>null</code> if a
      *         matching stock transfer history could not be found
      */
-    public static StockTransferHistory fetchByStockTransferHistory_First(long stockTransferId,
+    public static StockTransferHistory fetchByStockTransferHistory_First(long stockTransferId, long companyId,
             OrderByComparator<StockTransferHistory> orderByComparator)
     {
-        return getPersistence().fetchByStockTransferHistory_First(stockTransferId, orderByComparator);
+        return getPersistence().fetchByStockTransferHistory_First(stockTransferId, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last stock transfer history in the ordered set where stockTransferId =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer history
      * @throws NoSuchStockTransferHistoryException if a matching stock transfer history
      *             could not be found
      */
-    public static StockTransferHistory findByStockTransferHistory_Last(long stockTransferId,
+    public static StockTransferHistory findByStockTransferHistory_Last(long stockTransferId, long companyId,
             OrderByComparator<StockTransferHistory> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferHistoryException
     {
-        return getPersistence().findByStockTransferHistory_Last(stockTransferId, orderByComparator);
+        return getPersistence().findByStockTransferHistory_Last(stockTransferId, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last stock transfer history in the ordered set where stockTransferId =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer history, or <code>null</code> if a
      *         matching stock transfer history could not be found
      */
-    public static StockTransferHistory fetchByStockTransferHistory_Last(long stockTransferId,
+    public static StockTransferHistory fetchByStockTransferHistory_Last(long stockTransferId, long companyId,
             OrderByComparator<StockTransferHistory> orderByComparator)
     {
-        return getPersistence().fetchByStockTransferHistory_Last(stockTransferId, orderByComparator);
+        return getPersistence().fetchByStockTransferHistory_Last(stockTransferId, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the stock transfer histories before and after the current stock transfer
-     * history in the ordered set where stockTransferId = &#63;.
+     * history in the ordered set where stockTransferId = &#63; and companyId = &#63;.
      *
      * @param id the primary key of the current stock transfer history
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next stock transfer history
      * @throws NoSuchStockTransferHistoryException if a stock transfer history with the
      *             primary key could not be found
      */
-    public static StockTransferHistory[] findByStockTransferHistory_PrevAndNext(long id, long stockTransferId,
+    public static StockTransferHistory[] findByStockTransferHistory_PrevAndNext(long id, long stockTransferId, long companyId,
             OrderByComparator<StockTransferHistory> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferHistoryException
     {
-        return getPersistence().findByStockTransferHistory_PrevAndNext(id, stockTransferId, orderByComparator);
+        return getPersistence().findByStockTransferHistory_PrevAndNext(id, stockTransferId, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the stock transfer histories where stockTransferId = &#63; from the
-     * database.
+     * Removes all the stock transfer histories where stockTransferId = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      */
-    public static void removeByStockTransferHistory(long stockTransferId)
+    public static void removeByStockTransferHistory(long stockTransferId, long companyId)
     {
-        getPersistence().removeByStockTransferHistory(stockTransferId);
+        getPersistence().removeByStockTransferHistory(stockTransferId, companyId);
     }
 
 
     /**
-     * Returns the number of stock transfer histories where stockTransferId = &#63;.
+     * Returns the number of stock transfer histories where stockTransferId = &#63; and
+     * companyId = &#63;.
      *
      * @param stockTransferId the stock transfer ID
+     * @param companyId the company ID
      * @return the number of matching stock transfer histories
      */
-    public static int countByStockTransferHistory(long stockTransferId)
+    public static int countByStockTransferHistory(long stockTransferId, long companyId)
     {
-        return getPersistence().countByStockTransferHistory(stockTransferId);
+        return getPersistence().countByStockTransferHistory(stockTransferId, companyId);
+    }
+
+
+    /**
+     * Returns all the stock transfer histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching stock transfer histories
+     */
+    public static List<StockTransferHistory> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the stock transfer histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer histories
+     * @param end the upper bound of the range of stock transfer histories (not inclusive)
+     * @return the range of matching stock transfer histories
+     */
+    public static List<StockTransferHistory> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the stock transfer histories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer histories
+     * @param end the upper bound of the range of stock transfer histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching stock transfer histories
+     */
+    public static List<StockTransferHistory> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<StockTransferHistory> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the stock transfer histories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer histories
+     * @param end the upper bound of the range of stock transfer histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching stock transfer histories
+     */
+    public static List<StockTransferHistory> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<StockTransferHistory> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first stock transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer history
+     * @throws NoSuchStockTransferHistoryException if a matching stock transfer history
+     *             could not be found
+     */
+    public static StockTransferHistory findByCompanyId_First(long companyId, OrderByComparator<StockTransferHistory> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferHistoryException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first stock transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer history, or <code>null</code> if a
+     *         matching stock transfer history could not be found
+     */
+    public static StockTransferHistory fetchByCompanyId_First(long companyId, OrderByComparator<StockTransferHistory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last stock transfer history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer history
+     * @throws NoSuchStockTransferHistoryException if a matching stock transfer history
+     *             could not be found
+     */
+    public static StockTransferHistory findByCompanyId_Last(long companyId, OrderByComparator<StockTransferHistory> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferHistoryException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last stock transfer history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer history, or <code>null</code> if a
+     *         matching stock transfer history could not be found
+     */
+    public static StockTransferHistory fetchByCompanyId_Last(long companyId, OrderByComparator<StockTransferHistory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the stock transfer histories before and after the current stock transfer
+     * history in the ordered set where companyId = &#63;.
+     *
+     * @param id the primary key of the current stock transfer history
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next stock transfer history
+     * @throws NoSuchStockTransferHistoryException if a stock transfer history with the
+     *             primary key could not be found
+     */
+    public static StockTransferHistory[] findByCompanyId_PrevAndNext(long id, long companyId,
+            OrderByComparator<StockTransferHistory> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferHistoryException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(id, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the stock transfer histories where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of stock transfer histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching stock transfer histories
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

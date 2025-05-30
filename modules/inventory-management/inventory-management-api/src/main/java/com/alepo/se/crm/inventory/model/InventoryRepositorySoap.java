@@ -33,6 +33,7 @@ public class InventoryRepositorySoap implements Serializable
     public static InventoryRepositorySoap toSoapModel(InventoryRepository model)
     {
         InventoryRepositorySoap soapModel = new InventoryRepositorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setInventoryRepositoryIndex(model.getInventoryRepositoryIndex());
         soapModel.setInventoryItem(model.getInventoryItem());
         soapModel.setUserIndex(model.getUserIndex());
@@ -140,6 +141,18 @@ public class InventoryRepositorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setInventoryRepositoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -718,6 +731,7 @@ public class InventoryRepositorySoap implements Serializable
         _esimStatus = esimStatus;
     }
 
+    private long _companyId;
     private long _inventoryRepositoryIndex;
     private String _inventoryItem;
     private long _userIndex;

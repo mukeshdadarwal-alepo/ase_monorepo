@@ -12,7 +12,6 @@
 package com.alepo.se.crm.inventory.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.inventory.exception.*;
 import com.alepo.se.crm.inventory.model.CustomQuery;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;

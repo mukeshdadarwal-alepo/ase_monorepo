@@ -73,18 +73,19 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
      * instead.
      */
     public static final String TABLE_NAME = "airtimeTransaction";
-    public static final Object[][] TABLE_COLUMNS = {{"airtimeTransactionIndex", Types.BIGINT}, {"historyIndex", Types.BIGINT},
-            {"afiliateIndex", Types.BIGINT}, {"banktypeIndex", Types.INTEGER}, {"senderMobile", Types.VARCHAR}, {"receiverMobile", Types.VARCHAR},
-            {"quantity", Types.DOUBLE}, {"calculatedTax", Types.DOUBLE}, {"tax", Types.DOUBLE}, {"discount", Types.DOUBLE},
-            {"discounttype", Types.INTEGER}, {"calculatedDiscount", Types.DOUBLE}, {"cost", Types.DOUBLE}, {"total", Types.DOUBLE},
-            {"taxExclusiveAmount", Types.DOUBLE}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR},
-            {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomDateField1", Types.TIMESTAMP},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"airtimeTransactionIndex", Types.BIGINT},
+            {"historyIndex", Types.BIGINT}, {"afiliateIndex", Types.BIGINT}, {"banktypeIndex", Types.INTEGER}, {"senderMobile", Types.VARCHAR},
+            {"receiverMobile", Types.VARCHAR}, {"quantity", Types.DOUBLE}, {"calculatedTax", Types.DOUBLE}, {"tax", Types.DOUBLE},
+            {"discount", Types.DOUBLE}, {"discounttype", Types.INTEGER}, {"calculatedDiscount", Types.DOUBLE}, {"cost", Types.DOUBLE},
+            {"total", Types.DOUBLE}, {"taxExclusiveAmount", Types.DOUBLE}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
+            {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomDateField1", Types.TIMESTAMP},
             {"CustomDateField2", Types.TIMESTAMP}, {"CustomDateField3", Types.TIMESTAMP}, {"CustomDateField4", Types.TIMESTAMP},
             {"CustomDateField5", Types.TIMESTAMP}, {"CustomNumField1", Types.BIGINT}, {"CustomNumField2", Types.BIGINT},
             {"CustomNumField3", Types.BIGINT}, {"CustomNumField4", Types.BIGINT}, {"CustomNumField5", Types.BIGINT}, {"taxTypeIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("airtimeTransactionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("historyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("afiliateIndex", Types.BIGINT);
@@ -117,7 +118,7 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
         TABLE_COLUMNS_MAP.put("CustomNumField5", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("taxTypeIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table airtimeTransaction (airtimeTransactionIndex LONG not null primary key,historyIndex LONG,afiliateIndex LONG,banktypeIndex INTEGER,senderMobile VARCHAR(75) null,receiverMobile VARCHAR(75) null,quantity DOUBLE,calculatedTax DOUBLE,tax DOUBLE,discount DOUBLE,discounttype INTEGER,calculatedDiscount DOUBLE,cost DOUBLE,total DOUBLE,taxExclusiveAmount DOUBLE,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomDateField1 DATE null,CustomDateField2 DATE null,CustomDateField3 DATE null,CustomDateField4 DATE null,CustomDateField5 DATE null,CustomNumField1 LONG,CustomNumField2 LONG,CustomNumField3 LONG,CustomNumField4 LONG,CustomNumField5 LONG,taxTypeIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table airtimeTransaction (companyId LONG,airtimeTransactionIndex LONG not null primary key,historyIndex LONG,afiliateIndex LONG,banktypeIndex INTEGER,senderMobile VARCHAR(75) null,receiverMobile VARCHAR(75) null,quantity DOUBLE,calculatedTax DOUBLE,tax DOUBLE,discount DOUBLE,discounttype INTEGER,calculatedDiscount DOUBLE,cost DOUBLE,total DOUBLE,taxExclusiveAmount DOUBLE,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomDateField1 DATE null,CustomDateField2 DATE null,CustomDateField3 DATE null,CustomDateField4 DATE null,CustomDateField5 DATE null,CustomNumField1 LONG,CustomNumField2 LONG,CustomNumField3 LONG,CustomNumField4 LONG,CustomNumField5 LONG,taxTypeIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table airtimeTransaction";
     public static final String ORDER_BY_JPQL = " ORDER BY airtimeTransaction.airtimeTransactionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY airtimeTransaction.airtimeTransactionIndex ASC";
@@ -133,7 +134,12 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long AIRTIMETRANSACTIONINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long AIRTIMETRANSACTIONINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -169,6 +175,7 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
             return null;
         }
         AirtimeTransaction model = new AirtimeTransactionImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAirtimeTransactionIndex(soapModel.getAirtimeTransactionIndex());
         model.setHistoryIndex(soapModel.getHistoryIndex());
         model.setAfiliateIndex(soapModel.getAfiliateIndex());
@@ -346,6 +353,8 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
     {
         Map<String, Function<AirtimeTransaction, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AirtimeTransaction, Object>>();
         Map<String, BiConsumer<AirtimeTransaction, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AirtimeTransaction, ?>>();
+        attributeGetterFunctions.put("companyId", AirtimeTransaction::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AirtimeTransaction, Long>) AirtimeTransaction::setCompanyId);
         attributeGetterFunctions.put("airtimeTransactionIndex", AirtimeTransaction::getAirtimeTransactionIndex);
         attributeSetterBiConsumers.put("airtimeTransactionIndex",
                 (BiConsumer<AirtimeTransaction, Long>) AirtimeTransaction::setAirtimeTransactionIndex);
@@ -411,6 +420,36 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
         attributeSetterBiConsumers.put("taxTypeIndex", (BiConsumer<AirtimeTransaction, Long>) AirtimeTransaction::setTaxTypeIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1087,7 +1126,7 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AirtimeTransaction.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AirtimeTransaction.class.getName(), getPrimaryKey());
     }
 
 
@@ -1115,6 +1154,7 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
     public Object clone()
     {
         AirtimeTransactionImpl airtimeTransactionImpl = new AirtimeTransactionImpl();
+        airtimeTransactionImpl.setCompanyId(getCompanyId());
         airtimeTransactionImpl.setAirtimeTransactionIndex(getAirtimeTransactionIndex());
         airtimeTransactionImpl.setHistoryIndex(getHistoryIndex());
         airtimeTransactionImpl.setAfiliateIndex(getAfiliateIndex());
@@ -1235,6 +1275,7 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
     public CacheModel<AirtimeTransaction> toCacheModel()
     {
         AirtimeTransactionCacheModel airtimeTransactionCacheModel = new AirtimeTransactionCacheModel();
+        airtimeTransactionCacheModel.companyId = getCompanyId();
         airtimeTransactionCacheModel.airtimeTransactionIndex = getAirtimeTransactionIndex();
         airtimeTransactionCacheModel.historyIndex = getHistoryIndex();
         airtimeTransactionCacheModel.afiliateIndex = getAfiliateIndex();
@@ -1397,6 +1438,7 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
         private static final Function<InvocationHandler, AirtimeTransaction> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _airtimeTransactionIndex;
     private long _historyIndex;
     private long _afiliateIndex;
@@ -1459,6 +1501,7 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("airtimeTransactionIndex", _airtimeTransactionIndex);
         _columnOriginalValues.put("historyIndex", _historyIndex);
         _columnOriginalValues.put("afiliateIndex", _afiliateIndex);
@@ -1525,37 +1568,38 @@ public class AirtimeTransactionModelImpl extends BaseModelImpl<AirtimeTransactio
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("airtimeTransactionIndex", 1L);
-        columnBitmasks.put("historyIndex", 2L);
-        columnBitmasks.put("afiliateIndex", 4L);
-        columnBitmasks.put("banktypeIndex", 8L);
-        columnBitmasks.put("senderMobile", 16L);
-        columnBitmasks.put("receiverMobile", 32L);
-        columnBitmasks.put("quantity", 64L);
-        columnBitmasks.put("calculatedTax", 128L);
-        columnBitmasks.put("tax", 256L);
-        columnBitmasks.put("discount", 512L);
-        columnBitmasks.put("discounttype", 1024L);
-        columnBitmasks.put("calculatedDiscount", 2048L);
-        columnBitmasks.put("cost", 4096L);
-        columnBitmasks.put("total", 8192L);
-        columnBitmasks.put("taxExclusiveAmount", 16384L);
-        columnBitmasks.put("CustomField1", 32768L);
-        columnBitmasks.put("CustomField2", 65536L);
-        columnBitmasks.put("CustomField3", 131072L);
-        columnBitmasks.put("CustomField4", 262144L);
-        columnBitmasks.put("CustomField5", 524288L);
-        columnBitmasks.put("CustomDateField1", 1048576L);
-        columnBitmasks.put("CustomDateField2", 2097152L);
-        columnBitmasks.put("CustomDateField3", 4194304L);
-        columnBitmasks.put("CustomDateField4", 8388608L);
-        columnBitmasks.put("CustomDateField5", 16777216L);
-        columnBitmasks.put("CustomNumField1", 33554432L);
-        columnBitmasks.put("CustomNumField2", 67108864L);
-        columnBitmasks.put("CustomNumField3", 134217728L);
-        columnBitmasks.put("CustomNumField4", 268435456L);
-        columnBitmasks.put("CustomNumField5", 536870912L);
-        columnBitmasks.put("taxTypeIndex", 1073741824L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("airtimeTransactionIndex", 2L);
+        columnBitmasks.put("historyIndex", 4L);
+        columnBitmasks.put("afiliateIndex", 8L);
+        columnBitmasks.put("banktypeIndex", 16L);
+        columnBitmasks.put("senderMobile", 32L);
+        columnBitmasks.put("receiverMobile", 64L);
+        columnBitmasks.put("quantity", 128L);
+        columnBitmasks.put("calculatedTax", 256L);
+        columnBitmasks.put("tax", 512L);
+        columnBitmasks.put("discount", 1024L);
+        columnBitmasks.put("discounttype", 2048L);
+        columnBitmasks.put("calculatedDiscount", 4096L);
+        columnBitmasks.put("cost", 8192L);
+        columnBitmasks.put("total", 16384L);
+        columnBitmasks.put("taxExclusiveAmount", 32768L);
+        columnBitmasks.put("CustomField1", 65536L);
+        columnBitmasks.put("CustomField2", 131072L);
+        columnBitmasks.put("CustomField3", 262144L);
+        columnBitmasks.put("CustomField4", 524288L);
+        columnBitmasks.put("CustomField5", 1048576L);
+        columnBitmasks.put("CustomDateField1", 2097152L);
+        columnBitmasks.put("CustomDateField2", 4194304L);
+        columnBitmasks.put("CustomDateField3", 8388608L);
+        columnBitmasks.put("CustomDateField4", 16777216L);
+        columnBitmasks.put("CustomDateField5", 33554432L);
+        columnBitmasks.put("CustomNumField1", 67108864L);
+        columnBitmasks.put("CustomNumField2", 134217728L);
+        columnBitmasks.put("CustomNumField3", 268435456L);
+        columnBitmasks.put("CustomNumField4", 536870912L);
+        columnBitmasks.put("CustomNumField5", 1073741824L);
+        columnBitmasks.put("taxTypeIndex", 2147483648L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

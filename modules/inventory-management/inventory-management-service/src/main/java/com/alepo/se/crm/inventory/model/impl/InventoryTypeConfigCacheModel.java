@@ -62,8 +62,10 @@ public class InventoryTypeConfigCacheModel implements CacheModel<InventoryTypeCo
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{configIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", configIndex=");
         sb.append(configIndex);
         sb.append(", inventorySalesConfigName=");
         sb.append(inventorySalesConfigName);
@@ -86,6 +88,7 @@ public class InventoryTypeConfigCacheModel implements CacheModel<InventoryTypeCo
     public InventoryTypeConfig toEntityModel()
     {
         InventoryTypeConfigImpl inventoryTypeConfigImpl = new InventoryTypeConfigImpl();
+        inventoryTypeConfigImpl.setCompanyId(companyId);
         inventoryTypeConfigImpl.setConfigIndex(configIndex);
         if (inventorySalesConfigName == null)
         {
@@ -122,6 +125,7 @@ public class InventoryTypeConfigCacheModel implements CacheModel<InventoryTypeCo
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         configIndex = objectInput.readLong();
         inventorySalesConfigName = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -135,6 +139,7 @@ public class InventoryTypeConfigCacheModel implements CacheModel<InventoryTypeCo
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(configIndex);
         if (inventorySalesConfigName == null)
         {
@@ -165,6 +170,7 @@ public class InventoryTypeConfigCacheModel implements CacheModel<InventoryTypeCo
         }
     }
 
+    public long companyId;
     public long configIndex;
     public String inventorySalesConfigName;
     public String description;

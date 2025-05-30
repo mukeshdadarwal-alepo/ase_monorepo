@@ -12,6 +12,7 @@
 package com.alepo.se.crm.inventory.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface StockTransferNoteDetailModel extends BaseModel<StockTransferNoteDetail>
+public interface StockTransferNoteDetailModel extends BaseModel<StockTransferNoteDetail>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface StockTransferNoteDetailModel extends BaseModel<StockTransferNot
      * @param primaryKey the primary key of this stock transfer note detail
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this stock transfer note detail.
+     *
+     * @return the company ID of this stock transfer note detail
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this stock transfer note detail.
+     *
+     * @param companyId the company ID of this stock transfer note detail
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

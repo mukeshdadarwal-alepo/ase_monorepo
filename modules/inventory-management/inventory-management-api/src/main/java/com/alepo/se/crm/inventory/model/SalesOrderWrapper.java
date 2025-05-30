@@ -41,6 +41,7 @@ public class SalesOrderWrapper extends BaseModelWrapper<SalesOrder> implements M
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("salesOrderIndex", getSalesOrderIndex());
         attributes.put("salesOrderDate", getSalesOrderDate());
         attributes.put("customerName", getCustomerName());
@@ -55,6 +56,11 @@ public class SalesOrderWrapper extends BaseModelWrapper<SalesOrder> implements M
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long salesOrderIndex = (Long) attributes.get("salesOrderIndex");
         if (salesOrderIndex != null)
         {
@@ -102,6 +108,18 @@ public class SalesOrderWrapper extends BaseModelWrapper<SalesOrder> implements M
     public long getAffiliateIndex()
     {
         return model.getAffiliateIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this sales order.
+     *
+     * @return the company ID of this sales order
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -218,6 +236,18 @@ public class SalesOrderWrapper extends BaseModelWrapper<SalesOrder> implements M
     public void setAffiliateIndex(long affiliateIndex)
     {
         model.setAffiliateIndex(affiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this sales order.
+     *
+     * @param companyId the company ID of this sales order
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

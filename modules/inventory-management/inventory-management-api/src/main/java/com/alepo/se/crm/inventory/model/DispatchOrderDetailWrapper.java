@@ -43,6 +43,7 @@ public class DispatchOrderDetailWrapper extends BaseModelWrapper<DispatchOrderDe
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("dispatchOrderDetailIndex", getDispatchOrderDetailIndex());
         attributes.put("dispatchOrderIndex", getDispatchOrderIndex());
         attributes.put("inventoryTypeIndex", getInventoryTypeIndex());
@@ -66,6 +67,11 @@ public class DispatchOrderDetailWrapper extends BaseModelWrapper<DispatchOrderDe
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long dispatchOrderDetailIndex = (Long) attributes.get("dispatchOrderDetailIndex");
         if (dispatchOrderDetailIndex != null)
         {
@@ -146,6 +152,18 @@ public class DispatchOrderDetailWrapper extends BaseModelWrapper<DispatchOrderDe
         {
             setTaxTypeIndex(taxTypeIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this dispatch order detail.
+     *
+     * @return the company ID of this dispatch order detail
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -245,6 +263,12 @@ public class DispatchOrderDetailWrapper extends BaseModelWrapper<DispatchOrderDe
     }
 
 
+    /**
+     * Retrieves the name of the inventory type associated with this dispatch order. The
+     * inventory type name is typically used for display purposes and categorization.
+     *
+     * @return The name of the inventory type as a String. @AIGeneratedComment.
+     */
     @Override
     public String getInventoryTypeName()
     {
@@ -377,6 +401,18 @@ public class DispatchOrderDetailWrapper extends BaseModelWrapper<DispatchOrderDe
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this dispatch order detail.
+     *
+     * @param companyId the company ID of this dispatch order detail
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

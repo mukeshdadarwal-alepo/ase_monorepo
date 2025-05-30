@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -95,24 +96,27 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the inventory type where inventoryTypeName = &#63; or throws a
-     * <code>NoSuchInventoryTypeException</code> if it could not be found.
+     * Returns the inventory type where inventoryTypeName = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchInventoryTypeException</code> if it could not be found.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
     @Override
-    public InventoryType findByInventoryTypeName(String inventoryTypeName) throws NoSuchInventoryTypeException
+    public InventoryType findByInventoryTypeName(String inventoryTypeName, long companyId) throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchByInventoryTypeName(inventoryTypeName);
+        InventoryType inventoryType = fetchByInventoryTypeName(inventoryTypeName, companyId);
         if (inventoryType == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("inventoryTypeName=");
             sb.append(inventoryTypeName);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -125,37 +129,40 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the inventory type where inventoryTypeName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory type where inventoryTypeName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the matching inventory type, or <code>null</code> if a matching inventory
      *         type could not be found
      */
     @Override
-    public InventoryType fetchByInventoryTypeName(String inventoryTypeName)
+    public InventoryType fetchByInventoryTypeName(String inventoryTypeName, long companyId)
     {
-        return fetchByInventoryTypeName(inventoryTypeName, true);
+        return fetchByInventoryTypeName(inventoryTypeName, companyId, true);
     }
 
 
     /**
-     * Returns the inventory type where inventoryTypeName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the inventory type where inventoryTypeName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory type, or <code>null</code> if a matching inventory
      *         type could not be found
      */
     @Override
-    public InventoryType fetchByInventoryTypeName(String inventoryTypeName, boolean useFinderCache)
+    public InventoryType fetchByInventoryTypeName(String inventoryTypeName, long companyId, boolean useFinderCache)
     {
         inventoryTypeName = Objects.toString(inventoryTypeName, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{inventoryTypeName};
+            finderArgs = new Object[]{inventoryTypeName, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -165,14 +172,14 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         if (result instanceof InventoryType)
         {
             InventoryType inventoryType = (InventoryType) result;
-            if (!Objects.equals(inventoryTypeName, inventoryType.getInventoryTypeName()))
+            if (!Objects.equals(inventoryTypeName, inventoryType.getInventoryTypeName()) || (companyId != inventoryType.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
             boolean bindInventoryTypeName = false;
             if (inventoryTypeName.isEmpty())
@@ -184,6 +191,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 bindInventoryTypeName = true;
                 sb.append(_FINDER_COLUMN_INVENTORYTYPENAME_INVENTORYTYPENAME_2);
             }
+            sb.append(_FINDER_COLUMN_INVENTORYTYPENAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -195,6 +203,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 {
                     queryPos.add(inventoryTypeName);
                 }
+                queryPos.add(companyId);
                 List<InventoryType> list = query.list();
                 if (list.isEmpty())
                 {
@@ -212,9 +221,9 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{inventoryTypeName};
+                                finderArgs = new Object[]{inventoryTypeName, companyId};
                             }
-                            _log.warn("InventoryTypePersistenceImpl.fetchByInventoryTypeName(String, boolean) with parameters ("
+                            _log.warn("InventoryTypePersistenceImpl.fetchByInventoryTypeName(String, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -245,35 +254,39 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Removes the inventory type where inventoryTypeName = &#63; from the database.
+     * Removes the inventory type where inventoryTypeName = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the inventory type that was removed
      */
     @Override
-    public InventoryType removeByInventoryTypeName(String inventoryTypeName) throws NoSuchInventoryTypeException
+    public InventoryType removeByInventoryTypeName(String inventoryTypeName, long companyId) throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = findByInventoryTypeName(inventoryTypeName);
+        InventoryType inventoryType = findByInventoryTypeName(inventoryTypeName, companyId);
         return remove(inventoryType);
     }
 
 
     /**
-     * Returns the number of inventory types where inventoryTypeName = &#63;.
+     * Returns the number of inventory types where inventoryTypeName = &#63; and companyId
+     * = &#63;.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
     @Override
-    public int countByInventoryTypeName(String inventoryTypeName)
+    public int countByInventoryTypeName(String inventoryTypeName, long companyId)
     {
         inventoryTypeName = Objects.toString(inventoryTypeName, "");
         FinderPath finderPath = _finderPathCountByInventoryTypeName;
-        Object[] finderArgs = new Object[]{inventoryTypeName};
+        Object[] finderArgs = new Object[]{inventoryTypeName, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_INVENTORYTYPE_WHERE);
             boolean bindInventoryTypeName = false;
             if (inventoryTypeName.isEmpty())
@@ -285,6 +298,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 bindInventoryTypeName = true;
                 sb.append(_FINDER_COLUMN_INVENTORYTYPENAME_INVENTORYTYPENAME_2);
             }
+            sb.append(_FINDER_COLUMN_INVENTORYTYPENAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -296,6 +310,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 {
                     queryPos.add(inventoryTypeName);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -311,30 +326,33 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_INVENTORYTYPENAME_INVENTORYTYPENAME_2 = "inventoryType.inventoryTypeName = ?";
-    private static final String _FINDER_COLUMN_INVENTORYTYPENAME_INVENTORYTYPENAME_3 = "(inventoryType.inventoryTypeName IS NULL OR inventoryType.inventoryTypeName = '')";
+    private static final String _FINDER_COLUMN_INVENTORYTYPENAME_INVENTORYTYPENAME_2 = "inventoryType.inventoryTypeName = ? AND ";
+    private static final String _FINDER_COLUMN_INVENTORYTYPENAME_INVENTORYTYPENAME_3 = "(inventoryType.inventoryTypeName IS NULL OR inventoryType.inventoryTypeName = '') AND ";
+    private static final String _FINDER_COLUMN_INVENTORYTYPENAME_COMPANYID_2 = "inventoryType.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCategoryAndSubcategory;
     private FinderPath _finderPathWithoutPaginationFindByCategoryAndSubcategory;
     private FinderPath _finderPathCountByCategoryAndSubcategory;
 
 
     /**
-     * Returns all the inventory types where category = &#63; and subcategory = &#63;.
+     * Returns all the inventory types where category = &#63; and subcategory = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @return the matching inventory types
      */
     @Override
-    public List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory)
+    public List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId)
     {
-        return findByCategoryAndSubcategory(category, subcategory, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByCategoryAndSubcategory(category, subcategory, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the inventory types where category = &#63; and subcategory =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -349,20 +367,21 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, int start, int end)
+    public List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId, int start, int end)
     {
-        return findByCategoryAndSubcategory(category, subcategory, start, end, null);
+        return findByCategoryAndSubcategory(category, subcategory, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the inventory types where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -377,6 +396,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -384,16 +404,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, int start, int end,
+    public List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId, int start, int end,
             OrderByComparator<InventoryType> orderByComparator)
     {
-        return findByCategoryAndSubcategory(category, subcategory, start, end, orderByComparator, true);
+        return findByCategoryAndSubcategory(category, subcategory, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the inventory types where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -408,6 +428,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -416,7 +437,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, int start, int end,
+    public List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId, int start, int end,
             OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -426,13 +447,13 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByCategoryAndSubcategory;
-                finderArgs = new Object[]{category, subcategory};
+                finderArgs = new Object[]{category, subcategory, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByCategoryAndSubcategory;
-            finderArgs = new Object[]{category, subcategory, start, end, orderByComparator};
+            finderArgs = new Object[]{category, subcategory, companyId, start, end, orderByComparator};
         }
         List<InventoryType> list = null;
         if (useFinderCache)
@@ -442,7 +463,8 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             {
                 for (InventoryType inventoryType : list)
                 {
-                    if (!Objects.equals(category, inventoryType.getCategory()) || !Objects.equals(subcategory, inventoryType.getSubcategory()))
+                    if (!Objects.equals(category, inventoryType.getCategory()) || !Objects.equals(subcategory, inventoryType.getSubcategory())
+                            || (companyId != inventoryType.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -455,15 +477,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
             sb.append(_FINDER_COLUMN_CATEGORYANDSUBCATEGORY_CATEGORY_2);
             sb.append(_FINDER_COLUMN_CATEGORYANDSUBCATEGORY_SUBCATEGORY_2);
+            sb.append(_FINDER_COLUMN_CATEGORYANDSUBCATEGORY_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -481,6 +504,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(category.intValue());
                 queryPos.add(subcategory.intValue());
+                queryPos.add(companyId);
                 list = (List<InventoryType>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -503,10 +527,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the first inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
@@ -514,20 +539,22 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findByCategoryAndSubcategory_First(Integer category, Integer subcategory, OrderByComparator<InventoryType> orderByComparator)
-            throws NoSuchInventoryTypeException
+    public InventoryType findByCategoryAndSubcategory_First(Integer category, Integer subcategory, long companyId,
+            OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchByCategoryAndSubcategory_First(category, subcategory, orderByComparator);
+        InventoryType inventoryType = fetchByCategoryAndSubcategory_First(category, subcategory, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("category=");
         sb.append(category);
         sb.append(", subcategory=");
         sb.append(subcategory);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
@@ -535,20 +562,21 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the first inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchByCategoryAndSubcategory_First(Integer category, Integer subcategory,
+    public InventoryType fetchByCategoryAndSubcategory_First(Integer category, Integer subcategory, long companyId,
             OrderByComparator<InventoryType> orderByComparator)
     {
-        List<InventoryType> list = findByCategoryAndSubcategory(category, subcategory, 0, 1, orderByComparator);
+        List<InventoryType> list = findByCategoryAndSubcategory(category, subcategory, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -559,10 +587,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the last inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
@@ -570,20 +599,22 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findByCategoryAndSubcategory_Last(Integer category, Integer subcategory, OrderByComparator<InventoryType> orderByComparator)
-            throws NoSuchInventoryTypeException
+    public InventoryType findByCategoryAndSubcategory_Last(Integer category, Integer subcategory, long companyId,
+            OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchByCategoryAndSubcategory_Last(category, subcategory, orderByComparator);
+        InventoryType inventoryType = fetchByCategoryAndSubcategory_Last(category, subcategory, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("category=");
         sb.append(category);
         sb.append(", subcategory=");
         sb.append(subcategory);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
@@ -591,24 +622,26 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the last inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchByCategoryAndSubcategory_Last(Integer category, Integer subcategory, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType fetchByCategoryAndSubcategory_Last(Integer category, Integer subcategory, long companyId,
+            OrderByComparator<InventoryType> orderByComparator)
     {
-        int count = countByCategoryAndSubcategory(category, subcategory);
+        int count = countByCategoryAndSubcategory(category, subcategory, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryType> list = findByCategoryAndSubcategory(category, subcategory, count - 1, count, orderByComparator);
+        List<InventoryType> list = findByCategoryAndSubcategory(category, subcategory, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -619,11 +652,12 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where category = &#63; and subcategory = &#63;.
+     * ordered set where category = &#63; and subcategory = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
@@ -631,7 +665,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             not be found
      */
     @Override
-    public InventoryType[] findByCategoryAndSubcategory_PrevAndNext(long inventoryTypeIndex, Integer category, Integer subcategory,
+    public InventoryType[] findByCategoryAndSubcategory_PrevAndNext(long inventoryTypeIndex, Integer category, Integer subcategory, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
     {
         InventoryType inventoryType = findByPrimaryKey(inventoryTypeIndex);
@@ -640,9 +674,9 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         {
             session = openSession();
             InventoryType[] array = new InventoryTypeImpl[3];
-            array[0] = getByCategoryAndSubcategory_PrevAndNext(session, inventoryType, category, subcategory, orderByComparator, true);
+            array[0] = getByCategoryAndSubcategory_PrevAndNext(session, inventoryType, category, subcategory, companyId, orderByComparator, true);
             array[1] = inventoryType;
-            array[2] = getByCategoryAndSubcategory_PrevAndNext(session, inventoryType, category, subcategory, orderByComparator, false);
+            array[2] = getByCategoryAndSubcategory_PrevAndNext(session, inventoryType, category, subcategory, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -657,21 +691,22 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     protected InventoryType getByCategoryAndSubcategory_PrevAndNext(Session session, InventoryType inventoryType, Integer category,
-            Integer subcategory, OrderByComparator<InventoryType> orderByComparator, boolean previous)
+            Integer subcategory, long companyId, OrderByComparator<InventoryType> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
         sb.append(_FINDER_COLUMN_CATEGORYANDSUBCATEGORY_CATEGORY_2);
         sb.append(_FINDER_COLUMN_CATEGORYANDSUBCATEGORY_SUBCATEGORY_2);
+        sb.append(_FINDER_COLUMN_CATEGORYANDSUBCATEGORY_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -747,6 +782,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(category.intValue());
         queryPos.add(subcategory.intValue());
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryType))
@@ -767,16 +803,17 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Removes all the inventory types where category = &#63; and subcategory = &#63; from
-     * the database.
+     * Removes all the inventory types where category = &#63; and subcategory = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      */
     @Override
-    public void removeByCategoryAndSubcategory(Integer category, Integer subcategory)
+    public void removeByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId)
     {
-        for (InventoryType inventoryType : findByCategoryAndSubcategory(category, subcategory, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (InventoryType inventoryType : findByCategoryAndSubcategory(category, subcategory, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryType);
         }
@@ -785,24 +822,26 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the number of inventory types where category = &#63; and subcategory =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
     @Override
-    public int countByCategoryAndSubcategory(Integer category, Integer subcategory)
+    public int countByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId)
     {
         FinderPath finderPath = _finderPathCountByCategoryAndSubcategory;
-        Object[] finderArgs = new Object[]{category, subcategory};
+        Object[] finderArgs = new Object[]{category, subcategory, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_INVENTORYTYPE_WHERE);
             sb.append(_FINDER_COLUMN_CATEGORYANDSUBCATEGORY_CATEGORY_2);
             sb.append(_FINDER_COLUMN_CATEGORYANDSUBCATEGORY_SUBCATEGORY_2);
+            sb.append(_FINDER_COLUMN_CATEGORYANDSUBCATEGORY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -812,6 +851,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(category.intValue());
                 queryPos.add(subcategory.intValue());
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -828,27 +868,30 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
     }
 
     private static final String _FINDER_COLUMN_CATEGORYANDSUBCATEGORY_CATEGORY_2 = "inventoryType.category = ? AND ";
-    private static final String _FINDER_COLUMN_CATEGORYANDSUBCATEGORY_SUBCATEGORY_2 = "inventoryType.subcategory = ?";
+    private static final String _FINDER_COLUMN_CATEGORYANDSUBCATEGORY_SUBCATEGORY_2 = "inventoryType.subcategory = ? AND ";
+    private static final String _FINDER_COLUMN_CATEGORYANDSUBCATEGORY_COMPANYID_2 = "inventoryType.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCategory;
     private FinderPath _finderPathWithoutPaginationFindByCategory;
     private FinderPath _finderPathCountByCategory;
 
 
     /**
-     * Returns all the inventory types where category = &#63;.
+     * Returns all the inventory types where category = &#63; and companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @return the matching inventory types
      */
     @Override
-    public List<InventoryType> findByCategory(Integer category)
+    public List<InventoryType> findByCategory(Integer category, long companyId)
     {
-        return findByCategory(category, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByCategory(category, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the inventory types where category = &#63;.
+     * Returns a range of all the inventory types where category = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -862,19 +905,21 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * </p>
      *
      * @param category the category
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByCategory(Integer category, int start, int end)
+    public List<InventoryType> findByCategory(Integer category, long companyId, int start, int end)
     {
-        return findByCategory(category, start, end, null);
+        return findByCategory(category, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where category = &#63;.
+     * Returns an ordered range of all the inventory types where category = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -888,6 +933,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * </p>
      *
      * @param category the category
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -895,14 +941,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByCategory(Integer category, int start, int end, OrderByComparator<InventoryType> orderByComparator)
+    public List<InventoryType> findByCategory(Integer category, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator)
     {
-        return findByCategory(category, start, end, orderByComparator, true);
+        return findByCategory(category, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where category = &#63;.
+     * Returns an ordered range of all the inventory types where category = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -916,6 +964,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * </p>
      *
      * @param category the category
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -924,8 +973,8 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByCategory(Integer category, int start, int end, OrderByComparator<InventoryType> orderByComparator,
-            boolean useFinderCache)
+    public List<InventoryType> findByCategory(Integer category, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -934,13 +983,13 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByCategory;
-                finderArgs = new Object[]{category};
+                finderArgs = new Object[]{category, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByCategory;
-            finderArgs = new Object[]{category, start, end, orderByComparator};
+            finderArgs = new Object[]{category, companyId, start, end, orderByComparator};
         }
         List<InventoryType> list = null;
         if (useFinderCache)
@@ -950,7 +999,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             {
                 for (InventoryType inventoryType : list)
                 {
-                    if (!Objects.equals(category, inventoryType.getCategory()))
+                    if (!Objects.equals(category, inventoryType.getCategory()) || (companyId != inventoryType.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -963,14 +1012,15 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
             sb.append(_FINDER_COLUMN_CATEGORY_CATEGORY_2);
+            sb.append(_FINDER_COLUMN_CATEGORY_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -987,6 +1037,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(category.intValue());
+                queryPos.add(companyId);
                 list = (List<InventoryType>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1008,9 +1059,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the first inventory type in the ordered set where category = &#63;.
+     * Returns the first inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
@@ -1018,36 +1071,40 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findByCategory_First(Integer category, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType findByCategory_First(Integer category, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchByCategory_First(category, orderByComparator);
+        InventoryType inventoryType = fetchByCategory_First(category, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("category=");
         sb.append(category);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where category = &#63;.
+     * Returns the first inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchByCategory_First(Integer category, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType fetchByCategory_First(Integer category, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        List<InventoryType> list = findByCategory(category, 0, 1, orderByComparator);
+        List<InventoryType> list = findByCategory(category, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1057,9 +1114,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the last inventory type in the ordered set where category = &#63;.
+     * Returns the last inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
@@ -1067,40 +1126,45 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findByCategory_Last(Integer category, OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
+    public InventoryType findByCategory_Last(Integer category, long companyId, OrderByComparator<InventoryType> orderByComparator)
+            throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchByCategory_Last(category, orderByComparator);
+        InventoryType inventoryType = fetchByCategory_Last(category, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("category=");
         sb.append(category);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where category = &#63;.
+     * Returns the last inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchByCategory_Last(Integer category, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType fetchByCategory_Last(Integer category, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        int count = countByCategory(category);
+        int count = countByCategory(category, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryType> list = findByCategory(category, count - 1, count, orderByComparator);
+        List<InventoryType> list = findByCategory(category, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1111,10 +1175,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where category = &#63;.
+     * ordered set where category = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
@@ -1122,8 +1187,8 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             not be found
      */
     @Override
-    public InventoryType[] findByCategory_PrevAndNext(long inventoryTypeIndex, Integer category, OrderByComparator<InventoryType> orderByComparator)
-            throws NoSuchInventoryTypeException
+    public InventoryType[] findByCategory_PrevAndNext(long inventoryTypeIndex, Integer category, long companyId,
+            OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
     {
         InventoryType inventoryType = findByPrimaryKey(inventoryTypeIndex);
         Session session = null;
@@ -1131,9 +1196,9 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         {
             session = openSession();
             InventoryType[] array = new InventoryTypeImpl[3];
-            array[0] = getByCategory_PrevAndNext(session, inventoryType, category, orderByComparator, true);
+            array[0] = getByCategory_PrevAndNext(session, inventoryType, category, companyId, orderByComparator, true);
             array[1] = inventoryType;
-            array[2] = getByCategory_PrevAndNext(session, inventoryType, category, orderByComparator, false);
+            array[2] = getByCategory_PrevAndNext(session, inventoryType, category, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1147,21 +1212,22 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
     }
 
 
-    protected InventoryType getByCategory_PrevAndNext(Session session, InventoryType inventoryType, Integer category,
+    protected InventoryType getByCategory_PrevAndNext(Session session, InventoryType inventoryType, Integer category, long companyId,
             OrderByComparator<InventoryType> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
         sb.append(_FINDER_COLUMN_CATEGORY_CATEGORY_2);
+        sb.append(_FINDER_COLUMN_CATEGORY_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1236,6 +1302,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(category.intValue());
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryType))
@@ -1256,14 +1323,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Removes all the inventory types where category = &#63; from the database.
+     * Removes all the inventory types where category = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param category the category
+     * @param companyId the company ID
      */
     @Override
-    public void removeByCategory(Integer category)
+    public void removeByCategory(Integer category, long companyId)
     {
-        for (InventoryType inventoryType : findByCategory(category, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (InventoryType inventoryType : findByCategory(category, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryType);
         }
@@ -1271,22 +1340,24 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the number of inventory types where category = &#63;.
+     * Returns the number of inventory types where category = &#63; and companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
     @Override
-    public int countByCategory(Integer category)
+    public int countByCategory(Integer category, long companyId)
     {
         FinderPath finderPath = _finderPathCountByCategory;
-        Object[] finderArgs = new Object[]{category};
+        Object[] finderArgs = new Object[]{category, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_INVENTORYTYPE_WHERE);
             sb.append(_FINDER_COLUMN_CATEGORY_CATEGORY_2);
+            sb.append(_FINDER_COLUMN_CATEGORY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1295,6 +1366,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(category.intValue());
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1310,27 +1382,30 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_CATEGORY_CATEGORY_2 = "inventoryType.category = ?";
+    private static final String _FINDER_COLUMN_CATEGORY_CATEGORY_2 = "inventoryType.category = ? AND ";
+    private static final String _FINDER_COLUMN_CATEGORY_COMPANYID_2 = "inventoryType.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByIsSaleable;
     private FinderPath _finderPathWithoutPaginationFindByIsSaleable;
     private FinderPath _finderPathCountByIsSaleable;
 
 
     /**
-     * Returns all the inventory types where isSaleable = &#63;.
+     * Returns all the inventory types where isSaleable = &#63; and companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the matching inventory types
      */
     @Override
-    public List<InventoryType> findByIsSaleable(boolean isSaleable)
+    public List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId)
     {
-        return findByIsSaleable(isSaleable, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByIsSaleable(isSaleable, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the inventory types where isSaleable = &#63;.
+     * Returns a range of all the inventory types where isSaleable = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1344,19 +1419,21 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * </p>
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByIsSaleable(boolean isSaleable, int start, int end)
+    public List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId, int start, int end)
     {
-        return findByIsSaleable(isSaleable, start, end, null);
+        return findByIsSaleable(isSaleable, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1370,6 +1447,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * </p>
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1377,14 +1455,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByIsSaleable(boolean isSaleable, int start, int end, OrderByComparator<InventoryType> orderByComparator)
+    public List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator)
     {
-        return findByIsSaleable(isSaleable, start, end, orderByComparator, true);
+        return findByIsSaleable(isSaleable, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1398,6 +1478,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * </p>
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1406,8 +1487,8 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByIsSaleable(boolean isSaleable, int start, int end, OrderByComparator<InventoryType> orderByComparator,
-            boolean useFinderCache)
+    public List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -1416,13 +1497,13 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByIsSaleable;
-                finderArgs = new Object[]{isSaleable};
+                finderArgs = new Object[]{isSaleable, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByIsSaleable;
-            finderArgs = new Object[]{isSaleable, start, end, orderByComparator};
+            finderArgs = new Object[]{isSaleable, companyId, start, end, orderByComparator};
         }
         List<InventoryType> list = null;
         if (useFinderCache)
@@ -1432,7 +1513,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             {
                 for (InventoryType inventoryType : list)
                 {
-                    if (isSaleable != inventoryType.isIsSaleable())
+                    if ((isSaleable != inventoryType.isIsSaleable()) || (companyId != inventoryType.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1445,14 +1526,15 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
             sb.append(_FINDER_COLUMN_ISSALEABLE_ISSALEABLE_2);
+            sb.append(_FINDER_COLUMN_ISSALEABLE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1469,6 +1551,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(isSaleable);
+                queryPos.add(companyId);
                 list = (List<InventoryType>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1490,9 +1573,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the first inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
@@ -1500,36 +1585,40 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findByIsSaleable_First(boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType findByIsSaleable_First(boolean isSaleable, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchByIsSaleable_First(isSaleable, orderByComparator);
+        InventoryType inventoryType = fetchByIsSaleable_First(isSaleable, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("isSaleable=");
         sb.append(isSaleable);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchByIsSaleable_First(boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType fetchByIsSaleable_First(boolean isSaleable, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        List<InventoryType> list = findByIsSaleable(isSaleable, 0, 1, orderByComparator);
+        List<InventoryType> list = findByIsSaleable(isSaleable, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1539,9 +1628,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the last inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
@@ -1549,41 +1640,45 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findByIsSaleable_Last(boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType findByIsSaleable_Last(boolean isSaleable, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchByIsSaleable_Last(isSaleable, orderByComparator);
+        InventoryType inventoryType = fetchByIsSaleable_Last(isSaleable, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("isSaleable=");
         sb.append(isSaleable);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchByIsSaleable_Last(boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType fetchByIsSaleable_Last(boolean isSaleable, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        int count = countByIsSaleable(isSaleable);
+        int count = countByIsSaleable(isSaleable, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryType> list = findByIsSaleable(isSaleable, count - 1, count, orderByComparator);
+        List<InventoryType> list = findByIsSaleable(isSaleable, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1594,10 +1689,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where isSaleable = &#63;.
+     * ordered set where isSaleable = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
@@ -1605,7 +1701,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             not be found
      */
     @Override
-    public InventoryType[] findByIsSaleable_PrevAndNext(long inventoryTypeIndex, boolean isSaleable,
+    public InventoryType[] findByIsSaleable_PrevAndNext(long inventoryTypeIndex, boolean isSaleable, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
     {
         InventoryType inventoryType = findByPrimaryKey(inventoryTypeIndex);
@@ -1614,9 +1710,9 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         {
             session = openSession();
             InventoryType[] array = new InventoryTypeImpl[3];
-            array[0] = getByIsSaleable_PrevAndNext(session, inventoryType, isSaleable, orderByComparator, true);
+            array[0] = getByIsSaleable_PrevAndNext(session, inventoryType, isSaleable, companyId, orderByComparator, true);
             array[1] = inventoryType;
-            array[2] = getByIsSaleable_PrevAndNext(session, inventoryType, isSaleable, orderByComparator, false);
+            array[2] = getByIsSaleable_PrevAndNext(session, inventoryType, isSaleable, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1630,21 +1726,22 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
     }
 
 
-    protected InventoryType getByIsSaleable_PrevAndNext(Session session, InventoryType inventoryType, boolean isSaleable,
+    protected InventoryType getByIsSaleable_PrevAndNext(Session session, InventoryType inventoryType, boolean isSaleable, long companyId,
             OrderByComparator<InventoryType> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
         sb.append(_FINDER_COLUMN_ISSALEABLE_ISSALEABLE_2);
+        sb.append(_FINDER_COLUMN_ISSALEABLE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1719,6 +1816,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(isSaleable);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryType))
@@ -1739,14 +1837,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Removes all the inventory types where isSaleable = &#63; from the database.
+     * Removes all the inventory types where isSaleable = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      */
     @Override
-    public void removeByIsSaleable(boolean isSaleable)
+    public void removeByIsSaleable(boolean isSaleable, long companyId)
     {
-        for (InventoryType inventoryType : findByIsSaleable(isSaleable, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (InventoryType inventoryType : findByIsSaleable(isSaleable, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryType);
         }
@@ -1754,22 +1854,25 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the number of inventory types where isSaleable = &#63;.
+     * Returns the number of inventory types where isSaleable = &#63; and companyId =
+     * &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
     @Override
-    public int countByIsSaleable(boolean isSaleable)
+    public int countByIsSaleable(boolean isSaleable, long companyId)
     {
         FinderPath finderPath = _finderPathCountByIsSaleable;
-        Object[] finderArgs = new Object[]{isSaleable};
+        Object[] finderArgs = new Object[]{isSaleable, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_INVENTORYTYPE_WHERE);
             sb.append(_FINDER_COLUMN_ISSALEABLE_ISSALEABLE_2);
+            sb.append(_FINDER_COLUMN_ISSALEABLE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1778,6 +1881,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(isSaleable);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1793,29 +1897,32 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_ISSALEABLE_ISSALEABLE_2 = "inventoryType.isSaleable = ?";
+    private static final String _FINDER_COLUMN_ISSALEABLE_ISSALEABLE_2 = "inventoryType.isSaleable = ? AND ";
+    private static final String _FINDER_COLUMN_ISSALEABLE_COMPANYID_2 = "inventoryType.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySaleableTag;
     private FinderPath _finderPathWithoutPaginationFindBySaleableTag;
     private FinderPath _finderPathCountBySaleableTag;
 
 
     /**
-     * Returns all the inventory types where saleableTag = &#63; and isSaleable = &#63;.
+     * Returns all the inventory types where saleableTag = &#63; and isSaleable = &#63;
+     * and companyId = &#63;.
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the matching inventory types
      */
     @Override
-    public List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable)
+    public List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId)
     {
-        return findBySaleableTag(saleableTag, isSaleable, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySaleableTag(saleableTag, isSaleable, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the inventory types where saleableTag = &#63; and isSaleable
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1830,20 +1937,21 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
     @Override
-    public List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, int start, int end)
+    public List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId, int start, int end)
     {
-        return findBySaleableTag(saleableTag, isSaleable, start, end, null);
+        return findBySaleableTag(saleableTag, isSaleable, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the inventory types where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * isSaleable = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1858,6 +1966,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1865,16 +1974,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, int start, int end,
+    public List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId, int start, int end,
             OrderByComparator<InventoryType> orderByComparator)
     {
-        return findBySaleableTag(saleableTag, isSaleable, start, end, orderByComparator, true);
+        return findBySaleableTag(saleableTag, isSaleable, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the inventory types where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * isSaleable = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1889,6 +1998,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1897,7 +2007,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, int start, int end,
+    public List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId, int start, int end,
             OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
     {
         saleableTag = Objects.toString(saleableTag, "");
@@ -1908,13 +2018,13 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySaleableTag;
-                finderArgs = new Object[]{saleableTag, isSaleable};
+                finderArgs = new Object[]{saleableTag, isSaleable, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySaleableTag;
-            finderArgs = new Object[]{saleableTag, isSaleable, start, end, orderByComparator};
+            finderArgs = new Object[]{saleableTag, isSaleable, companyId, start, end, orderByComparator};
         }
         List<InventoryType> list = null;
         if (useFinderCache)
@@ -1924,7 +2034,8 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             {
                 for (InventoryType inventoryType : list)
                 {
-                    if (!saleableTag.equals(inventoryType.getSaleableTag()) || (isSaleable != inventoryType.isIsSaleable()))
+                    if (!saleableTag.equals(inventoryType.getSaleableTag()) || (isSaleable != inventoryType.isIsSaleable())
+                            || (companyId != inventoryType.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1937,11 +2048,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
             boolean bindSaleableTag = false;
@@ -1955,6 +2066,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 sb.append(_FINDER_COLUMN_SALEABLETAG_SALEABLETAG_2);
             }
             sb.append(_FINDER_COLUMN_SALEABLETAG_ISSALEABLE_2);
+            sb.append(_FINDER_COLUMN_SALEABLETAG_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1975,6 +2087,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                     queryPos.add(saleableTag);
                 }
                 queryPos.add(isSaleable);
+                queryPos.add(companyId);
                 list = (List<InventoryType>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1997,10 +2110,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the first inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * isSaleable = &#63; and companyId = &#63;.
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
@@ -2008,20 +2122,22 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findBySaleableTag_First(String saleableTag, boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
-            throws NoSuchInventoryTypeException
+    public InventoryType findBySaleableTag_First(String saleableTag, boolean isSaleable, long companyId,
+            OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchBySaleableTag_First(saleableTag, isSaleable, orderByComparator);
+        InventoryType inventoryType = fetchBySaleableTag_First(saleableTag, isSaleable, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("saleableTag=");
         sb.append(saleableTag);
         sb.append(", isSaleable=");
         sb.append(isSaleable);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
@@ -2029,19 +2145,21 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the first inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * isSaleable = &#63; and companyId = &#63;.
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchBySaleableTag_First(String saleableTag, boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType fetchBySaleableTag_First(String saleableTag, boolean isSaleable, long companyId,
+            OrderByComparator<InventoryType> orderByComparator)
     {
-        List<InventoryType> list = findBySaleableTag(saleableTag, isSaleable, 0, 1, orderByComparator);
+        List<InventoryType> list = findBySaleableTag(saleableTag, isSaleable, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2052,10 +2170,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the last inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * isSaleable = &#63; and companyId = &#63;.
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
@@ -2063,20 +2182,22 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findBySaleableTag_Last(String saleableTag, boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
-            throws NoSuchInventoryTypeException
+    public InventoryType findBySaleableTag_Last(String saleableTag, boolean isSaleable, long companyId,
+            OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchBySaleableTag_Last(saleableTag, isSaleable, orderByComparator);
+        InventoryType inventoryType = fetchBySaleableTag_Last(saleableTag, isSaleable, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("saleableTag=");
         sb.append(saleableTag);
         sb.append(", isSaleable=");
         sb.append(isSaleable);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
@@ -2084,24 +2205,26 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the last inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * isSaleable = &#63; and companyId = &#63;.
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchBySaleableTag_Last(String saleableTag, boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType fetchBySaleableTag_Last(String saleableTag, boolean isSaleable, long companyId,
+            OrderByComparator<InventoryType> orderByComparator)
     {
-        int count = countBySaleableTag(saleableTag, isSaleable);
+        int count = countBySaleableTag(saleableTag, isSaleable, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryType> list = findBySaleableTag(saleableTag, isSaleable, count - 1, count, orderByComparator);
+        List<InventoryType> list = findBySaleableTag(saleableTag, isSaleable, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2112,11 +2235,12 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where saleableTag = &#63; and isSaleable = &#63;.
+     * ordered set where saleableTag = &#63; and isSaleable = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
@@ -2124,7 +2248,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             not be found
      */
     @Override
-    public InventoryType[] findBySaleableTag_PrevAndNext(long inventoryTypeIndex, String saleableTag, boolean isSaleable,
+    public InventoryType[] findBySaleableTag_PrevAndNext(long inventoryTypeIndex, String saleableTag, boolean isSaleable, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
     {
         saleableTag = Objects.toString(saleableTag, "");
@@ -2134,9 +2258,9 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         {
             session = openSession();
             InventoryType[] array = new InventoryTypeImpl[3];
-            array[0] = getBySaleableTag_PrevAndNext(session, inventoryType, saleableTag, isSaleable, orderByComparator, true);
+            array[0] = getBySaleableTag_PrevAndNext(session, inventoryType, saleableTag, isSaleable, companyId, orderByComparator, true);
             array[1] = inventoryType;
-            array[2] = getBySaleableTag_PrevAndNext(session, inventoryType, saleableTag, isSaleable, orderByComparator, false);
+            array[2] = getBySaleableTag_PrevAndNext(session, inventoryType, saleableTag, isSaleable, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2151,17 +2275,17 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     protected InventoryType getBySaleableTag_PrevAndNext(Session session, InventoryType inventoryType, String saleableTag, boolean isSaleable,
-            OrderByComparator<InventoryType> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<InventoryType> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
         boolean bindSaleableTag = false;
@@ -2175,6 +2299,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             sb.append(_FINDER_COLUMN_SALEABLETAG_SALEABLETAG_2);
         }
         sb.append(_FINDER_COLUMN_SALEABLETAG_ISSALEABLE_2);
+        sb.append(_FINDER_COLUMN_SALEABLETAG_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2253,6 +2378,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             queryPos.add(saleableTag);
         }
         queryPos.add(isSaleable);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryType))
@@ -2274,15 +2400,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Removes all the inventory types where saleableTag = &#63; and isSaleable = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySaleableTag(String saleableTag, boolean isSaleable)
+    public void removeBySaleableTag(String saleableTag, boolean isSaleable, long companyId)
     {
-        for (InventoryType inventoryType : findBySaleableTag(saleableTag, isSaleable, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (InventoryType inventoryType : findBySaleableTag(saleableTag, isSaleable, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryType);
         }
@@ -2291,22 +2418,23 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the number of inventory types where saleableTag = &#63; and isSaleable =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
     @Override
-    public int countBySaleableTag(String saleableTag, boolean isSaleable)
+    public int countBySaleableTag(String saleableTag, boolean isSaleable, long companyId)
     {
         saleableTag = Objects.toString(saleableTag, "");
         FinderPath finderPath = _finderPathCountBySaleableTag;
-        Object[] finderArgs = new Object[]{saleableTag, isSaleable};
+        Object[] finderArgs = new Object[]{saleableTag, isSaleable, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_INVENTORYTYPE_WHERE);
             boolean bindSaleableTag = false;
             if (saleableTag.isEmpty())
@@ -2319,6 +2447,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 sb.append(_FINDER_COLUMN_SALEABLETAG_SALEABLETAG_2);
             }
             sb.append(_FINDER_COLUMN_SALEABLETAG_ISSALEABLE_2);
+            sb.append(_FINDER_COLUMN_SALEABLETAG_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2331,6 +2460,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                     queryPos.add(saleableTag);
                 }
                 queryPos.add(isSaleable);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2348,27 +2478,30 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     private static final String _FINDER_COLUMN_SALEABLETAG_SALEABLETAG_2 = "inventoryType.saleableTag = ? AND ";
     private static final String _FINDER_COLUMN_SALEABLETAG_SALEABLETAG_3 = "(inventoryType.saleableTag IS NULL OR inventoryType.saleableTag = '') AND ";
-    private static final String _FINDER_COLUMN_SALEABLETAG_ISSALEABLE_2 = "inventoryType.isSaleable = ?";
+    private static final String _FINDER_COLUMN_SALEABLETAG_ISSALEABLE_2 = "inventoryType.isSaleable = ? AND ";
+    private static final String _FINDER_COLUMN_SALEABLETAG_COMPANYID_2 = "inventoryType.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByisAutoAccept;
     private FinderPath _finderPathWithoutPaginationFindByisAutoAccept;
     private FinderPath _finderPathCountByisAutoAccept;
 
 
     /**
-     * Returns all the inventory types where isAutoAccept = &#63;.
+     * Returns all the inventory types where isAutoAccept = &#63; and companyId = &#63;.
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @return the matching inventory types
      */
     @Override
-    public List<InventoryType> findByisAutoAccept(boolean isAutoAccept)
+    public List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId)
     {
-        return findByisAutoAccept(isAutoAccept, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByisAutoAccept(isAutoAccept, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the inventory types where isAutoAccept = &#63;.
+     * Returns a range of all the inventory types where isAutoAccept = &#63; and companyId
+     * = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2382,19 +2515,21 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * </p>
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByisAutoAccept(boolean isAutoAccept, int start, int end)
+    public List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId, int start, int end)
     {
-        return findByisAutoAccept(isAutoAccept, start, end, null);
+        return findByisAutoAccept(isAutoAccept, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where isAutoAccept = &#63;.
+     * Returns an ordered range of all the inventory types where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2408,6 +2543,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * </p>
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2415,14 +2551,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByisAutoAccept(boolean isAutoAccept, int start, int end, OrderByComparator<InventoryType> orderByComparator)
+    public List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator)
     {
-        return findByisAutoAccept(isAutoAccept, start, end, orderByComparator, true);
+        return findByisAutoAccept(isAutoAccept, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where isAutoAccept = &#63;.
+     * Returns an ordered range of all the inventory types where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2436,6 +2574,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * </p>
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2444,8 +2583,8 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      * @return the ordered range of matching inventory types
      */
     @Override
-    public List<InventoryType> findByisAutoAccept(boolean isAutoAccept, int start, int end, OrderByComparator<InventoryType> orderByComparator,
-            boolean useFinderCache)
+    public List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -2454,13 +2593,13 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByisAutoAccept;
-                finderArgs = new Object[]{isAutoAccept};
+                finderArgs = new Object[]{isAutoAccept, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByisAutoAccept;
-            finderArgs = new Object[]{isAutoAccept, start, end, orderByComparator};
+            finderArgs = new Object[]{isAutoAccept, companyId, start, end, orderByComparator};
         }
         List<InventoryType> list = null;
         if (useFinderCache)
@@ -2470,7 +2609,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             {
                 for (InventoryType inventoryType : list)
                 {
-                    if (isAutoAccept != inventoryType.isIsAutoAccept())
+                    if ((isAutoAccept != inventoryType.isIsAutoAccept()) || (companyId != inventoryType.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -2483,14 +2622,15 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
             sb.append(_FINDER_COLUMN_ISAUTOACCEPT_ISAUTOACCEPT_2);
+            sb.append(_FINDER_COLUMN_ISAUTOACCEPT_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -2507,6 +2647,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(isAutoAccept);
+                queryPos.add(companyId);
                 list = (List<InventoryType>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -2528,9 +2669,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the first inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the first inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
@@ -2538,36 +2681,40 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findByisAutoAccept_First(boolean isAutoAccept, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType findByisAutoAccept_First(boolean isAutoAccept, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchByisAutoAccept_First(isAutoAccept, orderByComparator);
+        InventoryType inventoryType = fetchByisAutoAccept_First(isAutoAccept, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("isAutoAccept=");
         sb.append(isAutoAccept);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the first inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchByisAutoAccept_First(boolean isAutoAccept, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType fetchByisAutoAccept_First(boolean isAutoAccept, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        List<InventoryType> list = findByisAutoAccept(isAutoAccept, 0, 1, orderByComparator);
+        List<InventoryType> list = findByisAutoAccept(isAutoAccept, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2577,9 +2724,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the last inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the last inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
@@ -2587,41 +2736,45 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             found
      */
     @Override
-    public InventoryType findByisAutoAccept_Last(boolean isAutoAccept, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType findByisAutoAccept_Last(boolean isAutoAccept, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws NoSuchInventoryTypeException
     {
-        InventoryType inventoryType = fetchByisAutoAccept_Last(isAutoAccept, orderByComparator);
+        InventoryType inventoryType = fetchByisAutoAccept_Last(isAutoAccept, companyId, orderByComparator);
         if (inventoryType != null)
         {
             return inventoryType;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("isAutoAccept=");
         sb.append(isAutoAccept);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryTypeException(sb.toString());
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the last inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
     @Override
-    public InventoryType fetchByisAutoAccept_Last(boolean isAutoAccept, OrderByComparator<InventoryType> orderByComparator)
+    public InventoryType fetchByisAutoAccept_Last(boolean isAutoAccept, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        int count = countByisAutoAccept(isAutoAccept);
+        int count = countByisAutoAccept(isAutoAccept, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryType> list = findByisAutoAccept(isAutoAccept, count - 1, count, orderByComparator);
+        List<InventoryType> list = findByisAutoAccept(isAutoAccept, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2632,10 +2785,11 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where isAutoAccept = &#63;.
+     * ordered set where isAutoAccept = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
@@ -2643,7 +2797,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
      *             not be found
      */
     @Override
-    public InventoryType[] findByisAutoAccept_PrevAndNext(long inventoryTypeIndex, boolean isAutoAccept,
+    public InventoryType[] findByisAutoAccept_PrevAndNext(long inventoryTypeIndex, boolean isAutoAccept, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
     {
         InventoryType inventoryType = findByPrimaryKey(inventoryTypeIndex);
@@ -2652,9 +2806,9 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         {
             session = openSession();
             InventoryType[] array = new InventoryTypeImpl[3];
-            array[0] = getByisAutoAccept_PrevAndNext(session, inventoryType, isAutoAccept, orderByComparator, true);
+            array[0] = getByisAutoAccept_PrevAndNext(session, inventoryType, isAutoAccept, companyId, orderByComparator, true);
             array[1] = inventoryType;
-            array[2] = getByisAutoAccept_PrevAndNext(session, inventoryType, isAutoAccept, orderByComparator, false);
+            array[2] = getByisAutoAccept_PrevAndNext(session, inventoryType, isAutoAccept, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2668,21 +2822,22 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
     }
 
 
-    protected InventoryType getByisAutoAccept_PrevAndNext(Session session, InventoryType inventoryType, boolean isAutoAccept,
+    protected InventoryType getByisAutoAccept_PrevAndNext(Session session, InventoryType inventoryType, boolean isAutoAccept, long companyId,
             OrderByComparator<InventoryType> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
         sb.append(_FINDER_COLUMN_ISAUTOACCEPT_ISAUTOACCEPT_2);
+        sb.append(_FINDER_COLUMN_ISAUTOACCEPT_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2757,6 +2912,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(isAutoAccept);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryType))
@@ -2777,14 +2933,16 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Removes all the inventory types where isAutoAccept = &#63; from the database.
+     * Removes all the inventory types where isAutoAccept = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      */
     @Override
-    public void removeByisAutoAccept(boolean isAutoAccept)
+    public void removeByisAutoAccept(boolean isAutoAccept, long companyId)
     {
-        for (InventoryType inventoryType : findByisAutoAccept(isAutoAccept, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (InventoryType inventoryType : findByisAutoAccept(isAutoAccept, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryType);
         }
@@ -2792,22 +2950,25 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
 
     /**
-     * Returns the number of inventory types where isAutoAccept = &#63;.
+     * Returns the number of inventory types where isAutoAccept = &#63; and companyId =
+     * &#63;.
      *
      * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
     @Override
-    public int countByisAutoAccept(boolean isAutoAccept)
+    public int countByisAutoAccept(boolean isAutoAccept, long companyId)
     {
         FinderPath finderPath = _finderPathCountByisAutoAccept;
-        Object[] finderArgs = new Object[]{isAutoAccept};
+        Object[] finderArgs = new Object[]{isAutoAccept, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_INVENTORYTYPE_WHERE);
             sb.append(_FINDER_COLUMN_ISAUTOACCEPT_ISAUTOACCEPT_2);
+            sb.append(_FINDER_COLUMN_ISAUTOACCEPT_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2816,6 +2977,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(isAutoAccept);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2831,7 +2993,489 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_ISAUTOACCEPT_ISAUTOACCEPT_2 = "inventoryType.isAutoAccept = ?";
+    private static final String _FINDER_COLUMN_ISAUTOACCEPT_ISAUTOACCEPT_2 = "inventoryType.isAutoAccept = ? AND ";
+    private static final String _FINDER_COLUMN_ISAUTOACCEPT_COMPANYID_2 = "inventoryType.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the inventory types where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching inventory types
+     */
+    @Override
+    public List<InventoryType> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the inventory types where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory types
+     * @param end the upper bound of the range of inventory types (not inclusive)
+     * @return the range of matching inventory types
+     */
+    @Override
+    public List<InventoryType> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory types where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory types
+     * @param end the upper bound of the range of inventory types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching inventory types
+     */
+    @Override
+    public List<InventoryType> findByCompanyId(long companyId, int start, int end, OrderByComparator<InventoryType> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory types where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory types
+     * @param end the upper bound of the range of inventory types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching inventory types
+     */
+    @Override
+    public List<InventoryType> findByCompanyId(long companyId, int start, int end, OrderByComparator<InventoryType> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<InventoryType> list = null;
+        if (useFinderCache)
+        {
+            list = (List<InventoryType>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (InventoryType inventoryType : list)
+                {
+                    if (companyId != inventoryType.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(InventoryTypeModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<InventoryType>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first inventory type in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory type
+     * @throws NoSuchInventoryTypeException if a matching inventory type could not be
+     *             found
+     */
+    @Override
+    public InventoryType findByCompanyId_First(long companyId, OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
+    {
+        InventoryType inventoryType = fetchByCompanyId_First(companyId, orderByComparator);
+        if (inventoryType != null)
+        {
+            return inventoryType;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchInventoryTypeException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first inventory type in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory type, or <code>null</code> if a matching
+     *         inventory type could not be found
+     */
+    @Override
+    public InventoryType fetchByCompanyId_First(long companyId, OrderByComparator<InventoryType> orderByComparator)
+    {
+        List<InventoryType> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last inventory type in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory type
+     * @throws NoSuchInventoryTypeException if a matching inventory type could not be
+     *             found
+     */
+    @Override
+    public InventoryType findByCompanyId_Last(long companyId, OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException
+    {
+        InventoryType inventoryType = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (inventoryType != null)
+        {
+            return inventoryType;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchInventoryTypeException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last inventory type in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory type, or <code>null</code> if a matching
+     *         inventory type could not be found
+     */
+    @Override
+    public InventoryType fetchByCompanyId_Last(long companyId, OrderByComparator<InventoryType> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<InventoryType> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the inventory types before and after the current inventory type in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param inventoryTypeIndex the primary key of the current inventory type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next inventory type
+     * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
+     *             not be found
+     */
+    @Override
+    public InventoryType[] findByCompanyId_PrevAndNext(long inventoryTypeIndex, long companyId, OrderByComparator<InventoryType> orderByComparator)
+            throws NoSuchInventoryTypeException
+    {
+        InventoryType inventoryType = findByPrimaryKey(inventoryTypeIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            InventoryType[] array = new InventoryTypeImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, inventoryType, companyId, orderByComparator, true);
+            array[1] = inventoryType;
+            array[2] = getByCompanyId_PrevAndNext(session, inventoryType, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected InventoryType getByCompanyId_PrevAndNext(Session session, InventoryType inventoryType, long companyId,
+            OrderByComparator<InventoryType> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_INVENTORYTYPE_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(InventoryTypeModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryType))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<InventoryType> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the inventory types where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (InventoryType inventoryType : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(inventoryType);
+        }
+    }
+
+
+    /**
+     * Returns the number of inventory types where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching inventory types
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_INVENTORYTYPE_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "inventoryType.companyId = ?";
 
 
     public InventoryTypePersistenceImpl()
@@ -2892,7 +3536,8 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
     public void cacheResult(InventoryType inventoryType)
     {
         entityCache.putResult(InventoryTypeImpl.class, inventoryType.getPrimaryKey(), inventoryType);
-        finderCache.putResult(_finderPathFetchByInventoryTypeName, new Object[]{inventoryType.getInventoryTypeName()}, inventoryType);
+        finderCache.putResult(_finderPathFetchByInventoryTypeName, new Object[]{inventoryType.getInventoryTypeName(), inventoryType.getCompanyId()},
+                inventoryType);
     }
 
 
@@ -2968,7 +3613,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
 
     protected void cacheUniqueFindersCache(InventoryTypeModelImpl inventoryTypeModelImpl)
     {
-        Object[] args = new Object[]{inventoryTypeModelImpl.getInventoryTypeName()};
+        Object[] args = new Object[]{inventoryTypeModelImpl.getInventoryTypeName(), inventoryTypeModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByInventoryTypeName, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByInventoryTypeName, args, inventoryTypeModelImpl);
     }
@@ -2987,6 +3632,7 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
         InventoryType inventoryType = new InventoryTypeImpl();
         inventoryType.setNew(true);
         inventoryType.setPrimaryKey(inventoryTypeIndex);
+        inventoryType.setCompanyId(CompanyThreadLocal.getCompanyId());
         return inventoryType;
     }
 
@@ -3429,47 +4075,60 @@ public class InventoryTypePersistenceImpl extends BasePersistenceImpl<InventoryT
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathFetchByInventoryTypeName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByInventoryTypeName",
-                new String[]{String.class.getName()}, new String[]{"InventoryTypeName"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"InventoryTypeName", "companyId"}, true);
         _finderPathCountByInventoryTypeName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByInventoryTypeName",
-                new String[]{String.class.getName()}, new String[]{"InventoryTypeName"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"InventoryTypeName", "companyId"}, false);
         _finderPathWithPaginationFindByCategoryAndSubcategory = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCategoryAndSubcategory", new String[]{Integer.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"InventoryType", "InventorySubType"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"InventoryType", "InventorySubType", "companyId"}, true);
         _finderPathWithoutPaginationFindByCategoryAndSubcategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByCategoryAndSubcategory", new String[]{Integer.class.getName(), Integer.class.getName()},
-                new String[]{"InventoryType", "InventorySubType"}, true);
+                "findByCategoryAndSubcategory", new String[]{Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"InventoryType", "InventorySubType", "companyId"}, true);
         _finderPathCountByCategoryAndSubcategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCategoryAndSubcategory",
-                new String[]{Integer.class.getName(), Integer.class.getName()}, new String[]{"InventoryType", "InventorySubType"}, false);
-        _finderPathWithPaginationFindByCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCategory",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"InventoryType"}, true);
+                new String[]{Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"InventoryType", "InventorySubType", "companyId"}, false);
+        _finderPathWithPaginationFindByCategory = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCategory", new String[]{Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"InventoryType", "companyId"}, true);
         _finderPathWithoutPaginationFindByCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCategory",
-                new String[]{Integer.class.getName()}, new String[]{"InventoryType"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"InventoryType", "companyId"}, true);
         _finderPathCountByCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCategory",
-                new String[]{Integer.class.getName()}, new String[]{"InventoryType"}, false);
-        _finderPathWithPaginationFindByIsSaleable = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByIsSaleable",
-                new String[]{Boolean.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"isSaleable"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"InventoryType", "companyId"}, false);
+        _finderPathWithPaginationFindByIsSaleable = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByIsSaleable", new String[]{Boolean.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"isSaleable", "companyId"}, true);
         _finderPathWithoutPaginationFindByIsSaleable = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByIsSaleable",
-                new String[]{Boolean.class.getName()}, new String[]{"isSaleable"}, true);
+                new String[]{Boolean.class.getName(), Long.class.getName()}, new String[]{"isSaleable", "companyId"}, true);
         _finderPathCountByIsSaleable = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByIsSaleable",
-                new String[]{Boolean.class.getName()}, new String[]{"isSaleable"}, false);
+                new String[]{Boolean.class.getName(), Long.class.getName()}, new String[]{"isSaleable", "companyId"}, false);
         _finderPathWithPaginationFindBySaleableTag = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySaleableTag", new String[]{String.class.getName(), Boolean.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"SaleableTag", "isSaleable"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"SaleableTag", "isSaleable", "companyId"}, true);
         _finderPathWithoutPaginationFindBySaleableTag = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySaleableTag",
-                new String[]{String.class.getName(), Boolean.class.getName()}, new String[]{"SaleableTag", "isSaleable"}, true);
+                new String[]{String.class.getName(), Boolean.class.getName(), Long.class.getName()},
+                new String[]{"SaleableTag", "isSaleable", "companyId"}, true);
         _finderPathCountBySaleableTag = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySaleableTag",
-                new String[]{String.class.getName(), Boolean.class.getName()}, new String[]{"SaleableTag", "isSaleable"}, false);
-        _finderPathWithPaginationFindByisAutoAccept = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByisAutoAccept",
-                new String[]{Boolean.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"isAutoAccept"}, true);
+                new String[]{String.class.getName(), Boolean.class.getName(), Long.class.getName()},
+                new String[]{"SaleableTag", "isSaleable", "companyId"}, false);
+        _finderPathWithPaginationFindByisAutoAccept = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByisAutoAccept", new String[]{Boolean.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"isAutoAccept", "companyId"}, true);
         _finderPathWithoutPaginationFindByisAutoAccept = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByisAutoAccept",
-                new String[]{Boolean.class.getName()}, new String[]{"isAutoAccept"}, true);
+                new String[]{Boolean.class.getName(), Long.class.getName()}, new String[]{"isAutoAccept", "companyId"}, true);
         _finderPathCountByisAutoAccept = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByisAutoAccept",
-                new String[]{Boolean.class.getName()}, new String[]{"isAutoAccept"}, false);
+                new String[]{Boolean.class.getName(), Long.class.getName()}, new String[]{"isAutoAccept", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

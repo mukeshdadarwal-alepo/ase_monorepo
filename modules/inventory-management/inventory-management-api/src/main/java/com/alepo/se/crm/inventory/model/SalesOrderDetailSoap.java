@@ -32,6 +32,7 @@ public class SalesOrderDetailSoap implements Serializable
     public static SalesOrderDetailSoap toSoapModel(SalesOrderDetail model)
     {
         SalesOrderDetailSoap soapModel = new SalesOrderDetailSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSalesOrderDetailIndex(model.getSalesOrderDetailIndex());
         soapModel.setSalesOrderIndex(model.getSalesOrderIndex());
         soapModel.setInventoryTypeIndex(model.getInventoryTypeIndex());
@@ -103,6 +104,18 @@ public class SalesOrderDetailSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setSalesOrderDetailIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -249,6 +262,7 @@ public class SalesOrderDetailSoap implements Serializable
         _taxTypeIndex = taxTypeIndex;
     }
 
+    private long _companyId;
     private long _salesOrderDetailIndex;
     private long _salesOrderIndex;
     private long _inventoryTypeIndex;

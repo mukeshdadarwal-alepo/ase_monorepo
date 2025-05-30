@@ -337,6 +337,16 @@ public class SalesOrderLocalServiceWrapper implements SalesOrderLocalService, Se
     }
 
 
+    /**
+     * Retrieves the first undispached sales order for a given affiliate and system user.
+     *
+     * This method searches for orders that have not yet been dispatched, associated with
+     * a specific affiliate and system user. If no such order exists, it returns null.
+     *
+     * @param affiliateIndex The index of the affiliate to match the order with.
+     * @param systemUserIndex The index of the system user to match the order with.
+     * @return The SalesOrder object if found, otherwise null. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.inventory.model.SalesOrder getUnDispatchedOrderByAffiliateAndSystemUser(Long affiliateIndex, Long systemUserIndex)
             throws com.alepo.se.crm.inventory.exception.NoSuchSalesOrderException, com.liferay.portal.kernel.exception.SystemException

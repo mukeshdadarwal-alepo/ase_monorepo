@@ -62,8 +62,10 @@ public class DispatchOrderDetailCacheModel implements CacheModel<DispatchOrderDe
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(33);
-        sb.append("{dispatchOrderDetailIndex=");
+        StringBundler sb = new StringBundler(35);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", dispatchOrderDetailIndex=");
         sb.append(dispatchOrderDetailIndex);
         sb.append(", dispatchOrderIndex=");
         sb.append(dispatchOrderIndex);
@@ -104,6 +106,7 @@ public class DispatchOrderDetailCacheModel implements CacheModel<DispatchOrderDe
     public DispatchOrderDetail toEntityModel()
     {
         DispatchOrderDetailImpl dispatchOrderDetailImpl = new DispatchOrderDetailImpl();
+        dispatchOrderDetailImpl.setCompanyId(companyId);
         dispatchOrderDetailImpl.setDispatchOrderDetailIndex(dispatchOrderDetailIndex);
         dispatchOrderDetailImpl.setDispatchOrderIndex(dispatchOrderIndex);
         dispatchOrderDetailImpl.setInventoryTypeIndex(inventoryTypeIndex);
@@ -142,6 +145,7 @@ public class DispatchOrderDetailCacheModel implements CacheModel<DispatchOrderDe
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         dispatchOrderDetailIndex = objectInput.readLong();
         dispatchOrderIndex = objectInput.readLong();
         inventoryTypeIndex = objectInput.readLong();
@@ -164,6 +168,7 @@ public class DispatchOrderDetailCacheModel implements CacheModel<DispatchOrderDe
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(dispatchOrderDetailIndex);
         objectOutput.writeLong(dispatchOrderIndex);
         objectOutput.writeLong(inventoryTypeIndex);
@@ -196,6 +201,7 @@ public class DispatchOrderDetailCacheModel implements CacheModel<DispatchOrderDe
         objectOutput.writeLong(taxTypeIndex);
     }
 
+    public long companyId;
     public long dispatchOrderDetailIndex;
     public long dispatchOrderIndex;
     public long inventoryTypeIndex;

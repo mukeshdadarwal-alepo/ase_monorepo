@@ -13,6 +13,7 @@ package com.alepo.se.crm.inventory.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface AirtimeTransactionModel extends BaseModel<AirtimeTransaction>
+public interface AirtimeTransactionModel extends BaseModel<AirtimeTransaction>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface AirtimeTransactionModel extends BaseModel<AirtimeTransaction>
      * @param primaryKey the primary key of this airtime transaction
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this airtime transaction.
+     *
+     * @return the company ID of this airtime transaction
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this airtime transaction.
+     *
+     * @param companyId the company ID of this airtime transaction
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

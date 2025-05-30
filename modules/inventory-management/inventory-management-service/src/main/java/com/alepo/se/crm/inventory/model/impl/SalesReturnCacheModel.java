@@ -64,8 +64,10 @@ public class SalesReturnCacheModel implements CacheModel<SalesReturn>, Externali
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{returnIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", returnIndex=");
         sb.append(returnIndex);
         sb.append(", dispatchOrderIndex=");
         sb.append(dispatchOrderIndex);
@@ -86,6 +88,7 @@ public class SalesReturnCacheModel implements CacheModel<SalesReturn>, Externali
     public SalesReturn toEntityModel()
     {
         SalesReturnImpl salesReturnImpl = new SalesReturnImpl();
+        salesReturnImpl.setCompanyId(companyId);
         salesReturnImpl.setReturnIndex(returnIndex);
         salesReturnImpl.setDispatchOrderIndex(dispatchOrderIndex);
         salesReturnImpl.setRefundTotal(refundTotal);
@@ -114,6 +117,7 @@ public class SalesReturnCacheModel implements CacheModel<SalesReturn>, Externali
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         returnIndex = objectInput.readLong();
         dispatchOrderIndex = objectInput.readLong();
         refundTotal = objectInput.readDouble();
@@ -126,6 +130,7 @@ public class SalesReturnCacheModel implements CacheModel<SalesReturn>, Externali
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(returnIndex);
         objectOutput.writeLong(dispatchOrderIndex);
         objectOutput.writeDouble(refundTotal);
@@ -141,6 +146,7 @@ public class SalesReturnCacheModel implements CacheModel<SalesReturn>, Externali
         }
     }
 
+    public long companyId;
     public long returnIndex;
     public long dispatchOrderIndex;
     public double refundTotal;

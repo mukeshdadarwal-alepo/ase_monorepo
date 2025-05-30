@@ -30,6 +30,7 @@ public class DispatchOrderTable extends BaseTable<DispatchOrderTable>
 {
 
     public static final DispatchOrderTable INSTANCE = new DispatchOrderTable();
+    public final Column<DispatchOrderTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<DispatchOrderTable, Long> dispatchOrderIndex = createColumn("DispatchOrderIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<DispatchOrderTable, Date> DispatchDate = createColumn("DispatchDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

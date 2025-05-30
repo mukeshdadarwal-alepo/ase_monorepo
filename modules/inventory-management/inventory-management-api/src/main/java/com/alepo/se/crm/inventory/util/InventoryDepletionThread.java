@@ -13,6 +13,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
@@ -41,6 +42,7 @@ public class InventoryDepletionThread implements Runnable
     private static final Log logger = LogFactoryUtil.getLog(InventoryDepletionThread.class);
     private InventoryRepository inventoryRepository = null;
     private String operationCode = null;
+    private long companyId;
 
 
     /**
@@ -54,10 +56,11 @@ public class InventoryDepletionThread implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public InventoryDepletionThread(InventoryRepository inventoryRepository, String operationCode)
+    public InventoryDepletionThread(InventoryRepository inventoryRepository, String operationCode, long companyId)
     {
         this.inventoryRepository = inventoryRepository;
         this.operationCode = operationCode;
+        this.companyId = companyId;
     }
 
 
@@ -74,6 +77,7 @@ public class InventoryDepletionThread implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(Long.valueOf((inventoryRepository.getInventoryTypeIndex())));
             if (inventoryType.getThreshold() != null && inventoryType.getThreshold() > 0)
             {
@@ -152,6 +156,13 @@ public class InventoryDepletionThread implements Runnable
         {
             logger.error(ex.getMessage());
             logger.debug(ex);
+        }
+        finally
+        {
+            this.inventoryRepository = null;
+            this.operationCode = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 }

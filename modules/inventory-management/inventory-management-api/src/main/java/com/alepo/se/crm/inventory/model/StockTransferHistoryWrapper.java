@@ -44,6 +44,7 @@ public class StockTransferHistoryWrapper extends BaseModelWrapper<StockTransferH
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("id", getId());
         attributes.put("stockTransferId", getStockTransferId());
         attributes.put("status", getStatus());
@@ -56,6 +57,11 @@ public class StockTransferHistoryWrapper extends BaseModelWrapper<StockTransferH
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long id = (Long) attributes.get("id");
         if (id != null)
         {
@@ -81,6 +87,18 @@ public class StockTransferHistoryWrapper extends BaseModelWrapper<StockTransferH
         {
             setPerformedBy(performedBy);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this stock transfer history.
+     *
+     * @return the company ID of this stock transfer history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -160,6 +178,18 @@ public class StockTransferHistoryWrapper extends BaseModelWrapper<StockTransferH
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this stock transfer history.
+     *
+     * @param companyId the company ID of this stock transfer history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -5,6 +5,7 @@ import com.alepo.se.crm.inventory.model.SalesOrder;
 import com.alepo.se.crm.inventory.service.base.SalesOrderLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -39,6 +40,6 @@ public class SalesOrderLocalServiceImpl extends SalesOrderLocalServiceBaseImpl
     public SalesOrder getUnDispatchedOrderByAffiliateAndSystemUser(Long affiliateIndex, Long systemUserIndex)
             throws NoSuchSalesOrderException, SystemException
     {
-        return salesOrderPersistence.findByAffiliateIndexSystemUserIndex(affiliateIndex, systemUserIndex, false);
+        return salesOrderPersistence.findByAffiliateIndexSystemUserIndex(affiliateIndex, systemUserIndex, false, CompanyThreadLocal.getCompanyId());
     }
 }

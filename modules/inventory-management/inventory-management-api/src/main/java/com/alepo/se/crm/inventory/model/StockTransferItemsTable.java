@@ -28,6 +28,7 @@ public class StockTransferItemsTable extends BaseTable<StockTransferItemsTable>
 {
 
     public static final StockTransferItemsTable INSTANCE = new StockTransferItemsTable();
+    public final Column<StockTransferItemsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<StockTransferItemsTable, Long> transferItemIndex = createColumn("TransferItemIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<StockTransferItemsTable, Long> itemIndex = createColumn("ItemIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

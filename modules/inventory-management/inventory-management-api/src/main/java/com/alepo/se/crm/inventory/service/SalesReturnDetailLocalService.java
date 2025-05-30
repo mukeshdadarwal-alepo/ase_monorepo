@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.inventory.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.model.SalesReturnDetail;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface SalesReturnDetailLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -237,6 +238,15 @@ public interface SalesReturnDetailLocalService extends BaseLocalService, Persist
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Retrieves the SalesReturnDetail object associated with the given dispatch order
+     * item index.
+     *
+     * @param dispatchOrderItemIndex The index of the dispatch order item for which the
+     *            details are to be retrieved.
+     * @return The SalesReturnDetail object corresponding to the dispatch order item
+     *         index, or null if not found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public SalesReturnDetail getByDispatchOrderItemIndex(long dispatchOrderItemIndex);
 

@@ -73,22 +73,23 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
      * instead.
      */
     public static final String TABLE_NAME = "inventoryrepository";
-    public static final Object[][] TABLE_COLUMNS = {{"InventoryRepositoryIndex", Types.BIGINT}, {"InventoryItem", Types.VARCHAR},
-            {"UserIndex", Types.BIGINT}, {"DateOfUse", Types.TIMESTAMP}, {"CreateDate", Types.TIMESTAMP}, {"InventoryTypeIndex", Types.INTEGER},
-            {"Status", Types.INTEGER}, {"InputData1", Types.VARCHAR}, {"InputData2", Types.VARCHAR}, {"InputData3", Types.VARCHAR},
-            {"InputData4", Types.VARCHAR}, {"InputData5", Types.VARCHAR}, {"InputData6", Types.VARCHAR}, {"InputData7", Types.VARCHAR},
-            {"InputData8", Types.VARCHAR}, {"InputData9", Types.VARCHAR}, {"InputData10", Types.VARCHAR}, {"InputData11", Types.VARCHAR},
-            {"InputData12", Types.VARCHAR}, {"InputData13", Types.VARCHAR}, {"InputData14", Types.VARCHAR}, {"InputData15", Types.VARCHAR},
-            {"InputData16", Types.VARCHAR}, {"InputData17", Types.VARCHAR}, {"InputData18", Types.VARCHAR}, {"InputData19", Types.VARCHAR},
-            {"InputData20", Types.VARCHAR}, {"InputData21", Types.VARCHAR}, {"InputData22", Types.VARCHAR}, {"InputData23", Types.VARCHAR},
-            {"InputData24", Types.VARCHAR}, {"InputData25", Types.VARCHAR}, {"InputData26", Types.VARCHAR}, {"InputData27", Types.VARCHAR},
-            {"InputData28", Types.VARCHAR}, {"InputData29", Types.VARCHAR}, {"InputData30", Types.VARCHAR}, {"ReleaseDate", Types.TIMESTAMP},
-            {"InventoryType", Types.INTEGER}, {"QuarantinePeriod", Types.INTEGER}, {"BatchNumber", Types.VARCHAR}, {"Location", Types.VARCHAR},
-            {"cost", Types.DOUBLE}, {"serialNumber", Types.VARCHAR}, {"totalCapacity", Types.INTEGER}, {"availableCapacity", Types.INTEGER},
-            {"reservedCapacity", Types.INTEGER}, {"esimStatus", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"InventoryRepositoryIndex", Types.BIGINT},
+            {"InventoryItem", Types.VARCHAR}, {"UserIndex", Types.BIGINT}, {"DateOfUse", Types.TIMESTAMP}, {"CreateDate", Types.TIMESTAMP},
+            {"InventoryTypeIndex", Types.INTEGER}, {"Status", Types.INTEGER}, {"InputData1", Types.VARCHAR}, {"InputData2", Types.VARCHAR},
+            {"InputData3", Types.VARCHAR}, {"InputData4", Types.VARCHAR}, {"InputData5", Types.VARCHAR}, {"InputData6", Types.VARCHAR},
+            {"InputData7", Types.VARCHAR}, {"InputData8", Types.VARCHAR}, {"InputData9", Types.VARCHAR}, {"InputData10", Types.VARCHAR},
+            {"InputData11", Types.VARCHAR}, {"InputData12", Types.VARCHAR}, {"InputData13", Types.VARCHAR}, {"InputData14", Types.VARCHAR},
+            {"InputData15", Types.VARCHAR}, {"InputData16", Types.VARCHAR}, {"InputData17", Types.VARCHAR}, {"InputData18", Types.VARCHAR},
+            {"InputData19", Types.VARCHAR}, {"InputData20", Types.VARCHAR}, {"InputData21", Types.VARCHAR}, {"InputData22", Types.VARCHAR},
+            {"InputData23", Types.VARCHAR}, {"InputData24", Types.VARCHAR}, {"InputData25", Types.VARCHAR}, {"InputData26", Types.VARCHAR},
+            {"InputData27", Types.VARCHAR}, {"InputData28", Types.VARCHAR}, {"InputData29", Types.VARCHAR}, {"InputData30", Types.VARCHAR},
+            {"ReleaseDate", Types.TIMESTAMP}, {"InventoryType", Types.INTEGER}, {"QuarantinePeriod", Types.INTEGER}, {"BatchNumber", Types.VARCHAR},
+            {"Location", Types.VARCHAR}, {"cost", Types.DOUBLE}, {"serialNumber", Types.VARCHAR}, {"totalCapacity", Types.INTEGER},
+            {"availableCapacity", Types.INTEGER}, {"reservedCapacity", Types.INTEGER}, {"esimStatus", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("InventoryRepositoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("InventoryItem", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.BIGINT);
@@ -138,7 +139,7 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
         TABLE_COLUMNS_MAP.put("reservedCapacity", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("esimStatus", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table inventoryrepository (InventoryRepositoryIndex LONG not null primary key,InventoryItem VARCHAR(75) null,UserIndex LONG,DateOfUse DATE null,CreateDate DATE null,InventoryTypeIndex INTEGER,Status INTEGER,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,InputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,ReleaseDate DATE null,InventoryType INTEGER,QuarantinePeriod INTEGER,BatchNumber VARCHAR(75) null,Location VARCHAR(75) null,cost DOUBLE,serialNumber VARCHAR(75) null,totalCapacity INTEGER,availableCapacity INTEGER,reservedCapacity INTEGER,esimStatus INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table inventoryrepository (companyId LONG,InventoryRepositoryIndex LONG not null primary key,InventoryItem VARCHAR(75) null,UserIndex LONG,DateOfUse DATE null,CreateDate DATE null,InventoryTypeIndex INTEGER,Status INTEGER,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,InputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,ReleaseDate DATE null,InventoryType INTEGER,QuarantinePeriod INTEGER,BatchNumber VARCHAR(75) null,Location VARCHAR(75) null,cost DOUBLE,serialNumber VARCHAR(75) null,totalCapacity INTEGER,availableCapacity INTEGER,reservedCapacity INTEGER,esimStatus INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table inventoryrepository";
     public static final String ORDER_BY_JPQL = " ORDER BY inventoryRepository.inventoryRepositoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY inventoryrepository.InventoryRepositoryIndex ASC";
@@ -149,47 +150,52 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DATEOFUSE_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long INVENTORYITEM_COLUMN_BITMASK = 2L;
+    public static final long DATEOFUSE_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 4L;
+    public static final long INVENTORYITEM_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long LOCATION_COLUMN_BITMASK = 8L;
+    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RESERVEDCAPACITY_COLUMN_BITMASK = 16L;
+    public static final long LOCATION_COLUMN_BITMASK = 16L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERIALNUMBER_COLUMN_BITMASK = 32L;
+    public static final long RESERVEDCAPACITY_COLUMN_BITMASK = 32L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long STATUS_COLUMN_BITMASK = 64L;
+    public static final long SERIALNUMBER_COLUMN_BITMASK = 64L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 128L;
+    public static final long STATUS_COLUMN_BITMASK = 128L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long INVENTORYREPOSITORYINDEX_COLUMN_BITMASK = 256L;
+    public static final long USERINDEX_COLUMN_BITMASK = 256L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long INVENTORYREPOSITORYINDEX_COLUMN_BITMASK = 512L;
 
 
     /**
@@ -225,6 +231,7 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
             return null;
         }
         InventoryRepository model = new InventoryRepositoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setInventoryRepositoryIndex(soapModel.getInventoryRepositoryIndex());
         model.setInventoryItem(soapModel.getInventoryItem());
         model.setUserIndex(soapModel.getUserIndex());
@@ -419,6 +426,8 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
     {
         Map<String, Function<InventoryRepository, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<InventoryRepository, Object>>();
         Map<String, BiConsumer<InventoryRepository, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<InventoryRepository, ?>>();
+        attributeGetterFunctions.put("companyId", InventoryRepository::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<InventoryRepository, Long>) InventoryRepository::setCompanyId);
         attributeGetterFunctions.put("inventoryRepositoryIndex", InventoryRepository::getInventoryRepositoryIndex);
         attributeSetterBiConsumers.put("inventoryRepositoryIndex",
                 (BiConsumer<InventoryRepository, Long>) InventoryRepository::setInventoryRepositoryIndex);
@@ -518,6 +527,36 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
         attributeSetterBiConsumers.put("esimStatus", (BiConsumer<InventoryRepository, Integer>) InventoryRepository::setEsimStatus);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1783,7 +1822,7 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, InventoryRepository.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), InventoryRepository.class.getName(), getPrimaryKey());
     }
 
 
@@ -1811,6 +1850,7 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
     public Object clone()
     {
         InventoryRepositoryImpl inventoryRepositoryImpl = new InventoryRepositoryImpl();
+        inventoryRepositoryImpl.setCompanyId(getCompanyId());
         inventoryRepositoryImpl.setInventoryRepositoryIndex(getInventoryRepositoryIndex());
         inventoryRepositoryImpl.setInventoryItem(getInventoryItem());
         inventoryRepositoryImpl.setUserIndex(getUserIndex());
@@ -1948,6 +1988,7 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
     public CacheModel<InventoryRepository> toCacheModel()
     {
         InventoryRepositoryCacheModel inventoryRepositoryCacheModel = new InventoryRepositoryCacheModel();
+        inventoryRepositoryCacheModel.companyId = getCompanyId();
         inventoryRepositoryCacheModel.inventoryRepositoryIndex = getInventoryRepositoryIndex();
         inventoryRepositoryCacheModel.inventoryItem = getInventoryItem();
         String inventoryItem = inventoryRepositoryCacheModel.inventoryItem;
@@ -2246,6 +2287,7 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
         private static final Function<InvocationHandler, InventoryRepository> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _inventoryRepositoryIndex;
     private String _inventoryItem;
     private long _userIndex;
@@ -2325,6 +2367,7 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("InventoryRepositoryIndex", _inventoryRepositoryIndex);
         _columnOriginalValues.put("InventoryItem", _inventoryItem);
         _columnOriginalValues.put("UserIndex", _userIndex);
@@ -2435,54 +2478,55 @@ public class InventoryRepositoryModelImpl extends BaseModelImpl<InventoryReposit
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("InventoryRepositoryIndex", 1L);
-        columnBitmasks.put("InventoryItem", 2L);
-        columnBitmasks.put("UserIndex", 4L);
-        columnBitmasks.put("DateOfUse", 8L);
-        columnBitmasks.put("CreateDate", 16L);
-        columnBitmasks.put("InventoryTypeIndex", 32L);
-        columnBitmasks.put("Status", 64L);
-        columnBitmasks.put("InputData1", 128L);
-        columnBitmasks.put("InputData2", 256L);
-        columnBitmasks.put("InputData3", 512L);
-        columnBitmasks.put("InputData4", 1024L);
-        columnBitmasks.put("InputData5", 2048L);
-        columnBitmasks.put("InputData6", 4096L);
-        columnBitmasks.put("InputData7", 8192L);
-        columnBitmasks.put("InputData8", 16384L);
-        columnBitmasks.put("InputData9", 32768L);
-        columnBitmasks.put("InputData10", 65536L);
-        columnBitmasks.put("InputData11", 131072L);
-        columnBitmasks.put("InputData12", 262144L);
-        columnBitmasks.put("InputData13", 524288L);
-        columnBitmasks.put("InputData14", 1048576L);
-        columnBitmasks.put("InputData15", 2097152L);
-        columnBitmasks.put("InputData16", 4194304L);
-        columnBitmasks.put("InputData17", 8388608L);
-        columnBitmasks.put("InputData18", 16777216L);
-        columnBitmasks.put("InputData19", 33554432L);
-        columnBitmasks.put("InputData20", 67108864L);
-        columnBitmasks.put("InputData21", 134217728L);
-        columnBitmasks.put("InputData22", 268435456L);
-        columnBitmasks.put("InputData23", 536870912L);
-        columnBitmasks.put("InputData24", 1073741824L);
-        columnBitmasks.put("InputData25", 2147483648L);
-        columnBitmasks.put("InputData26", 4294967296L);
-        columnBitmasks.put("InputData27", 8589934592L);
-        columnBitmasks.put("InputData28", 17179869184L);
-        columnBitmasks.put("InputData29", 34359738368L);
-        columnBitmasks.put("InputData30", 68719476736L);
-        columnBitmasks.put("ReleaseDate", 137438953472L);
-        columnBitmasks.put("InventoryType", 274877906944L);
-        columnBitmasks.put("QuarantinePeriod", 549755813888L);
-        columnBitmasks.put("BatchNumber", 1099511627776L);
-        columnBitmasks.put("Location", 2199023255552L);
-        columnBitmasks.put("cost", 4398046511104L);
-        columnBitmasks.put("serialNumber", 8796093022208L);
-        columnBitmasks.put("totalCapacity", 17592186044416L);
-        columnBitmasks.put("availableCapacity", 35184372088832L);
-        columnBitmasks.put("reservedCapacity", 70368744177664L);
-        columnBitmasks.put("esimStatus", 140737488355328L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("InventoryRepositoryIndex", 2L);
+        columnBitmasks.put("InventoryItem", 4L);
+        columnBitmasks.put("UserIndex", 8L);
+        columnBitmasks.put("DateOfUse", 16L);
+        columnBitmasks.put("CreateDate", 32L);
+        columnBitmasks.put("InventoryTypeIndex", 64L);
+        columnBitmasks.put("Status", 128L);
+        columnBitmasks.put("InputData1", 256L);
+        columnBitmasks.put("InputData2", 512L);
+        columnBitmasks.put("InputData3", 1024L);
+        columnBitmasks.put("InputData4", 2048L);
+        columnBitmasks.put("InputData5", 4096L);
+        columnBitmasks.put("InputData6", 8192L);
+        columnBitmasks.put("InputData7", 16384L);
+        columnBitmasks.put("InputData8", 32768L);
+        columnBitmasks.put("InputData9", 65536L);
+        columnBitmasks.put("InputData10", 131072L);
+        columnBitmasks.put("InputData11", 262144L);
+        columnBitmasks.put("InputData12", 524288L);
+        columnBitmasks.put("InputData13", 1048576L);
+        columnBitmasks.put("InputData14", 2097152L);
+        columnBitmasks.put("InputData15", 4194304L);
+        columnBitmasks.put("InputData16", 8388608L);
+        columnBitmasks.put("InputData17", 16777216L);
+        columnBitmasks.put("InputData18", 33554432L);
+        columnBitmasks.put("InputData19", 67108864L);
+        columnBitmasks.put("InputData20", 134217728L);
+        columnBitmasks.put("InputData21", 268435456L);
+        columnBitmasks.put("InputData22", 536870912L);
+        columnBitmasks.put("InputData23", 1073741824L);
+        columnBitmasks.put("InputData24", 2147483648L);
+        columnBitmasks.put("InputData25", 4294967296L);
+        columnBitmasks.put("InputData26", 8589934592L);
+        columnBitmasks.put("InputData27", 17179869184L);
+        columnBitmasks.put("InputData28", 34359738368L);
+        columnBitmasks.put("InputData29", 68719476736L);
+        columnBitmasks.put("InputData30", 137438953472L);
+        columnBitmasks.put("ReleaseDate", 274877906944L);
+        columnBitmasks.put("InventoryType", 549755813888L);
+        columnBitmasks.put("QuarantinePeriod", 1099511627776L);
+        columnBitmasks.put("BatchNumber", 2199023255552L);
+        columnBitmasks.put("Location", 4398046511104L);
+        columnBitmasks.put("cost", 8796093022208L);
+        columnBitmasks.put("serialNumber", 17592186044416L);
+        columnBitmasks.put("totalCapacity", 35184372088832L);
+        columnBitmasks.put("availableCapacity", 70368744177664L);
+        columnBitmasks.put("reservedCapacity", 140737488355328L);
+        columnBitmasks.put("esimStatus", 281474976710656L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

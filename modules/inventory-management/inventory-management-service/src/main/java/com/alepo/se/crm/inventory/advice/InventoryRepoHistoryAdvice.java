@@ -18,8 +18,8 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.Date;
 import java.util.List;
@@ -53,7 +53,7 @@ public class InventoryRepoHistoryAdvice
      * Acts as an advice method for aspect-oriented programming around inventory
      * repository methods. It is triggered before or after the execution of
      * inventory-related methods, depending on the configuration.
-     * 
+     *
      * @param jp The join point providing reflective access to both the method being
      *            called and its arguments.
      *
@@ -66,6 +66,7 @@ public class InventoryRepoHistoryAdvice
         InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
         String username = getUsername();
         String subscriberId;
+        long companyId = CompanyThreadLocal.getCompanyId();
         if (DelegateHandlerThreadLocal.getThreadObect().getContext() != null)
         {
             subscriberId = (String) DelegateHandlerThreadLocal.getThreadObect().getContext().getValue("subscriberId");
@@ -92,6 +93,7 @@ public class InventoryRepoHistoryAdvice
                 {
                     try
                     {
+                        CompanyThreadLocal.setCompanyId(companyId);
                         Integer oldStatus = (Integer) oldData[0];
                         String oldLocation = String.valueOf(oldData[1]);
                         String oldUserIndex = String.valueOf(oldData[2]);
@@ -150,7 +152,7 @@ public class InventoryRepoHistoryAdvice
     /**
      * Retrieves the username of the currently authenticated user. This method is used
      * internally to associate actions with the user who is currently logged in.
-     * 
+     *
      * @return The username of the authenticated user.
      *
      * @AIGeneratedComment.
@@ -165,7 +167,7 @@ public class InventoryRepoHistoryAdvice
             }
             else
             {
-                return UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId()).getScreenName();
+                return UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId()).getScreenName();
             }
         }
         catch (Exception e)
@@ -264,7 +266,7 @@ public class InventoryRepoHistoryAdvice
     {
         try
         {
-            String query = "Select Status, Location, UserIndex, esimStatus from inventoryrepository where inventoryRepositoryIndex="
+            String query = "Select Status, Location, UserIndex, esimStatus from inventoryrepository where companyId=${CompanyId} and inventoryRepositoryIndex="
                     + inventoryRepositoryIndex;
             logger.debug("Query to fetch status and location " + query);
             List<Object[]> status = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
@@ -456,7 +458,7 @@ public class InventoryRepoHistoryAdvice
     {
         try
         {
-            String query = "Select userId,userIndex from users where userIndex=" + userIndex;
+            String query = "Select userId,userIndex from users where companyId=${CompanyId} and userIndex=" + userIndex;
             logger.debug("Query to fetch userId " + query);
             List<Object[]> userIds = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
             if (userIds.size() == 1)

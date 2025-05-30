@@ -64,8 +64,10 @@ public class AirtimeReversalsCacheModel implements CacheModel<AirtimeReversals>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(27);
-        sb.append("{airtimeReversalIndex=");
+        StringBundler sb = new StringBundler(29);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", airtimeReversalIndex=");
         sb.append(airtimeReversalIndex);
         sb.append(", salesOrderIndex=");
         sb.append(salesOrderIndex);
@@ -100,6 +102,7 @@ public class AirtimeReversalsCacheModel implements CacheModel<AirtimeReversals>,
     public AirtimeReversals toEntityModel()
     {
         AirtimeReversalsImpl airtimeReversalsImpl = new AirtimeReversalsImpl();
+        airtimeReversalsImpl.setCompanyId(companyId);
         airtimeReversalsImpl.setAirtimeReversalIndex(airtimeReversalIndex);
         airtimeReversalsImpl.setSalesOrderIndex(salesOrderIndex);
         airtimeReversalsImpl.setDispatchOrderDetailIndex(dispatchOrderDetailIndex);
@@ -156,6 +159,7 @@ public class AirtimeReversalsCacheModel implements CacheModel<AirtimeReversals>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         airtimeReversalIndex = objectInput.readLong();
         salesOrderIndex = objectInput.readLong();
         dispatchOrderDetailIndex = objectInput.readLong();
@@ -175,6 +179,7 @@ public class AirtimeReversalsCacheModel implements CacheModel<AirtimeReversals>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(airtimeReversalIndex);
         objectOutput.writeLong(salesOrderIndex);
         objectOutput.writeLong(dispatchOrderDetailIndex);
@@ -218,6 +223,7 @@ public class AirtimeReversalsCacheModel implements CacheModel<AirtimeReversals>,
         }
     }
 
+    public long companyId;
     public long airtimeReversalIndex;
     public long salesOrderIndex;
     public long dispatchOrderDetailIndex;
