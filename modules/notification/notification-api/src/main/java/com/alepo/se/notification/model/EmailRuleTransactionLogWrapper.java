@@ -43,6 +43,7 @@ public class EmailRuleTransactionLogWrapper extends BaseModelWrapper<EmailRuleTr
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("emailRuleTransactionLogIndex", getEmailRuleTransactionLogIndex());
         attributes.put("emailRuleLogIndex", getEmailRuleLogIndex());
         attributes.put("userIndex", getUserIndex());
@@ -56,6 +57,11 @@ public class EmailRuleTransactionLogWrapper extends BaseModelWrapper<EmailRuleTr
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long emailRuleTransactionLogIndex = (Long) attributes.get("emailRuleTransactionLogIndex");
         if (emailRuleTransactionLogIndex != null)
         {
@@ -86,6 +92,18 @@ public class EmailRuleTransactionLogWrapper extends BaseModelWrapper<EmailRuleTr
         {
             setFailureReason(failureReason);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this email rule transaction log.
+     *
+     * @return the company ID of this email rule transaction log
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -177,6 +195,18 @@ public class EmailRuleTransactionLogWrapper extends BaseModelWrapper<EmailRuleTr
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this email rule transaction log.
+     *
+     * @param companyId the company ID of this email rule transaction log
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

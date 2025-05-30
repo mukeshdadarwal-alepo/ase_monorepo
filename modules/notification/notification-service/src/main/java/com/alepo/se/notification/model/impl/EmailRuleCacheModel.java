@@ -64,8 +64,10 @@ public class EmailRuleCacheModel implements CacheModel<EmailRule>, Externalizabl
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(29);
-        sb.append("{ruleIndex=");
+        StringBundler sb = new StringBundler(31);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ruleIndex=");
         sb.append(ruleIndex);
         sb.append(", ruleName=");
         sb.append(ruleName);
@@ -102,6 +104,7 @@ public class EmailRuleCacheModel implements CacheModel<EmailRule>, Externalizabl
     public EmailRule toEntityModel()
     {
         EmailRuleImpl emailRuleImpl = new EmailRuleImpl();
+        emailRuleImpl.setCompanyId(companyId);
         emailRuleImpl.setRuleIndex(ruleIndex);
         if (ruleName == null)
         {
@@ -201,6 +204,7 @@ public class EmailRuleCacheModel implements CacheModel<EmailRule>, Externalizabl
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ruleIndex = objectInput.readLong();
         ruleName = objectInput.readUTF();
         run = objectInput.readUTF();
@@ -221,6 +225,7 @@ public class EmailRuleCacheModel implements CacheModel<EmailRule>, Externalizabl
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ruleIndex);
         if (ruleName == null)
         {
@@ -307,6 +312,7 @@ public class EmailRuleCacheModel implements CacheModel<EmailRule>, Externalizabl
         objectOutput.writeLong(startDate);
     }
 
+    public long companyId;
     public long ruleIndex;
     public String ruleName;
     public String run;

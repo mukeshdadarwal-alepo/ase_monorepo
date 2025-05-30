@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -68,14 +69,15 @@ public class EventVariablesModelImpl extends BaseModelImpl<EventVariables> imple
      * instead.
      */
     public static final String TABLE_NAME = "eventvariables";
-    public static final Object[][] TABLE_COLUMNS = {{"variableName", Types.VARCHAR}, {"executeScript", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"variableName", Types.VARCHAR}, {"executeScript", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("variableName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("executeScript", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table eventvariables (variableName VARCHAR(75) not null primary key,executeScript VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table eventvariables (companyId LONG,variableName VARCHAR(75) not null primary key,executeScript VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table eventvariables";
     public static final String ORDER_BY_JPQL = " ORDER BY eventVariables.variableName ASC";
     public static final String ORDER_BY_SQL = " ORDER BY eventvariables.variableName ASC";
@@ -86,7 +88,12 @@ public class EventVariablesModelImpl extends BaseModelImpl<EventVariables> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long VARIABLENAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long VARIABLENAME_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -122,6 +129,7 @@ public class EventVariablesModelImpl extends BaseModelImpl<EventVariables> imple
             return null;
         }
         EventVariables model = new EventVariablesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setVariableName(soapModel.getVariableName());
         model.setExecuteScript(soapModel.getExecuteScript());
         return model;
@@ -270,12 +278,44 @@ public class EventVariablesModelImpl extends BaseModelImpl<EventVariables> imple
     {
         Map<String, Function<EventVariables, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<EventVariables, Object>>();
         Map<String, BiConsumer<EventVariables, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<EventVariables, ?>>();
+        attributeGetterFunctions.put("companyId", EventVariables::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<EventVariables, Long>) EventVariables::setCompanyId);
         attributeGetterFunctions.put("variableName", EventVariables::getVariableName);
         attributeSetterBiConsumers.put("variableName", (BiConsumer<EventVariables, String>) EventVariables::setVariableName);
         attributeGetterFunctions.put("executeScript", EventVariables::getExecuteScript);
         attributeSetterBiConsumers.put("executeScript", (BiConsumer<EventVariables, String>) EventVariables::setExecuteScript);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -368,6 +408,7 @@ public class EventVariablesModelImpl extends BaseModelImpl<EventVariables> imple
     public Object clone()
     {
         EventVariablesImpl eventVariablesImpl = new EventVariablesImpl();
+        eventVariablesImpl.setCompanyId(getCompanyId());
         eventVariablesImpl.setVariableName(getVariableName());
         eventVariablesImpl.setExecuteScript(getExecuteScript());
         eventVariablesImpl.resetOriginalValues();
@@ -448,6 +489,7 @@ public class EventVariablesModelImpl extends BaseModelImpl<EventVariables> imple
     public CacheModel<EventVariables> toCacheModel()
     {
         EventVariablesCacheModel eventVariablesCacheModel = new EventVariablesCacheModel();
+        eventVariablesCacheModel.companyId = getCompanyId();
         eventVariablesCacheModel.variableName = getVariableName();
         String variableName = eventVariablesCacheModel.variableName;
         if ((variableName != null) && (variableName.length() == 0))
@@ -516,6 +558,7 @@ public class EventVariablesModelImpl extends BaseModelImpl<EventVariables> imple
         private static final Function<InvocationHandler, EventVariables> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private String _variableName;
     private String _executeScript;
 
@@ -548,6 +591,7 @@ public class EventVariablesModelImpl extends BaseModelImpl<EventVariables> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("variableName", _variableName);
         _columnOriginalValues.put("executeScript", _executeScript);
     }
@@ -564,8 +608,9 @@ public class EventVariablesModelImpl extends BaseModelImpl<EventVariables> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("variableName", 1L);
-        columnBitmasks.put("executeScript", 2L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("variableName", 2L);
+        columnBitmasks.put("executeScript", 4L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

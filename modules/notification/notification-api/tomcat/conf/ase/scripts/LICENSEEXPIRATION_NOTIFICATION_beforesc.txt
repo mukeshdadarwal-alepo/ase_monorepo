@@ -1,4 +1,4 @@
-import com.alepo.license.LicenseExpiryNotificationSender;
+import com.alepo.se.notification.license.LicenseExpiryNotificationSender;
 try
 {
 	LicenseExpiryNotificationSender.getInstance().sendNotification("EMAIL_LICENSEEXPIRATION_NOTIFICATION","EMAIL");

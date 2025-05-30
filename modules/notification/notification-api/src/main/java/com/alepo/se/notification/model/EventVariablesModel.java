@@ -13,6 +13,7 @@ package com.alepo.se.notification.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface EventVariablesModel extends BaseModel<EventVariables>
+public interface EventVariablesModel extends BaseModel<EventVariables>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface EventVariablesModel extends BaseModel<EventVariables>
      * @param primaryKey the primary key of this event variables
      */
     public void setPrimaryKey(String primaryKey);
+
+
+    /**
+     * Returns the company ID of this event variables.
+     *
+     * @return the company ID of this event variables
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this event variables.
+     *
+     * @param companyId the company ID of this event variables
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

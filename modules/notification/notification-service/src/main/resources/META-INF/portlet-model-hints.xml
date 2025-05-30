@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.notification.model.EmailRule">
+		<field name="companyId" type="long" />
 		<field name="ruleIndex" type="long" />
 		<field name="ruleName" type="String" />
 		<field name="run" type="String" />
@@ -18,11 +19,13 @@
 		<field name="startDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.notification.model.EmailRuleLog">
+		<field name="companyId" type="long" />
 		<field name="emailRuleLogIndex" type="long" />
 		<field name="executionTime" type="Date" />
 		<field name="ruleName" type="String" />
 	</model>
 	<model name="com.alepo.se.notification.model.EmailRuleTransactionLog">
+		<field name="companyId" type="long" />
 		<field name="emailRuleTransactionLogIndex" type="long" />
 		<field name="emailRuleLogIndex" type="long" />
 		<field name="userIndex" type="String" />
@@ -31,6 +34,8 @@
 		<field name="failureReason" type="String" />
 	</model>
 	<model name="com.alepo.se.notification.model.Event">
+		<field name="eventIndex" type="long" />
+		<field name="companyId" type="long" />
 		<field name="eventname" type="String" />
 		<field name="eventtype" type="int" />
 		<field name="subject" type="String" />
@@ -47,6 +52,7 @@
 		<field name="eventCategory" type="int" />
 	</model>
 	<model name="com.alepo.se.notification.model.EventType">
+		<field name="companyId" type="long" />
 		<field name="eventtypeid" type="int" />
 		<field name="classname" type="String" />
 		<field name="typename" type="String" />
@@ -54,10 +60,12 @@
 		<field name="fieldconfig" type="String" />
 	</model>
 	<model name="com.alepo.se.notification.model.EventVariables">
+		<field name="companyId" type="long" />
 		<field name="variableName" type="String" />
 		<field name="executeScript" type="String" />
 	</model>
 	<model name="com.alepo.se.notification.model.NotificationLog">
+		<field name="companyId" type="long" />
 		<field name="notificationLogId" type="long" />
 		<field name="notificationId" type="long" />
 		<field name="createdDate" type="Date" />
@@ -65,8 +73,15 @@
 		<field name="responseCode" type="int" />
 		<field name="responseString" type="String" />
 		<field name="currentRetryCount" type="int" />
+		<field name="contents" type="String" />
+		<field name="eventName" type="String" />
+		<field name="eventTypeIndex" type="long" />
+		<field name="timeToLive" type="long" />
+		<field name="sync" type="boolean" />
+		<field name="serializedObj" type="String" />
 	</model>
 	<model name="com.alepo.se.notification.model.NotificationObj">
+		<field name="companyId" type="long" />
 		<field name="notificationId" type="long" />
 		<field name="contents" type="String" />
 		<field name="createdDate" type="Date" />
@@ -81,6 +96,7 @@
 		<field name="serializedObj" type="String" />
 	</model>
 	<model name="com.alepo.se.notification.model.SMPPConfiguration">
+		<field name="companyId" type="long" />
 		<field name="recId" type="int" />
 		<field name="host" type="String" />
 		<field name="port" type="String" />

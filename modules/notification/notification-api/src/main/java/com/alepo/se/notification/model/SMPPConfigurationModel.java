@@ -13,6 +13,7 @@ package com.alepo.se.notification.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SMPPConfigurationModel extends BaseModel<SMPPConfiguration>
+public interface SMPPConfigurationModel extends BaseModel<SMPPConfiguration>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface SMPPConfigurationModel extends BaseModel<SMPPConfiguration>
      * @param primaryKey the primary key of this smpp configuration
      */
     public void setPrimaryKey(int primaryKey);
+
+
+    /**
+     * Returns the company ID of this smpp configuration.
+     *
+     * @return the company ID of this smpp configuration
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this smpp configuration.
+     *
+     * @param companyId the company ID of this smpp configuration
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

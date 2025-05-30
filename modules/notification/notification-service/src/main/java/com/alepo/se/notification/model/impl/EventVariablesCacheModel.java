@@ -62,8 +62,10 @@ public class EventVariablesCacheModel implements CacheModel<EventVariables>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(5);
-        sb.append("{variableName=");
+        StringBundler sb = new StringBundler(7);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", variableName=");
         sb.append(variableName);
         sb.append(", executeScript=");
         sb.append(executeScript);
@@ -76,6 +78,7 @@ public class EventVariablesCacheModel implements CacheModel<EventVariables>, Ext
     public EventVariables toEntityModel()
     {
         EventVariablesImpl eventVariablesImpl = new EventVariablesImpl();
+        eventVariablesImpl.setCompanyId(companyId);
         if (variableName == null)
         {
             eventVariablesImpl.setVariableName("");
@@ -100,6 +103,7 @@ public class EventVariablesCacheModel implements CacheModel<EventVariables>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         variableName = objectInput.readUTF();
         executeScript = objectInput.readUTF();
     }
@@ -108,6 +112,7 @@ public class EventVariablesCacheModel implements CacheModel<EventVariables>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         if (variableName == null)
         {
             objectOutput.writeUTF("");
@@ -126,6 +131,7 @@ public class EventVariablesCacheModel implements CacheModel<EventVariables>, Ext
         }
     }
 
+    public long companyId;
     public String variableName;
     public String executeScript;
 }

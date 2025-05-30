@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,11 +72,13 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
      * interface instead.
      */
     public static final String TABLE_NAME = "emailRuleTransactionLog";
-    public static final Object[][] TABLE_COLUMNS = {{"emailRuleTransactionLogIndex", Types.BIGINT}, {"emailRuleLogIndex", Types.BIGINT},
-            {"userIndex", Types.VARCHAR}, {"emailEvent", Types.VARCHAR}, {"smsEvent", Types.VARCHAR}, {"failureReason", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"emailRuleTransactionLogIndex", Types.BIGINT},
+            {"emailRuleLogIndex", Types.BIGINT}, {"userIndex", Types.VARCHAR}, {"emailEvent", Types.VARCHAR}, {"smsEvent", Types.VARCHAR},
+            {"failureReason", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("emailRuleTransactionLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("emailRuleLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("userIndex", Types.VARCHAR);
@@ -83,7 +86,7 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
         TABLE_COLUMNS_MAP.put("smsEvent", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("failureReason", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table emailRuleTransactionLog (emailRuleTransactionLogIndex LONG not null primary key,emailRuleLogIndex LONG,userIndex VARCHAR(75) null,emailEvent VARCHAR(75) null,smsEvent VARCHAR(75) null,failureReason VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table emailRuleTransactionLog (companyId LONG,emailRuleTransactionLogIndex LONG not null primary key,emailRuleLogIndex LONG,userIndex VARCHAR(75) null,emailEvent VARCHAR(75) null,smsEvent VARCHAR(75) null,failureReason VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table emailRuleTransactionLog";
     public static final String ORDER_BY_JPQL = " ORDER BY emailRuleTransactionLog.emailRuleTransactionLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY emailRuleTransactionLog.emailRuleTransactionLogIndex ASC";
@@ -94,7 +97,12 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EMAILRULETRANSACTIONLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long EMAILRULETRANSACTIONLOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -130,6 +138,7 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
             return null;
         }
         EmailRuleTransactionLog model = new EmailRuleTransactionLogImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setEmailRuleTransactionLogIndex(soapModel.getEmailRuleTransactionLogIndex());
         model.setEmailRuleLogIndex(soapModel.getEmailRuleLogIndex());
         model.setUserIndex(soapModel.getUserIndex());
@@ -284,6 +293,8 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
     {
         Map<String, Function<EmailRuleTransactionLog, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<EmailRuleTransactionLog, Object>>();
         Map<String, BiConsumer<EmailRuleTransactionLog, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<EmailRuleTransactionLog, ?>>();
+        attributeGetterFunctions.put("companyId", EmailRuleTransactionLog::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<EmailRuleTransactionLog, Long>) EmailRuleTransactionLog::setCompanyId);
         attributeGetterFunctions.put("emailRuleTransactionLogIndex", EmailRuleTransactionLog::getEmailRuleTransactionLogIndex);
         attributeSetterBiConsumers.put("emailRuleTransactionLogIndex",
                 (BiConsumer<EmailRuleTransactionLog, Long>) EmailRuleTransactionLog::setEmailRuleTransactionLogIndex);
@@ -300,6 +311,36 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
         attributeSetterBiConsumers.put("failureReason", (BiConsumer<EmailRuleTransactionLog, String>) EmailRuleTransactionLog::setFailureReason);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -469,7 +510,7 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, EmailRuleTransactionLog.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), EmailRuleTransactionLog.class.getName(), getPrimaryKey());
     }
 
 
@@ -497,6 +538,7 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
     public Object clone()
     {
         EmailRuleTransactionLogImpl emailRuleTransactionLogImpl = new EmailRuleTransactionLogImpl();
+        emailRuleTransactionLogImpl.setCompanyId(getCompanyId());
         emailRuleTransactionLogImpl.setEmailRuleTransactionLogIndex(getEmailRuleTransactionLogIndex());
         emailRuleTransactionLogImpl.setEmailRuleLogIndex(getEmailRuleLogIndex());
         emailRuleTransactionLogImpl.setUserIndex(getUserIndex());
@@ -592,6 +634,7 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
     public CacheModel<EmailRuleTransactionLog> toCacheModel()
     {
         EmailRuleTransactionLogCacheModel emailRuleTransactionLogCacheModel = new EmailRuleTransactionLogCacheModel();
+        emailRuleTransactionLogCacheModel.companyId = getCompanyId();
         emailRuleTransactionLogCacheModel.emailRuleTransactionLogIndex = getEmailRuleTransactionLogIndex();
         emailRuleTransactionLogCacheModel.emailRuleLogIndex = getEmailRuleLogIndex();
         emailRuleTransactionLogCacheModel.userIndex = getUserIndex();
@@ -674,6 +717,7 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
         private static final Function<InvocationHandler, EmailRuleTransactionLog> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _emailRuleTransactionLogIndex;
     private long _emailRuleLogIndex;
     private String _userIndex;
@@ -710,6 +754,7 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("emailRuleTransactionLogIndex", _emailRuleTransactionLogIndex);
         _columnOriginalValues.put("emailRuleLogIndex", _emailRuleLogIndex);
         _columnOriginalValues.put("userIndex", _userIndex);
@@ -730,12 +775,13 @@ public class EmailRuleTransactionLogModelImpl extends BaseModelImpl<EmailRuleTra
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("emailRuleTransactionLogIndex", 1L);
-        columnBitmasks.put("emailRuleLogIndex", 2L);
-        columnBitmasks.put("userIndex", 4L);
-        columnBitmasks.put("emailEvent", 8L);
-        columnBitmasks.put("smsEvent", 16L);
-        columnBitmasks.put("failureReason", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("emailRuleTransactionLogIndex", 2L);
+        columnBitmasks.put("emailRuleLogIndex", 4L);
+        columnBitmasks.put("userIndex", 8L);
+        columnBitmasks.put("emailEvent", 16L);
+        columnBitmasks.put("smsEvent", 32L);
+        columnBitmasks.put("failureReason", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

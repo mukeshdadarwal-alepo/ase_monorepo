@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -68,14 +69,15 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
      * interface instead.
      */
     public static final String TABLE_NAME = "smppconfigurations";
-    public static final Object[][] TABLE_COLUMNS = {{"recid", Types.INTEGER}, {"host", Types.VARCHAR}, {"port", Types.VARCHAR},
-            {"systemtype", Types.VARCHAR}, {"typeofnumberbind", Types.VARCHAR}, {"planindicatorbind", Types.VARCHAR}, {"servicetype", Types.VARCHAR},
-            {"typeofnumberdest", Types.VARCHAR}, {"planindicatordest", Types.VARCHAR}, {"esmclass", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"recid", Types.INTEGER}, {"host", Types.VARCHAR},
+            {"port", Types.VARCHAR}, {"systemtype", Types.VARCHAR}, {"typeofnumberbind", Types.VARCHAR}, {"planindicatorbind", Types.VARCHAR},
+            {"servicetype", Types.VARCHAR}, {"typeofnumberdest", Types.VARCHAR}, {"planindicatordest", Types.VARCHAR}, {"esmclass", Types.VARCHAR},
             {"typeofnumbersource", Types.VARCHAR}, {"planindicatorsource", Types.VARCHAR}, {"sourceaddress", Types.VARCHAR},
             {"systemid", Types.VARCHAR}, {"password_", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("recid", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("host", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("port", Types.VARCHAR);
@@ -92,7 +94,7 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
         TABLE_COLUMNS_MAP.put("systemid", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("password_", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table smppconfigurations (recid INTEGER not null primary key,host VARCHAR(75) null,port VARCHAR(75) null,systemtype VARCHAR(75) null,typeofnumberbind VARCHAR(75) null,planindicatorbind VARCHAR(75) null,servicetype VARCHAR(75) null,typeofnumberdest VARCHAR(75) null,planindicatordest VARCHAR(75) null,esmclass VARCHAR(75) null,typeofnumbersource VARCHAR(75) null,planindicatorsource VARCHAR(75) null,sourceaddress VARCHAR(75) null,systemid VARCHAR(75) null,password_ VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table smppconfigurations (companyId LONG,recid INTEGER not null primary key,host VARCHAR(75) null,port VARCHAR(75) null,systemtype VARCHAR(75) null,typeofnumberbind VARCHAR(75) null,planindicatorbind VARCHAR(75) null,servicetype VARCHAR(75) null,typeofnumberdest VARCHAR(75) null,planindicatordest VARCHAR(75) null,esmclass VARCHAR(75) null,typeofnumbersource VARCHAR(75) null,planindicatorsource VARCHAR(75) null,sourceaddress VARCHAR(75) null,systemid VARCHAR(75) null,password_ VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table smppconfigurations";
     public static final String ORDER_BY_JPQL = " ORDER BY smppConfiguration.recId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY smppconfigurations.recid ASC";
@@ -103,7 +105,12 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RECID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RECID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -139,6 +146,7 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
             return null;
         }
         SMPPConfiguration model = new SMPPConfigurationImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRecId(soapModel.getRecId());
         model.setHost(soapModel.getHost());
         model.setPort(soapModel.getPort());
@@ -300,6 +308,8 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
     {
         Map<String, Function<SMPPConfiguration, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SMPPConfiguration, Object>>();
         Map<String, BiConsumer<SMPPConfiguration, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SMPPConfiguration, ?>>();
+        attributeGetterFunctions.put("companyId", SMPPConfiguration::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SMPPConfiguration, Long>) SMPPConfiguration::setCompanyId);
         attributeGetterFunctions.put("recId", SMPPConfiguration::getRecId);
         attributeSetterBiConsumers.put("recId", (BiConsumer<SMPPConfiguration, Integer>) SMPPConfiguration::setRecId);
         attributeGetterFunctions.put("host", SMPPConfiguration::getHost);
@@ -332,6 +342,36 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
         attributeSetterBiConsumers.put("password", (BiConsumer<SMPPConfiguration, String>) SMPPConfiguration::setPassword);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -755,6 +795,7 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
     public Object clone()
     {
         SMPPConfigurationImpl smppConfigurationImpl = new SMPPConfigurationImpl();
+        smppConfigurationImpl.setCompanyId(getCompanyId());
         smppConfigurationImpl.setRecId(getRecId());
         smppConfigurationImpl.setHost(getHost());
         smppConfigurationImpl.setPort(getPort());
@@ -859,6 +900,7 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
     public CacheModel<SMPPConfiguration> toCacheModel()
     {
         SMPPConfigurationCacheModel smppConfigurationCacheModel = new SMPPConfigurationCacheModel();
+        smppConfigurationCacheModel.companyId = getCompanyId();
         smppConfigurationCacheModel.recId = getRecId();
         smppConfigurationCacheModel.host = getHost();
         String host = smppConfigurationCacheModel.host;
@@ -1000,6 +1042,7 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
         private static final Function<InvocationHandler, SMPPConfiguration> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private int _recId;
     private String _host;
     private String _port;
@@ -1046,6 +1089,7 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("recid", _recId);
         _columnOriginalValues.put("host", _host);
         _columnOriginalValues.put("port", _port);
@@ -1083,21 +1127,22 @@ public class SMPPConfigurationModelImpl extends BaseModelImpl<SMPPConfiguration>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("recid", 1L);
-        columnBitmasks.put("host", 2L);
-        columnBitmasks.put("port", 4L);
-        columnBitmasks.put("systemtype", 8L);
-        columnBitmasks.put("typeofnumberbind", 16L);
-        columnBitmasks.put("planindicatorbind", 32L);
-        columnBitmasks.put("servicetype", 64L);
-        columnBitmasks.put("typeofnumberdest", 128L);
-        columnBitmasks.put("planindicatordest", 256L);
-        columnBitmasks.put("esmclass", 512L);
-        columnBitmasks.put("typeofnumbersource", 1024L);
-        columnBitmasks.put("planindicatorsource", 2048L);
-        columnBitmasks.put("sourceaddress", 4096L);
-        columnBitmasks.put("systemid", 8192L);
-        columnBitmasks.put("password_", 16384L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("recid", 2L);
+        columnBitmasks.put("host", 4L);
+        columnBitmasks.put("port", 8L);
+        columnBitmasks.put("systemtype", 16L);
+        columnBitmasks.put("typeofnumberbind", 32L);
+        columnBitmasks.put("planindicatorbind", 64L);
+        columnBitmasks.put("servicetype", 128L);
+        columnBitmasks.put("typeofnumberdest", 256L);
+        columnBitmasks.put("planindicatordest", 512L);
+        columnBitmasks.put("esmclass", 1024L);
+        columnBitmasks.put("typeofnumbersource", 2048L);
+        columnBitmasks.put("planindicatorsource", 4096L);
+        columnBitmasks.put("sourceaddress", 8192L);
+        columnBitmasks.put("systemid", 16384L);
+        columnBitmasks.put("password_", 32768L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

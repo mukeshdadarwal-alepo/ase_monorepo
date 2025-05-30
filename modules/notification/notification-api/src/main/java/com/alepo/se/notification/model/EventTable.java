@@ -28,7 +28,9 @@ public class EventTable extends BaseTable<EventTable>
 {
 
     public static final EventTable INSTANCE = new EventTable();
-    public final Column<EventTable, String> eventname = createColumn("eventname", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
+    public final Column<EventTable, Long> eventIndex = createColumn("eventIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
+    public final Column<EventTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+    public final Column<EventTable, String> eventname = createColumn("eventname", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<EventTable, Integer> eventtype = createColumn("eventtype", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<EventTable, String> subject = createColumn("subject", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<EventTable, String> contents = createColumn("contents", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

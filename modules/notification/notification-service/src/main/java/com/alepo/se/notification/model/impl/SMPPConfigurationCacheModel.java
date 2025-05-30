@@ -62,8 +62,10 @@ public class SMPPConfigurationCacheModel implements CacheModel<SMPPConfiguration
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(31);
-        sb.append("{recId=");
+        StringBundler sb = new StringBundler(33);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", recId=");
         sb.append(recId);
         sb.append(", host=");
         sb.append(host);
@@ -102,6 +104,7 @@ public class SMPPConfigurationCacheModel implements CacheModel<SMPPConfiguration
     public SMPPConfiguration toEntityModel()
     {
         SMPPConfigurationImpl smppConfigurationImpl = new SMPPConfigurationImpl();
+        smppConfigurationImpl.setCompanyId(companyId);
         smppConfigurationImpl.setRecId(recId);
         if (host == null)
         {
@@ -223,6 +226,7 @@ public class SMPPConfigurationCacheModel implements CacheModel<SMPPConfiguration
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         recId = objectInput.readInt();
         host = objectInput.readUTF();
         port = objectInput.readUTF();
@@ -244,6 +248,7 @@ public class SMPPConfigurationCacheModel implements CacheModel<SMPPConfiguration
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeInt(recId);
         if (host == null)
         {
@@ -359,6 +364,7 @@ public class SMPPConfigurationCacheModel implements CacheModel<SMPPConfiguration
         }
     }
 
+    public long companyId;
     public int recId;
     public String host;
     public String port;

@@ -38,20 +38,20 @@ public interface Event extends EventModel, PersistedModel
      * <code>com.alepo.se.notification.model.impl.EventImpl</code> and rerun
      * ServiceBuilder to automatically copy the method declarations to this interface.
      */
-    public static final Accessor<Event, String> EVENTNAME_ACCESSOR = new Accessor<Event, String>()
+    public static final Accessor<Event, Long> EVENT_INDEX_ACCESSOR = new Accessor<Event, Long>()
     {
 
         @Override
-        public String get(Event event)
+        public Long get(Event event)
         {
-            return event.getEventname();
+            return event.getEventIndex();
         }
 
 
         @Override
-        public Class<String> getAttributeClass()
+        public Class<Long> getAttributeClass()
         {
-            return String.class;
+            return Long.class;
         }
 
 

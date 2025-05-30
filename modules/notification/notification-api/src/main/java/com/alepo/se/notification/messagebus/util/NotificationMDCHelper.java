@@ -3,10 +3,16 @@ package com.alepo.se.notification.messagebus.util;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.messaging.Message;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Optional;
 
 import javax.jms.JMSException;
 import javax.jms.ObjectMessage;
+
+import org.apache.commons.lang.math.NumberUtils;
 
 
 /**
@@ -36,6 +42,7 @@ public class NotificationMDCHelper
         message.put("subscriberIndex", MDCHelper.get("subscriberIndex"));
         message.put("subscriberId", MDCHelper.get("subscriberId"));
         message.put("RequestId", MDCHelper.get("RequestId"));
+        message.put("companyId", MDCHelper.get("companyId"));
     }
 
 
@@ -53,9 +60,13 @@ public class NotificationMDCHelper
         String subscriberIndex = GetterUtil.getString(message.get("subscriberIndex"), StringPool.BLANK);
         String subscriberId = GetterUtil.get(message.get("subscriberId"), StringPool.BLANK);
         String RequestId = GetterUtil.get(message.get("RequestId"), StringPool.BLANK);
+        String companyId = GetterUtil.get(message.get("companyId"), StringPool.BLANK);
         MDCHelper.put("subscriberIndex", subscriberIndex);
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
+        MDCHelper.put("companyId", companyId);
+        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                .ifPresent(webId -> MDCHelper.put("webId", webId));
     }
 
 
@@ -75,6 +86,7 @@ public class NotificationMDCHelper
         message.setStringProperty("subscriberIndex", MDCHelper.get("subscriberIndex"));
         message.setStringProperty("subscriberId", MDCHelper.get("subscriberId"));
         message.setStringProperty("RequestId", MDCHelper.get("RequestId"));
+        message.setStringProperty("companyId", MDCHelper.get("companyId"));
     }
 
 
@@ -95,8 +107,12 @@ public class NotificationMDCHelper
         String subscriberIndex = GetterUtil.getString(message.getStringProperty("subscriberIndex"), StringPool.BLANK);
         String subscriberId = GetterUtil.get(message.getStringProperty("subscriberId"), StringPool.BLANK);
         String RequestId = GetterUtil.get(message.getStringProperty("RequestId"), StringPool.BLANK);
+        String companyId = GetterUtil.get(message.getStringProperty("companyId"), StringPool.BLANK);
         MDCHelper.put("subscriberIndex", subscriberIndex);
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
+        MDCHelper.put("companyId", companyId);
+        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
+                .ifPresent(webId -> MDCHelper.put("webId", webId));
     }
 }

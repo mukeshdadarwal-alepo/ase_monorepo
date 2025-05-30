@@ -42,6 +42,171 @@ public interface EmailRuleLogPersistence extends BasePersistence<EmailRuleLog>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the email rule logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching email rule logs
+     */
+    public java.util.List<EmailRuleLog> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the email rule logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EmailRuleLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of email rule logs
+     * @param end the upper bound of the range of email rule logs (not inclusive)
+     * @return the range of matching email rule logs
+     */
+    public java.util.List<EmailRuleLog> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the email rule logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EmailRuleLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of email rule logs
+     * @param end the upper bound of the range of email rule logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching email rule logs
+     */
+    public java.util.List<EmailRuleLog> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<EmailRuleLog> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the email rule logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EmailRuleLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of email rule logs
+     * @param end the upper bound of the range of email rule logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching email rule logs
+     */
+    public java.util.List<EmailRuleLog> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<EmailRuleLog> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first email rule log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching email rule log
+     * @throws NoSuchEmailRuleLogException if a matching email rule log could not be found
+     */
+    public EmailRuleLog findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EmailRuleLog> orderByComparator)
+            throws NoSuchEmailRuleLogException;
+
+
+    /**
+     * Returns the first email rule log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching email rule log, or <code>null</code> if a matching email
+     *         rule log could not be found
+     */
+    public EmailRuleLog fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EmailRuleLog> orderByComparator);
+
+
+    /**
+     * Returns the last email rule log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching email rule log
+     * @throws NoSuchEmailRuleLogException if a matching email rule log could not be found
+     */
+    public EmailRuleLog findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EmailRuleLog> orderByComparator)
+            throws NoSuchEmailRuleLogException;
+
+
+    /**
+     * Returns the last email rule log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching email rule log, or <code>null</code> if a matching email
+     *         rule log could not be found
+     */
+    public EmailRuleLog fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EmailRuleLog> orderByComparator);
+
+
+    /**
+     * Returns the email rule logs before and after the current email rule log in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param emailRuleLogIndex the primary key of the current email rule log
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next email rule log
+     * @throws NoSuchEmailRuleLogException if a email rule log with the primary key could
+     *             not be found
+     */
+    public EmailRuleLog[] findByCompanyId_PrevAndNext(long emailRuleLogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<EmailRuleLog> orderByComparator) throws NoSuchEmailRuleLogException;
+
+
+    /**
+     * Removes all the email rule logs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of email rule logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching email rule logs
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the email rule log in the entity cache if it is enabled.
      *
      * @param emailRuleLog the email rule log

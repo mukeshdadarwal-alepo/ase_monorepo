@@ -138,19 +138,22 @@ public class NotificationLogUtil
 
 
     /**
-     * Returns all the notification logs where notificationId = &#63;.
+     * Returns all the notification logs where notificationId = &#63; and companyId =
+     * &#63;.
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @return the matching notification logs
      */
-    public static List<NotificationLog> findBynotificationId(long notificationId)
+    public static List<NotificationLog> findBynotificationId(long notificationId, long companyId)
     {
-        return getPersistence().findBynotificationId(notificationId);
+        return getPersistence().findBynotificationId(notificationId, companyId);
     }
 
 
     /**
-     * Returns a range of all the notification logs where notificationId = &#63;.
+     * Returns a range of all the notification logs where notificationId = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,18 +167,20 @@ public class NotificationLogUtil
      * </p>
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of notification logs
      * @param end the upper bound of the range of notification logs (not inclusive)
      * @return the range of matching notification logs
      */
-    public static List<NotificationLog> findBynotificationId(long notificationId, int start, int end)
+    public static List<NotificationLog> findBynotificationId(long notificationId, long companyId, int start, int end)
     {
-        return getPersistence().findBynotificationId(notificationId, start, end);
+        return getPersistence().findBynotificationId(notificationId, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the notification logs where notificationId = &#63;.
+     * Returns an ordered range of all the notification logs where notificationId = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,21 +194,23 @@ public class NotificationLogUtil
      * </p>
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of notification logs
      * @param end the upper bound of the range of notification logs (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching notification logs
      */
-    public static List<NotificationLog> findBynotificationId(long notificationId, int start, int end,
+    public static List<NotificationLog> findBynotificationId(long notificationId, long companyId, int start, int end,
             OrderByComparator<NotificationLog> orderByComparator)
     {
-        return getPersistence().findBynotificationId(notificationId, start, end, orderByComparator);
+        return getPersistence().findBynotificationId(notificationId, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the notification logs where notificationId = &#63;.
+     * Returns an ordered range of all the notification logs where notificationId = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -217,6 +224,7 @@ public class NotificationLogUtil
      * </p>
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of notification logs
      * @param end the upper bound of the range of notification logs (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -224,116 +232,330 @@ public class NotificationLogUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching notification logs
      */
-    public static List<NotificationLog> findBynotificationId(long notificationId, int start, int end,
+    public static List<NotificationLog> findBynotificationId(long notificationId, long companyId, int start, int end,
             OrderByComparator<NotificationLog> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBynotificationId(notificationId, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBynotificationId(notificationId, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first notification log in the ordered set where notificationId = &#63;.
+     * Returns the first notification log in the ordered set where notificationId = &#63;
+     * and companyId = &#63;.
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching notification log
      * @throws NoSuchNotificationLogException if a matching notification log could not be
      *             found
      */
-    public static NotificationLog findBynotificationId_First(long notificationId, OrderByComparator<NotificationLog> orderByComparator)
-            throws com.alepo.se.notification.exception.NoSuchNotificationLogException
+    public static NotificationLog findBynotificationId_First(long notificationId, long companyId,
+            OrderByComparator<NotificationLog> orderByComparator) throws com.alepo.se.notification.exception.NoSuchNotificationLogException
     {
-        return getPersistence().findBynotificationId_First(notificationId, orderByComparator);
+        return getPersistence().findBynotificationId_First(notificationId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first notification log in the ordered set where notificationId = &#63;.
+     * Returns the first notification log in the ordered set where notificationId = &#63;
+     * and companyId = &#63;.
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching notification log, or <code>null</code> if a matching
      *         notification log could not be found
      */
-    public static NotificationLog fetchBynotificationId_First(long notificationId, OrderByComparator<NotificationLog> orderByComparator)
+    public static NotificationLog fetchBynotificationId_First(long notificationId, long companyId,
+            OrderByComparator<NotificationLog> orderByComparator)
     {
-        return getPersistence().fetchBynotificationId_First(notificationId, orderByComparator);
+        return getPersistence().fetchBynotificationId_First(notificationId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last notification log in the ordered set where notificationId = &#63;.
+     * Returns the last notification log in the ordered set where notificationId = &#63;
+     * and companyId = &#63;.
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching notification log
      * @throws NoSuchNotificationLogException if a matching notification log could not be
      *             found
      */
-    public static NotificationLog findBynotificationId_Last(long notificationId, OrderByComparator<NotificationLog> orderByComparator)
+    public static NotificationLog findBynotificationId_Last(long notificationId, long companyId, OrderByComparator<NotificationLog> orderByComparator)
             throws com.alepo.se.notification.exception.NoSuchNotificationLogException
     {
-        return getPersistence().findBynotificationId_Last(notificationId, orderByComparator);
+        return getPersistence().findBynotificationId_Last(notificationId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last notification log in the ordered set where notificationId = &#63;.
+     * Returns the last notification log in the ordered set where notificationId = &#63;
+     * and companyId = &#63;.
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching notification log, or <code>null</code> if a matching
      *         notification log could not be found
      */
-    public static NotificationLog fetchBynotificationId_Last(long notificationId, OrderByComparator<NotificationLog> orderByComparator)
+    public static NotificationLog fetchBynotificationId_Last(long notificationId, long companyId,
+            OrderByComparator<NotificationLog> orderByComparator)
     {
-        return getPersistence().fetchBynotificationId_Last(notificationId, orderByComparator);
+        return getPersistence().fetchBynotificationId_Last(notificationId, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the notification logs before and after the current notification log in the
-     * ordered set where notificationId = &#63;.
+     * ordered set where notificationId = &#63; and companyId = &#63;.
      *
      * @param notificationLogId the primary key of the current notification log
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next notification log
      * @throws NoSuchNotificationLogException if a notification log with the primary key
      *             could not be found
      */
-    public static NotificationLog[] findBynotificationId_PrevAndNext(long notificationLogId, long notificationId,
+    public static NotificationLog[] findBynotificationId_PrevAndNext(long notificationLogId, long notificationId, long companyId,
             OrderByComparator<NotificationLog> orderByComparator) throws com.alepo.se.notification.exception.NoSuchNotificationLogException
     {
-        return getPersistence().findBynotificationId_PrevAndNext(notificationLogId, notificationId, orderByComparator);
+        return getPersistence().findBynotificationId_PrevAndNext(notificationLogId, notificationId, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the notification logs where notificationId = &#63; from the database.
+     * Removes all the notification logs where notificationId = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      */
-    public static void removeBynotificationId(long notificationId)
+    public static void removeBynotificationId(long notificationId, long companyId)
     {
-        getPersistence().removeBynotificationId(notificationId);
+        getPersistence().removeBynotificationId(notificationId, companyId);
     }
 
 
     /**
-     * Returns the number of notification logs where notificationId = &#63;.
+     * Returns the number of notification logs where notificationId = &#63; and companyId
+     * = &#63;.
      *
      * @param notificationId the notification ID
+     * @param companyId the company ID
      * @return the number of matching notification logs
      */
-    public static int countBynotificationId(long notificationId)
+    public static int countBynotificationId(long notificationId, long companyId)
     {
-        return getPersistence().countBynotificationId(notificationId);
+        return getPersistence().countBynotificationId(notificationId, companyId);
+    }
+
+
+    /**
+     * Returns all the notification logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching notification logs
+     */
+    public static List<NotificationLog> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the notification logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>NotificationLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of notification logs
+     * @param end the upper bound of the range of notification logs (not inclusive)
+     * @return the range of matching notification logs
+     */
+    public static List<NotificationLog> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the notification logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>NotificationLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of notification logs
+     * @param end the upper bound of the range of notification logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching notification logs
+     */
+    public static List<NotificationLog> findByCompanyId(long companyId, int start, int end, OrderByComparator<NotificationLog> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the notification logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>NotificationLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of notification logs
+     * @param end the upper bound of the range of notification logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching notification logs
+     */
+    public static List<NotificationLog> findByCompanyId(long companyId, int start, int end, OrderByComparator<NotificationLog> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first notification log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching notification log
+     * @throws NoSuchNotificationLogException if a matching notification log could not be
+     *             found
+     */
+    public static NotificationLog findByCompanyId_First(long companyId, OrderByComparator<NotificationLog> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchNotificationLogException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first notification log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching notification log, or <code>null</code> if a matching
+     *         notification log could not be found
+     */
+    public static NotificationLog fetchByCompanyId_First(long companyId, OrderByComparator<NotificationLog> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last notification log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching notification log
+     * @throws NoSuchNotificationLogException if a matching notification log could not be
+     *             found
+     */
+    public static NotificationLog findByCompanyId_Last(long companyId, OrderByComparator<NotificationLog> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchNotificationLogException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last notification log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching notification log, or <code>null</code> if a matching
+     *         notification log could not be found
+     */
+    public static NotificationLog fetchByCompanyId_Last(long companyId, OrderByComparator<NotificationLog> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the notification logs before and after the current notification log in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param notificationLogId the primary key of the current notification log
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next notification log
+     * @throws NoSuchNotificationLogException if a notification log with the primary key
+     *             could not be found
+     */
+    public static NotificationLog[] findByCompanyId_PrevAndNext(long notificationLogId, long companyId,
+            OrderByComparator<NotificationLog> orderByComparator) throws com.alepo.se.notification.exception.NoSuchNotificationLogException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(notificationLogId, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the notification logs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of notification logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching notification logs
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

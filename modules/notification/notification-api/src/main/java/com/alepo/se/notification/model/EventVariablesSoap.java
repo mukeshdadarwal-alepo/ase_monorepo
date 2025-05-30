@@ -32,6 +32,7 @@ public class EventVariablesSoap implements Serializable
     public static EventVariablesSoap toSoapModel(EventVariables model)
     {
         EventVariablesSoap soapModel = new EventVariablesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setVariableName(model.getVariableName());
         soapModel.setExecuteScript(model.getExecuteScript());
         return soapModel;
@@ -96,6 +97,18 @@ public class EventVariablesSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public String getVariableName()
     {
         return _variableName;
@@ -119,6 +132,7 @@ public class EventVariablesSoap implements Serializable
         _executeScript = executeScript;
     }
 
+    private long _companyId;
     private String _variableName;
     private String _executeScript;
 }

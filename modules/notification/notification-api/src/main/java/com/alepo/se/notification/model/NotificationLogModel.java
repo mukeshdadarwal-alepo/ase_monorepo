@@ -13,6 +13,7 @@ package com.alepo.se.notification.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface NotificationLogModel extends BaseModel<NotificationLog>
+public interface NotificationLogModel extends BaseModel<NotificationLog>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface NotificationLogModel extends BaseModel<NotificationLog>
      * @param primaryKey the primary key of this notification log
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this notification log.
+     *
+     * @return the company ID of this notification log
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this notification log.
+     *
+     * @param companyId the company ID of this notification log
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
@@ -174,4 +193,112 @@ public interface NotificationLogModel extends BaseModel<NotificationLog>
      * @param currentRetryCount the current retry count of this notification log
      */
     public void setCurrentRetryCount(int currentRetryCount);
+
+
+    /**
+     * Returns the contents of this notification log.
+     *
+     * @return the contents of this notification log
+     */
+    @AutoEscape
+    public String getContents();
+
+
+    /**
+     * Sets the contents of this notification log.
+     *
+     * @param contents the contents of this notification log
+     */
+    public void setContents(String contents);
+
+
+    /**
+     * Returns the event name of this notification log.
+     *
+     * @return the event name of this notification log
+     */
+    @AutoEscape
+    public String getEventName();
+
+
+    /**
+     * Sets the event name of this notification log.
+     *
+     * @param eventName the event name of this notification log
+     */
+    public void setEventName(String eventName);
+
+
+    /**
+     * Returns the event type index of this notification log.
+     *
+     * @return the event type index of this notification log
+     */
+    public long getEventTypeIndex();
+
+
+    /**
+     * Sets the event type index of this notification log.
+     *
+     * @param eventTypeIndex the event type index of this notification log
+     */
+    public void setEventTypeIndex(long eventTypeIndex);
+
+
+    /**
+     * Returns the time to live of this notification log.
+     *
+     * @return the time to live of this notification log
+     */
+    public long getTimeToLive();
+
+
+    /**
+     * Sets the time to live of this notification log.
+     *
+     * @param timeToLive the time to live of this notification log
+     */
+    public void setTimeToLive(long timeToLive);
+
+
+    /**
+     * Returns the sync of this notification log.
+     *
+     * @return the sync of this notification log
+     */
+    public boolean getSync();
+
+
+    /**
+     * Returns <code>true</code> if this notification log is sync.
+     *
+     * @return <code>true</code> if this notification log is sync; <code>false</code>
+     *         otherwise
+     */
+    public boolean isSync();
+
+
+    /**
+     * Sets whether this notification log is sync.
+     *
+     * @param sync the sync of this notification log
+     */
+    public void setSync(boolean sync);
+
+
+    /**
+     * Returns the serialized obj of this notification log.
+     *
+     * @return the serialized obj of this notification log
+     */
+    @AutoEscape
+    public String getSerializedObj();
+
+
+    /**
+     * Sets the serialized obj of this notification log.
+     *
+     * @param serializedObj the serialized obj of this notification log
+     */
+    public void setSerializedObj(String serializedObj);
 }

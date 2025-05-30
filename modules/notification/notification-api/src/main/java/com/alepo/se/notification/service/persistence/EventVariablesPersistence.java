@@ -42,6 +42,173 @@ public interface EventVariablesPersistence extends BasePersistence<EventVariable
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the event variableses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching event variableses
+     */
+    public java.util.List<EventVariables> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the event variableses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EventVariablesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of event variableses
+     * @param end the upper bound of the range of event variableses (not inclusive)
+     * @return the range of matching event variableses
+     */
+    public java.util.List<EventVariables> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the event variableses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EventVariablesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of event variableses
+     * @param end the upper bound of the range of event variableses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching event variableses
+     */
+    public java.util.List<EventVariables> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<EventVariables> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the event variableses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EventVariablesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of event variableses
+     * @param end the upper bound of the range of event variableses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching event variableses
+     */
+    public java.util.List<EventVariables> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<EventVariables> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first event variables in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching event variables
+     * @throws NoSuchEventVariablesException if a matching event variables could not be
+     *             found
+     */
+    public EventVariables findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EventVariables> orderByComparator)
+            throws NoSuchEventVariablesException;
+
+
+    /**
+     * Returns the first event variables in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching event variables, or <code>null</code> if a matching
+     *         event variables could not be found
+     */
+    public EventVariables fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EventVariables> orderByComparator);
+
+
+    /**
+     * Returns the last event variables in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching event variables
+     * @throws NoSuchEventVariablesException if a matching event variables could not be
+     *             found
+     */
+    public EventVariables findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EventVariables> orderByComparator)
+            throws NoSuchEventVariablesException;
+
+
+    /**
+     * Returns the last event variables in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching event variables, or <code>null</code> if a matching event
+     *         variables could not be found
+     */
+    public EventVariables fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EventVariables> orderByComparator);
+
+
+    /**
+     * Returns the event variableses before and after the current event variables in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param variableName the primary key of the current event variables
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next event variables
+     * @throws NoSuchEventVariablesException if a event variables with the primary key
+     *             could not be found
+     */
+    public EventVariables[] findByCompanyId_PrevAndNext(String variableName, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<EventVariables> orderByComparator) throws NoSuchEventVariablesException;
+
+
+    /**
+     * Removes all the event variableses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of event variableses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching event variableses
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the event variables in the entity cache if it is enabled.
      *
      * @param eventVariables the event variables

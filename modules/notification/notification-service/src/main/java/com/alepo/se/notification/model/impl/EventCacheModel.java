@@ -44,7 +44,7 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
             return false;
         }
         EventCacheModel eventCacheModel = (EventCacheModel) object;
-        if (eventname.equals(eventCacheModel.eventname))
+        if (eventIndex == eventCacheModel.eventIndex)
         {
             return true;
         }
@@ -55,15 +55,19 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
     @Override
     public int hashCode()
     {
-        return HashUtil.hash(0, eventname);
+        return HashUtil.hash(0, eventIndex);
     }
 
 
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(29);
-        sb.append("{eventname=");
+        StringBundler sb = new StringBundler(33);
+        sb.append("{eventIndex=");
+        sb.append(eventIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
+        sb.append(", eventname=");
         sb.append(eventname);
         sb.append(", eventtype=");
         sb.append(eventtype);
@@ -100,6 +104,8 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
     public Event toEntityModel()
     {
         EventImpl eventImpl = new EventImpl();
+        eventImpl.setEventIndex(eventIndex);
+        eventImpl.setCompanyId(companyId);
         if (eventname == null)
         {
             eventImpl.setEventname("");
@@ -199,6 +205,8 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        eventIndex = objectInput.readLong();
+        companyId = objectInput.readLong();
         eventname = objectInput.readUTF();
         eventtype = objectInput.readInt();
         subject = objectInput.readUTF();
@@ -219,6 +227,8 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(eventIndex);
+        objectOutput.writeLong(companyId);
         if (eventname == null)
         {
             objectOutput.writeUTF("");
@@ -312,6 +322,8 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
         objectOutput.writeInt(eventCategory);
     }
 
+    public long eventIndex;
+    public long companyId;
     public String eventname;
     public int eventtype;
     public String subject;

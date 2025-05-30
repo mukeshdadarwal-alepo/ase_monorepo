@@ -1,0 +1,13 @@
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+
+DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+resultMap.put("UserName", context.getValue("UserName"));
+resultMap.put("TenantName", context.getValue("TenantName"));
+resultMap.put("Email", context.getValue("Email"));
+resultMap.put("LoginLink", context.getValue("LoginLink"));
+resultMap.put("LoginUser", context.getValue("LoginUser"));
+resultMap.put("Password", context.getValue("Password"));
+resultMap.put("CompanyName", "Alepo Technologies Pvt. Ltd.");
+resultMap.put("longgedUserName", context.getValue("longgedUserName"));
+resultMap.put("longgedUserEmail", context.getValue("longgedUserEmail"));

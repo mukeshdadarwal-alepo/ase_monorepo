@@ -40,6 +40,7 @@ public class SMPPConfigurationWrapper extends BaseModelWrapper<SMPPConfiguration
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("recId", getRecId());
         attributes.put("host", getHost());
         attributes.put("port", getPort());
@@ -62,6 +63,11 @@ public class SMPPConfigurationWrapper extends BaseModelWrapper<SMPPConfiguration
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Integer recId = (Integer) attributes.get("recId");
         if (recId != null)
         {
@@ -137,6 +143,18 @@ public class SMPPConfigurationWrapper extends BaseModelWrapper<SMPPConfiguration
         {
             setPassword(password);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this smpp configuration.
+     *
+     * @return the company ID of this smpp configuration
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -336,6 +354,18 @@ public class SMPPConfigurationWrapper extends BaseModelWrapper<SMPPConfiguration
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this smpp configuration.
+     *
+     * @param companyId the company ID of this smpp configuration
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

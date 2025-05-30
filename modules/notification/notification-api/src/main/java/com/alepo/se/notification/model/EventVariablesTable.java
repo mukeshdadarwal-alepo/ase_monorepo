@@ -28,6 +28,7 @@ public class EventVariablesTable extends BaseTable<EventVariablesTable>
 {
 
     public static final EventVariablesTable INSTANCE = new EventVariablesTable();
+    public final Column<EventVariablesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<EventVariablesTable, String> variableName = createColumn("variableName", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<EventVariablesTable, String> executeScript = createColumn("executeScript", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
