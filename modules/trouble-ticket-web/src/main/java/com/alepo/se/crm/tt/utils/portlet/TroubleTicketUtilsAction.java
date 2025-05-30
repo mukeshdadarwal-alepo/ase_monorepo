@@ -371,7 +371,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
                     + "case when (t.status != '99' and now() >t.ticketduedate) then count(*) else 0 end as 'overdue' " + "from "
                     + "troubletickets t left join usergroup u on t.usergroupindex = u.usergroupid   and createDate >='" + fromDate
                     + "' and createDate <='" + toDate + "' " + "group " + "by u.name, t.status) a  where createDate >='" + fromDate
-                    + "' and createDate <='" + toDate + "' ";
+                    + "' and createDate <='" + toDate + "' "+" and companyId=${CompanyId} ";
         }
         else
         {
@@ -383,7 +383,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
                     + "case when (t.status = '4') then count(*) else 0 end as 'verified',"
                     + "case when (t.status = '99') then count(*) else 0 end as 'closed',"
                     + "case when (t.status != '99' and now() >t.ticketduedate) then count(*) else 0 end as 'overdue' " + "from "
-                    + "troubletickets t left join usergroup u on t.usergroupindex = u.usergroupid  " + "group " + "by u.name, t.status) a ";
+                    + "troubletickets t left join usergroup u on t.usergroupindex = u.usergroupid and t.companyId = u.companyId where companyId=${CompanyId} " + "group " + "by u.name, t.status) a ";
         }
         List<Object> summaryList = CustomQueryLocalServiceUtil.queryResultSet(countQuery, null, null, null);
         JSONObject obj = JSONFactoryUtil.createJSONObject();

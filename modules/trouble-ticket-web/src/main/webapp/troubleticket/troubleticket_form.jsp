@@ -335,7 +335,7 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
 <%for(int i=0;i<categoryList.size();i++){
 	TroubleTicketCategory category = (TroubleTicketCategory)categoryList.get(i);
 	String customQuery="select usergroup.name, usergroup.name from ttsubcategorydept join "+
-	" usergroup on ttsubcategorydept.TTUSERGROUPINDEX=usergroup.userGroupId where TTCATEGORYINDEX="+category.getTtCategoryIndex();
+	" usergroup on ttsubcategorydept.TTUSERGROUPINDEX=usergroup.userGroupId and ttsubcategorydept.companyId=usergroup.companyId where usergroup.companyId=${CompanyId} and TTCATEGORYINDEX="+category.getTtCategoryIndex();
 	List<Object> membersResultSet = CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, null, null);
 	Set<String> keySet=new TreeSet<String>();
 	 for (Object item : membersResultSet)
