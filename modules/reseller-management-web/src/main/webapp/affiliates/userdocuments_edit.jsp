@@ -111,7 +111,6 @@ $('#verifiedBy1').show();
 
 <div class="container-fluid">
 <form id="alepo-userdocuments-editfm" class="crudform" name="_<%= pName %>_fm"  action="<%= actionURL %>" method="POST">
-	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="USERDOCUMENTS_UPLOAD"/></h4>
 		<div class="taglib-search-iterator row px-4">
 							<alepo-core:div class="col-md-6 pb-2" dependson="affiliateDocumentType">			
 									<alepo-core:div class="row">
@@ -147,16 +146,18 @@ $('#verifiedBy1').show();
 										</select>
 									</alepo-core:div>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">					
-								<alepo-core:div class="row">
-									<label><alepo-core:message key="USERDOCUMENTS_FILE"/></label>
-								</alepo-core:div>
-								<alepo-core:div class="row">
-									<b> <%=document.getFilename()%>  </b>								
+							<alepo-core:div class="col-6 pt-3 px-0">	
+								<alepo-core:div class="row">			
+									<alepo-core:div class="col-4">
+										<label><alepo-core:message key="USERDOCUMENTS_FILE"/></label>
+									</alepo-core:div>
+									<alepo-core:div class="col-8">
+										<b> <%=document.getFilename()%>  </b>								
+									</alepo-core:div>
 								</alepo-core:div>	
 							</alepo-core:div>
 
-							<alepo-core:div class="col-md-6 pb-2" dependson="affiliateVerificationStatus">		
+							<alepo-core:div class="col-md-6" dependson="affiliateVerificationStatus">		
 									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="affiliateVerificationStatus"/></label>
 									</alepo-core:div>
