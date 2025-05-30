@@ -49,7 +49,12 @@
     	return '<%=currencySymbol%>' +' '+ currencyFormater(row["Total"], '<%=currencyPattern%>');
 	</fnrender>
 	<fnrender columnIndex="8">
-    	return '<%=currencySymbol%>' +' '+ currencyFormater(row["Balance"], '<%=currencyPattern%>');
+		var balance = row["Balance"];
+		if (balance < 0) {
+			return '-<%=currencySymbol%> ' + currencyFormater(Math.abs(balance), '<%=currencyPattern%>');
+		} else {
+			return '<%=currencySymbol%> ' + currencyFormater(balance, '<%=currencyPattern%>');
+		}
 	</fnrender>
 </alepo-datatable:datatable>
 

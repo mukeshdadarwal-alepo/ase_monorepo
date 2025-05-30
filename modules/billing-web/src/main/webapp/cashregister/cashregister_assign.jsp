@@ -20,7 +20,7 @@
     List<Object> list = CustomQueryLocalServiceUtil.queryResultSet(queryString, 100);
     Map<String,String> affilaiteUserMap=new TreeMap<String,String>();
     
-    List<Object> assigedToList = CustomQueryLocalServiceUtil.queryResultSet("select ASSIGNEDTO from cashregister where ASSIGNEDTO!='0'", 100);
+    List<Object> assigedToList = CustomQueryLocalServiceUtil.queryResultSet("select ASSIGNEDTO from cashregister where companyId=${CompanyId} and ASSIGNEDTO!='0'", 100);
     
     for(Object affiliateArray:list){
         Object[] affiliate=(Object[])affiliateArray;

@@ -4,6 +4,7 @@
 <%@page import="com.alepo.se.taglib.util.RoleBasedAccessUtility"%>
 <%@page import="com.alepo.se.crm.pg.model.PaymentGatewayConfig"%>
 <%
+	String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
 	boolean isFromAff360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
 	Map<String, String> paymentMethodMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "paymentMethods");
@@ -300,7 +301,7 @@
 		table.users.userId,
 		table.Payments.amount,
 		table.Payments.paymentInfo2,
-		[cf]table.Payments.transactionFee,
+		table.Payments.transactionFee,
 		table.Payments.paymentReceiver,
 		[d]table.Payments.createDate,
 		table.Payments.remark,
@@ -328,7 +329,7 @@
 	languageKeyPrefix="PaymentLogs"
 	entityClass="<%= Payments.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hiddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,25,27,28"
+	hiddenColumnsIndex="5,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,28"
 	sortedColumnIndex="1"
 	addVisible="false"
 	deleteVisible="false"
@@ -350,6 +351,17 @@
 	</fnrender>
 	<fnrender columnIndex="2"> 
 		   return getPaymentMethod(row['paymentMethod']);
+	</fnrender>
+	<fnrender columnIndex="4"> 
+	    var amount = row['amount'];
+	    if (amount < 0) {
+	        return "-<%=currencySymbol%>" + Math.abs(amount);
+	    } else {
+	        return "<%=currencySymbol%>" + amount;
+	    }
+	</fnrender>
+	<fnrender columnIndex="6"> 
+		        return  "<%=currencySymbol %>"+row['transactionFee'];
 	</fnrender>
 	<actionHTML>
     	<alepo-core:button id="paymentallocation-button" class="oPayments_delete-button delete-button float-right btn btn-primary"  iconClass="fa-solid fa-eye btn-icon"style="display:none;" languageKey="VIEW_ALLOCATIONS" onClick="return viewAllocations();"/>
