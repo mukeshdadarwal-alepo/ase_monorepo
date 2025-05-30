@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.subscriber.model.AirtimeTransferHistory">
+		<field name="companyId" type="long" />
 		<field name="historyIndex" type="long" />
 		<field name="transferFrom" type="String" />
 		<field name="transferTo" type="String" />
@@ -34,6 +35,7 @@
 		<field name="customNumField5" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.BankInstances">
+		<field name="companyId" type="long" />
 		<field name="bankInstanceIndex" type="long" />
 		<field name="subscriptionIndex" type="long" />
 		<field name="bankTypeIndex" type="long" />
@@ -53,6 +55,7 @@
 		<field name="reservedUnits" type="Double" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.BillingAllowancePromotion">
+		<field name="companyId" type="long" />
 		<field name="promotionIndex" type="long" />
 		<field name="subscriberIndex" type="Long" />
 		<field name="offerId" type="String" />
@@ -62,6 +65,7 @@
 		<field name="retryCount" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.BillTestTarget">
+		<field name="companyId" type="long" />
 		<field name="billTestTargetIndex" type="long" />
 		<field name="billTestTargetName" type="String" />
 		<field name="billTestTargetDescription" type="String" />
@@ -86,6 +90,7 @@
 		<field name="customDate5" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.BillTestUsers">
+		<field name="companyId" type="long" />
 		<field name="id" type="long" />
 		<field name="billTestTargetIndex" type="long" />
 		<field name="userIndex" type="long" />
@@ -106,6 +111,7 @@
 		<field name="customDate5" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ChatbotLogs">
+		<field name="companyId" type="long" />
 		<field name="chatbotLogIndex" type="long" />
 		<field name="subscriberId" type="String" />
 		<field name="subscriberIndex" type="long" />
@@ -115,6 +121,7 @@
 		<field name="status" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.CreditLineStatement">
+		<field name="companyId" type="long" />
 		<field name="statementIndex" type="long" />
 		<field name="bankInstanceIndex" type="Long" />
 		<field name="subscriberIndex" type="Long" />
@@ -130,6 +137,7 @@
 		<field name="chargeToRecover" type="double" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.CreditTransferHistory">
+		<field name="companyId" type="long" />
 		<field name="historyIndex" type="long" />
 		<field name="sourceSubscriberIndex" type="Long" />
 		<field name="destSubscriberIndex" type="Long" />
@@ -144,6 +152,7 @@
 		<field name="gifteeSubscriptionIdentifier" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy">
+		<field name="companyId" type="long" />
 		<field name="policyIndex" type="long" />
 		<field name="pattern" type="String" />
 		<field name="uniquePasswordCount" type="int" />
@@ -158,12 +167,14 @@
 		<field name="notificationPeriodUnit" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.CustomerViewHistoryTab">
+		<field name="companyId" type="long" />
 		<field name="tabIndex" type="long" />
 		<field name="tabName" type="String" />
 		<field name="portletId" type="String" />
 		<field name="cmd" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.CustomerViewTab">
+		<field name="companyId" type="long" />
 		<field name="tabIndex" type="long" />
 		<field name="tabName" type="String" />
 		<field name="portletId" type="String" />
@@ -171,9 +182,11 @@
 		<field name="active" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.CustomQuery">
+		<field name="companyId" type="long" />
 		<field name="queryId" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.DunningNotificationLogs">
+		<field name="companyId" type="long" />
 		<field name="notificationLogIndex" type="long" />
 		<field name="userIndex" type="int" />
 		<field name="hotLineStatus" type="int" />
@@ -181,6 +194,7 @@
 		<field name="isAcknowledged" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.FinancialTransactions">
+		<field name="companyId" type="long" />
 		<field name="financialTransactionIndex" type="long" />
 		<field name="createDate" type="Date" />
 		<field name="subscriberIndex" type="long" />
@@ -211,6 +225,7 @@
 		<field name="lastUpdateDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.FreezeRequests">
+		<field name="companyId" type="long" />
 		<field name="freezeRequestIndex" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="freezeRequestDate" type="Date" />
@@ -225,6 +240,7 @@
 		<field name="responseMessage" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ManualPromotion">
+		<field name="companyId" type="long" />
 		<field name="manualPromotionIndex" type="long" />
 		<field name="userIndex" type="int" />
 		<field name="promotionalOfferIndex" type="int" />
@@ -232,12 +248,14 @@
 		<field name="offerGivenDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.PasswordHistory">
+		<field name="companyId" type="long" />
 		<field name="passwordHistoryIndex" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="password" type="String" />
 		<field name="updatedTimeStamp" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.PinHistory">
+		<field name="companyId" type="long" />
 		<field name="pinHistoryIndex" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="pin" type="String" />
@@ -290,6 +308,7 @@
 		<field name="customDateField5" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.QrCode">
+		<field name="companyId" type="long" />
 		<field name="qrCodeIndex" type="long" />
 		<field name="generateDate" type="Date" />
 		<field name="expiryDate" type="Date" />
@@ -301,6 +320,7 @@
 		<field name="entityIndex" type="Long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.QrCodeHistory">
+		<field name="companyId" type="long" />
 		<field name="qrCodeHistoryIndex" type="long" />
 		<field name="historyDate" type="Date" />
 		<field name="qrCodeIndex" type="long" />
@@ -314,6 +334,7 @@
 		<field name="entityIndex" type="Long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.RecurringGiftTransfer">
+		<field name="companyId" type="long" />
 		<field name="recurringGiftTransferIndex" type="long" />
 		<field name="gifterSubscriptionIdentifier" type="String" />
 		<field name="gifterSubscriberIndex" type="long" />
@@ -329,6 +350,7 @@
 		<field name="comments" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.RefillHistoryAllowance">
+		<field name="companyId" type="long" />
 		<field name="refillhistoryallowanceindex" type="long" />
 		<field name="refillhistoryindex" type="long" />
 		<field name="allowances" type="String" />
@@ -336,6 +358,7 @@
 		<field name="banktypeindex" type="Long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.RefillHistoryLog">
+		<field name="companyId" type="long" />
 		<field name="refillhistoryindex" type="long" />
 		<field name="pcofferid" type="String" />
 		<field name="offercost" type="Double" />
@@ -351,6 +374,7 @@
 		<field name="remark" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.RewardPointsStatement">
+		<field name="companyId" type="long" />
 		<field name="historyIndex" type="long" />
 		<field name="subscriberIndex" type="Long" />
 		<field name="transactionValue" type="Long" />
@@ -364,6 +388,7 @@
 		<field name="paymentNumber" type="Long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ServiceStatusHistory">
+		<field name="companyId" type="long" />
 		<field name="serviceStatusHistoryIndex" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="serviceTransactionIndex" type="long" />
@@ -387,6 +412,7 @@
 		<field name="customDate5" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ServicesTransactions">
+		<field name="companyId" type="long" />
 		<field name="serviceTransactionIndex" type="long" />
 		<field name="serviceIndex" type="int" />
 		<field name="userIndex" type="long" />
@@ -452,6 +478,7 @@
 		<field name="regulatoryCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory">
+		<field name="companyId" type="long" />
 		<field name="historyIndex" type="long" />
 		<field name="serviceTransactionIndex" type="Long" />
 		<field name="serviceIndex" type="int" />
@@ -509,13 +536,18 @@
 		<field name="LastModify" type="Date" />
 		<field name="SubscriptionIndex" type="int" />
 		<field name="LasthistoryIndex" type="int" />
+		<field name="taxExemptionCode" type="String" />
+		<field name="taxSitusRule" type="String" />
+		<field name="regulatoryCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping">
+		<field name="companyId" type="long" />
 		<field name="serviceTransactionBankIndex" type="long" />
 		<field name="serviceTransactionIndex" type="Long" />
 		<field name="bankInstanceIndex" type="Long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SMDPRequestLogs">
+		<field name="companyId" type="long" />
 		<field name="smdpRequestLogIndex" type="long" />
 		<field name="subscriberId" type="String" />
 		<field name="subscriberIndex" type="long" />
@@ -529,6 +561,7 @@
 		<field name="retryCount" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.Subscriber">
+		<field name="companyId" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="subscriberId" type="String" />
 		<field name="location" type="String" />
@@ -605,6 +638,7 @@
 		<field name="referralDiscountProcessed" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberAccount">
+		<field name="companyId" type="long" />
 		<field name="accountIndex" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="status" type="int" />
@@ -633,6 +667,7 @@
 		<field name="encryptedCustomField15" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberDetail">
+		<field name="companyId" type="long" />
 		<field name="userIndex" type="long" />
 		<field name="firstName" type="String" />
 		<field name="middleName" type="String" />
@@ -735,8 +770,14 @@
 		<field name="tags" type="String" />
 		<field name="userSubCategory" type="String" />
 		<field name="taxExemptionCode" type="String" />
+		<field name="paymentGatewayIndex" type="String" />
+		<field name="isAutoDebitEnabled" type="boolean" />
+		<field name="paymentGatewayCustomerId" type="String" />
+		<field name="paymentGatewayTokenId" type="String" />
+		<field name="paymentTransactionIdentifier" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberHierarchy">
+		<field name="companyId" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="subscriberId" type="String" />
 		<field name="subscriberName" type="String" />
@@ -747,10 +788,12 @@
 		<field name="level" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences">
+		<field name="companyId" type="long" />
 		<field name="eventName" type="String" />
 		<field name="subscriberIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberOTPLog">
+		<field name="companyId" type="long" />
 		<field name="logIndex" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="emailOrMobile" type="String" />
@@ -760,6 +803,7 @@
 		<field name="invalidAttempts" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberRewardPoint">
+		<field name="companyId" type="long" />
 		<field name="rewardPointIndex" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="earnedDate" type="Date" />
@@ -768,6 +812,7 @@
 		<field name="expired" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberRewardPointHistory">
+		<field name="companyId" type="long" />
 		<field name="rewardPointHistoryIndex" type="long" />
 		<field name="userIndex" type="long" />
 		<field name="serviceOptionIndex" type="long" />
@@ -776,6 +821,7 @@
 		<field name="rewardPoints" type="Long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriptionIdentifier">
+		<field name="companyId" type="long" />
 		<field name="subscriptionIdentifierIndex" type="long" />
 		<field name="subscriberIndex" type="long" />
 		<field name="identifierKey" type="String" />
@@ -783,6 +829,7 @@
 		<field name="subscriptionType" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SwitchProductConfigEOP">
+		<field name="companyId" type="long" />
 		<field name="planChangeRequestIndex" type="long" />
 		<field name="userIndex" type="long" />
 		<field name="planIndex" type="long" />
@@ -791,6 +838,7 @@
 		<field name="operationType" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails">
+		<field name="companyId" type="long" />
 		<field name="planChangeDetailsIndex" type="long" />
 		<field name="planChangeRequestIndex" type="long" />
 		<field name="serviceTransactionIndex" type="long" />
@@ -854,6 +902,7 @@
 		<field name="commandState" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.UserBankLog">
+		<field name="companyId" type="long" />
 		<field name="userBanklogIndex" type="long" />
 		<field name="createDate" type="Date" />
 		<field name="userIndex" type="int" />
@@ -865,6 +914,7 @@
 		<field name="operationsEventIndex" type="double" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.UserDocuments">
+		<field name="companyId" type="long" />
 		<field name="documentIndex" type="long" />
 		<field name="document" type="String" />
 		<field name="documentType" type="String" />
@@ -883,6 +933,7 @@
 		<field name="isAffiliateDocument" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.UserPromotion">
+		<field name="companyId" type="long" />
 		<field name="userPromotionIndex" type="long" />
 		<field name="userIndex" type="int" />
 		<field name="promotionOfferedDate" type="Date" />

@@ -33,6 +33,7 @@ public class DunningNotificationLogsSoap implements Serializable
     public static DunningNotificationLogsSoap toSoapModel(DunningNotificationLogs model)
     {
         DunningNotificationLogsSoap soapModel = new DunningNotificationLogsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setNotificationLogIndex(model.getNotificationLogIndex());
         soapModel.setUserIndex(model.getUserIndex());
         soapModel.setHotLineStatus(model.getHotLineStatus());
@@ -100,6 +101,18 @@ public class DunningNotificationLogsSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getNotificationLogIndex()
     {
         return _notificationLogIndex;
@@ -159,6 +172,7 @@ public class DunningNotificationLogsSoap implements Serializable
         _isAcknowledged = isAcknowledged;
     }
 
+    private long _companyId;
     private long _notificationLogIndex;
     private int _userIndex;
     private int _hotLineStatus;

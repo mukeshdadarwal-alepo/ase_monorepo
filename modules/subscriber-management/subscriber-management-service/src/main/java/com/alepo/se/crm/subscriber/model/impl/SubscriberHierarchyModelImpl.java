@@ -72,12 +72,13 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
      * instead.
      */
     public static final String TABLE_NAME = "userhierarchy";
-    public static final Object[][] TABLE_COLUMNS = {{"subscriberindex", Types.BIGINT}, {"subscriberid", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"subscriberindex", Types.BIGINT}, {"subscriberid", Types.VARCHAR},
             {"subscribername", Types.VARCHAR}, {"parentsubscriberindex", Types.BIGINT}, {"rootuserindex", Types.BIGINT}, {"isroot", Types.INTEGER},
             {"isparent", Types.INTEGER}, {"level", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberid", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("subscribername", Types.VARCHAR);
@@ -87,7 +88,7 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
         TABLE_COLUMNS_MAP.put("isparent", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("level", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table userhierarchy (subscriberindex LONG not null primary key,subscriberid VARCHAR(75) null,subscribername VARCHAR(75) null,parentsubscriberindex LONG,rootuserindex LONG,isroot INTEGER,isparent INTEGER,level INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table userhierarchy (companyId LONG,subscriberindex LONG not null primary key,subscriberid VARCHAR(75) null,subscribername VARCHAR(75) null,parentsubscriberindex LONG,rootuserindex LONG,isroot INTEGER,isparent INTEGER,level INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table userhierarchy";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberHierarchy.subscriberIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY userhierarchy.subscriberindex ASC";
@@ -98,17 +99,22 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PARENTSUBSCRIBERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERID_COLUMN_BITMASK = 2L;
+    public static final long PARENTSUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 4L;
+    public static final long SUBSCRIBERID_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -144,6 +150,7 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
             return null;
         }
         SubscriberHierarchy model = new SubscriberHierarchyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setSubscriberId(soapModel.getSubscriberId());
         model.setSubscriberName(soapModel.getSubscriberName());
@@ -298,6 +305,8 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
     {
         Map<String, Function<SubscriberHierarchy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubscriberHierarchy, Object>>();
         Map<String, BiConsumer<SubscriberHierarchy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubscriberHierarchy, ?>>();
+        attributeGetterFunctions.put("companyId", SubscriberHierarchy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SubscriberHierarchy, Long>) SubscriberHierarchy::setCompanyId);
         attributeGetterFunctions.put("subscriberIndex", SubscriberHierarchy::getSubscriberIndex);
         attributeSetterBiConsumers.put("subscriberIndex", (BiConsumer<SubscriberHierarchy, Long>) SubscriberHierarchy::setSubscriberIndex);
         attributeGetterFunctions.put("subscriberId", SubscriberHierarchy::getSubscriberId);
@@ -317,6 +326,36 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
         attributeSetterBiConsumers.put("level", (BiConsumer<SubscriberHierarchy, Integer>) SubscriberHierarchy::setLevel);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -543,7 +582,7 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SubscriberHierarchy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SubscriberHierarchy.class.getName(), getPrimaryKey());
     }
 
 
@@ -571,6 +610,7 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
     public Object clone()
     {
         SubscriberHierarchyImpl subscriberHierarchyImpl = new SubscriberHierarchyImpl();
+        subscriberHierarchyImpl.setCompanyId(getCompanyId());
         subscriberHierarchyImpl.setSubscriberIndex(getSubscriberIndex());
         subscriberHierarchyImpl.setSubscriberId(getSubscriberId());
         subscriberHierarchyImpl.setSubscriberName(getSubscriberName());
@@ -668,6 +708,7 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
     public CacheModel<SubscriberHierarchy> toCacheModel()
     {
         SubscriberHierarchyCacheModel subscriberHierarchyCacheModel = new SubscriberHierarchyCacheModel();
+        subscriberHierarchyCacheModel.companyId = getCompanyId();
         subscriberHierarchyCacheModel.subscriberIndex = getSubscriberIndex();
         subscriberHierarchyCacheModel.subscriberId = getSubscriberId();
         String subscriberId = subscriberHierarchyCacheModel.subscriberId;
@@ -742,6 +783,7 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
         private static final Function<InvocationHandler, SubscriberHierarchy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _subscriberIndex;
     private String _subscriberId;
     private String _subscriberName;
@@ -781,6 +823,7 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("subscriberindex", _subscriberIndex);
         _columnOriginalValues.put("subscriberid", _subscriberId);
         _columnOriginalValues.put("subscribername", _subscriberName);
@@ -816,14 +859,15 @@ public class SubscriberHierarchyModelImpl extends BaseModelImpl<SubscriberHierar
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("subscriberindex", 1L);
-        columnBitmasks.put("subscriberid", 2L);
-        columnBitmasks.put("subscribername", 4L);
-        columnBitmasks.put("parentsubscriberindex", 8L);
-        columnBitmasks.put("rootuserindex", 16L);
-        columnBitmasks.put("isroot", 32L);
-        columnBitmasks.put("isparent", 64L);
-        columnBitmasks.put("level", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("subscriberindex", 2L);
+        columnBitmasks.put("subscriberid", 4L);
+        columnBitmasks.put("subscribername", 8L);
+        columnBitmasks.put("parentsubscriberindex", 16L);
+        columnBitmasks.put("rootuserindex", 32L);
+        columnBitmasks.put("isroot", 64L);
+        columnBitmasks.put("isparent", 128L);
+        columnBitmasks.put("level", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

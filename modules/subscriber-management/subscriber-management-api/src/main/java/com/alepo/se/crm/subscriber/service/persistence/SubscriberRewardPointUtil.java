@@ -140,22 +140,24 @@ public class SubscriberRewardPointUtil
 
     /**
      * Returns all the subscriber reward points where subscriberIndex = &#63; and
-     * expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @return the matching subscriber reward points
      */
-    public static List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint)
+    public static List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint,
+            long companyId)
     {
-        return getPersistence().findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint);
+        return getPersistence().findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId);
     }
 
 
     /**
      * Returns a range of all the subscriber reward points where subscriberIndex = &#63;
-     * and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -172,20 +174,21 @@ public class SubscriberRewardPointUtil
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @return the range of matching subscriber reward points
      */
-    public static List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, int start,
-            int end)
+    public static List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint,
+            long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, start, end);
+        return getPersistence().findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -202,22 +205,24 @@ public class SubscriberRewardPointUtil
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscriber reward points
      */
-    public static List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, int start,
-            int end, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+    public static List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint,
+            long companyId, int start, int end, OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        return getPersistence().findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, start, end, orderByComparator);
+        return getPersistence().findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId, start, end,
+                orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -234,6 +239,7 @@ public class SubscriberRewardPointUtil
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -241,21 +247,22 @@ public class SubscriberRewardPointUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber reward points
      */
-    public static List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, int start,
-            int end, OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache)
+    public static List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint,
+            long companyId, int start, int end, OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, start, end, orderByComparator,
+        return getPersistence().findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId, start, end, orderByComparator,
                 useFinderCache);
     }
 
 
     /**
      * Returns the first subscriber reward point in the ordered set where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point
@@ -263,39 +270,41 @@ public class SubscriberRewardPointUtil
      *             could not be found
      */
     public static SubscriberRewardPoint findBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint,
-            OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointException
     {
-        return getPersistence().findBySubscriberActiveRewardPoints_First(subscriberIndex, expiryDate, rewardPoint, orderByComparator);
+        return getPersistence().findBySubscriberActiveRewardPoints_First(subscriberIndex, expiryDate, rewardPoint, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first subscriber reward point in the ordered set where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
     public static SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint,
-            OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberActiveRewardPoints_First(subscriberIndex, expiryDate, rewardPoint, orderByComparator);
+        return getPersistence().fetchBySubscriberActiveRewardPoints_First(subscriberIndex, expiryDate, rewardPoint, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber reward point in the ordered set where subscriberIndex =
-     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point
@@ -303,41 +312,43 @@ public class SubscriberRewardPointUtil
      *             could not be found
      */
     public static SubscriberRewardPoint findBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint,
-            OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointException
     {
-        return getPersistence().findBySubscriberActiveRewardPoints_Last(subscriberIndex, expiryDate, rewardPoint, orderByComparator);
+        return getPersistence().findBySubscriberActiveRewardPoints_Last(subscriberIndex, expiryDate, rewardPoint, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber reward point in the ordered set where subscriberIndex =
-     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
     public static SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint,
-            OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberActiveRewardPoints_Last(subscriberIndex, expiryDate, rewardPoint, orderByComparator);
+        return getPersistence().fetchBySubscriberActiveRewardPoints_Last(subscriberIndex, expiryDate, rewardPoint, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscriber reward points before and after the current subscriber reward
      * point in the ordered set where subscriberIndex = &#63; and expiryDate &ge; &#63;
-     * and rewardPoint &gt; &#63;.
+     * and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param rewardPointIndex the primary key of the current subscriber reward point
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber reward point
@@ -345,60 +356,64 @@ public class SubscriberRewardPointUtil
      *             primary key could not be found
      */
     public static SubscriberRewardPoint[] findBySubscriberActiveRewardPoints_PrevAndNext(long rewardPointIndex, long subscriberIndex, Date expiryDate,
-            long rewardPoint, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            long rewardPoint, long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointException
     {
-        return getPersistence().findBySubscriberActiveRewardPoints_PrevAndNext(rewardPointIndex, subscriberIndex, expiryDate, rewardPoint,
+        return getPersistence().findBySubscriberActiveRewardPoints_PrevAndNext(rewardPointIndex, subscriberIndex, expiryDate, rewardPoint, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Removes all the subscriber reward points where subscriberIndex = &#63; and
-     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; from the database.
+     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63; from the
+     * database.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint)
+    public static void removeBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId)
     {
-        getPersistence().removeBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint);
+        getPersistence().removeBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId);
     }
 
 
     /**
      * Returns the number of subscriber reward points where subscriberIndex = &#63; and
-     * expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @return the number of matching subscriber reward points
      */
-    public static int countBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint)
+    public static int countBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId)
     {
-        return getPersistence().countBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint);
+        return getPersistence().countBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId);
     }
 
 
     /**
      * Returns all the subscriber reward points where expiryDate &lt; &#63; and expired =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @return the matching subscriber reward points
      */
-    public static List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired)
+    public static List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId)
     {
-        return getPersistence().findBySubscriberExpireRewardPoint(expiryDate, expired);
+        return getPersistence().findBySubscriberExpireRewardPoint(expiryDate, expired, companyId);
     }
 
 
     /**
      * Returns a range of all the subscriber reward points where expiryDate &lt; &#63; and
-     * expired = &#63;.
+     * expired = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -414,19 +429,20 @@ public class SubscriberRewardPointUtil
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @return the range of matching subscriber reward points
      */
-    public static List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, int start, int end)
+    public static List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberExpireRewardPoint(expiryDate, expired, start, end);
+        return getPersistence().findBySubscriberExpireRewardPoint(expiryDate, expired, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -442,22 +458,23 @@ public class SubscriberRewardPointUtil
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscriber reward points
      */
-    public static List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, int start, int end,
+    public static List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId, int start, int end,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        return getPersistence().findBySubscriberExpireRewardPoint(expiryDate, expired, start, end, orderByComparator);
+        return getPersistence().findBySubscriberExpireRewardPoint(expiryDate, expired, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -473,6 +490,7 @@ public class SubscriberRewardPointUtil
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -480,96 +498,102 @@ public class SubscriberRewardPointUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber reward points
      */
-    public static List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, int start, int end,
+    public static List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId, int start, int end,
             OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberExpireRewardPoint(expiryDate, expired, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberExpireRewardPoint(expiryDate, expired, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point
      * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
      *             could not be found
      */
-    public static SubscriberRewardPoint findBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired,
+    public static SubscriberRewardPoint findBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointException
     {
-        return getPersistence().findBySubscriberExpireRewardPoint_First(expiryDate, expired, orderByComparator);
+        return getPersistence().findBySubscriberExpireRewardPoint_First(expiryDate, expired, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
-    public static SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired,
+    public static SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberExpireRewardPoint_First(expiryDate, expired, orderByComparator);
+        return getPersistence().fetchBySubscriberExpireRewardPoint_First(expiryDate, expired, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point
      * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
      *             could not be found
      */
-    public static SubscriberRewardPoint findBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired,
+    public static SubscriberRewardPoint findBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointException
     {
-        return getPersistence().findBySubscriberExpireRewardPoint_Last(expiryDate, expired, orderByComparator);
+        return getPersistence().findBySubscriberExpireRewardPoint_Last(expiryDate, expired, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
-    public static SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired,
+    public static SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberExpireRewardPoint_Last(expiryDate, expired, orderByComparator);
+        return getPersistence().fetchBySubscriberExpireRewardPoint_Last(expiryDate, expired, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscriber reward points before and after the current subscriber reward
-     * point in the ordered set where expiryDate &lt; &#63; and expired = &#63;.
+     * point in the ordered set where expiryDate &lt; &#63; and expired = &#63; and
+     * companyId = &#63;.
      *
      * @param rewardPointIndex the primary key of the current subscriber reward point
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber reward point
@@ -577,37 +601,249 @@ public class SubscriberRewardPointUtil
      *             primary key could not be found
      */
     public static SubscriberRewardPoint[] findBySubscriberExpireRewardPoint_PrevAndNext(long rewardPointIndex, Date expiryDate, boolean expired,
-            OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointException
     {
-        return getPersistence().findBySubscriberExpireRewardPoint_PrevAndNext(rewardPointIndex, expiryDate, expired, orderByComparator);
+        return getPersistence().findBySubscriberExpireRewardPoint_PrevAndNext(rewardPointIndex, expiryDate, expired, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the subscriber reward points where expiryDate &lt; &#63; and expired =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberExpireRewardPoint(Date expiryDate, boolean expired)
+    public static void removeBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId)
     {
-        getPersistence().removeBySubscriberExpireRewardPoint(expiryDate, expired);
+        getPersistence().removeBySubscriberExpireRewardPoint(expiryDate, expired, companyId);
     }
 
 
     /**
      * Returns the number of subscriber reward points where expiryDate &lt; &#63; and
-     * expired = &#63;.
+     * expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @return the number of matching subscriber reward points
      */
-    public static int countBySubscriberExpireRewardPoint(Date expiryDate, boolean expired)
+    public static int countBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId)
     {
-        return getPersistence().countBySubscriberExpireRewardPoint(expiryDate, expired);
+        return getPersistence().countBySubscriberExpireRewardPoint(expiryDate, expired, companyId);
+    }
+
+
+    /**
+     * Returns all the subscriber reward points where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber reward points
+     */
+    public static List<SubscriberRewardPoint> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the subscriber reward points where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward points
+     * @param end the upper bound of the range of subscriber reward points (not inclusive)
+     * @return the range of matching subscriber reward points
+     */
+    public static List<SubscriberRewardPoint> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber reward points where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward points
+     * @param end the upper bound of the range of subscriber reward points (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber reward points
+     */
+    public static List<SubscriberRewardPoint> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriberRewardPoint> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber reward points where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward points
+     * @param end the upper bound of the range of subscriber reward points (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber reward points
+     */
+    public static List<SubscriberRewardPoint> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber reward point
+     * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
+     *             could not be found
+     */
+    public static SubscriberRewardPoint findByCompanyId_First(long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber reward point, or <code>null</code> if a
+     *         matching subscriber reward point could not be found
+     */
+    public static SubscriberRewardPoint fetchByCompanyId_First(long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber reward point
+     * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
+     *             could not be found
+     */
+    public static SubscriberRewardPoint findByCompanyId_Last(long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber reward point, or <code>null</code> if a
+     *         matching subscriber reward point could not be found
+     */
+    public static SubscriberRewardPoint fetchByCompanyId_Last(long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the subscriber reward points before and after the current subscriber reward
+     * point in the ordered set where companyId = &#63;.
+     *
+     * @param rewardPointIndex the primary key of the current subscriber reward point
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber reward point
+     * @throws NoSuchSubscriberRewardPointException if a subscriber reward point with the
+     *             primary key could not be found
+     */
+    public static SubscriberRewardPoint[] findByCompanyId_PrevAndNext(long rewardPointIndex, long companyId,
+            OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(rewardPointIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the subscriber reward points where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of subscriber reward points where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber reward points
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

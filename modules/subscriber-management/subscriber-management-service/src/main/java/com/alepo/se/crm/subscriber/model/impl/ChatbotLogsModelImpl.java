@@ -71,12 +71,13 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
      * logs model instance should use the <code>ChatbotLogs</code> interface instead.
      */
     public static final String TABLE_NAME = "chatbotlogs";
-    public static final Object[][] TABLE_COLUMNS = {{"chatbotlogindex", Types.BIGINT}, {"subscriberid", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"chatbotlogindex", Types.BIGINT}, {"subscriberid", Types.VARCHAR},
             {"subscriberindex", Types.BIGINT}, {"operationname", Types.VARCHAR}, {"timestamp", Types.TIMESTAMP}, {"transactionid", Types.VARCHAR},
             {"status", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("chatbotlogindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberid", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("subscriberindex", Types.BIGINT);
@@ -85,7 +86,7 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
         TABLE_COLUMNS_MAP.put("transactionid", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("status", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table chatbotlogs (chatbotlogindex LONG not null primary key,subscriberid VARCHAR(75) null,subscriberindex LONG,operationname VARCHAR(75) null,timestamp DATE null,transactionid VARCHAR(75) null,status INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table chatbotlogs (companyId LONG,chatbotlogindex LONG not null primary key,subscriberid VARCHAR(75) null,subscriberindex LONG,operationname VARCHAR(75) null,timestamp DATE null,transactionid VARCHAR(75) null,status INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table chatbotlogs";
     public static final String ORDER_BY_JPQL = " ORDER BY chatbotLogs.chatbotLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY chatbotlogs.chatbotlogindex ASC";
@@ -96,17 +97,22 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
+    public static final long SUBSCRIBERID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CHATBOTLOGINDEX_COLUMN_BITMASK = 4L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CHATBOTLOGINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -142,6 +148,7 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
             return null;
         }
         ChatbotLogs model = new ChatbotLogsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setChatbotLogIndex(soapModel.getChatbotLogIndex());
         model.setSubscriberId(soapModel.getSubscriberId());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
@@ -295,6 +302,8 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
     {
         Map<String, Function<ChatbotLogs, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ChatbotLogs, Object>>();
         Map<String, BiConsumer<ChatbotLogs, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ChatbotLogs, ?>>();
+        attributeGetterFunctions.put("companyId", ChatbotLogs::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ChatbotLogs, Long>) ChatbotLogs::setCompanyId);
         attributeGetterFunctions.put("chatbotLogIndex", ChatbotLogs::getChatbotLogIndex);
         attributeSetterBiConsumers.put("chatbotLogIndex", (BiConsumer<ChatbotLogs, Long>) ChatbotLogs::setChatbotLogIndex);
         attributeGetterFunctions.put("subscriberId", ChatbotLogs::getSubscriberId);
@@ -311,6 +320,36 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
         attributeSetterBiConsumers.put("status", (BiConsumer<ChatbotLogs, Integer>) ChatbotLogs::setStatus);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -514,7 +553,7 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ChatbotLogs.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ChatbotLogs.class.getName(), getPrimaryKey());
     }
 
 
@@ -542,6 +581,7 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
     public Object clone()
     {
         ChatbotLogsImpl chatbotLogsImpl = new ChatbotLogsImpl();
+        chatbotLogsImpl.setCompanyId(getCompanyId());
         chatbotLogsImpl.setChatbotLogIndex(getChatbotLogIndex());
         chatbotLogsImpl.setSubscriberId(getSubscriberId());
         chatbotLogsImpl.setSubscriberIndex(getSubscriberIndex());
@@ -638,6 +678,7 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
     public CacheModel<ChatbotLogs> toCacheModel()
     {
         ChatbotLogsCacheModel chatbotLogsCacheModel = new ChatbotLogsCacheModel();
+        chatbotLogsCacheModel.companyId = getCompanyId();
         chatbotLogsCacheModel.chatbotLogIndex = getChatbotLogIndex();
         chatbotLogsCacheModel.subscriberId = getSubscriberId();
         String subscriberId = chatbotLogsCacheModel.subscriberId;
@@ -724,6 +765,7 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
         private static final Function<InvocationHandler, ChatbotLogs> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _chatbotLogIndex;
     private String _subscriberId;
     private long _subscriberIndex;
@@ -762,6 +804,7 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("chatbotlogindex", _chatbotLogIndex);
         _columnOriginalValues.put("subscriberid", _subscriberId);
         _columnOriginalValues.put("subscriberindex", _subscriberIndex);
@@ -794,13 +837,14 @@ public class ChatbotLogsModelImpl extends BaseModelImpl<ChatbotLogs> implements 
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("chatbotlogindex", 1L);
-        columnBitmasks.put("subscriberid", 2L);
-        columnBitmasks.put("subscriberindex", 4L);
-        columnBitmasks.put("operationname", 8L);
-        columnBitmasks.put("timestamp", 16L);
-        columnBitmasks.put("transactionid", 32L);
-        columnBitmasks.put("status", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("chatbotlogindex", 2L);
+        columnBitmasks.put("subscriberid", 4L);
+        columnBitmasks.put("subscriberindex", 8L);
+        columnBitmasks.put("operationname", 16L);
+        columnBitmasks.put("timestamp", 32L);
+        columnBitmasks.put("transactionid", 64L);
+        columnBitmasks.put("status", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

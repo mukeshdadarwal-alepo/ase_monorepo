@@ -28,6 +28,7 @@ public class CustomerPasswordPolicyTable extends BaseTable<CustomerPasswordPolic
 {
 
     public static final CustomerPasswordPolicyTable INSTANCE = new CustomerPasswordPolicyTable();
+    public final Column<CustomerPasswordPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CustomerPasswordPolicyTable, Long> policyIndex = createColumn("policyindex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<CustomerPasswordPolicyTable, String> pattern = createColumn("pattern", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<CustomerPasswordPolicyTable, Integer> uniquePasswordCount = createColumn("uniquepasswordcount", Integer.class, Types.INTEGER,

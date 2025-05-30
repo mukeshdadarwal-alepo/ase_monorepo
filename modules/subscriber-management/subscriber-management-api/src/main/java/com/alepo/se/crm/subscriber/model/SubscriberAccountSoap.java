@@ -33,6 +33,7 @@ public class SubscriberAccountSoap implements Serializable
     public static SubscriberAccountSoap toSoapModel(SubscriberAccount model)
     {
         SubscriberAccountSoap soapModel = new SubscriberAccountSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAccountIndex(model.getAccountIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setStatus(model.getStatus());
@@ -118,6 +119,18 @@ public class SubscriberAccountSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAccountIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -432,6 +445,7 @@ public class SubscriberAccountSoap implements Serializable
         _encryptedCustomField15 = encryptedCustomField15;
     }
 
+    private long _companyId;
     private long _accountIndex;
     private long _subscriberIndex;
     private int _status;

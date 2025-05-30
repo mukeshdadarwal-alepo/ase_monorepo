@@ -12,6 +12,7 @@
 package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ServiceTransactionsBankMappingModel extends BaseModel<ServiceTransactionsBankMapping>
+public interface ServiceTransactionsBankMappingModel extends BaseModel<ServiceTransactionsBankMapping>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface ServiceTransactionsBankMappingModel extends BaseModel<ServiceTr
      * @param primaryKey the primary key of this service transactions bank mapping
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this service transactions bank mapping.
+     *
+     * @return the company ID of this service transactions bank mapping
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this service transactions bank mapping.
+     *
+     * @param companyId the company ID of this service transactions bank mapping
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

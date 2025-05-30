@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -66,13 +67,14 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
      * interface instead.
      */
     public static final String TABLE_NAME = "customerpasswordpolicy";
-    public static final Object[][] TABLE_COLUMNS = {{"policyindex", Types.BIGINT}, {"pattern", Types.VARCHAR}, {"uniquepasswordcount", Types.INTEGER},
-            {"validity", Types.INTEGER}, {"validityunit", Types.INTEGER}, {"lockout", Types.BOOLEAN}, {"retryattempts", Types.INTEGER},
-            {"lockoutduration", Types.INTEGER}, {"lockoutdurationunit", Types.INTEGER}, {"notificationenabled", Types.BOOLEAN},
-            {"notificationperiod", Types.INTEGER}, {"notificationperiodunit", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"policyindex", Types.BIGINT}, {"pattern", Types.VARCHAR},
+            {"uniquepasswordcount", Types.INTEGER}, {"validity", Types.INTEGER}, {"validityunit", Types.INTEGER}, {"lockout", Types.BOOLEAN},
+            {"retryattempts", Types.INTEGER}, {"lockoutduration", Types.INTEGER}, {"lockoutdurationunit", Types.INTEGER},
+            {"notificationenabled", Types.BOOLEAN}, {"notificationperiod", Types.INTEGER}, {"notificationperiodunit", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("policyindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("pattern", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("uniquepasswordcount", Types.INTEGER);
@@ -86,7 +88,7 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
         TABLE_COLUMNS_MAP.put("notificationperiod", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("notificationperiodunit", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table customerpasswordpolicy (policyindex LONG not null primary key,pattern VARCHAR(75) null,uniquepasswordcount INTEGER,validity INTEGER,validityunit INTEGER,lockout BOOLEAN,retryattempts INTEGER,lockoutduration INTEGER,lockoutdurationunit INTEGER,notificationenabled BOOLEAN,notificationperiod INTEGER,notificationperiodunit INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table customerpasswordpolicy (companyId LONG,policyindex LONG not null primary key,pattern VARCHAR(75) null,uniquepasswordcount INTEGER,validity INTEGER,validityunit INTEGER,lockout BOOLEAN,retryattempts INTEGER,lockoutduration INTEGER,lockoutdurationunit INTEGER,notificationenabled BOOLEAN,notificationperiod INTEGER,notificationperiodunit INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table customerpasswordpolicy";
     public static final String ORDER_BY_JPQL = " ORDER BY customerPasswordPolicy.policyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY customerpasswordpolicy.policyindex ASC";
@@ -97,7 +99,12 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long POLICYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long POLICYINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -239,6 +246,8 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
     {
         Map<String, Function<CustomerPasswordPolicy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CustomerPasswordPolicy, Object>>();
         Map<String, BiConsumer<CustomerPasswordPolicy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CustomerPasswordPolicy, ?>>();
+        attributeGetterFunctions.put("companyId", CustomerPasswordPolicy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CustomerPasswordPolicy, Long>) CustomerPasswordPolicy::setCompanyId);
         attributeGetterFunctions.put("policyIndex", CustomerPasswordPolicy::getPolicyIndex);
         attributeSetterBiConsumers.put("policyIndex", (BiConsumer<CustomerPasswordPolicy, Long>) CustomerPasswordPolicy::setPolicyIndex);
         attributeGetterFunctions.put("pattern", CustomerPasswordPolicy::getPattern);
@@ -270,6 +279,35 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
                 (BiConsumer<CustomerPasswordPolicy, Integer>) CustomerPasswordPolicy::setNotificationPeriodUnit);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -534,7 +572,7 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CustomerPasswordPolicy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CustomerPasswordPolicy.class.getName(), getPrimaryKey());
     }
 
 
@@ -562,6 +600,7 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
     public Object clone()
     {
         CustomerPasswordPolicyImpl customerPasswordPolicyImpl = new CustomerPasswordPolicyImpl();
+        customerPasswordPolicyImpl.setCompanyId(getCompanyId());
         customerPasswordPolicyImpl.setPolicyIndex(getPolicyIndex());
         customerPasswordPolicyImpl.setPattern(getPattern());
         customerPasswordPolicyImpl.setUniquePasswordCount(getUniquePasswordCount());
@@ -663,6 +702,7 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
     public CacheModel<CustomerPasswordPolicy> toCacheModel()
     {
         CustomerPasswordPolicyCacheModel customerPasswordPolicyCacheModel = new CustomerPasswordPolicyCacheModel();
+        customerPasswordPolicyCacheModel.companyId = getCompanyId();
         customerPasswordPolicyCacheModel.policyIndex = getPolicyIndex();
         customerPasswordPolicyCacheModel.pattern = getPattern();
         String pattern = customerPasswordPolicyCacheModel.pattern;
@@ -736,6 +776,7 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
         private static final Function<InvocationHandler, CustomerPasswordPolicy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _policyIndex;
     private String _pattern;
     private int _uniquePasswordCount;
@@ -779,6 +820,7 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("policyindex", _policyIndex);
         _columnOriginalValues.put("pattern", _pattern);
         _columnOriginalValues.put("uniquepasswordcount", _uniquePasswordCount);
@@ -820,18 +862,19 @@ public class CustomerPasswordPolicyModelImpl extends BaseModelImpl<CustomerPassw
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("policyindex", 1L);
-        columnBitmasks.put("pattern", 2L);
-        columnBitmasks.put("uniquepasswordcount", 4L);
-        columnBitmasks.put("validity", 8L);
-        columnBitmasks.put("validityunit", 16L);
-        columnBitmasks.put("lockout", 32L);
-        columnBitmasks.put("retryattempts", 64L);
-        columnBitmasks.put("lockoutduration", 128L);
-        columnBitmasks.put("lockoutdurationunit", 256L);
-        columnBitmasks.put("notificationenabled", 512L);
-        columnBitmasks.put("notificationperiod", 1024L);
-        columnBitmasks.put("notificationperiodunit", 2048L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("policyindex", 2L);
+        columnBitmasks.put("pattern", 4L);
+        columnBitmasks.put("uniquepasswordcount", 8L);
+        columnBitmasks.put("validity", 16L);
+        columnBitmasks.put("validityunit", 32L);
+        columnBitmasks.put("lockout", 64L);
+        columnBitmasks.put("retryattempts", 128L);
+        columnBitmasks.put("lockoutduration", 256L);
+        columnBitmasks.put("lockoutdurationunit", 512L);
+        columnBitmasks.put("notificationenabled", 1024L);
+        columnBitmasks.put("notificationperiod", 2048L);
+        columnBitmasks.put("notificationperiodunit", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

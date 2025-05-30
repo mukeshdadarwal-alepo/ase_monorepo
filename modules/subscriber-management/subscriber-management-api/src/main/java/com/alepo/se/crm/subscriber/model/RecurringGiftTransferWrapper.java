@@ -44,6 +44,7 @@ public class RecurringGiftTransferWrapper extends BaseModelWrapper<RecurringGift
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("recurringGiftTransferIndex", getRecurringGiftTransferIndex());
         attributes.put("gifterSubscriptionIdentifier", getGifterSubscriptionIdentifier());
         attributes.put("gifterSubscriberIndex", getGifterSubscriberIndex());
@@ -64,6 +65,11 @@ public class RecurringGiftTransferWrapper extends BaseModelWrapper<RecurringGift
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long recurringGiftTransferIndex = (Long) attributes.get("recurringGiftTransferIndex");
         if (recurringGiftTransferIndex != null)
         {
@@ -177,6 +183,18 @@ public class RecurringGiftTransferWrapper extends BaseModelWrapper<RecurringGift
     public String getComments()
     {
         return model.getComments();
+    }
+
+
+    /**
+     * Returns the company ID of this recurring gift transfer.
+     *
+     * @return the company ID of this recurring gift transfer
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -352,6 +370,18 @@ public class RecurringGiftTransferWrapper extends BaseModelWrapper<RecurringGift
     public void setComments(String comments)
     {
         model.setComments(comments);
+    }
+
+
+    /**
+     * Sets the company ID of this recurring gift transfer.
+     *
+     * @param companyId the company ID of this recurring gift transfer
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

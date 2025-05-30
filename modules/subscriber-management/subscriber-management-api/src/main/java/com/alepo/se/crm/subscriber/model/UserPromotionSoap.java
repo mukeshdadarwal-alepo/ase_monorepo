@@ -33,6 +33,7 @@ public class UserPromotionSoap implements Serializable
     public static UserPromotionSoap toSoapModel(UserPromotion model)
     {
         UserPromotionSoap soapModel = new UserPromotionSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setUserPromotionIndex(model.getUserPromotionIndex());
         soapModel.setUserIndex(model.getUserIndex());
         soapModel.setPromotionOfferedDate(model.getPromotionOfferedDate());
@@ -98,6 +99,18 @@ public class UserPromotionSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setUserPromotionIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -172,6 +185,7 @@ public class UserPromotionSoap implements Serializable
         _purchased = purchased;
     }
 
+    private long _companyId;
     private long _userPromotionIndex;
     private int _userIndex;
     private Date _promotionOfferedDate;

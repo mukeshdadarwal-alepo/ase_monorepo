@@ -138,72 +138,279 @@ public class BillTestTargetUtil
 
 
     /**
-     * Returns the bill test target where billTestTargetName = &#63; or throws a
-     * <code>NoSuchBillTestTargetException</code> if it could not be found.
+     * Returns the bill test target where billTestTargetName = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchBillTestTargetException</code> if it could not be found.
      *
      * @param billTestTargetName the bill test target name
+     * @param companyId the company ID
      * @return the matching bill test target
      * @throws NoSuchBillTestTargetException if a matching bill test target could not be
      *             found
      */
-    public static BillTestTarget findByBillTestTargetByTargetName(String billTestTargetName)
+    public static BillTestTarget findByBillTestTargetByTargetName(String billTestTargetName, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException
     {
-        return getPersistence().findByBillTestTargetByTargetName(billTestTargetName);
+        return getPersistence().findByBillTestTargetByTargetName(billTestTargetName, companyId);
     }
 
 
     /**
-     * Returns the bill test target where billTestTargetName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the bill test target where billTestTargetName = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param billTestTargetName the bill test target name
+     * @param companyId the company ID
      * @return the matching bill test target, or <code>null</code> if a matching bill test
      *         target could not be found
      */
-    public static BillTestTarget fetchByBillTestTargetByTargetName(String billTestTargetName)
+    public static BillTestTarget fetchByBillTestTargetByTargetName(String billTestTargetName, long companyId)
     {
-        return getPersistence().fetchByBillTestTargetByTargetName(billTestTargetName);
+        return getPersistence().fetchByBillTestTargetByTargetName(billTestTargetName, companyId);
     }
 
 
     /**
-     * Returns the bill test target where billTestTargetName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the bill test target where billTestTargetName = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param billTestTargetName the bill test target name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching bill test target, or <code>null</code> if a matching bill test
      *         target could not be found
      */
-    public static BillTestTarget fetchByBillTestTargetByTargetName(String billTestTargetName, boolean useFinderCache)
+    public static BillTestTarget fetchByBillTestTargetByTargetName(String billTestTargetName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByBillTestTargetByTargetName(billTestTargetName, useFinderCache);
+        return getPersistence().fetchByBillTestTargetByTargetName(billTestTargetName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the bill test target where billTestTargetName = &#63; from the database.
+     * Removes the bill test target where billTestTargetName = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param billTestTargetName the bill test target name
+     * @param companyId the company ID
      * @return the bill test target that was removed
      */
-    public static BillTestTarget removeByBillTestTargetByTargetName(String billTestTargetName)
+    public static BillTestTarget removeByBillTestTargetByTargetName(String billTestTargetName, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException
     {
-        return getPersistence().removeByBillTestTargetByTargetName(billTestTargetName);
+        return getPersistence().removeByBillTestTargetByTargetName(billTestTargetName, companyId);
     }
 
 
     /**
-     * Returns the number of bill test targets where billTestTargetName = &#63;.
+     * Returns the number of bill test targets where billTestTargetName = &#63; and
+     * companyId = &#63;.
      *
      * @param billTestTargetName the bill test target name
+     * @param companyId the company ID
      * @return the number of matching bill test targets
      */
-    public static int countByBillTestTargetByTargetName(String billTestTargetName)
+    public static int countByBillTestTargetByTargetName(String billTestTargetName, long companyId)
     {
-        return getPersistence().countByBillTestTargetByTargetName(billTestTargetName);
+        return getPersistence().countByBillTestTargetByTargetName(billTestTargetName, companyId);
+    }
+
+
+    /**
+     * Returns all the bill test targets where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching bill test targets
+     */
+    public static List<BillTestTarget> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the bill test targets where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillTestTargetModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bill test targets
+     * @param end the upper bound of the range of bill test targets (not inclusive)
+     * @return the range of matching bill test targets
+     */
+    public static List<BillTestTarget> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bill test targets where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillTestTargetModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bill test targets
+     * @param end the upper bound of the range of bill test targets (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching bill test targets
+     */
+    public static List<BillTestTarget> findByCompanyId(long companyId, int start, int end, OrderByComparator<BillTestTarget> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bill test targets where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillTestTargetModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bill test targets
+     * @param end the upper bound of the range of bill test targets (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching bill test targets
+     */
+    public static List<BillTestTarget> findByCompanyId(long companyId, int start, int end, OrderByComparator<BillTestTarget> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first bill test target in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bill test target
+     * @throws NoSuchBillTestTargetException if a matching bill test target could not be
+     *             found
+     */
+    public static BillTestTarget findByCompanyId_First(long companyId, OrderByComparator<BillTestTarget> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first bill test target in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bill test target, or <code>null</code> if a matching
+     *         bill test target could not be found
+     */
+    public static BillTestTarget fetchByCompanyId_First(long companyId, OrderByComparator<BillTestTarget> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bill test target in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bill test target
+     * @throws NoSuchBillTestTargetException if a matching bill test target could not be
+     *             found
+     */
+    public static BillTestTarget findByCompanyId_Last(long companyId, OrderByComparator<BillTestTarget> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bill test target in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bill test target, or <code>null</code> if a matching bill
+     *         test target could not be found
+     */
+    public static BillTestTarget fetchByCompanyId_Last(long companyId, OrderByComparator<BillTestTarget> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the bill test targets before and after the current bill test target in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param billTestTargetIndex the primary key of the current bill test target
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bill test target
+     * @throws NoSuchBillTestTargetException if a bill test target with the primary key
+     *             could not be found
+     */
+    public static BillTestTarget[] findByCompanyId_PrevAndNext(long billTestTargetIndex, long companyId,
+            OrderByComparator<BillTestTarget> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(billTestTargetIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the bill test targets where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of bill test targets where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching bill test targets
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

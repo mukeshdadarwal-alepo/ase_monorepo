@@ -62,8 +62,10 @@ public class CustomerViewHistoryTabCacheModel implements CacheModel<CustomerView
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{tabIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", tabIndex=");
         sb.append(tabIndex);
         sb.append(", tabName=");
         sb.append(tabName);
@@ -80,6 +82,7 @@ public class CustomerViewHistoryTabCacheModel implements CacheModel<CustomerView
     public CustomerViewHistoryTab toEntityModel()
     {
         CustomerViewHistoryTabImpl customerViewHistoryTabImpl = new CustomerViewHistoryTabImpl();
+        customerViewHistoryTabImpl.setCompanyId(companyId);
         customerViewHistoryTabImpl.setTabIndex(tabIndex);
         if (tabName == null)
         {
@@ -113,6 +116,7 @@ public class CustomerViewHistoryTabCacheModel implements CacheModel<CustomerView
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         tabIndex = objectInput.readLong();
         tabName = objectInput.readUTF();
         portletId = objectInput.readUTF();
@@ -123,6 +127,7 @@ public class CustomerViewHistoryTabCacheModel implements CacheModel<CustomerView
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(tabIndex);
         if (tabName == null)
         {
@@ -150,6 +155,7 @@ public class CustomerViewHistoryTabCacheModel implements CacheModel<CustomerView
         }
     }
 
+    public long companyId;
     public long tabIndex;
     public String tabName;
     public String portletId;

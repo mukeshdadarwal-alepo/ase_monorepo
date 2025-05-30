@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -95,26 +96,28 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; or throws a
-     * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchSubscriptionIdentifierException</code> if it could
+     * not be found.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
     @Override
     public SubscriptionIdentifier findBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType) throws NoSuchSubscriptionIdentifierException
+            String subscriptionType, long companyId) throws NoSuchSubscriptionIdentifierException
     {
         SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey,
-                identifierValue, subscriptionType);
+                identifierValue, subscriptionType, companyId);
         if (subscriptionIdentifier == null)
         {
-            StringBundler sb = new StringBundler(10);
+            StringBundler sb = new StringBundler(12);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("subscriberIndex=");
             sb.append(subscriberIndex);
@@ -124,6 +127,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             sb.append(identifierValue);
             sb.append(", subscriptionType=");
             sb.append(subscriptionType);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -137,47 +142,50 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     @Override
     public SubscriptionIdentifier fetchBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType)
+            String subscriptionType, long companyId)
     {
-        return fetchBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType, true);
+        return fetchBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue, subscriptionType, companyId, true);
     }
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     @Override
     public SubscriptionIdentifier fetchBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType, boolean useFinderCache)
+            String subscriptionType, long companyId, boolean useFinderCache)
     {
         identifierKey = Objects.toString(identifierKey, "");
         identifierValue = Objects.toString(identifierValue, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue, subscriptionType};
+            finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue, subscriptionType, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -190,14 +198,15 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             if ((subscriberIndex != subscriptionIdentifier.getSubscriberIndex())
                     || !Objects.equals(identifierKey, subscriptionIdentifier.getIdentifierKey())
                     || !Objects.equals(identifierValue, subscriptionIdentifier.getIdentifierValue())
-                    || !Objects.equals(subscriptionType, subscriptionIdentifier.getSubscriptionType()))
+                    || !Objects.equals(subscriptionType, subscriptionIdentifier.getSubscriptionType())
+                    || (companyId != subscriptionIdentifier.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(7);
             sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIBERINDEX_2);
             boolean bindIdentifierKey = false;
@@ -234,6 +243,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindSubscriptionType = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -254,6 +264,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(subscriptionType);
                 }
+                queryPos.add(companyId);
                 List<SubscriptionIdentifier> list = query.list();
                 if (list.isEmpty())
                 {
@@ -271,10 +282,10 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue, subscriptionType};
+                                finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue, subscriptionType, companyId};
                             }
                             _log.warn(
-                                    "SubscriptionIdentifierPersistenceImpl.fetchBySubscriberIdentifierAndSubscriptionType(long, String, String, String, boolean) with parameters ("
+                                    "SubscriptionIdentifierPersistenceImpl.fetchBySubscriberIdentifierAndSubscriptionType(long, String, String, String, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -306,46 +317,50 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Removes the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; from the database.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
     @Override
     public SubscriptionIdentifier removeBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType) throws NoSuchSubscriptionIdentifierException
+            String subscriptionType, long companyId) throws NoSuchSubscriptionIdentifierException
     {
         SubscriptionIdentifier subscriptionIdentifier = findBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey, identifierValue,
-                subscriptionType);
+                subscriptionType, companyId);
         return remove(subscriptionIdentifier);
     }
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and identifierValue = &#63; and subscriptionType = &#63;.
+     * identifierKey = &#63; and identifierValue = &#63; and subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     @Override
     public int countBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType)
+            String subscriptionType, long companyId)
     {
         identifierKey = Objects.toString(identifierKey, "");
         identifierValue = Objects.toString(identifierValue, "");
         FinderPath finderPath = _finderPathCountBySubscriberIdentifierAndSubscriptionType;
-        Object[] finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue, subscriptionType};
+        Object[] finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue, subscriptionType, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_COUNT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIBERINDEX_2);
             boolean bindIdentifierKey = false;
@@ -382,6 +397,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindSubscriptionType = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -402,6 +418,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(subscriptionType);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -422,33 +439,35 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
     private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_IDENTIFIERKEY_3 = "(subscriptionIdentifier.identifierKey IS NULL OR subscriptionIdentifier.identifierKey = '') AND ";
     private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_IDENTIFIERVALUE_2 = "subscriptionIdentifier.identifierValue = ? AND ";
     private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_IDENTIFIERVALUE_3 = "(subscriptionIdentifier.identifierValue IS NULL OR subscriptionIdentifier.identifierValue = '') AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_1 = "subscriptionIdentifier.subscriptionType IS NULL";
-    private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2 = "subscriptionIdentifier.subscriptionType = ?";
-    private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3 = "(subscriptionIdentifier.subscriptionType IS NULL OR subscriptionIdentifier.subscriptionType = '')";
+    private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_1 = "subscriptionIdentifier.subscriptionType IS NULL AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2 = "subscriptionIdentifier.subscriptionType = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3 = "(subscriptionIdentifier.subscriptionType IS NULL OR subscriptionIdentifier.subscriptionType = '') AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_COMPANYID_2 = "subscriptionIdentifier.companyId = ?";
     private FinderPath _finderPathFetchBySubscriberAndIdentifier;
     private FinderPath _finderPathCountBySubscriberAndIdentifier;
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; or throws a
+     * = &#63; and identifierValue = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
     @Override
-    public SubscriptionIdentifier findBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
+    public SubscriptionIdentifier findBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId)
             throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue);
+        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, companyId);
         if (subscriptionIdentifier == null)
         {
-            StringBundler sb = new StringBundler(8);
+            StringBundler sb = new StringBundler(10);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("subscriberIndex=");
             sb.append(subscriberIndex);
@@ -456,6 +475,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             sb.append(identifierKey);
             sb.append(", identifierValue=");
             sb.append(identifierValue);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -469,36 +490,38 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; or returns <code>null</code> if it could not be
-     * found. Uses the finder cache.
+     * = &#63; and identifierValue = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
+    public SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId)
     {
-        return fetchBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, true);
+        return fetchBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, companyId, true);
     }
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; or returns <code>null</code> if it could not be
-     * found, optionally using the finder cache.
+     * = &#63; and identifierValue = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue,
+    public SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId,
             boolean useFinderCache)
     {
         identifierKey = Objects.toString(identifierKey, "");
@@ -506,7 +529,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue};
+            finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -518,14 +541,15 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             SubscriptionIdentifier subscriptionIdentifier = (SubscriptionIdentifier) result;
             if ((subscriberIndex != subscriptionIdentifier.getSubscriberIndex())
                     || !Objects.equals(identifierKey, subscriptionIdentifier.getIdentifierKey())
-                    || !Objects.equals(identifierValue, subscriptionIdentifier.getIdentifierValue()))
+                    || !Objects.equals(identifierValue, subscriptionIdentifier.getIdentifierValue())
+                    || (companyId != subscriptionIdentifier.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_SUBSCRIBERINDEX_2);
             boolean bindIdentifierKey = false;
@@ -548,6 +572,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindIdentifierValue = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_IDENTIFIERVALUE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -564,6 +589,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(identifierValue);
                 }
+                queryPos.add(companyId);
                 List<SubscriptionIdentifier> list = query.list();
                 if (list.isEmpty())
                 {
@@ -581,10 +607,10 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue};
+                                finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue, companyId};
                             }
                             _log.warn(
-                                    "SubscriptionIdentifierPersistenceImpl.fetchBySubscriberAndIdentifier(long, String, String, boolean) with parameters ("
+                                    "SubscriptionIdentifierPersistenceImpl.fetchBySubscriberAndIdentifier(long, String, String, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -616,42 +642,44 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Removes the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; from the database.
+     * = &#63; and identifierValue = &#63; and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
     @Override
-    public SubscriptionIdentifier removeBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
+    public SubscriptionIdentifier removeBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId)
             throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = findBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue);
+        SubscriptionIdentifier subscriptionIdentifier = findBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue, companyId);
         return remove(subscriptionIdentifier);
     }
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and identifierValue = &#63;.
+     * identifierKey = &#63; and identifierValue = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     @Override
-    public int countBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
+    public int countBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId)
     {
         identifierKey = Objects.toString(identifierKey, "");
         identifierValue = Objects.toString(identifierValue, "");
         FinderPath finderPath = _finderPathCountBySubscriberAndIdentifier;
-        Object[] finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue};
+        Object[] finderArgs = new Object[]{subscriberIndex, identifierKey, identifierValue, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_SUBSCRIBERINDEX_2);
             boolean bindIdentifierKey = false;
@@ -674,6 +702,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindIdentifierValue = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_IDENTIFIERVALUE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -690,6 +719,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(identifierValue);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -708,8 +738,9 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
     private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_SUBSCRIBERINDEX_2 = "subscriptionIdentifier.subscriberIndex = ? AND ";
     private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_IDENTIFIERKEY_2 = "subscriptionIdentifier.identifierKey = ? AND ";
     private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_IDENTIFIERKEY_3 = "(subscriptionIdentifier.identifierKey IS NULL OR subscriptionIdentifier.identifierKey = '') AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_IDENTIFIERVALUE_2 = "subscriptionIdentifier.identifierValue = ?";
-    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_IDENTIFIERVALUE_3 = "(subscriptionIdentifier.identifierValue IS NULL OR subscriptionIdentifier.identifierValue = '')";
+    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_IDENTIFIERVALUE_2 = "subscriptionIdentifier.identifierValue = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_IDENTIFIERVALUE_3 = "(subscriptionIdentifier.identifierValue IS NULL OR subscriptionIdentifier.identifierValue = '') AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIER_COMPANYID_2 = "subscriptionIdentifier.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriberTypeAndIdentifier;
     private FinderPath _finderPathWithoutPaginationFindBySubscriberTypeAndIdentifier;
     private FinderPath _finderPathCountBySubscriberTypeAndIdentifier;
@@ -717,23 +748,26 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and subscriptionType = &#63;.
+     * identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType)
+    public List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType,
+            long companyId)
     {
-        return findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null);
     }
 
 
     /**
      * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
-     * and identifierKey = &#63; and subscriptionType = &#63;.
+     * and identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -750,21 +784,23 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
     @Override
     public List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType,
-            int start, int end)
+            long companyId, int start, int end)
     {
-        return findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, start, end, null);
+        return findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -781,6 +817,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -789,15 +826,16 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      */
     @Override
     public List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType,
-            int start, int end, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            long companyId, int start, int end, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, start, end, orderByComparator, true);
+        return findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -814,6 +852,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -823,7 +862,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      */
     @Override
     public List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType,
-            int start, int end, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
+            long companyId, int start, int end, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
     {
         identifierKey = Objects.toString(identifierKey, "");
         FinderPath finderPath = null;
@@ -833,13 +872,13 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriberTypeAndIdentifier;
-                finderArgs = new Object[]{subscriberIndex, identifierKey, subscriptionType};
+                finderArgs = new Object[]{subscriberIndex, identifierKey, subscriptionType, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriberTypeAndIdentifier;
-            finderArgs = new Object[]{subscriberIndex, identifierKey, subscriptionType, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriberIndex, identifierKey, subscriptionType, companyId, start, end, orderByComparator};
         }
         List<SubscriptionIdentifier> list = null;
         if (useFinderCache)
@@ -851,7 +890,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     if ((subscriberIndex != subscriptionIdentifier.getSubscriberIndex())
                             || !identifierKey.equals(subscriptionIdentifier.getIdentifierKey())
-                            || !Objects.equals(subscriptionType, subscriptionIdentifier.getSubscriptionType()))
+                            || !Objects.equals(subscriptionType, subscriptionIdentifier.getSubscriptionType())
+                            || (companyId != subscriptionIdentifier.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -864,11 +904,11 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(5);
+                sb = new StringBundler(6);
             }
             sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIBERINDEX_2);
@@ -896,6 +936,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindSubscriptionType = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -920,6 +961,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(subscriptionType);
                 }
+                queryPos.add(companyId);
                 list = (List<SubscriptionIdentifier>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -942,11 +984,13 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
@@ -955,15 +999,15 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      */
     @Override
     public SubscriptionIdentifier findBySubscriberTypeAndIdentifier_First(long subscriberIndex, String identifierKey, String subscriptionType,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
+            long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
     {
         SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberTypeAndIdentifier_First(subscriberIndex, identifierKey, subscriptionType,
-                orderByComparator);
+                companyId, orderByComparator);
         if (subscriptionIdentifier != null)
         {
             return subscriptionIdentifier;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
@@ -971,6 +1015,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         sb.append(identifierKey);
         sb.append(", subscriptionType=");
         sb.append(subscriptionType);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriptionIdentifierException(sb.toString());
     }
@@ -978,11 +1024,13 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
@@ -990,9 +1038,9 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      */
     @Override
     public SubscriptionIdentifier fetchBySubscriberTypeAndIdentifier_First(long subscriberIndex, String identifierKey, String subscriptionType,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        List<SubscriptionIdentifier> list = findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, 0, 1,
+        List<SubscriptionIdentifier> list = findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId, 0, 1,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -1004,11 +1052,12 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
@@ -1017,15 +1066,15 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      */
     @Override
     public SubscriptionIdentifier findBySubscriberTypeAndIdentifier_Last(long subscriberIndex, String identifierKey, String subscriptionType,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
+            long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
     {
         SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberTypeAndIdentifier_Last(subscriberIndex, identifierKey, subscriptionType,
-                orderByComparator);
+                companyId, orderByComparator);
         if (subscriptionIdentifier != null)
         {
             return subscriptionIdentifier;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
@@ -1033,6 +1082,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         sb.append(identifierKey);
         sb.append(", subscriptionType=");
         sb.append(subscriptionType);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriptionIdentifierException(sb.toString());
     }
@@ -1040,11 +1091,12 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
@@ -1052,15 +1104,15 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      */
     @Override
     public SubscriptionIdentifier fetchBySubscriberTypeAndIdentifier_Last(long subscriberIndex, String identifierKey, String subscriptionType,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        int count = countBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType);
+        int count = countBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SubscriptionIdentifier> list = findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, count - 1, count,
-                orderByComparator);
+        List<SubscriptionIdentifier> list = findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType, companyId, count - 1,
+                count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1072,13 +1124,14 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
     /**
      * Returns the subscription identifiers before and after the current subscription
      * identifier in the ordered set where subscriberIndex = &#63; and identifierKey =
-     * &#63; and subscriptionType = &#63;.
+     * &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -1087,7 +1140,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      */
     @Override
     public SubscriptionIdentifier[] findBySubscriberTypeAndIdentifier_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
-            String identifierKey, String subscriptionType, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            String identifierKey, String subscriptionType, long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws NoSuchSubscriptionIdentifierException
     {
         identifierKey = Objects.toString(identifierKey, "");
@@ -1098,10 +1151,10 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             session = openSession();
             SubscriptionIdentifier[] array = new SubscriptionIdentifierImpl[3];
             array[0] = getBySubscriberTypeAndIdentifier_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, identifierKey, subscriptionType,
-                    orderByComparator, true);
+                    companyId, orderByComparator, true);
             array[1] = subscriptionIdentifier;
             array[2] = getBySubscriberTypeAndIdentifier_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, identifierKey, subscriptionType,
-                    orderByComparator, false);
+                    companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1116,18 +1169,18 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
 
     protected SubscriptionIdentifier getBySubscriberTypeAndIdentifier_PrevAndNext(Session session, SubscriptionIdentifier subscriptionIdentifier,
-            long subscriberIndex, String identifierKey, String subscriptionType, OrderByComparator<SubscriptionIdentifier> orderByComparator,
-            boolean previous)
+            long subscriberIndex, String identifierKey, String subscriptionType, long companyId,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(5);
+            sb = new StringBundler(6);
         }
         sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIBERINDEX_2);
@@ -1155,6 +1208,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             bindSubscriptionType = true;
             sb.append(_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_2);
         }
+        sb.append(_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1237,6 +1291,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         {
             queryPos.add(subscriptionType);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriptionIdentifier))
@@ -1258,17 +1313,19 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Removes all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and subscriptionType = &#63; from the database.
+     * identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType)
+    public void removeBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType, long companyId)
     {
         for (SubscriptionIdentifier subscriptionIdentifier : findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType,
-                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+                companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(subscriptionIdentifier);
         }
@@ -1277,23 +1334,24 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and subscriptionType = &#63;.
+     * identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     @Override
-    public int countBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType)
+    public int countBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType, long companyId)
     {
         identifierKey = Objects.toString(identifierKey, "");
         FinderPath finderPath = _finderPathCountBySubscriberTypeAndIdentifier;
-        Object[] finderArgs = new Object[]{subscriberIndex, identifierKey, subscriptionType};
+        Object[] finderArgs = new Object[]{subscriberIndex, identifierKey, subscriptionType, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIBERINDEX_2);
             boolean bindIdentifierKey = false;
@@ -1320,6 +1378,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindSubscriptionType = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1336,6 +1395,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(subscriptionType);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1354,9 +1414,10 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
     private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIBERINDEX_2 = "subscriptionIdentifier.subscriberIndex = ? AND ";
     private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_IDENTIFIERKEY_2 = "subscriptionIdentifier.identifierKey = ? AND ";
     private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_IDENTIFIERKEY_3 = "(subscriptionIdentifier.identifierKey IS NULL OR subscriptionIdentifier.identifierKey = '') AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_1 = "subscriptionIdentifier.subscriptionType IS NULL";
-    private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_2 = "subscriptionIdentifier.subscriptionType = ?";
-    private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_3 = "(subscriptionIdentifier.subscriptionType IS NULL OR subscriptionIdentifier.subscriptionType = '')";
+    private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_1 = "subscriptionIdentifier.subscriptionType IS NULL AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_2 = "subscriptionIdentifier.subscriptionType = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_3 = "(subscriptionIdentifier.subscriptionType IS NULL OR subscriptionIdentifier.subscriptionType = '') AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_COMPANYID_2 = "subscriptionIdentifier.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriberIndexAndType;
     private FinderPath _finderPathWithoutPaginationFindBySubscriberIndexAndType;
     private FinderPath _finderPathCountBySubscriberIndexAndType;
@@ -1364,22 +1425,23 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns all the subscription identifiers where subscriberIndex = &#63; and
-     * subscriptionType = &#63;.
+     * subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType)
+    public List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId)
     {
-        return findBySubscriberIndexAndType(subscriberIndex, subscriptionType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
-     * and subscriptionType = &#63;.
+     * and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1395,20 +1457,22 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, int start, int end)
+    public List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId, int start,
+            int end)
     {
-        return findBySubscriberIndexAndType(subscriberIndex, subscriptionType, start, end, null);
+        return findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1424,6 +1488,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1431,16 +1496,16 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * @return the ordered range of matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, int start, int end,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    public List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId, int start,
+            int end, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return findBySubscriberIndexAndType(subscriberIndex, subscriptionType, start, end, orderByComparator, true);
+        return findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1456,6 +1521,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1464,8 +1530,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * @return the ordered range of matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, int start, int end,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
+    public List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId, int start,
+            int end, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -1474,13 +1540,13 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriberIndexAndType;
-                finderArgs = new Object[]{subscriberIndex, subscriptionType};
+                finderArgs = new Object[]{subscriberIndex, subscriptionType, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriberIndexAndType;
-            finderArgs = new Object[]{subscriberIndex, subscriptionType, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriberIndex, subscriptionType, companyId, start, end, orderByComparator};
         }
         List<SubscriptionIdentifier> list = null;
         if (useFinderCache)
@@ -1491,7 +1557,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 for (SubscriptionIdentifier subscriptionIdentifier : list)
                 {
                     if ((subscriberIndex != subscriptionIdentifier.getSubscriberIndex())
-                            || !Objects.equals(subscriptionType, subscriptionIdentifier.getSubscriptionType()))
+                            || !Objects.equals(subscriptionType, subscriptionIdentifier.getSubscriptionType())
+                            || (companyId != subscriptionIdentifier.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1504,11 +1571,11 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIBERINDEX_2);
@@ -1526,6 +1593,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindSubscriptionType = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1546,6 +1614,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(subscriptionType);
                 }
+                queryPos.add(companyId);
                 list = (List<SubscriptionIdentifier>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1568,10 +1637,11 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
@@ -1579,20 +1649,23 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *             could not be found
      */
     @Override
-    public SubscriptionIdentifier findBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType,
+    public SubscriptionIdentifier findBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberIndexAndType_First(subscriberIndex, subscriptionType, orderByComparator);
+        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberIndexAndType_First(subscriberIndex, subscriptionType, companyId,
+                orderByComparator);
         if (subscriptionIdentifier != null)
         {
             return subscriptionIdentifier;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
         sb.append(", subscriptionType=");
         sb.append(subscriptionType);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriptionIdentifierException(sb.toString());
     }
@@ -1600,20 +1673,21 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType,
+    public SubscriptionIdentifier fetchBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        List<SubscriptionIdentifier> list = findBySubscriberIndexAndType(subscriberIndex, subscriptionType, 0, 1, orderByComparator);
+        List<SubscriptionIdentifier> list = findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1624,10 +1698,11 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and subscriptionType = &#63;.
+     * &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
@@ -1635,20 +1710,23 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *             could not be found
      */
     @Override
-    public SubscriptionIdentifier findBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType,
+    public SubscriptionIdentifier findBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberIndexAndType_Last(subscriberIndex, subscriptionType, orderByComparator);
+        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberIndexAndType_Last(subscriberIndex, subscriptionType, companyId,
+                orderByComparator);
         if (subscriptionIdentifier != null)
         {
             return subscriptionIdentifier;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
         sb.append(", subscriptionType=");
         sb.append(subscriptionType);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriptionIdentifierException(sb.toString());
     }
@@ -1656,25 +1734,27 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and subscriptionType = &#63;.
+     * &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType,
+    public SubscriptionIdentifier fetchBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        int count = countBySubscriberIndexAndType(subscriberIndex, subscriptionType);
+        int count = countBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SubscriptionIdentifier> list = findBySubscriberIndexAndType(subscriberIndex, subscriptionType, count - 1, count, orderByComparator);
+        List<SubscriptionIdentifier> list = findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1686,12 +1766,13 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
     /**
      * Returns the subscription identifiers before and after the current subscription
      * identifier in the ordered set where subscriberIndex = &#63; and subscriptionType =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -1700,7 +1781,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      */
     @Override
     public SubscriptionIdentifier[] findBySubscriberIndexAndType_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
-            String subscriptionType, OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
+            String subscriptionType, long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            throws NoSuchSubscriptionIdentifierException
     {
         SubscriptionIdentifier subscriptionIdentifier = findByPrimaryKey(subscriptionIdentifierIndex);
         Session session = null;
@@ -1708,11 +1790,11 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         {
             session = openSession();
             SubscriptionIdentifier[] array = new SubscriptionIdentifierImpl[3];
-            array[0] = getBySubscriberIndexAndType_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, subscriptionType, orderByComparator,
-                    true);
+            array[0] = getBySubscriberIndexAndType_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, subscriptionType, companyId,
+                    orderByComparator, true);
             array[1] = subscriptionIdentifier;
-            array[2] = getBySubscriberIndexAndType_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, subscriptionType, orderByComparator,
-                    false);
+            array[2] = getBySubscriberIndexAndType_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, subscriptionType, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1727,17 +1809,18 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
 
     protected SubscriptionIdentifier getBySubscriberIndexAndType_PrevAndNext(Session session, SubscriptionIdentifier subscriptionIdentifier,
-            long subscriberIndex, String subscriptionType, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean previous)
+            long subscriberIndex, String subscriptionType, long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator,
+            boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIBERINDEX_2);
@@ -1755,6 +1838,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             bindSubscriptionType = true;
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_2);
         }
+        sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1833,6 +1917,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         {
             queryPos.add(subscriptionType);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriptionIdentifier))
@@ -1854,16 +1939,17 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Removes all the subscription identifiers where subscriberIndex = &#63; and
-     * subscriptionType = &#63; from the database.
+     * subscriptionType = &#63; and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberIndexAndType(long subscriberIndex, String subscriptionType)
+    public void removeBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId)
     {
-        for (SubscriptionIdentifier subscriptionIdentifier : findBySubscriberIndexAndType(subscriberIndex, subscriptionType, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (SubscriptionIdentifier subscriptionIdentifier : findBySubscriberIndexAndType(subscriberIndex, subscriptionType, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(subscriptionIdentifier);
         }
@@ -1872,21 +1958,22 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * subscriptionType = &#63;.
+     * subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     @Override
-    public int countBySubscriberIndexAndType(long subscriberIndex, String subscriptionType)
+    public int countBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberIndexAndType;
-        Object[] finderArgs = new Object[]{subscriberIndex, subscriptionType};
+        Object[] finderArgs = new Object[]{subscriberIndex, subscriptionType, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIBERINDEX_2);
             boolean bindSubscriptionType = false;
@@ -1903,6 +1990,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindSubscriptionType = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1915,6 +2003,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(subscriptionType);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1931,29 +2020,33 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
     }
 
     private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIBERINDEX_2 = "subscriptionIdentifier.subscriberIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_1 = "subscriptionIdentifier.subscriptionType IS NULL";
-    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_2 = "subscriptionIdentifier.subscriptionType = ?";
-    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_3 = "(subscriptionIdentifier.subscriptionType IS NULL OR subscriptionIdentifier.subscriptionType = '')";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_1 = "subscriptionIdentifier.subscriptionType IS NULL AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_2 = "subscriptionIdentifier.subscriptionType = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_3 = "(subscriptionIdentifier.subscriptionType IS NULL OR subscriptionIdentifier.subscriptionType = '') AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_COMPANYID_2 = "subscriptionIdentifier.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriberIndex;
     private FinderPath _finderPathWithoutPaginationFindBySubscriberIndex;
     private FinderPath _finderPathCountBySubscriberIndex;
 
 
     /**
-     * Returns all the subscription identifiers where subscriberIndex = &#63;.
+     * Returns all the subscription identifiers where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex)
+    public List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return findBySubscriberIndex(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberIndex(subscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the subscription identifiers where subscriberIndex = &#63;.
+     * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1968,20 +2061,21 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, int start, int end)
+    public List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end)
     {
-        return findBySubscriberIndex(subscriberIndex, start, end, null);
+        return findBySubscriberIndex(subscriberIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1996,6 +2090,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2003,16 +2098,16 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * @return the ordered range of matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return findBySubscriberIndex(subscriberIndex, start, end, orderByComparator, true);
+        return findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2027,6 +2122,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2035,7 +2131,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * @return the ordered range of matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -2045,13 +2141,13 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriberIndex;
-                finderArgs = new Object[]{subscriberIndex};
+                finderArgs = new Object[]{subscriberIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriberIndex;
-            finderArgs = new Object[]{subscriberIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriberIndex, companyId, start, end, orderByComparator};
         }
         List<SubscriptionIdentifier> list = null;
         if (useFinderCache)
@@ -2061,7 +2157,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             {
                 for (SubscriptionIdentifier subscriptionIdentifier : list)
                 {
-                    if (subscriberIndex != subscriptionIdentifier.getSubscriberIndex())
+                    if ((subscriberIndex != subscriptionIdentifier.getSubscriberIndex()) || (companyId != subscriptionIdentifier.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -2074,14 +2170,15 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -2098,6 +2195,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 list = (List<SubscriptionIdentifier>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -2120,9 +2218,10 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
@@ -2130,18 +2229,20 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *             could not be found
      */
     @Override
-    public SubscriptionIdentifier findBySubscriberIndex_First(long subscriberIndex, OrderByComparator<SubscriptionIdentifier> orderByComparator)
-            throws NoSuchSubscriptionIdentifierException
+    public SubscriptionIdentifier findBySubscriberIndex_First(long subscriberIndex, long companyId,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
         if (subscriptionIdentifier != null)
         {
             return subscriptionIdentifier;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriptionIdentifierException(sb.toString());
     }
@@ -2149,18 +2250,20 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchBySubscriberIndex_First(long subscriberIndex, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    public SubscriptionIdentifier fetchBySubscriberIndex_First(long subscriberIndex, long companyId,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        List<SubscriptionIdentifier> list = findBySubscriberIndex(subscriberIndex, 0, 1, orderByComparator);
+        List<SubscriptionIdentifier> list = findBySubscriberIndex(subscriberIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2171,9 +2274,10 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
@@ -2181,18 +2285,20 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *             could not be found
      */
     @Override
-    public SubscriptionIdentifier findBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<SubscriptionIdentifier> orderByComparator)
-            throws NoSuchSubscriptionIdentifierException
+    public SubscriptionIdentifier findBySubscriberIndex_Last(long subscriberIndex, long companyId,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
         if (subscriptionIdentifier != null)
         {
             return subscriptionIdentifier;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriptionIdentifierException(sb.toString());
     }
@@ -2200,23 +2306,25 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    public SubscriptionIdentifier fetchBySubscriberIndex_Last(long subscriberIndex, long companyId,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        int count = countBySubscriberIndex(subscriberIndex);
+        int count = countBySubscriberIndex(subscriberIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SubscriptionIdentifier> list = findBySubscriberIndex(subscriberIndex, count - 1, count, orderByComparator);
+        List<SubscriptionIdentifier> list = findBySubscriberIndex(subscriberIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2227,11 +2335,12 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the subscription identifiers before and after the current subscription
-     * identifier in the ordered set where subscriberIndex = &#63;.
+     * identifier in the ordered set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -2239,7 +2348,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *             primary key could not be found
      */
     @Override
-    public SubscriptionIdentifier[] findBySubscriberIndex_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
+    public SubscriptionIdentifier[] findBySubscriberIndex_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
     {
         SubscriptionIdentifier subscriptionIdentifier = findByPrimaryKey(subscriptionIdentifierIndex);
@@ -2248,9 +2357,9 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         {
             session = openSession();
             SubscriptionIdentifier[] array = new SubscriptionIdentifierImpl[3];
-            array[0] = getBySubscriberIndex_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, orderByComparator, true);
+            array[0] = getBySubscriberIndex_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, companyId, orderByComparator, true);
             array[1] = subscriptionIdentifier;
-            array[2] = getBySubscriberIndex_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, orderByComparator, false);
+            array[2] = getBySubscriberIndex_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2265,20 +2374,21 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
 
     protected SubscriptionIdentifier getBySubscriberIndex_PrevAndNext(Session session, SubscriptionIdentifier subscriptionIdentifier,
-            long subscriberIndex, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean previous)
+            long subscriberIndex, long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2353,6 +2463,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(subscriberIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriptionIdentifier))
@@ -2373,15 +2484,17 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
 
     /**
-     * Removes all the subscription identifiers where subscriberIndex = &#63; from the
-     * database.
+     * Removes all the subscription identifiers where subscriberIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberIndex(long subscriberIndex)
+    public void removeBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        for (SubscriptionIdentifier subscriptionIdentifier : findBySubscriberIndex(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (SubscriptionIdentifier subscriptionIdentifier : findBySubscriberIndex(subscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null))
         {
             remove(subscriptionIdentifier);
         }
@@ -2389,22 +2502,25 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
 
     /**
-     * Returns the number of subscription identifiers where subscriberIndex = &#63;.
+     * Returns the number of subscription identifiers where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     @Override
-    public int countBySubscriberIndex(long subscriberIndex)
+    public int countBySubscriberIndex(long subscriberIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberIndex;
-        Object[] finderArgs = new Object[]{subscriberIndex};
+        Object[] finderArgs = new Object[]{subscriberIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2413,6 +2529,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2428,35 +2545,39 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2 = "subscriptionIdentifier.subscriberIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2 = "subscriptionIdentifier.subscriberIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2 = "subscriptionIdentifier.companyId = ?";
     private FinderPath _finderPathFetchByIdentifierKeyAndValue;
     private FinderPath _finderPathCountByIdentifierKeyAndValue;
 
 
     /**
      * Returns the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; or throws a <code>NoSuchSubscriptionIdentifierException</code> if it could
-     * not be found.
+     * = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
     @Override
-    public SubscriptionIdentifier findByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public SubscriptionIdentifier findByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
             throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = fetchByIdentifierKeyAndValue(identifierKey, identifierValue);
+        SubscriptionIdentifier subscriptionIdentifier = fetchByIdentifierKeyAndValue(identifierKey, identifierValue, companyId);
         if (subscriptionIdentifier == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("identifierKey=");
             sb.append(identifierKey);
             sb.append(", identifierValue=");
             sb.append(identifierValue);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -2470,41 +2591,43 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
-     * cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found. Uses the finder cache.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
     {
-        return fetchByIdentifierKeyAndValue(identifierKey, identifierValue, true);
+        return fetchByIdentifierKeyAndValue(identifierKey, identifierValue, companyId, true);
     }
 
 
     /**
      * Returns the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found, optionally using the finder cache.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue, boolean useFinderCache)
+    public SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId, boolean useFinderCache)
     {
         identifierKey = Objects.toString(identifierKey, "");
         identifierValue = Objects.toString(identifierValue, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{identifierKey, identifierValue};
+            finderArgs = new Object[]{identifierKey, identifierValue, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -2515,14 +2638,15 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         {
             SubscriptionIdentifier subscriptionIdentifier = (SubscriptionIdentifier) result;
             if (!Objects.equals(identifierKey, subscriptionIdentifier.getIdentifierKey())
-                    || !Objects.equals(identifierValue, subscriptionIdentifier.getIdentifierValue()))
+                    || !Objects.equals(identifierValue, subscriptionIdentifier.getIdentifierValue())
+                    || (companyId != subscriptionIdentifier.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
             boolean bindIdentifierKey = false;
             if (identifierKey.isEmpty())
@@ -2544,6 +2668,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindIdentifierValue = true;
                 sb.append(_FINDER_COLUMN_IDENTIFIERKEYANDVALUE_IDENTIFIERVALUE_2);
             }
+            sb.append(_FINDER_COLUMN_IDENTIFIERKEYANDVALUE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2559,6 +2684,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(identifierValue);
                 }
+                queryPos.add(companyId);
                 List<SubscriptionIdentifier> list = query.list();
                 if (list.isEmpty())
                 {
@@ -2576,11 +2702,12 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{identifierKey, identifierValue};
+                                finderArgs = new Object[]{identifierKey, identifierValue, companyId};
                             }
-                            _log.warn("SubscriptionIdentifierPersistenceImpl.fetchByIdentifierKeyAndValue(String, String, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                            _log.warn(
+                                    "SubscriptionIdentifierPersistenceImpl.fetchByIdentifierKeyAndValue(String, String, long, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
                     SubscriptionIdentifier subscriptionIdentifier = list.get(0);
@@ -2610,40 +2737,42 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Removes the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; from the database.
+     * = &#63; and companyId = &#63; from the database.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
     @Override
-    public SubscriptionIdentifier removeByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public SubscriptionIdentifier removeByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
             throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = findByIdentifierKeyAndValue(identifierKey, identifierValue);
+        SubscriptionIdentifier subscriptionIdentifier = findByIdentifierKeyAndValue(identifierKey, identifierValue, companyId);
         return remove(subscriptionIdentifier);
     }
 
 
     /**
      * Returns the number of subscription identifiers where identifierKey = &#63; and
-     * identifierValue = &#63;.
+     * identifierValue = &#63; and companyId = &#63;.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     @Override
-    public int countByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public int countByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
     {
         identifierKey = Objects.toString(identifierKey, "");
         identifierValue = Objects.toString(identifierValue, "");
         FinderPath finderPath = _finderPathCountByIdentifierKeyAndValue;
-        Object[] finderArgs = new Object[]{identifierKey, identifierValue};
+        Object[] finderArgs = new Object[]{identifierKey, identifierValue, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SUBSCRIPTIONIDENTIFIER_WHERE);
             boolean bindIdentifierKey = false;
             if (identifierKey.isEmpty())
@@ -2665,6 +2794,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindIdentifierValue = true;
                 sb.append(_FINDER_COLUMN_IDENTIFIERKEYANDVALUE_IDENTIFIERVALUE_2);
             }
+            sb.append(_FINDER_COLUMN_IDENTIFIERKEYANDVALUE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2680,6 +2810,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(identifierValue);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2697,8 +2828,9 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     private static final String _FINDER_COLUMN_IDENTIFIERKEYANDVALUE_IDENTIFIERKEY_2 = "subscriptionIdentifier.identifierKey = ? AND ";
     private static final String _FINDER_COLUMN_IDENTIFIERKEYANDVALUE_IDENTIFIERKEY_3 = "(subscriptionIdentifier.identifierKey IS NULL OR subscriptionIdentifier.identifierKey = '') AND ";
-    private static final String _FINDER_COLUMN_IDENTIFIERKEYANDVALUE_IDENTIFIERVALUE_2 = "subscriptionIdentifier.identifierValue = ?";
-    private static final String _FINDER_COLUMN_IDENTIFIERKEYANDVALUE_IDENTIFIERVALUE_3 = "(subscriptionIdentifier.identifierValue IS NULL OR subscriptionIdentifier.identifierValue = '')";
+    private static final String _FINDER_COLUMN_IDENTIFIERKEYANDVALUE_IDENTIFIERVALUE_2 = "subscriptionIdentifier.identifierValue = ? AND ";
+    private static final String _FINDER_COLUMN_IDENTIFIERKEYANDVALUE_IDENTIFIERVALUE_3 = "(subscriptionIdentifier.identifierValue IS NULL OR subscriptionIdentifier.identifierValue = '') AND ";
+    private static final String _FINDER_COLUMN_IDENTIFIERKEYANDVALUE_COMPANYID_2 = "subscriptionIdentifier.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriberAndIdentifierKey;
     private FinderPath _finderPathWithoutPaginationFindBySubscriberAndIdentifierKey;
     private FinderPath _finderPathCountBySubscriberAndIdentifierKey;
@@ -2706,22 +2838,23 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63;.
+     * identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey)
+    public List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId)
     {
-        return findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
-     * and identifierKey = &#63;.
+     * and identifierKey = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2737,20 +2870,22 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, int start, int end)
+    public List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId, int start,
+            int end)
     {
-        return findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, start, end, null);
+        return findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2766,6 +2901,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2773,16 +2909,16 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * @return the ordered range of matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, int start, int end,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    public List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId, int start,
+            int end, OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        return findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, start, end, orderByComparator, true);
+        return findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2798,6 +2934,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2806,8 +2943,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      * @return the ordered range of matching subscription identifiers
      */
     @Override
-    public List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, int start, int end,
-            OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
+    public List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId, int start,
+            int end, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
     {
         identifierKey = Objects.toString(identifierKey, "");
         FinderPath finderPath = null;
@@ -2817,13 +2954,13 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriberAndIdentifierKey;
-                finderArgs = new Object[]{subscriberIndex, identifierKey};
+                finderArgs = new Object[]{subscriberIndex, identifierKey, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriberAndIdentifierKey;
-            finderArgs = new Object[]{subscriberIndex, identifierKey, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriberIndex, identifierKey, companyId, start, end, orderByComparator};
         }
         List<SubscriptionIdentifier> list = null;
         if (useFinderCache)
@@ -2834,7 +2971,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 for (SubscriptionIdentifier subscriptionIdentifier : list)
                 {
                     if ((subscriberIndex != subscriptionIdentifier.getSubscriberIndex())
-                            || !identifierKey.equals(subscriptionIdentifier.getIdentifierKey()))
+                            || !identifierKey.equals(subscriptionIdentifier.getIdentifierKey())
+                            || (companyId != subscriptionIdentifier.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -2847,11 +2985,11 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_SUBSCRIBERINDEX_2);
@@ -2865,6 +3003,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindIdentifierKey = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_IDENTIFIERKEY_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -2885,6 +3024,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(identifierKey);
                 }
+                queryPos.add(companyId);
                 list = (List<SubscriptionIdentifier>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -2907,10 +3047,11 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
@@ -2918,20 +3059,23 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *             could not be found
      */
     @Override
-    public SubscriptionIdentifier findBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey,
+    public SubscriptionIdentifier findBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberAndIdentifierKey_First(subscriberIndex, identifierKey, orderByComparator);
+        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberAndIdentifierKey_First(subscriberIndex, identifierKey, companyId,
+                orderByComparator);
         if (subscriptionIdentifier != null)
         {
             return subscriptionIdentifier;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
         sb.append(", identifierKey=");
         sb.append(identifierKey);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriptionIdentifierException(sb.toString());
     }
@@ -2939,20 +3083,21 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey,
+    public SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        List<SubscriptionIdentifier> list = findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, 0, 1, orderByComparator);
+        List<SubscriptionIdentifier> list = findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2963,10 +3108,11 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63;.
+     * &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
@@ -2974,20 +3120,23 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      *             could not be found
      */
     @Override
-    public SubscriptionIdentifier findBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey,
+    public SubscriptionIdentifier findBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberAndIdentifierKey_Last(subscriberIndex, identifierKey, orderByComparator);
+        SubscriptionIdentifier subscriptionIdentifier = fetchBySubscriberAndIdentifierKey_Last(subscriberIndex, identifierKey, companyId,
+                orderByComparator);
         if (subscriptionIdentifier != null)
         {
             return subscriptionIdentifier;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
         sb.append(", identifierKey=");
         sb.append(identifierKey);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriptionIdentifierException(sb.toString());
     }
@@ -2995,25 +3144,27 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63;.
+     * &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey,
+    public SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey, long companyId,
             OrderByComparator<SubscriptionIdentifier> orderByComparator)
     {
-        int count = countBySubscriberAndIdentifierKey(subscriberIndex, identifierKey);
+        int count = countBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SubscriptionIdentifier> list = findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, count - 1, count, orderByComparator);
+        List<SubscriptionIdentifier> list = findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -3025,12 +3176,13 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
     /**
      * Returns the subscription identifiers before and after the current subscription
      * identifier in the ordered set where subscriberIndex = &#63; and identifierKey =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -3039,7 +3191,8 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
      */
     @Override
     public SubscriptionIdentifier[] findBySubscriberAndIdentifierKey_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
-            String identifierKey, OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
+            String identifierKey, long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            throws NoSuchSubscriptionIdentifierException
     {
         identifierKey = Objects.toString(identifierKey, "");
         SubscriptionIdentifier subscriptionIdentifier = findByPrimaryKey(subscriptionIdentifierIndex);
@@ -3048,11 +3201,11 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         {
             session = openSession();
             SubscriptionIdentifier[] array = new SubscriptionIdentifierImpl[3];
-            array[0] = getBySubscriberAndIdentifierKey_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, identifierKey, orderByComparator,
-                    true);
+            array[0] = getBySubscriberAndIdentifierKey_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, identifierKey, companyId,
+                    orderByComparator, true);
             array[1] = subscriptionIdentifier;
-            array[2] = getBySubscriberAndIdentifierKey_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, identifierKey, orderByComparator,
-                    false);
+            array[2] = getBySubscriberAndIdentifierKey_PrevAndNext(session, subscriptionIdentifier, subscriberIndex, identifierKey, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -3067,17 +3220,17 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
 
     protected SubscriptionIdentifier getBySubscriberAndIdentifierKey_PrevAndNext(Session session, SubscriptionIdentifier subscriptionIdentifier,
-            long subscriberIndex, String identifierKey, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean previous)
+            long subscriberIndex, String identifierKey, long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_SUBSCRIBERINDEX_2);
@@ -3091,6 +3244,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
             bindIdentifierKey = true;
             sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_IDENTIFIERKEY_2);
         }
+        sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -3169,6 +3323,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         {
             queryPos.add(identifierKey);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriptionIdentifier))
@@ -3190,16 +3345,17 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Removes all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; from the database.
+     * identifierKey = &#63; and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey)
+    public void removeBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId)
     {
-        for (SubscriptionIdentifier subscriptionIdentifier : findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (SubscriptionIdentifier subscriptionIdentifier : findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(subscriptionIdentifier);
         }
@@ -3208,22 +3364,23 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63;.
+     * identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     @Override
-    public int countBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey)
+    public int countBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId)
     {
         identifierKey = Objects.toString(identifierKey, "");
         FinderPath finderPath = _finderPathCountBySubscriberAndIdentifierKey;
-        Object[] finderArgs = new Object[]{subscriberIndex, identifierKey};
+        Object[] finderArgs = new Object[]{subscriberIndex, identifierKey, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SUBSCRIPTIONIDENTIFIER_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_SUBSCRIBERINDEX_2);
             boolean bindIdentifierKey = false;
@@ -3236,6 +3393,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindIdentifierKey = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_IDENTIFIERKEY_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3248,6 +3406,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(identifierKey);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3264,31 +3423,36 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
     }
 
     private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_SUBSCRIBERINDEX_2 = "subscriptionIdentifier.subscriberIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_IDENTIFIERKEY_2 = "subscriptionIdentifier.identifierKey = ?";
-    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_IDENTIFIERKEY_3 = "(subscriptionIdentifier.identifierKey IS NULL OR subscriptionIdentifier.identifierKey = '')";
+    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_IDENTIFIERKEY_2 = "subscriptionIdentifier.identifierKey = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_IDENTIFIERKEY_3 = "(subscriptionIdentifier.identifierKey IS NULL OR subscriptionIdentifier.identifierKey = '') AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERANDIDENTIFIERKEY_COMPANYID_2 = "subscriptionIdentifier.companyId = ?";
     private FinderPath _finderPathFetchByIdentifierValue;
     private FinderPath _finderPathCountByIdentifierValue;
 
 
     /**
-     * Returns the subscription identifier where identifierValue = &#63; or throws a
-     * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
+     * Returns the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchSubscriptionIdentifierException</code> if it could
+     * not be found.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
     @Override
-    public SubscriptionIdentifier findByIdentifierValue(String identifierValue) throws NoSuchSubscriptionIdentifierException
+    public SubscriptionIdentifier findByIdentifierValue(String identifierValue, long companyId) throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = fetchByIdentifierValue(identifierValue);
+        SubscriptionIdentifier subscriptionIdentifier = fetchByIdentifierValue(identifierValue, companyId);
         if (subscriptionIdentifier == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("identifierValue=");
             sb.append(identifierValue);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -3301,37 +3465,40 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
 
     /**
-     * Returns the subscription identifier where identifierValue = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchByIdentifierValue(String identifierValue)
+    public SubscriptionIdentifier fetchByIdentifierValue(String identifierValue, long companyId)
     {
-        return fetchByIdentifierValue(identifierValue, true);
+        return fetchByIdentifierValue(identifierValue, companyId, true);
     }
 
 
     /**
-     * Returns the subscription identifier where identifierValue = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     @Override
-    public SubscriptionIdentifier fetchByIdentifierValue(String identifierValue, boolean useFinderCache)
+    public SubscriptionIdentifier fetchByIdentifierValue(String identifierValue, long companyId, boolean useFinderCache)
     {
         identifierValue = Objects.toString(identifierValue, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{identifierValue};
+            finderArgs = new Object[]{identifierValue, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -3341,14 +3508,14 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         if (result instanceof SubscriptionIdentifier)
         {
             SubscriptionIdentifier subscriptionIdentifier = (SubscriptionIdentifier) result;
-            if (!Objects.equals(identifierValue, subscriptionIdentifier.getIdentifierValue()))
+            if (!Objects.equals(identifierValue, subscriptionIdentifier.getIdentifierValue()) || (companyId != subscriptionIdentifier.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
             boolean bindIdentifierValue = false;
             if (identifierValue.isEmpty())
@@ -3360,6 +3527,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindIdentifierValue = true;
                 sb.append(_FINDER_COLUMN_IDENTIFIERVALUE_IDENTIFIERVALUE_2);
             }
+            sb.append(_FINDER_COLUMN_IDENTIFIERVALUE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3371,6 +3539,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(identifierValue);
                 }
+                queryPos.add(companyId);
                 List<SubscriptionIdentifier> list = query.list();
                 if (list.isEmpty())
                 {
@@ -3388,9 +3557,9 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{identifierValue};
+                                finderArgs = new Object[]{identifierValue, companyId};
                             }
-                            _log.warn("SubscriptionIdentifierPersistenceImpl.fetchByIdentifierValue(String, boolean) with parameters ("
+                            _log.warn("SubscriptionIdentifierPersistenceImpl.fetchByIdentifierValue(String, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -3421,36 +3590,39 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
 
 
     /**
-     * Removes the subscription identifier where identifierValue = &#63; from the
-     * database.
+     * Removes the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
     @Override
-    public SubscriptionIdentifier removeByIdentifierValue(String identifierValue) throws NoSuchSubscriptionIdentifierException
+    public SubscriptionIdentifier removeByIdentifierValue(String identifierValue, long companyId) throws NoSuchSubscriptionIdentifierException
     {
-        SubscriptionIdentifier subscriptionIdentifier = findByIdentifierValue(identifierValue);
+        SubscriptionIdentifier subscriptionIdentifier = findByIdentifierValue(identifierValue, companyId);
         return remove(subscriptionIdentifier);
     }
 
 
     /**
-     * Returns the number of subscription identifiers where identifierValue = &#63;.
+     * Returns the number of subscription identifiers where identifierValue = &#63; and
+     * companyId = &#63;.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     @Override
-    public int countByIdentifierValue(String identifierValue)
+    public int countByIdentifierValue(String identifierValue, long companyId)
     {
         identifierValue = Objects.toString(identifierValue, "");
         FinderPath finderPath = _finderPathCountByIdentifierValue;
-        Object[] finderArgs = new Object[]{identifierValue};
+        Object[] finderArgs = new Object[]{identifierValue, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIPTIONIDENTIFIER_WHERE);
             boolean bindIdentifierValue = false;
             if (identifierValue.isEmpty())
@@ -3462,6 +3634,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 bindIdentifierValue = true;
                 sb.append(_FINDER_COLUMN_IDENTIFIERVALUE_IDENTIFIERVALUE_2);
             }
+            sb.append(_FINDER_COLUMN_IDENTIFIERVALUE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3473,6 +3646,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
                 {
                     queryPos.add(identifierValue);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3488,8 +3662,503 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_IDENTIFIERVALUE_IDENTIFIERVALUE_2 = "subscriptionIdentifier.identifierValue = ?";
-    private static final String _FINDER_COLUMN_IDENTIFIERVALUE_IDENTIFIERVALUE_3 = "(subscriptionIdentifier.identifierValue IS NULL OR subscriptionIdentifier.identifierValue = '')";
+    private static final String _FINDER_COLUMN_IDENTIFIERVALUE_IDENTIFIERVALUE_2 = "subscriptionIdentifier.identifierValue = ? AND ";
+    private static final String _FINDER_COLUMN_IDENTIFIERVALUE_IDENTIFIERVALUE_3 = "(subscriptionIdentifier.identifierValue IS NULL OR subscriptionIdentifier.identifierValue = '') AND ";
+    private static final String _FINDER_COLUMN_IDENTIFIERVALUE_COMPANYID_2 = "subscriptionIdentifier.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the subscription identifiers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscription identifiers
+     */
+    @Override
+    public List<SubscriptionIdentifier> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the subscription identifiers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriptionIdentifierModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscription identifiers
+     * @param end the upper bound of the range of subscription identifiers (not inclusive)
+     * @return the range of matching subscription identifiers
+     */
+    @Override
+    public List<SubscriptionIdentifier> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscription identifiers where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriptionIdentifierModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscription identifiers
+     * @param end the upper bound of the range of subscription identifiers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscription identifiers
+     */
+    @Override
+    public List<SubscriptionIdentifier> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscription identifiers where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriptionIdentifierModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscription identifiers
+     * @param end the upper bound of the range of subscription identifiers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscription identifiers
+     */
+    @Override
+    public List<SubscriptionIdentifier> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<SubscriptionIdentifier> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SubscriptionIdentifier>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (SubscriptionIdentifier subscriptionIdentifier : list)
+                {
+                    if (companyId != subscriptionIdentifier.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(SubscriptionIdentifierModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<SubscriptionIdentifier>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscription identifier
+     * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
+     *             could not be found
+     */
+    @Override
+    public SubscriptionIdentifier findByCompanyId_First(long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            throws NoSuchSubscriptionIdentifierException
+    {
+        SubscriptionIdentifier subscriptionIdentifier = fetchByCompanyId_First(companyId, orderByComparator);
+        if (subscriptionIdentifier != null)
+        {
+            return subscriptionIdentifier;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSubscriptionIdentifierException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscription identifier, or <code>null</code> if a
+     *         matching subscription identifier could not be found
+     */
+    @Override
+    public SubscriptionIdentifier fetchByCompanyId_First(long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    {
+        List<SubscriptionIdentifier> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscription identifier
+     * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
+     *             could not be found
+     */
+    @Override
+    public SubscriptionIdentifier findByCompanyId_Last(long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            throws NoSuchSubscriptionIdentifierException
+    {
+        SubscriptionIdentifier subscriptionIdentifier = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (subscriptionIdentifier != null)
+        {
+            return subscriptionIdentifier;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSubscriptionIdentifierException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscription identifier, or <code>null</code> if a
+     *         matching subscription identifier could not be found
+     */
+    @Override
+    public SubscriptionIdentifier fetchByCompanyId_Last(long companyId, OrderByComparator<SubscriptionIdentifier> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<SubscriptionIdentifier> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the subscription identifiers before and after the current subscription
+     * identifier in the ordered set where companyId = &#63;.
+     *
+     * @param subscriptionIdentifierIndex the primary key of the current subscription
+     *            identifier
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscription identifier
+     * @throws NoSuchSubscriptionIdentifierException if a subscription identifier with the
+     *             primary key could not be found
+     */
+    @Override
+    public SubscriptionIdentifier[] findByCompanyId_PrevAndNext(long subscriptionIdentifierIndex, long companyId,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException
+    {
+        SubscriptionIdentifier subscriptionIdentifier = findByPrimaryKey(subscriptionIdentifierIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SubscriptionIdentifier[] array = new SubscriptionIdentifierImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, subscriptionIdentifier, companyId, orderByComparator, true);
+            array[1] = subscriptionIdentifier;
+            array[2] = getByCompanyId_PrevAndNext(session, subscriptionIdentifier, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected SubscriptionIdentifier getByCompanyId_PrevAndNext(Session session, SubscriptionIdentifier subscriptionIdentifier, long companyId,
+            OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SUBSCRIPTIONIDENTIFIER_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(SubscriptionIdentifierModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriptionIdentifier))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<SubscriptionIdentifier> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the subscription identifiers where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (SubscriptionIdentifier subscriptionIdentifier : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(subscriptionIdentifier);
+        }
+    }
+
+
+    /**
+     * Returns the number of subscription identifiers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscription identifiers
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SUBSCRIPTIONIDENTIFIER_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "subscriptionIdentifier.companyId = ?";
 
 
     public SubscriptionIdentifierPersistenceImpl()
@@ -3512,14 +4181,16 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         dummyEntityCache.putResult(SubscriptionIdentifierImpl.class, subscriptionIdentifier.getPrimaryKey(), subscriptionIdentifier);
         dummyFinderCache.putResult(_finderPathFetchBySubscriberIdentifierAndSubscriptionType,
                 new Object[]{subscriptionIdentifier.getSubscriberIndex(), subscriptionIdentifier.getIdentifierKey(),
-                        subscriptionIdentifier.getIdentifierValue(), subscriptionIdentifier.getSubscriptionType()},
+                        subscriptionIdentifier.getIdentifierValue(), subscriptionIdentifier.getSubscriptionType(),
+                        subscriptionIdentifier.getCompanyId()},
                 subscriptionIdentifier);
         dummyFinderCache.putResult(_finderPathFetchBySubscriberAndIdentifier, new Object[]{subscriptionIdentifier.getSubscriberIndex(),
-                subscriptionIdentifier.getIdentifierKey(), subscriptionIdentifier.getIdentifierValue()}, subscriptionIdentifier);
-        dummyFinderCache.putResult(_finderPathFetchByIdentifierKeyAndValue,
-                new Object[]{subscriptionIdentifier.getIdentifierKey(), subscriptionIdentifier.getIdentifierValue()}, subscriptionIdentifier);
-        dummyFinderCache.putResult(_finderPathFetchByIdentifierValue, new Object[]{subscriptionIdentifier.getIdentifierValue()},
+                subscriptionIdentifier.getIdentifierKey(), subscriptionIdentifier.getIdentifierValue(), subscriptionIdentifier.getCompanyId()},
                 subscriptionIdentifier);
+        dummyFinderCache.putResult(_finderPathFetchByIdentifierKeyAndValue, new Object[]{subscriptionIdentifier.getIdentifierKey(),
+                subscriptionIdentifier.getIdentifierValue(), subscriptionIdentifier.getCompanyId()}, subscriptionIdentifier);
+        dummyFinderCache.putResult(_finderPathFetchByIdentifierValue,
+                new Object[]{subscriptionIdentifier.getIdentifierValue(), subscriptionIdentifier.getCompanyId()}, subscriptionIdentifier);
     }
 
 
@@ -3596,17 +4267,19 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
     protected void cacheUniqueFindersCache(SubscriptionIdentifierModelImpl subscriptionIdentifierModelImpl)
     {
         Object[] args = new Object[]{subscriptionIdentifierModelImpl.getSubscriberIndex(), subscriptionIdentifierModelImpl.getIdentifierKey(),
-                subscriptionIdentifierModelImpl.getIdentifierValue(), subscriptionIdentifierModelImpl.getSubscriptionType()};
+                subscriptionIdentifierModelImpl.getIdentifierValue(), subscriptionIdentifierModelImpl.getSubscriptionType(),
+                subscriptionIdentifierModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySubscriberIdentifierAndSubscriptionType, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySubscriberIdentifierAndSubscriptionType, args, subscriptionIdentifierModelImpl);
         args = new Object[]{subscriptionIdentifierModelImpl.getSubscriberIndex(), subscriptionIdentifierModelImpl.getIdentifierKey(),
-                subscriptionIdentifierModelImpl.getIdentifierValue()};
+                subscriptionIdentifierModelImpl.getIdentifierValue(), subscriptionIdentifierModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySubscriberAndIdentifier, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySubscriberAndIdentifier, args, subscriptionIdentifierModelImpl);
-        args = new Object[]{subscriptionIdentifierModelImpl.getIdentifierKey(), subscriptionIdentifierModelImpl.getIdentifierValue()};
+        args = new Object[]{subscriptionIdentifierModelImpl.getIdentifierKey(), subscriptionIdentifierModelImpl.getIdentifierValue(),
+                subscriptionIdentifierModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByIdentifierKeyAndValue, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByIdentifierKeyAndValue, args, subscriptionIdentifierModelImpl);
-        args = new Object[]{subscriptionIdentifierModelImpl.getIdentifierValue()};
+        args = new Object[]{subscriptionIdentifierModelImpl.getIdentifierValue(), subscriptionIdentifierModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByIdentifierValue, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByIdentifierValue, args, subscriptionIdentifierModelImpl);
     }
@@ -3626,6 +4299,7 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         SubscriptionIdentifier subscriptionIdentifier = new SubscriptionIdentifierImpl();
         subscriptionIdentifier.setNew(true);
         subscriptionIdentifier.setPrimaryKey(subscriptionIdentifierIndex);
+        subscriptionIdentifier.setCompanyId(CompanyThreadLocal.getCompanyId());
         return subscriptionIdentifier;
     }
 
@@ -4068,61 +4742,76 @@ public class SubscriptionIdentifierPersistenceImpl extends BasePersistenceImpl<S
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathFetchBySubscriberIdentifierAndSubscriptionType = new FinderPath(FINDER_CLASS_NAME_ENTITY,
                 "fetchBySubscriberIdentifierAndSubscriptionType",
-                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), String.class.getName()},
-                new String[]{"subscriberIndex", "identifierKey", "identifierValue", "subscriptionType"}, true);
+                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "identifierValue", "subscriptionType", "companyId"}, true);
         _finderPathCountBySubscriberIdentifierAndSubscriptionType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
                 "countBySubscriberIdentifierAndSubscriptionType",
-                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), String.class.getName()},
-                new String[]{"subscriberIndex", "identifierKey", "identifierValue", "subscriptionType"}, false);
+                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "identifierValue", "subscriptionType", "companyId"}, false);
         _finderPathFetchBySubscriberAndIdentifier = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriberAndIdentifier",
-                new String[]{Long.class.getName(), String.class.getName(), String.class.getName()},
-                new String[]{"subscriberIndex", "identifierKey", "identifierValue"}, true);
+                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "identifierValue", "companyId"}, true);
         _finderPathCountBySubscriberAndIdentifier = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberAndIdentifier",
-                new String[]{Long.class.getName(), String.class.getName(), String.class.getName()},
-                new String[]{"subscriberIndex", "identifierKey", "identifierValue"}, false);
+                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "identifierValue", "companyId"}, false);
         _finderPathWithPaginationFindBySubscriberTypeAndIdentifier = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findBySubscriberTypeAndIdentifier", new String[]{Long.class.getName(), String.class.getName(), String.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriberIndex", "identifierKey", "subscriptionType"}, true);
+                "findBySubscriberTypeAndIdentifier",
+                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName(), Integer.class.getName(),
+                        Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "subscriptionType", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriberTypeAndIdentifier = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findBySubscriberTypeAndIdentifier", new String[]{Long.class.getName(), String.class.getName(), String.class.getName()},
-                new String[]{"subscriberIndex", "identifierKey", "subscriptionType"}, true);
+                "findBySubscriberTypeAndIdentifier",
+                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "subscriptionType", "companyId"}, true);
         _finderPathCountBySubscriberTypeAndIdentifier = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySubscriberTypeAndIdentifier", new String[]{Long.class.getName(), String.class.getName(), String.class.getName()},
-                new String[]{"subscriberIndex", "identifierKey", "subscriptionType"}, false);
+                "countBySubscriberTypeAndIdentifier",
+                new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "subscriptionType", "companyId"}, false);
         _finderPathWithPaginationFindBySubscriberIndexAndType = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberIndexAndType", new String[]{Long.class.getName(), String.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriberIndex", "subscriptionType"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"subscriberIndex", "subscriptionType", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriberIndexAndType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findBySubscriberIndexAndType", new String[]{Long.class.getName(), String.class.getName()},
-                new String[]{"subscriberIndex", "subscriptionType"}, true);
+                "findBySubscriberIndexAndType", new String[]{Long.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "subscriptionType", "companyId"}, true);
         _finderPathCountBySubscriberIndexAndType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberIndexAndType",
-                new String[]{Long.class.getName(), String.class.getName()}, new String[]{"subscriberIndex", "subscriptionType"}, false);
-        _finderPathWithPaginationFindBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriberIndex"}, true);
-        _finderPathWithoutPaginationFindBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriberIndex",
-                new String[]{Long.class.getName()}, new String[]{"subscriberIndex"}, true);
-        _finderPathCountBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberIndex",
-                new String[]{Long.class.getName()}, new String[]{"subscriberIndex"}, false);
-        _finderPathFetchByIdentifierKeyAndValue = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByIdentifierKeyAndValue",
-                new String[]{String.class.getName(), String.class.getName()}, new String[]{"identifierKey", "identifierValue"}, true);
-        _finderPathCountByIdentifierKeyAndValue = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByIdentifierKeyAndValue",
-                new String[]{String.class.getName(), String.class.getName()}, new String[]{"identifierKey", "identifierValue"}, false);
-        _finderPathWithPaginationFindBySubscriberAndIdentifierKey = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberAndIdentifierKey", new String[]{Long.class.getName(), String.class.getName(),
+                new String[]{Long.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "subscriptionType", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriberIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberIndex", new String[]{Long.class.getName(), Long.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriberIndex", "identifierKey"}, true);
+                new String[]{"subscriberIndex", "companyId"}, true);
+        _finderPathWithoutPaginationFindBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriberIndex",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"subscriberIndex", "companyId"}, true);
+        _finderPathCountBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberIndex",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"subscriberIndex", "companyId"}, false);
+        _finderPathFetchByIdentifierKeyAndValue = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByIdentifierKeyAndValue",
+                new String[]{String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"identifierKey", "identifierValue", "companyId"}, true);
+        _finderPathCountByIdentifierKeyAndValue = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByIdentifierKeyAndValue",
+                new String[]{String.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"identifierKey", "identifierValue", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriberAndIdentifierKey = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+                "findBySubscriberAndIdentifierKey", new String[]{Long.class.getName(), String.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriberAndIdentifierKey = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findBySubscriberAndIdentifierKey", new String[]{Long.class.getName(), String.class.getName()},
-                new String[]{"subscriberIndex", "identifierKey"}, true);
+                "findBySubscriberAndIdentifierKey", new String[]{Long.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "companyId"}, true);
         _finderPathCountBySubscriberAndIdentifierKey = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberAndIdentifierKey",
-                new String[]{Long.class.getName(), String.class.getName()}, new String[]{"subscriberIndex", "identifierKey"}, false);
-        _finderPathFetchByIdentifierValue = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByIdentifierValue", new String[]{String.class.getName()},
-                new String[]{"identifierValue"}, true);
+                new String[]{Long.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"subscriberIndex", "identifierKey", "companyId"}, false);
+        _finderPathFetchByIdentifierValue = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByIdentifierValue",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"identifierValue", "companyId"}, true);
         _finderPathCountByIdentifierValue = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByIdentifierValue",
-                new String[]{String.class.getName()}, new String[]{"identifierValue"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"identifierValue", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

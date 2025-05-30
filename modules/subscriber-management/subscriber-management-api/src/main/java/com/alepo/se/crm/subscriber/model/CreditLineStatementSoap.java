@@ -33,6 +33,7 @@ public class CreditLineStatementSoap implements Serializable
     public static CreditLineStatementSoap toSoapModel(CreditLineStatement model)
     {
         CreditLineStatementSoap soapModel = new CreditLineStatementSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setStatementIndex(model.getStatementIndex());
         soapModel.setBankInstanceIndex(model.getBankInstanceIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
@@ -105,6 +106,18 @@ public class CreditLineStatementSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setStatementIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -275,6 +288,7 @@ public class CreditLineStatementSoap implements Serializable
         _chargeToRecover = chargeToRecover;
     }
 
+    private long _companyId;
     private long _statementIndex;
     private Long _bankInstanceIndex;
     private Long _subscriberIndex;

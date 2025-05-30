@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -93,20 +94,23 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     /**
-     * Returns all the freeze requestses where subscriberIndex = &#63;.
+     * Returns all the freeze requestses where subscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching freeze requestses
      */
     @Override
-    public List<FreezeRequests> findBySubscriberRequests(long subscriberIndex)
+    public List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, long companyId)
     {
-        return findBySubscriberRequests(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberRequests(subscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the freeze requestses where subscriberIndex = &#63;.
+     * Returns a range of all the freeze requestses where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -120,20 +124,21 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @return the range of matching freeze requestses
      */
     @Override
-    public List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, int start, int end)
+    public List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, long companyId, int start, int end)
     {
-        return findBySubscriberRequests(subscriberIndex, start, end, null);
+        return findBySubscriberRequests(subscriberIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze requestses where subscriberIndex =
-     * &#63;.
+     * Returns an ordered range of all the freeze requestses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -147,6 +152,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -154,16 +160,16 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * @return the ordered range of matching freeze requestses
      */
     @Override
-    public List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, int start, int end,
+    public List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<FreezeRequests> orderByComparator)
     {
-        return findBySubscriberRequests(subscriberIndex, start, end, orderByComparator, true);
+        return findBySubscriberRequests(subscriberIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze requestses where subscriberIndex =
-     * &#63;.
+     * Returns an ordered range of all the freeze requestses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -177,6 +183,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -185,7 +192,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * @return the ordered range of matching freeze requestses
      */
     @Override
-    public List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, int start, int end,
+    public List<FreezeRequests> findBySubscriberRequests(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<FreezeRequests> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -195,13 +202,13 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriberRequests;
-                finderArgs = new Object[]{subscriberIndex};
+                finderArgs = new Object[]{subscriberIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriberRequests;
-            finderArgs = new Object[]{subscriberIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriberIndex, companyId, start, end, orderByComparator};
         }
         List<FreezeRequests> list = null;
         if (useFinderCache)
@@ -211,7 +218,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
             {
                 for (FreezeRequests freezeRequests : list)
                 {
-                    if (subscriberIndex != freezeRequests.getSubscriberIndex())
+                    if ((subscriberIndex != freezeRequests.getSubscriberIndex()) || (companyId != freezeRequests.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -224,14 +231,15 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_FREEZEREQUESTS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERREQUESTS_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERREQUESTS_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -248,6 +256,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 list = (List<FreezeRequests>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -269,9 +278,11 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     /**
-     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze requests
@@ -279,36 +290,40 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      *             found
      */
     @Override
-    public FreezeRequests findBySubscriberRequests_First(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public FreezeRequests findBySubscriberRequests_First(long subscriberIndex, long companyId, OrderByComparator<FreezeRequests> orderByComparator)
             throws NoSuchFreezeRequestsException
     {
-        FreezeRequests freezeRequests = fetchBySubscriberRequests_First(subscriberIndex, orderByComparator);
+        FreezeRequests freezeRequests = fetchBySubscriberRequests_First(subscriberIndex, companyId, orderByComparator);
         if (freezeRequests != null)
         {
             return freezeRequests;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchFreezeRequestsException(sb.toString());
     }
 
 
     /**
-     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze requests, or <code>null</code> if a matching
      *         freeze requests could not be found
      */
     @Override
-    public FreezeRequests fetchBySubscriberRequests_First(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public FreezeRequests fetchBySubscriberRequests_First(long subscriberIndex, long companyId, OrderByComparator<FreezeRequests> orderByComparator)
     {
-        List<FreezeRequests> list = findBySubscriberRequests(subscriberIndex, 0, 1, orderByComparator);
+        List<FreezeRequests> list = findBySubscriberRequests(subscriberIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -318,9 +333,11 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     /**
-     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze requests
@@ -328,41 +345,45 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      *             found
      */
     @Override
-    public FreezeRequests findBySubscriberRequests_Last(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public FreezeRequests findBySubscriberRequests_Last(long subscriberIndex, long companyId, OrderByComparator<FreezeRequests> orderByComparator)
             throws NoSuchFreezeRequestsException
     {
-        FreezeRequests freezeRequests = fetchBySubscriberRequests_Last(subscriberIndex, orderByComparator);
+        FreezeRequests freezeRequests = fetchBySubscriberRequests_Last(subscriberIndex, companyId, orderByComparator);
         if (freezeRequests != null)
         {
             return freezeRequests;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchFreezeRequestsException(sb.toString());
     }
 
 
     /**
-     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze requests, or <code>null</code> if a matching
      *         freeze requests could not be found
      */
     @Override
-    public FreezeRequests fetchBySubscriberRequests_Last(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public FreezeRequests fetchBySubscriberRequests_Last(long subscriberIndex, long companyId, OrderByComparator<FreezeRequests> orderByComparator)
     {
-        int count = countBySubscriberRequests(subscriberIndex);
+        int count = countBySubscriberRequests(subscriberIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<FreezeRequests> list = findBySubscriberRequests(subscriberIndex, count - 1, count, orderByComparator);
+        List<FreezeRequests> list = findBySubscriberRequests(subscriberIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -373,10 +394,11 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
     /**
      * Returns the freeze requestses before and after the current freeze requests in the
-     * ordered set where subscriberIndex = &#63;.
+     * ordered set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param freezeRequestIndex the primary key of the current freeze requests
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next freeze requests
@@ -384,7 +406,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      *             could not be found
      */
     @Override
-    public FreezeRequests[] findBySubscriberRequests_PrevAndNext(long freezeRequestIndex, long subscriberIndex,
+    public FreezeRequests[] findBySubscriberRequests_PrevAndNext(long freezeRequestIndex, long subscriberIndex, long companyId,
             OrderByComparator<FreezeRequests> orderByComparator) throws NoSuchFreezeRequestsException
     {
         FreezeRequests freezeRequests = findByPrimaryKey(freezeRequestIndex);
@@ -393,9 +415,9 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
         {
             session = openSession();
             FreezeRequests[] array = new FreezeRequestsImpl[3];
-            array[0] = getBySubscriberRequests_PrevAndNext(session, freezeRequests, subscriberIndex, orderByComparator, true);
+            array[0] = getBySubscriberRequests_PrevAndNext(session, freezeRequests, subscriberIndex, companyId, orderByComparator, true);
             array[1] = freezeRequests;
-            array[2] = getBySubscriberRequests_PrevAndNext(session, freezeRequests, subscriberIndex, orderByComparator, false);
+            array[2] = getBySubscriberRequests_PrevAndNext(session, freezeRequests, subscriberIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -409,21 +431,22 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
     }
 
 
-    protected FreezeRequests getBySubscriberRequests_PrevAndNext(Session session, FreezeRequests freezeRequests, long subscriberIndex,
+    protected FreezeRequests getBySubscriberRequests_PrevAndNext(Session session, FreezeRequests freezeRequests, long subscriberIndex, long companyId,
             OrderByComparator<FreezeRequests> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_FREEZEREQUESTS_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERREQUESTS_SUBSCRIBERINDEX_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIBERREQUESTS_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -498,6 +521,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(subscriberIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(freezeRequests))
@@ -518,14 +542,16 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     /**
-     * Removes all the freeze requestses where subscriberIndex = &#63; from the database.
+     * Removes all the freeze requestses where subscriberIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberRequests(long subscriberIndex)
+    public void removeBySubscriberRequests(long subscriberIndex, long companyId)
     {
-        for (FreezeRequests freezeRequests : findBySubscriberRequests(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (FreezeRequests freezeRequests : findBySubscriberRequests(subscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(freezeRequests);
         }
@@ -533,22 +559,25 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     /**
-     * Returns the number of freeze requestses where subscriberIndex = &#63;.
+     * Returns the number of freeze requestses where subscriberIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching freeze requestses
      */
     @Override
-    public int countBySubscriberRequests(long subscriberIndex)
+    public int countBySubscriberRequests(long subscriberIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberRequests;
-        Object[] finderArgs = new Object[]{subscriberIndex};
+        Object[] finderArgs = new Object[]{subscriberIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_FREEZEREQUESTS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERREQUESTS_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERREQUESTS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -557,6 +586,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -572,27 +602,31 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIBERREQUESTS_SUBSCRIBERINDEX_2 = "freezeRequests.subscriberIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERREQUESTS_SUBSCRIBERINDEX_2 = "freezeRequests.subscriberIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERREQUESTS_COMPANYID_2 = "freezeRequests.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriberActiveRequests;
     private FinderPath _finderPathWithoutPaginationFindBySubscriberActiveRequests;
     private FinderPath _finderPathCountBySubscriberActiveRequests;
 
 
     /**
-     * Returns all the freeze requestses where subscriberIndex = &#63;.
+     * Returns all the freeze requestses where subscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching freeze requestses
      */
     @Override
-    public List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex)
+    public List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, long companyId)
     {
-        return findBySubscriberActiveRequests(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberActiveRequests(subscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the freeze requestses where subscriberIndex = &#63;.
+     * Returns a range of all the freeze requestses where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -606,20 +640,21 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @return the range of matching freeze requestses
      */
     @Override
-    public List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, int start, int end)
+    public List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, long companyId, int start, int end)
     {
-        return findBySubscriberActiveRequests(subscriberIndex, start, end, null);
+        return findBySubscriberActiveRequests(subscriberIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze requestses where subscriberIndex =
-     * &#63;.
+     * Returns an ordered range of all the freeze requestses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -633,6 +668,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -640,16 +676,16 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * @return the ordered range of matching freeze requestses
      */
     @Override
-    public List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, int start, int end,
+    public List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<FreezeRequests> orderByComparator)
     {
-        return findBySubscriberActiveRequests(subscriberIndex, start, end, orderByComparator, true);
+        return findBySubscriberActiveRequests(subscriberIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze requestses where subscriberIndex =
-     * &#63;.
+     * Returns an ordered range of all the freeze requestses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -663,6 +699,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze requestses
      * @param end the upper bound of the range of freeze requestses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -671,7 +708,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      * @return the ordered range of matching freeze requestses
      */
     @Override
-    public List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, int start, int end,
+    public List<FreezeRequests> findBySubscriberActiveRequests(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<FreezeRequests> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -681,13 +718,13 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriberActiveRequests;
-                finderArgs = new Object[]{subscriberIndex};
+                finderArgs = new Object[]{subscriberIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriberActiveRequests;
-            finderArgs = new Object[]{subscriberIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriberIndex, companyId, start, end, orderByComparator};
         }
         List<FreezeRequests> list = null;
         if (useFinderCache)
@@ -697,7 +734,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
             {
                 for (FreezeRequests freezeRequests : list)
                 {
-                    if (subscriberIndex != freezeRequests.getSubscriberIndex())
+                    if ((subscriberIndex != freezeRequests.getSubscriberIndex()) || (companyId != freezeRequests.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -710,14 +747,15 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_FREEZEREQUESTS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREQUESTS_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREQUESTS_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -734,6 +772,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 list = (List<FreezeRequests>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -755,9 +794,11 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     /**
-     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze requests
@@ -765,36 +806,41 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      *             found
      */
     @Override
-    public FreezeRequests findBySubscriberActiveRequests_First(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
-            throws NoSuchFreezeRequestsException
+    public FreezeRequests findBySubscriberActiveRequests_First(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator) throws NoSuchFreezeRequestsException
     {
-        FreezeRequests freezeRequests = fetchBySubscriberActiveRequests_First(subscriberIndex, orderByComparator);
+        FreezeRequests freezeRequests = fetchBySubscriberActiveRequests_First(subscriberIndex, companyId, orderByComparator);
         if (freezeRequests != null)
         {
             return freezeRequests;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchFreezeRequestsException(sb.toString());
     }
 
 
     /**
-     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the first freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze requests, or <code>null</code> if a matching
      *         freeze requests could not be found
      */
     @Override
-    public FreezeRequests fetchBySubscriberActiveRequests_First(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public FreezeRequests fetchBySubscriberActiveRequests_First(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator)
     {
-        List<FreezeRequests> list = findBySubscriberActiveRequests(subscriberIndex, 0, 1, orderByComparator);
+        List<FreezeRequests> list = findBySubscriberActiveRequests(subscriberIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -804,9 +850,11 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     /**
-     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze requests
@@ -814,41 +862,46 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      *             found
      */
     @Override
-    public FreezeRequests findBySubscriberActiveRequests_Last(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
-            throws NoSuchFreezeRequestsException
+    public FreezeRequests findBySubscriberActiveRequests_Last(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator) throws NoSuchFreezeRequestsException
     {
-        FreezeRequests freezeRequests = fetchBySubscriberActiveRequests_Last(subscriberIndex, orderByComparator);
+        FreezeRequests freezeRequests = fetchBySubscriberActiveRequests_Last(subscriberIndex, companyId, orderByComparator);
         if (freezeRequests != null)
         {
             return freezeRequests;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchFreezeRequestsException(sb.toString());
     }
 
 
     /**
-     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;.
+     * Returns the last freeze requests in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze requests, or <code>null</code> if a matching
      *         freeze requests could not be found
      */
     @Override
-    public FreezeRequests fetchBySubscriberActiveRequests_Last(long subscriberIndex, OrderByComparator<FreezeRequests> orderByComparator)
+    public FreezeRequests fetchBySubscriberActiveRequests_Last(long subscriberIndex, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator)
     {
-        int count = countBySubscriberActiveRequests(subscriberIndex);
+        int count = countBySubscriberActiveRequests(subscriberIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<FreezeRequests> list = findBySubscriberActiveRequests(subscriberIndex, count - 1, count, orderByComparator);
+        List<FreezeRequests> list = findBySubscriberActiveRequests(subscriberIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -859,10 +912,11 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
     /**
      * Returns the freeze requestses before and after the current freeze requests in the
-     * ordered set where subscriberIndex = &#63;.
+     * ordered set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param freezeRequestIndex the primary key of the current freeze requests
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next freeze requests
@@ -870,7 +924,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
      *             could not be found
      */
     @Override
-    public FreezeRequests[] findBySubscriberActiveRequests_PrevAndNext(long freezeRequestIndex, long subscriberIndex,
+    public FreezeRequests[] findBySubscriberActiveRequests_PrevAndNext(long freezeRequestIndex, long subscriberIndex, long companyId,
             OrderByComparator<FreezeRequests> orderByComparator) throws NoSuchFreezeRequestsException
     {
         FreezeRequests freezeRequests = findByPrimaryKey(freezeRequestIndex);
@@ -879,9 +933,9 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
         {
             session = openSession();
             FreezeRequests[] array = new FreezeRequestsImpl[3];
-            array[0] = getBySubscriberActiveRequests_PrevAndNext(session, freezeRequests, subscriberIndex, orderByComparator, true);
+            array[0] = getBySubscriberActiveRequests_PrevAndNext(session, freezeRequests, subscriberIndex, companyId, orderByComparator, true);
             array[1] = freezeRequests;
-            array[2] = getBySubscriberActiveRequests_PrevAndNext(session, freezeRequests, subscriberIndex, orderByComparator, false);
+            array[2] = getBySubscriberActiveRequests_PrevAndNext(session, freezeRequests, subscriberIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -896,20 +950,21 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     protected FreezeRequests getBySubscriberActiveRequests_PrevAndNext(Session session, FreezeRequests freezeRequests, long subscriberIndex,
-            OrderByComparator<FreezeRequests> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<FreezeRequests> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_FREEZEREQUESTS_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREQUESTS_SUBSCRIBERINDEX_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREQUESTS_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -984,6 +1039,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(subscriberIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(freezeRequests))
@@ -1004,14 +1060,16 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     /**
-     * Removes all the freeze requestses where subscriberIndex = &#63; from the database.
+     * Removes all the freeze requestses where subscriberIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberActiveRequests(long subscriberIndex)
+    public void removeBySubscriberActiveRequests(long subscriberIndex, long companyId)
     {
-        for (FreezeRequests freezeRequests : findBySubscriberActiveRequests(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (FreezeRequests freezeRequests : findBySubscriberActiveRequests(subscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(freezeRequests);
         }
@@ -1019,22 +1077,25 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
 
 
     /**
-     * Returns the number of freeze requestses where subscriberIndex = &#63;.
+     * Returns the number of freeze requestses where subscriberIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching freeze requestses
      */
     @Override
-    public int countBySubscriberActiveRequests(long subscriberIndex)
+    public int countBySubscriberActiveRequests(long subscriberIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberActiveRequests;
-        Object[] finderArgs = new Object[]{subscriberIndex};
+        Object[] finderArgs = new Object[]{subscriberIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_FREEZEREQUESTS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREQUESTS_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREQUESTS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1043,6 +1104,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1058,7 +1120,491 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIBERACTIVEREQUESTS_SUBSCRIBERINDEX_2 = "freezeRequests.subscriberIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERACTIVEREQUESTS_SUBSCRIBERINDEX_2 = "freezeRequests.subscriberIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERACTIVEREQUESTS_COMPANYID_2 = "freezeRequests.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the freeze requestses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching freeze requestses
+     */
+    @Override
+    public List<FreezeRequests> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the freeze requestses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeRequestsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze requestses
+     * @param end the upper bound of the range of freeze requestses (not inclusive)
+     * @return the range of matching freeze requestses
+     */
+    @Override
+    public List<FreezeRequests> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the freeze requestses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeRequestsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze requestses
+     * @param end the upper bound of the range of freeze requestses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching freeze requestses
+     */
+    @Override
+    public List<FreezeRequests> findByCompanyId(long companyId, int start, int end, OrderByComparator<FreezeRequests> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the freeze requestses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeRequestsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze requestses
+     * @param end the upper bound of the range of freeze requestses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching freeze requestses
+     */
+    @Override
+    public List<FreezeRequests> findByCompanyId(long companyId, int start, int end, OrderByComparator<FreezeRequests> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<FreezeRequests> list = null;
+        if (useFinderCache)
+        {
+            list = (List<FreezeRequests>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (FreezeRequests freezeRequests : list)
+                {
+                    if (companyId != freezeRequests.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_FREEZEREQUESTS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(FreezeRequestsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<FreezeRequests>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first freeze requests in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching freeze requests
+     * @throws NoSuchFreezeRequestsException if a matching freeze requests could not be
+     *             found
+     */
+    @Override
+    public FreezeRequests findByCompanyId_First(long companyId, OrderByComparator<FreezeRequests> orderByComparator)
+            throws NoSuchFreezeRequestsException
+    {
+        FreezeRequests freezeRequests = fetchByCompanyId_First(companyId, orderByComparator);
+        if (freezeRequests != null)
+        {
+            return freezeRequests;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchFreezeRequestsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first freeze requests in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching freeze requests, or <code>null</code> if a matching
+     *         freeze requests could not be found
+     */
+    @Override
+    public FreezeRequests fetchByCompanyId_First(long companyId, OrderByComparator<FreezeRequests> orderByComparator)
+    {
+        List<FreezeRequests> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last freeze requests in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching freeze requests
+     * @throws NoSuchFreezeRequestsException if a matching freeze requests could not be
+     *             found
+     */
+    @Override
+    public FreezeRequests findByCompanyId_Last(long companyId, OrderByComparator<FreezeRequests> orderByComparator)
+            throws NoSuchFreezeRequestsException
+    {
+        FreezeRequests freezeRequests = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (freezeRequests != null)
+        {
+            return freezeRequests;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchFreezeRequestsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last freeze requests in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching freeze requests, or <code>null</code> if a matching
+     *         freeze requests could not be found
+     */
+    @Override
+    public FreezeRequests fetchByCompanyId_Last(long companyId, OrderByComparator<FreezeRequests> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<FreezeRequests> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the freeze requestses before and after the current freeze requests in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param freezeRequestIndex the primary key of the current freeze requests
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next freeze requests
+     * @throws NoSuchFreezeRequestsException if a freeze requests with the primary key
+     *             could not be found
+     */
+    @Override
+    public FreezeRequests[] findByCompanyId_PrevAndNext(long freezeRequestIndex, long companyId, OrderByComparator<FreezeRequests> orderByComparator)
+            throws NoSuchFreezeRequestsException
+    {
+        FreezeRequests freezeRequests = findByPrimaryKey(freezeRequestIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            FreezeRequests[] array = new FreezeRequestsImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, freezeRequests, companyId, orderByComparator, true);
+            array[1] = freezeRequests;
+            array[2] = getByCompanyId_PrevAndNext(session, freezeRequests, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected FreezeRequests getByCompanyId_PrevAndNext(Session session, FreezeRequests freezeRequests, long companyId,
+            OrderByComparator<FreezeRequests> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_FREEZEREQUESTS_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(FreezeRequestsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(freezeRequests))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<FreezeRequests> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the freeze requestses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (FreezeRequests freezeRequests : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(freezeRequests);
+        }
+    }
+
+
+    /**
+     * Returns the number of freeze requestses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching freeze requestses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_FREEZEREQUESTS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "freezeRequests.companyId = ?";
 
 
     public FreezeRequestsPersistenceImpl()
@@ -1177,6 +1723,7 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
         FreezeRequests freezeRequests = new FreezeRequestsImpl();
         freezeRequests.setNew(true);
         freezeRequests.setPrimaryKey(freezeRequestIndex);
+        freezeRequests.setCompanyId(CompanyThreadLocal.getCompanyId());
         return freezeRequests;
     }
 
@@ -1617,21 +2164,30 @@ public class FreezeRequestsPersistenceImpl extends BasePersistenceImpl<FreezeReq
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindBySubscriberRequests = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberRequests",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"SubscriberIndex"}, true);
+        _finderPathWithPaginationFindBySubscriberRequests = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberRequests", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"SubscriberIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriberRequests = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriberRequests",
-                new String[]{Long.class.getName()}, new String[]{"SubscriberIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"SubscriberIndex", "companyId"}, true);
         _finderPathCountBySubscriberRequests = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberRequests",
-                new String[]{Long.class.getName()}, new String[]{"SubscriberIndex"}, false);
-        _finderPathWithPaginationFindBySubscriberActiveRequests = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findBySubscriberActiveRequests",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"SubscriberIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"SubscriberIndex", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriberActiveRequests = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberActiveRequests", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"SubscriberIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriberActiveRequests = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findBySubscriberActiveRequests", new String[]{Long.class.getName()}, new String[]{"SubscriberIndex"}, true);
+                "findBySubscriberActiveRequests", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"SubscriberIndex", "companyId"}, true);
         _finderPathCountBySubscriberActiveRequests = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberActiveRequests",
-                new String[]{Long.class.getName()}, new String[]{"SubscriberIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"SubscriberIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

@@ -72,11 +72,13 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
      * <code>SubscriberRewardPointHistory</code> interface instead.
      */
     public static final String TABLE_NAME = "subscriberrewardpointhistory";
-    public static final Object[][] TABLE_COLUMNS = {{"rewardpointhistoryindex", Types.BIGINT}, {"userindex", Types.BIGINT},
-            {"serviceoptionindex", Types.BIGINT}, {"pcoffername", Types.VARCHAR}, {"operationcode", Types.VARCHAR}, {"rewardpoints", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"rewardpointhistoryindex", Types.BIGINT},
+            {"userindex", Types.BIGINT}, {"serviceoptionindex", Types.BIGINT}, {"pcoffername", Types.VARCHAR}, {"operationcode", Types.VARCHAR},
+            {"rewardpoints", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("rewardpointhistoryindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("userindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceoptionindex", Types.BIGINT);
@@ -84,7 +86,7 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
         TABLE_COLUMNS_MAP.put("operationcode", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("rewardpoints", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table subscriberrewardpointhistory (rewardpointhistoryindex LONG not null primary key,userindex LONG,serviceoptionindex LONG,pcoffername VARCHAR(75) null,operationcode VARCHAR(75) null,rewardpoints LONG)";
+    public static final String TABLE_SQL_CREATE = "create table subscriberrewardpointhistory (companyId LONG,rewardpointhistoryindex LONG not null primary key,userindex LONG,serviceoptionindex LONG,pcoffername VARCHAR(75) null,operationcode VARCHAR(75) null,rewardpoints LONG)";
     public static final String TABLE_SQL_DROP = "drop table subscriberrewardpointhistory";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberRewardPointHistory.rewardPointHistoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY subscriberrewardpointhistory.rewardpointhistoryindex ASC";
@@ -95,12 +97,17 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long REWARDPOINTHISTORYINDEX_COLUMN_BITMASK = 2L;
+    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long REWARDPOINTHISTORYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -136,6 +143,7 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
             return null;
         }
         SubscriberRewardPointHistory model = new SubscriberRewardPointHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRewardPointHistoryIndex(soapModel.getRewardPointHistoryIndex());
         model.setUserIndex(soapModel.getUserIndex());
         model.setServiceOptionIndex(soapModel.getServiceOptionIndex());
@@ -290,6 +298,8 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
     {
         Map<String, Function<SubscriberRewardPointHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubscriberRewardPointHistory, Object>>();
         Map<String, BiConsumer<SubscriberRewardPointHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubscriberRewardPointHistory, ?>>();
+        attributeGetterFunctions.put("companyId", SubscriberRewardPointHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SubscriberRewardPointHistory, Long>) SubscriberRewardPointHistory::setCompanyId);
         attributeGetterFunctions.put("rewardPointHistoryIndex", SubscriberRewardPointHistory::getRewardPointHistoryIndex);
         attributeSetterBiConsumers.put("rewardPointHistoryIndex",
                 (BiConsumer<SubscriberRewardPointHistory, Long>) SubscriberRewardPointHistory::setRewardPointHistoryIndex);
@@ -309,6 +319,36 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
                 (BiConsumer<SubscriberRewardPointHistory, Long>) SubscriberRewardPointHistory::setRewardPoints);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -475,7 +515,7 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SubscriberRewardPointHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SubscriberRewardPointHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -503,6 +543,7 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
     public Object clone()
     {
         SubscriberRewardPointHistoryImpl subscriberRewardPointHistoryImpl = new SubscriberRewardPointHistoryImpl();
+        subscriberRewardPointHistoryImpl.setCompanyId(getCompanyId());
         subscriberRewardPointHistoryImpl.setRewardPointHistoryIndex(getRewardPointHistoryIndex());
         subscriberRewardPointHistoryImpl.setUserIndex(getUserIndex());
         subscriberRewardPointHistoryImpl.setServiceOptionIndex(getServiceOptionIndex());
@@ -598,6 +639,7 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
     public CacheModel<SubscriberRewardPointHistory> toCacheModel()
     {
         SubscriberRewardPointHistoryCacheModel subscriberRewardPointHistoryCacheModel = new SubscriberRewardPointHistoryCacheModel();
+        subscriberRewardPointHistoryCacheModel.companyId = getCompanyId();
         subscriberRewardPointHistoryCacheModel.rewardPointHistoryIndex = getRewardPointHistoryIndex();
         subscriberRewardPointHistoryCacheModel.userIndex = getUserIndex();
         subscriberRewardPointHistoryCacheModel.serviceOptionIndex = getServiceOptionIndex();
@@ -674,6 +716,7 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
         private static final Function<InvocationHandler, SubscriberRewardPointHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _rewardPointHistoryIndex;
     private long _userIndex;
     private long _serviceOptionIndex;
@@ -711,6 +754,7 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("rewardpointhistoryindex", _rewardPointHistoryIndex);
         _columnOriginalValues.put("userindex", _userIndex);
         _columnOriginalValues.put("serviceoptionindex", _serviceOptionIndex);
@@ -743,12 +787,13 @@ public class SubscriberRewardPointHistoryModelImpl extends BaseModelImpl<Subscri
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("rewardpointhistoryindex", 1L);
-        columnBitmasks.put("userindex", 2L);
-        columnBitmasks.put("serviceoptionindex", 4L);
-        columnBitmasks.put("pcoffername", 8L);
-        columnBitmasks.put("operationcode", 16L);
-        columnBitmasks.put("rewardpoints", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("rewardpointhistoryindex", 2L);
+        columnBitmasks.put("userindex", 4L);
+        columnBitmasks.put("serviceoptionindex", 8L);
+        columnBitmasks.put("pcoffername", 16L);
+        columnBitmasks.put("operationcode", 32L);
+        columnBitmasks.put("rewardpoints", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

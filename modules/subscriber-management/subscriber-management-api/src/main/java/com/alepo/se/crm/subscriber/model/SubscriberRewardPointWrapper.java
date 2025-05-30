@@ -44,6 +44,7 @@ public class SubscriberRewardPointWrapper extends BaseModelWrapper<SubscriberRew
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("rewardPointIndex", getRewardPointIndex());
         attributes.put("subscriberIndex", getSubscriberIndex());
         attributes.put("earnedDate", getEarnedDate());
@@ -57,6 +58,11 @@ public class SubscriberRewardPointWrapper extends BaseModelWrapper<SubscriberRew
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long rewardPointIndex = (Long) attributes.get("rewardPointIndex");
         if (rewardPointIndex != null)
         {
@@ -87,6 +93,18 @@ public class SubscriberRewardPointWrapper extends BaseModelWrapper<SubscriberRew
         {
             setExpired(expired);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this subscriber reward point.
+     *
+     * @return the company ID of this subscriber reward point
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -127,7 +145,12 @@ public class SubscriberRewardPointWrapper extends BaseModelWrapper<SubscriberRew
 
 
     /**
-     * Return reward point expire date in alepo format
+     * Retrieves the expiry date of the reward points as a formatted string. This method
+     * formats the expiry date according to a predefined date format and returns it as a
+     * string for display or logging purposes.
+     *
+     * @return A string representing the formatted expiry date of the reward
+     *         points. @AIGeneratedComment.
      */
     @Override
     public String getExpiryDateString()
@@ -201,6 +224,18 @@ public class SubscriberRewardPointWrapper extends BaseModelWrapper<SubscriberRew
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this subscriber reward point.
+     *
+     * @param companyId the company ID of this subscriber reward point
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

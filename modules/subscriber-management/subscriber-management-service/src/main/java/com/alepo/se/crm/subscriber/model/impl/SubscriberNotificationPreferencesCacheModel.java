@@ -64,8 +64,10 @@ public class SubscriberNotificationPreferencesCacheModel implements CacheModel<S
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(5);
-        sb.append("{eventName=");
+        StringBundler sb = new StringBundler(7);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", eventName=");
         sb.append(eventName);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -78,6 +80,7 @@ public class SubscriberNotificationPreferencesCacheModel implements CacheModel<S
     public SubscriberNotificationPreferences toEntityModel()
     {
         SubscriberNotificationPreferencesImpl subscriberNotificationPreferencesImpl = new SubscriberNotificationPreferencesImpl();
+        subscriberNotificationPreferencesImpl.setCompanyId(companyId);
         if (eventName == null)
         {
             subscriberNotificationPreferencesImpl.setEventName("");
@@ -95,6 +98,7 @@ public class SubscriberNotificationPreferencesCacheModel implements CacheModel<S
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         eventName = objectInput.readUTF();
         subscriberIndex = objectInput.readLong();
         subscriberNotificationPreferencesPK = new SubscriberNotificationPreferencesPK(eventName, subscriberIndex);
@@ -104,6 +108,7 @@ public class SubscriberNotificationPreferencesCacheModel implements CacheModel<S
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         if (eventName == null)
         {
             objectOutput.writeUTF("");
@@ -115,6 +120,7 @@ public class SubscriberNotificationPreferencesCacheModel implements CacheModel<S
         objectOutput.writeLong(subscriberIndex);
     }
 
+    public long companyId;
     public String eventName;
     public long subscriberIndex;
     public transient SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK;

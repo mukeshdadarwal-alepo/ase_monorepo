@@ -64,8 +64,10 @@ public class BillTestUsersCacheModel implements CacheModel<BillTestUsers>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(37);
-        sb.append("{id=");
+        StringBundler sb = new StringBundler(39);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", id=");
         sb.append(id);
         sb.append(", billTestTargetIndex=");
         sb.append(billTestTargetIndex);
@@ -110,6 +112,7 @@ public class BillTestUsersCacheModel implements CacheModel<BillTestUsers>, Exter
     public BillTestUsers toEntityModel()
     {
         BillTestUsersImpl billTestUsersImpl = new BillTestUsersImpl();
+        billTestUsersImpl.setCompanyId(companyId);
         billTestUsersImpl.setId(id);
         billTestUsersImpl.setBillTestTargetIndex(billTestTargetIndex);
         billTestUsersImpl.setUserIndex(userIndex);
@@ -206,6 +209,7 @@ public class BillTestUsersCacheModel implements CacheModel<BillTestUsers>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         id = objectInput.readLong();
         billTestTargetIndex = objectInput.readLong();
         userIndex = objectInput.readLong();
@@ -230,6 +234,7 @@ public class BillTestUsersCacheModel implements CacheModel<BillTestUsers>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(id);
         objectOutput.writeLong(billTestTargetIndex);
         objectOutput.writeLong(userIndex);
@@ -285,6 +290,7 @@ public class BillTestUsersCacheModel implements CacheModel<BillTestUsers>, Exter
         objectOutput.writeLong(customDate5);
     }
 
+    public long companyId;
     public long id;
     public long billTestTargetIndex;
     public long userIndex;

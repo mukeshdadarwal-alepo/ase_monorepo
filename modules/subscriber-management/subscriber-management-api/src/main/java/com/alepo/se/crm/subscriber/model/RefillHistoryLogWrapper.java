@@ -41,6 +41,7 @@ public class RefillHistoryLogWrapper extends BaseModelWrapper<RefillHistoryLog> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("refillhistoryindex", getRefillhistoryindex());
         attributes.put("pcofferid", getPcofferid());
         attributes.put("offercost", getOffercost());
@@ -61,6 +62,11 @@ public class RefillHistoryLogWrapper extends BaseModelWrapper<RefillHistoryLog> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long refillhistoryindex = (Long) attributes.get("refillhistoryindex");
         if (refillhistoryindex != null)
         {
@@ -138,6 +144,18 @@ public class RefillHistoryLogWrapper extends BaseModelWrapper<RefillHistoryLog> 
     public Long getAffiliateindex()
     {
         return model.getAffiliateindex();
+    }
+
+
+    /**
+     * Returns the company ID of this refill history log.
+     *
+     * @return the company ID of this refill history log
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -313,6 +331,18 @@ public class RefillHistoryLogWrapper extends BaseModelWrapper<RefillHistoryLog> 
     public void setAffiliateindex(Long affiliateindex)
     {
         model.setAffiliateindex(affiliateindex);
+    }
+
+
+    /**
+     * Sets the company ID of this refill history log.
+     *
+     * @param companyId the company ID of this refill history log
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

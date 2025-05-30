@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.ChatbotLogs;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface ChatbotLogsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -231,12 +232,28 @@ public interface ChatbotLogsLocalService extends BaseLocalService, PersistedMode
     public ChatbotLogs fetchChatbotLogs(long chatbotLogIndex);
 
 
+    /**
+     * Retrieves a list of ChatbotLogs entities based on the provided subscriberId. This
+     * method is typically used to fetch all chatbot interaction logs for a specific
+     * subscriber.
+     *
+     * @param subscriberId The unique identifier of the subscriber whose logs are to be
+     *            retrieved.
+     * @return A list of ChatbotLogs entities associated with the given subscriberId. If
+     *         no logs are found, an empty list is returned. @AIGeneratedComment.
+     */
     public List<ChatbotLogs> findBySubscriberId(String subscriberId);
 
 
     /**
-     * @param SubscriberIndex
-     * @return
+     * Fetches chatbot logs by a numeric subscriber index. This method is useful when logs
+     * are indexed by a numeric ID rather than a string-based subscriber ID.
+     *
+     * @param SubscriberIndex The index of the subscriber for which to retrieve the
+     *            chatbot logs.
+     * @return A list of ChatbotLogs entities that correspond to the specified
+     *         SubscriberIndex. If no logs are found, an empty list is
+     *         returned. @AIGeneratedComment.
      */
     public List<ChatbotLogs> findBySubscriberIndex(long SubscriberIndex);
 

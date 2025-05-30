@@ -44,6 +44,7 @@ public class CreditTransferHistoryWrapper extends BaseModelWrapper<CreditTransfe
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("historyIndex", getHistoryIndex());
         attributes.put("sourceSubscriberIndex", getSourceSubscriberIndex());
         attributes.put("destSubscriberIndex", getDestSubscriberIndex());
@@ -63,6 +64,11 @@ public class CreditTransferHistoryWrapper extends BaseModelWrapper<CreditTransfe
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long historyIndex = (Long) attributes.get("historyIndex");
         if (historyIndex != null)
         {
@@ -159,6 +165,18 @@ public class CreditTransferHistoryWrapper extends BaseModelWrapper<CreditTransfe
     public String getComments()
     {
         return model.getComments();
+    }
+
+
+    /**
+     * Returns the company ID of this credit transfer history.
+     *
+     * @return the company ID of this credit transfer history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -322,6 +340,18 @@ public class CreditTransferHistoryWrapper extends BaseModelWrapper<CreditTransfe
     public void setComments(String comments)
     {
         model.setComments(comments);
+    }
+
+
+    /**
+     * Sets the company ID of this credit transfer history.
+     *
+     * @param companyId the company ID of this credit transfer history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

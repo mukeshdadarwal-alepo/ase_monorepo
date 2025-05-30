@@ -34,6 +34,7 @@ public class SubscriberNotificationPreferencesSoap implements Serializable
     public static SubscriberNotificationPreferencesSoap toSoapModel(SubscriberNotificationPreferences model)
     {
         SubscriberNotificationPreferencesSoap soapModel = new SubscriberNotificationPreferencesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setEventName(model.getEventName());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         return soapModel;
@@ -99,6 +100,18 @@ public class SubscriberNotificationPreferencesSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public String getEventName()
     {
         return _eventName;
@@ -122,6 +135,7 @@ public class SubscriberNotificationPreferencesSoap implements Serializable
         _subscriberIndex = subscriberIndex;
     }
 
+    private long _companyId;
     private String _eventName;
     private long _subscriberIndex;
 }

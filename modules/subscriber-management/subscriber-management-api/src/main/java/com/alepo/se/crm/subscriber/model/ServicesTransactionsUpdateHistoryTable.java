@@ -30,6 +30,8 @@ public class ServicesTransactionsUpdateHistoryTable extends BaseTable<ServicesTr
 {
 
     public static final ServicesTransactionsUpdateHistoryTable INSTANCE = new ServicesTransactionsUpdateHistoryTable();
+    public final Column<ServicesTransactionsUpdateHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT,
+            Column.FLAG_DEFAULT);
     public final Column<ServicesTransactionsUpdateHistoryTable, Long> historyIndex = createColumn("historyIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ServicesTransactionsUpdateHistoryTable, Long> serviceTransactionIndex = createColumn("ServiceTransactionIndex", Long.class,
@@ -144,6 +146,12 @@ public class ServicesTransactionsUpdateHistoryTable extends BaseTable<ServicesTr
             Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<ServicesTransactionsUpdateHistoryTable, Integer> LasthistoryIndex = createColumn("LasthistoryIndex", Integer.class,
             Types.INTEGER, Column.FLAG_DEFAULT);
+    public final Column<ServicesTransactionsUpdateHistoryTable, String> taxExemptionCode = createColumn("TaxExemptionCode", String.class,
+            Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<ServicesTransactionsUpdateHistoryTable, String> taxSitusRule = createColumn("TaxSitusRule", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
+    public final Column<ServicesTransactionsUpdateHistoryTable, String> regulatoryCode = createColumn("RegulatoryCode", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
 
 
     private ServicesTransactionsUpdateHistoryTable()

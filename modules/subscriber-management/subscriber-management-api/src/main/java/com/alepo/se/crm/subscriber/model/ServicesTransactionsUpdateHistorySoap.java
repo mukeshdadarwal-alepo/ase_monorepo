@@ -33,6 +33,7 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable
     public static ServicesTransactionsUpdateHistorySoap toSoapModel(ServicesTransactionsUpdateHistory model)
     {
         ServicesTransactionsUpdateHistorySoap soapModel = new ServicesTransactionsUpdateHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setHistoryIndex(model.getHistoryIndex());
         soapModel.setServiceTransactionIndex(model.getServiceTransactionIndex());
         soapModel.setServiceIndex(model.getServiceIndex());
@@ -90,6 +91,9 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable
         soapModel.setLastModify(model.getLastModify());
         soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
         soapModel.setLasthistoryIndex(model.getLasthistoryIndex());
+        soapModel.setTaxExemptionCode(model.getTaxExemptionCode());
+        soapModel.setTaxSitusRule(model.getTaxSitusRule());
+        soapModel.setRegulatoryCode(model.getRegulatoryCode());
         return soapModel;
     }
 
@@ -149,6 +153,18 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setHistoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -835,6 +851,43 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable
         _LasthistoryIndex = LasthistoryIndex;
     }
 
+
+    public String getTaxExemptionCode()
+    {
+        return _taxExemptionCode;
+    }
+
+
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        _taxExemptionCode = taxExemptionCode;
+    }
+
+
+    public String getTaxSitusRule()
+    {
+        return _taxSitusRule;
+    }
+
+
+    public void setTaxSitusRule(String taxSitusRule)
+    {
+        _taxSitusRule = taxSitusRule;
+    }
+
+
+    public String getRegulatoryCode()
+    {
+        return _regulatoryCode;
+    }
+
+
+    public void setRegulatoryCode(String regulatoryCode)
+    {
+        _regulatoryCode = regulatoryCode;
+    }
+
+    private long _companyId;
     private long _historyIndex;
     private Long _serviceTransactionIndex;
     private int _serviceIndex;
@@ -892,4 +945,7 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable
     private Date _LastModify;
     private int _SubscriptionIndex;
     private int _LasthistoryIndex;
+    private String _taxExemptionCode;
+    private String _taxSitusRule;
+    private String _regulatoryCode;
 }

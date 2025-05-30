@@ -12,6 +12,7 @@
 package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -36,7 +37,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ManualPromotionModel extends BaseModel<ManualPromotion>
+public interface ManualPromotionModel extends BaseModel<ManualPromotion>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface ManualPromotionModel extends BaseModel<ManualPromotion>
      * @param primaryKey the primary key of this manual promotion
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this manual promotion.
+     *
+     * @return the company ID of this manual promotion
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this manual promotion.
+     *
+     * @param companyId the company ID of this manual promotion
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

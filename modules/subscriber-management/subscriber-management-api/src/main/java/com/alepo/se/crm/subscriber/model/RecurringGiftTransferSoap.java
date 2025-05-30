@@ -33,6 +33,7 @@ public class RecurringGiftTransferSoap implements Serializable
     public static RecurringGiftTransferSoap toSoapModel(RecurringGiftTransfer model)
     {
         RecurringGiftTransferSoap soapModel = new RecurringGiftTransferSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecurringGiftTransferIndex(model.getRecurringGiftTransferIndex());
         soapModel.setGifterSubscriptionIdentifier(model.getGifterSubscriptionIdentifier());
         soapModel.setGifterSubscriberIndex(model.getGifterSubscriberIndex());
@@ -105,6 +106,18 @@ public class RecurringGiftTransferSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRecurringGiftTransferIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -263,6 +276,7 @@ public class RecurringGiftTransferSoap implements Serializable
         _comments = comments;
     }
 
+    private long _companyId;
     private long _recurringGiftTransferIndex;
     private String _gifterSubscriptionIdentifier;
     private long _gifterSubscriberIndex;

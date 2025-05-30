@@ -62,8 +62,10 @@ public class SubscriberRewardPointHistoryCacheModel implements CacheModel<Subscr
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{rewardPointHistoryIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", rewardPointHistoryIndex=");
         sb.append(rewardPointHistoryIndex);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -84,6 +86,7 @@ public class SubscriberRewardPointHistoryCacheModel implements CacheModel<Subscr
     public SubscriberRewardPointHistory toEntityModel()
     {
         SubscriberRewardPointHistoryImpl subscriberRewardPointHistoryImpl = new SubscriberRewardPointHistoryImpl();
+        subscriberRewardPointHistoryImpl.setCompanyId(companyId);
         subscriberRewardPointHistoryImpl.setRewardPointHistoryIndex(rewardPointHistoryIndex);
         subscriberRewardPointHistoryImpl.setUserIndex(userIndex);
         subscriberRewardPointHistoryImpl.setServiceOptionIndex(serviceOptionIndex);
@@ -112,6 +115,7 @@ public class SubscriberRewardPointHistoryCacheModel implements CacheModel<Subscr
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         rewardPointHistoryIndex = objectInput.readLong();
         userIndex = objectInput.readLong();
         serviceOptionIndex = objectInput.readLong();
@@ -124,6 +128,7 @@ public class SubscriberRewardPointHistoryCacheModel implements CacheModel<Subscr
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(rewardPointHistoryIndex);
         objectOutput.writeLong(userIndex);
         objectOutput.writeLong(serviceOptionIndex);
@@ -146,6 +151,7 @@ public class SubscriberRewardPointHistoryCacheModel implements CacheModel<Subscr
         objectOutput.writeLong(rewardPoints);
     }
 
+    public long companyId;
     public long rewardPointHistoryIndex;
     public long userIndex;
     public long serviceOptionIndex;

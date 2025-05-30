@@ -62,8 +62,10 @@ public class SubscriptionIdentifierCacheModel implements CacheModel<Subscription
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{subscriptionIdentifierIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", subscriptionIdentifierIndex=");
         sb.append(subscriptionIdentifierIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -82,6 +84,7 @@ public class SubscriptionIdentifierCacheModel implements CacheModel<Subscription
     public SubscriptionIdentifier toEntityModel()
     {
         SubscriptionIdentifierImpl subscriptionIdentifierImpl = new SubscriptionIdentifierImpl();
+        subscriptionIdentifierImpl.setCompanyId(companyId);
         subscriptionIdentifierImpl.setSubscriptionIdentifierIndex(subscriptionIdentifierIndex);
         subscriptionIdentifierImpl.setSubscriberIndex(subscriberIndex);
         if (identifierKey == null)
@@ -109,6 +112,7 @@ public class SubscriptionIdentifierCacheModel implements CacheModel<Subscription
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         subscriptionIdentifierIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         identifierKey = objectInput.readUTF();
@@ -120,6 +124,7 @@ public class SubscriptionIdentifierCacheModel implements CacheModel<Subscription
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(subscriptionIdentifierIndex);
         objectOutput.writeLong(subscriberIndex);
         if (identifierKey == null)
@@ -148,6 +153,7 @@ public class SubscriptionIdentifierCacheModel implements CacheModel<Subscription
         }
     }
 
+    public long companyId;
     public long subscriptionIdentifierIndex;
     public long subscriberIndex;
     public String identifierKey;

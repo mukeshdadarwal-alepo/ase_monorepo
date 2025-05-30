@@ -73,14 +73,16 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
      * instead.
      */
     public static final String TABLE_NAME = "bankinstances";
-    public static final Object[][] TABLE_COLUMNS = {{"bankInstanceIndex", Types.BIGINT}, {"subscriptionIndex", Types.BIGINT},
-            {"BankTypeIndex", Types.BIGINT}, {"crmSystemId", Types.VARCHAR}, {"balance", Types.DOUBLE}, {"accumulatedUsage", Types.DOUBLE},
-            {"startDate", Types.TIMESTAMP}, {"validityDate", Types.TIMESTAMP}, {"AssociatedServices", Types.VARCHAR}, {"CreditLimit", Types.DOUBLE},
-            {"creditLine", Types.DOUBLE}, {"isUnlimitedBank", Types.INTEGER}, {"subscriptionIdentifierIndex", Types.BIGINT},
-            {"features", Types.VARCHAR}, {"previousBalance", Types.DOUBLE}, {"recurringBalance", Types.DOUBLE}, {"reservedUnits", Types.DOUBLE}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"bankInstanceIndex", Types.BIGINT},
+            {"subscriptionIndex", Types.BIGINT}, {"BankTypeIndex", Types.BIGINT}, {"crmSystemId", Types.VARCHAR}, {"balance", Types.DOUBLE},
+            {"accumulatedUsage", Types.DOUBLE}, {"startDate", Types.TIMESTAMP}, {"validityDate", Types.TIMESTAMP},
+            {"AssociatedServices", Types.VARCHAR}, {"CreditLimit", Types.DOUBLE}, {"creditLine", Types.DOUBLE}, {"isUnlimitedBank", Types.INTEGER},
+            {"subscriptionIdentifierIndex", Types.BIGINT}, {"features", Types.VARCHAR}, {"previousBalance", Types.DOUBLE},
+            {"recurringBalance", Types.DOUBLE}, {"reservedUnits", Types.DOUBLE}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("bankInstanceIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriptionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("BankTypeIndex", Types.BIGINT);
@@ -99,7 +101,7 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         TABLE_COLUMNS_MAP.put("recurringBalance", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("reservedUnits", Types.DOUBLE);
     }
-    public static final String TABLE_SQL_CREATE = "create table bankinstances (bankInstanceIndex LONG not null primary key,subscriptionIndex LONG,BankTypeIndex LONG,crmSystemId VARCHAR(75) null,balance DOUBLE,accumulatedUsage DOUBLE,startDate DATE null,validityDate DATE null,AssociatedServices VARCHAR(75) null,CreditLimit DOUBLE,creditLine DOUBLE,isUnlimitedBank INTEGER,subscriptionIdentifierIndex LONG,features VARCHAR(75) null,previousBalance DOUBLE,recurringBalance DOUBLE,reservedUnits DOUBLE)";
+    public static final String TABLE_SQL_CREATE = "create table bankinstances (companyId LONG,bankInstanceIndex LONG not null primary key,subscriptionIndex LONG,BankTypeIndex LONG,crmSystemId VARCHAR(75) null,balance DOUBLE,accumulatedUsage DOUBLE,startDate DATE null,validityDate DATE null,AssociatedServices VARCHAR(75) null,CreditLimit DOUBLE,creditLine DOUBLE,isUnlimitedBank INTEGER,subscriptionIdentifierIndex LONG,features VARCHAR(75) null,previousBalance DOUBLE,recurringBalance DOUBLE,reservedUnits DOUBLE)";
     public static final String TABLE_SQL_DROP = "drop table bankinstances";
     public static final String ORDER_BY_JPQL = " ORDER BY bankInstances.bankInstanceIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY bankinstances.bankInstanceIndex ASC";
@@ -125,22 +127,27 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CRMSYSTEMID_COLUMN_BITMASK = 8L;
+    public static final long COMPANYID_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIPTIONIDENTIFIERINDEX_COLUMN_BITMASK = 16L;
+    public static final long CRMSYSTEMID_COLUMN_BITMASK = 16L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long VALIDITYDATE_COLUMN_BITMASK = 32L;
+    public static final long SUBSCRIPTIONIDENTIFIERINDEX_COLUMN_BITMASK = 32L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long BANKINSTANCEINDEX_COLUMN_BITMASK = 64L;
+    public static final long VALIDITYDATE_COLUMN_BITMASK = 64L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long BANKINSTANCEINDEX_COLUMN_BITMASK = 128L;
 
 
     /**
@@ -176,6 +183,7 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
             return null;
         }
         BankInstances model = new BankInstancesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setBankInstanceIndex(soapModel.getBankInstanceIndex());
         model.setSubscriptionIndex(soapModel.getSubscriptionIndex());
         model.setBankTypeIndex(soapModel.getBankTypeIndex());
@@ -339,6 +347,8 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
     {
         Map<String, Function<BankInstances, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<BankInstances, Object>>();
         Map<String, BiConsumer<BankInstances, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<BankInstances, ?>>();
+        attributeGetterFunctions.put("companyId", BankInstances::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<BankInstances, Long>) BankInstances::setCompanyId);
         attributeGetterFunctions.put("bankInstanceIndex", BankInstances::getBankInstanceIndex);
         attributeSetterBiConsumers.put("bankInstanceIndex", (BiConsumer<BankInstances, Long>) BankInstances::setBankInstanceIndex);
         attributeGetterFunctions.put("subscriptionIndex", BankInstances::getSubscriptionIndex);
@@ -376,6 +386,36 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         attributeSetterBiConsumers.put("reservedUnits", (BiConsumer<BankInstances, Double>) BankInstances::setReservedUnits);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -813,7 +853,7 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, BankInstances.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), BankInstances.class.getName(), getPrimaryKey());
     }
 
 
@@ -841,6 +881,7 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
     public Object clone()
     {
         BankInstancesImpl bankInstancesImpl = new BankInstancesImpl();
+        bankInstancesImpl.setCompanyId(getCompanyId());
         bankInstancesImpl.setBankInstanceIndex(getBankInstanceIndex());
         bankInstancesImpl.setSubscriptionIndex(getSubscriptionIndex());
         bankInstancesImpl.setBankTypeIndex(getBankTypeIndex());
@@ -947,6 +988,7 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
     public CacheModel<BankInstances> toCacheModel()
     {
         BankInstancesCacheModel bankInstancesCacheModel = new BankInstancesCacheModel();
+        bankInstancesCacheModel.companyId = getCompanyId();
         bankInstancesCacheModel.bankInstanceIndex = getBankInstanceIndex();
         bankInstancesCacheModel.subscriptionIndex = getSubscriptionIndex();
         bankInstancesCacheModel.bankTypeIndex = getBankTypeIndex();
@@ -1075,6 +1117,7 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         private static final Function<InvocationHandler, BankInstances> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _bankInstanceIndex;
     private long _subscriptionIndex;
     private long _bankTypeIndex;
@@ -1123,6 +1166,7 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("bankInstanceIndex", _bankInstanceIndex);
         _columnOriginalValues.put("subscriptionIndex", _subscriptionIndex);
         _columnOriginalValues.put("BankTypeIndex", _bankTypeIndex);
@@ -1163,23 +1207,24 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("bankInstanceIndex", 1L);
-        columnBitmasks.put("subscriptionIndex", 2L);
-        columnBitmasks.put("BankTypeIndex", 4L);
-        columnBitmasks.put("crmSystemId", 8L);
-        columnBitmasks.put("balance", 16L);
-        columnBitmasks.put("accumulatedUsage", 32L);
-        columnBitmasks.put("startDate", 64L);
-        columnBitmasks.put("validityDate", 128L);
-        columnBitmasks.put("AssociatedServices", 256L);
-        columnBitmasks.put("CreditLimit", 512L);
-        columnBitmasks.put("creditLine", 1024L);
-        columnBitmasks.put("isUnlimitedBank", 2048L);
-        columnBitmasks.put("subscriptionIdentifierIndex", 4096L);
-        columnBitmasks.put("features", 8192L);
-        columnBitmasks.put("previousBalance", 16384L);
-        columnBitmasks.put("recurringBalance", 32768L);
-        columnBitmasks.put("reservedUnits", 65536L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("bankInstanceIndex", 2L);
+        columnBitmasks.put("subscriptionIndex", 4L);
+        columnBitmasks.put("BankTypeIndex", 8L);
+        columnBitmasks.put("crmSystemId", 16L);
+        columnBitmasks.put("balance", 32L);
+        columnBitmasks.put("accumulatedUsage", 64L);
+        columnBitmasks.put("startDate", 128L);
+        columnBitmasks.put("validityDate", 256L);
+        columnBitmasks.put("AssociatedServices", 512L);
+        columnBitmasks.put("CreditLimit", 1024L);
+        columnBitmasks.put("creditLine", 2048L);
+        columnBitmasks.put("isUnlimitedBank", 4096L);
+        columnBitmasks.put("subscriptionIdentifierIndex", 8192L);
+        columnBitmasks.put("features", 16384L);
+        columnBitmasks.put("previousBalance", 32768L);
+        columnBitmasks.put("recurringBalance", 65536L);
+        columnBitmasks.put("reservedUnits", 131072L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

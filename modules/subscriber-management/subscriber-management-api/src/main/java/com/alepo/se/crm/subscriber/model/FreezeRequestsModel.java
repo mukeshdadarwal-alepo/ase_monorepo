@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface FreezeRequestsModel extends BaseModel<FreezeRequests>
+public interface FreezeRequestsModel extends BaseModel<FreezeRequests>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface FreezeRequestsModel extends BaseModel<FreezeRequests>
      * @param primaryKey the primary key of this freeze requests
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this freeze requests.
+     *
+     * @return the company ID of this freeze requests
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this freeze requests.
+     *
+     * @param companyId the company ID of this freeze requests
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

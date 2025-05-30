@@ -33,6 +33,7 @@ public class BankInstancesSoap implements Serializable
     public static BankInstancesSoap toSoapModel(BankInstances model)
     {
         BankInstancesSoap soapModel = new BankInstancesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBankInstanceIndex(model.getBankInstanceIndex());
         soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
         soapModel.setBankTypeIndex(model.getBankTypeIndex());
@@ -109,6 +110,18 @@ public class BankInstancesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setBankInstanceIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -315,6 +328,7 @@ public class BankInstancesSoap implements Serializable
         _reservedUnits = reservedUnits;
     }
 
+    private long _companyId;
     private long _bankInstanceIndex;
     private long _subscriptionIndex;
     private long _bankTypeIndex;

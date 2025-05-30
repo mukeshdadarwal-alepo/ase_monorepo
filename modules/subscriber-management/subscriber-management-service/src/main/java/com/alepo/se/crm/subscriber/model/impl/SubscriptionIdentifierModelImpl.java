@@ -72,18 +72,20 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
      * <code>SubscriptionIdentifier</code> interface instead.
      */
     public static final String TABLE_NAME = "subscriptionIdentifier";
-    public static final Object[][] TABLE_COLUMNS = {{"subscriptionIdentifierIndex", Types.BIGINT}, {"subscriberIndex", Types.BIGINT},
-            {"identifierKey", Types.VARCHAR}, {"identifierValue", Types.VARCHAR}, {"subscriptionType", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"subscriptionIdentifierIndex", Types.BIGINT},
+            {"subscriberIndex", Types.BIGINT}, {"identifierKey", Types.VARCHAR}, {"identifierValue", Types.VARCHAR},
+            {"subscriptionType", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriptionIdentifierIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("identifierKey", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("identifierValue", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("subscriptionType", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table subscriptionIdentifier (subscriptionIdentifierIndex LONG not null primary key,subscriberIndex LONG,identifierKey VARCHAR(75) null,identifierValue VARCHAR(75) null,subscriptionType VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table subscriptionIdentifier (companyId LONG,subscriptionIdentifierIndex LONG not null primary key,subscriberIndex LONG,identifierKey VARCHAR(75) null,identifierValue VARCHAR(75) null,subscriptionType VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table subscriptionIdentifier";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriptionIdentifier.subscriptionIdentifierIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY subscriptionIdentifier.subscriptionIdentifierIndex ASC";
@@ -94,27 +96,32 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long IDENTIFIERKEY_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long IDENTIFIERVALUE_COLUMN_BITMASK = 2L;
+    public static final long IDENTIFIERKEY_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 4L;
+    public static final long IDENTIFIERVALUE_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIPTIONTYPE_COLUMN_BITMASK = 8L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIPTIONIDENTIFIERINDEX_COLUMN_BITMASK = 16L;
+    public static final long SUBSCRIPTIONTYPE_COLUMN_BITMASK = 16L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SUBSCRIPTIONIDENTIFIERINDEX_COLUMN_BITMASK = 32L;
 
 
     /**
@@ -150,6 +157,7 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
             return null;
         }
         SubscriptionIdentifier model = new SubscriptionIdentifierImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSubscriptionIdentifierIndex(soapModel.getSubscriptionIdentifierIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setIdentifierKey(soapModel.getIdentifierKey());
@@ -303,6 +311,8 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
     {
         Map<String, Function<SubscriptionIdentifier, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubscriptionIdentifier, Object>>();
         Map<String, BiConsumer<SubscriptionIdentifier, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubscriptionIdentifier, ?>>();
+        attributeGetterFunctions.put("companyId", SubscriptionIdentifier::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SubscriptionIdentifier, Long>) SubscriptionIdentifier::setCompanyId);
         attributeGetterFunctions.put("subscriptionIdentifierIndex", SubscriptionIdentifier::getSubscriptionIdentifierIndex);
         attributeSetterBiConsumers.put("subscriptionIdentifierIndex",
                 (BiConsumer<SubscriptionIdentifier, Long>) SubscriptionIdentifier::setSubscriptionIdentifierIndex);
@@ -316,6 +326,36 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
         attributeSetterBiConsumers.put("subscriptionType", (BiConsumer<SubscriptionIdentifier, String>) SubscriptionIdentifier::setSubscriptionType);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -496,7 +536,7 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SubscriptionIdentifier.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SubscriptionIdentifier.class.getName(), getPrimaryKey());
     }
 
 
@@ -524,6 +564,7 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
     public Object clone()
     {
         SubscriptionIdentifierImpl subscriptionIdentifierImpl = new SubscriptionIdentifierImpl();
+        subscriptionIdentifierImpl.setCompanyId(getCompanyId());
         subscriptionIdentifierImpl.setSubscriptionIdentifierIndex(getSubscriptionIdentifierIndex());
         subscriptionIdentifierImpl.setSubscriberIndex(getSubscriberIndex());
         subscriptionIdentifierImpl.setIdentifierKey(getIdentifierKey());
@@ -618,6 +659,7 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
     public CacheModel<SubscriptionIdentifier> toCacheModel()
     {
         SubscriptionIdentifierCacheModel subscriptionIdentifierCacheModel = new SubscriptionIdentifierCacheModel();
+        subscriptionIdentifierCacheModel.companyId = getCompanyId();
         subscriptionIdentifierCacheModel.subscriptionIdentifierIndex = getSubscriptionIdentifierIndex();
         subscriptionIdentifierCacheModel.subscriberIndex = getSubscriberIndex();
         subscriptionIdentifierCacheModel.identifierKey = getIdentifierKey();
@@ -694,6 +736,7 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
         private static final Function<InvocationHandler, SubscriptionIdentifier> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _subscriptionIdentifierIndex;
     private long _subscriberIndex;
     private String _identifierKey;
@@ -729,6 +772,7 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("subscriptionIdentifierIndex", _subscriptionIdentifierIndex);
         _columnOriginalValues.put("subscriberIndex", _subscriberIndex);
         _columnOriginalValues.put("identifierKey", _identifierKey);
@@ -748,11 +792,12 @@ public class SubscriptionIdentifierModelImpl extends BaseModelImpl<SubscriptionI
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("subscriptionIdentifierIndex", 1L);
-        columnBitmasks.put("subscriberIndex", 2L);
-        columnBitmasks.put("identifierKey", 4L);
-        columnBitmasks.put("identifierValue", 8L);
-        columnBitmasks.put("subscriptionType", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("subscriptionIdentifierIndex", 2L);
+        columnBitmasks.put("subscriberIndex", 4L);
+        columnBitmasks.put("identifierKey", 8L);
+        columnBitmasks.put("identifierValue", 16L);
+        columnBitmasks.put("subscriptionType", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

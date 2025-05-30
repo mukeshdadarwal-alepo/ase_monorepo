@@ -28,6 +28,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -116,7 +117,8 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     {
         return manageSubscriptionIdentifierEntity(serviceParameter, identifierValue, servicesTransaction, true);
     }
-    
+
+
     public SubscriptionIdentifier manageSubscriptionIdentifierEntity(ServiceParameters addonParams, String identifierValue,
             SwitchProductConfigEOPDetails switchTransaction, boolean isDependentRequest)
             throws PortalException, SystemException, AlepoRollBackException
@@ -339,6 +341,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
         }
     }
 
+
     private void updateDependantServicesTransaction(String identifierKey, String newIdentifierValue, SwitchProductConfigEOPDetails primaryTransaction,
             ServiceParameters serviceParams, long newSubscriptionIdentifierIndex)
     {
@@ -380,6 +383,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
         SwitchProductConfigEOPDetailsLocalServiceUtil.storeParameterValue(identifierValue, serviceTransactionColumn, "SwitchProductConfigEOPDetails",
                 switchTransaction);
     }
+
 
     /**
      * Updates the store with the given identifier value in the specified service
@@ -426,7 +430,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
             logger.debug("Searching for subscriptionIdentifier with values - subscriberIndex :" + subscriberIndex + ", identifierKey:" + identifierKey
                     + ", identifierValue:" + identifierValue + " , subscriptionType:" + subscriptionType);
             subscriptionIdentifier = subscriptionIdentifierPersistence.findBySubscriberIdentifierAndSubscriptionType(subscriberIndex, identifierKey,
-                    identifierValue, subscriptionType);
+                    identifierValue, subscriptionType, CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchSubscriptionIdentifierException | SystemException e)
         {
@@ -485,7 +489,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
             try
             {
                 subscriptionIdentifier = subscriptionIdentifierPersistence.findBySubscriberIdentifierAndSubscriptionType(subscriberIndex,
-                        identifierKey, identifierValue, subscriptionType);
+                        identifierKey, identifierValue, subscriptionType, CompanyThreadLocal.getCompanyId());
             }
             catch (NoSuchSubscriptionIdentifierException | SystemException e)
             {
@@ -600,7 +604,8 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
         List<SubscriptionIdentifier> list = new ArrayList<>();
         try
         {
-            list = subscriptionIdentifierPersistence.findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType);
+            list = subscriptionIdentifierPersistence.findBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -628,7 +633,8 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     {
         try
         {
-            return subscriptionIdentifierPersistence.findBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue);
+            return subscriptionIdentifierPersistence.findBySubscriberAndIdentifier(subscriberIndex, identifierKey, identifierValue,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchSubscriptionIdentifierException | SystemException e)
         {
@@ -655,7 +661,8 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     {
         try
         {
-            return subscriptionIdentifierPersistence.findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey);
+            return subscriptionIdentifierPersistence.findBySubscriberAndIdentifierKey(subscriberIndex, identifierKey,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -681,7 +688,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     {
         try
         {
-            return subscriptionIdentifierPersistence.findByIdentifierKeyAndValue(identifierKey, identifierValue);
+            return subscriptionIdentifierPersistence.findByIdentifierKeyAndValue(identifierKey, identifierValue, CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchSubscriptionIdentifierException | SystemException e)
         {
@@ -708,7 +715,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
         List<SubscriptionIdentifier> list = new ArrayList<>();
         try
         {
-            list = subscriptionIdentifierPersistence.findBySubscriberIndex(subscriberIndex);
+            list = subscriptionIdentifierPersistence.findBySubscriberIndex(subscriberIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -906,7 +913,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     {
         try
         {
-            return subscriptionIdentifierPersistence.findByIdentifierValue(IdentifierValue);
+            return subscriptionIdentifierPersistence.findByIdentifierValue(IdentifierValue, CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchSubscriptionIdentifierException | SystemException e)
         {

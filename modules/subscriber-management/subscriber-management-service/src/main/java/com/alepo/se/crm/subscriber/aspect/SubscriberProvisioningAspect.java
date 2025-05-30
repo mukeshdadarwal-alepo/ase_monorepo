@@ -6,6 +6,8 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -82,6 +84,10 @@ public class SubscriberProvisioningAspect
             ProvisioningAdviceHelper.checkProvisioningForUpdateOperation(subscriber, detailedCompareResult);
             logger.info(" provisioningService 2");
         }
+        DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+        context.setValue(Subscriber.class.getName(), subscriber);
+        context.setValue("detailedCompareResult", detailedCompareResult);
+        context.setValue("event.update", !detailedCompareResult.isEmpty());
         return proceed;
     }
 }

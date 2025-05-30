@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -94,20 +95,22 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
 
     /**
-     * Returns all the chatbot logses where subscriberId = &#63;.
+     * Returns all the chatbot logses where subscriberId = &#63; and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the matching chatbot logses
      */
     @Override
-    public List<ChatbotLogs> findBySubscriberId(String subscriberId)
+    public List<ChatbotLogs> findBySubscriberId(String subscriberId, long companyId)
     {
-        return findBySubscriberId(subscriberId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberId(subscriberId, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the chatbot logses where subscriberId = &#63;.
+     * Returns a range of all the chatbot logses where subscriberId = &#63; and companyId
+     * = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,19 +124,21 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * </p>
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @return the range of matching chatbot logses
      */
     @Override
-    public List<ChatbotLogs> findBySubscriberId(String subscriberId, int start, int end)
+    public List<ChatbotLogs> findBySubscriberId(String subscriberId, long companyId, int start, int end)
     {
-        return findBySubscriberId(subscriberId, start, end, null);
+        return findBySubscriberId(subscriberId, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the chatbot logses where subscriberId = &#63;.
+     * Returns an ordered range of all the chatbot logses where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -147,6 +152,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * </p>
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -154,14 +160,16 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * @return the ordered range of matching chatbot logses
      */
     @Override
-    public List<ChatbotLogs> findBySubscriberId(String subscriberId, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator)
+    public List<ChatbotLogs> findBySubscriberId(String subscriberId, long companyId, int start, int end,
+            OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        return findBySubscriberId(subscriberId, start, end, orderByComparator, true);
+        return findBySubscriberId(subscriberId, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the chatbot logses where subscriberId = &#63;.
+     * Returns an ordered range of all the chatbot logses where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -175,6 +183,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * </p>
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -183,8 +192,8 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * @return the ordered range of matching chatbot logses
      */
     @Override
-    public List<ChatbotLogs> findBySubscriberId(String subscriberId, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator,
-            boolean useFinderCache)
+    public List<ChatbotLogs> findBySubscriberId(String subscriberId, long companyId, int start, int end,
+            OrderByComparator<ChatbotLogs> orderByComparator, boolean useFinderCache)
     {
         subscriberId = Objects.toString(subscriberId, "");
         FinderPath finderPath = null;
@@ -194,13 +203,13 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriberId;
-                finderArgs = new Object[]{subscriberId};
+                finderArgs = new Object[]{subscriberId, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriberId;
-            finderArgs = new Object[]{subscriberId, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriberId, companyId, start, end, orderByComparator};
         }
         List<ChatbotLogs> list = null;
         if (useFinderCache)
@@ -210,7 +219,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
             {
                 for (ChatbotLogs chatbotLogs : list)
                 {
-                    if (!subscriberId.equals(chatbotLogs.getSubscriberId()))
+                    if (!subscriberId.equals(chatbotLogs.getSubscriberId()) || (companyId != chatbotLogs.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -223,11 +232,11 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_CHATBOTLOGS_WHERE);
             boolean bindSubscriberId = false;
@@ -240,6 +249,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
                 bindSubscriberId = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERID_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -259,6 +269,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
                 {
                     queryPos.add(subscriberId);
                 }
+                queryPos.add(companyId);
                 list = (List<ChatbotLogs>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -280,45 +291,51 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
 
     /**
-     * Returns the first chatbot logs in the ordered set where subscriberId = &#63;.
+     * Returns the first chatbot logs in the ordered set where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching chatbot logs
      * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
      */
     @Override
-    public ChatbotLogs findBySubscriberId_First(String subscriberId, OrderByComparator<ChatbotLogs> orderByComparator)
+    public ChatbotLogs findBySubscriberId_First(String subscriberId, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
             throws NoSuchChatbotLogsException
     {
-        ChatbotLogs chatbotLogs = fetchBySubscriberId_First(subscriberId, orderByComparator);
+        ChatbotLogs chatbotLogs = fetchBySubscriberId_First(subscriberId, companyId, orderByComparator);
         if (chatbotLogs != null)
         {
             return chatbotLogs;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberId=");
         sb.append(subscriberId);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchChatbotLogsException(sb.toString());
     }
 
 
     /**
-     * Returns the first chatbot logs in the ordered set where subscriberId = &#63;.
+     * Returns the first chatbot logs in the ordered set where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching chatbot logs, or <code>null</code> if a matching chatbot
      *         logs could not be found
      */
     @Override
-    public ChatbotLogs fetchBySubscriberId_First(String subscriberId, OrderByComparator<ChatbotLogs> orderByComparator)
+    public ChatbotLogs fetchBySubscriberId_First(String subscriberId, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        List<ChatbotLogs> list = findBySubscriberId(subscriberId, 0, 1, orderByComparator);
+        List<ChatbotLogs> list = findBySubscriberId(subscriberId, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -328,50 +345,56 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
 
     /**
-     * Returns the last chatbot logs in the ordered set where subscriberId = &#63;.
+     * Returns the last chatbot logs in the ordered set where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching chatbot logs
      * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
      */
     @Override
-    public ChatbotLogs findBySubscriberId_Last(String subscriberId, OrderByComparator<ChatbotLogs> orderByComparator)
+    public ChatbotLogs findBySubscriberId_Last(String subscriberId, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
             throws NoSuchChatbotLogsException
     {
-        ChatbotLogs chatbotLogs = fetchBySubscriberId_Last(subscriberId, orderByComparator);
+        ChatbotLogs chatbotLogs = fetchBySubscriberId_Last(subscriberId, companyId, orderByComparator);
         if (chatbotLogs != null)
         {
             return chatbotLogs;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberId=");
         sb.append(subscriberId);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchChatbotLogsException(sb.toString());
     }
 
 
     /**
-     * Returns the last chatbot logs in the ordered set where subscriberId = &#63;.
+     * Returns the last chatbot logs in the ordered set where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching chatbot logs, or <code>null</code> if a matching chatbot
      *         logs could not be found
      */
     @Override
-    public ChatbotLogs fetchBySubscriberId_Last(String subscriberId, OrderByComparator<ChatbotLogs> orderByComparator)
+    public ChatbotLogs fetchBySubscriberId_Last(String subscriberId, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        int count = countBySubscriberId(subscriberId);
+        int count = countBySubscriberId(subscriberId, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ChatbotLogs> list = findBySubscriberId(subscriberId, count - 1, count, orderByComparator);
+        List<ChatbotLogs> list = findBySubscriberId(subscriberId, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -382,10 +405,11 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
     /**
      * Returns the chatbot logses before and after the current chatbot logs in the ordered
-     * set where subscriberId = &#63;.
+     * set where subscriberId = &#63; and companyId = &#63;.
      *
      * @param chatbotLogIndex the primary key of the current chatbot logs
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next chatbot logs
@@ -393,8 +417,8 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      *             be found
      */
     @Override
-    public ChatbotLogs[] findBySubscriberId_PrevAndNext(long chatbotLogIndex, String subscriberId, OrderByComparator<ChatbotLogs> orderByComparator)
-            throws NoSuchChatbotLogsException
+    public ChatbotLogs[] findBySubscriberId_PrevAndNext(long chatbotLogIndex, String subscriberId, long companyId,
+            OrderByComparator<ChatbotLogs> orderByComparator) throws NoSuchChatbotLogsException
     {
         subscriberId = Objects.toString(subscriberId, "");
         ChatbotLogs chatbotLogs = findByPrimaryKey(chatbotLogIndex);
@@ -403,9 +427,9 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
         {
             session = openSession();
             ChatbotLogs[] array = new ChatbotLogsImpl[3];
-            array[0] = getBySubscriberId_PrevAndNext(session, chatbotLogs, subscriberId, orderByComparator, true);
+            array[0] = getBySubscriberId_PrevAndNext(session, chatbotLogs, subscriberId, companyId, orderByComparator, true);
             array[1] = chatbotLogs;
-            array[2] = getBySubscriberId_PrevAndNext(session, chatbotLogs, subscriberId, orderByComparator, false);
+            array[2] = getBySubscriberId_PrevAndNext(session, chatbotLogs, subscriberId, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -419,18 +443,18 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
     }
 
 
-    protected ChatbotLogs getBySubscriberId_PrevAndNext(Session session, ChatbotLogs chatbotLogs, String subscriberId,
+    protected ChatbotLogs getBySubscriberId_PrevAndNext(Session session, ChatbotLogs chatbotLogs, String subscriberId, long companyId,
             OrderByComparator<ChatbotLogs> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_CHATBOTLOGS_WHERE);
         boolean bindSubscriberId = false;
@@ -443,6 +467,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
             bindSubscriberId = true;
             sb.append(_FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2);
         }
+        sb.append(_FINDER_COLUMN_SUBSCRIBERID_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -520,6 +545,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
         {
             queryPos.add(subscriberId);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(chatbotLogs))
@@ -540,14 +566,16 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
 
     /**
-     * Removes all the chatbot logses where subscriberId = &#63; from the database.
+     * Removes all the chatbot logses where subscriberId = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberId(String subscriberId)
+    public void removeBySubscriberId(String subscriberId, long companyId)
     {
-        for (ChatbotLogs chatbotLogs : findBySubscriberId(subscriberId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (ChatbotLogs chatbotLogs : findBySubscriberId(subscriberId, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(chatbotLogs);
         }
@@ -555,21 +583,23 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
 
     /**
-     * Returns the number of chatbot logses where subscriberId = &#63;.
+     * Returns the number of chatbot logses where subscriberId = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the number of matching chatbot logses
      */
     @Override
-    public int countBySubscriberId(String subscriberId)
+    public int countBySubscriberId(String subscriberId, long companyId)
     {
         subscriberId = Objects.toString(subscriberId, "");
         FinderPath finderPath = _finderPathCountBySubscriberId;
-        Object[] finderArgs = new Object[]{subscriberId};
+        Object[] finderArgs = new Object[]{subscriberId, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_CHATBOTLOGS_WHERE);
             boolean bindSubscriberId = false;
             if (subscriberId.isEmpty())
@@ -581,6 +611,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
                 bindSubscriberId = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIBERID_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -592,6 +623,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
                 {
                     queryPos.add(subscriberId);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -607,28 +639,31 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2 = "chatbotLogs.subscriberId = ?";
-    private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_3 = "(chatbotLogs.subscriberId IS NULL OR chatbotLogs.subscriberId = '')";
+    private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2 = "chatbotLogs.subscriberId = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_3 = "(chatbotLogs.subscriberId IS NULL OR chatbotLogs.subscriberId = '') AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERID_COMPANYID_2 = "chatbotLogs.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriberIndex;
     private FinderPath _finderPathWithoutPaginationFindBySubscriberIndex;
     private FinderPath _finderPathCountBySubscriberIndex;
 
 
     /**
-     * Returns all the chatbot logses where subscriberIndex = &#63;.
+     * Returns all the chatbot logses where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching chatbot logses
      */
     @Override
-    public List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex)
+    public List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return findBySubscriberIndex(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberIndex(subscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the chatbot logses where subscriberIndex = &#63;.
+     * Returns a range of all the chatbot logses where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -642,19 +677,21 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @return the range of matching chatbot logses
      */
     @Override
-    public List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, int start, int end)
+    public List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end)
     {
-        return findBySubscriberIndex(subscriberIndex, start, end, null);
+        return findBySubscriberIndex(subscriberIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the chatbot logses where subscriberIndex = &#63;.
+     * Returns an ordered range of all the chatbot logses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -668,6 +705,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -675,14 +713,16 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * @return the ordered range of matching chatbot logses
      */
     @Override
-    public List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator)
+    public List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
+            OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        return findBySubscriberIndex(subscriberIndex, start, end, orderByComparator, true);
+        return findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the chatbot logses where subscriberIndex = &#63;.
+     * Returns an ordered range of all the chatbot logses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -696,6 +736,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -704,8 +745,8 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      * @return the ordered range of matching chatbot logses
      */
     @Override
-    public List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator,
-            boolean useFinderCache)
+    public List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
+            OrderByComparator<ChatbotLogs> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -714,13 +755,13 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriberIndex;
-                finderArgs = new Object[]{subscriberIndex};
+                finderArgs = new Object[]{subscriberIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriberIndex;
-            finderArgs = new Object[]{subscriberIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriberIndex, companyId, start, end, orderByComparator};
         }
         List<ChatbotLogs> list = null;
         if (useFinderCache)
@@ -730,7 +771,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
             {
                 for (ChatbotLogs chatbotLogs : list)
                 {
-                    if (subscriberIndex != chatbotLogs.getSubscriberIndex())
+                    if ((subscriberIndex != chatbotLogs.getSubscriberIndex()) || (companyId != chatbotLogs.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -743,14 +784,15 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_CHATBOTLOGS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -767,6 +809,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 list = (List<ChatbotLogs>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -788,45 +831,51 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
 
     /**
-     * Returns the first chatbot logs in the ordered set where subscriberIndex = &#63;.
+     * Returns the first chatbot logs in the ordered set where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching chatbot logs
      * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
      */
     @Override
-    public ChatbotLogs findBySubscriberIndex_First(long subscriberIndex, OrderByComparator<ChatbotLogs> orderByComparator)
+    public ChatbotLogs findBySubscriberIndex_First(long subscriberIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
             throws NoSuchChatbotLogsException
     {
-        ChatbotLogs chatbotLogs = fetchBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        ChatbotLogs chatbotLogs = fetchBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
         if (chatbotLogs != null)
         {
             return chatbotLogs;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchChatbotLogsException(sb.toString());
     }
 
 
     /**
-     * Returns the first chatbot logs in the ordered set where subscriberIndex = &#63;.
+     * Returns the first chatbot logs in the ordered set where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching chatbot logs, or <code>null</code> if a matching chatbot
      *         logs could not be found
      */
     @Override
-    public ChatbotLogs fetchBySubscriberIndex_First(long subscriberIndex, OrderByComparator<ChatbotLogs> orderByComparator)
+    public ChatbotLogs fetchBySubscriberIndex_First(long subscriberIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        List<ChatbotLogs> list = findBySubscriberIndex(subscriberIndex, 0, 1, orderByComparator);
+        List<ChatbotLogs> list = findBySubscriberIndex(subscriberIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -836,50 +885,56 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
 
     /**
-     * Returns the last chatbot logs in the ordered set where subscriberIndex = &#63;.
+     * Returns the last chatbot logs in the ordered set where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching chatbot logs
      * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
      */
     @Override
-    public ChatbotLogs findBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<ChatbotLogs> orderByComparator)
+    public ChatbotLogs findBySubscriberIndex_Last(long subscriberIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
             throws NoSuchChatbotLogsException
     {
-        ChatbotLogs chatbotLogs = fetchBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        ChatbotLogs chatbotLogs = fetchBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
         if (chatbotLogs != null)
         {
             return chatbotLogs;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchChatbotLogsException(sb.toString());
     }
 
 
     /**
-     * Returns the last chatbot logs in the ordered set where subscriberIndex = &#63;.
+     * Returns the last chatbot logs in the ordered set where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching chatbot logs, or <code>null</code> if a matching chatbot
      *         logs could not be found
      */
     @Override
-    public ChatbotLogs fetchBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<ChatbotLogs> orderByComparator)
+    public ChatbotLogs fetchBySubscriberIndex_Last(long subscriberIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        int count = countBySubscriberIndex(subscriberIndex);
+        int count = countBySubscriberIndex(subscriberIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ChatbotLogs> list = findBySubscriberIndex(subscriberIndex, count - 1, count, orderByComparator);
+        List<ChatbotLogs> list = findBySubscriberIndex(subscriberIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -890,10 +945,11 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
     /**
      * Returns the chatbot logses before and after the current chatbot logs in the ordered
-     * set where subscriberIndex = &#63;.
+     * set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param chatbotLogIndex the primary key of the current chatbot logs
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next chatbot logs
@@ -901,7 +957,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
      *             be found
      */
     @Override
-    public ChatbotLogs[] findBySubscriberIndex_PrevAndNext(long chatbotLogIndex, long subscriberIndex,
+    public ChatbotLogs[] findBySubscriberIndex_PrevAndNext(long chatbotLogIndex, long subscriberIndex, long companyId,
             OrderByComparator<ChatbotLogs> orderByComparator) throws NoSuchChatbotLogsException
     {
         ChatbotLogs chatbotLogs = findByPrimaryKey(chatbotLogIndex);
@@ -910,9 +966,9 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
         {
             session = openSession();
             ChatbotLogs[] array = new ChatbotLogsImpl[3];
-            array[0] = getBySubscriberIndex_PrevAndNext(session, chatbotLogs, subscriberIndex, orderByComparator, true);
+            array[0] = getBySubscriberIndex_PrevAndNext(session, chatbotLogs, subscriberIndex, companyId, orderByComparator, true);
             array[1] = chatbotLogs;
-            array[2] = getBySubscriberIndex_PrevAndNext(session, chatbotLogs, subscriberIndex, orderByComparator, false);
+            array[2] = getBySubscriberIndex_PrevAndNext(session, chatbotLogs, subscriberIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -926,21 +982,22 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
     }
 
 
-    protected ChatbotLogs getBySubscriberIndex_PrevAndNext(Session session, ChatbotLogs chatbotLogs, long subscriberIndex,
+    protected ChatbotLogs getBySubscriberIndex_PrevAndNext(Session session, ChatbotLogs chatbotLogs, long subscriberIndex, long companyId,
             OrderByComparator<ChatbotLogs> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_CHATBOTLOGS_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1015,6 +1072,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(subscriberIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(chatbotLogs))
@@ -1035,14 +1093,16 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
 
     /**
-     * Removes all the chatbot logses where subscriberIndex = &#63; from the database.
+     * Removes all the chatbot logses where subscriberIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberIndex(long subscriberIndex)
+    public void removeBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        for (ChatbotLogs chatbotLogs : findBySubscriberIndex(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (ChatbotLogs chatbotLogs : findBySubscriberIndex(subscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(chatbotLogs);
         }
@@ -1050,22 +1110,25 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
 
 
     /**
-     * Returns the number of chatbot logses where subscriberIndex = &#63;.
+     * Returns the number of chatbot logses where subscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching chatbot logses
      */
     @Override
-    public int countBySubscriberIndex(long subscriberIndex)
+    public int countBySubscriberIndex(long subscriberIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberIndex;
-        Object[] finderArgs = new Object[]{subscriberIndex};
+        Object[] finderArgs = new Object[]{subscriberIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_CHATBOTLOGS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1074,6 +1137,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1089,7 +1153,487 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2 = "chatbotLogs.subscriberIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2 = "chatbotLogs.subscriberIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2 = "chatbotLogs.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the chatbot logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching chatbot logses
+     */
+    @Override
+    public List<ChatbotLogs> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the chatbot logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChatbotLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chatbot logses
+     * @param end the upper bound of the range of chatbot logses (not inclusive)
+     * @return the range of matching chatbot logses
+     */
+    @Override
+    public List<ChatbotLogs> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the chatbot logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChatbotLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chatbot logses
+     * @param end the upper bound of the range of chatbot logses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching chatbot logses
+     */
+    @Override
+    public List<ChatbotLogs> findByCompanyId(long companyId, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the chatbot logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChatbotLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chatbot logses
+     * @param end the upper bound of the range of chatbot logses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching chatbot logses
+     */
+    @Override
+    public List<ChatbotLogs> findByCompanyId(long companyId, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<ChatbotLogs> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ChatbotLogs>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (ChatbotLogs chatbotLogs : list)
+                {
+                    if (companyId != chatbotLogs.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_CHATBOTLOGS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ChatbotLogsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<ChatbotLogs>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first chatbot logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching chatbot logs
+     * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
+     */
+    @Override
+    public ChatbotLogs findByCompanyId_First(long companyId, OrderByComparator<ChatbotLogs> orderByComparator) throws NoSuchChatbotLogsException
+    {
+        ChatbotLogs chatbotLogs = fetchByCompanyId_First(companyId, orderByComparator);
+        if (chatbotLogs != null)
+        {
+            return chatbotLogs;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchChatbotLogsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first chatbot logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching chatbot logs, or <code>null</code> if a matching chatbot
+     *         logs could not be found
+     */
+    @Override
+    public ChatbotLogs fetchByCompanyId_First(long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
+    {
+        List<ChatbotLogs> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last chatbot logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching chatbot logs
+     * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
+     */
+    @Override
+    public ChatbotLogs findByCompanyId_Last(long companyId, OrderByComparator<ChatbotLogs> orderByComparator) throws NoSuchChatbotLogsException
+    {
+        ChatbotLogs chatbotLogs = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (chatbotLogs != null)
+        {
+            return chatbotLogs;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchChatbotLogsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last chatbot logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching chatbot logs, or <code>null</code> if a matching chatbot
+     *         logs could not be found
+     */
+    @Override
+    public ChatbotLogs fetchByCompanyId_Last(long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<ChatbotLogs> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the chatbot logses before and after the current chatbot logs in the ordered
+     * set where companyId = &#63;.
+     *
+     * @param chatbotLogIndex the primary key of the current chatbot logs
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next chatbot logs
+     * @throws NoSuchChatbotLogsException if a chatbot logs with the primary key could not
+     *             be found
+     */
+    @Override
+    public ChatbotLogs[] findByCompanyId_PrevAndNext(long chatbotLogIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
+            throws NoSuchChatbotLogsException
+    {
+        ChatbotLogs chatbotLogs = findByPrimaryKey(chatbotLogIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ChatbotLogs[] array = new ChatbotLogsImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, chatbotLogs, companyId, orderByComparator, true);
+            array[1] = chatbotLogs;
+            array[2] = getByCompanyId_PrevAndNext(session, chatbotLogs, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected ChatbotLogs getByCompanyId_PrevAndNext(Session session, ChatbotLogs chatbotLogs, long companyId,
+            OrderByComparator<ChatbotLogs> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_CHATBOTLOGS_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ChatbotLogsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(chatbotLogs))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<ChatbotLogs> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the chatbot logses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (ChatbotLogs chatbotLogs : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(chatbotLogs);
+        }
+    }
+
+
+    /**
+     * Returns the number of chatbot logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching chatbot logses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_CHATBOTLOGS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "chatbotLogs.companyId = ?";
 
 
     public ChatbotLogsPersistenceImpl()
@@ -1203,6 +1747,7 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
         ChatbotLogs chatbotLogs = new ChatbotLogsImpl();
         chatbotLogs.setNew(true);
         chatbotLogs.setPrimaryKey(chatbotLogIndex);
+        chatbotLogs.setCompanyId(CompanyThreadLocal.getCompanyId());
         return chatbotLogs;
     }
 
@@ -1643,20 +2188,29 @@ public class ChatbotLogsPersistenceImpl extends BasePersistenceImpl<ChatbotLogs>
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindBySubscriberId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberId",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriberid"}, true);
+        _finderPathWithPaginationFindBySubscriberId = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberId", new String[]{String.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"subscriberid", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriberId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriberId",
-                new String[]{String.class.getName()}, new String[]{"subscriberid"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"subscriberid", "companyId"}, true);
         _finderPathCountBySubscriberId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberId",
-                new String[]{String.class.getName()}, new String[]{"subscriberid"}, false);
-        _finderPathWithPaginationFindBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriberindex"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"subscriberid", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriberIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"subscriberindex", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriberIndex",
-                new String[]{Long.class.getName()}, new String[]{"subscriberindex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"subscriberindex", "companyId"}, true);
         _finderPathCountBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberIndex",
-                new String[]{Long.class.getName()}, new String[]{"subscriberindex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"subscriberindex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

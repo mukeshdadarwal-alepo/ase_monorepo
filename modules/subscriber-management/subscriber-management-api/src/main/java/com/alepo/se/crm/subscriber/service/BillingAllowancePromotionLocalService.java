@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.BillingAllowancePromotion;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface BillingAllowancePromotionLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -320,6 +321,18 @@ public interface BillingAllowancePromotionLocalService extends BaseLocalService,
     public BillingAllowancePromotion updateBillingAllowancePromotion(BillingAllowancePromotion billingAllowancePromotion);
 
 
+    /**
+     * Updates the billing allowance promotion details in the database. This method takes
+     * a status code and a BillingAllowancePromotion object as input, updates the
+     * corresponding record in the database with the new details, and returns the updated
+     * BillingAllowancePromotion object.
+     *
+     * @param statusCode The status code that indicates the new state of the promotion.
+     * @param billingAllowancePromotion The BillingAllowancePromotion object containing
+     *            the updated details.
+     * @return The updated BillingAllowancePromotion object after persisting changes to
+     *         the database. @AIGeneratedComment.
+     */
     public BillingAllowancePromotion updateBillingAllowancePromotion(long statusCode, BillingAllowancePromotion billingAllowancePromotion)
             throws SystemException;
 }

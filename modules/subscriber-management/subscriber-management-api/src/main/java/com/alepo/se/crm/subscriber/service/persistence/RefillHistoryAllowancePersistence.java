@@ -43,6 +43,189 @@ public interface RefillHistoryAllowancePersistence extends BasePersistence<Refil
      * interface.
      */
     /**
+     * Returns all the refill history allowances where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching refill history allowances
+     */
+    public java.util.List<RefillHistoryAllowance> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the refill history allowances where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RefillHistoryAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of refill history allowances
+     * @param end the upper bound of the range of refill history allowances (not
+     *            inclusive)
+     * @return the range of matching refill history allowances
+     */
+    public java.util.List<RefillHistoryAllowance> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the refill history allowances where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RefillHistoryAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of refill history allowances
+     * @param end the upper bound of the range of refill history allowances (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching refill history allowances
+     */
+    public java.util.List<RefillHistoryAllowance> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryAllowance> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the refill history allowances where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RefillHistoryAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of refill history allowances
+     * @param end the upper bound of the range of refill history allowances (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching refill history allowances
+     */
+    public java.util.List<RefillHistoryAllowance> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryAllowance> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first refill history allowance in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching refill history allowance
+     * @throws NoSuchRefillHistoryAllowanceException if a matching refill history
+     *             allowance could not be found
+     */
+    public RefillHistoryAllowance findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryAllowance> orderByComparator) throws NoSuchRefillHistoryAllowanceException;
+
+
+    /**
+     * Returns the first refill history allowance in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching refill history allowance, or <code>null</code> if a
+     *         matching refill history allowance could not be found
+     */
+    public RefillHistoryAllowance fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryAllowance> orderByComparator);
+
+
+    /**
+     * Returns the last refill history allowance in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching refill history allowance
+     * @throws NoSuchRefillHistoryAllowanceException if a matching refill history
+     *             allowance could not be found
+     */
+    public RefillHistoryAllowance findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryAllowance> orderByComparator) throws NoSuchRefillHistoryAllowanceException;
+
+
+    /**
+     * Returns the last refill history allowance in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching refill history allowance, or <code>null</code> if a
+     *         matching refill history allowance could not be found
+     */
+    public RefillHistoryAllowance fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryAllowance> orderByComparator);
+
+
+    /**
+     * Returns the refill history allowances before and after the current refill history
+     * allowance in the ordered set where companyId = &#63;.
+     *
+     * @param refillhistoryallowanceindex the primary key of the current refill history
+     *            allowance
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next refill history allowance
+     * @throws NoSuchRefillHistoryAllowanceException if a refill history allowance with
+     *             the primary key could not be found
+     */
+    public RefillHistoryAllowance[] findByCompanyId_PrevAndNext(long refillhistoryallowanceindex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RefillHistoryAllowance> orderByComparator) throws NoSuchRefillHistoryAllowanceException;
+
+
+    /**
+     * Removes all the refill history allowances where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of refill history allowances where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching refill history allowances
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the refill history allowance in the entity cache if it is enabled.
      *
      * @param refillHistoryAllowance the refill history allowance

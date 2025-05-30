@@ -41,6 +41,7 @@ public class ChatbotLogsWrapper extends BaseModelWrapper<ChatbotLogs> implements
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("chatbotLogIndex", getChatbotLogIndex());
         attributes.put("subscriberId", getSubscriberId());
         attributes.put("subscriberIndex", getSubscriberIndex());
@@ -55,6 +56,11 @@ public class ChatbotLogsWrapper extends BaseModelWrapper<ChatbotLogs> implements
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long chatbotLogIndex = (Long) attributes.get("chatbotLogIndex");
         if (chatbotLogIndex != null)
         {
@@ -102,6 +108,18 @@ public class ChatbotLogsWrapper extends BaseModelWrapper<ChatbotLogs> implements
     public long getChatbotLogIndex()
     {
         return model.getChatbotLogIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this chatbot logs.
+     *
+     * @return the company ID of this chatbot logs
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -205,6 +223,18 @@ public class ChatbotLogsWrapper extends BaseModelWrapper<ChatbotLogs> implements
     public void setChatbotLogIndex(long chatbotLogIndex)
     {
         model.setChatbotLogIndex(chatbotLogIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this chatbot logs.
+     *
+     * @param companyId the company ID of this chatbot logs
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

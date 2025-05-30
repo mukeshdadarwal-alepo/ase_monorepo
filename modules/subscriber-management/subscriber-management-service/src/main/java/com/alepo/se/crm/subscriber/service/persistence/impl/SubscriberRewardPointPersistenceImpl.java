@@ -33,13 +33,17 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
+import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
+
+import java.lang.reflect.InvocationHandler;
 
 import java.sql.Timestamp;
 
@@ -94,23 +98,24 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns all the subscriber reward points where subscriberIndex = &#63; and
-     * expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @return the matching subscriber reward points
      */
     @Override
-    public List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint)
+    public List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId)
     {
-        return findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the subscriber reward points where subscriberIndex = &#63;
-     * and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -127,20 +132,22 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @return the range of matching subscriber reward points
      */
     @Override
-    public List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, int start, int end)
+    public List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
+            int start, int end)
     {
-        return findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, start, end, null);
+        return findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -157,6 +164,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -164,16 +172,16 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      * @return the ordered range of matching subscriber reward points
      */
     @Override
-    public List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, int start, int end,
-            OrderByComparator<SubscriberRewardPoint> orderByComparator)
+    public List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
+            int start, int end, OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        return findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, start, end, orderByComparator, true);
+        return findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,6 +198,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -198,13 +207,13 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      * @return the ordered range of matching subscriber reward points
      */
     @Override
-    public List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, int start, int end,
-            OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache)
+    public List<SubscriberRewardPoint> findBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
+            int start, int end, OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindBySubscriberActiveRewardPoints;
-        finderArgs = new Object[]{subscriberIndex, _getTime(expiryDate), rewardPoint, start, end, orderByComparator};
+        finderArgs = new Object[]{subscriberIndex, _getTime(expiryDate), rewardPoint, companyId, start, end, orderByComparator};
         List<SubscriberRewardPoint> list = null;
         if (useFinderCache)
         {
@@ -215,7 +224,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                 {
                     if ((subscriberIndex != subscriberRewardPoint.getSubscriberIndex())
                             || (expiryDate.getTime() > subscriberRewardPoint.getExpiryDate().getTime())
-                            || (rewardPoint >= subscriberRewardPoint.getRewardPoint()))
+                            || (rewardPoint >= subscriberRewardPoint.getRewardPoint()) || (companyId != subscriberRewardPoint.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -228,11 +237,11 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(5);
+                sb = new StringBundler(6);
             }
             sb.append(_SQL_SELECT_SUBSCRIBERREWARDPOINT_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_SUBSCRIBERINDEX_2);
@@ -247,6 +256,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                 sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_EXPIRYDATE_2);
             }
             sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_REWARDPOINT_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -268,6 +278,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                     queryPos.add(new Timestamp(expiryDate.getTime()));
                 }
                 queryPos.add(rewardPoint);
+                queryPos.add(companyId);
                 list = (List<SubscriberRewardPoint>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -290,11 +301,12 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the first subscriber reward point in the ordered set where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point
@@ -302,16 +314,16 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      *             could not be found
      */
     @Override
-    public SubscriberRewardPoint findBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint,
+    public SubscriberRewardPoint findBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException
     {
-        SubscriberRewardPoint subscriberRewardPoint = fetchBySubscriberActiveRewardPoints_First(subscriberIndex, expiryDate, rewardPoint,
+        SubscriberRewardPoint subscriberRewardPoint = fetchBySubscriberActiveRewardPoints_First(subscriberIndex, expiryDate, rewardPoint, companyId,
                 orderByComparator);
         if (subscriberRewardPoint != null)
         {
             return subscriberRewardPoint;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
@@ -319,6 +331,8 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
         sb.append(expiryDate);
         sb.append(", rewardPoint>");
         sb.append(rewardPoint);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberRewardPointException(sb.toString());
     }
@@ -326,21 +340,23 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the first subscriber reward point in the ordered set where subscriberIndex
-     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * = &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
     @Override
-    public SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint,
+    public SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_First(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        List<SubscriberRewardPoint> list = findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, 0, 1, orderByComparator);
+        List<SubscriberRewardPoint> list = findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId, 0, 1,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -351,11 +367,12 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the last subscriber reward point in the ordered set where subscriberIndex =
-     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point
@@ -363,16 +380,16 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      *             could not be found
      */
     @Override
-    public SubscriberRewardPoint findBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint,
+    public SubscriberRewardPoint findBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException
     {
-        SubscriberRewardPoint subscriberRewardPoint = fetchBySubscriberActiveRewardPoints_Last(subscriberIndex, expiryDate, rewardPoint,
+        SubscriberRewardPoint subscriberRewardPoint = fetchBySubscriberActiveRewardPoints_Last(subscriberIndex, expiryDate, rewardPoint, companyId,
                 orderByComparator);
         if (subscriberRewardPoint != null)
         {
             return subscriberRewardPoint;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriberIndex=");
         sb.append(subscriberIndex);
@@ -380,6 +397,8 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
         sb.append(expiryDate);
         sb.append(", rewardPoint>");
         sb.append(rewardPoint);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberRewardPointException(sb.toString());
     }
@@ -387,26 +406,27 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the last subscriber reward point in the ordered set where subscriberIndex =
-     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * &#63; and expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
     @Override
-    public SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint,
+    public SubscriberRewardPoint fetchBySubscriberActiveRewardPoints_Last(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        int count = countBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint);
+        int count = countBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SubscriberRewardPoint> list = findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, count - 1, count,
+        List<SubscriberRewardPoint> list = findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId, count - 1, count,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -419,12 +439,13 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
     /**
      * Returns the subscriber reward points before and after the current subscriber reward
      * point in the ordered set where subscriberIndex = &#63; and expiryDate &ge; &#63;
-     * and rewardPoint &gt; &#63;.
+     * and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param rewardPointIndex the primary key of the current subscriber reward point
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber reward point
@@ -433,7 +454,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      */
     @Override
     public SubscriberRewardPoint[] findBySubscriberActiveRewardPoints_PrevAndNext(long rewardPointIndex, long subscriberIndex, Date expiryDate,
-            long rewardPoint, OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException
+            long rewardPoint, long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException
     {
         SubscriberRewardPoint subscriberRewardPoint = findByPrimaryKey(rewardPointIndex);
         Session session = null;
@@ -442,10 +463,10 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
             session = openSession();
             SubscriberRewardPoint[] array = new SubscriberRewardPointImpl[3];
             array[0] = getBySubscriberActiveRewardPoints_PrevAndNext(session, subscriberRewardPoint, subscriberIndex, expiryDate, rewardPoint,
-                    orderByComparator, true);
+                    companyId, orderByComparator, true);
             array[1] = subscriberRewardPoint;
             array[2] = getBySubscriberActiveRewardPoints_PrevAndNext(session, subscriberRewardPoint, subscriberIndex, expiryDate, rewardPoint,
-                    orderByComparator, false);
+                    companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -460,17 +481,18 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
 
     protected SubscriberRewardPoint getBySubscriberActiveRewardPoints_PrevAndNext(Session session, SubscriberRewardPoint subscriberRewardPoint,
-            long subscriberIndex, Date expiryDate, long rewardPoint, OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean previous)
+            long subscriberIndex, Date expiryDate, long rewardPoint, long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator,
+            boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(5);
+            sb = new StringBundler(6);
         }
         sb.append(_SQL_SELECT_SUBSCRIBERREWARDPOINT_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_SUBSCRIBERINDEX_2);
@@ -485,6 +507,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
             sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_EXPIRYDATE_2);
         }
         sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_REWARDPOINT_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -564,6 +587,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
             queryPos.add(new Timestamp(expiryDate.getTime()));
         }
         queryPos.add(rewardPoint);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriberRewardPoint))
@@ -585,16 +609,18 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Removes all the subscriber reward points where subscriberIndex = &#63; and
-     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; from the database.
+     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63; from the
+     * database.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint)
+    public void removeBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId)
     {
-        for (SubscriberRewardPoint subscriberRewardPoint : findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint,
+        for (SubscriberRewardPoint subscriberRewardPoint : findBySubscriberActiveRewardPoints(subscriberIndex, expiryDate, rewardPoint, companyId,
                 QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(subscriberRewardPoint);
@@ -604,22 +630,23 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the number of subscriber reward points where subscriberIndex = &#63; and
-     * expiryDate &ge; &#63; and rewardPoint &gt; &#63;.
+     * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param expiryDate the expiry date
      * @param rewardPoint the reward point
+     * @param companyId the company ID
      * @return the number of matching subscriber reward points
      */
     @Override
-    public int countBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint)
+    public int countBySubscriberActiveRewardPoints(long subscriberIndex, Date expiryDate, long rewardPoint, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountBySubscriberActiveRewardPoints;
-        Object[] finderArgs = new Object[]{subscriberIndex, _getTime(expiryDate), rewardPoint};
+        Object[] finderArgs = new Object[]{subscriberIndex, _getTime(expiryDate), rewardPoint, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_SUBSCRIBERREWARDPOINT_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_SUBSCRIBERINDEX_2);
             boolean bindExpiryDate = false;
@@ -633,6 +660,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                 sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_EXPIRYDATE_2);
             }
             sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_REWARDPOINT_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -646,6 +674,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                     queryPos.add(new Timestamp(expiryDate.getTime()));
                 }
                 queryPos.add(rewardPoint);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -664,29 +693,31 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
     private static final String _FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_SUBSCRIBERINDEX_2 = "subscriberRewardPoint.subscriberIndex = ? AND ";
     private static final String _FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_EXPIRYDATE_1 = "subscriberRewardPoint.expiryDate IS NULL AND ";
     private static final String _FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_EXPIRYDATE_2 = "subscriberRewardPoint.expiryDate >= ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_REWARDPOINT_2 = "subscriberRewardPoint.rewardPoint > ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_REWARDPOINT_2 = "subscriberRewardPoint.rewardPoint > ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERACTIVEREWARDPOINTS_COMPANYID_2 = "subscriberRewardPoint.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriberExpireRewardPoint;
     private FinderPath _finderPathWithPaginationCountBySubscriberExpireRewardPoint;
 
 
     /**
      * Returns all the subscriber reward points where expiryDate &lt; &#63; and expired =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @return the matching subscriber reward points
      */
     @Override
-    public List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired)
+    public List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId)
     {
-        return findBySubscriberExpireRewardPoint(expiryDate, expired, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberExpireRewardPoint(expiryDate, expired, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the subscriber reward points where expiryDate &lt; &#63; and
-     * expired = &#63;.
+     * expired = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -702,20 +733,21 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @return the range of matching subscriber reward points
      */
     @Override
-    public List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, int start, int end)
+    public List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId, int start, int end)
     {
-        return findBySubscriberExpireRewardPoint(expiryDate, expired, start, end, null);
+        return findBySubscriberExpireRewardPoint(expiryDate, expired, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -731,6 +763,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -738,16 +771,16 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      * @return the ordered range of matching subscriber reward points
      */
     @Override
-    public List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, int start, int end,
+    public List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId, int start, int end,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        return findBySubscriberExpireRewardPoint(expiryDate, expired, start, end, orderByComparator, true);
+        return findBySubscriberExpireRewardPoint(expiryDate, expired, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward points where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -763,6 +796,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward points
      * @param end the upper bound of the range of subscriber reward points (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -771,13 +805,13 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      * @return the ordered range of matching subscriber reward points
      */
     @Override
-    public List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, int start, int end,
+    public List<SubscriberRewardPoint> findBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId, int start, int end,
             OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindBySubscriberExpireRewardPoint;
-        finderArgs = new Object[]{_getTime(expiryDate), expired, start, end, orderByComparator};
+        finderArgs = new Object[]{_getTime(expiryDate), expired, companyId, start, end, orderByComparator};
         List<SubscriberRewardPoint> list = null;
         if (useFinderCache)
         {
@@ -786,7 +820,8 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
             {
                 for (SubscriberRewardPoint subscriberRewardPoint : list)
                 {
-                    if ((expiryDate.getTime() <= subscriberRewardPoint.getExpiryDate().getTime()) || (expired != subscriberRewardPoint.isExpired()))
+                    if ((expiryDate.getTime() <= subscriberRewardPoint.getExpiryDate().getTime()) || (expired != subscriberRewardPoint.isExpired())
+                            || (companyId != subscriberRewardPoint.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -799,11 +834,11 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SUBSCRIBERREWARDPOINT_WHERE);
             boolean bindExpiryDate = false;
@@ -817,6 +852,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                 sb.append(_FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRYDATE_2);
             }
             sb.append(_FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRED_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -837,6 +873,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                     queryPos.add(new Timestamp(expiryDate.getTime()));
                 }
                 queryPos.add(expired);
+                queryPos.add(companyId);
                 list = (List<SubscriberRewardPoint>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -859,10 +896,11 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the first subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point
@@ -870,20 +908,22 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      *             could not be found
      */
     @Override
-    public SubscriberRewardPoint findBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired,
+    public SubscriberRewardPoint findBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException
     {
-        SubscriberRewardPoint subscriberRewardPoint = fetchBySubscriberExpireRewardPoint_First(expiryDate, expired, orderByComparator);
+        SubscriberRewardPoint subscriberRewardPoint = fetchBySubscriberExpireRewardPoint_First(expiryDate, expired, companyId, orderByComparator);
         if (subscriberRewardPoint != null)
         {
             return subscriberRewardPoint;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("expiryDate<");
         sb.append(expiryDate);
         sb.append(", expired=");
         sb.append(expired);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberRewardPointException(sb.toString());
     }
@@ -891,20 +931,21 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the first subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
     @Override
-    public SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired,
+    public SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_First(Date expiryDate, boolean expired, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        List<SubscriberRewardPoint> list = findBySubscriberExpireRewardPoint(expiryDate, expired, 0, 1, orderByComparator);
+        List<SubscriberRewardPoint> list = findBySubscriberExpireRewardPoint(expiryDate, expired, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -915,10 +956,11 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the last subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point
@@ -926,20 +968,22 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      *             could not be found
      */
     @Override
-    public SubscriberRewardPoint findBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired,
+    public SubscriberRewardPoint findBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException
     {
-        SubscriberRewardPoint subscriberRewardPoint = fetchBySubscriberExpireRewardPoint_Last(expiryDate, expired, orderByComparator);
+        SubscriberRewardPoint subscriberRewardPoint = fetchBySubscriberExpireRewardPoint_Last(expiryDate, expired, companyId, orderByComparator);
         if (subscriberRewardPoint != null)
         {
             return subscriberRewardPoint;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("expiryDate<");
         sb.append(expiryDate);
         sb.append(", expired=");
         sb.append(expired);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberRewardPointException(sb.toString());
     }
@@ -947,25 +991,26 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the last subscriber reward point in the ordered set where expiryDate &lt;
-     * &#63; and expired = &#63;.
+     * &#63; and expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point, or <code>null</code> if a
      *         matching subscriber reward point could not be found
      */
     @Override
-    public SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired,
+    public SubscriberRewardPoint fetchBySubscriberExpireRewardPoint_Last(Date expiryDate, boolean expired, long companyId,
             OrderByComparator<SubscriberRewardPoint> orderByComparator)
     {
-        int count = countBySubscriberExpireRewardPoint(expiryDate, expired);
+        int count = countBySubscriberExpireRewardPoint(expiryDate, expired, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SubscriberRewardPoint> list = findBySubscriberExpireRewardPoint(expiryDate, expired, count - 1, count, orderByComparator);
+        List<SubscriberRewardPoint> list = findBySubscriberExpireRewardPoint(expiryDate, expired, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -976,11 +1021,13 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the subscriber reward points before and after the current subscriber reward
-     * point in the ordered set where expiryDate &lt; &#63; and expired = &#63;.
+     * point in the ordered set where expiryDate &lt; &#63; and expired = &#63; and
+     * companyId = &#63;.
      *
      * @param rewardPointIndex the primary key of the current subscriber reward point
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber reward point
@@ -989,7 +1036,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
      */
     @Override
     public SubscriberRewardPoint[] findBySubscriberExpireRewardPoint_PrevAndNext(long rewardPointIndex, Date expiryDate, boolean expired,
-            OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException
+            long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException
     {
         SubscriberRewardPoint subscriberRewardPoint = findByPrimaryKey(rewardPointIndex);
         Session session = null;
@@ -997,9 +1044,11 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
         {
             session = openSession();
             SubscriberRewardPoint[] array = new SubscriberRewardPointImpl[3];
-            array[0] = getBySubscriberExpireRewardPoint_PrevAndNext(session, subscriberRewardPoint, expiryDate, expired, orderByComparator, true);
+            array[0] = getBySubscriberExpireRewardPoint_PrevAndNext(session, subscriberRewardPoint, expiryDate, expired, companyId, orderByComparator,
+                    true);
             array[1] = subscriberRewardPoint;
-            array[2] = getBySubscriberExpireRewardPoint_PrevAndNext(session, subscriberRewardPoint, expiryDate, expired, orderByComparator, false);
+            array[2] = getBySubscriberExpireRewardPoint_PrevAndNext(session, subscriberRewardPoint, expiryDate, expired, companyId, orderByComparator,
+                    false);
             return array;
         }
         catch (Exception exception)
@@ -1014,17 +1063,17 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
 
     protected SubscriberRewardPoint getBySubscriberExpireRewardPoint_PrevAndNext(Session session, SubscriberRewardPoint subscriberRewardPoint,
-            Date expiryDate, boolean expired, OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean previous)
+            Date expiryDate, boolean expired, long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SUBSCRIBERREWARDPOINT_WHERE);
         boolean bindExpiryDate = false;
@@ -1038,6 +1087,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
             sb.append(_FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRYDATE_2);
         }
         sb.append(_FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRED_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1116,6 +1166,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
             queryPos.add(new Timestamp(expiryDate.getTime()));
         }
         queryPos.add(expired);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriberRewardPoint))
@@ -1137,15 +1188,16 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Removes all the subscriber reward points where expiryDate &lt; &#63; and expired =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberExpireRewardPoint(Date expiryDate, boolean expired)
+    public void removeBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId)
     {
-        for (SubscriberRewardPoint subscriberRewardPoint : findBySubscriberExpireRewardPoint(expiryDate, expired, QueryUtil.ALL_POS,
+        for (SubscriberRewardPoint subscriberRewardPoint : findBySubscriberExpireRewardPoint(expiryDate, expired, companyId, QueryUtil.ALL_POS,
                 QueryUtil.ALL_POS, null))
         {
             remove(subscriberRewardPoint);
@@ -1155,21 +1207,22 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     /**
      * Returns the number of subscriber reward points where expiryDate &lt; &#63; and
-     * expired = &#63;.
+     * expired = &#63; and companyId = &#63;.
      *
      * @param expiryDate the expiry date
      * @param expired the expired
+     * @param companyId the company ID
      * @return the number of matching subscriber reward points
      */
     @Override
-    public int countBySubscriberExpireRewardPoint(Date expiryDate, boolean expired)
+    public int countBySubscriberExpireRewardPoint(Date expiryDate, boolean expired, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountBySubscriberExpireRewardPoint;
-        Object[] finderArgs = new Object[]{_getTime(expiryDate), expired};
+        Object[] finderArgs = new Object[]{_getTime(expiryDate), expired, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SUBSCRIBERREWARDPOINT_WHERE);
             boolean bindExpiryDate = false;
             if (expiryDate == null)
@@ -1182,6 +1235,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                 sb.append(_FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRYDATE_2);
             }
             sb.append(_FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRED_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1194,6 +1248,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                     queryPos.add(new Timestamp(expiryDate.getTime()));
                 }
                 queryPos.add(expired);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1211,7 +1266,500 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
 
     private static final String _FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRYDATE_1 = "subscriberRewardPoint.expiryDate IS NULL AND ";
     private static final String _FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRYDATE_2 = "subscriberRewardPoint.expiryDate < ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRED_2 = "subscriberRewardPoint.expired = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_EXPIRED_2 = "subscriberRewardPoint.expired = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBEREXPIREREWARDPOINT_COMPANYID_2 = "subscriberRewardPoint.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the subscriber reward points where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber reward points
+     */
+    @Override
+    public List<SubscriberRewardPoint> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the subscriber reward points where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward points
+     * @param end the upper bound of the range of subscriber reward points (not inclusive)
+     * @return the range of matching subscriber reward points
+     */
+    @Override
+    public List<SubscriberRewardPoint> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber reward points where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward points
+     * @param end the upper bound of the range of subscriber reward points (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber reward points
+     */
+    @Override
+    public List<SubscriberRewardPoint> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber reward points where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward points
+     * @param end the upper bound of the range of subscriber reward points (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber reward points
+     */
+    @Override
+    public List<SubscriberRewardPoint> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberRewardPoint> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<SubscriberRewardPoint> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SubscriberRewardPoint>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (SubscriberRewardPoint subscriberRewardPoint : list)
+                {
+                    if (companyId != subscriberRewardPoint.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SUBSCRIBERREWARDPOINT_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(SubscriberRewardPointModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<SubscriberRewardPoint>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber reward point
+     * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
+     *             could not be found
+     */
+    @Override
+    public SubscriberRewardPoint findByCompanyId_First(long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            throws NoSuchSubscriberRewardPointException
+    {
+        SubscriberRewardPoint subscriberRewardPoint = fetchByCompanyId_First(companyId, orderByComparator);
+        if (subscriberRewardPoint != null)
+        {
+            return subscriberRewardPoint;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSubscriberRewardPointException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber reward point, or <code>null</code> if a
+     *         matching subscriber reward point could not be found
+     */
+    @Override
+    public SubscriberRewardPoint fetchByCompanyId_First(long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+    {
+        List<SubscriberRewardPoint> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber reward point
+     * @throws NoSuchSubscriberRewardPointException if a matching subscriber reward point
+     *             could not be found
+     */
+    @Override
+    public SubscriberRewardPoint findByCompanyId_Last(long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+            throws NoSuchSubscriberRewardPointException
+    {
+        SubscriberRewardPoint subscriberRewardPoint = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (subscriberRewardPoint != null)
+        {
+            return subscriberRewardPoint;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSubscriberRewardPointException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last subscriber reward point in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber reward point, or <code>null</code> if a
+     *         matching subscriber reward point could not be found
+     */
+    @Override
+    public SubscriberRewardPoint fetchByCompanyId_Last(long companyId, OrderByComparator<SubscriberRewardPoint> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<SubscriberRewardPoint> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the subscriber reward points before and after the current subscriber reward
+     * point in the ordered set where companyId = &#63;.
+     *
+     * @param rewardPointIndex the primary key of the current subscriber reward point
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber reward point
+     * @throws NoSuchSubscriberRewardPointException if a subscriber reward point with the
+     *             primary key could not be found
+     */
+    @Override
+    public SubscriberRewardPoint[] findByCompanyId_PrevAndNext(long rewardPointIndex, long companyId,
+            OrderByComparator<SubscriberRewardPoint> orderByComparator) throws NoSuchSubscriberRewardPointException
+    {
+        SubscriberRewardPoint subscriberRewardPoint = findByPrimaryKey(rewardPointIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SubscriberRewardPoint[] array = new SubscriberRewardPointImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, subscriberRewardPoint, companyId, orderByComparator, true);
+            array[1] = subscriberRewardPoint;
+            array[2] = getByCompanyId_PrevAndNext(session, subscriberRewardPoint, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected SubscriberRewardPoint getByCompanyId_PrevAndNext(Session session, SubscriberRewardPoint subscriberRewardPoint, long companyId,
+            OrderByComparator<SubscriberRewardPoint> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SUBSCRIBERREWARDPOINT_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(SubscriberRewardPointModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriberRewardPoint))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<SubscriberRewardPoint> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the subscriber reward points where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (SubscriberRewardPoint subscriberRewardPoint : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(subscriberRewardPoint);
+        }
+    }
+
+
+    /**
+     * Returns the number of subscriber reward points where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber reward points
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SUBSCRIBERREWARDPOINT_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "subscriberRewardPoint.companyId = ?";
 
 
     public SubscriberRewardPointPersistenceImpl()
@@ -1321,6 +1869,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
         SubscriberRewardPoint subscriberRewardPoint = new SubscriberRewardPointImpl();
         subscriberRewardPoint.setNew(true);
         subscriberRewardPoint.setPrimaryKey(rewardPointIndex);
+        subscriberRewardPoint.setCompanyId(CompanyThreadLocal.getCompanyId());
         return subscriberRewardPoint;
     }
 
@@ -1420,6 +1969,18 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
     public SubscriberRewardPoint updateImpl(SubscriberRewardPoint subscriberRewardPoint)
     {
         boolean isNew = subscriberRewardPoint.isNew();
+        if (!(subscriberRewardPoint instanceof SubscriberRewardPointModelImpl))
+        {
+            InvocationHandler invocationHandler = null;
+            if (ProxyUtil.isProxyClass(subscriberRewardPoint.getClass()))
+            {
+                invocationHandler = ProxyUtil.getInvocationHandler(subscriberRewardPoint);
+                throw new IllegalArgumentException("Implement ModelWrapper in subscriberRewardPoint proxy " + invocationHandler.getClass());
+            }
+            throw new IllegalArgumentException(
+                    "Implement ModelWrapper in custom SubscriberRewardPoint implementation " + subscriberRewardPoint.getClass());
+        }
+        SubscriberRewardPointModelImpl subscriberRewardPointModelImpl = (SubscriberRewardPointModelImpl) subscriberRewardPoint;
         Session session = null;
         try
         {
@@ -1441,7 +2002,7 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
         {
             closeSession(session);
         }
-        dummyEntityCache.putResult(SubscriberRewardPointImpl.class, subscriberRewardPoint, false, true);
+        dummyEntityCache.putResult(SubscriberRewardPointImpl.class, subscriberRewardPointModelImpl, false, true);
         if (isNew)
         {
             subscriberRewardPoint.setNew(false);
@@ -1755,19 +2316,28 @@ public class SubscriberRewardPointPersistenceImpl extends BasePersistenceImpl<Su
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathWithPaginationFindBySubscriberActiveRewardPoints = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findBySubscriberActiveRewardPoints", new String[]{Long.class.getName(), Date.class.getName(), Long.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"userIndex", "expiryDate", "rewardPoint"}, true);
+                "findBySubscriberActiveRewardPoints",
+                new String[]{Long.class.getName(), Date.class.getName(), Long.class.getName(), Long.class.getName(), Integer.class.getName(),
+                        Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"userIndex", "expiryDate", "rewardPoint", "companyId"}, true);
         _finderPathWithPaginationCountBySubscriberActiveRewardPoints = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "countBySubscriberActiveRewardPoints", new String[]{Long.class.getName(), Date.class.getName(), Long.class.getName()},
-                new String[]{"userIndex", "expiryDate", "rewardPoint"}, false);
-        _finderPathWithPaginationFindBySubscriberExpireRewardPoint = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberExpireRewardPoint", new String[]{Date.class.getName(),
-                        Boolean.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"expiryDate", "expired"}, true);
+                "countBySubscriberActiveRewardPoints",
+                new String[]{Long.class.getName(), Date.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "expiryDate", "rewardPoint", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriberExpireRewardPoint = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+                "findBySubscriberExpireRewardPoint", new String[]{Date.class.getName(), Boolean.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"expiryDate", "expired", "companyId"}, true);
         _finderPathWithPaginationCountBySubscriberExpireRewardPoint = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "countBySubscriberExpireRewardPoint", new String[]{Date.class.getName(), Boolean.class.getName()},
-                new String[]{"expiryDate", "expired"}, false);
+                "countBySubscriberExpireRewardPoint", new String[]{Date.class.getName(), Boolean.class.getName(), Long.class.getName()},
+                new String[]{"expiryDate", "expired", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

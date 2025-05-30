@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ServicesTransactionsUpdateHistoryModel extends BaseModel<ServicesTransactionsUpdateHistory>
+public interface ServicesTransactionsUpdateHistoryModel extends BaseModel<ServicesTransactionsUpdateHistory>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface ServicesTransactionsUpdateHistoryModel extends BaseModel<Servic
      * @param primaryKey the primary key of this services transactions update history
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this services transactions update history.
+     *
+     * @return the company ID of this services transactions update history
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this services transactions update history.
+     *
+     * @param companyId the company ID of this services transactions update history
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
@@ -1027,4 +1046,57 @@ public interface ServicesTransactionsUpdateHistoryModel extends BaseModel<Servic
      *            history
      */
     public void setLasthistoryIndex(int LasthistoryIndex);
+
+
+    /**
+     * Returns the tax exemption code of this services transactions update history.
+     *
+     * @return the tax exemption code of this services transactions update history
+     */
+    @AutoEscape
+    public String getTaxExemptionCode();
+
+
+    /**
+     * Sets the tax exemption code of this services transactions update history.
+     *
+     * @param taxExemptionCode the tax exemption code of this services transactions update
+     *            history
+     */
+    public void setTaxExemptionCode(String taxExemptionCode);
+
+
+    /**
+     * Returns the tax situs rule of this services transactions update history.
+     *
+     * @return the tax situs rule of this services transactions update history
+     */
+    @AutoEscape
+    public String getTaxSitusRule();
+
+
+    /**
+     * Sets the tax situs rule of this services transactions update history.
+     *
+     * @param taxSitusRule the tax situs rule of this services transactions update history
+     */
+    public void setTaxSitusRule(String taxSitusRule);
+
+
+    /**
+     * Returns the regulatory code of this services transactions update history.
+     *
+     * @return the regulatory code of this services transactions update history
+     */
+    @AutoEscape
+    public String getRegulatoryCode();
+
+
+    /**
+     * Sets the regulatory code of this services transactions update history.
+     *
+     * @param regulatoryCode the regulatory code of this services transactions update
+     *            history
+     */
+    public void setRegulatoryCode(String regulatoryCode);
 }

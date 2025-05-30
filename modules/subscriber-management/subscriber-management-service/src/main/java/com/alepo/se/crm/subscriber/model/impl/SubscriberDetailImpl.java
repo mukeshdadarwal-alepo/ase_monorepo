@@ -49,6 +49,7 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
     private String _affiliateName = "";
     private static Log log = LogFactoryUtil.getLog(SubscriberDetailImpl.class);
 
+
     /**
      * Retrieves the affiliate name of the current subscriber. This method gets the name
      * of the affiliate associated with the subscriber, if any.
@@ -257,7 +258,7 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
     public String getCountryName()
     {
         Long sCountry = getCountry();
-        if (sCountry == 0 )
+        if (sCountry == 0)
         {
             return "";
         }
@@ -642,6 +643,16 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         sb.append(getUserSubCategory());
         sb.append(",taxExemptionCode=");
         sb.append(getTaxExemptionCode());
+        sb.append(",paymentGatewayIndex=");
+        sb.append(getPaymentGatewayIndex());
+        sb.append(",isAutoDebitEnabled=");
+        sb.append(getIsAutoDebitEnabled());
+        sb.append(",paymentGatewayCustomerId=");
+        sb.append(getPaymentGatewayCustomerId());
+        sb.append(",paymentGatewayTokenId=");
+        sb.append(getPaymentGatewayTokenId());
+        sb.append(",paymentTransactionIdentifier=");
+        sb.append(getPaymentTransactionIdentifier());
         sb.append("}");
         return sb.toString();
     }

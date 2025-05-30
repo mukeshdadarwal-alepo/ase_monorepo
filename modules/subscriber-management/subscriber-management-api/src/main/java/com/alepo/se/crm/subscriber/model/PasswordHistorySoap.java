@@ -33,6 +33,7 @@ public class PasswordHistorySoap implements Serializable
     public static PasswordHistorySoap toSoapModel(PasswordHistory model)
     {
         PasswordHistorySoap soapModel = new PasswordHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPasswordHistoryIndex(model.getPasswordHistoryIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setPassword(model.getPassword());
@@ -99,6 +100,18 @@ public class PasswordHistorySoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getPasswordHistoryIndex()
     {
         return _passwordHistoryIndex;
@@ -146,6 +159,7 @@ public class PasswordHistorySoap implements Serializable
         _updatedTimeStamp = updatedTimeStamp;
     }
 
+    private long _companyId;
     private long _passwordHistoryIndex;
     private long _subscriberIndex;
     private String _password;

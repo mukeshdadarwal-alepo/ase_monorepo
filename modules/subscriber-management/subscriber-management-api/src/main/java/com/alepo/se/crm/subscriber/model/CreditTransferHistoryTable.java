@@ -30,6 +30,7 @@ public class CreditTransferHistoryTable extends BaseTable<CreditTransferHistoryT
 {
 
     public static final CreditTransferHistoryTable INSTANCE = new CreditTransferHistoryTable();
+    public final Column<CreditTransferHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CreditTransferHistoryTable, Long> historyIndex = createColumn("historyIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<CreditTransferHistoryTable, Long> sourceSubscriberIndex = createColumn("sourceSubscriberIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

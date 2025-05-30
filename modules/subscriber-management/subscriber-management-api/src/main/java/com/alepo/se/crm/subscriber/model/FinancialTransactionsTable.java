@@ -30,6 +30,7 @@ public class FinancialTransactionsTable extends BaseTable<FinancialTransactionsT
 {
 
     public static final FinancialTransactionsTable INSTANCE = new FinancialTransactionsTable();
+    public final Column<FinancialTransactionsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<FinancialTransactionsTable, Long> financialTransactionIndex = createColumn("financialTransactionIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<FinancialTransactionsTable, Date> createDate = createColumn("createDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
@@ -73,6 +74,7 @@ public class FinancialTransactionsTable extends BaseTable<FinancialTransactionsT
     public final Column<FinancialTransactionsTable, Integer> status = createColumn("Status", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<FinancialTransactionsTable, Date> lastUpdateDate = createColumn("LastUpdateDate", Date.class, Types.TIMESTAMP,
             Column.FLAG_DEFAULT);
+
 
     private FinancialTransactionsTable()
     {

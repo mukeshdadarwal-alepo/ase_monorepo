@@ -33,6 +33,7 @@ public class SubscriberSoap implements Serializable
     public static SubscriberSoap toSoapModel(Subscriber model)
     {
         SubscriberSoap soapModel = new SubscriberSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setSubscriberId(model.getSubscriberId());
         soapModel.setLocation(model.getLocation());
@@ -166,6 +167,18 @@ public class SubscriberSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setSubscriberIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -1086,6 +1099,7 @@ public class SubscriberSoap implements Serializable
         _referralDiscountProcessed = referralDiscountProcessed;
     }
 
+    private long _companyId;
     private long _subscriberIndex;
     private String _subscriberId;
     private String _location;

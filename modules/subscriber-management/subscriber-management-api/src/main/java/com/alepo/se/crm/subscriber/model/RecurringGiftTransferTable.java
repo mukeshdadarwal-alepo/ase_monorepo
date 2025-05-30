@@ -30,6 +30,7 @@ public class RecurringGiftTransferTable extends BaseTable<RecurringGiftTransferT
 {
 
     public static final RecurringGiftTransferTable INSTANCE = new RecurringGiftTransferTable();
+    public final Column<RecurringGiftTransferTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RecurringGiftTransferTable, Long> recurringGiftTransferIndex = createColumn("recurringGiftTransferIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<RecurringGiftTransferTable, String> gifterSubscriptionIdentifier = createColumn("GifterSubscriptionIdentifier", String.class,

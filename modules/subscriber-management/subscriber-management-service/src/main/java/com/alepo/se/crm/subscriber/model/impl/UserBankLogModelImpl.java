@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,12 +71,13 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
      * log model instance should use the <code>UserBankLog</code> interface instead.
      */
     public static final String TABLE_NAME = "userbanklog";
-    public static final Object[][] TABLE_COLUMNS = {{"UserBanklogIndex", Types.BIGINT}, {"CreateDate", Types.TIMESTAMP}, {"UserIndex", Types.INTEGER},
-            {"Type", Types.INTEGER}, {"Creator", Types.INTEGER}, {"Remark", Types.VARCHAR}, {"BankTypeIndex", Types.INTEGER},
-            {"TransactionValue", Types.DOUBLE}, {"OperationsEventIndex", Types.DOUBLE}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"UserBanklogIndex", Types.BIGINT}, {"CreateDate", Types.TIMESTAMP},
+            {"UserIndex", Types.INTEGER}, {"Type", Types.INTEGER}, {"Creator", Types.INTEGER}, {"Remark", Types.VARCHAR},
+            {"BankTypeIndex", Types.INTEGER}, {"TransactionValue", Types.DOUBLE}, {"OperationsEventIndex", Types.DOUBLE}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserBanklogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CreateDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.INTEGER);
@@ -86,7 +88,7 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
         TABLE_COLUMNS_MAP.put("TransactionValue", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("OperationsEventIndex", Types.DOUBLE);
     }
-    public static final String TABLE_SQL_CREATE = "create table userbanklog (UserBanklogIndex LONG not null primary key,CreateDate DATE null,UserIndex INTEGER,Type INTEGER,Creator INTEGER,Remark VARCHAR(75) null,BankTypeIndex INTEGER,TransactionValue DOUBLE,OperationsEventIndex DOUBLE)";
+    public static final String TABLE_SQL_CREATE = "create table userbanklog (companyId LONG,UserBanklogIndex LONG not null primary key,CreateDate DATE null,UserIndex INTEGER,Type INTEGER,Creator INTEGER,Remark VARCHAR(75) null,BankTypeIndex INTEGER,TransactionValue DOUBLE,OperationsEventIndex DOUBLE)";
     public static final String TABLE_SQL_DROP = "drop table userbanklog";
     public static final String ORDER_BY_JPQL = " ORDER BY userBankLog.userBanklogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY userbanklog.UserBanklogIndex ASC";
@@ -97,7 +99,12 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERBANKLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long USERBANKLOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -133,6 +140,7 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
             return null;
         }
         UserBankLog model = new UserBankLogImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setUserBanklogIndex(soapModel.getUserBanklogIndex());
         model.setCreateDate(soapModel.getCreateDate());
         model.setUserIndex(soapModel.getUserIndex());
@@ -288,6 +296,8 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
     {
         Map<String, Function<UserBankLog, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<UserBankLog, Object>>();
         Map<String, BiConsumer<UserBankLog, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<UserBankLog, ?>>();
+        attributeGetterFunctions.put("companyId", UserBankLog::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<UserBankLog, Long>) UserBankLog::setCompanyId);
         attributeGetterFunctions.put("userBanklogIndex", UserBankLog::getUserBanklogIndex);
         attributeSetterBiConsumers.put("userBanklogIndex", (BiConsumer<UserBankLog, Long>) UserBankLog::setUserBanklogIndex);
         attributeGetterFunctions.put("createDate", UserBankLog::getCreateDate);
@@ -308,6 +318,36 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
         attributeSetterBiConsumers.put("operationsEventIndex", (BiConsumer<UserBankLog, Double>) UserBankLog::setOperationsEventIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -513,7 +553,7 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, UserBankLog.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), UserBankLog.class.getName(), getPrimaryKey());
     }
 
 
@@ -541,6 +581,7 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
     public Object clone()
     {
         UserBankLogImpl userBankLogImpl = new UserBankLogImpl();
+        userBankLogImpl.setCompanyId(getCompanyId());
         userBankLogImpl.setUserBanklogIndex(getUserBanklogIndex());
         userBankLogImpl.setCreateDate(getCreateDate());
         userBankLogImpl.setUserIndex(getUserIndex());
@@ -639,6 +680,7 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
     public CacheModel<UserBankLog> toCacheModel()
     {
         UserBankLogCacheModel userBankLogCacheModel = new UserBankLogCacheModel();
+        userBankLogCacheModel.companyId = getCompanyId();
         userBankLogCacheModel.userBanklogIndex = getUserBanklogIndex();
         Date createDate = getCreateDate();
         if (createDate != null)
@@ -717,6 +759,7 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
         private static final Function<InvocationHandler, UserBankLog> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _userBanklogIndex;
     private Date _createDate;
     private int _userIndex;
@@ -757,6 +800,7 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("UserBanklogIndex", _userBanklogIndex);
         _columnOriginalValues.put("CreateDate", _createDate);
         _columnOriginalValues.put("UserIndex", _userIndex);
@@ -795,15 +839,16 @@ public class UserBankLogModelImpl extends BaseModelImpl<UserBankLog> implements 
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("UserBanklogIndex", 1L);
-        columnBitmasks.put("CreateDate", 2L);
-        columnBitmasks.put("UserIndex", 4L);
-        columnBitmasks.put("Type", 8L);
-        columnBitmasks.put("Creator", 16L);
-        columnBitmasks.put("Remark", 32L);
-        columnBitmasks.put("BankTypeIndex", 64L);
-        columnBitmasks.put("TransactionValue", 128L);
-        columnBitmasks.put("OperationsEventIndex", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("UserBanklogIndex", 2L);
+        columnBitmasks.put("CreateDate", 4L);
+        columnBitmasks.put("UserIndex", 8L);
+        columnBitmasks.put("Type", 16L);
+        columnBitmasks.put("Creator", 32L);
+        columnBitmasks.put("Remark", 64L);
+        columnBitmasks.put("BankTypeIndex", 128L);
+        columnBitmasks.put("TransactionValue", 256L);
+        columnBitmasks.put("OperationsEventIndex", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

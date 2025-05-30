@@ -43,18 +43,20 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * interface.
      */
     /**
-     * Returns all the recurring gift transfers where gifterSubscriptionIdentifier =
-     * &#63;.
+     * Returns all the recurring gift transfers where gifterSubscriptionIdentifier = &#63;
+     * and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier);
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier,
+            long companyId);
 
 
     /**
      * Returns a range of all the recurring gift transfers where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -69,17 +71,18 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * </p>
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
     public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier,
-            int start, int end);
+            long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -94,6 +97,7 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * </p>
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -101,12 +105,12 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * @return the ordered range of matching recurring gift transfers
      */
     public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier,
-            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
+            long companyId, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,6 +125,7 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * </p>
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -129,74 +134,81 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * @return the ordered range of matching recurring gift transfers
      */
     public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier,
-            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache);
+            long companyId, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator,
+            boolean useFinderCache);
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifterSubscriptionIdentifier = &#63;.
+     * transfer in the ordered set where gifterSubscriptionIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -204,42 +216,46 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      *             primary key could not be found
      */
     public RecurringGiftTransfer[] findByRecurringGiftTransferByGifterSubscriptionIdentifier_PrevAndNext(long recurringGiftTransferIndex,
-            String gifterSubscriptionIdentifier, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator)
-            throws NoSuchRecurringGiftTransferException;
+            String gifterSubscriptionIdentifier, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
      * Removes all the recurring gift transfers where gifterSubscriptionIdentifier = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      */
-    public void removeByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier);
+    public void removeByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId);
 
 
     /**
      * Returns the number of recurring gift transfers where gifterSubscriptionIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
-    public int countByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier);
+    public int countByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId);
 
 
     /**
-     * Returns all the recurring gift transfers where gifteeSubscriptionIdentifier =
-     * &#63;.
+     * Returns all the recurring gift transfers where gifteeSubscriptionIdentifier = &#63;
+     * and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier);
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier,
+            long companyId);
 
 
     /**
      * Returns a range of all the recurring gift transfers where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -254,17 +270,18 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * </p>
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
     public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier,
-            int start, int end);
+            long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -279,6 +296,7 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * </p>
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -286,12 +304,12 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * @return the ordered range of matching recurring gift transfers
      */
     public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier,
-            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
+            long companyId, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -306,6 +324,7 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * </p>
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -314,74 +333,81 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * @return the ordered range of matching recurring gift transfers
      */
     public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier,
-            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache);
+            long companyId, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator,
+            boolean useFinderCache);
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifteeSubscriptionIdentifier = &#63;.
+     * transfer in the ordered set where gifteeSubscriptionIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -389,41 +415,45 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      *             primary key could not be found
      */
     public RecurringGiftTransfer[] findByRecurringGiftTransferByGifteeSubscriptionIdentifier_PrevAndNext(long recurringGiftTransferIndex,
-            String gifteeSubscriptionIdentifier, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator)
-            throws NoSuchRecurringGiftTransferException;
+            String gifteeSubscriptionIdentifier, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
      * Removes all the recurring gift transfers where gifteeSubscriptionIdentifier = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      */
-    public void removeByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier);
+    public void removeByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId);
 
 
     /**
      * Returns the number of recurring gift transfers where gifteeSubscriptionIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
-    public int countByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier);
+    public int countByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId);
 
 
     /**
-     * Returns all the recurring gift transfers where gifterSubscriberIndex = &#63;.
+     * Returns all the recurring gift transfers where gifterSubscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex);
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId);
 
 
     /**
      * Returns a range of all the recurring gift transfers where gifterSubscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -438,16 +468,18 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * </p>
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, int start, int end);
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId,
+            int start, int end);
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -462,19 +494,20 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * </p>
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching recurring gift transfers
      */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId,
+            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -489,6 +522,7 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * </p>
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -496,75 +530,81 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching recurring gift transfers
      */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache);
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId,
+            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifterSubscriberIndex = &#63;.
+     * transfer in the ordered set where gifterSubscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -572,39 +612,262 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      *             primary key could not be found
      */
     public RecurringGiftTransfer[] findByRecurringGiftTransferByGifterSubscriberIndex_PrevAndNext(long recurringGiftTransferIndex,
-            long gifterSubscriberIndex, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long gifterSubscriberIndex, long companyId, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws NoSuchRecurringGiftTransferException;
 
 
     /**
-     * Removes all the recurring gift transfers where gifterSubscriberIndex = &#63; from
-     * the database.
+     * Removes all the recurring gift transfers where gifterSubscriberIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      */
-    public void removeByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex);
+    public void removeByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId);
 
 
     /**
-     * Returns the number of recurring gift transfers where gifterSubscriberIndex = &#63;.
+     * Returns the number of recurring gift transfers where gifterSubscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
-    public int countByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex);
+    public int countByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId);
 
 
     /**
-     * Returns all the recurring gift transfers where gifteeSubscriberIndex = &#63;.
+     * Returns all the recurring gift transfers where gifteeSubscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex);
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId);
 
 
     /**
      * Returns a range of all the recurring gift transfers where gifteeSubscriberIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @return the range of matching recurring gift transfers
+     */
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId,
+            int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the recurring gift transfers where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching recurring gift transfers
+     */
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId,
+            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the recurring gift transfers where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching recurring gift transfers
+     */
+    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId,
+            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first recurring gift transfer in the ordered set where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching recurring gift transfer
+     * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
+     *             could not be found
+     */
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
+
+
+    /**
+     * Returns the first recurring gift transfer in the ordered set where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching recurring gift transfer, or <code>null</code> if a
+     *         matching recurring gift transfer could not be found
+     */
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
+
+
+    /**
+     * Returns the last recurring gift transfer in the ordered set where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching recurring gift transfer
+     * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
+     *             could not be found
+     */
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
+
+
+    /**
+     * Returns the last recurring gift transfer in the ordered set where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching recurring gift transfer, or <code>null</code> if a
+     *         matching recurring gift transfer could not be found
+     */
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
+
+
+    /**
+     * Returns the recurring gift transfers before and after the current recurring gift
+     * transfer in the ordered set where gifteeSubscriberIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param recurringGiftTransferIndex the primary key of the current recurring gift
+     *            transfer
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next recurring gift transfer
+     * @throws NoSuchRecurringGiftTransferException if a recurring gift transfer with the
+     *             primary key could not be found
+     */
+    public RecurringGiftTransfer[] findByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(long recurringGiftTransferIndex,
+            long gifteeSubscriberIndex, long companyId, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            throws NoSuchRecurringGiftTransferException;
+
+
+    /**
+     * Removes all the recurring gift transfers where gifteeSubscriberIndex = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     */
+    public void removeByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId);
+
+
+    /**
+     * Returns the number of recurring gift transfers where gifteeSubscriberIndex = &#63;
+     * and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @return the number of matching recurring gift transfers
+     */
+    public int countByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId);
+
+
+    /**
+     * Returns all the recurring gift transfers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching recurring gift transfers
+     */
+    public java.util.List<RecurringGiftTransfer> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the recurring gift transfers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @return the range of matching recurring gift transfers
+     */
+    public java.util.List<RecurringGiftTransfer> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the recurring gift transfers where companyId =
      * &#63;.
      *
      * <p>
@@ -619,44 +882,20 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * <code>RecurringGiftTransferModelImpl</code>.
      * </p>
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
-     * @param start the lower bound of the range of recurring gift transfers
-     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
-     * @return the range of matching recurring gift transfers
-     */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, int start, int end);
-
-
-    /**
-     * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriberIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>RecurringGiftTransferModelImpl</code>.
-     * </p>
-     *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching recurring gift transfers
      */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, int start, int end,
+    public java.util.List<RecurringGiftTransfer> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns an ordered range of all the recurring gift transfers where companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -670,7 +909,7 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * <code>RecurringGiftTransferModelImpl</code>.
      * </p>
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -678,102 +917,100 @@ public interface RecurringGiftTransferPersistence extends BasePersistence<Recurr
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching recurring gift transfers
      */
-    public java.util.List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, int start, int end,
+    public java.util.List<RecurringGiftTransfer> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns the first recurring gift transfer in the ordered set where companyId =
+     * &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex,
+    public RecurringGiftTransfer findByCompanyId_First(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
-     * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns the first recurring gift transfer in the ordered set where companyId =
+     * &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex,
+    public RecurringGiftTransfer fetchByCompanyId_First(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
-     * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns the last recurring gift transfer in the ordered set where companyId =
+     * &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex,
+    public RecurringGiftTransfer findByCompanyId_Last(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
-     * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns the last recurring gift transfer in the ordered set where companyId =
+     * &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex,
+    public RecurringGiftTransfer fetchByCompanyId_Last(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator);
 
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifteeSubscriberIndex = &#63;.
+     * transfer in the ordered set where companyId = &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a recurring gift transfer with the
      *             primary key could not be found
      */
-    public RecurringGiftTransfer[] findByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(long recurringGiftTransferIndex,
-            long gifteeSubscriberIndex, com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator)
-            throws NoSuchRecurringGiftTransferException;
+    public RecurringGiftTransfer[] findByCompanyId_PrevAndNext(long recurringGiftTransferIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException;
 
 
     /**
-     * Removes all the recurring gift transfers where gifteeSubscriberIndex = &#63; from
-     * the database.
+     * Removes all the recurring gift transfers where companyId = &#63; from the database.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      */
-    public void removeByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex);
+    public void removeByCompanyId(long companyId);
 
 
     /**
-     * Returns the number of recurring gift transfers where gifteeSubscriberIndex = &#63;.
+     * Returns the number of recurring gift transfers where companyId = &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
-    public int countByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex);
+    public int countByCompanyId(long companyId);
 
 
     /**

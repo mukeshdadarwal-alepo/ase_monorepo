@@ -15,6 +15,7 @@ import com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException;
 import com.alepo.se.crm.subscriber.model.SMDPRequestLogs;
 import com.alepo.se.crm.subscriber.service.base.SMDPRequestLogsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -50,6 +51,6 @@ public class SMDPRequestLogsLocalServiceImpl extends SMDPRequestLogsLocalService
      */
     public SMDPRequestLogs getSMDPRequestLogsByTransactionId(String transactionId) throws NoSuchSMDPRequestLogsException
     {
-        return this.smdpRequestLogsPersistence.findBytransactionId(transactionId);
+        return this.smdpRequestLogsPersistence.findBytransactionId(transactionId, CompanyThreadLocal.getCompanyId());
     }
 }

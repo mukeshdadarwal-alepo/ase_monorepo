@@ -30,6 +30,7 @@ public class BillTestUsersTable extends BaseTable<BillTestUsersTable>
 {
 
     public static final BillTestUsersTable INSTANCE = new BillTestUsersTable();
+    public final Column<BillTestUsersTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BillTestUsersTable, Long> id = createColumn("id", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<BillTestUsersTable, Long> billTestTargetIndex = createColumn("billTestTargetIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

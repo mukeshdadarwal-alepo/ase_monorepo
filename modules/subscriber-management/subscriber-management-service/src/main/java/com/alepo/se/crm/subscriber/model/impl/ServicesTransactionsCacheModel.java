@@ -64,8 +64,10 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(127);
-        sb.append("{serviceTransactionIndex=");
+        StringBundler sb = new StringBundler(129);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serviceTransactionIndex=");
         sb.append(serviceTransactionIndex);
         sb.append(", serviceIndex=");
         sb.append(serviceIndex);
@@ -200,6 +202,7 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
     public ServicesTransactions toEntityModel()
     {
         ServicesTransactionsImpl servicesTransactionsImpl = new ServicesTransactionsImpl();
+        servicesTransactionsImpl.setCompanyId(companyId);
         servicesTransactionsImpl.setServiceTransactionIndex(serviceTransactionIndex);
         servicesTransactionsImpl.setServiceIndex(serviceIndex);
         servicesTransactionsImpl.setUserIndex(userIndex);
@@ -593,6 +596,7 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serviceTransactionIndex = objectInput.readLong();
         serviceIndex = objectInput.readInt();
         userIndex = objectInput.readLong();
@@ -662,6 +666,7 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serviceTransactionIndex);
         objectOutput.writeInt(serviceIndex);
         objectOutput.writeLong(userIndex);
@@ -1007,6 +1012,7 @@ public class ServicesTransactionsCacheModel implements CacheModel<ServicesTransa
         }
     }
 
+    public long companyId;
     public long serviceTransactionIndex;
     public int serviceIndex;
     public long userIndex;

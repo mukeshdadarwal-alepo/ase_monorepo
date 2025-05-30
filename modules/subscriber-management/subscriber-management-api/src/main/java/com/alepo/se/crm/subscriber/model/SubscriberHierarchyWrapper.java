@@ -43,6 +43,7 @@ public class SubscriberHierarchyWrapper extends BaseModelWrapper<SubscriberHiera
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("subscriberIndex", getSubscriberIndex());
         attributes.put("subscriberId", getSubscriberId());
         attributes.put("subscriberName", getSubscriberName());
@@ -58,6 +59,11 @@ public class SubscriberHierarchyWrapper extends BaseModelWrapper<SubscriberHiera
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long subscriberIndex = (Long) attributes.get("subscriberIndex");
         if (subscriberIndex != null)
         {
@@ -98,6 +104,18 @@ public class SubscriberHierarchyWrapper extends BaseModelWrapper<SubscriberHiera
         {
             setLevel(level);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this subscriber hierarchy.
+     *
+     * @return the company ID of this subscriber hierarchy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -213,6 +231,18 @@ public class SubscriberHierarchyWrapper extends BaseModelWrapper<SubscriberHiera
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this subscriber hierarchy.
+     *
+     * @param companyId the company ID of this subscriber hierarchy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -180,7 +181,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      */
     public SubscriberDetail getSubscriberDetailsByMobile(String mobile) throws NoSuchSubscriberException, PortalException, SystemException
     {
-        return subscriberDetailPersistence.findByMobile(mobile);
+        return subscriberDetailPersistence.findByMobile(mobile, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -200,7 +201,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      */
     public SubscriberDetail getSubscriberDetailsByEmail(String email) throws NoSuchSubscriberException, PortalException, SystemException
     {
-        return subscriberDetailPersistence.findByEmail(email);
+        return subscriberDetailPersistence.findByEmail(email, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -283,7 +284,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      */
     public List<SubscriberDetail> getAffiliateSubscribers(Long affiliateIndex) throws SystemException
     {
-        return this.subscriberDetailPersistence.findByAffiliateIndex(affiliateIndex.intValue());
+        return this.subscriberDetailPersistence.findByAffiliateIndex(affiliateIndex.intValue(), CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -367,7 +368,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      */
     public List<SubscriberDetail> getChlidSubscriberDetails(int parentSubscriberIndex) throws SystemException
     {
-        return subscriberDetailPersistence.findByChlidSubscribers(parentSubscriberIndex);
+        return subscriberDetailPersistence.findByChlidSubscribers(parentSubscriberIndex, CompanyThreadLocal.getCompanyId());
     }
 
 

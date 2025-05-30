@@ -73,17 +73,18 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
      * instead.
      */
     public static final String TABLE_NAME = "passwordhistory";
-    public static final Object[][] TABLE_COLUMNS = {{"passwordHistoryIndex", Types.BIGINT}, {"subscriberIndex", Types.BIGINT},
-            {"password", Types.VARCHAR}, {"updatedTimeStamp", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"passwordHistoryIndex", Types.BIGINT},
+            {"subscriberIndex", Types.BIGINT}, {"password", Types.VARCHAR}, {"updatedTimeStamp", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("passwordHistoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("password", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("updatedTimeStamp", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table passwordhistory (passwordHistoryIndex LONG not null primary key,subscriberIndex LONG,password VARCHAR(75) null,updatedTimeStamp DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table passwordhistory (companyId LONG,passwordHistoryIndex LONG not null primary key,subscriberIndex LONG,password VARCHAR(75) null,updatedTimeStamp DATE null)";
     public static final String TABLE_SQL_DROP = "drop table passwordhistory";
     public static final String ORDER_BY_JPQL = " ORDER BY passwordHistory.passwordHistoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY passwordhistory.passwordHistoryIndex ASC";
@@ -94,12 +95,17 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PASSWORDHISTORYINDEX_COLUMN_BITMASK = 2L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PASSWORDHISTORYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -135,6 +141,7 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
             return null;
         }
         PasswordHistory model = new PasswordHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPasswordHistoryIndex(soapModel.getPasswordHistoryIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setPassword(soapModel.getPassword());
@@ -285,6 +292,8 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
     {
         Map<String, Function<PasswordHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PasswordHistory, Object>>();
         Map<String, BiConsumer<PasswordHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PasswordHistory, ?>>();
+        attributeGetterFunctions.put("companyId", PasswordHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PasswordHistory, Long>) PasswordHistory::setCompanyId);
         attributeGetterFunctions.put("passwordHistoryIndex", PasswordHistory::getPasswordHistoryIndex);
         attributeSetterBiConsumers.put("passwordHistoryIndex", (BiConsumer<PasswordHistory, Long>) PasswordHistory::setPasswordHistoryIndex);
         attributeGetterFunctions.put("subscriberIndex", PasswordHistory::getSubscriberIndex);
@@ -295,6 +304,36 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
         attributeSetterBiConsumers.put("updatedTimeStamp", (BiConsumer<PasswordHistory, Date>) PasswordHistory::setUpdatedTimeStamp);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -416,7 +455,7 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PasswordHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PasswordHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -444,6 +483,7 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
     public Object clone()
     {
         PasswordHistoryImpl passwordHistoryImpl = new PasswordHistoryImpl();
+        passwordHistoryImpl.setCompanyId(getCompanyId());
         passwordHistoryImpl.setPasswordHistoryIndex(getPasswordHistoryIndex());
         passwordHistoryImpl.setSubscriberIndex(getSubscriberIndex());
         passwordHistoryImpl.setPassword(getPassword());
@@ -537,6 +577,7 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
     public CacheModel<PasswordHistory> toCacheModel()
     {
         PasswordHistoryCacheModel passwordHistoryCacheModel = new PasswordHistoryCacheModel();
+        passwordHistoryCacheModel.companyId = getCompanyId();
         passwordHistoryCacheModel.passwordHistoryIndex = getPasswordHistoryIndex();
         passwordHistoryCacheModel.subscriberIndex = getSubscriberIndex();
         passwordHistoryCacheModel.password = getPassword();
@@ -610,6 +651,7 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
         private static final Function<InvocationHandler, PasswordHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _passwordHistoryIndex;
     private long _subscriberIndex;
     private String _password;
@@ -644,6 +686,7 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("passwordHistoryIndex", _passwordHistoryIndex);
         _columnOriginalValues.put("subscriberIndex", _subscriberIndex);
         _columnOriginalValues.put("password", _password);
@@ -662,10 +705,11 @@ public class PasswordHistoryModelImpl extends BaseModelImpl<PasswordHistory> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("passwordHistoryIndex", 1L);
-        columnBitmasks.put("subscriberIndex", 2L);
-        columnBitmasks.put("password", 4L);
-        columnBitmasks.put("updatedTimeStamp", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("passwordHistoryIndex", 2L);
+        columnBitmasks.put("subscriberIndex", 4L);
+        columnBitmasks.put("password", 8L);
+        columnBitmasks.put("updatedTimeStamp", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

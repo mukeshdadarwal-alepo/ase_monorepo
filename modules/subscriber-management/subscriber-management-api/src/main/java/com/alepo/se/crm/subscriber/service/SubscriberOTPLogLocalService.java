@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.SubscriberOTPLog;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface SubscriberOTPLogLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -139,6 +140,14 @@ public interface SubscriberOTPLogLocalService extends BaseLocalService, Persiste
     public SubscriberOTPLog deleteSubscriberOTPLog(SubscriberOTPLog subscriberOTPLog);
 
 
+    /**
+     * Deletes the OTP log for a subscriber based on the provided email or mobile number.
+     * This method is used to remove OTP entries from the database once they are no longer
+     * needed, for instance, after the user has successfully verified their identity.
+     *
+     * @param emailOrMobile The email or mobile number associated with the OTP log to be
+     *            deleted. @AIGeneratedComment.
+     */
     public void deleteSubscriberOTPLogByEmailOrMobile(String emailOrMobile);
 
 
@@ -272,6 +281,16 @@ public interface SubscriberOTPLogLocalService extends BaseLocalService, Persiste
     public SubscriberOTPLog getSubscriberOTPLog(long logIndex) throws PortalException;
 
 
+    /**
+     * Retrieves the OTP log for a subscriber using the given email or mobile number. This
+     * method is typically used to fetch the OTP details for verification purposes,
+     * ensuring that the user attempting to verify has the correct code.
+     *
+     * @param emailOrMobile The email or mobile number associated with the OTP log to
+     *            retrieve.
+     * @return The SubscriberOTPLog object containing the OTP details, or null if no log
+     *         is found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public SubscriberOTPLog getSubscriberOTPLogByEmailOrMobile(String emailOrMobile);
 

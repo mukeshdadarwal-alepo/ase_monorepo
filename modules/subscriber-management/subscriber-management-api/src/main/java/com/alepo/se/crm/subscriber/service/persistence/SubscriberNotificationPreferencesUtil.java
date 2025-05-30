@@ -141,100 +141,108 @@ public class SubscriberNotificationPreferencesUtil
 
     /**
      * Returns the subscriber notification preferences where eventName = &#63; and
-     * subscriberIndex = &#63; or throws a
+     * subscriberIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubscriberNotificationPreferencesException</code> if it could not be
      * found.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public static SubscriberNotificationPreferences findByEventNameAndSubscriberIndex(String eventName, long subscriberIndex)
+    public static SubscriberNotificationPreferences findByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
     {
-        return getPersistence().findByEventNameAndSubscriberIndex(eventName, subscriberIndex);
+        return getPersistence().findByEventNameAndSubscriberIndex(eventName, subscriberIndex, companyId);
     }
 
 
     /**
      * Returns the subscriber notification preferences where eventName = &#63; and
-     * subscriberIndex = &#63; or returns <code>null</code> if it could not be found. Uses
-     * the finder cache.
+     * subscriberIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber notification preferences, or <code>null</code> if a
      *         matching subscriber notification preferences could not be found
      */
-    public static SubscriberNotificationPreferences fetchByEventNameAndSubscriberIndex(String eventName, long subscriberIndex)
+    public static SubscriberNotificationPreferences fetchByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId)
     {
-        return getPersistence().fetchByEventNameAndSubscriberIndex(eventName, subscriberIndex);
+        return getPersistence().fetchByEventNameAndSubscriberIndex(eventName, subscriberIndex, companyId);
     }
 
 
     /**
      * Returns the subscriber notification preferences where eventName = &#63; and
-     * subscriberIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * subscriberIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber notification preferences, or <code>null</code> if a
      *         matching subscriber notification preferences could not be found
      */
-    public static SubscriberNotificationPreferences fetchByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, boolean useFinderCache)
+    public static SubscriberNotificationPreferences fetchByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByEventNameAndSubscriberIndex(eventName, subscriberIndex, useFinderCache);
+        return getPersistence().fetchByEventNameAndSubscriberIndex(eventName, subscriberIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the subscriber notification preferences where eventName = &#63; and
-     * subscriberIndex = &#63; from the database.
+     * subscriberIndex = &#63; and companyId = &#63; from the database.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the subscriber notification preferences that was removed
      */
-    public static SubscriberNotificationPreferences removeByEventNameAndSubscriberIndex(String eventName, long subscriberIndex)
+    public static SubscriberNotificationPreferences removeByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
     {
-        return getPersistence().removeByEventNameAndSubscriberIndex(eventName, subscriberIndex);
+        return getPersistence().removeByEventNameAndSubscriberIndex(eventName, subscriberIndex, companyId);
     }
 
 
     /**
      * Returns the number of subscriber notification preferenceses where eventName = &#63;
-     * and subscriberIndex = &#63;.
+     * and subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber notification preferenceses
      */
-    public static int countByEventNameAndSubscriberIndex(String eventName, long subscriberIndex)
+    public static int countByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId)
     {
-        return getPersistence().countByEventNameAndSubscriberIndex(eventName, subscriberIndex);
+        return getPersistence().countByEventNameAndSubscriberIndex(eventName, subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns all the subscriber notification preferenceses where eventName = &#63;.
+     * Returns all the subscriber notification preferenceses where eventName = &#63; and
+     * companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @return the matching subscriber notification preferenceses
      */
-    public static List<SubscriberNotificationPreferences> findByEventName(String eventName)
+    public static List<SubscriberNotificationPreferences> findByEventName(String eventName, long companyId)
     {
-        return getPersistence().findByEventName(eventName);
+        return getPersistence().findByEventName(eventName, companyId);
     }
 
 
     /**
      * Returns a range of all the subscriber notification preferenceses where eventName =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -249,20 +257,21 @@ public class SubscriberNotificationPreferencesUtil
      * </p>
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
      * @return the range of matching subscriber notification preferenceses
      */
-    public static List<SubscriberNotificationPreferences> findByEventName(String eventName, int start, int end)
+    public static List<SubscriberNotificationPreferences> findByEventName(String eventName, long companyId, int start, int end)
     {
-        return getPersistence().findByEventName(eventName, start, end);
+        return getPersistence().findByEventName(eventName, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber notification preferenceses where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -277,6 +286,7 @@ public class SubscriberNotificationPreferencesUtil
      * </p>
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
@@ -284,16 +294,16 @@ public class SubscriberNotificationPreferencesUtil
      *            <code>null</code>)
      * @return the ordered range of matching subscriber notification preferenceses
      */
-    public static List<SubscriberNotificationPreferences> findByEventName(String eventName, int start, int end,
+    public static List<SubscriberNotificationPreferences> findByEventName(String eventName, long companyId, int start, int end,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
     {
-        return getPersistence().findByEventName(eventName, start, end, orderByComparator);
+        return getPersistence().findByEventName(eventName, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber notification preferenceses where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -308,6 +318,7 @@ public class SubscriberNotificationPreferencesUtil
      * </p>
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
@@ -316,93 +327,99 @@ public class SubscriberNotificationPreferencesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber notification preferenceses
      */
-    public static List<SubscriberNotificationPreferences> findByEventName(String eventName, int start, int end,
+    public static List<SubscriberNotificationPreferences> findByEventName(String eventName, long companyId, int start, int end,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByEventName(eventName, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByEventName(eventName, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first subscriber notification preferences in the ordered set where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public static SubscriberNotificationPreferences findByEventName_First(String eventName,
+    public static SubscriberNotificationPreferences findByEventName_First(String eventName, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
     {
-        return getPersistence().findByEventName_First(eventName, orderByComparator);
+        return getPersistence().findByEventName_First(eventName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first subscriber notification preferences in the ordered set where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber notification preferences, or
      *         <code>null</code> if a matching subscriber notification preferences could
      *         not be found
      */
-    public static SubscriberNotificationPreferences fetchByEventName_First(String eventName,
+    public static SubscriberNotificationPreferences fetchByEventName_First(String eventName, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
     {
-        return getPersistence().fetchByEventName_First(eventName, orderByComparator);
+        return getPersistence().fetchByEventName_First(eventName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber notification preferences in the ordered set where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public static SubscriberNotificationPreferences findByEventName_Last(String eventName,
+    public static SubscriberNotificationPreferences findByEventName_Last(String eventName, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
     {
-        return getPersistence().findByEventName_Last(eventName, orderByComparator);
+        return getPersistence().findByEventName_Last(eventName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber notification preferences in the ordered set where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber notification preferences, or <code>null</code>
      *         if a matching subscriber notification preferences could not be found
      */
-    public static SubscriberNotificationPreferences fetchByEventName_Last(String eventName,
+    public static SubscriberNotificationPreferences fetchByEventName_Last(String eventName, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
     {
-        return getPersistence().fetchByEventName_Last(eventName, orderByComparator);
+        return getPersistence().fetchByEventName_Last(eventName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscriber notification preferenceses before and after the current
-     * subscriber notification preferences in the ordered set where eventName = &#63;.
+     * subscriber notification preferences in the ordered set where eventName = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberNotificationPreferencesPK the primary key of the current
      *            subscriber notification preferences
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber notification preferences
@@ -410,55 +427,58 @@ public class SubscriberNotificationPreferencesUtil
      *             notification preferences with the primary key could not be found
      */
     public static SubscriberNotificationPreferences[] findByEventName_PrevAndNext(
-            SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK, String eventName,
+            SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK, String eventName, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
     {
-        return getPersistence().findByEventName_PrevAndNext(subscriberNotificationPreferencesPK, eventName, orderByComparator);
+        return getPersistence().findByEventName_PrevAndNext(subscriberNotificationPreferencesPK, eventName, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the subscriber notification preferenceses where eventName = &#63; from
-     * the database.
+     * Removes all the subscriber notification preferenceses where eventName = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      */
-    public static void removeByEventName(String eventName)
+    public static void removeByEventName(String eventName, long companyId)
     {
-        getPersistence().removeByEventName(eventName);
+        getPersistence().removeByEventName(eventName, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber notification preferenceses where eventName =
-     * &#63;.
+     * Returns the number of subscriber notification preferenceses where eventName = &#63;
+     * and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @return the number of matching subscriber notification preferenceses
      */
-    public static int countByEventName(String eventName)
+    public static int countByEventName(String eventName, long companyId)
     {
-        return getPersistence().countByEventName(eventName);
+        return getPersistence().countByEventName(eventName, companyId);
     }
 
 
     /**
-     * Returns all the subscriber notification preferenceses where subscriberIndex =
-     * &#63;.
+     * Returns all the subscriber notification preferenceses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber notification preferenceses
      */
-    public static List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex)
+    public static List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the subscriber notification preferenceses where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -473,20 +493,21 @@ public class SubscriberNotificationPreferencesUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
      * @return the range of matching subscriber notification preferenceses
      */
-    public static List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, int start, int end)
+    public static List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber notification preferenceses where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -501,6 +522,7 @@ public class SubscriberNotificationPreferencesUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
@@ -508,16 +530,16 @@ public class SubscriberNotificationPreferencesUtil
      *            <code>null</code>)
      * @return the ordered range of matching subscriber notification preferenceses
      */
-    public static List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public static List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber notification preferenceses where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -532,6 +554,7 @@ public class SubscriberNotificationPreferencesUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
@@ -540,94 +563,99 @@ public class SubscriberNotificationPreferencesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber notification preferenceses
      */
-    public static List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public static List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first subscriber notification preferences in the ordered set where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public static SubscriberNotificationPreferences findBySubscriberIndex_First(long subscriberIndex,
+    public static SubscriberNotificationPreferences findBySubscriberIndex_First(long subscriberIndex, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
     {
-        return getPersistence().findBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first subscriber notification preferences in the ordered set where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber notification preferences, or
      *         <code>null</code> if a matching subscriber notification preferences could
      *         not be found
      */
-    public static SubscriberNotificationPreferences fetchBySubscriberIndex_First(long subscriberIndex,
+    public static SubscriberNotificationPreferences fetchBySubscriberIndex_First(long subscriberIndex, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber notification preferences in the ordered set where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public static SubscriberNotificationPreferences findBySubscriberIndex_Last(long subscriberIndex,
+    public static SubscriberNotificationPreferences findBySubscriberIndex_Last(long subscriberIndex, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
     {
-        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber notification preferences in the ordered set where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber notification preferences, or <code>null</code>
      *         if a matching subscriber notification preferences could not be found
      */
-    public static SubscriberNotificationPreferences fetchBySubscriberIndex_Last(long subscriberIndex,
+    public static SubscriberNotificationPreferences fetchBySubscriberIndex_Last(long subscriberIndex, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscriber notification preferenceses before and after the current
      * subscriber notification preferences in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberNotificationPreferencesPK the primary key of the current
      *            subscriber notification preferences
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber notification preferences
@@ -635,36 +663,261 @@ public class SubscriberNotificationPreferencesUtil
      *             notification preferences with the primary key could not be found
      */
     public static SubscriberNotificationPreferences[] findBySubscriberIndex_PrevAndNext(
-            SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK, long subscriberIndex,
+            SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK, long subscriberIndex, long companyId,
             OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
     {
-        return getPersistence().findBySubscriberIndex_PrevAndNext(subscriberNotificationPreferencesPK, subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_PrevAndNext(subscriberNotificationPreferencesPK, subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the subscriber notification preferenceses where subscriberIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberIndex(long subscriberIndex)
+    public static void removeBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        getPersistence().removeBySubscriberIndex(subscriberIndex);
+        getPersistence().removeBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
      * Returns the number of subscriber notification preferenceses where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber notification preferenceses
      */
-    public static int countBySubscriberIndex(long subscriberIndex)
+    public static int countBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberIndex(subscriberIndex);
+        return getPersistence().countBySubscriberIndex(subscriberIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the subscriber notification preferenceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber notification preferenceses
+     */
+    public static List<SubscriberNotificationPreferences> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the subscriber notification preferenceses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberNotificationPreferencesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber notification preferenceses
+     * @param end the upper bound of the range of subscriber notification preferenceses
+     *            (not inclusive)
+     * @return the range of matching subscriber notification preferenceses
+     */
+    public static List<SubscriberNotificationPreferences> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber notification preferenceses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberNotificationPreferencesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber notification preferenceses
+     * @param end the upper bound of the range of subscriber notification preferenceses
+     *            (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber notification preferenceses
+     */
+    public static List<SubscriberNotificationPreferences> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber notification preferenceses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberNotificationPreferencesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber notification preferenceses
+     * @param end the upper bound of the range of subscriber notification preferenceses
+     *            (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber notification preferenceses
+     */
+    public static List<SubscriberNotificationPreferences> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriberNotificationPreferences> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first subscriber notification preferences in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber notification preferences
+     * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
+     *             notification preferences could not be found
+     */
+    public static SubscriberNotificationPreferences findByCompanyId_First(long companyId,
+            OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first subscriber notification preferences in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber notification preferences, or
+     *         <code>null</code> if a matching subscriber notification preferences could
+     *         not be found
+     */
+    public static SubscriberNotificationPreferences fetchByCompanyId_First(long companyId,
+            OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber notification preferences in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber notification preferences
+     * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
+     *             notification preferences could not be found
+     */
+    public static SubscriberNotificationPreferences findByCompanyId_Last(long companyId,
+            OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber notification preferences in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber notification preferences, or <code>null</code>
+     *         if a matching subscriber notification preferences could not be found
+     */
+    public static SubscriberNotificationPreferences fetchByCompanyId_Last(long companyId,
+            OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the subscriber notification preferenceses before and after the current
+     * subscriber notification preferences in the ordered set where companyId = &#63;.
+     *
+     * @param subscriberNotificationPreferencesPK the primary key of the current
+     *            subscriber notification preferences
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber notification preferences
+     * @throws NoSuchSubscriberNotificationPreferencesException if a subscriber
+     *             notification preferences with the primary key could not be found
+     */
+    public static SubscriberNotificationPreferences[] findByCompanyId_PrevAndNext(
+            SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK, long companyId,
+            OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(subscriberNotificationPreferencesPK, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the subscriber notification preferenceses where companyId = &#63; from
+     * the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of subscriber notification preferenceses where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber notification preferenceses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

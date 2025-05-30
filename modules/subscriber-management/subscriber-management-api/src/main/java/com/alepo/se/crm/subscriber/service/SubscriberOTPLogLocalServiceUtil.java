@@ -136,6 +136,14 @@ public class SubscriberOTPLogLocalServiceUtil
     }
 
 
+    /**
+     * Deletes the OTP log for a subscriber based on the provided email or mobile number.
+     * This method is used to remove OTP entries from the database once they are no longer
+     * needed, for instance, after the user has successfully verified their identity.
+     *
+     * @param emailOrMobile The email or mobile number associated with the OTP log to be
+     *            deleted. @AIGeneratedComment.
+     */
     public static void deleteSubscriberOTPLogByEmailOrMobile(String emailOrMobile)
     {
         getService().deleteSubscriberOTPLogByEmailOrMobile(emailOrMobile);
@@ -298,6 +306,16 @@ public class SubscriberOTPLogLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the OTP log for a subscriber using the given email or mobile number. This
+     * method is typically used to fetch the OTP details for verification purposes,
+     * ensuring that the user attempting to verify has the correct code.
+     *
+     * @param emailOrMobile The email or mobile number associated with the OTP log to
+     *            retrieve.
+     * @return The SubscriberOTPLog object containing the OTP details, or null if no log
+     *         is found. @AIGeneratedComment.
+     */
     public static SubscriberOTPLog getSubscriberOTPLogByEmailOrMobile(String emailOrMobile)
     {
         return getService().getSubscriberOTPLogByEmailOrMobile(emailOrMobile);

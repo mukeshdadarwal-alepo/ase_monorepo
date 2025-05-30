@@ -62,8 +62,10 @@ public class ServiceTransactionsBankMappingCacheModel implements CacheModel<Serv
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{serviceTransactionBankIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serviceTransactionBankIndex=");
         sb.append(serviceTransactionBankIndex);
         sb.append(", serviceTransactionIndex=");
         sb.append(serviceTransactionIndex);
@@ -78,6 +80,7 @@ public class ServiceTransactionsBankMappingCacheModel implements CacheModel<Serv
     public ServiceTransactionsBankMapping toEntityModel()
     {
         ServiceTransactionsBankMappingImpl serviceTransactionsBankMappingImpl = new ServiceTransactionsBankMappingImpl();
+        serviceTransactionsBankMappingImpl.setCompanyId(companyId);
         serviceTransactionsBankMappingImpl.setServiceTransactionBankIndex(serviceTransactionBankIndex);
         serviceTransactionsBankMappingImpl.setServiceTransactionIndex(serviceTransactionIndex);
         serviceTransactionsBankMappingImpl.setBankInstanceIndex(bankInstanceIndex);
@@ -89,6 +92,7 @@ public class ServiceTransactionsBankMappingCacheModel implements CacheModel<Serv
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serviceTransactionBankIndex = objectInput.readLong();
         serviceTransactionIndex = objectInput.readLong();
         bankInstanceIndex = objectInput.readLong();
@@ -98,11 +102,13 @@ public class ServiceTransactionsBankMappingCacheModel implements CacheModel<Serv
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serviceTransactionBankIndex);
         objectOutput.writeLong(serviceTransactionIndex);
         objectOutput.writeLong(bankInstanceIndex);
     }
 
+    public long companyId;
     public long serviceTransactionBankIndex;
     public long serviceTransactionIndex;
     public long bankInstanceIndex;

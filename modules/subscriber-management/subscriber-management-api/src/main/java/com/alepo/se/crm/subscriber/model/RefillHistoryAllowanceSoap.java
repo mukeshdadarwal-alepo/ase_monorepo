@@ -33,6 +33,7 @@ public class RefillHistoryAllowanceSoap implements Serializable
     public static RefillHistoryAllowanceSoap toSoapModel(RefillHistoryAllowance model)
     {
         RefillHistoryAllowanceSoap soapModel = new RefillHistoryAllowanceSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRefillhistoryallowanceindex(model.getRefillhistoryallowanceindex());
         soapModel.setRefillhistoryindex(model.getRefillhistoryindex());
         soapModel.setAllowances(model.getAllowances());
@@ -100,6 +101,18 @@ public class RefillHistoryAllowanceSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getRefillhistoryallowanceindex()
     {
         return _refillhistoryallowanceindex;
@@ -159,6 +172,7 @@ public class RefillHistoryAllowanceSoap implements Serializable
         _banktypeindex = banktypeindex;
     }
 
+    private long _companyId;
     private long _refillhistoryallowanceindex;
     private long _refillhistoryindex;
     private String _allowances;

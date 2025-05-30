@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,17 +72,18 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
      * interface instead.
      */
     public static final String TABLE_NAME = "customerviewhistorytabs";
-    public static final Object[][] TABLE_COLUMNS = {{"tabIndex", Types.BIGINT}, {"tabName", Types.VARCHAR}, {"portletId", Types.VARCHAR},
-            {"cmd", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"tabIndex", Types.BIGINT}, {"tabName", Types.VARCHAR},
+            {"portletId", Types.VARCHAR}, {"cmd", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("tabIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("tabName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("portletId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("cmd", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table customerviewhistorytabs (tabIndex LONG not null primary key,tabName VARCHAR(75) null,portletId VARCHAR(75) null,cmd VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table customerviewhistorytabs (companyId LONG,tabIndex LONG not null primary key,tabName VARCHAR(75) null,portletId VARCHAR(75) null,cmd VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table customerviewhistorytabs";
     public static final String ORDER_BY_JPQL = " ORDER BY customerViewHistoryTab.tabIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY customerviewhistorytabs.tabIndex ASC";
@@ -92,7 +94,12 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TABINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TABINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -128,6 +135,7 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
             return null;
         }
         CustomerViewHistoryTab model = new CustomerViewHistoryTabImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTabIndex(soapModel.getTabIndex());
         model.setTabName(soapModel.getTabName());
         model.setPortletId(soapModel.getPortletId());
@@ -280,6 +288,8 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
     {
         Map<String, Function<CustomerViewHistoryTab, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CustomerViewHistoryTab, Object>>();
         Map<String, BiConsumer<CustomerViewHistoryTab, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CustomerViewHistoryTab, ?>>();
+        attributeGetterFunctions.put("companyId", CustomerViewHistoryTab::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CustomerViewHistoryTab, Long>) CustomerViewHistoryTab::setCompanyId);
         attributeGetterFunctions.put("tabIndex", CustomerViewHistoryTab::getTabIndex);
         attributeSetterBiConsumers.put("tabIndex", (BiConsumer<CustomerViewHistoryTab, Long>) CustomerViewHistoryTab::setTabIndex);
         attributeGetterFunctions.put("tabName", CustomerViewHistoryTab::getTabName);
@@ -290,6 +300,36 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
         attributeSetterBiConsumers.put("cmd", (BiConsumer<CustomerViewHistoryTab, String>) CustomerViewHistoryTab::setCmd);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -414,7 +454,7 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CustomerViewHistoryTab.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CustomerViewHistoryTab.class.getName(), getPrimaryKey());
     }
 
 
@@ -442,6 +482,7 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
     public Object clone()
     {
         CustomerViewHistoryTabImpl customerViewHistoryTabImpl = new CustomerViewHistoryTabImpl();
+        customerViewHistoryTabImpl.setCompanyId(getCompanyId());
         customerViewHistoryTabImpl.setTabIndex(getTabIndex());
         customerViewHistoryTabImpl.setTabName(getTabName());
         customerViewHistoryTabImpl.setPortletId(getPortletId());
@@ -535,6 +576,7 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
     public CacheModel<CustomerViewHistoryTab> toCacheModel()
     {
         CustomerViewHistoryTabCacheModel customerViewHistoryTabCacheModel = new CustomerViewHistoryTabCacheModel();
+        customerViewHistoryTabCacheModel.companyId = getCompanyId();
         customerViewHistoryTabCacheModel.tabIndex = getTabIndex();
         customerViewHistoryTabCacheModel.tabName = getTabName();
         String tabName = customerViewHistoryTabCacheModel.tabName;
@@ -610,6 +652,7 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
         private static final Function<InvocationHandler, CustomerViewHistoryTab> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _tabIndex;
     private String _tabName;
     private String _portletId;
@@ -644,6 +687,7 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("tabIndex", _tabIndex);
         _columnOriginalValues.put("tabName", _tabName);
         _columnOriginalValues.put("portletId", _portletId);
@@ -662,10 +706,11 @@ public class CustomerViewHistoryTabModelImpl extends BaseModelImpl<CustomerViewH
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("tabIndex", 1L);
-        columnBitmasks.put("tabName", 2L);
-        columnBitmasks.put("portletId", 4L);
-        columnBitmasks.put("cmd", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("tabIndex", 2L);
+        columnBitmasks.put("tabName", 4L);
+        columnBitmasks.put("portletId", 8L);
+        columnBitmasks.put("cmd", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

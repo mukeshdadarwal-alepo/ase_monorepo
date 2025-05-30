@@ -64,8 +64,10 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(205);
-        sb.append("{userIndex=");
+        StringBundler sb = new StringBundler(217);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", userIndex=");
         sb.append(userIndex);
         sb.append(", firstName=");
         sb.append(firstName);
@@ -269,6 +271,16 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         sb.append(userSubCategory);
         sb.append(", taxExemptionCode=");
         sb.append(taxExemptionCode);
+        sb.append(", paymentGatewayIndex=");
+        sb.append(paymentGatewayIndex);
+        sb.append(", isAutoDebitEnabled=");
+        sb.append(isAutoDebitEnabled);
+        sb.append(", paymentGatewayCustomerId=");
+        sb.append(paymentGatewayCustomerId);
+        sb.append(", paymentGatewayTokenId=");
+        sb.append(paymentGatewayTokenId);
+        sb.append(", paymentTransactionIdentifier=");
+        sb.append(paymentTransactionIdentifier);
         sb.append("}");
         return sb.toString();
     }
@@ -278,6 +290,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     public SubscriberDetail toEntityModel()
     {
         SubscriberDetailImpl subscriberDetailImpl = new SubscriberDetailImpl();
+        subscriberDetailImpl.setCompanyId(companyId);
         subscriberDetailImpl.setUserIndex(userIndex);
         if (firstName == null)
         {
@@ -975,6 +988,39 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             subscriberDetailImpl.setTaxExemptionCode(taxExemptionCode);
         }
+        if (paymentGatewayIndex == null)
+        {
+            subscriberDetailImpl.setPaymentGatewayIndex("");
+        }
+        else
+        {
+            subscriberDetailImpl.setPaymentGatewayIndex(paymentGatewayIndex);
+        }
+        subscriberDetailImpl.setIsAutoDebitEnabled(isAutoDebitEnabled);
+        if (paymentGatewayCustomerId == null)
+        {
+            subscriberDetailImpl.setPaymentGatewayCustomerId("");
+        }
+        else
+        {
+            subscriberDetailImpl.setPaymentGatewayCustomerId(paymentGatewayCustomerId);
+        }
+        if (paymentGatewayTokenId == null)
+        {
+            subscriberDetailImpl.setPaymentGatewayTokenId("");
+        }
+        else
+        {
+            subscriberDetailImpl.setPaymentGatewayTokenId(paymentGatewayTokenId);
+        }
+        if (paymentTransactionIdentifier == null)
+        {
+            subscriberDetailImpl.setPaymentTransactionIdentifier("");
+        }
+        else
+        {
+            subscriberDetailImpl.setPaymentTransactionIdentifier(paymentTransactionIdentifier);
+        }
         subscriberDetailImpl.resetOriginalValues();
         return subscriberDetailImpl;
     }
@@ -983,6 +1029,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         userIndex = objectInput.readLong();
         firstName = objectInput.readUTF();
         middleName = objectInput.readUTF();
@@ -1085,12 +1132,18 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         tags = objectInput.readUTF();
         userSubCategory = objectInput.readUTF();
         taxExemptionCode = objectInput.readUTF();
+        paymentGatewayIndex = objectInput.readUTF();
+        isAutoDebitEnabled = objectInput.readBoolean();
+        paymentGatewayCustomerId = objectInput.readUTF();
+        paymentGatewayTokenId = objectInput.readUTF();
+        paymentTransactionIdentifier = objectInput.readUTF();
     }
 
 
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(userIndex);
         if (firstName == null)
         {
@@ -1718,8 +1771,42 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             objectOutput.writeUTF(taxExemptionCode);
         }
+        if (paymentGatewayIndex == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(paymentGatewayIndex);
+        }
+        objectOutput.writeBoolean(isAutoDebitEnabled);
+        if (paymentGatewayCustomerId == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(paymentGatewayCustomerId);
+        }
+        if (paymentGatewayTokenId == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(paymentGatewayTokenId);
+        }
+        if (paymentTransactionIdentifier == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(paymentTransactionIdentifier);
+        }
     }
 
+    public long companyId;
     public long userIndex;
     public String firstName;
     public String middleName;
@@ -1822,4 +1909,9 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     public String tags;
     public String userSubCategory;
     public String taxExemptionCode;
+    public String paymentGatewayIndex;
+    public boolean isAutoDebitEnabled;
+    public String paymentGatewayCustomerId;
+    public String paymentGatewayTokenId;
+    public String paymentTransactionIdentifier;
 }

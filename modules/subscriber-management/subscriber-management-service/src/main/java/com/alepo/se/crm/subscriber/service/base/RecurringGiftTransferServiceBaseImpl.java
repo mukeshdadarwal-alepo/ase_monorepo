@@ -33,10 +33,14 @@ import com.alepo.se.crm.subscriber.service.persistence.FreezeRequestsPersistence
 import com.alepo.se.crm.subscriber.service.persistence.ManualPromotionPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.PasswordHistoryPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.PinHistoryPersistence;
+import com.alepo.se.crm.subscriber.service.persistence.PortRequestsPersistence;
+import com.alepo.se.crm.subscriber.service.persistence.QrCodeHistoryPersistence;
+import com.alepo.se.crm.subscriber.service.persistence.QrCodePersistence;
 import com.alepo.se.crm.subscriber.service.persistence.RecurringGiftTransferPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.RefillHistoryAllowancePersistence;
 import com.alepo.se.crm.subscriber.service.persistence.RefillHistoryLogPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.RewardPointsStatementPersistence;
+import com.alepo.se.crm.subscriber.service.persistence.SMDPRequestLogsPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.ServiceStatusHistoryPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.ServiceTransactionsBankMappingPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.ServicesTransactionsPersistence;
@@ -50,6 +54,8 @@ import com.alepo.se.crm.subscriber.service.persistence.SubscriberPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.SubscriberRewardPointHistoryPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.SubscriberRewardPointPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.SubscriptionIdentifierPersistence;
+import com.alepo.se.crm.subscriber.service.persistence.SwitchProductConfigEOPDetailsPersistence;
+import com.alepo.se.crm.subscriber.service.persistence.SwitchProductConfigEOPPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.UserBankLogPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.UserDocumentsPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.UserPromotionPersistence;
@@ -222,6 +228,12 @@ public abstract class RecurringGiftTransferServiceBaseImpl extends BaseServiceIm
     @Reference
     protected PinHistoryPersistence pinHistoryPersistence;
     @Reference
+    protected PortRequestsPersistence portRequestsPersistence;
+    @Reference
+    protected QrCodePersistence qrCodePersistence;
+    @Reference
+    protected QrCodeHistoryPersistence qrCodeHistoryPersistence;
+    @Reference
     protected com.alepo.se.crm.subscriber.service.RecurringGiftTransferLocalService recurringGiftTransferLocalService;
     protected RecurringGiftTransferService recurringGiftTransferService;
     @Reference
@@ -241,6 +253,8 @@ public abstract class RecurringGiftTransferServiceBaseImpl extends BaseServiceIm
     @Reference
     protected ServiceTransactionsBankMappingPersistence serviceTransactionsBankMappingPersistence;
     @Reference
+    protected SMDPRequestLogsPersistence smdpRequestLogsPersistence;
+    @Reference
     protected SubscriberPersistence subscriberPersistence;
     @Reference
     protected SubscriberAccountPersistence subscriberAccountPersistence;
@@ -258,6 +272,10 @@ public abstract class RecurringGiftTransferServiceBaseImpl extends BaseServiceIm
     protected SubscriberRewardPointHistoryPersistence subscriberRewardPointHistoryPersistence;
     @Reference
     protected SubscriptionIdentifierPersistence subscriptionIdentifierPersistence;
+    @Reference
+    protected SwitchProductConfigEOPPersistence switchProductConfigEOPPersistence;
+    @Reference
+    protected SwitchProductConfigEOPDetailsPersistence switchProductConfigEOPDetailsPersistence;
     @Reference
     protected UserBankLogPersistence userBankLogPersistence;
     @Reference

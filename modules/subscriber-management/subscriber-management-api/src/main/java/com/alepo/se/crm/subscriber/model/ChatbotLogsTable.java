@@ -30,6 +30,7 @@ public class ChatbotLogsTable extends BaseTable<ChatbotLogsTable>
 {
 
     public static final ChatbotLogsTable INSTANCE = new ChatbotLogsTable();
+    public final Column<ChatbotLogsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ChatbotLogsTable, Long> chatbotLogIndex = createColumn("chatbotlogindex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ChatbotLogsTable, String> subscriberId = createColumn("subscriberid", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ChatbotLogsTable, Long> subscriberIndex = createColumn("subscriberindex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

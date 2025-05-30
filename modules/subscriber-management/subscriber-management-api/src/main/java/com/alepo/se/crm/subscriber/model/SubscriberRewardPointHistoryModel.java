@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SubscriberRewardPointHistoryModel extends BaseModel<SubscriberRewardPointHistory>
+public interface SubscriberRewardPointHistoryModel extends BaseModel<SubscriberRewardPointHistory>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface SubscriberRewardPointHistoryModel extends BaseModel<SubscriberR
      * @param primaryKey the primary key of this subscriber reward point history
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this subscriber reward point history.
+     *
+     * @return the company ID of this subscriber reward point history
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this subscriber reward point history.
+     *
+     * @param companyId the company ID of this subscriber reward point history
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

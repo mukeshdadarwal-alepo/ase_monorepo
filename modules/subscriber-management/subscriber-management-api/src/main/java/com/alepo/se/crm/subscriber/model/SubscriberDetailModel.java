@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>
+public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>
      * @param primaryKey the primary key of this subscriber detail
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this subscriber detail.
+     *
+     * @return the company ID of this subscriber detail
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this subscriber detail.
+     *
+     * @param companyId the company ID of this subscriber detail
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
@@ -1787,4 +1806,99 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>
      * @param taxExemptionCode the tax exemption code of this subscriber detail
      */
     public void setTaxExemptionCode(String taxExemptionCode);
+
+
+    /**
+     * Returns the payment gateway index of this subscriber detail.
+     *
+     * @return the payment gateway index of this subscriber detail
+     */
+    @AutoEscape
+    public String getPaymentGatewayIndex();
+
+
+    /**
+     * Sets the payment gateway index of this subscriber detail.
+     *
+     * @param paymentGatewayIndex the payment gateway index of this subscriber detail
+     */
+    public void setPaymentGatewayIndex(String paymentGatewayIndex);
+
+
+    /**
+     * Returns the is auto debit enabled of this subscriber detail.
+     *
+     * @return the is auto debit enabled of this subscriber detail
+     */
+    public boolean getIsAutoDebitEnabled();
+
+
+    /**
+     * Returns <code>true</code> if this subscriber detail is is auto debit enabled.
+     *
+     * @return <code>true</code> if this subscriber detail is is auto debit enabled;
+     *         <code>false</code> otherwise
+     */
+    public boolean isIsAutoDebitEnabled();
+
+
+    /**
+     * Sets whether this subscriber detail is is auto debit enabled.
+     *
+     * @param isAutoDebitEnabled the is auto debit enabled of this subscriber detail
+     */
+    public void setIsAutoDebitEnabled(boolean isAutoDebitEnabled);
+
+
+    /**
+     * Returns the payment gateway customer ID of this subscriber detail.
+     *
+     * @return the payment gateway customer ID of this subscriber detail
+     */
+    @AutoEscape
+    public String getPaymentGatewayCustomerId();
+
+
+    /**
+     * Sets the payment gateway customer ID of this subscriber detail.
+     *
+     * @param paymentGatewayCustomerId the payment gateway customer ID of this subscriber
+     *            detail
+     */
+    public void setPaymentGatewayCustomerId(String paymentGatewayCustomerId);
+
+
+    /**
+     * Returns the payment gateway token ID of this subscriber detail.
+     *
+     * @return the payment gateway token ID of this subscriber detail
+     */
+    @AutoEscape
+    public String getPaymentGatewayTokenId();
+
+
+    /**
+     * Sets the payment gateway token ID of this subscriber detail.
+     *
+     * @param paymentGatewayTokenId the payment gateway token ID of this subscriber detail
+     */
+    public void setPaymentGatewayTokenId(String paymentGatewayTokenId);
+
+
+    /**
+     * Returns the payment transaction identifier of this subscriber detail.
+     *
+     * @return the payment transaction identifier of this subscriber detail
+     */
+    @AutoEscape
+    public String getPaymentTransactionIdentifier();
+
+
+    /**
+     * Sets the payment transaction identifier of this subscriber detail.
+     *
+     * @param paymentTransactionIdentifier the payment transaction identifier of this
+     *            subscriber detail
+     */
+    public void setPaymentTransactionIdentifier(String paymentTransactionIdentifier);
 }

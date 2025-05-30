@@ -1,3 +1,14 @@
+/**
+ * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ */
 package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -18,23 +29,31 @@ import org.osgi.util.tracker.ServiceTracker;
 
 
 /**
- * The SubscriberUtil class provides static utility methods for managing Subscriber
- * objects. It includes operations such as updating, querying, and caching of subscriber
- * data.
+ * The persistence utility for the subscriber service. This utility wraps
+ * <code>com.alepo.se.crm.subscriber.service.persistence.impl.SubscriberPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
- * @AIGeneratedComment.
+ * <p>
+ * Caching information and settings can be found in <code>portal.properties</code>
+ * </p>
  *
- * @author jitendra.jaware
+ * @author Brian Wing Shun Chan
+ * @see SubscriberPersistence
+ * @generated
  */
 public class SubscriberUtil
 {
 
-    /**
-     * Clears the cache for all subscribers. This method is used to clear the entire
-     * cache, ensuring that subsequent data retrieval will be from the latest state of the
-     * database.
+    /*
+     * NOTE FOR DEVELOPERS:
      *
-     * @AIGeneratedComment.
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
      */
     public static void clearCache()
     {
@@ -43,13 +62,7 @@ public class SubscriberUtil
 
 
     /**
-     * Clears the cache for a specific subscriber. This method is called to ensure that
-     * the most up-to-date information is retrieved from the database rather than from a
-     * potentially outdated cache.
-     *
-     * @param subscriber The subscriber for which the cache should be cleared.
-     *
-     * @AIGeneratedComment.
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
      */
     public static void clearCache(Subscriber subscriber)
     {
@@ -58,13 +71,7 @@ public class SubscriberUtil
 
 
     /**
-     * Counts the number of subscribers that match a dynamic query. This method is useful
-     * for getting the total number of subscribers that satisfy certain criteria.
-     *
-     * @param dynamicQuery The dynamic query to execute.
-     * @return The number of subscribers that match the criteria of the query.
-     *
-     * @AIGeneratedComment.
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
      */
     public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
     {
@@ -73,14 +80,7 @@ public class SubscriberUtil
 
 
     /**
-     * Fetches a map of subscribers using a set of primary keys. This method is useful for
-     * retrieving multiple subscribers at once by their unique identifiers.
-     *
-     * @param primaryKeys The set of primary keys representing the subscribers to fetch.
-     * @return A map where each key is a primary key and the corresponding value is the
-     *         fetched Subscriber.
-     *
-     * @AIGeneratedComment.
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
      */
     public static Map<Serializable, Subscriber> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
     {
@@ -89,13 +89,7 @@ public class SubscriberUtil
 
 
     /**
-     * Retrieves a list of subscribers based on a dynamic query. This method is used for
-     * searching subscribers without the need for pagination or sorting.
-     *
-     * @param dynamicQuery The dynamic query to execute.
-     * @return A list of Subscriber objects that match the criteria of the query.
-     *
-     * @AIGeneratedComment.
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
      */
     public static List<Subscriber> findWithDynamicQuery(DynamicQuery dynamicQuery)
     {
@@ -104,15 +98,8 @@ public class SubscriberUtil
 
 
     /**
-     * Retrieves a list of subscribers based on a dynamic query with pagination. This
-     * method is suitable for implementing paginated search functionality.
-     *
-     * @param dynamicQuery The dynamic query to execute.
-     * @param start The starting index of the result set.
-     * @param end The ending index of the result set.
-     * @return A list of Subscriber objects that match the criteria of the query.
-     *
-     * @AIGeneratedComment.
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
      */
     public static List<Subscriber> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
     {
@@ -121,17 +108,8 @@ public class SubscriberUtil
 
 
     /**
-     * Retrieves a list of subscribers based on a dynamic query with pagination and
-     * sorting. This method allows for complex searches and filtering with paging and
-     * ordered results.
-     *
-     * @param dynamicQuery The dynamic query to execute.
-     * @param start The starting index of the result set.
-     * @param end The ending index of the result set.
-     * @param orderByComparator The comparator to determine the order of the results.
-     * @return A list of Subscriber objects that match the criteria of the query.
-     *
-     * @AIGeneratedComment.
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
      */
     public static List<Subscriber> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end,
             OrderByComparator<Subscriber> orderByComparator)
@@ -141,13 +119,7 @@ public class SubscriberUtil
 
 
     /**
-     * Updates the subscriber details in the database. This method is used when only the
-     * subscriber information needs to be updated without additional context.
-     *
-     * @param subscriber The subscriber object that contains the updated information.
-     * @return The updated Subscriber object with changes persisted to the database.
-     *
-     * @AIGeneratedComment.
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
      */
     public static Subscriber update(Subscriber subscriber)
     {
@@ -156,15 +128,8 @@ public class SubscriberUtil
 
 
     /**
-     * Updates the subscriber details in the database and applies additional context from
-     * the ServiceContext. This method is used when subscriber information needs to be
-     * updated along with service context attributes like audit fields.
-     *
-     * @param subscriber The subscriber object that contains the updated information.
-     * @param serviceContext The service context to apply during the update operation.
-     * @return The updated Subscriber object with changes persisted to the database.
-     *
-     * @AIGeneratedComment.
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
      */
     public static Subscriber update(Subscriber subscriber, ServiceContext serviceContext)
     {
@@ -172,577 +137,790 @@ public class SubscriberUtil
     }
 
 
-    public static Subscriber findBysubscriberId(String subscriberId) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
-    {
-        return getPersistence().findBysubscriberId(subscriberId);
-    }
-
-
     /**
-     * Fetches a subscriber by their subscriber ID.
+     * Returns the subscriber where subscriberId = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchSubscriberException</code> if it could not be found.
      *
-     * This method is a convenience wrapper that retrieves a subscriber based on their
-     * unique subscriber ID. It uses default cache settings and is typically used when the
-     * cache preference is not a concern.
-     *
-     * @param subscriberId The subscriber ID used to locate the subscriber.
-     * @return The subscriber with the specified ID, or null if not found.
-     *
-     * @AIGeneratedComment.
+     * @param subscriberId the subscriber ID
+     * @param companyId the company ID
+     * @return the matching subscriber
+     * @throws NoSuchSubscriberException if a matching subscriber could not be found
      */
-    public static Subscriber fetchBysubscriberId(String subscriberId)
-    {
-        return getPersistence().fetchBysubscriberId(subscriberId);
-    }
-
-
-    /**
-     * Fetches a subscriber by subscriber ID, with an option to use cache.
-     *
-     * This method retrieves a subscriber based on their subscriber ID and allows the
-     * caller to specify whether to use the finder cache. Using the cache can reduce
-     * database load by reusing previously retrieved data.
-     *
-     * @param subscriberId The subscriber ID used to locate the subscriber.
-     * @param useFinderCache A boolean flag indicating whether to use the finder cache.
-     * @return The subscriber with the specified ID, or null if not found.
-     *
-     * @AIGeneratedComment.
-     */
-    public static Subscriber fetchBysubscriberId(String subscriberId, boolean useFinderCache)
-    {
-        return getPersistence().fetchBysubscriberId(subscriberId, useFinderCache);
-    }
-
-
-    public static Subscriber removeBysubscriberId(String subscriberId) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
-    {
-        return getPersistence().removeBysubscriberId(subscriberId);
-    }
-
-
-    /**
-     * Counts the number of records with a specific subscriber ID.
-     *
-     * This method is used to determine the total number of records in the database that
-     * correspond to a particular subscriber ID. This can be useful for validating the
-     * uniqueness of subscriber IDs or for audit purposes.
-     *
-     * @param subscriberId The subscriber ID to count occurrences of.
-     * @return The count of records with the specified subscriber ID.
-     *
-     * @AIGeneratedComment.
-     */
-    public static int countBysubscriberId(String subscriberId)
-    {
-        return getPersistence().countBysubscriberId(subscriberId);
-    }
-
-
-    /**
-     * Finds a subscriber associated with a specific device token.
-     *
-     * This method searches for a subscriber who is linked to the given device token. It
-     * is expected to return a single subscriber, as device tokens are typically unique to
-     * each subscriber.
-     *
-     * @param deviceToken The device token used to locate the subscriber.
-     * @return The subscriber associated with the device token.
-     * @throws NoSuchSubscriberException If no subscriber is found with the given device
-     *             token.
-     *
-     * @AIGeneratedComment.
-     */
-    public static Subscriber findBySubscriberAssociatedWithToken(String deviceToken)
+    public static Subscriber findBysubscriberId(String subscriberId, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
-        return getPersistence().findBySubscriberAssociatedWithToken(deviceToken);
+        return getPersistence().findBysubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Fetches a subscriber associated with a specific device token.
+     * Returns the subscriber where subscriberId = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
-     * This method retrieves a subscriber who is linked to the given device token. It is a
-     * convenience method that uses the default cache settings.
-     *
-     * @param deviceToken The device token used to filter the subscriber.
-     * @return The subscriber associated with the device token, or null if not found.
-     *
-     * @AIGeneratedComment.
+     * @param subscriberId the subscriber ID
+     * @param companyId the company ID
+     * @return the matching subscriber, or <code>null</code> if a matching subscriber
+     *         could not be found
      */
-    public static Subscriber fetchBySubscriberAssociatedWithToken(String deviceToken)
+    public static Subscriber fetchBysubscriberId(String subscriberId, long companyId)
     {
-        return getPersistence().fetchBySubscriberAssociatedWithToken(deviceToken);
+        return getPersistence().fetchBysubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Fetches a subscriber associated with a specific device token, with an option to use
-     * cache.
+     * Returns the subscriber where subscriberId = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
-     * This method retrieves a subscriber linked to a device token. It allows the caller
-     * to specify whether to use the finder cache, which can improve performance by
-     * avoiding repeated database queries for the same data.
-     *
-     * @param deviceToken The device token used to filter the subscriber.
-     * @param useFinderCache A boolean flag indicating whether to use the finder cache.
-     * @return The subscriber associated with the device token, or null if not found.
-     *
-     * @AIGeneratedComment.
+     * @param subscriberId the subscriber ID
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching subscriber, or <code>null</code> if a matching subscriber
+     *         could not be found
      */
-    public static Subscriber fetchBySubscriberAssociatedWithToken(String deviceToken, boolean useFinderCache)
+    public static Subscriber fetchBysubscriberId(String subscriberId, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySubscriberAssociatedWithToken(deviceToken, useFinderCache);
+        return getPersistence().fetchBysubscriberId(subscriberId, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes a subscriber associated with a specific device token.
+     * Removes the subscriber where subscriberId = &#63; and companyId = &#63; from the
+     * database.
      *
-     * This method deletes a subscriber record that is linked to the given device token.
-     * It is typically used when a device is no longer in use or when cleaning up
-     * subscriber records.
-     *
-     * @param deviceToken The device token used to identify the subscriber to remove.
-     * @return The removed subscriber, or null if no subscriber was found for the token.
-     *
-     * @AIGeneratedComment.
+     * @param subscriberId the subscriber ID
+     * @param companyId the company ID
+     * @return the subscriber that was removed
      */
-    public static Subscriber removeBySubscriberAssociatedWithToken(String deviceToken)
+    public static Subscriber removeBysubscriberId(String subscriberId, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
-        return getPersistence().removeBySubscriberAssociatedWithToken(deviceToken);
+        return getPersistence().removeBysubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Counts the number of subscribers associated with a given device token.
+     * Returns the number of subscribers where subscriberId = &#63; and companyId = &#63;.
      *
-     * This method calculates the total number of subscribers that are linked to a
-     * specific device token. It is useful for determining the number of devices
-     * associated with a single subscriber.
-     *
-     * @param deviceToken The device token used to filter subscribers.
-     * @return The count of subscribers associated with the device token.
-     *
-     * @AIGeneratedComment.
+     * @param subscriberId the subscriber ID
+     * @param companyId the company ID
+     * @return the number of matching subscribers
      */
-    public static int countBySubscriberAssociatedWithToken(String deviceToken)
+    public static int countBysubscriberId(String subscriberId, long companyId)
     {
-        return getPersistence().countBySubscriberAssociatedWithToken(deviceToken);
+        return getPersistence().countBysubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Retrieves a list of all subscribers associated with a specific plan.
+     * Returns the subscriber where deviceToken = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchSubscriberException</code> if it could not be found.
      *
-     * This method fetches all subscribers that are associated with the plan identified by
-     * PIndex. It is typically used when the full list of associated subscribers is needed
-     * without pagination.
-     *
-     * @param PIndex The plan index used to filter subscribers.
-     * @return A list of subscribers associated with the specified plan.
-     *
-     * @AIGeneratedComment.
+     * @param deviceToken the device token
+     * @param companyId the company ID
+     * @return the matching subscriber
+     * @throws NoSuchSubscriberException if a matching subscriber could not be found
      */
-    public static List<Subscriber> findBySubscriberAssociatedWithPlan(long PIndex)
+    public static Subscriber findBySubscriberAssociatedWithToken(String deviceToken, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
-        return getPersistence().findBySubscriberAssociatedWithPlan(PIndex);
+        return getPersistence().findBySubscriberAssociatedWithToken(deviceToken, companyId);
     }
 
 
     /**
-     * Retrieves a paginated list of subscribers associated with a specific plan.
+     * Returns the subscriber where deviceToken = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
-     * This method is used to fetch a subset of subscribers based on their plan index. The
-     * result is paginated using the provided start and end parameters to limit the number
-     * of subscribers returned.
-     *
-     * @param PIndex The plan index used to filter subscribers.
-     * @param start The starting index of the result set to return.
-     * @param end The ending index of the result set to return.
-     * @return A list of subscribers that are associated with the specified plan within
-     *         the given range.
-     *
-     * @AIGeneratedComment.
+     * @param deviceToken the device token
+     * @param companyId the company ID
+     * @return the matching subscriber, or <code>null</code> if a matching subscriber
+     *         could not be found
      */
-    public static List<Subscriber> findBySubscriberAssociatedWithPlan(long PIndex, int start, int end)
+    public static Subscriber fetchBySubscriberAssociatedWithToken(String deviceToken, long companyId)
     {
-        return getPersistence().findBySubscriberAssociatedWithPlan(PIndex, start, end);
+        return getPersistence().fetchBySubscriberAssociatedWithToken(deviceToken, companyId);
     }
 
 
     /**
-     * Retrieves a paginated list of subscribers associated with a specific plan
-     * identified by PIndex, ordered by the provided comparator. This method does not use
-     * a finder cache.
+     * Returns the subscriber where deviceToken = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
-     * @param PIndex The index or identifier of the plan for which to find associated
-     *            subscribers.
-     * @param start The starting index of the result set for pagination.
-     * @param end The ending index of the result set for pagination.
-     * @param orderByComparator The comparator to define the order of the subscribers.
-     * @return A list of Subscriber objects associated with the specified plan within the
-     *         specified range.
-     *
-     * @AIGeneratedComment.
+     * @param deviceToken the device token
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching subscriber, or <code>null</code> if a matching subscriber
+     *         could not be found
      */
-    public static List<Subscriber> findBySubscriberAssociatedWithPlan(long PIndex, int start, int end,
+    public static Subscriber fetchBySubscriberAssociatedWithToken(String deviceToken, long companyId, boolean useFinderCache)
+    {
+        return getPersistence().fetchBySubscriberAssociatedWithToken(deviceToken, companyId, useFinderCache);
+    }
+
+
+    /**
+     * Removes the subscriber where deviceToken = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param deviceToken the device token
+     * @param companyId the company ID
+     * @return the subscriber that was removed
+     */
+    public static Subscriber removeBySubscriberAssociatedWithToken(String deviceToken, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
+    {
+        return getPersistence().removeBySubscriberAssociatedWithToken(deviceToken, companyId);
+    }
+
+
+    /**
+     * Returns the number of subscribers where deviceToken = &#63; and companyId = &#63;.
+     *
+     * @param deviceToken the device token
+     * @param companyId the company ID
+     * @return the number of matching subscribers
+     */
+    public static int countBySubscriberAssociatedWithToken(String deviceToken, long companyId)
+    {
+        return getPersistence().countBySubscriberAssociatedWithToken(deviceToken, companyId);
+    }
+
+
+    /**
+     * Returns all the subscribers where PIndex = &#63; and companyId = &#63;.
+     *
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @return the matching subscribers
+     */
+    public static List<Subscriber> findBySubscriberAssociatedWithPlan(long PIndex, long companyId)
+    {
+        return getPersistence().findBySubscriberAssociatedWithPlan(PIndex, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the subscribers where PIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
+     *
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @return the range of matching subscribers
+     */
+    public static List<Subscriber> findBySubscriberAssociatedWithPlan(long PIndex, long companyId, int start, int end)
+    {
+        return getPersistence().findBySubscriberAssociatedWithPlan(PIndex, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscribers where PIndex = &#63; and companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
+     *
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscribers
+     */
+    public static List<Subscriber> findBySubscriberAssociatedWithPlan(long PIndex, long companyId, int start, int end,
             OrderByComparator<Subscriber> orderByComparator)
     {
-        return getPersistence().findBySubscriberAssociatedWithPlan(PIndex, start, end, orderByComparator);
+        return getPersistence().findBySubscriberAssociatedWithPlan(PIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Retrieves a paginated list of subscribers associated with a specific plan
-     * identified by PIndex, ordered by the provided comparator. Optionally uses a finder
-     * cache to improve performance.
+     * Returns an ordered range of all the subscribers where PIndex = &#63; and companyId
+     * = &#63;.
      *
-     * @param PIndex The index or identifier of the plan for which to find associated
-     *            subscribers.
-     * @param start The starting index of the result set for pagination.
-     * @param end The ending index of the result set for pagination.
-     * @param orderByComparator The comparator to define the order of the subscribers.
-     * @param useFinderCache A boolean flag indicating whether to use the finder cache.
-     * @return A list of Subscriber objects associated with the specified plan within the
-     *         specified range.
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
      *
-     * @AIGeneratedComment.
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscribers
      */
-    public static List<Subscriber> findBySubscriberAssociatedWithPlan(long PIndex, int start, int end,
+    public static List<Subscriber> findBySubscriberAssociatedWithPlan(long PIndex, long companyId, int start, int end,
             OrderByComparator<Subscriber> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberAssociatedWithPlan(PIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberAssociatedWithPlan(PIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Finds the first subscriber in the order specified by orderByComparator that is
-     * associated with the plan identified by PIndex. This method is useful for retrieving
-     * the earliest added or modified subscriber for a plan. It differs from
-     * fetchBySubscriberAssociatedWithPlan_First by ensuring a result is returned.
+     * Returns the first subscriber in the ordered set where PIndex = &#63; and companyId
+     * = &#63;.
      *
-     * @param PIndex The index or identifier of the plan.
-     * @param orderByComparator The comparator to define the order of the subscribers.
-     * @return The first Subscriber associated with the specified plan.
-     * @throws NoSuchSubscriberException If no such subscriber could be found.
-     *
-     * @AIGeneratedComment.
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber
+     * @throws NoSuchSubscriberException if a matching subscriber could not be found
      */
-    public static Subscriber findBySubscriberAssociatedWithPlan_First(long PIndex, OrderByComparator<Subscriber> orderByComparator)
+    public static Subscriber findBySubscriberAssociatedWithPlan_First(long PIndex, long companyId, OrderByComparator<Subscriber> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
-        return getPersistence().findBySubscriberAssociatedWithPlan_First(PIndex, orderByComparator);
+        return getPersistence().findBySubscriberAssociatedWithPlan_First(PIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Fetches the first subscriber in the order specified by orderByComparator that is
-     * associated with the plan identified by PIndex. This method is useful for retrieving
-     * the earliest added or modified subscriber for a plan.
+     * Returns the first subscriber in the ordered set where PIndex = &#63; and companyId
+     * = &#63;.
      *
-     * @param PIndex The index or identifier of the plan.
-     * @param orderByComparator The comparator to define the order of the subscribers.
-     * @return The first Subscriber associated with the specified plan or null if none
-     *         found.
-     *
-     * @AIGeneratedComment.
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber, or <code>null</code> if a matching
+     *         subscriber could not be found
      */
-    public static Subscriber fetchBySubscriberAssociatedWithPlan_First(long PIndex, OrderByComparator<Subscriber> orderByComparator)
+    public static Subscriber fetchBySubscriberAssociatedWithPlan_First(long PIndex, long companyId, OrderByComparator<Subscriber> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberAssociatedWithPlan_First(PIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberAssociatedWithPlan_First(PIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Finds the last subscriber in the order specified by orderByComparator that is
-     * associated with the plan identified by PIndex. This method is useful for retrieving
-     * the most recently added or modified subscriber for a plan. It differs from
-     * fetchBySubscriberAssociatedWithPlan_Last by ensuring a result is returned.
+     * Returns the last subscriber in the ordered set where PIndex = &#63; and companyId =
+     * &#63;.
      *
-     * @param PIndex The index or identifier of the plan.
-     * @param orderByComparator The comparator to define the order of the subscribers.
-     * @return The last Subscriber associated with the specified plan.
-     * @throws NoSuchSubscriberException If no such subscriber could be found.
-     *
-     * @AIGeneratedComment.
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber
+     * @throws NoSuchSubscriberException if a matching subscriber could not be found
      */
-    public static Subscriber findBySubscriberAssociatedWithPlan_Last(long PIndex, OrderByComparator<Subscriber> orderByComparator)
+    public static Subscriber findBySubscriberAssociatedWithPlan_Last(long PIndex, long companyId, OrderByComparator<Subscriber> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
-        return getPersistence().findBySubscriberAssociatedWithPlan_Last(PIndex, orderByComparator);
+        return getPersistence().findBySubscriberAssociatedWithPlan_Last(PIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Fetches the last subscriber in the order specified by orderByComparator that is
-     * associated with the plan identified by PIndex. This method is useful for retrieving
-     * the most recently added or modified subscriber for a plan.
+     * Returns the last subscriber in the ordered set where PIndex = &#63; and companyId =
+     * &#63;.
      *
-     * @param PIndex The index or identifier of the plan.
-     * @param orderByComparator The comparator to define the order of the subscribers.
-     * @return The last Subscriber associated with the specified plan or null if none
-     *         found.
-     *
-     * @AIGeneratedComment.
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber, or <code>null</code> if a matching subscriber
+     *         could not be found
      */
-    public static Subscriber fetchBySubscriberAssociatedWithPlan_Last(long PIndex, OrderByComparator<Subscriber> orderByComparator)
+    public static Subscriber fetchBySubscriberAssociatedWithPlan_Last(long PIndex, long companyId, OrderByComparator<Subscriber> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberAssociatedWithPlan_Last(PIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberAssociatedWithPlan_Last(PIndex, companyId, orderByComparator);
     }
 
 
-    public static Subscriber[] findBySubscriberAssociatedWithPlan_PrevAndNext(long subscriberIndex, long PIndex,
+    /**
+     * Returns the subscribers before and after the current subscriber in the ordered set
+     * where PIndex = &#63; and companyId = &#63;.
+     *
+     * @param subscriberIndex the primary key of the current subscriber
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber
+     * @throws NoSuchSubscriberException if a subscriber with the primary key could not be
+     *             found
+     */
+    public static Subscriber[] findBySubscriberAssociatedWithPlan_PrevAndNext(long subscriberIndex, long PIndex, long companyId,
             OrderByComparator<Subscriber> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
-        return getPersistence().findBySubscriberAssociatedWithPlan_PrevAndNext(subscriberIndex, PIndex, orderByComparator);
+        return getPersistence().findBySubscriberAssociatedWithPlan_PrevAndNext(subscriberIndex, PIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all subscribers that are associated with a specific plan identified by
-     * PIndex.
+     * Removes all the subscribers where PIndex = &#63; and companyId = &#63; from the
+     * database.
      *
-     * @param PIndex The index or identifier of the plan from which to remove associated
-     *            subscribers.
-     *
-     * @AIGeneratedComment.
+     * @param PIndex the p index
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberAssociatedWithPlan(long PIndex)
+    public static void removeBySubscriberAssociatedWithPlan(long PIndex, long companyId)
     {
-        getPersistence().removeBySubscriberAssociatedWithPlan(PIndex);
+        getPersistence().removeBySubscriberAssociatedWithPlan(PIndex, companyId);
     }
 
 
     /**
-     * Counts the number of subscribers associated with a specific plan identified by
-     * PIndex.
+     * Returns the number of subscribers where PIndex = &#63; and companyId = &#63;.
      *
-     * @param PIndex The index or identifier of the plan for which to count associated
-     *            subscribers.
-     * @return The number of subscribers associated with the specified plan.
-     *
-     * @AIGeneratedComment.
+     * @param PIndex the p index
+     * @param companyId the company ID
+     * @return the number of matching subscribers
      */
-    public static int countBySubscriberAssociatedWithPlan(long PIndex)
+    public static int countBySubscriberAssociatedWithPlan(long PIndex, long companyId)
     {
-        return getPersistence().countBySubscriberAssociatedWithPlan(PIndex);
+        return getPersistence().countBySubscriberAssociatedWithPlan(PIndex, companyId);
     }
 
 
     /**
-     * Retrieves a list of all subscribers who are either active or inactive based on the
-     * provided userActive flag.
+     * Returns all the subscribers where userActive = &#63; and companyId = &#63;.
      *
-     * @param userActive A boolean flag indicating whether to find active (true) or
-     *            inactive (false) subscribers.
-     * @return A list of all Subscriber objects that meet the active/inactive criteria.
-     *
-     * @AIGeneratedComment.
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @return the matching subscribers
      */
-    public static List<Subscriber> findByActiveSubscriber(boolean userActive)
+    public static List<Subscriber> findByActiveSubscriber(boolean userActive, long companyId)
     {
-        return getPersistence().findByActiveSubscriber(userActive);
+        return getPersistence().findByActiveSubscriber(userActive, companyId);
     }
 
 
     /**
-     * Retrieves a paginated list of subscribers who are either active or inactive based
-     * on the provided userActive flag. The result list is constrained between the indices
-     * 'start' and 'end' for pagination purposes.
+     * Returns a range of all the subscribers where userActive = &#63; and companyId =
+     * &#63;.
      *
-     * @param userActive A boolean flag indicating whether to find active (true) or
-     *            inactive (false) subscribers.
-     * @param start The starting index of the result set for pagination.
-     * @param end The ending index of the result set for pagination.
-     * @return A list of Subscriber objects that meet the active/inactive criteria within
-     *         the specified range.
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
      *
-     * @AIGeneratedComment.
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @return the range of matching subscribers
      */
-    public static List<Subscriber> findByActiveSubscriber(boolean userActive, int start, int end)
+    public static List<Subscriber> findByActiveSubscriber(boolean userActive, long companyId, int start, int end)
     {
-        return getPersistence().findByActiveSubscriber(userActive, start, end);
+        return getPersistence().findByActiveSubscriber(userActive, companyId, start, end);
     }
 
 
     /**
-     * Retrieves a range of subscribers with the specified active status, sorted according
-     * to the provided comparator. This method is similar to findByActiveSubscriber with
-     * useFinderCache but does not provide the option to use the finder cache. It is used
-     * to obtain a paginated list of Subscriber entities from the database that have an
-     * active status matching the provided boolean flag, using the provided comparator for
-     * sorting.
+     * Returns an ordered range of all the subscribers where userActive = &#63; and
+     * companyId = &#63;.
      *
-     * @param userActive The active status to filter the subscribers by.
-     * @param start The starting index of the range of subscribers to retrieve.
-     * @param end The ending index of the range of subscribers to retrieve.
-     * @param orderByComparator The comparator to determine the order of the subscribers.
-     * @return A list of subscribers matching the active status within the specified
-     *         range.
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
      *
-     * @AIGeneratedComment.
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscribers
      */
-    public static List<Subscriber> findByActiveSubscriber(boolean userActive, int start, int end, OrderByComparator<Subscriber> orderByComparator)
+    public static List<Subscriber> findByActiveSubscriber(boolean userActive, long companyId, int start, int end,
+            OrderByComparator<Subscriber> orderByComparator)
     {
-        return getPersistence().findByActiveSubscriber(userActive, start, end, orderByComparator);
+        return getPersistence().findByActiveSubscriber(userActive, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Retrieves a range of subscribers with the specified active status, sorted according
-     * to the provided comparator. This method is used to obtain a paginated list of
-     * Subscriber entities from the database that have an active status matching the
-     * provided boolean flag, using the provided comparator for sorting and optionally
-     * using the finder cache.
+     * Returns an ordered range of all the subscribers where userActive = &#63; and
+     * companyId = &#63;.
      *
-     * @param userActive The active status to filter the subscribers by.
-     * @param start The starting index of the range of subscribers to retrieve.
-     * @param end The ending index of the range of subscribers to retrieve.
-     * @param orderByComparator The comparator to determine the order of the subscribers.
-     * @param useFinderCache Whether to use the finder cache for this operation.
-     * @return A list of subscribers matching the active status within the specified
-     *         range.
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
      *
-     * @AIGeneratedComment.
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscribers
      */
-    public static List<Subscriber> findByActiveSubscriber(boolean userActive, int start, int end, OrderByComparator<Subscriber> orderByComparator,
+    public static List<Subscriber> findByActiveSubscriber(boolean userActive, long companyId, int start, int end,
+            OrderByComparator<Subscriber> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByActiveSubscriber(userActive, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first subscriber in the ordered set where userActive = &#63; and
+     * companyId = &#63;.
+     *
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber
+     * @throws NoSuchSubscriberException if a matching subscriber could not be found
+     */
+    public static Subscriber findByActiveSubscriber_First(boolean userActive, long companyId, OrderByComparator<Subscriber> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
+    {
+        return getPersistence().findByActiveSubscriber_First(userActive, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first subscriber in the ordered set where userActive = &#63; and
+     * companyId = &#63;.
+     *
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber, or <code>null</code> if a matching
+     *         subscriber could not be found
+     */
+    public static Subscriber fetchByActiveSubscriber_First(boolean userActive, long companyId, OrderByComparator<Subscriber> orderByComparator)
+    {
+        return getPersistence().fetchByActiveSubscriber_First(userActive, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber in the ordered set where userActive = &#63; and
+     * companyId = &#63;.
+     *
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber
+     * @throws NoSuchSubscriberException if a matching subscriber could not be found
+     */
+    public static Subscriber findByActiveSubscriber_Last(boolean userActive, long companyId, OrderByComparator<Subscriber> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
+    {
+        return getPersistence().findByActiveSubscriber_Last(userActive, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber in the ordered set where userActive = &#63; and
+     * companyId = &#63;.
+     *
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber, or <code>null</code> if a matching subscriber
+     *         could not be found
+     */
+    public static Subscriber fetchByActiveSubscriber_Last(boolean userActive, long companyId, OrderByComparator<Subscriber> orderByComparator)
+    {
+        return getPersistence().fetchByActiveSubscriber_Last(userActive, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the subscribers before and after the current subscriber in the ordered set
+     * where userActive = &#63; and companyId = &#63;.
+     *
+     * @param subscriberIndex the primary key of the current subscriber
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber
+     * @throws NoSuchSubscriberException if a subscriber with the primary key could not be
+     *             found
+     */
+    public static Subscriber[] findByActiveSubscriber_PrevAndNext(long subscriberIndex, boolean userActive, long companyId,
+            OrderByComparator<Subscriber> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
+    {
+        return getPersistence().findByActiveSubscriber_PrevAndNext(subscriberIndex, userActive, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the subscribers where userActive = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param userActive the user active
+     * @param companyId the company ID
+     */
+    public static void removeByActiveSubscriber(boolean userActive, long companyId)
+    {
+        getPersistence().removeByActiveSubscriber(userActive, companyId);
+    }
+
+
+    /**
+     * Returns the number of subscribers where userActive = &#63; and companyId = &#63;.
+     *
+     * @param userActive the user active
+     * @param companyId the company ID
+     * @return the number of matching subscribers
+     */
+    public static int countByActiveSubscriber(boolean userActive, long companyId)
+    {
+        return getPersistence().countByActiveSubscriber(userActive, companyId);
+    }
+
+
+    /**
+     * Returns all the subscribers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscribers
+     */
+    public static List<Subscriber> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the subscribers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @return the range of matching subscribers
+     */
+    public static List<Subscriber> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscribers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscribers
+     */
+    public static List<Subscriber> findByCompanyId(long companyId, int start, int end, OrderByComparator<Subscriber> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscribers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscribers
+     */
+    public static List<Subscriber> findByCompanyId(long companyId, int start, int end, OrderByComparator<Subscriber> orderByComparator,
             boolean useFinderCache)
     {
-        return getPersistence().findByActiveSubscriber(userActive, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Finds the first subscriber with the specified active status according to the order
-     * specified by the comparator. Unlike fetchByActiveSubscriber_First, this method
-     * throws an exception if no subscriber is found. It is used to retrieve the first
-     * Subscriber entity that has an active status matching the provided boolean flag,
-     * using the provided comparator for sorting.
+     * Returns the first subscriber in the ordered set where companyId = &#63;.
      *
-     * @param userActive The active status to filter the subscribers by.
-     * @param orderByComparator The comparator to determine the order of the subscribers.
-     * @return The first subscriber matching the active status.
-     * @throws NoSuchSubscriberException If no subscriber with the active status is found.
-     *
-     * @AIGeneratedComment.
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber
+     * @throws NoSuchSubscriberException if a matching subscriber could not be found
      */
-    public static Subscriber findByActiveSubscriber_First(boolean userActive, OrderByComparator<Subscriber> orderByComparator)
+    public static Subscriber findByCompanyId_First(long companyId, OrderByComparator<Subscriber> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
-        return getPersistence().findByActiveSubscriber_First(userActive, orderByComparator);
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Fetches the first subscriber with the specified active status according to the
-     * order specified by the comparator. This method attempts to retrieve the first
-     * Subscriber entity from the cache or the database that has an active status that
-     * matches the provided boolean flag, using the provided comparator for sorting.
+     * Returns the first subscriber in the ordered set where companyId = &#63;.
      *
-     * @param userActive The active status to filter the subscribers by.
-     * @param orderByComparator The comparator to determine the order of the subscribers.
-     * @return The first subscriber matching the active status, or null if no subscriber
-     *         is found.
-     *
-     * @AIGeneratedComment.
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber, or <code>null</code> if a matching
+     *         subscriber could not be found
      */
-    public static Subscriber fetchByActiveSubscriber_First(boolean userActive, OrderByComparator<Subscriber> orderByComparator)
+    public static Subscriber fetchByCompanyId_First(long companyId, OrderByComparator<Subscriber> orderByComparator)
     {
-        return getPersistence().fetchByActiveSubscriber_First(userActive, orderByComparator);
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Finds the last subscriber with the specified active status according to the order
-     * specified by the comparator. Unlike fetchByActiveSubscriber_Last, this method
-     * throws an exception if no subscriber is found. It is used to retrieve the last
-     * Subscriber entity that has an active status matching the provided boolean flag,
-     * using the provided comparator for sorting.
+     * Returns the last subscriber in the ordered set where companyId = &#63;.
      *
-     * @param userActive The active status to filter the subscribers by.
-     * @param orderByComparator The comparator to determine the order of the subscribers.
-     * @return The last subscriber matching the active status.
-     * @throws NoSuchSubscriberException If no subscriber with the active status is found.
-     *
-     * @AIGeneratedComment.
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber
+     * @throws NoSuchSubscriberException if a matching subscriber could not be found
      */
-    public static Subscriber findByActiveSubscriber_Last(boolean userActive, OrderByComparator<Subscriber> orderByComparator)
+    public static Subscriber findByCompanyId_Last(long companyId, OrderByComparator<Subscriber> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
-        return getPersistence().findByActiveSubscriber_Last(userActive, orderByComparator);
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
-     * Fetches the last subscriber with the specified active status according to the order
-     * specified by the comparator. This method attempts to retrieve the last Subscriber
-     * entity from the cache or the database that has an active status that matches the
-     * provided boolean flag, using the provided comparator for sorting.
+     * Returns the last subscriber in the ordered set where companyId = &#63;.
      *
-     * @param userActive The active status to filter the subscribers by.
-     * @param orderByComparator The comparator to determine the order of the subscribers.
-     * @return The last subscriber matching the active status, or null if no subscriber is
-     *         found.
-     *
-     * @AIGeneratedComment.
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber, or <code>null</code> if a matching subscriber
+     *         could not be found
      */
-    public static Subscriber fetchByActiveSubscriber_Last(boolean userActive, OrderByComparator<Subscriber> orderByComparator)
+    public static Subscriber fetchByCompanyId_Last(long companyId, OrderByComparator<Subscriber> orderByComparator)
     {
-        return getPersistence().fetchByActiveSubscriber_Last(userActive, orderByComparator);
-    }
-
-
-    public static Subscriber[] findByActiveSubscriber_PrevAndNext(long subscriberIndex, boolean userActive,
-            OrderByComparator<Subscriber> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
-    {
-        return getPersistence().findByActiveSubscriber_PrevAndNext(subscriberIndex, userActive, orderByComparator);
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all subscribers with the specified active status from the cache. This
-     * method is intended to clear cached Subscriber entities that match the provided
-     * active status to ensure the cache reflects the current state of the database.
+     * Returns the subscribers before and after the current subscriber in the ordered set
+     * where companyId = &#63;.
      *
-     * @param userActive The active status to match subscribers against when removing from
-     *            cache.
-     *
-     * @AIGeneratedComment.
+     * @param subscriberIndex the primary key of the current subscriber
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber
+     * @throws NoSuchSubscriberException if a subscriber with the primary key could not be
+     *             found
      */
-    public static void removeByActiveSubscriber(boolean userActive)
+    public static Subscriber[] findByCompanyId_PrevAndNext(long subscriberIndex, long companyId, OrderByComparator<Subscriber> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
-        getPersistence().removeByActiveSubscriber(userActive);
+        return getPersistence().findByCompanyId_PrevAndNext(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Counts the number of subscribers with the specified active status. This method
-     * queries the database to determine the number of Subscriber entities that have an
-     * active status matching the provided boolean flag.
+     * Removes all the subscribers where companyId = &#63; from the database.
      *
-     * @param userActive The active status to filter subscribers by (true for active,
-     *            false for inactive).
-     * @return The number of subscribers with the specified active status.
-     *
-     * @AIGeneratedComment.
+     * @param companyId the company ID
      */
-    public static int countByActiveSubscriber(boolean userActive)
+    public static void removeByCompanyId(long companyId)
     {
-        return getPersistence().countByActiveSubscriber(userActive);
+        getPersistence().removeByCompanyId(companyId);
     }
 
 
     /**
-     * Caches a single subscriber in the entity cache. This method is used to store a
-     * Subscriber entity in the cache to improve performance by reducing database access
-     * for frequently accessed data.
+     * Returns the number of subscribers where companyId = &#63;.
      *
-     * @param subscriber The subscriber to cache.
+     * @param companyId the company ID
+     * @return the number of matching subscribers
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
+     * Caches the subscriber in the entity cache if it is enabled.
      *
-     * @AIGeneratedComment.
+     * @param subscriber the subscriber
      */
     public static void cacheResult(Subscriber subscriber)
     {
@@ -751,13 +929,9 @@ public class SubscriberUtil
 
 
     /**
-     * Caches the list of subscribers in the entity cache. This method is used to store a
-     * list of Subscriber entities in the cache to optimize retrieval operations by
-     * avoiding unnecessary database queries.
+     * Caches the subscribers in the entity cache if it is enabled.
      *
-     * @param subscribers The list of subscribers to cache.
-     *
-     * @AIGeneratedComment.
+     * @param subscribers the subscribers
      */
     public static void cacheResult(List<Subscriber> subscribers)
     {
@@ -766,14 +940,11 @@ public class SubscriberUtil
 
 
     /**
-     * Creates a new Subscriber entity with the specified primary key. Does not insert it
-     * into the database; this is just a convenience method for creating new entity
-     * instances.
+     * Creates a new subscriber with the primary key. Does not add the subscriber to the
+     * database.
      *
-     * @param subscriberIndex the primary key for the new Subscriber
-     * @return the newly created Subscriber entity
-     *
-     * @AIGeneratedComment.
+     * @param subscriberIndex the primary key for the new subscriber
+     * @return the new subscriber
      */
     public static Subscriber create(long subscriberIndex)
     {
@@ -781,27 +952,36 @@ public class SubscriberUtil
     }
 
 
+    /**
+     * Removes the subscriber with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param subscriberIndex the primary key of the subscriber
+     * @return the subscriber that was removed
+     * @throws NoSuchSubscriberException if a subscriber with the primary key could not be
+     *             found
+     */
     public static Subscriber remove(long subscriberIndex) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
         return getPersistence().remove(subscriberIndex);
     }
 
 
-    /**
-     * Updates the implementation of a Subscriber entity in the database. This method is
-     * used by the persistence layer to perform the actual update operation.
-     *
-     * @param subscriber the Subscriber entity to update
-     * @return the updated Subscriber entity
-     *
-     * @AIGeneratedComment.
-     */
     public static Subscriber updateImpl(Subscriber subscriber)
     {
         return getPersistence().updateImpl(subscriber);
     }
 
 
+    /**
+     * Returns the subscriber with the primary key or throws a
+     * <code>NoSuchSubscriberException</code> if it could not be found.
+     *
+     * @param subscriberIndex the primary key of the subscriber
+     * @return the subscriber
+     * @throws NoSuchSubscriberException if a subscriber with the primary key could not be
+     *             found
+     */
     public static Subscriber findByPrimaryKey(long subscriberIndex) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException
     {
         return getPersistence().findByPrimaryKey(subscriberIndex);
@@ -809,13 +989,12 @@ public class SubscriberUtil
 
 
     /**
-     * Fetches the Subscriber entity with the primary key.
+     * Returns the subscriber with the primary key or returns <code>null</code> if it
+     * could not be found.
      *
-     * @param subscriberIndex the primary key of the Subscriber entity to fetch
-     * @return the Subscriber entity with the specified primary key or null if it doesn't
-     *         exist
-     *
-     * @AIGeneratedComment.
+     * @param subscriberIndex the primary key of the subscriber
+     * @return the subscriber, or <code>null</code> if a subscriber with the primary key
+     *         could not be found
      */
     public static Subscriber fetchByPrimaryKey(long subscriberIndex)
     {
@@ -824,11 +1003,9 @@ public class SubscriberUtil
 
 
     /**
-     * Finds all Subscriber entities in the database.
+     * Returns all the subscribers.
      *
-     * @return a list of all Subscriber entities
-     *
-     * @AIGeneratedComment.
+     * @return the subscribers
      */
     public static List<Subscriber> findAll()
     {
@@ -837,13 +1014,22 @@ public class SubscriberUtil
 
 
     /**
-     * Retrieves all Subscriber entities within the specified range.
+     * Returns a range of all the subscribers.
      *
-     * @param start the starting index of the range of entities to return
-     * @param end the ending index of the range of entities to return
-     * @return a list of Subscriber entities within the specified range
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
      *
-     * @AIGeneratedComment.
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @return the range of subscribers
      */
     public static List<Subscriber> findAll(int start, int end)
     {
@@ -852,16 +1038,24 @@ public class SubscriberUtil
 
 
     /**
-     * Finds all Subscriber entities within the specified range and ordered by the given
-     * comparator.
+     * Returns an ordered range of all the subscribers.
      *
-     * @param start the starting index of the range of entities to return
-     * @param end the ending index of the range of entities to return
-     * @param orderByComparator the comparator to order the results
-     * @return a list of Subscriber entities that fall within the specified range and
-     *         ordered by the provided comparator
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
      *
-     * @AIGeneratedComment.
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of subscribers
      */
     public static List<Subscriber> findAll(int start, int end, OrderByComparator<Subscriber> orderByComparator)
     {
@@ -870,17 +1064,25 @@ public class SubscriberUtil
 
 
     /**
-     * Finds all Subscriber entities within the specified range and ordered by the given
-     * comparator, with the option to use the finder cache.
+     * Returns an ordered range of all the subscribers.
      *
-     * @param start the starting index of the range of entities to return
-     * @param end the ending index of the range of entities to return
-     * @param orderByComparator the comparator to order the results
-     * @param useFinderCache flag indicating whether to use the finder cache
-     * @return a list of Subscriber entities that fall within the specified range and
-     *         ordered by the provided comparator
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberModelImpl</code>.
+     * </p>
      *
-     * @AIGeneratedComment.
+     * @param start the lower bound of the range of subscribers
+     * @param end the upper bound of the range of subscribers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of subscribers
      */
     public static List<Subscriber> findAll(int start, int end, OrderByComparator<Subscriber> orderByComparator, boolean useFinderCache)
     {
@@ -889,9 +1091,7 @@ public class SubscriberUtil
 
 
     /**
-     * Removes all the Subscriber entities from the database.
-     *
-     * @AIGeneratedComment.
+     * Removes all the subscribers from the database.
      */
     public static void removeAll()
     {
@@ -900,11 +1100,9 @@ public class SubscriberUtil
 
 
     /**
-     * Counts the total number of Subscriber entities in the database.
+     * Returns the number of subscribers.
      *
-     * @return the total count of Subscriber entities.
-     *
-     * @AIGeneratedComment.
+     * @return the number of subscribers
      */
     public static int countAll()
     {
@@ -912,13 +1110,6 @@ public class SubscriberUtil
     }
 
 
-    /**
-     * Retrieves the static instance of SubscriberPersistence.
-     *
-     * @return the static instance of SubscriberPersistence
-     *
-     * @AIGeneratedComment.
-     */
     public static SubscriberPersistence getPersistence()
     {
         return _serviceTracker.getService();

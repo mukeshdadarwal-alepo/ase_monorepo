@@ -62,8 +62,10 @@ public class SubscriberHierarchyCacheModel implements CacheModel<SubscriberHiera
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{subscriberIndex=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
         sb.append(", subscriberId=");
         sb.append(subscriberId);
@@ -88,6 +90,7 @@ public class SubscriberHierarchyCacheModel implements CacheModel<SubscriberHiera
     public SubscriberHierarchy toEntityModel()
     {
         SubscriberHierarchyImpl subscriberHierarchyImpl = new SubscriberHierarchyImpl();
+        subscriberHierarchyImpl.setCompanyId(companyId);
         subscriberHierarchyImpl.setSubscriberIndex(subscriberIndex);
         if (subscriberId == null)
         {
@@ -118,6 +121,7 @@ public class SubscriberHierarchyCacheModel implements CacheModel<SubscriberHiera
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         subscriberId = objectInput.readUTF();
         subscriberName = objectInput.readUTF();
@@ -132,6 +136,7 @@ public class SubscriberHierarchyCacheModel implements CacheModel<SubscriberHiera
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(subscriberIndex);
         if (subscriberId == null)
         {
@@ -156,6 +161,7 @@ public class SubscriberHierarchyCacheModel implements CacheModel<SubscriberHiera
         objectOutput.writeInt(level);
     }
 
+    public long companyId;
     public long subscriberIndex;
     public String subscriberId;
     public String subscriberName;

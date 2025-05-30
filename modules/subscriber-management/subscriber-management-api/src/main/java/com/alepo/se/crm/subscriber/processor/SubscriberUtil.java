@@ -74,7 +74,9 @@ public class SubscriberUtil
         // In above cases the context will already contain the subscriber &
         // subscriberDetail as this
         // method is called from CloneUserStateListener & SubscriberLockStateListener
-        if (ctx.getValue(Subscriber.class.getName()) != null && ctx.getValue(SubscriberDetail.class.getName()) != null && ctx.getValue(Subscriber.class.getName()) instanceof Subscriber && ctx.getValue(SubscriberDetail.class.getName()) instanceof SubscriberDetail)
+        if (ctx.getValue(Subscriber.class.getName()) != null && ctx.getValue(SubscriberDetail.class.getName()) != null
+                && ctx.getValue(Subscriber.class.getName()) instanceof Subscriber
+                && ctx.getValue(SubscriberDetail.class.getName()) instanceof SubscriberDetail)
         {
             logger_.info("subscriber and subscriberDetails object already present in the ctx");
             return response;

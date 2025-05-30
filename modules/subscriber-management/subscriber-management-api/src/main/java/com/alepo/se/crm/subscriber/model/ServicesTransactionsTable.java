@@ -30,6 +30,7 @@ public class ServicesTransactionsTable extends BaseTable<ServicesTransactionsTab
 {
 
     public static final ServicesTransactionsTable INSTANCE = new ServicesTransactionsTable();
+    public final Column<ServicesTransactionsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ServicesTransactionsTable, Long> serviceTransactionIndex = createColumn("ServiceTransactionIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ServicesTransactionsTable, Integer> serviceIndex = createColumn("ServiceIndex", Integer.class, Types.INTEGER,

@@ -30,6 +30,7 @@ public class UserBankLogTable extends BaseTable<UserBankLogTable>
 {
 
     public static final UserBankLogTable INSTANCE = new UserBankLogTable();
+    public final Column<UserBankLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<UserBankLogTable, Long> userBanklogIndex = createColumn("UserBanklogIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<UserBankLogTable, Date> createDate = createColumn("CreateDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<UserBankLogTable, Integer> userIndex = createColumn("UserIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);

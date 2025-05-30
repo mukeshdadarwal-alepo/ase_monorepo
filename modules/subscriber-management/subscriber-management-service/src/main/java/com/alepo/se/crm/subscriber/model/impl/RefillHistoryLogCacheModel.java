@@ -64,8 +64,10 @@ public class RefillHistoryLogCacheModel implements CacheModel<RefillHistoryLog>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(27);
-        sb.append("{refillhistoryindex=");
+        StringBundler sb = new StringBundler(29);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", refillhistoryindex=");
         sb.append(refillhistoryindex);
         sb.append(", pcofferid=");
         sb.append(pcofferid);
@@ -100,6 +102,7 @@ public class RefillHistoryLogCacheModel implements CacheModel<RefillHistoryLog>,
     public RefillHistoryLog toEntityModel()
     {
         RefillHistoryLogImpl refillHistoryLogImpl = new RefillHistoryLogImpl();
+        refillHistoryLogImpl.setCompanyId(companyId);
         refillHistoryLogImpl.setRefillhistoryindex(refillhistoryindex);
         if (pcofferid == null)
         {
@@ -170,6 +173,7 @@ public class RefillHistoryLogCacheModel implements CacheModel<RefillHistoryLog>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         refillhistoryindex = objectInput.readLong();
         pcofferid = objectInput.readUTF();
         offercost = objectInput.readDouble();
@@ -189,6 +193,7 @@ public class RefillHistoryLogCacheModel implements CacheModel<RefillHistoryLog>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(refillhistoryindex);
         if (pcofferid == null)
         {
@@ -246,6 +251,7 @@ public class RefillHistoryLogCacheModel implements CacheModel<RefillHistoryLog>,
         }
     }
 
+    public long companyId;
     public long refillhistoryindex;
     public String pcofferid;
     public double offercost;

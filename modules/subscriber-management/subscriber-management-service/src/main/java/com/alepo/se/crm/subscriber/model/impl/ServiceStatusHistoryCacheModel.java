@@ -64,8 +64,10 @@ public class ServiceStatusHistoryCacheModel implements CacheModel<ServiceStatusH
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(43);
-        sb.append("{serviceStatusHistoryIndex=");
+        StringBundler sb = new StringBundler(45);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serviceStatusHistoryIndex=");
         sb.append(serviceStatusHistoryIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -116,6 +118,7 @@ public class ServiceStatusHistoryCacheModel implements CacheModel<ServiceStatusH
     public ServiceStatusHistory toEntityModel()
     {
         ServiceStatusHistoryImpl serviceStatusHistoryImpl = new ServiceStatusHistoryImpl();
+        serviceStatusHistoryImpl.setCompanyId(companyId);
         serviceStatusHistoryImpl.setServiceStatusHistoryIndex(serviceStatusHistoryIndex);
         serviceStatusHistoryImpl.setSubscriberIndex(subscriberIndex);
         serviceStatusHistoryImpl.setServiceTransactionIndex(serviceTransactionIndex);
@@ -222,6 +225,7 @@ public class ServiceStatusHistoryCacheModel implements CacheModel<ServiceStatusH
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serviceStatusHistoryIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         serviceTransactionIndex = objectInput.readLong();
@@ -249,6 +253,7 @@ public class ServiceStatusHistoryCacheModel implements CacheModel<ServiceStatusH
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serviceStatusHistoryIndex);
         objectOutput.writeLong(subscriberIndex);
         objectOutput.writeLong(serviceTransactionIndex);
@@ -307,6 +312,7 @@ public class ServiceStatusHistoryCacheModel implements CacheModel<ServiceStatusH
         objectOutput.writeLong(customDate5);
     }
 
+    public long companyId;
     public long serviceStatusHistoryIndex;
     public long subscriberIndex;
     public long serviceTransactionIndex;

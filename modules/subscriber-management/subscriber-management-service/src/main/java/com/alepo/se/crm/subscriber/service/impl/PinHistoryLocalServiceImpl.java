@@ -3,6 +3,7 @@ package com.alepo.se.crm.subscriber.service.impl;
 import com.alepo.se.crm.subscriber.model.PinHistory;
 import com.alepo.se.crm.subscriber.service.base.PinHistoryLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -46,7 +47,7 @@ public class PinHistoryLocalServiceImpl extends PinHistoryLocalServiceBaseImpl
     {
         try
         {
-            return pinHistoryPersistence.findBySubscriberIndex(subscriberIndex);
+            return pinHistoryPersistence.findBySubscriberIndex(subscriberIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception e)
         {

@@ -64,8 +64,10 @@ public class AirtimeTransferHistoryCacheModel implements CacheModel<AirtimeTrans
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(61);
-        sb.append("{historyIndex=");
+        StringBundler sb = new StringBundler(63);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", historyIndex=");
         sb.append(historyIndex);
         sb.append(", transferFrom=");
         sb.append(transferFrom);
@@ -134,6 +136,7 @@ public class AirtimeTransferHistoryCacheModel implements CacheModel<AirtimeTrans
     public AirtimeTransferHistory toEntityModel()
     {
         AirtimeTransferHistoryImpl airtimeTransferHistoryImpl = new AirtimeTransferHistoryImpl();
+        airtimeTransferHistoryImpl.setCompanyId(companyId);
         airtimeTransferHistoryImpl.setHistoryIndex(historyIndex);
         if (transferFrom == null)
         {
@@ -312,6 +315,7 @@ public class AirtimeTransferHistoryCacheModel implements CacheModel<AirtimeTrans
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         historyIndex = objectInput.readLong();
         transferFrom = objectInput.readUTF();
         transferTo = objectInput.readUTF();
@@ -348,6 +352,7 @@ public class AirtimeTransferHistoryCacheModel implements CacheModel<AirtimeTrans
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(historyIndex);
         if (transferFrom == null)
         {
@@ -478,6 +483,7 @@ public class AirtimeTransferHistoryCacheModel implements CacheModel<AirtimeTrans
         objectOutput.writeLong(customNumField5);
     }
 
+    public long companyId;
     public long historyIndex;
     public String transferFrom;
     public String transferTo;

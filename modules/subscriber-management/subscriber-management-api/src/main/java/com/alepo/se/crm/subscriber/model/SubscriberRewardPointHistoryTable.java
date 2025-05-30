@@ -28,6 +28,7 @@ public class SubscriberRewardPointHistoryTable extends BaseTable<SubscriberRewar
 {
 
     public static final SubscriberRewardPointHistoryTable INSTANCE = new SubscriberRewardPointHistoryTable();
+    public final Column<SubscriberRewardPointHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberRewardPointHistoryTable, Long> rewardPointHistoryIndex = createColumn("rewardpointhistoryindex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SubscriberRewardPointHistoryTable, Long> userIndex = createColumn("userindex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

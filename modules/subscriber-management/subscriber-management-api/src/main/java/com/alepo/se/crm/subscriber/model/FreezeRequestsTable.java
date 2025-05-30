@@ -30,6 +30,7 @@ public class FreezeRequestsTable extends BaseTable<FreezeRequestsTable>
 {
 
     public static final FreezeRequestsTable INSTANCE = new FreezeRequestsTable();
+    public final Column<FreezeRequestsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<FreezeRequestsTable, Long> freezeRequestIndex = createColumn("FreezeRequestIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<FreezeRequestsTable, Long> subscriberIndex = createColumn("SubscriberIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

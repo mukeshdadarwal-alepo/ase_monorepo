@@ -42,6 +42,171 @@ public interface UserBankLogPersistence extends BasePersistence<UserBankLog>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the user bank logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching user bank logs
+     */
+    public java.util.List<UserBankLog> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the user bank logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>UserBankLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of user bank logs
+     * @param end the upper bound of the range of user bank logs (not inclusive)
+     * @return the range of matching user bank logs
+     */
+    public java.util.List<UserBankLog> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the user bank logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>UserBankLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of user bank logs
+     * @param end the upper bound of the range of user bank logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching user bank logs
+     */
+    public java.util.List<UserBankLog> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<UserBankLog> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the user bank logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>UserBankLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of user bank logs
+     * @param end the upper bound of the range of user bank logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching user bank logs
+     */
+    public java.util.List<UserBankLog> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<UserBankLog> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first user bank log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching user bank log
+     * @throws NoSuchUserBankLogException if a matching user bank log could not be found
+     */
+    public UserBankLog findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<UserBankLog> orderByComparator)
+            throws NoSuchUserBankLogException;
+
+
+    /**
+     * Returns the first user bank log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching user bank log, or <code>null</code> if a matching user
+     *         bank log could not be found
+     */
+    public UserBankLog fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<UserBankLog> orderByComparator);
+
+
+    /**
+     * Returns the last user bank log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching user bank log
+     * @throws NoSuchUserBankLogException if a matching user bank log could not be found
+     */
+    public UserBankLog findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<UserBankLog> orderByComparator)
+            throws NoSuchUserBankLogException;
+
+
+    /**
+     * Returns the last user bank log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching user bank log, or <code>null</code> if a matching user
+     *         bank log could not be found
+     */
+    public UserBankLog fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<UserBankLog> orderByComparator);
+
+
+    /**
+     * Returns the user bank logs before and after the current user bank log in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param userBanklogIndex the primary key of the current user bank log
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next user bank log
+     * @throws NoSuchUserBankLogException if a user bank log with the primary key could
+     *             not be found
+     */
+    public UserBankLog[] findByCompanyId_PrevAndNext(long userBanklogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<UserBankLog> orderByComparator) throws NoSuchUserBankLogException;
+
+
+    /**
+     * Removes all the user bank logs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of user bank logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching user bank logs
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the user bank log in the entity cache if it is enabled.
      *
      * @param userBankLog the user bank log

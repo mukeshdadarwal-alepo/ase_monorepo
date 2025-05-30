@@ -28,6 +28,7 @@ public class SubscriberHierarchyTable extends BaseTable<SubscriberHierarchyTable
 {
 
     public static final SubscriberHierarchyTable INSTANCE = new SubscriberHierarchyTable();
+    public final Column<SubscriberHierarchyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberHierarchyTable, Long> subscriberIndex = createColumn("subscriberindex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<SubscriberHierarchyTable, String> subscriberId = createColumn("subscriberid", String.class, Types.VARCHAR,

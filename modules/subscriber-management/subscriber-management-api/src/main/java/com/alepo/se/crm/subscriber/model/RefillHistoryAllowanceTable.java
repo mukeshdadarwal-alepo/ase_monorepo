@@ -30,6 +30,7 @@ public class RefillHistoryAllowanceTable extends BaseTable<RefillHistoryAllowanc
 {
 
     public static final RefillHistoryAllowanceTable INSTANCE = new RefillHistoryAllowanceTable();
+    public final Column<RefillHistoryAllowanceTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RefillHistoryAllowanceTable, Long> refillhistoryallowanceindex = createColumn("refillhistoryallowanceindex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<RefillHistoryAllowanceTable, Long> refillhistoryindex = createColumn("refillhistoryindex", Long.class, Types.BIGINT,

@@ -72,14 +72,15 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
      * users model instance should use the <code>BillTestUsers</code> interface instead.
      */
     public static final String TABLE_NAME = "billtestusers";
-    public static final Object[][] TABLE_COLUMNS = {{"id", Types.BIGINT}, {"billTestTargetIndex", Types.BIGINT}, {"userIndex", Types.BIGINT},
-            {"customfield1", Types.VARCHAR}, {"customfield2", Types.VARCHAR}, {"customfield3", Types.VARCHAR}, {"customfield4", Types.VARCHAR},
-            {"customfield5", Types.VARCHAR}, {"customNumField1", Types.BIGINT}, {"customNumField2", Types.BIGINT}, {"customNumField3", Types.BIGINT},
-            {"customNumField4", Types.BIGINT}, {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP},
-            {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"id", Types.BIGINT}, {"billTestTargetIndex", Types.BIGINT},
+            {"userIndex", Types.BIGINT}, {"customfield1", Types.VARCHAR}, {"customfield2", Types.VARCHAR}, {"customfield3", Types.VARCHAR},
+            {"customfield4", Types.VARCHAR}, {"customfield5", Types.VARCHAR}, {"customNumField1", Types.BIGINT}, {"customNumField2", Types.BIGINT},
+            {"customNumField3", Types.BIGINT}, {"customNumField4", Types.BIGINT}, {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP},
+            {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("id", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("billTestTargetIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("userIndex", Types.BIGINT);
@@ -99,7 +100,7 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
         TABLE_COLUMNS_MAP.put("customDate4", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("customDate5", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table billtestusers (id LONG not null primary key,billTestTargetIndex LONG,userIndex LONG,customfield1 VARCHAR(75) null,customfield2 VARCHAR(75) null,customfield3 VARCHAR(75) null,customfield4 VARCHAR(75) null,customfield5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table billtestusers (companyId LONG,id LONG not null primary key,billTestTargetIndex LONG,userIndex LONG,customfield1 VARCHAR(75) null,customfield2 VARCHAR(75) null,customfield3 VARCHAR(75) null,customfield4 VARCHAR(75) null,customfield5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
     public static final String TABLE_SQL_DROP = "drop table billtestusers";
     public static final String ORDER_BY_JPQL = " ORDER BY billTestUsers.id ASC";
     public static final String ORDER_BY_SQL = " ORDER BY billtestusers.id ASC";
@@ -115,12 +116,17 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ID_COLUMN_BITMASK = 4L;
+    public static final long USERINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ID_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -156,6 +162,7 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
             return null;
         }
         BillTestUsers model = new BillTestUsersImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setId(soapModel.getId());
         model.setBillTestTargetIndex(soapModel.getBillTestTargetIndex());
         model.setUserIndex(soapModel.getUserIndex());
@@ -320,6 +327,8 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
     {
         Map<String, Function<BillTestUsers, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<BillTestUsers, Object>>();
         Map<String, BiConsumer<BillTestUsers, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<BillTestUsers, ?>>();
+        attributeGetterFunctions.put("companyId", BillTestUsers::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<BillTestUsers, Long>) BillTestUsers::setCompanyId);
         attributeGetterFunctions.put("id", BillTestUsers::getId);
         attributeSetterBiConsumers.put("id", (BiConsumer<BillTestUsers, Long>) BillTestUsers::setId);
         attributeGetterFunctions.put("billTestTargetIndex", BillTestUsers::getBillTestTargetIndex);
@@ -358,6 +367,36 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
         attributeSetterBiConsumers.put("customDate5", (BiConsumer<BillTestUsers, Date>) BillTestUsers::setCustomDate5);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -784,7 +823,7 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, BillTestUsers.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), BillTestUsers.class.getName(), getPrimaryKey());
     }
 
 
@@ -812,6 +851,7 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
     public Object clone()
     {
         BillTestUsersImpl billTestUsersImpl = new BillTestUsersImpl();
+        billTestUsersImpl.setCompanyId(getCompanyId());
         billTestUsersImpl.setId(getId());
         billTestUsersImpl.setBillTestTargetIndex(getBillTestTargetIndex());
         billTestUsersImpl.setUserIndex(getUserIndex());
@@ -919,6 +959,7 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
     public CacheModel<BillTestUsers> toCacheModel()
     {
         BillTestUsersCacheModel billTestUsersCacheModel = new BillTestUsersCacheModel();
+        billTestUsersCacheModel.companyId = getCompanyId();
         billTestUsersCacheModel.id = getId();
         billTestUsersCacheModel.billTestTargetIndex = getBillTestTargetIndex();
         billTestUsersCacheModel.userIndex = getUserIndex();
@@ -1058,6 +1099,7 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
         private static final Function<InvocationHandler, BillTestUsers> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _id;
     private long _billTestTargetIndex;
     private long _userIndex;
@@ -1106,6 +1148,7 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("id", _id);
         _columnOriginalValues.put("billTestTargetIndex", _billTestTargetIndex);
         _columnOriginalValues.put("userIndex", _userIndex);
@@ -1138,24 +1181,25 @@ public class BillTestUsersModelImpl extends BaseModelImpl<BillTestUsers> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("id", 1L);
-        columnBitmasks.put("billTestTargetIndex", 2L);
-        columnBitmasks.put("userIndex", 4L);
-        columnBitmasks.put("customfield1", 8L);
-        columnBitmasks.put("customfield2", 16L);
-        columnBitmasks.put("customfield3", 32L);
-        columnBitmasks.put("customfield4", 64L);
-        columnBitmasks.put("customfield5", 128L);
-        columnBitmasks.put("customNumField1", 256L);
-        columnBitmasks.put("customNumField2", 512L);
-        columnBitmasks.put("customNumField3", 1024L);
-        columnBitmasks.put("customNumField4", 2048L);
-        columnBitmasks.put("customNumField5", 4096L);
-        columnBitmasks.put("customDate1", 8192L);
-        columnBitmasks.put("customDate2", 16384L);
-        columnBitmasks.put("customDate3", 32768L);
-        columnBitmasks.put("customDate4", 65536L);
-        columnBitmasks.put("customDate5", 131072L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("id", 2L);
+        columnBitmasks.put("billTestTargetIndex", 4L);
+        columnBitmasks.put("userIndex", 8L);
+        columnBitmasks.put("customfield1", 16L);
+        columnBitmasks.put("customfield2", 32L);
+        columnBitmasks.put("customfield3", 64L);
+        columnBitmasks.put("customfield4", 128L);
+        columnBitmasks.put("customfield5", 256L);
+        columnBitmasks.put("customNumField1", 512L);
+        columnBitmasks.put("customNumField2", 1024L);
+        columnBitmasks.put("customNumField3", 2048L);
+        columnBitmasks.put("customNumField4", 4096L);
+        columnBitmasks.put("customNumField5", 8192L);
+        columnBitmasks.put("customDate1", 16384L);
+        columnBitmasks.put("customDate2", 32768L);
+        columnBitmasks.put("customDate3", 65536L);
+        columnBitmasks.put("customDate4", 131072L);
+        columnBitmasks.put("customDate5", 262144L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

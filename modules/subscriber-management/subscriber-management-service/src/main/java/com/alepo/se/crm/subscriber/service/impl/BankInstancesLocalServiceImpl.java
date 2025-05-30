@@ -51,6 +51,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.search.ParseException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.math.BigDecimal;
@@ -109,7 +110,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     {
         try
         {
-            return this.bankInstancesPersistence.findBySubscriberBanks(subscriberIndex.toString());
+            return this.bankInstancesPersistence.findBySubscriberBanks(subscriberIndex.toString(), CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -132,7 +133,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
      */
     public List<BankInstances> getActiveBanksOfSubscriber(Long subscriberIndex) throws PortalException, SystemException
     {
-        return this.bankInstancesPersistence.findBySubscriberActiveBanks(subscriberIndex.toString(), new Date());
+        return this.bankInstancesPersistence.findBySubscriberActiveBanks(subscriberIndex.toString(), new Date(), CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -150,7 +151,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
      */
     public List<BankInstances> getExpireBanksOfSubscriber(Long subscriberIndex) throws PortalException, SystemException
     {
-        return this.bankInstancesPersistence.findBySubscriberExpiredBanks(subscriberIndex.toString(), new Date());
+        return this.bankInstancesPersistence.findBySubscriberExpiredBanks(subscriberIndex.toString(), new Date(), CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -198,7 +199,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     {
         try
         {
-            return this.bankInstancesPersistence.findBySubscriberBankOnBankTypeBase(subscriberIndex.toString(), bankTypeIndex);
+            return this.bankInstancesPersistence.findBySubscriberBankOnBankTypeBase(subscriberIndex.toString(), bankTypeIndex,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchBankInstancesException e)
         {
@@ -230,7 +232,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         try
         {
             return this.bankInstancesPersistence.findByBankWithTypeAndServiceTransactionIndex(subscriberIndex.toString(), bankTypeIndex,
-                    serviceTransactionIndex + "");
+                    serviceTransactionIndex + "", CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchBankInstancesException | SystemException e)
         {
@@ -258,7 +260,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             long subscriptionIdentifierIndex) throws SystemException
     {
         return this.bankInstancesPersistence.findByServiceTransactionIndex(subscriberIndex.toString(), serviceTransactionIndex + "",
-                subscriptionIdentifierIndex);
+                subscriptionIdentifierIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -278,7 +280,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         List<BankInstances> negativeBankBalanceList = null;
         try
         {
-            negativeBankBalanceList = this.bankInstancesPersistence.findBySubscriberBankofNagetiveBalance(subscriberIndex + "", 0d);
+            negativeBankBalanceList = this.bankInstancesPersistence.findBySubscriberBankofNagetiveBalance(subscriberIndex + "", 0d,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -304,7 +307,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
      */
     public StringBuilder getOverageCharge(long subscriberIndex) throws SystemException, PortalException
     {
-        List<BankInstances> negativeBankBalnce = this.bankInstancesPersistence.findBySubscriberBankofNagetiveBalance(subscriberIndex + "", 0d);
+        List<BankInstances> negativeBankBalnce = this.bankInstancesPersistence.findBySubscriberBankofNagetiveBalance(subscriberIndex + "", 0d,
+                CompanyThreadLocal.getCompanyId());
         StringBuilder overageCharge = new StringBuilder();
         if (negativeBankBalnce != null)
         {
@@ -504,11 +508,14 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
             String operationComment = GetterUtil.getString(String.valueOf(ctx.getValue("operationComment")), "");
             subscriberBank.setBalance(updatedBalance);
-            try{
+            try
+            {
                 UserBankLogLocalServiceUtil.addUserBankLog(subscriberBank.getCrmSystemId(), transactionValue, subscriberBank.getBankTypeIndex(),
-                    transactionType, operationComment);
-            }catch(Exception e){
-                logger_.error("Error while adding user bank log"+ e.getMessage());
+                        transactionType, operationComment);
+            }
+            catch (Exception e)
+            {
+                logger_.error("Error while adding user bank log" + e.getMessage());
             }
             BankInstancesLocalServiceUtil.updateBankInstances(subscriberBank);
             return subscriberBank;
@@ -1053,8 +1060,9 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
                 if (rolloverPolicy != null && !rolloverPolicy.isCarryForwardAcrossCycles())
                 {
                     bankInstance.setBalance(proratedBalance);
-                    logger_.debug("As carry forward across cycle is true, removing rollover balance from previous month and assigning balance of last month"
-                            + proratedBalance);
+                    logger_.debug(
+                            "As carry forward across cycle is true, removing rollover balance from previous month and assigning balance of last month"
+                                    + proratedBalance);
                 }
                 else
                 {
@@ -1332,10 +1340,12 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             CanceledBankInstancesThreadLocal.addBankInstancesItem(bankInstance, GetterUtil.getLong(bankInstance.getCrmSystemId()));
             logger_.debug("BankInstance in cancel bank : " + bankInstance);
             logger_.debug("BankInstance cancel flags bankWithOnseActive:" + bankWithOnseActive + " isMainWallet : " + !bankInstance.isMainWallet());
-            if (bankInstance.isMainWallet() && context.containsKey("isFromPurchaseService")){
-              logger_.info("This is main wallet and operation is purchase service so balance will not get reset");
+            if (bankInstance.isMainWallet() && context.containsKey("isFromPurchaseService"))
+            {
+                logger_.info("This is main wallet and operation is purchase service so balance will not get reset");
             }
-            else {
+            else
+            {
                 bankInstance.setBalance(0D);
             }
             bankInstance.setValidityDate(new Date());
@@ -1421,7 +1431,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             for (BankTypes bankTypes : bankTypesList)
             {
                 List<BankInstances> findByNegativeWalletBalance = bankInstancesPersistence.findByWalletBalance(crmSystemId, validityDate,
-                        bankTypes.getBankTypeIndex());
+                        bankTypes.getBankTypeIndex(), CompanyThreadLocal.getCompanyId());
                 for (BankInstances bankInstances : findByNegativeWalletBalance)
                 {
                     walletBalance += bankInstances.getBalance();
@@ -2063,7 +2073,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     public List<BankInstances> getSubscriberBankBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex)
             throws SystemException
     {
-        return bankInstancesPersistence.findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex);
+        return bankInstancesPersistence.findBySubscriptionIdentifierIndex(crmSystemId, subscriptionIdentifierIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -2082,7 +2093,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     public List<BankInstances> getSubscriberActiveBankBySubscriptionIdentifierIndex(String crmSystemId, long subscriptionIdentifierIndex)
             throws SystemException
     {
-        return bankInstancesPersistence.findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, new Date());
+        return bankInstancesPersistence.findBySubscriptionIdentifierIndexAndValidity(crmSystemId, subscriptionIdentifierIndex, new Date(),
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -2105,8 +2117,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     {
         try
         {
-            return bankInstancesPersistence.findByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex,
-                    subscriptionIdentifierIndex);
+            return bankInstancesPersistence.findByBankTypeIndexAndSubscriptionIdentifierIndex(crmSystemId, bankTypeIndex, subscriptionIdentifierIndex,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchBankInstancesException e)
         {
@@ -2133,7 +2145,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             long subscriptionIdentifierIndex) throws SystemException
     {
         List<BankInstances> bankInstancesList = bankInstancesPersistence.findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(crmSystemId,
-                bankTypeIndex, subscriptionIdentifierIndex, new Date());
+                bankTypeIndex, subscriptionIdentifierIndex, new Date(), CompanyThreadLocal.getCompanyId());
         return bankInstancesList.get(0);
     }
 

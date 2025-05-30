@@ -44,6 +44,7 @@ public class DunningNotificationLogsWrapper extends BaseModelWrapper<DunningNoti
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("notificationLogIndex", getNotificationLogIndex());
         attributes.put("userIndex", getUserIndex());
         attributes.put("hotLineStatus", getHotLineStatus());
@@ -56,6 +57,11 @@ public class DunningNotificationLogsWrapper extends BaseModelWrapper<DunningNoti
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long notificationLogIndex = (Long) attributes.get("notificationLogIndex");
         if (notificationLogIndex != null)
         {
@@ -81,6 +87,18 @@ public class DunningNotificationLogsWrapper extends BaseModelWrapper<DunningNoti
         {
             setIsAcknowledged(isAcknowledged);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this dunning notification logs.
+     *
+     * @return the company ID of this dunning notification logs
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -160,6 +178,18 @@ public class DunningNotificationLogsWrapper extends BaseModelWrapper<DunningNoti
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this dunning notification logs.
+     *
+     * @param companyId the company ID of this dunning notification logs
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

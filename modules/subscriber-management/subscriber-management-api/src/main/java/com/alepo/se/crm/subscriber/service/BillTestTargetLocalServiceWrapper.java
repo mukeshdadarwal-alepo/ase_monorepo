@@ -312,6 +312,20 @@ public class BillTestTargetLocalServiceWrapper implements BillTestTargetLocalSer
     }
 
 
+    /**
+     * Retrieves a BillTestTarget entity based on its name.
+     *
+     * This method searches for a BillTestTarget entity with the specified name. If found,
+     * it returns the entity, otherwise, it throws a NoSuchBillTestTargetException. If the
+     * operation cannot be completed due to a system error, a SystemException is thrown.
+     *
+     * @param billTestTargetName The name of the BillTestTarget to retrieve.
+     * @return The BillTestTarget entity with the specified name.
+     * @throws SystemException If there is a system-level error that prevents the
+     *             operation.
+     * @throws NoSuchBillTestTargetException If no BillTestTarget is found with the given
+     *             name. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.BillTestTarget getByBillTestTargetName(String billTestTargetName)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException, com.liferay.portal.kernel.exception.SystemException

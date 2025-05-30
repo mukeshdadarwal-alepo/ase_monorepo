@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,18 +73,19 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
      * <code>DunningNotificationLogs</code> interface instead.
      */
     public static final String TABLE_NAME = "dunningnotificationlogs";
-    public static final Object[][] TABLE_COLUMNS = {{"notificationLogIndex", Types.BIGINT}, {"userIndex", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"notificationLogIndex", Types.BIGINT}, {"userIndex", Types.INTEGER},
             {"hotLineStatus", Types.INTEGER}, {"timeStamp", Types.TIMESTAMP}, {"isAcknowledged", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("notificationLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("userIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("hotLineStatus", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("timeStamp", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("isAcknowledged", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table dunningnotificationlogs (notificationLogIndex LONG not null primary key,userIndex INTEGER,hotLineStatus INTEGER,timeStamp DATE null,isAcknowledged INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table dunningnotificationlogs (companyId LONG,notificationLogIndex LONG not null primary key,userIndex INTEGER,hotLineStatus INTEGER,timeStamp DATE null,isAcknowledged INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table dunningnotificationlogs";
     public static final String ORDER_BY_JPQL = " ORDER BY dunningNotificationLogs.notificationLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY dunningnotificationlogs.notificationLogIndex ASC";
@@ -94,7 +96,12 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NOTIFICATIONLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long NOTIFICATIONLOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -130,6 +137,7 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
             return null;
         }
         DunningNotificationLogs model = new DunningNotificationLogsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setNotificationLogIndex(soapModel.getNotificationLogIndex());
         model.setUserIndex(soapModel.getUserIndex());
         model.setHotLineStatus(soapModel.getHotLineStatus());
@@ -283,6 +291,8 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
     {
         Map<String, Function<DunningNotificationLogs, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<DunningNotificationLogs, Object>>();
         Map<String, BiConsumer<DunningNotificationLogs, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<DunningNotificationLogs, ?>>();
+        attributeGetterFunctions.put("companyId", DunningNotificationLogs::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<DunningNotificationLogs, Long>) DunningNotificationLogs::setCompanyId);
         attributeGetterFunctions.put("notificationLogIndex", DunningNotificationLogs::getNotificationLogIndex);
         attributeSetterBiConsumers.put("notificationLogIndex",
                 (BiConsumer<DunningNotificationLogs, Long>) DunningNotificationLogs::setNotificationLogIndex);
@@ -296,6 +306,36 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
         attributeSetterBiConsumers.put("isAcknowledged", (BiConsumer<DunningNotificationLogs, Integer>) DunningNotificationLogs::setIsAcknowledged);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -418,7 +458,7 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, DunningNotificationLogs.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), DunningNotificationLogs.class.getName(), getPrimaryKey());
     }
 
 
@@ -446,6 +486,7 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
     public Object clone()
     {
         DunningNotificationLogsImpl dunningNotificationLogsImpl = new DunningNotificationLogsImpl();
+        dunningNotificationLogsImpl.setCompanyId(getCompanyId());
         dunningNotificationLogsImpl.setNotificationLogIndex(getNotificationLogIndex());
         dunningNotificationLogsImpl.setUserIndex(getUserIndex());
         dunningNotificationLogsImpl.setHotLineStatus(getHotLineStatus());
@@ -540,6 +581,7 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
     public CacheModel<DunningNotificationLogs> toCacheModel()
     {
         DunningNotificationLogsCacheModel dunningNotificationLogsCacheModel = new DunningNotificationLogsCacheModel();
+        dunningNotificationLogsCacheModel.companyId = getCompanyId();
         dunningNotificationLogsCacheModel.notificationLogIndex = getNotificationLogIndex();
         dunningNotificationLogsCacheModel.userIndex = getUserIndex();
         dunningNotificationLogsCacheModel.hotLineStatus = getHotLineStatus();
@@ -609,6 +651,7 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
         private static final Function<InvocationHandler, DunningNotificationLogs> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _notificationLogIndex;
     private int _userIndex;
     private int _hotLineStatus;
@@ -644,6 +687,7 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("notificationLogIndex", _notificationLogIndex);
         _columnOriginalValues.put("userIndex", _userIndex);
         _columnOriginalValues.put("hotLineStatus", _hotLineStatus);
@@ -663,11 +707,12 @@ public class DunningNotificationLogsModelImpl extends BaseModelImpl<DunningNotif
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("notificationLogIndex", 1L);
-        columnBitmasks.put("userIndex", 2L);
-        columnBitmasks.put("hotLineStatus", 4L);
-        columnBitmasks.put("timeStamp", 8L);
-        columnBitmasks.put("isAcknowledged", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("notificationLogIndex", 2L);
+        columnBitmasks.put("userIndex", 4L);
+        columnBitmasks.put("hotLineStatus", 8L);
+        columnBitmasks.put("timeStamp", 16L);
+        columnBitmasks.put("isAcknowledged", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

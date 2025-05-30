@@ -74,16 +74,17 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
      * <code>ServiceTransactionsBankMapping</code> interface instead.
      */
     public static final String TABLE_NAME = "serviceTransactionBankMapping";
-    public static final Object[][] TABLE_COLUMNS = {{"serviceTransactionBankIndex", Types.BIGINT}, {"serviceTransactionIndex", Types.BIGINT},
-            {"bankInstanceIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"serviceTransactionBankIndex", Types.BIGINT},
+            {"serviceTransactionIndex", Types.BIGINT}, {"bankInstanceIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceTransactionBankIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceTransactionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("bankInstanceIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table serviceTransactionBankMapping (serviceTransactionBankIndex LONG not null primary key,serviceTransactionIndex LONG,bankInstanceIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table serviceTransactionBankMapping (companyId LONG,serviceTransactionBankIndex LONG not null primary key,serviceTransactionIndex LONG,bankInstanceIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table serviceTransactionBankMapping";
     public static final String ORDER_BY_JPQL = " ORDER BY serviceTransactionsBankMapping.serviceTransactionBankIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY serviceTransactionBankMapping.serviceTransactionBankIndex ASC";
@@ -99,12 +100,17 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICETRANSACTIONBANKINDEX_COLUMN_BITMASK = 4L;
+    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SERVICETRANSACTIONBANKINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -140,6 +146,7 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
             return null;
         }
         ServiceTransactionsBankMapping model = new ServiceTransactionsBankMappingImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServiceTransactionBankIndex(soapModel.getServiceTransactionBankIndex());
         model.setServiceTransactionIndex(soapModel.getServiceTransactionIndex());
         model.setBankInstanceIndex(soapModel.getBankInstanceIndex());
@@ -291,6 +298,8 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
     {
         Map<String, Function<ServiceTransactionsBankMapping, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ServiceTransactionsBankMapping, Object>>();
         Map<String, BiConsumer<ServiceTransactionsBankMapping, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ServiceTransactionsBankMapping, ?>>();
+        attributeGetterFunctions.put("companyId", ServiceTransactionsBankMapping::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ServiceTransactionsBankMapping, Long>) ServiceTransactionsBankMapping::setCompanyId);
         attributeGetterFunctions.put("serviceTransactionBankIndex", ServiceTransactionsBankMapping::getServiceTransactionBankIndex);
         attributeSetterBiConsumers.put("serviceTransactionBankIndex",
                 (BiConsumer<ServiceTransactionsBankMapping, Long>) ServiceTransactionsBankMapping::setServiceTransactionBankIndex);
@@ -302,6 +311,36 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
                 (BiConsumer<ServiceTransactionsBankMapping, Long>) ServiceTransactionsBankMapping::setBankInstanceIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -408,7 +447,7 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ServiceTransactionsBankMapping.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ServiceTransactionsBankMapping.class.getName(), getPrimaryKey());
     }
 
 
@@ -436,6 +475,7 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
     public Object clone()
     {
         ServiceTransactionsBankMappingImpl serviceTransactionsBankMappingImpl = new ServiceTransactionsBankMappingImpl();
+        serviceTransactionsBankMappingImpl.setCompanyId(getCompanyId());
         serviceTransactionsBankMappingImpl.setServiceTransactionBankIndex(getServiceTransactionBankIndex());
         serviceTransactionsBankMappingImpl.setServiceTransactionIndex(getServiceTransactionIndex());
         serviceTransactionsBankMappingImpl.setBankInstanceIndex(getBankInstanceIndex());
@@ -528,6 +568,7 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
     public CacheModel<ServiceTransactionsBankMapping> toCacheModel()
     {
         ServiceTransactionsBankMappingCacheModel serviceTransactionsBankMappingCacheModel = new ServiceTransactionsBankMappingCacheModel();
+        serviceTransactionsBankMappingCacheModel.companyId = getCompanyId();
         serviceTransactionsBankMappingCacheModel.serviceTransactionBankIndex = getServiceTransactionBankIndex();
         Long serviceTransactionIndex = getServiceTransactionIndex();
         if (serviceTransactionIndex != null)
@@ -595,6 +636,7 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
         private static final Function<InvocationHandler, ServiceTransactionsBankMapping> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _serviceTransactionBankIndex;
     private Long _serviceTransactionIndex;
     private Long _bankInstanceIndex;
@@ -628,6 +670,7 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("serviceTransactionBankIndex", _serviceTransactionBankIndex);
         _columnOriginalValues.put("serviceTransactionIndex", _serviceTransactionIndex);
         _columnOriginalValues.put("bankInstanceIndex", _bankInstanceIndex);
@@ -645,9 +688,10 @@ public class ServiceTransactionsBankMappingModelImpl extends BaseModelImpl<Servi
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("serviceTransactionBankIndex", 1L);
-        columnBitmasks.put("serviceTransactionIndex", 2L);
-        columnBitmasks.put("bankInstanceIndex", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("serviceTransactionBankIndex", 2L);
+        columnBitmasks.put("serviceTransactionIndex", 4L);
+        columnBitmasks.put("bankInstanceIndex", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

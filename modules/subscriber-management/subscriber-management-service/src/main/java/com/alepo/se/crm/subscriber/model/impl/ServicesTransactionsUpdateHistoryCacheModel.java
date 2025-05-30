@@ -65,8 +65,10 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(115);
-        sb.append("{historyIndex=");
+        StringBundler sb = new StringBundler(123);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", historyIndex=");
         sb.append(historyIndex);
         sb.append(", serviceTransactionIndex=");
         sb.append(serviceTransactionIndex);
@@ -180,6 +182,12 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
         sb.append(SubscriptionIndex);
         sb.append(", LasthistoryIndex=");
         sb.append(LasthistoryIndex);
+        sb.append(", taxExemptionCode=");
+        sb.append(taxExemptionCode);
+        sb.append(", taxSitusRule=");
+        sb.append(taxSitusRule);
+        sb.append(", regulatoryCode=");
+        sb.append(regulatoryCode);
         sb.append("}");
         return sb.toString();
     }
@@ -189,6 +197,7 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
     public ServicesTransactionsUpdateHistory toEntityModel()
     {
         ServicesTransactionsUpdateHistoryImpl servicesTransactionsUpdateHistoryImpl = new ServicesTransactionsUpdateHistoryImpl();
+        servicesTransactionsUpdateHistoryImpl.setCompanyId(companyId);
         servicesTransactionsUpdateHistoryImpl.setHistoryIndex(historyIndex);
         servicesTransactionsUpdateHistoryImpl.setServiceTransactionIndex(serviceTransactionIndex);
         servicesTransactionsUpdateHistoryImpl.setServiceIndex(serviceIndex);
@@ -540,6 +549,30 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
         }
         servicesTransactionsUpdateHistoryImpl.setSubscriptionIndex(SubscriptionIndex);
         servicesTransactionsUpdateHistoryImpl.setLasthistoryIndex(LasthistoryIndex);
+        if (taxExemptionCode == null)
+        {
+            servicesTransactionsUpdateHistoryImpl.setTaxExemptionCode("");
+        }
+        else
+        {
+            servicesTransactionsUpdateHistoryImpl.setTaxExemptionCode(taxExemptionCode);
+        }
+        if (taxSitusRule == null)
+        {
+            servicesTransactionsUpdateHistoryImpl.setTaxSitusRule("");
+        }
+        else
+        {
+            servicesTransactionsUpdateHistoryImpl.setTaxSitusRule(taxSitusRule);
+        }
+        if (regulatoryCode == null)
+        {
+            servicesTransactionsUpdateHistoryImpl.setRegulatoryCode("");
+        }
+        else
+        {
+            servicesTransactionsUpdateHistoryImpl.setRegulatoryCode(regulatoryCode);
+        }
         servicesTransactionsUpdateHistoryImpl.resetOriginalValues();
         return servicesTransactionsUpdateHistoryImpl;
     }
@@ -548,6 +581,7 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         historyIndex = objectInput.readLong();
         serviceTransactionIndex = objectInput.readLong();
         serviceIndex = objectInput.readInt();
@@ -605,12 +639,16 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
         LastModify = objectInput.readLong();
         SubscriptionIndex = objectInput.readInt();
         LasthistoryIndex = objectInput.readInt();
+        taxExemptionCode = objectInput.readUTF();
+        taxSitusRule = objectInput.readUTF();
+        regulatoryCode = objectInput.readUTF();
     }
 
 
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(historyIndex);
         objectOutput.writeLong(serviceTransactionIndex);
         objectOutput.writeInt(serviceIndex);
@@ -920,8 +958,33 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
         objectOutput.writeLong(LastModify);
         objectOutput.writeInt(SubscriptionIndex);
         objectOutput.writeInt(LasthistoryIndex);
+        if (taxExemptionCode == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(taxExemptionCode);
+        }
+        if (taxSitusRule == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(taxSitusRule);
+        }
+        if (regulatoryCode == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(regulatoryCode);
+        }
     }
 
+    public long companyId;
     public long historyIndex;
     public long serviceTransactionIndex;
     public int serviceIndex;
@@ -979,4 +1042,7 @@ public class ServicesTransactionsUpdateHistoryCacheModel implements CacheModel<S
     public long LastModify;
     public int SubscriptionIndex;
     public int LasthistoryIndex;
+    public String taxExemptionCode;
+    public String taxSitusRule;
+    public String regulatoryCode;
 }

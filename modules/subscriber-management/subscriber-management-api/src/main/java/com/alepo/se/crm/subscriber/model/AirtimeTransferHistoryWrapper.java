@@ -44,6 +44,7 @@ public class AirtimeTransferHistoryWrapper extends BaseModelWrapper<AirtimeTrans
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("historyIndex", getHistoryIndex());
         attributes.put("transferFrom", getTransferFrom());
         attributes.put("transferTo", getTransferTo());
@@ -81,6 +82,11 @@ public class AirtimeTransferHistoryWrapper extends BaseModelWrapper<AirtimeTrans
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long historyIndex = (Long) attributes.get("historyIndex");
         if (historyIndex != null)
         {
@@ -267,6 +273,18 @@ public class AirtimeTransferHistoryWrapper extends BaseModelWrapper<AirtimeTrans
     public String getComments()
     {
         return model.getComments();
+    }
+
+
+    /**
+     * Returns the company ID of this airtime transfer history.
+     *
+     * @return the company ID of this airtime transfer history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -646,6 +664,18 @@ public class AirtimeTransferHistoryWrapper extends BaseModelWrapper<AirtimeTrans
     public void setComments(String comments)
     {
         model.setComments(comments);
+    }
+
+
+    /**
+     * Sets the company ID of this airtime transfer history.
+     *
+     * @param companyId the company ID of this airtime transfer history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

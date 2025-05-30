@@ -138,21 +138,23 @@ public class RecurringGiftTransferUtil
 
 
     /**
-     * Returns all the recurring gift transfers where gifterSubscriptionIdentifier =
-     * &#63;.
+     * Returns all the recurring gift transfers where gifterSubscriptionIdentifier = &#63;
+     * and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier)
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier,
+            long companyId)
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId);
     }
 
 
     /**
      * Returns a range of all the recurring gift transfers where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -167,20 +169,21 @@ public class RecurringGiftTransferUtil
      * </p>
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
     public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier,
-            int start, int end)
+            long companyId, int start, int end)
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, start, end);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -195,6 +198,7 @@ public class RecurringGiftTransferUtil
      * </p>
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -202,16 +206,16 @@ public class RecurringGiftTransferUtil
      * @return the ordered range of matching recurring gift transfers
      */
     public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier,
-            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, start, end,
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId, start, end,
                 orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -226,6 +230,7 @@ public class RecurringGiftTransferUtil
      * </p>
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -234,18 +239,19 @@ public class RecurringGiftTransferUtil
      * @return the ordered range of matching recurring gift transfers
      */
     public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier,
-            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
+            long companyId, int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, start, end, orderByComparator,
-                useFinderCache);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId, start, end,
+                orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
@@ -253,35 +259,39 @@ public class RecurringGiftTransferUtil
      *             could not be found
      */
     public static RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier_First(gifterSubscriptionIdentifier, orderByComparator);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier_First(gifterSubscriptionIdentifier, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_First(gifterSubscriptionIdentifier, orderByComparator);
+        return getPersistence().fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_First(gifterSubscriptionIdentifier, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
@@ -289,37 +299,42 @@ public class RecurringGiftTransferUtil
      *             could not be found
      */
     public static RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(gifterSubscriptionIdentifier, orderByComparator);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(gifterSubscriptionIdentifier, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(gifterSubscriptionIdentifier, orderByComparator);
+        return getPersistence().fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(gifterSubscriptionIdentifier, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifterSubscriptionIdentifier = &#63;.
+     * transfer in the ordered set where gifterSubscriptionIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -327,55 +342,59 @@ public class RecurringGiftTransferUtil
      *             primary key could not be found
      */
     public static RecurringGiftTransfer[] findByRecurringGiftTransferByGifterSubscriptionIdentifier_PrevAndNext(long recurringGiftTransferIndex,
-            String gifterSubscriptionIdentifier, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            String gifterSubscriptionIdentifier, long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
         return getPersistence().findByRecurringGiftTransferByGifterSubscriptionIdentifier_PrevAndNext(recurringGiftTransferIndex,
-                gifterSubscriptionIdentifier, orderByComparator);
+                gifterSubscriptionIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the recurring gift transfers where gifterSubscriptionIdentifier = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      */
-    public static void removeByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier)
+    public static void removeByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId)
     {
-        getPersistence().removeByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier);
+        getPersistence().removeByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId);
     }
 
 
     /**
      * Returns the number of recurring gift transfers where gifterSubscriptionIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
-    public static int countByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier)
+    public static int countByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId)
     {
-        return getPersistence().countByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier);
+        return getPersistence().countByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId);
     }
 
 
     /**
-     * Returns all the recurring gift transfers where gifteeSubscriptionIdentifier =
-     * &#63;.
+     * Returns all the recurring gift transfers where gifteeSubscriptionIdentifier = &#63;
+     * and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier)
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier,
+            long companyId)
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier);
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId);
     }
 
 
     /**
      * Returns a range of all the recurring gift transfers where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -390,20 +409,21 @@ public class RecurringGiftTransferUtil
      * </p>
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
     public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier,
-            int start, int end)
+            long companyId, int start, int end)
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, start, end);
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -418,6 +438,7 @@ public class RecurringGiftTransferUtil
      * </p>
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -425,16 +446,16 @@ public class RecurringGiftTransferUtil
      * @return the ordered range of matching recurring gift transfers
      */
     public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier,
-            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, start, end,
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId, start, end,
                 orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -449,6 +470,7 @@ public class RecurringGiftTransferUtil
      * </p>
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -457,18 +479,19 @@ public class RecurringGiftTransferUtil
      * @return the ordered range of matching recurring gift transfers
      */
     public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier,
-            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
+            long companyId, int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, start, end, orderByComparator,
-                useFinderCache);
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId, start, end,
+                orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
@@ -476,35 +499,39 @@ public class RecurringGiftTransferUtil
      *             could not be found
      */
     public static RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(gifteeSubscriptionIdentifier, orderByComparator);
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(gifteeSubscriptionIdentifier, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(gifteeSubscriptionIdentifier, orderByComparator);
+        return getPersistence().fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(gifteeSubscriptionIdentifier, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
@@ -512,37 +539,42 @@ public class RecurringGiftTransferUtil
      *             could not be found
      */
     public static RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(gifteeSubscriptionIdentifier, orderByComparator);
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(gifteeSubscriptionIdentifier, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(gifteeSubscriptionIdentifier, orderByComparator);
+        return getPersistence().fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(gifteeSubscriptionIdentifier, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifteeSubscriptionIdentifier = &#63;.
+     * transfer in the ordered set where gifteeSubscriptionIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -550,54 +582,58 @@ public class RecurringGiftTransferUtil
      *             primary key could not be found
      */
     public static RecurringGiftTransfer[] findByRecurringGiftTransferByGifteeSubscriptionIdentifier_PrevAndNext(long recurringGiftTransferIndex,
-            String gifteeSubscriptionIdentifier, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            String gifteeSubscriptionIdentifier, long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
         return getPersistence().findByRecurringGiftTransferByGifteeSubscriptionIdentifier_PrevAndNext(recurringGiftTransferIndex,
-                gifteeSubscriptionIdentifier, orderByComparator);
+                gifteeSubscriptionIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the recurring gift transfers where gifteeSubscriptionIdentifier = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      */
-    public static void removeByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier)
+    public static void removeByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId)
     {
-        getPersistence().removeByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier);
+        getPersistence().removeByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId);
     }
 
 
     /**
      * Returns the number of recurring gift transfers where gifteeSubscriptionIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
-    public static int countByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier)
+    public static int countByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId)
     {
-        return getPersistence().countByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier);
+        return getPersistence().countByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId);
     }
 
 
     /**
-     * Returns all the recurring gift transfers where gifterSubscriberIndex = &#63;.
+     * Returns all the recurring gift transfers where gifterSubscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex)
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId)
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the recurring gift transfers where gifterSubscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -612,19 +648,21 @@ public class RecurringGiftTransferUtil
      * </p>
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, int start, int end)
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId,
+            int start, int end)
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, start, end);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -639,22 +677,23 @@ public class RecurringGiftTransferUtil
      * </p>
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching recurring gift transfers
      */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, int start, int end,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId,
+            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, start, end, orderByComparator);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -669,6 +708,7 @@ public class RecurringGiftTransferUtil
      * </p>
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -676,93 +716,99 @@ public class RecurringGiftTransferUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching recurring gift transfers
      */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, int start, int end,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId,
+            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, start, end, orderByComparator,
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId, start, end, orderByComparator,
                 useFinderCache);
     }
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public static RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex,
+    public static RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex_First(gifterSubscriberIndex, orderByComparator);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex_First(gifterSubscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex,
+    public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().fetchByRecurringGiftTransferByGifterSubscriberIndex_First(gifterSubscriberIndex, orderByComparator);
+        return getPersistence().fetchByRecurringGiftTransferByGifterSubscriberIndex_First(gifterSubscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public static RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex,
+    public static RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
-        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex_Last(gifterSubscriberIndex, orderByComparator);
+        return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex_Last(gifterSubscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex,
+    public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(gifterSubscriberIndex, orderByComparator);
+        return getPersistence().fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(gifterSubscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifterSubscriberIndex = &#63;.
+     * transfer in the ordered set where gifterSubscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -770,52 +816,315 @@ public class RecurringGiftTransferUtil
      *             primary key could not be found
      */
     public static RecurringGiftTransfer[] findByRecurringGiftTransferByGifterSubscriberIndex_PrevAndNext(long recurringGiftTransferIndex,
-            long gifterSubscriberIndex, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            long gifterSubscriberIndex, long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
         return getPersistence().findByRecurringGiftTransferByGifterSubscriberIndex_PrevAndNext(recurringGiftTransferIndex, gifterSubscriberIndex,
-                orderByComparator);
+                companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the recurring gift transfers where gifterSubscriberIndex = &#63; from
-     * the database.
+     * Removes all the recurring gift transfers where gifterSubscriberIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      */
-    public static void removeByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex)
+    public static void removeByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId)
     {
-        getPersistence().removeByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex);
+        getPersistence().removeByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of recurring gift transfers where gifterSubscriberIndex = &#63;.
+     * Returns the number of recurring gift transfers where gifterSubscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
-    public static int countByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex)
+    public static int countByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId)
     {
-        return getPersistence().countByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex);
+        return getPersistence().countByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId);
     }
 
 
     /**
-     * Returns all the recurring gift transfers where gifteeSubscriberIndex = &#63;.
+     * Returns all the recurring gift transfers where gifteeSubscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex)
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId)
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex);
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the recurring gift transfers where gifteeSubscriberIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @return the range of matching recurring gift transfers
+     */
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId,
+            int start, int end)
+    {
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the recurring gift transfers where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching recurring gift transfers
+     */
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId,
+            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    {
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the recurring gift transfers where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching recurring gift transfers
+     */
+    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId,
+            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId, start, end, orderByComparator,
+                useFinderCache);
+    }
+
+
+    /**
+     * Returns the first recurring gift transfer in the ordered set where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching recurring gift transfer
+     * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
+     *             could not be found
+     */
+    public static RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex, long companyId,
+            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
+    {
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex_First(gifteeSubscriberIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first recurring gift transfer in the ordered set where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching recurring gift transfer, or <code>null</code> if a
+     *         matching recurring gift transfer could not be found
+     */
+    public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex, long companyId,
+            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    {
+        return getPersistence().fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(gifteeSubscriberIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last recurring gift transfer in the ordered set where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching recurring gift transfer
+     * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
+     *             could not be found
+     */
+    public static RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex, long companyId,
+            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
+    {
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex_Last(gifteeSubscriberIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last recurring gift transfer in the ordered set where
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching recurring gift transfer, or <code>null</code> if a
+     *         matching recurring gift transfer could not be found
+     */
+    public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex, long companyId,
+            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    {
+        return getPersistence().fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(gifteeSubscriberIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the recurring gift transfers before and after the current recurring gift
+     * transfer in the ordered set where gifteeSubscriberIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param recurringGiftTransferIndex the primary key of the current recurring gift
+     *            transfer
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next recurring gift transfer
+     * @throws NoSuchRecurringGiftTransferException if a recurring gift transfer with the
+     *             primary key could not be found
+     */
+    public static RecurringGiftTransfer[] findByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(long recurringGiftTransferIndex,
+            long gifteeSubscriberIndex, long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
+    {
+        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(recurringGiftTransferIndex, gifteeSubscriberIndex,
+                companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the recurring gift transfers where gifteeSubscriberIndex = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     */
+    public static void removeByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId)
+    {
+        getPersistence().removeByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of recurring gift transfers where gifteeSubscriberIndex = &#63;
+     * and companyId = &#63;.
+     *
+     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
+     * @return the number of matching recurring gift transfers
+     */
+    public static int countByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId)
+    {
+        return getPersistence().countByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the recurring gift transfers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching recurring gift transfers
+     */
+    public static List<RecurringGiftTransfer> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the recurring gift transfers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @return the range of matching recurring gift transfers
+     */
+    public static List<RecurringGiftTransfer> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the recurring gift transfers where companyId =
      * &#63;.
      *
      * <p>
@@ -830,50 +1139,23 @@ public class RecurringGiftTransferUtil
      * <code>RecurringGiftTransferModelImpl</code>.
      * </p>
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
-     * @param start the lower bound of the range of recurring gift transfers
-     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
-     * @return the range of matching recurring gift transfers
-     */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, int start, int end)
-    {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriberIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>RecurringGiftTransferModelImpl</code>.
-     * </p>
-     *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching recurring gift transfers
      */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, int start, int end,
+    public static List<RecurringGiftTransfer> findByCompanyId(long companyId, int start, int end,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, start, end, orderByComparator);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns an ordered range of all the recurring gift transfers where companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -887,7 +1169,7 @@ public class RecurringGiftTransferUtil
      * <code>RecurringGiftTransferModelImpl</code>.
      * </p>
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -895,129 +1177,122 @@ public class RecurringGiftTransferUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching recurring gift transfers
      */
-    public static List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, int start, int end,
+    public static List<RecurringGiftTransfer> findByCompanyId(long companyId, int start, int end,
             OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, start, end, orderByComparator,
-                useFinderCache);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns the first recurring gift transfer in the ordered set where companyId =
+     * &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public static RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public static RecurringGiftTransfer findByCompanyId_First(long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex_First(gifteeSubscriberIndex, orderByComparator);
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns the first recurring gift transfer in the ordered set where companyId =
+     * &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public static RecurringGiftTransfer fetchByCompanyId_First(long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(gifteeSubscriberIndex, orderByComparator);
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns the last recurring gift transfer in the ordered set where companyId =
+     * &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
      *             could not be found
      */
-    public static RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public static RecurringGiftTransfer findByCompanyId_Last(long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex_Last(gifteeSubscriberIndex, orderByComparator);
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * Returns the last recurring gift transfer in the ordered set where companyId =
+     * &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
-    public static RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public static RecurringGiftTransfer fetchByCompanyId_Last(long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return getPersistence().fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(gifteeSubscriberIndex, orderByComparator);
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifteeSubscriberIndex = &#63;.
+     * transfer in the ordered set where companyId = &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
      * @throws NoSuchRecurringGiftTransferException if a recurring gift transfer with the
      *             primary key could not be found
      */
-    public static RecurringGiftTransfer[] findByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(long recurringGiftTransferIndex,
-            long gifteeSubscriberIndex, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public static RecurringGiftTransfer[] findByCompanyId_PrevAndNext(long recurringGiftTransferIndex, long companyId,
+            OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchRecurringGiftTransferException
     {
-        return getPersistence().findByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(recurringGiftTransferIndex, gifteeSubscriberIndex,
-                orderByComparator);
+        return getPersistence().findByCompanyId_PrevAndNext(recurringGiftTransferIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the recurring gift transfers where gifteeSubscriberIndex = &#63; from
-     * the database.
+     * Removes all the recurring gift transfers where companyId = &#63; from the database.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      */
-    public static void removeByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex)
+    public static void removeByCompanyId(long companyId)
     {
-        getPersistence().removeByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex);
+        getPersistence().removeByCompanyId(companyId);
     }
 
 
     /**
-     * Returns the number of recurring gift transfers where gifteeSubscriberIndex = &#63;.
+     * Returns the number of recurring gift transfers where companyId = &#63;.
      *
-     * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
-    public static int countByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex)
+    public static int countByCompanyId(long companyId)
     {
-        return getPersistence().countByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex);
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

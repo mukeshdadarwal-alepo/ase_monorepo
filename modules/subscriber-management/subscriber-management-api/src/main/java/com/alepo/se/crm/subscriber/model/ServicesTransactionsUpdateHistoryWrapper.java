@@ -44,6 +44,7 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("historyIndex", getHistoryIndex());
         attributes.put("serviceTransactionIndex", getServiceTransactionIndex());
         attributes.put("serviceIndex", getServiceIndex());
@@ -101,6 +102,9 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
         attributes.put("LastModify", getLastModify());
         attributes.put("SubscriptionIndex", getSubscriptionIndex());
         attributes.put("LasthistoryIndex", getLasthistoryIndex());
+        attributes.put("taxExemptionCode", getTaxExemptionCode());
+        attributes.put("taxSitusRule", getTaxSitusRule());
+        attributes.put("regulatoryCode", getRegulatoryCode());
         return attributes;
     }
 
@@ -108,6 +112,11 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long historyIndex = (Long) attributes.get("historyIndex");
         if (historyIndex != null)
         {
@@ -393,6 +402,21 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
         {
             setLasthistoryIndex(LasthistoryIndex);
         }
+        String taxExemptionCode = (String) attributes.get("taxExemptionCode");
+        if (taxExemptionCode != null)
+        {
+            setTaxExemptionCode(taxExemptionCode);
+        }
+        String taxSitusRule = (String) attributes.get("taxSitusRule");
+        if (taxSitusRule != null)
+        {
+            setTaxSitusRule(taxSitusRule);
+        }
+        String regulatoryCode = (String) attributes.get("regulatoryCode");
+        if (regulatoryCode != null)
+        {
+            setRegulatoryCode(regulatoryCode);
+        }
     }
 
 
@@ -429,6 +453,18 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
     public int getBillingActionCode()
     {
         return model.getBillingActionCode();
+    }
+
+
+    /**
+     * Returns the company ID of this services transactions update history.
+     *
+     * @return the company ID of this services transactions update history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -925,6 +961,18 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
 
 
     /**
+     * Returns the regulatory code of this services transactions update history.
+     *
+     * @return the regulatory code of this services transactions update history
+     */
+    @Override
+    public String getRegulatoryCode()
+    {
+        return model.getRegulatoryCode();
+    }
+
+
+    /**
      * Returns the service activation date of this services transactions update history.
      *
      * @return the service activation date of this services transactions update history
@@ -1083,6 +1131,30 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
 
 
     /**
+     * Returns the tax exemption code of this services transactions update history.
+     *
+     * @return the tax exemption code of this services transactions update history
+     */
+    @Override
+    public String getTaxExemptionCode()
+    {
+        return model.getTaxExemptionCode();
+    }
+
+
+    /**
+     * Returns the tax situs rule of this services transactions update history.
+     *
+     * @return the tax situs rule of this services transactions update history
+     */
+    @Override
+    public String getTaxSitusRule()
+    {
+        return model.getTaxSitusRule();
+    }
+
+
+    /**
      * Returns the user index of this services transactions update history.
      *
      * @return the user index of this services transactions update history
@@ -1136,6 +1208,18 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
     public void setBillingActionCode(int billingActionCode)
     {
         model.setBillingActionCode(billingActionCode);
+    }
+
+
+    /**
+     * Sets the company ID of this services transactions update history.
+     *
+     * @param companyId the company ID of this services transactions update history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
@@ -1636,6 +1720,19 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
 
 
     /**
+     * Sets the regulatory code of this services transactions update history.
+     *
+     * @param regulatoryCode the regulatory code of this services transactions update
+     *            history
+     */
+    @Override
+    public void setRegulatoryCode(String regulatoryCode)
+    {
+        model.setRegulatoryCode(regulatoryCode);
+    }
+
+
+    /**
      * Sets the service activation date of this services transactions update history.
      *
      * @param serviceActivationDate the service activation date of this services
@@ -1798,6 +1895,31 @@ public class ServicesTransactionsUpdateHistoryWrapper extends BaseModelWrapper<S
     public void setSuspendDate(Date suspendDate)
     {
         model.setSuspendDate(suspendDate);
+    }
+
+
+    /**
+     * Sets the tax exemption code of this services transactions update history.
+     *
+     * @param taxExemptionCode the tax exemption code of this services transactions update
+     *            history
+     */
+    @Override
+    public void setTaxExemptionCode(String taxExemptionCode)
+    {
+        model.setTaxExemptionCode(taxExemptionCode);
+    }
+
+
+    /**
+     * Sets the tax situs rule of this services transactions update history.
+     *
+     * @param taxSitusRule the tax situs rule of this services transactions update history
+     */
+    @Override
+    public void setTaxSitusRule(String taxSitusRule)
+    {
+        model.setTaxSitusRule(taxSitusRule);
     }
 
 

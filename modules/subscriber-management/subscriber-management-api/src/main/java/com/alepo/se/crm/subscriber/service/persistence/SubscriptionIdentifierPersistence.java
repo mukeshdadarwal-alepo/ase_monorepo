@@ -44,169 +44,184 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      */
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; or throws a
-     * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchSubscriptionIdentifierException</code> if it could
+     * not be found.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
     public SubscriptionIdentifier findBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType) throws NoSuchSubscriptionIdentifierException;
+            String subscriptionType, long companyId) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     public SubscriptionIdentifier fetchBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType);
+            String subscriptionType, long companyId);
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
     public SubscriptionIdentifier fetchBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType, boolean useFinderCache);
+            String subscriptionType, long companyId, boolean useFinderCache);
 
 
     /**
      * Removes the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; from the database.
+     * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
     public SubscriptionIdentifier removeBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType) throws NoSuchSubscriptionIdentifierException;
+            String subscriptionType, long companyId) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and identifierValue = &#63; and subscriptionType = &#63;.
+     * identifierKey = &#63; and identifierValue = &#63; and subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
     public int countBySubscriberIdentifierAndSubscriptionType(long subscriberIndex, String identifierKey, String identifierValue,
-            String subscriptionType);
+            String subscriptionType, long companyId);
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; or throws a
+     * = &#63; and identifierValue = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public SubscriptionIdentifier findBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
+    public SubscriptionIdentifier findBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId)
             throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; or returns <code>null</code> if it could not be
-     * found. Uses the finder cache.
+     * = &#63; and identifierValue = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue);
+    public SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId);
 
 
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; or returns <code>null</code> if it could not be
-     * found, optionally using the finder cache.
+     * = &#63; and identifierValue = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue,
+    public SubscriptionIdentifier fetchBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId,
             boolean useFinderCache);
 
 
     /**
      * Removes the subscription identifier where subscriberIndex = &#63; and identifierKey
-     * = &#63; and identifierValue = &#63; from the database.
+     * = &#63; and identifierValue = &#63; and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
-    public SubscriptionIdentifier removeBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
+    public SubscriptionIdentifier removeBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId)
             throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and identifierValue = &#63;.
+     * identifierKey = &#63; and identifierValue = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public int countBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue);
+    public int countBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue, long companyId);
 
 
     /**
      * Returns all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and subscriptionType = &#63;.
+     * identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
     public java.util.List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey,
-            String subscriptionType);
+            String subscriptionType, long companyId);
 
 
     /**
      * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
-     * and identifierKey = &#63; and subscriptionType = &#63;.
+     * and identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -223,17 +238,19 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
     public java.util.List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey,
-            String subscriptionType, int start, int end);
+            String subscriptionType, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -250,6 +267,7 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -257,12 +275,14 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * @return the ordered range of matching subscription identifiers
      */
     public java.util.List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey,
-            String subscriptionType, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
+            String subscriptionType, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -279,6 +299,7 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -287,17 +308,19 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * @return the ordered range of matching subscription identifiers
      */
     public java.util.List<SubscriptionIdentifier> findBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey,
-            String subscriptionType, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator,
-            boolean useFinderCache);
+            String subscriptionType, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
@@ -305,32 +328,36 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *             could not be found
      */
     public SubscriptionIdentifier findBySubscriberTypeAndIdentifier_First(long subscriberIndex, String identifierKey, String subscriptionType,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * = &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     public SubscriptionIdentifier fetchBySubscriberTypeAndIdentifier_First(long subscriberIndex, String identifierKey, String subscriptionType,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
@@ -338,35 +365,38 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *             could not be found
      */
     public SubscriptionIdentifier findBySubscriberTypeAndIdentifier_Last(long subscriberIndex, String identifierKey, String subscriptionType,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63; and subscriptionType = &#63;.
+     * &#63; and identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
     public SubscriptionIdentifier fetchBySubscriberTypeAndIdentifier_Last(long subscriberIndex, String identifierKey, String subscriptionType,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns the subscription identifiers before and after the current subscription
      * identifier in the ordered set where subscriberIndex = &#63; and identifierKey =
-     * &#63; and subscriptionType = &#63;.
+     * &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -374,47 +404,51 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *             primary key could not be found
      */
     public SubscriptionIdentifier[] findBySubscriberTypeAndIdentifier_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
-            String identifierKey, String subscriptionType, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator)
-            throws NoSuchSubscriptionIdentifierException;
+            String identifierKey, String subscriptionType, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Removes all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and subscriptionType = &#63; from the database.
+     * identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      */
-    public void removeBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType);
+    public void removeBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType, long companyId);
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; and subscriptionType = &#63;.
+     * identifierKey = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public int countBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType);
+    public int countBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType, long companyId);
 
 
     /**
      * Returns all the subscription identifiers where subscriberIndex = &#63; and
-     * subscriptionType = &#63;.
+     * subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId);
 
 
     /**
      * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
-     * and subscriptionType = &#63;.
+     * and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -430,16 +464,18 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, int start, int end);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId,
+            int start, int end);
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -455,19 +491,20 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId,
+            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -483,6 +520,7 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -490,81 +528,86 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId,
+            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public SubscriptionIdentifier findBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType,
+    public SubscriptionIdentifier findBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and subscriptionType = &#63;.
+     * = &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType,
+    public SubscriptionIdentifier fetchBySubscriberIndexAndType_First(long subscriberIndex, String subscriptionType, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and subscriptionType = &#63;.
+     * &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public SubscriptionIdentifier findBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType,
+    public SubscriptionIdentifier findBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and subscriptionType = &#63;.
+     * &#63; and subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType,
+    public SubscriptionIdentifier fetchBySubscriberIndexAndType_Last(long subscriberIndex, String subscriptionType, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns the subscription identifiers before and after the current subscription
      * identifier in the ordered set where subscriberIndex = &#63; and subscriptionType =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -572,42 +615,47 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *             primary key could not be found
      */
     public SubscriptionIdentifier[] findBySubscriberIndexAndType_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
-            String subscriptionType, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            String subscriptionType, long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Removes all the subscription identifiers where subscriberIndex = &#63; and
-     * subscriptionType = &#63; from the database.
+     * subscriptionType = &#63; and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      */
-    public void removeBySubscriberIndexAndType(long subscriberIndex, String subscriptionType);
+    public void removeBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId);
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * subscriptionType = &#63;.
+     * subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public int countBySubscriberIndexAndType(long subscriberIndex, String subscriptionType);
+    public int countBySubscriberIndexAndType(long subscriberIndex, String subscriptionType, long companyId);
 
 
     /**
-     * Returns all the subscription identifiers where subscriberIndex = &#63;.
+     * Returns all the subscription identifiers where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId);
 
 
     /**
-     * Returns a range of all the subscription identifiers where subscriberIndex = &#63;.
+     * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -622,16 +670,17 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, int start, int end);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -646,19 +695,20 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public java.util.List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -673,6 +723,7 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -680,182 +731,196 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public java.util.List<SubscriptionIdentifier> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public SubscriptionIdentifier findBySubscriberIndex_First(long subscriberIndex,
+    public SubscriptionIdentifier findBySubscriberIndex_First(long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchBySubscriberIndex_First(long subscriberIndex,
+    public SubscriptionIdentifier fetchBySubscriberIndex_First(long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public SubscriptionIdentifier findBySubscriberIndex_Last(long subscriberIndex,
+    public SubscriptionIdentifier findBySubscriberIndex_Last(long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchBySubscriberIndex_Last(long subscriberIndex,
+    public SubscriptionIdentifier fetchBySubscriberIndex_Last(long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns the subscription identifiers before and after the current subscription
-     * identifier in the ordered set where subscriberIndex = &#63;.
+     * identifier in the ordered set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a subscription identifier with the
      *             primary key could not be found
      */
-    public SubscriptionIdentifier[] findBySubscriberIndex_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
+    public SubscriptionIdentifier[] findBySubscriberIndex_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
-     * Removes all the subscription identifiers where subscriberIndex = &#63; from the
-     * database.
+     * Removes all the subscription identifiers where subscriberIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
-    public void removeBySubscriberIndex(long subscriberIndex);
+    public void removeBySubscriberIndex(long subscriberIndex, long companyId);
 
 
     /**
-     * Returns the number of subscription identifiers where subscriberIndex = &#63;.
+     * Returns the number of subscription identifiers where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public int countBySubscriberIndex(long subscriberIndex);
+    public int countBySubscriberIndex(long subscriberIndex, long companyId);
 
 
     /**
      * Returns the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; or throws a <code>NoSuchSubscriptionIdentifierException</code> if it could
-     * not be found.
+     * = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public SubscriptionIdentifier findByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public SubscriptionIdentifier findByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
             throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
-     * cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found. Uses the finder cache.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue);
+    public SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId);
 
 
     /**
      * Returns the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found, optionally using the finder cache.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue, boolean useFinderCache);
+    public SubscriptionIdentifier fetchByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId, boolean useFinderCache);
 
 
     /**
      * Removes the subscription identifier where identifierKey = &#63; and identifierValue
-     * = &#63; from the database.
+     * = &#63; and companyId = &#63; from the database.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
-    public SubscriptionIdentifier removeByIdentifierKeyAndValue(String identifierKey, String identifierValue)
+    public SubscriptionIdentifier removeByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId)
             throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the number of subscription identifiers where identifierKey = &#63; and
-     * identifierValue = &#63;.
+     * identifierValue = &#63; and companyId = &#63;.
      *
      * @param identifierKey the identifier key
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public int countByIdentifierKeyAndValue(String identifierKey, String identifierValue);
+    public int countByIdentifierKeyAndValue(String identifierKey, String identifierValue, long companyId);
 
 
     /**
      * Returns all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63;.
+     * identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @return the matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId);
 
 
     /**
      * Returns a range of all the subscription identifiers where subscriberIndex = &#63;
-     * and identifierKey = &#63;.
+     * and identifierKey = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -871,16 +936,18 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @return the range of matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, int start, int end);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId,
+            int start, int end);
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -896,19 +963,20 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId,
+            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the subscription identifiers where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -924,6 +992,7 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscription identifiers
      * @param end the upper bound of the range of subscription identifiers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -931,81 +1000,86 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscription identifiers
      */
-    public java.util.List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache);
+    public java.util.List<SubscriptionIdentifier> findBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId,
+            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public SubscriptionIdentifier findBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey,
+    public SubscriptionIdentifier findBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the first subscription identifier in the ordered set where subscriberIndex
-     * = &#63; and identifierKey = &#63;.
+     * = &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey,
+    public SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_First(long subscriberIndex, String identifierKey, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63;.
+     * &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public SubscriptionIdentifier findBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey,
+    public SubscriptionIdentifier findBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Returns the last subscription identifier in the ordered set where subscriberIndex =
-     * &#63; and identifierKey = &#63;.
+     * &#63; and identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscription identifier, or <code>null</code> if a
      *         matching subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey,
+    public SubscriptionIdentifier fetchBySubscriberAndIdentifierKey_Last(long subscriberIndex, String identifierKey, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
 
 
     /**
      * Returns the subscription identifiers before and after the current subscription
      * identifier in the ordered set where subscriberIndex = &#63; and identifierKey =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the primary key of the current subscription
      *            identifier
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscription identifier
@@ -1013,83 +1087,272 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      *             primary key could not be found
      */
     public SubscriptionIdentifier[] findBySubscriberAndIdentifierKey_PrevAndNext(long subscriptionIdentifierIndex, long subscriberIndex,
-            String identifierKey, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator)
+            String identifierKey, long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator)
             throws NoSuchSubscriptionIdentifierException;
 
 
     /**
      * Removes all the subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63; from the database.
+     * identifierKey = &#63; and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      */
-    public void removeBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey);
+    public void removeBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId);
 
 
     /**
      * Returns the number of subscription identifiers where subscriberIndex = &#63; and
-     * identifierKey = &#63;.
+     * identifierKey = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
      * @param identifierKey the identifier key
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public int countBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey);
+    public int countBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey, long companyId);
 
 
     /**
-     * Returns the subscription identifier where identifierValue = &#63; or throws a
-     * <code>NoSuchSubscriptionIdentifierException</code> if it could not be found.
+     * Returns the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchSubscriptionIdentifierException</code> if it could
+     * not be found.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier
      * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
      *             could not be found
      */
-    public SubscriptionIdentifier findByIdentifierValue(String identifierValue) throws NoSuchSubscriptionIdentifierException;
+    public SubscriptionIdentifier findByIdentifierValue(String identifierValue, long companyId) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
-     * Returns the subscription identifier where identifierValue = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchByIdentifierValue(String identifierValue);
+    public SubscriptionIdentifier fetchByIdentifierValue(String identifierValue, long companyId);
 
 
     /**
-     * Returns the subscription identifier where identifierValue = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscription identifier, or <code>null</code> if a matching
      *         subscription identifier could not be found
      */
-    public SubscriptionIdentifier fetchByIdentifierValue(String identifierValue, boolean useFinderCache);
+    public SubscriptionIdentifier fetchByIdentifierValue(String identifierValue, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the subscription identifier where identifierValue = &#63; from the
-     * database.
+     * Removes the subscription identifier where identifierValue = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the subscription identifier that was removed
      */
-    public SubscriptionIdentifier removeByIdentifierValue(String identifierValue) throws NoSuchSubscriptionIdentifierException;
+    public SubscriptionIdentifier removeByIdentifierValue(String identifierValue, long companyId) throws NoSuchSubscriptionIdentifierException;
 
 
     /**
-     * Returns the number of subscription identifiers where identifierValue = &#63;.
+     * Returns the number of subscription identifiers where identifierValue = &#63; and
+     * companyId = &#63;.
      *
      * @param identifierValue the identifier value
+     * @param companyId the company ID
      * @return the number of matching subscription identifiers
      */
-    public int countByIdentifierValue(String identifierValue);
+    public int countByIdentifierValue(String identifierValue, long companyId);
+
+
+    /**
+     * Returns all the subscription identifiers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscription identifiers
+     */
+    public java.util.List<SubscriptionIdentifier> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the subscription identifiers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriptionIdentifierModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscription identifiers
+     * @param end the upper bound of the range of subscription identifiers (not inclusive)
+     * @return the range of matching subscription identifiers
+     */
+    public java.util.List<SubscriptionIdentifier> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the subscription identifiers where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriptionIdentifierModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscription identifiers
+     * @param end the upper bound of the range of subscription identifiers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscription identifiers
+     */
+    public java.util.List<SubscriptionIdentifier> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the subscription identifiers where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriptionIdentifierModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscription identifiers
+     * @param end the upper bound of the range of subscription identifiers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscription identifiers
+     */
+    public java.util.List<SubscriptionIdentifier> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscription identifier
+     * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
+     *             could not be found
+     */
+    public SubscriptionIdentifier findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
+
+
+    /**
+     * Returns the first subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscription identifier, or <code>null</code> if a
+     *         matching subscription identifier could not be found
+     */
+    public SubscriptionIdentifier fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
+
+
+    /**
+     * Returns the last subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscription identifier
+     * @throws NoSuchSubscriptionIdentifierException if a matching subscription identifier
+     *             could not be found
+     */
+    public SubscriptionIdentifier findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
+
+
+    /**
+     * Returns the last subscription identifier in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscription identifier, or <code>null</code> if a
+     *         matching subscription identifier could not be found
+     */
+    public SubscriptionIdentifier fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator);
+
+
+    /**
+     * Returns the subscription identifiers before and after the current subscription
+     * identifier in the ordered set where companyId = &#63;.
+     *
+     * @param subscriptionIdentifierIndex the primary key of the current subscription
+     *            identifier
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscription identifier
+     * @throws NoSuchSubscriptionIdentifierException if a subscription identifier with the
+     *             primary key could not be found
+     */
+    public SubscriptionIdentifier[] findByCompanyId_PrevAndNext(long subscriptionIdentifierIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriptionIdentifier> orderByComparator) throws NoSuchSubscriptionIdentifierException;
+
+
+    /**
+     * Removes all the subscription identifiers where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of subscription identifiers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscription identifiers
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**
