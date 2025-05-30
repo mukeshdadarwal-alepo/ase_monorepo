@@ -3065,8 +3065,3 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 
 [GetBalanceAdjustmentList][This Operation is Used to get user balance adjustment list]
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:users.userId:eq;","response":"USERS.USERID:subscriberId;MANUALBILLING.CREATEDATE:createDate;MANUALBILLING.CHARGE:charge;MANUALBILLING.remark:remark;USERDETAILS.LASTRENEWALDATE:lastRenewalDate;","query":"SELECT [SELECT_CLAUSE] FROM MANUALBILLING JOIN SYSTEMCONFIGURATIONS ON SYSTEMCONFIGURATIONS.CONFIGKEY= MANUALBILLING.CHARGEGLCODE AND SYSTEMCONFIGURATIONS.CONFIGGROUP='GLCODE' LEFT JOIN USER_ ON USER_.USERID=MANUALBILLING.CREATOR  LEFT JOIN USERS ON MANUALBILLING.USERINDEX = USERS.USERINDEX LEFT JOIN  USERDETAILS ON USERS.USERINDEX=USERDETAILS.USERINDEX WHERE 1=1 [WHERE_CLAUSE]","maxresultset":"100","orderby":"ASC"}
-
-[updateSubscriberDetailPayment]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.PaymentGatewayDetailsProcessor@|@
