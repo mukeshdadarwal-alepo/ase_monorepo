@@ -1,5 +1,9 @@
 <%@ include file="../init.jsp" %>
-<%	
+<%@page import="java.util.List" %>
+<%@page import="java.util.Optional" %>
+<%@page import="com.alepo.se.notification.model.EventType" %>
+<%@page import="com.alepo.se.notification.service.EventTypeLocalServiceUtil" %>
+<%
 	//added ajax specific code
 	String strutsActionPath = "/notify/event_action";
 	actionURL.setParameter("mvcPath", "/events/event_view.jsp");
@@ -10,6 +14,15 @@
 	
 	String[] eventTypesSupported = GetterUtil.getString(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported"), "") .split(",");
 	String enableNotificationPreferences=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences");
+	long eventId = 0;
+	List<EventType> types = EventTypeLocalServiceUtil.getEventTypes(0,
+			EventTypeLocalServiceUtil.getEventTypesCount());
+	Optional<EventType> emailType = types.stream().filter(e -> "email".equalsIgnoreCase(e.getTypename()))
+			.findFirst();
+
+	if (emailType.isPresent()) {
+		eventId = emailType.get().getEventtypeid();
+	}
 %>
 <script type="text/javascript">
 	// Ajax function for duplicacy check
@@ -22,7 +35,7 @@
 	var tinymceid = 'contents';
 	jQuery(document).ready(function() {		
 		$('#eventtype').on('change', function() {
-		    if ($(this).val() === '1') {
+		    if ($(this).val() === '<%=eventId%>') {
 		      $('#fromText').addClass('email');
 		      $('#custom1').addClass('email');
 		    } else {
@@ -219,6 +232,14 @@
   <h4 class="alepo-card-header generic-text-color">Event Configuration</h4>
 	<div class="alepo-card-body">
 		<div class="row px-4">
+			<div class="col-md-6 pb-2" style="display: none;">
+	   			<div class="row">
+	      	 		 <label><span class="eventindexLable"><liferay-ui:message key="EVENTINDEX"/></span> <font color="red">*</font></label>
+	    		</div>
+	   			<div class="row">
+	    		    <input type="text" name="<portlet:namespace/>eventindex">
+	   			</div>
+			</div>
 			<div class="col-md-6 pb-2" >
 				<div class="row">
 					<label><span class="eventnameLable"><liferay-ui:message key="EVENTNAME"/></span> <font color="red">*</font></label>
