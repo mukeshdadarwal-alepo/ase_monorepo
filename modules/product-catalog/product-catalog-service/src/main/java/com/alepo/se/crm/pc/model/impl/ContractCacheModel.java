@@ -64,8 +64,10 @@ public class ContractCacheModel implements CacheModel<Contract>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(53);
-        sb.append("{contractIndex=");
+        StringBundler sb = new StringBundler(55);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", contractIndex=");
         sb.append(contractIndex);
         sb.append(", name=");
         sb.append(name);
@@ -126,6 +128,7 @@ public class ContractCacheModel implements CacheModel<Contract>, Externalizable
     public Contract toEntityModel()
     {
         ContractImpl contractImpl = new ContractImpl();
+        contractImpl.setCompanyId(companyId);
         contractImpl.setContractIndex(contractIndex);
         if (name == null)
         {
@@ -258,6 +261,7 @@ public class ContractCacheModel implements CacheModel<Contract>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         contractIndex = objectInput.readLong();
         name = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -290,6 +294,7 @@ public class ContractCacheModel implements CacheModel<Contract>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(contractIndex);
         if (name == null)
         {
@@ -367,6 +372,7 @@ public class ContractCacheModel implements CacheModel<Contract>, Externalizable
         objectOutput.writeLong(customDate5);
     }
 
+    public long companyId;
     public long contractIndex;
     public String name;
     public String description;

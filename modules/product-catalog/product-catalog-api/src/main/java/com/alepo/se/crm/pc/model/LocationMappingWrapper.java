@@ -40,6 +40,7 @@ public class LocationMappingWrapper extends BaseModelWrapper<LocationMapping> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("locationMappingIndex", getLocationMappingIndex());
         attributes.put("portalId", getPortalId());
         attributes.put("startIP", getStartIP());
@@ -61,6 +62,11 @@ public class LocationMappingWrapper extends BaseModelWrapper<LocationMapping> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long locationMappingIndex = (Long) attributes.get("locationMappingIndex");
         if (locationMappingIndex != null)
         {
@@ -167,6 +173,18 @@ public class LocationMappingWrapper extends BaseModelWrapper<LocationMapping> im
     public long getCommision()
     {
         return model.getCommision();
+    }
+
+
+    /**
+     * Returns the company ID of this location mapping.
+     *
+     * @return the company ID of this location mapping
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -354,6 +372,18 @@ public class LocationMappingWrapper extends BaseModelWrapper<LocationMapping> im
     public void setCommision(long commision)
     {
         model.setCommision(commision);
+    }
+
+
+    /**
+     * Sets the company ID of this location mapping.
+     *
+     * @param companyId the company ID of this location mapping
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

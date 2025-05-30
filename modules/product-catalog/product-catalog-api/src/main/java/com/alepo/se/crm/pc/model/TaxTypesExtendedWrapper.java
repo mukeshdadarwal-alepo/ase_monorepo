@@ -40,6 +40,7 @@ public class TaxTypesExtendedWrapper extends BaseModelWrapper<TaxTypesExtended> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("taxTypeExtendedIndex", getTaxTypeExtendedIndex());
         attributes.put("taxTypeIndex", getTaxTypeIndex());
         attributes.put("taxFourDesc", getTaxFourDesc());
@@ -77,6 +78,11 @@ public class TaxTypesExtendedWrapper extends BaseModelWrapper<TaxTypesExtended> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long taxTypeExtendedIndex = (Long) attributes.get("taxTypeExtendedIndex");
         if (taxTypeExtendedIndex != null)
         {
@@ -227,6 +233,18 @@ public class TaxTypesExtendedWrapper extends BaseModelWrapper<TaxTypesExtended> 
         {
             setTaxTenGlCode(taxTenGlCode);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this tax types extended.
+     *
+     * @return the company ID of this tax types extended
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -697,6 +715,18 @@ public class TaxTypesExtendedWrapper extends BaseModelWrapper<TaxTypesExtended> 
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this tax types extended.
+     *
+     * @param companyId the company ID of this tax types extended
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

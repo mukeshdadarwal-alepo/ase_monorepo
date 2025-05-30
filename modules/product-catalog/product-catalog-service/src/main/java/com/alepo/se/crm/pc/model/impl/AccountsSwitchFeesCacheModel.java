@@ -62,8 +62,10 @@ public class AccountsSwitchFeesCacheModel implements CacheModel<AccountsSwitchFe
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(49);
-        sb.append("{accountsSwitchFeesIndex=");
+        StringBundler sb = new StringBundler(51);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", accountsSwitchFeesIndex=");
         sb.append(accountsSwitchFeesIndex);
         sb.append(", origAccountIndex=");
         sb.append(origAccountIndex);
@@ -120,6 +122,7 @@ public class AccountsSwitchFeesCacheModel implements CacheModel<AccountsSwitchFe
     public AccountsSwitchFees toEntityModel()
     {
         AccountsSwitchFeesImpl accountsSwitchFeesImpl = new AccountsSwitchFeesImpl();
+        accountsSwitchFeesImpl.setCompanyId(companyId);
         accountsSwitchFeesImpl.setAccountsSwitchFeesIndex(accountsSwitchFeesIndex);
         accountsSwitchFeesImpl.setOrigAccountIndex(origAccountIndex);
         accountsSwitchFeesImpl.setDestAccountIndex(destAccountIndex);
@@ -187,6 +190,7 @@ public class AccountsSwitchFeesCacheModel implements CacheModel<AccountsSwitchFe
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         accountsSwitchFeesIndex = objectInput.readLong();
         origAccountIndex = objectInput.readInt();
         destAccountIndex = objectInput.readInt();
@@ -217,6 +221,7 @@ public class AccountsSwitchFeesCacheModel implements CacheModel<AccountsSwitchFe
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(accountsSwitchFeesIndex);
         objectOutput.writeInt(origAccountIndex);
         objectOutput.writeInt(destAccountIndex);
@@ -278,6 +283,7 @@ public class AccountsSwitchFeesCacheModel implements CacheModel<AccountsSwitchFe
         objectOutput.writeInt(customNumField5);
     }
 
+    public long companyId;
     public long accountsSwitchFeesIndex;
     public int origAccountIndex;
     public int destAccountIndex;

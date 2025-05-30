@@ -30,6 +30,7 @@ public class PromotionalOfferTable extends BaseTable<PromotionalOfferTable>
 {
 
     public static final PromotionalOfferTable INSTANCE = new PromotionalOfferTable();
+    public final Column<PromotionalOfferTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PromotionalOfferTable, Long> promotionalOfferIndex = createColumn("PromotionalOfferIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<PromotionalOfferTable, String> promotionalOfferName = createColumn("PromotionalOfferName", String.class, Types.VARCHAR,

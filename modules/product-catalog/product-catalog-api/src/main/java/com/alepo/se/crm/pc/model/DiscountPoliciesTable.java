@@ -30,6 +30,7 @@ public class DiscountPoliciesTable extends BaseTable<DiscountPoliciesTable>
 {
 
     public static final DiscountPoliciesTable INSTANCE = new DiscountPoliciesTable();
+    public final Column<DiscountPoliciesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<DiscountPoliciesTable, Long> discountPolicyIndex = createColumn("DiscountPolicyIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<DiscountPoliciesTable, String> discountPolicyName = createColumn("DiscountPolicyName", String.class, Types.VARCHAR,

@@ -40,6 +40,7 @@ public class ServiceAllowanceWrapper extends BaseModelWrapper<ServiceAllowance> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ServiceAllowanceIndex", getServiceAllowanceIndex());
         attributes.put("serviceOptionIndex", getServiceOptionIndex());
         attributes.put("bankTypeIndex", getBankTypeIndex());
@@ -56,6 +57,11 @@ public class ServiceAllowanceWrapper extends BaseModelWrapper<ServiceAllowance> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long ServiceAllowanceIndex = (Long) attributes.get("ServiceAllowanceIndex");
         if (ServiceAllowanceIndex != null)
         {
@@ -113,6 +119,18 @@ public class ServiceAllowanceWrapper extends BaseModelWrapper<ServiceAllowance> 
     public long getBankTypeIndex()
     {
         return model.getBankTypeIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this service allowance.
+     *
+     * @return the company ID of this service allowance
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -213,9 +231,10 @@ public class ServiceAllowanceWrapper extends BaseModelWrapper<ServiceAllowance> 
 
 
     /**
-     * Returns the integer value for boolean field.
+     * Retrieves the unlimited service allowance status.
      *
-     * @return int
+     * @return An integer representing the unlimited status, typically 0 for not unlimited
+     *         and 1 for unlimited. @AIGeneratedComment.
      */
     @Override
     public int getUnlimited()
@@ -265,6 +284,18 @@ public class ServiceAllowanceWrapper extends BaseModelWrapper<ServiceAllowance> 
     public void setBankTypeIndex(long bankTypeIndex)
     {
         model.setBankTypeIndex(bankTypeIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this service allowance.
+     *
+     * @param companyId the company ID of this service allowance
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

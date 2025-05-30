@@ -72,17 +72,18 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
      * interface instead.
      */
     public static final String TABLE_NAME = "planserviceoptions";
-    public static final Object[][] TABLE_COLUMNS = {{"planserviceoptionindex", Types.BIGINT}, {"serviceindex", Types.BIGINT},
-            {"serviceoptionindex", Types.BIGINT}, {"planindex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"planserviceoptionindex", Types.BIGINT},
+            {"serviceindex", Types.BIGINT}, {"serviceoptionindex", Types.BIGINT}, {"planindex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("planserviceoptionindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceoptionindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("planindex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table planserviceoptions (planserviceoptionindex LONG not null primary key,serviceindex LONG,serviceoptionindex LONG,planindex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table planserviceoptions (companyId LONG,planserviceoptionindex LONG not null primary key,serviceindex LONG,serviceoptionindex LONG,planindex LONG)";
     public static final String TABLE_SQL_DROP = "drop table planserviceoptions";
     public static final String ORDER_BY_JPQL = " ORDER BY planServiceOptions.planServiceOptionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY planserviceoptions.planserviceoptionindex ASC";
@@ -93,22 +94,27 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEINDEX_COLUMN_BITMASK = 2L;
+    public static final long PLANINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 4L;
+    public static final long SERVICEINDEX_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANSERVICEOPTIONINDEX_COLUMN_BITMASK = 8L;
+    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PLANSERVICEOPTIONINDEX_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -144,6 +150,7 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
             return null;
         }
         PlanServiceOptions model = new PlanServiceOptionsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPlanServiceOptionIndex(soapModel.getPlanServiceOptionIndex());
         model.setServiceIndex(soapModel.getServiceIndex());
         model.setServiceOptionIndex(soapModel.getServiceOptionIndex());
@@ -294,6 +301,8 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
     {
         Map<String, Function<PlanServiceOptions, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PlanServiceOptions, Object>>();
         Map<String, BiConsumer<PlanServiceOptions, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PlanServiceOptions, ?>>();
+        attributeGetterFunctions.put("companyId", PlanServiceOptions::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PlanServiceOptions, Long>) PlanServiceOptions::setCompanyId);
         attributeGetterFunctions.put("planServiceOptionIndex", PlanServiceOptions::getPlanServiceOptionIndex);
         attributeSetterBiConsumers.put("planServiceOptionIndex",
                 (BiConsumer<PlanServiceOptions, Long>) PlanServiceOptions::setPlanServiceOptionIndex);
@@ -305,6 +314,36 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
         attributeSetterBiConsumers.put("planIndex", (BiConsumer<PlanServiceOptions, Long>) PlanServiceOptions::setPlanIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -441,7 +480,7 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PlanServiceOptions.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PlanServiceOptions.class.getName(), getPrimaryKey());
     }
 
 
@@ -469,6 +508,7 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
     public Object clone()
     {
         PlanServiceOptionsImpl planServiceOptionsImpl = new PlanServiceOptionsImpl();
+        planServiceOptionsImpl.setCompanyId(getCompanyId());
         planServiceOptionsImpl.setPlanServiceOptionIndex(getPlanServiceOptionIndex());
         planServiceOptionsImpl.setServiceIndex(getServiceIndex());
         planServiceOptionsImpl.setServiceOptionIndex(getServiceOptionIndex());
@@ -562,6 +602,7 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
     public CacheModel<PlanServiceOptions> toCacheModel()
     {
         PlanServiceOptionsCacheModel planServiceOptionsCacheModel = new PlanServiceOptionsCacheModel();
+        planServiceOptionsCacheModel.companyId = getCompanyId();
         planServiceOptionsCacheModel.planServiceOptionIndex = getPlanServiceOptionIndex();
         planServiceOptionsCacheModel.serviceIndex = getServiceIndex();
         planServiceOptionsCacheModel.serviceOptionIndex = getServiceOptionIndex();
@@ -622,6 +663,7 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
         private static final Function<InvocationHandler, PlanServiceOptions> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _planServiceOptionIndex;
     private long _serviceIndex;
     private long _serviceOptionIndex;
@@ -657,6 +699,7 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("planserviceoptionindex", _planServiceOptionIndex);
         _columnOriginalValues.put("serviceindex", _serviceIndex);
         _columnOriginalValues.put("serviceoptionindex", _serviceOptionIndex);
@@ -685,10 +728,11 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("planserviceoptionindex", 1L);
-        columnBitmasks.put("serviceindex", 2L);
-        columnBitmasks.put("serviceoptionindex", 4L);
-        columnBitmasks.put("planindex", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("planserviceoptionindex", 2L);
+        columnBitmasks.put("serviceindex", 4L);
+        columnBitmasks.put("serviceoptionindex", 8L);
+        columnBitmasks.put("planindex", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

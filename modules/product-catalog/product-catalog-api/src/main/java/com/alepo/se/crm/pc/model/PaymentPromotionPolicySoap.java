@@ -33,6 +33,7 @@ public class PaymentPromotionPolicySoap implements Serializable
     public static PaymentPromotionPolicySoap toSoapModel(PaymentPromotionPolicy model)
     {
         PaymentPromotionPolicySoap soapModel = new PaymentPromotionPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPromotionIndex(model.getPromotionIndex());
         soapModel.setPaymentMethod(model.getPaymentMethod());
         soapModel.setDescription(model.getDescription());
@@ -99,6 +100,18 @@ public class PaymentPromotionPolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPromotionIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -185,6 +198,7 @@ public class PaymentPromotionPolicySoap implements Serializable
         _createDate = createDate;
     }
 
+    private long _companyId;
     private long _promotionIndex;
     private long _paymentMethod;
     private String _description;

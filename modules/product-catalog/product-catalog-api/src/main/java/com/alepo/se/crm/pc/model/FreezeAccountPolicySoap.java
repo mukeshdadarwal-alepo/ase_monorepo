@@ -32,6 +32,7 @@ public class FreezeAccountPolicySoap implements Serializable
     public static FreezeAccountPolicySoap toSoapModel(FreezeAccountPolicy model)
     {
         FreezeAccountPolicySoap soapModel = new FreezeAccountPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setFreezeAccountPolicyIndex(model.getFreezeAccountPolicyIndex());
         soapModel.setFreezeAccountPolicyName(model.getFreezeAccountPolicyName());
         soapModel.setDescription(model.getDescription());
@@ -102,6 +103,18 @@ public class FreezeAccountPolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setFreezeAccountPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -242,6 +255,7 @@ public class FreezeAccountPolicySoap implements Serializable
         _glCodePerBillingCycle = glCodePerBillingCycle;
     }
 
+    private long _companyId;
     private long _freezeAccountPolicyIndex;
     private String _freezeAccountPolicyName;
     private String _description;

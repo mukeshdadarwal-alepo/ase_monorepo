@@ -41,6 +41,7 @@ public class BillingPolicyWrapper extends BaseModelWrapper<BillingPolicy> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("billingPolicyIndex", getBillingPolicyIndex());
         attributes.put("billingPolicyName", getBillingPolicyName());
         attributes.put("description", getDescription());
@@ -93,6 +94,11 @@ public class BillingPolicyWrapper extends BaseModelWrapper<BillingPolicy> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long billingPolicyIndex = (Long) attributes.get("billingPolicyIndex");
         if (billingPolicyIndex != null)
         {
@@ -346,9 +352,10 @@ public class BillingPolicyWrapper extends BaseModelWrapper<BillingPolicy> implem
 
 
     /**
-     * Returns the number of days in a billing cycle duration.
+     * Retrieves the duration of the billing policy.
      *
-     * @return the billing policy duration
+     * @return The duration, in days, of the billing policy as an
+     *         integer. @AIGeneratedComment.
      */
     @Override
     public int getBillingPolicyDuration()
@@ -402,6 +409,18 @@ public class BillingPolicyWrapper extends BaseModelWrapper<BillingPolicy> implem
     public boolean getBillOnAnniversary()
     {
         return model.getBillOnAnniversary();
+    }
+
+
+    /**
+     * Returns the company ID of this billing policy.
+     *
+     * @return the company ID of this billing policy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -1052,6 +1071,18 @@ public class BillingPolicyWrapper extends BaseModelWrapper<BillingPolicy> implem
     public void setBillOnAnniversary(boolean billOnAnniversary)
     {
         model.setBillOnAnniversary(billOnAnniversary);
+    }
+
+
+    /**
+     * Sets the company ID of this billing policy.
+     *
+     * @param companyId the company ID of this billing policy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

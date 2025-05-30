@@ -30,6 +30,7 @@ public class CreditTransferPolicyTable extends BaseTable<CreditTransferPolicyTab
 {
 
     public static final CreditTransferPolicyTable INSTANCE = new CreditTransferPolicyTable();
+    public final Column<CreditTransferPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CreditTransferPolicyTable, Long> creditTransferPolicyIndex = createColumn("CreditTransferPolicyIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<CreditTransferPolicyTable, String> policyName = createColumn("PolicyName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

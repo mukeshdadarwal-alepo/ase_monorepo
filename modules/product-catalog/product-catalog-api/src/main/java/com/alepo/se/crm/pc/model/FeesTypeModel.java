@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface FeesTypeModel extends BaseModel<FeesType>
+public interface FeesTypeModel extends BaseModel<FeesType>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface FeesTypeModel extends BaseModel<FeesType>
      * @param primaryKey the primary key of this fees type
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this fees type.
+     *
+     * @return the company ID of this fees type
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this fees type.
+     *
+     * @param companyId the company ID of this fees type
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

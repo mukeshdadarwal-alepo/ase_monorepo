@@ -62,8 +62,10 @@ public class PackageAdvisorActivityLogCacheModel implements CacheModel<PackageAd
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{packageAdvisorActivityLogID=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", packageAdvisorActivityLogID=");
         sb.append(packageAdvisorActivityLogID);
         sb.append(", packageAdvisorLogIndex=");
         sb.append(packageAdvisorLogIndex);
@@ -82,6 +84,7 @@ public class PackageAdvisorActivityLogCacheModel implements CacheModel<PackageAd
     public PackageAdvisorActivityLog toEntityModel()
     {
         PackageAdvisorActivityLogImpl packageAdvisorActivityLogImpl = new PackageAdvisorActivityLogImpl();
+        packageAdvisorActivityLogImpl.setCompanyId(companyId);
         packageAdvisorActivityLogImpl.setPackageAdvisorActivityLogID(packageAdvisorActivityLogID);
         packageAdvisorActivityLogImpl.setPackageAdvisorLogIndex(packageAdvisorLogIndex);
         if (activityName == null)
@@ -109,6 +112,7 @@ public class PackageAdvisorActivityLogCacheModel implements CacheModel<PackageAd
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         packageAdvisorActivityLogID = objectInput.readLong();
         packageAdvisorLogIndex = objectInput.readLong();
         activityName = objectInput.readUTF();
@@ -120,6 +124,7 @@ public class PackageAdvisorActivityLogCacheModel implements CacheModel<PackageAd
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(packageAdvisorActivityLogID);
         objectOutput.writeLong(packageAdvisorLogIndex);
         if (activityName == null)
@@ -141,6 +146,7 @@ public class PackageAdvisorActivityLogCacheModel implements CacheModel<PackageAd
         }
     }
 
+    public long companyId;
     public long packageAdvisorActivityLogID;
     public long packageAdvisorLogIndex;
     public String activityName;

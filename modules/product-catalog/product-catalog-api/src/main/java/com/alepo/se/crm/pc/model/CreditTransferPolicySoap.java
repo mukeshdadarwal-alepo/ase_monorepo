@@ -33,6 +33,7 @@ public class CreditTransferPolicySoap implements Serializable
     public static CreditTransferPolicySoap toSoapModel(CreditTransferPolicy model)
     {
         CreditTransferPolicySoap soapModel = new CreditTransferPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setCreditTransferPolicyIndex(model.getCreditTransferPolicyIndex());
         soapModel.setPolicyName(model.getPolicyName());
         soapModel.setAllowedPlanIndex(model.getAllowedPlanIndex());
@@ -105,6 +106,18 @@ public class CreditTransferPolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setCreditTransferPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -263,6 +276,7 @@ public class CreditTransferPolicySoap implements Serializable
         _description = description;
     }
 
+    private long _companyId;
     private long _creditTransferPolicyIndex;
     private String _policyName;
     private String _allowedPlanIndex;

@@ -73,10 +73,11 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
      * instead.
      */
     public static final String TABLE_NAME = "serviceoptions";
-    public static final Object[][] TABLE_COLUMNS = {{"ServiceOptionIndex", Types.BIGINT}, {"ServiceIndex", Types.INTEGER}, {"Active", Types.BOOLEAN},
-            {"AutoRenew", Types.BOOLEAN}, {"PurchaseOption", Types.INTEGER}, {"PurchaseCount", Types.INTEGER}, {"RecurringFeeCycle", Types.INTEGER},
-            {"ServiceOptionName", Types.VARCHAR}, {"ServiceOptionDisplayName", Types.VARCHAR}, {"ProvidesTokens", Types.VARCHAR},
-            {"RequiredTokens", Types.VARCHAR}, {"DisallowedTokens", Types.VARCHAR}, {"validityDays", Types.INTEGER}, {"validityHours", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ServiceOptionIndex", Types.BIGINT},
+            {"ServiceIndex", Types.INTEGER}, {"Active", Types.BOOLEAN}, {"AutoRenew", Types.BOOLEAN}, {"PurchaseOption", Types.INTEGER},
+            {"PurchaseCount", Types.INTEGER}, {"RecurringFeeCycle", Types.INTEGER}, {"ServiceOptionName", Types.VARCHAR},
+            {"ServiceOptionDisplayName", Types.VARCHAR}, {"ProvidesTokens", Types.VARCHAR}, {"RequiredTokens", Types.VARCHAR},
+            {"DisallowedTokens", Types.VARCHAR}, {"validityDays", Types.INTEGER}, {"validityHours", Types.INTEGER},
             {"expiresAfterCycles", Types.INTEGER}, {"perpetual", Types.BOOLEAN}, {"ratingTokens", Types.VARCHAR}, {"Description", Types.VARCHAR},
             {"ReactivationAfterDays", Types.INTEGER}, {"startDate", Types.TIMESTAMP}, {"endDate", Types.TIMESTAMP}, {"cancelAllowed", Types.BOOLEAN},
             {"cancelAllowedAfterDays", Types.INTEGER}, {"BlockAllowed", Types.BOOLEAN}, {"rewardPoint", Types.BIGINT},
@@ -87,6 +88,7 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceOptionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("Active", Types.BOOLEAN);
@@ -124,7 +126,7 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
         TABLE_COLUMNS_MAP.put("DISCOUNTPOLICYINDEXES", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("CommitmentPeriod", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table serviceoptions (ServiceOptionIndex LONG not null primary key,ServiceIndex INTEGER,Active BOOLEAN,AutoRenew BOOLEAN,PurchaseOption INTEGER,PurchaseCount INTEGER,RecurringFeeCycle INTEGER,ServiceOptionName VARCHAR(75) null,ServiceOptionDisplayName VARCHAR(75) null,ProvidesTokens VARCHAR(75) null,RequiredTokens VARCHAR(75) null,DisallowedTokens VARCHAR(75) null,validityDays INTEGER,validityHours INTEGER,expiresAfterCycles INTEGER,perpetual BOOLEAN,ratingTokens VARCHAR(75) null,Description VARCHAR(75) null,ReactivationAfterDays INTEGER,startDate DATE null,endDate DATE null,cancelAllowed BOOLEAN,cancelAllowedAfterDays INTEGER,BlockAllowed BOOLEAN,rewardPoint LONG,SetupFeeInstalmentPeriod INTEGER,TaxPolicyIndex INTEGER,currency VARCHAR(75) null,updateAllowed BOOLEAN,driveAccountValidity BOOLEAN,autoTopUp BOOLEAN,rewardPointsOnRenewal LONG,ISPLANLEVELTAXAPPLIED BOOLEAN,ISPLANLEVELDISCOUNTAPPLIED BOOLEAN,DISCOUNTPOLICYINDEXES VARCHAR(75) null,CommitmentPeriod INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table serviceoptions (companyId LONG,ServiceOptionIndex LONG not null primary key,ServiceIndex INTEGER,Active BOOLEAN,AutoRenew BOOLEAN,PurchaseOption INTEGER,PurchaseCount INTEGER,RecurringFeeCycle INTEGER,ServiceOptionName VARCHAR(75) null,ServiceOptionDisplayName VARCHAR(75) null,ProvidesTokens VARCHAR(75) null,RequiredTokens VARCHAR(75) null,DisallowedTokens VARCHAR(75) null,validityDays INTEGER,validityHours INTEGER,expiresAfterCycles INTEGER,perpetual BOOLEAN,ratingTokens VARCHAR(75) null,Description VARCHAR(75) null,ReactivationAfterDays INTEGER,startDate DATE null,endDate DATE null,cancelAllowed BOOLEAN,cancelAllowedAfterDays INTEGER,BlockAllowed BOOLEAN,rewardPoint LONG,SetupFeeInstalmentPeriod INTEGER,TaxPolicyIndex INTEGER,currency VARCHAR(75) null,updateAllowed BOOLEAN,driveAccountValidity BOOLEAN,autoTopUp BOOLEAN,rewardPointsOnRenewal LONG,ISPLANLEVELTAXAPPLIED BOOLEAN,ISPLANLEVELDISCOUNTAPPLIED BOOLEAN,DISCOUNTPOLICYINDEXES VARCHAR(75) null,CommitmentPeriod INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table serviceoptions";
     public static final String ORDER_BY_JPQL = " ORDER BY serviceOptions.serviceOptionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY serviceoptions.ServiceOptionIndex ASC";
@@ -135,17 +137,22 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEOPTIONNAME_COLUMN_BITMASK = 2L;
+    public static final long SERVICEINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 4L;
+    public static final long SERVICEOPTIONNAME_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -181,6 +188,7 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
             return null;
         }
         ServiceOptions model = new ServiceOptionsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServiceOptionIndex(soapModel.getServiceOptionIndex());
         model.setServiceIndex(soapModel.getServiceIndex());
         model.setActive(soapModel.isActive());
@@ -363,6 +371,8 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
     {
         Map<String, Function<ServiceOptions, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ServiceOptions, Object>>();
         Map<String, BiConsumer<ServiceOptions, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ServiceOptions, ?>>();
+        attributeGetterFunctions.put("companyId", ServiceOptions::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ServiceOptions, Long>) ServiceOptions::setCompanyId);
         attributeGetterFunctions.put("serviceOptionIndex", ServiceOptions::getServiceOptionIndex);
         attributeSetterBiConsumers.put("serviceOptionIndex", (BiConsumer<ServiceOptions, Long>) ServiceOptions::setServiceOptionIndex);
         attributeGetterFunctions.put("serviceIndex", ServiceOptions::getServiceIndex);
@@ -438,6 +448,36 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
         attributeSetterBiConsumers.put("commitmentPeriod", (BiConsumer<ServiceOptions, Integer>) ServiceOptions::setCommitmentPeriod);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1314,7 +1354,7 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ServiceOptions.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ServiceOptions.class.getName(), getPrimaryKey());
     }
 
 
@@ -1342,6 +1382,7 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
     public Object clone()
     {
         ServiceOptionsImpl serviceOptionsImpl = new ServiceOptionsImpl();
+        serviceOptionsImpl.setCompanyId(getCompanyId());
         serviceOptionsImpl.setServiceOptionIndex(getServiceOptionIndex());
         serviceOptionsImpl.setServiceIndex(getServiceIndex());
         serviceOptionsImpl.setActive(isActive());
@@ -1467,6 +1508,7 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
     public CacheModel<ServiceOptions> toCacheModel()
     {
         ServiceOptionsCacheModel serviceOptionsCacheModel = new ServiceOptionsCacheModel();
+        serviceOptionsCacheModel.companyId = getCompanyId();
         serviceOptionsCacheModel.serviceOptionIndex = getServiceOptionIndex();
         serviceOptionsCacheModel.serviceIndex = getServiceIndex();
         serviceOptionsCacheModel.active = isActive();
@@ -1624,6 +1666,7 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
         private static final Function<InvocationHandler, ServiceOptions> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _serviceOptionIndex;
     private int _serviceIndex;
     private boolean _active;
@@ -1691,6 +1734,7 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ServiceOptionIndex", _serviceOptionIndex);
         _columnOriginalValues.put("ServiceIndex", _serviceIndex);
         _columnOriginalValues.put("Active", _active);
@@ -1768,42 +1812,43 @@ public class ServiceOptionsModelImpl extends BaseModelImpl<ServiceOptions> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ServiceOptionIndex", 1L);
-        columnBitmasks.put("ServiceIndex", 2L);
-        columnBitmasks.put("Active", 4L);
-        columnBitmasks.put("AutoRenew", 8L);
-        columnBitmasks.put("PurchaseOption", 16L);
-        columnBitmasks.put("PurchaseCount", 32L);
-        columnBitmasks.put("RecurringFeeCycle", 64L);
-        columnBitmasks.put("ServiceOptionName", 128L);
-        columnBitmasks.put("ServiceOptionDisplayName", 256L);
-        columnBitmasks.put("ProvidesTokens", 512L);
-        columnBitmasks.put("RequiredTokens", 1024L);
-        columnBitmasks.put("DisallowedTokens", 2048L);
-        columnBitmasks.put("validityDays", 4096L);
-        columnBitmasks.put("validityHours", 8192L);
-        columnBitmasks.put("expiresAfterCycles", 16384L);
-        columnBitmasks.put("perpetual", 32768L);
-        columnBitmasks.put("ratingTokens", 65536L);
-        columnBitmasks.put("Description", 131072L);
-        columnBitmasks.put("ReactivationAfterDays", 262144L);
-        columnBitmasks.put("startDate", 524288L);
-        columnBitmasks.put("endDate", 1048576L);
-        columnBitmasks.put("cancelAllowed", 2097152L);
-        columnBitmasks.put("cancelAllowedAfterDays", 4194304L);
-        columnBitmasks.put("BlockAllowed", 8388608L);
-        columnBitmasks.put("rewardPoint", 16777216L);
-        columnBitmasks.put("SetupFeeInstalmentPeriod", 33554432L);
-        columnBitmasks.put("TaxPolicyIndex", 67108864L);
-        columnBitmasks.put("currency", 134217728L);
-        columnBitmasks.put("updateAllowed", 268435456L);
-        columnBitmasks.put("driveAccountValidity", 536870912L);
-        columnBitmasks.put("autoTopUp", 1073741824L);
-        columnBitmasks.put("rewardPointsOnRenewal", 2147483648L);
-        columnBitmasks.put("ISPLANLEVELTAXAPPLIED", 4294967296L);
-        columnBitmasks.put("ISPLANLEVELDISCOUNTAPPLIED", 8589934592L);
-        columnBitmasks.put("DISCOUNTPOLICYINDEXES", 17179869184L);
-        columnBitmasks.put("CommitmentPeriod", 34359738368L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ServiceOptionIndex", 2L);
+        columnBitmasks.put("ServiceIndex", 4L);
+        columnBitmasks.put("Active", 8L);
+        columnBitmasks.put("AutoRenew", 16L);
+        columnBitmasks.put("PurchaseOption", 32L);
+        columnBitmasks.put("PurchaseCount", 64L);
+        columnBitmasks.put("RecurringFeeCycle", 128L);
+        columnBitmasks.put("ServiceOptionName", 256L);
+        columnBitmasks.put("ServiceOptionDisplayName", 512L);
+        columnBitmasks.put("ProvidesTokens", 1024L);
+        columnBitmasks.put("RequiredTokens", 2048L);
+        columnBitmasks.put("DisallowedTokens", 4096L);
+        columnBitmasks.put("validityDays", 8192L);
+        columnBitmasks.put("validityHours", 16384L);
+        columnBitmasks.put("expiresAfterCycles", 32768L);
+        columnBitmasks.put("perpetual", 65536L);
+        columnBitmasks.put("ratingTokens", 131072L);
+        columnBitmasks.put("Description", 262144L);
+        columnBitmasks.put("ReactivationAfterDays", 524288L);
+        columnBitmasks.put("startDate", 1048576L);
+        columnBitmasks.put("endDate", 2097152L);
+        columnBitmasks.put("cancelAllowed", 4194304L);
+        columnBitmasks.put("cancelAllowedAfterDays", 8388608L);
+        columnBitmasks.put("BlockAllowed", 16777216L);
+        columnBitmasks.put("rewardPoint", 33554432L);
+        columnBitmasks.put("SetupFeeInstalmentPeriod", 67108864L);
+        columnBitmasks.put("TaxPolicyIndex", 134217728L);
+        columnBitmasks.put("currency", 268435456L);
+        columnBitmasks.put("updateAllowed", 536870912L);
+        columnBitmasks.put("driveAccountValidity", 1073741824L);
+        columnBitmasks.put("autoTopUp", 2147483648L);
+        columnBitmasks.put("rewardPointsOnRenewal", 4294967296L);
+        columnBitmasks.put("ISPLANLEVELTAXAPPLIED", 8589934592L);
+        columnBitmasks.put("ISPLANLEVELDISCOUNTAPPLIED", 17179869184L);
+        columnBitmasks.put("DISCOUNTPOLICYINDEXES", 34359738368L);
+        columnBitmasks.put("CommitmentPeriod", 68719476736L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

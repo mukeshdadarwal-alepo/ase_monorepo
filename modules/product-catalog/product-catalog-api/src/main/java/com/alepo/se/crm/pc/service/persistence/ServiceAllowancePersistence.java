@@ -42,16 +42,19 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the service allowances where serviceOptionIndex = &#63;.
+     * Returns all the service allowances where serviceOptionIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service allowances
      */
-    public java.util.List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex);
+    public java.util.List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, long companyId);
 
 
     /**
-     * Returns a range of all the service allowances where serviceOptionIndex = &#63;.
+     * Returns a range of all the service allowances where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,16 +68,17 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @return the range of matching service allowances
      */
-    public java.util.List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, int start, int end);
+    public java.util.List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the service allowances where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,19 +92,20 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching service allowances
      */
-    public java.util.List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, int start, int end,
+    public java.util.List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the service allowances where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -114,6 +119,7 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,116 +127,125 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service allowances
      */
-    public java.util.List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, int start, int end,
+    public java.util.List<ServiceAllowance> findByServiceOptionIndex(long serviceOptionIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first service allowance in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service allowance
      * @throws NoSuchServiceAllowanceException if a matching service allowance could not
      *             be found
      */
-    public ServiceAllowance findByServiceOptionIndex_First(long serviceOptionIndex,
+    public ServiceAllowance findByServiceOptionIndex_First(long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator) throws NoSuchServiceAllowanceException;
 
 
     /**
      * Returns the first service allowance in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service allowance, or <code>null</code> if a matching
      *         service allowance could not be found
      */
-    public ServiceAllowance fetchByServiceOptionIndex_First(long serviceOptionIndex,
+    public ServiceAllowance fetchByServiceOptionIndex_First(long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
 
 
     /**
      * Returns the last service allowance in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service allowance
      * @throws NoSuchServiceAllowanceException if a matching service allowance could not
      *             be found
      */
-    public ServiceAllowance findByServiceOptionIndex_Last(long serviceOptionIndex,
+    public ServiceAllowance findByServiceOptionIndex_Last(long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator) throws NoSuchServiceAllowanceException;
 
 
     /**
      * Returns the last service allowance in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service allowance, or <code>null</code> if a matching
      *         service allowance could not be found
      */
-    public ServiceAllowance fetchByServiceOptionIndex_Last(long serviceOptionIndex,
+    public ServiceAllowance fetchByServiceOptionIndex_Last(long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
 
 
     /**
      * Returns the service allowances before and after the current service allowance in
-     * the ordered set where serviceOptionIndex = &#63;.
+     * the ordered set where serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param ServiceAllowanceIndex the primary key of the current service allowance
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service allowance
      * @throws NoSuchServiceAllowanceException if a service allowance with the primary key
      *             could not be found
      */
-    public ServiceAllowance[] findByServiceOptionIndex_PrevAndNext(long ServiceAllowanceIndex, long serviceOptionIndex,
+    public ServiceAllowance[] findByServiceOptionIndex_PrevAndNext(long ServiceAllowanceIndex, long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator) throws NoSuchServiceAllowanceException;
 
 
     /**
-     * Removes all the service allowances where serviceOptionIndex = &#63; from the
-     * database.
+     * Removes all the service allowances where serviceOptionIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      */
-    public void removeByServiceOptionIndex(long serviceOptionIndex);
+    public void removeByServiceOptionIndex(long serviceOptionIndex, long companyId);
 
 
     /**
-     * Returns the number of service allowances where serviceOptionIndex = &#63;.
+     * Returns the number of service allowances where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching service allowances
      */
-    public int countByServiceOptionIndex(long serviceOptionIndex);
+    public int countByServiceOptionIndex(long serviceOptionIndex, long companyId);
 
 
     /**
      * Returns all the service allowances where serviceOptionIndex = &#63; and
-     * bankTypeIndex = &#63;.
+     * bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching service allowances
      */
-    public java.util.List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex);
+    public java.util.List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId);
 
 
     /**
      * Returns a range of all the service allowances where serviceOptionIndex = &#63; and
-     * bankTypeIndex = &#63;.
+     * bankTypeIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -245,16 +260,18 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @return the range of matching service allowances
      */
-    public java.util.List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, int start, int end);
+    public java.util.List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId, int start,
+            int end);
 
 
     /**
      * Returns an ordered range of all the service allowances where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -269,19 +286,20 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching service allowances
      */
-    public java.util.List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
+    public java.util.List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the service allowances where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -296,6 +314,7 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service allowances
      * @param end the upper bound of the range of service allowances (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -303,79 +322,85 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service allowances
      */
-    public java.util.List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator, boolean useFinderCache);
+    public java.util.List<ServiceAllowance> findByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first service allowance in the ordered set where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service allowance
      * @throws NoSuchServiceAllowanceException if a matching service allowance could not
      *             be found
      */
-    public ServiceAllowance findByServiceOptionAndBankType_First(long serviceOptionIndex, long bankTypeIndex,
+    public ServiceAllowance findByServiceOptionAndBankType_First(long serviceOptionIndex, long bankTypeIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator) throws NoSuchServiceAllowanceException;
 
 
     /**
      * Returns the first service allowance in the ordered set where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service allowance, or <code>null</code> if a matching
      *         service allowance could not be found
      */
-    public ServiceAllowance fetchByServiceOptionAndBankType_First(long serviceOptionIndex, long bankTypeIndex,
+    public ServiceAllowance fetchByServiceOptionAndBankType_First(long serviceOptionIndex, long bankTypeIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
 
 
     /**
      * Returns the last service allowance in the ordered set where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service allowance
      * @throws NoSuchServiceAllowanceException if a matching service allowance could not
      *             be found
      */
-    public ServiceAllowance findByServiceOptionAndBankType_Last(long serviceOptionIndex, long bankTypeIndex,
+    public ServiceAllowance findByServiceOptionAndBankType_Last(long serviceOptionIndex, long bankTypeIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator) throws NoSuchServiceAllowanceException;
 
 
     /**
      * Returns the last service allowance in the ordered set where serviceOptionIndex =
-     * &#63; and bankTypeIndex = &#63;.
+     * &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service allowance, or <code>null</code> if a matching
      *         service allowance could not be found
      */
-    public ServiceAllowance fetchByServiceOptionAndBankType_Last(long serviceOptionIndex, long bankTypeIndex,
+    public ServiceAllowance fetchByServiceOptionAndBankType_Last(long serviceOptionIndex, long bankTypeIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
 
 
     /**
      * Returns the service allowances before and after the current service allowance in
-     * the ordered set where serviceOptionIndex = &#63; and bankTypeIndex = &#63;.
+     * the ordered set where serviceOptionIndex = &#63; and bankTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ServiceAllowanceIndex the primary key of the current service allowance
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service allowance
@@ -383,28 +408,200 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      *             could not be found
      */
     public ServiceAllowance[] findByServiceOptionAndBankType_PrevAndNext(long ServiceAllowanceIndex, long serviceOptionIndex, long bankTypeIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator) throws NoSuchServiceAllowanceException;
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator)
+            throws NoSuchServiceAllowanceException;
 
 
     /**
      * Removes all the service allowances where serviceOptionIndex = &#63; and
-     * bankTypeIndex = &#63; from the database.
+     * bankTypeIndex = &#63; and companyId = &#63; from the database.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      */
-    public void removeByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex);
+    public void removeByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId);
 
 
     /**
      * Returns the number of service allowances where serviceOptionIndex = &#63; and
-     * bankTypeIndex = &#63;.
+     * bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the number of matching service allowances
      */
-    public int countByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex);
+    public int countByServiceOptionAndBankType(long serviceOptionIndex, long bankTypeIndex, long companyId);
+
+
+    /**
+     * Returns all the service allowances where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching service allowances
+     */
+    public java.util.List<ServiceAllowance> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the service allowances where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service allowances
+     * @param end the upper bound of the range of service allowances (not inclusive)
+     * @return the range of matching service allowances
+     */
+    public java.util.List<ServiceAllowance> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the service allowances where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service allowances
+     * @param end the upper bound of the range of service allowances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching service allowances
+     */
+    public java.util.List<ServiceAllowance> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the service allowances where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service allowances
+     * @param end the upper bound of the range of service allowances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching service allowances
+     */
+    public java.util.List<ServiceAllowance> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first service allowance in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service allowance
+     * @throws NoSuchServiceAllowanceException if a matching service allowance could not
+     *             be found
+     */
+    public ServiceAllowance findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator) throws NoSuchServiceAllowanceException;
+
+
+    /**
+     * Returns the first service allowance in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service allowance, or <code>null</code> if a matching
+     *         service allowance could not be found
+     */
+    public ServiceAllowance fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
+
+
+    /**
+     * Returns the last service allowance in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service allowance
+     * @throws NoSuchServiceAllowanceException if a matching service allowance could not
+     *             be found
+     */
+    public ServiceAllowance findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator)
+            throws NoSuchServiceAllowanceException;
+
+
+    /**
+     * Returns the last service allowance in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service allowance, or <code>null</code> if a matching
+     *         service allowance could not be found
+     */
+    public ServiceAllowance fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator);
+
+
+    /**
+     * Returns the service allowances before and after the current service allowance in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param ServiceAllowanceIndex the primary key of the current service allowance
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next service allowance
+     * @throws NoSuchServiceAllowanceException if a service allowance with the primary key
+     *             could not be found
+     */
+    public ServiceAllowance[] findByCompanyId_PrevAndNext(long ServiceAllowanceIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ServiceAllowance> orderByComparator) throws NoSuchServiceAllowanceException;
+
+
+    /**
+     * Removes all the service allowances where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of service allowances where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching service allowances
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

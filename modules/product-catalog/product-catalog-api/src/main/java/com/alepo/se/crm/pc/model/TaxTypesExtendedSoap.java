@@ -32,6 +32,7 @@ public class TaxTypesExtendedSoap implements Serializable
     public static TaxTypesExtendedSoap toSoapModel(TaxTypesExtended model)
     {
         TaxTypesExtendedSoap soapModel = new TaxTypesExtendedSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTaxTypeExtendedIndex(model.getTaxTypeExtendedIndex());
         soapModel.setTaxTypeIndex(model.getTaxTypeIndex());
         soapModel.setTaxFourDesc(model.getTaxFourDesc());
@@ -121,6 +122,18 @@ public class TaxTypesExtendedSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTaxTypeExtendedIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -525,6 +538,7 @@ public class TaxTypesExtendedSoap implements Serializable
         _taxTenGlCode = taxTenGlCode;
     }
 
+    private long _companyId;
     private long _taxTypeExtendedIndex;
     private long _taxTypeIndex;
     private String _taxFourDesc;

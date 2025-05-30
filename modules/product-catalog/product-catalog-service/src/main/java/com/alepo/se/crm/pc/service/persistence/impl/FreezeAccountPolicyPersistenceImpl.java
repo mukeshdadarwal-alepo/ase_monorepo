@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -94,24 +95,28 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
 
     /**
-     * Returns the freeze account policy where freezeAccountPolicyName = &#63; or throws a
-     * <code>NoSuchFreezeAccountPolicyException</code> if it could not be found.
+     * Returns the freeze account policy where freezeAccountPolicyName = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchFreezeAccountPolicyException</code> if it
+     * could not be found.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @return the matching freeze account policy
      * @throws NoSuchFreezeAccountPolicyException if a matching freeze account policy
      *             could not be found
      */
     @Override
-    public FreezeAccountPolicy findByFreezeAccountPolicyName(String freezeAccountPolicyName) throws NoSuchFreezeAccountPolicyException
+    public FreezeAccountPolicy findByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId) throws NoSuchFreezeAccountPolicyException
     {
-        FreezeAccountPolicy freezeAccountPolicy = fetchByFreezeAccountPolicyName(freezeAccountPolicyName);
+        FreezeAccountPolicy freezeAccountPolicy = fetchByFreezeAccountPolicyName(freezeAccountPolicyName, companyId);
         if (freezeAccountPolicy == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("freezeAccountPolicyName=");
             sb.append(freezeAccountPolicyName);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -124,37 +129,41 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
 
     /**
-     * Returns the freeze account policy where freezeAccountPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the freeze account policy where freezeAccountPolicyName = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @return the matching freeze account policy, or <code>null</code> if a matching
      *         freeze account policy could not be found
      */
     @Override
-    public FreezeAccountPolicy fetchByFreezeAccountPolicyName(String freezeAccountPolicyName)
+    public FreezeAccountPolicy fetchByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId)
     {
-        return fetchByFreezeAccountPolicyName(freezeAccountPolicyName, true);
+        return fetchByFreezeAccountPolicyName(freezeAccountPolicyName, companyId, true);
     }
 
 
     /**
-     * Returns the freeze account policy where freezeAccountPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the freeze account policy where freezeAccountPolicyName = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching freeze account policy, or <code>null</code> if a matching
      *         freeze account policy could not be found
      */
     @Override
-    public FreezeAccountPolicy fetchByFreezeAccountPolicyName(String freezeAccountPolicyName, boolean useFinderCache)
+    public FreezeAccountPolicy fetchByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId, boolean useFinderCache)
     {
         freezeAccountPolicyName = Objects.toString(freezeAccountPolicyName, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{freezeAccountPolicyName};
+            finderArgs = new Object[]{freezeAccountPolicyName, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -164,14 +173,15 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
         if (result instanceof FreezeAccountPolicy)
         {
             FreezeAccountPolicy freezeAccountPolicy = (FreezeAccountPolicy) result;
-            if (!Objects.equals(freezeAccountPolicyName, freezeAccountPolicy.getFreezeAccountPolicyName()))
+            if (!Objects.equals(freezeAccountPolicyName, freezeAccountPolicy.getFreezeAccountPolicyName())
+                    || (companyId != freezeAccountPolicy.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_FREEZEACCOUNTPOLICY_WHERE);
             boolean bindFreezeAccountPolicyName = false;
             if (freezeAccountPolicyName.isEmpty())
@@ -183,6 +193,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
                 bindFreezeAccountPolicyName = true;
                 sb.append(_FINDER_COLUMN_FREEZEACCOUNTPOLICYNAME_FREEZEACCOUNTPOLICYNAME_2);
             }
+            sb.append(_FINDER_COLUMN_FREEZEACCOUNTPOLICYNAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -194,6 +205,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
                 {
                     queryPos.add(freezeAccountPolicyName);
                 }
+                queryPos.add(companyId);
                 List<FreezeAccountPolicy> list = query.list();
                 if (list.isEmpty())
                 {
@@ -230,37 +242,40 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
 
     /**
-     * Removes the freeze account policy where freezeAccountPolicyName = &#63; from the
-     * database.
+     * Removes the freeze account policy where freezeAccountPolicyName = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @return the freeze account policy that was removed
      */
     @Override
-    public FreezeAccountPolicy removeByFreezeAccountPolicyName(String freezeAccountPolicyName) throws NoSuchFreezeAccountPolicyException
+    public FreezeAccountPolicy removeByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId)
+            throws NoSuchFreezeAccountPolicyException
     {
-        FreezeAccountPolicy freezeAccountPolicy = findByFreezeAccountPolicyName(freezeAccountPolicyName);
+        FreezeAccountPolicy freezeAccountPolicy = findByFreezeAccountPolicyName(freezeAccountPolicyName, companyId);
         return remove(freezeAccountPolicy);
     }
 
 
     /**
-     * Returns the number of freeze account policies where freezeAccountPolicyName =
-     * &#63;.
+     * Returns the number of freeze account policies where freezeAccountPolicyName = &#63;
+     * and companyId = &#63;.
      *
      * @param freezeAccountPolicyName the freeze account policy name
+     * @param companyId the company ID
      * @return the number of matching freeze account policies
      */
     @Override
-    public int countByFreezeAccountPolicyName(String freezeAccountPolicyName)
+    public int countByFreezeAccountPolicyName(String freezeAccountPolicyName, long companyId)
     {
         freezeAccountPolicyName = Objects.toString(freezeAccountPolicyName, "");
         FinderPath finderPath = _finderPathCountByFreezeAccountPolicyName;
-        Object[] finderArgs = new Object[]{freezeAccountPolicyName};
+        Object[] finderArgs = new Object[]{freezeAccountPolicyName, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_FREEZEACCOUNTPOLICY_WHERE);
             boolean bindFreezeAccountPolicyName = false;
             if (freezeAccountPolicyName.isEmpty())
@@ -272,6 +287,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
                 bindFreezeAccountPolicyName = true;
                 sb.append(_FINDER_COLUMN_FREEZEACCOUNTPOLICYNAME_FREEZEACCOUNTPOLICYNAME_2);
             }
+            sb.append(_FINDER_COLUMN_FREEZEACCOUNTPOLICYNAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -283,6 +299,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
                 {
                     queryPos.add(freezeAccountPolicyName);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -298,28 +315,31 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_FREEZEACCOUNTPOLICYNAME_FREEZEACCOUNTPOLICYNAME_2 = "freezeAccountPolicy.freezeAccountPolicyName = ?";
-    private static final String _FINDER_COLUMN_FREEZEACCOUNTPOLICYNAME_FREEZEACCOUNTPOLICYNAME_3 = "(freezeAccountPolicy.freezeAccountPolicyName IS NULL OR freezeAccountPolicy.freezeAccountPolicyName = '')";
+    private static final String _FINDER_COLUMN_FREEZEACCOUNTPOLICYNAME_FREEZEACCOUNTPOLICYNAME_2 = "freezeAccountPolicy.freezeAccountPolicyName = ? AND ";
+    private static final String _FINDER_COLUMN_FREEZEACCOUNTPOLICYNAME_FREEZEACCOUNTPOLICYNAME_3 = "(freezeAccountPolicy.freezeAccountPolicyName IS NULL OR freezeAccountPolicy.freezeAccountPolicyName = '') AND ";
+    private static final String _FINDER_COLUMN_FREEZEACCOUNTPOLICYNAME_COMPANYID_2 = "freezeAccountPolicy.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByActiveFreezePolicies;
     private FinderPath _finderPathWithoutPaginationFindByActiveFreezePolicies;
     private FinderPath _finderPathCountByActiveFreezePolicies;
 
 
     /**
-     * Returns all the freeze account policies where active = &#63;.
+     * Returns all the freeze account policies where active = &#63; and companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @return the matching freeze account policies
      */
     @Override
-    public List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active)
+    public List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, long companyId)
     {
-        return findByActiveFreezePolicies(active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByActiveFreezePolicies(active, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the freeze account policies where active = &#63;.
+     * Returns a range of all the freeze account policies where active = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -333,19 +353,21 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
      * </p>
      *
      * @param active the active
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze account policies
      * @param end the upper bound of the range of freeze account policies (not inclusive)
      * @return the range of matching freeze account policies
      */
     @Override
-    public List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, int start, int end)
+    public List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, long companyId, int start, int end)
     {
-        return findByActiveFreezePolicies(active, start, end, null);
+        return findByActiveFreezePolicies(active, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze account policies where active = &#63;.
+     * Returns an ordered range of all the freeze account policies where active = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -359,6 +381,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
      * </p>
      *
      * @param active the active
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze account policies
      * @param end the upper bound of the range of freeze account policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -366,15 +389,16 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
      * @return the ordered range of matching freeze account policies
      */
     @Override
-    public List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, int start, int end,
+    public List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, long companyId, int start, int end,
             OrderByComparator<FreezeAccountPolicy> orderByComparator)
     {
-        return findByActiveFreezePolicies(active, start, end, orderByComparator, true);
+        return findByActiveFreezePolicies(active, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the freeze account policies where active = &#63;.
+     * Returns an ordered range of all the freeze account policies where active = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -388,6 +412,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
      * </p>
      *
      * @param active the active
+     * @param companyId the company ID
      * @param start the lower bound of the range of freeze account policies
      * @param end the upper bound of the range of freeze account policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -396,7 +421,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
      * @return the ordered range of matching freeze account policies
      */
     @Override
-    public List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, int start, int end,
+    public List<FreezeAccountPolicy> findByActiveFreezePolicies(boolean active, long companyId, int start, int end,
             OrderByComparator<FreezeAccountPolicy> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -406,13 +431,13 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByActiveFreezePolicies;
-                finderArgs = new Object[]{active};
+                finderArgs = new Object[]{active, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByActiveFreezePolicies;
-            finderArgs = new Object[]{active, start, end, orderByComparator};
+            finderArgs = new Object[]{active, companyId, start, end, orderByComparator};
         }
         List<FreezeAccountPolicy> list = null;
         if (useFinderCache)
@@ -422,7 +447,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
             {
                 for (FreezeAccountPolicy freezeAccountPolicy : list)
                 {
-                    if (active != freezeAccountPolicy.isActive())
+                    if ((active != freezeAccountPolicy.isActive()) || (companyId != freezeAccountPolicy.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -435,14 +460,15 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_FREEZEACCOUNTPOLICY_WHERE);
             sb.append(_FINDER_COLUMN_ACTIVEFREEZEPOLICIES_ACTIVE_2);
+            sb.append(_FINDER_COLUMN_ACTIVEFREEZEPOLICIES_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -459,6 +485,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(active);
+                queryPos.add(companyId);
                 list = (List<FreezeAccountPolicy>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -480,9 +507,11 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
 
     /**
-     * Returns the first freeze account policy in the ordered set where active = &#63;.
+     * Returns the first freeze account policy in the ordered set where active = &#63; and
+     * companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze account policy
@@ -490,36 +519,41 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
      *             could not be found
      */
     @Override
-    public FreezeAccountPolicy findByActiveFreezePolicies_First(boolean active, OrderByComparator<FreezeAccountPolicy> orderByComparator)
-            throws NoSuchFreezeAccountPolicyException
+    public FreezeAccountPolicy findByActiveFreezePolicies_First(boolean active, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator) throws NoSuchFreezeAccountPolicyException
     {
-        FreezeAccountPolicy freezeAccountPolicy = fetchByActiveFreezePolicies_First(active, orderByComparator);
+        FreezeAccountPolicy freezeAccountPolicy = fetchByActiveFreezePolicies_First(active, companyId, orderByComparator);
         if (freezeAccountPolicy != null)
         {
             return freezeAccountPolicy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("active=");
         sb.append(active);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchFreezeAccountPolicyException(sb.toString());
     }
 
 
     /**
-     * Returns the first freeze account policy in the ordered set where active = &#63;.
+     * Returns the first freeze account policy in the ordered set where active = &#63; and
+     * companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching freeze account policy, or <code>null</code> if a
      *         matching freeze account policy could not be found
      */
     @Override
-    public FreezeAccountPolicy fetchByActiveFreezePolicies_First(boolean active, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    public FreezeAccountPolicy fetchByActiveFreezePolicies_First(boolean active, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator)
     {
-        List<FreezeAccountPolicy> list = findByActiveFreezePolicies(active, 0, 1, orderByComparator);
+        List<FreezeAccountPolicy> list = findByActiveFreezePolicies(active, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -529,9 +563,11 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
 
     /**
-     * Returns the last freeze account policy in the ordered set where active = &#63;.
+     * Returns the last freeze account policy in the ordered set where active = &#63; and
+     * companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze account policy
@@ -539,41 +575,46 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
      *             could not be found
      */
     @Override
-    public FreezeAccountPolicy findByActiveFreezePolicies_Last(boolean active, OrderByComparator<FreezeAccountPolicy> orderByComparator)
-            throws NoSuchFreezeAccountPolicyException
+    public FreezeAccountPolicy findByActiveFreezePolicies_Last(boolean active, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator) throws NoSuchFreezeAccountPolicyException
     {
-        FreezeAccountPolicy freezeAccountPolicy = fetchByActiveFreezePolicies_Last(active, orderByComparator);
+        FreezeAccountPolicy freezeAccountPolicy = fetchByActiveFreezePolicies_Last(active, companyId, orderByComparator);
         if (freezeAccountPolicy != null)
         {
             return freezeAccountPolicy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("active=");
         sb.append(active);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchFreezeAccountPolicyException(sb.toString());
     }
 
 
     /**
-     * Returns the last freeze account policy in the ordered set where active = &#63;.
+     * Returns the last freeze account policy in the ordered set where active = &#63; and
+     * companyId = &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching freeze account policy, or <code>null</code> if a matching
      *         freeze account policy could not be found
      */
     @Override
-    public FreezeAccountPolicy fetchByActiveFreezePolicies_Last(boolean active, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    public FreezeAccountPolicy fetchByActiveFreezePolicies_Last(boolean active, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator)
     {
-        int count = countByActiveFreezePolicies(active);
+        int count = countByActiveFreezePolicies(active, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<FreezeAccountPolicy> list = findByActiveFreezePolicies(active, count - 1, count, orderByComparator);
+        List<FreezeAccountPolicy> list = findByActiveFreezePolicies(active, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -584,11 +625,12 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
     /**
      * Returns the freeze account policies before and after the current freeze account
-     * policy in the ordered set where active = &#63;.
+     * policy in the ordered set where active = &#63; and companyId = &#63;.
      *
      * @param freezeAccountPolicyIndex the primary key of the current freeze account
      *            policy
      * @param active the active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next freeze account policy
@@ -596,7 +638,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
      *             primary key could not be found
      */
     @Override
-    public FreezeAccountPolicy[] findByActiveFreezePolicies_PrevAndNext(long freezeAccountPolicyIndex, boolean active,
+    public FreezeAccountPolicy[] findByActiveFreezePolicies_PrevAndNext(long freezeAccountPolicyIndex, boolean active, long companyId,
             OrderByComparator<FreezeAccountPolicy> orderByComparator) throws NoSuchFreezeAccountPolicyException
     {
         FreezeAccountPolicy freezeAccountPolicy = findByPrimaryKey(freezeAccountPolicyIndex);
@@ -605,9 +647,9 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
         {
             session = openSession();
             FreezeAccountPolicy[] array = new FreezeAccountPolicyImpl[3];
-            array[0] = getByActiveFreezePolicies_PrevAndNext(session, freezeAccountPolicy, active, orderByComparator, true);
+            array[0] = getByActiveFreezePolicies_PrevAndNext(session, freezeAccountPolicy, active, companyId, orderByComparator, true);
             array[1] = freezeAccountPolicy;
-            array[2] = getByActiveFreezePolicies_PrevAndNext(session, freezeAccountPolicy, active, orderByComparator, false);
+            array[2] = getByActiveFreezePolicies_PrevAndNext(session, freezeAccountPolicy, active, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -622,20 +664,21 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
 
     protected FreezeAccountPolicy getByActiveFreezePolicies_PrevAndNext(Session session, FreezeAccountPolicy freezeAccountPolicy, boolean active,
-            OrderByComparator<FreezeAccountPolicy> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<FreezeAccountPolicy> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_FREEZEACCOUNTPOLICY_WHERE);
         sb.append(_FINDER_COLUMN_ACTIVEFREEZEPOLICIES_ACTIVE_2);
+        sb.append(_FINDER_COLUMN_ACTIVEFREEZEPOLICIES_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -710,6 +753,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(active);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(freezeAccountPolicy))
@@ -730,14 +774,16 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
 
     /**
-     * Removes all the freeze account policies where active = &#63; from the database.
+     * Removes all the freeze account policies where active = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param active the active
+     * @param companyId the company ID
      */
     @Override
-    public void removeByActiveFreezePolicies(boolean active)
+    public void removeByActiveFreezePolicies(boolean active, long companyId)
     {
-        for (FreezeAccountPolicy freezeAccountPolicy : findByActiveFreezePolicies(active, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (FreezeAccountPolicy freezeAccountPolicy : findByActiveFreezePolicies(active, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(freezeAccountPolicy);
         }
@@ -745,22 +791,25 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
 
     /**
-     * Returns the number of freeze account policies where active = &#63;.
+     * Returns the number of freeze account policies where active = &#63; and companyId =
+     * &#63;.
      *
      * @param active the active
+     * @param companyId the company ID
      * @return the number of matching freeze account policies
      */
     @Override
-    public int countByActiveFreezePolicies(boolean active)
+    public int countByActiveFreezePolicies(boolean active, long companyId)
     {
         FinderPath finderPath = _finderPathCountByActiveFreezePolicies;
-        Object[] finderArgs = new Object[]{active};
+        Object[] finderArgs = new Object[]{active, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_FREEZEACCOUNTPOLICY_WHERE);
             sb.append(_FINDER_COLUMN_ACTIVEFREEZEPOLICIES_ACTIVE_2);
+            sb.append(_FINDER_COLUMN_ACTIVEFREEZEPOLICIES_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -769,6 +818,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(active);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -784,7 +834,494 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_ACTIVEFREEZEPOLICIES_ACTIVE_2 = "freezeAccountPolicy.active = ?";
+    private static final String _FINDER_COLUMN_ACTIVEFREEZEPOLICIES_ACTIVE_2 = "freezeAccountPolicy.active = ? AND ";
+    private static final String _FINDER_COLUMN_ACTIVEFREEZEPOLICIES_COMPANYID_2 = "freezeAccountPolicy.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the freeze account policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching freeze account policies
+     */
+    @Override
+    public List<FreezeAccountPolicy> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the freeze account policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeAccountPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze account policies
+     * @param end the upper bound of the range of freeze account policies (not inclusive)
+     * @return the range of matching freeze account policies
+     */
+    @Override
+    public List<FreezeAccountPolicy> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the freeze account policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeAccountPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze account policies
+     * @param end the upper bound of the range of freeze account policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching freeze account policies
+     */
+    @Override
+    public List<FreezeAccountPolicy> findByCompanyId(long companyId, int start, int end, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the freeze account policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>FreezeAccountPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of freeze account policies
+     * @param end the upper bound of the range of freeze account policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching freeze account policies
+     */
+    @Override
+    public List<FreezeAccountPolicy> findByCompanyId(long companyId, int start, int end, OrderByComparator<FreezeAccountPolicy> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<FreezeAccountPolicy> list = null;
+        if (useFinderCache)
+        {
+            list = (List<FreezeAccountPolicy>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (FreezeAccountPolicy freezeAccountPolicy : list)
+                {
+                    if (companyId != freezeAccountPolicy.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_FREEZEACCOUNTPOLICY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(FreezeAccountPolicyModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<FreezeAccountPolicy>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first freeze account policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching freeze account policy
+     * @throws NoSuchFreezeAccountPolicyException if a matching freeze account policy
+     *             could not be found
+     */
+    @Override
+    public FreezeAccountPolicy findByCompanyId_First(long companyId, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+            throws NoSuchFreezeAccountPolicyException
+    {
+        FreezeAccountPolicy freezeAccountPolicy = fetchByCompanyId_First(companyId, orderByComparator);
+        if (freezeAccountPolicy != null)
+        {
+            return freezeAccountPolicy;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchFreezeAccountPolicyException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first freeze account policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching freeze account policy, or <code>null</code> if a
+     *         matching freeze account policy could not be found
+     */
+    @Override
+    public FreezeAccountPolicy fetchByCompanyId_First(long companyId, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    {
+        List<FreezeAccountPolicy> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last freeze account policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching freeze account policy
+     * @throws NoSuchFreezeAccountPolicyException if a matching freeze account policy
+     *             could not be found
+     */
+    @Override
+    public FreezeAccountPolicy findByCompanyId_Last(long companyId, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+            throws NoSuchFreezeAccountPolicyException
+    {
+        FreezeAccountPolicy freezeAccountPolicy = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (freezeAccountPolicy != null)
+        {
+            return freezeAccountPolicy;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchFreezeAccountPolicyException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last freeze account policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching freeze account policy, or <code>null</code> if a matching
+     *         freeze account policy could not be found
+     */
+    @Override
+    public FreezeAccountPolicy fetchByCompanyId_Last(long companyId, OrderByComparator<FreezeAccountPolicy> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<FreezeAccountPolicy> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the freeze account policies before and after the current freeze account
+     * policy in the ordered set where companyId = &#63;.
+     *
+     * @param freezeAccountPolicyIndex the primary key of the current freeze account
+     *            policy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next freeze account policy
+     * @throws NoSuchFreezeAccountPolicyException if a freeze account policy with the
+     *             primary key could not be found
+     */
+    @Override
+    public FreezeAccountPolicy[] findByCompanyId_PrevAndNext(long freezeAccountPolicyIndex, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator) throws NoSuchFreezeAccountPolicyException
+    {
+        FreezeAccountPolicy freezeAccountPolicy = findByPrimaryKey(freezeAccountPolicyIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            FreezeAccountPolicy[] array = new FreezeAccountPolicyImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, freezeAccountPolicy, companyId, orderByComparator, true);
+            array[1] = freezeAccountPolicy;
+            array[2] = getByCompanyId_PrevAndNext(session, freezeAccountPolicy, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected FreezeAccountPolicy getByCompanyId_PrevAndNext(Session session, FreezeAccountPolicy freezeAccountPolicy, long companyId,
+            OrderByComparator<FreezeAccountPolicy> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_FREEZEACCOUNTPOLICY_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(FreezeAccountPolicyModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(freezeAccountPolicy))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<FreezeAccountPolicy> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the freeze account policies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (FreezeAccountPolicy freezeAccountPolicy : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(freezeAccountPolicy);
+        }
+    }
+
+
+    /**
+     * Returns the number of freeze account policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching freeze account policies
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_FREEZEACCOUNTPOLICY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "freezeAccountPolicy.companyId = ?";
 
 
     public FreezeAccountPolicyPersistenceImpl()
@@ -818,8 +1355,8 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
     public void cacheResult(FreezeAccountPolicy freezeAccountPolicy)
     {
         entityCache.putResult(FreezeAccountPolicyImpl.class, freezeAccountPolicy.getPrimaryKey(), freezeAccountPolicy);
-        finderCache.putResult(_finderPathFetchByFreezeAccountPolicyName, new Object[]{freezeAccountPolicy.getFreezeAccountPolicyName()},
-                freezeAccountPolicy);
+        finderCache.putResult(_finderPathFetchByFreezeAccountPolicyName,
+                new Object[]{freezeAccountPolicy.getFreezeAccountPolicyName(), freezeAccountPolicy.getCompanyId()}, freezeAccountPolicy);
     }
 
 
@@ -895,7 +1432,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
 
     protected void cacheUniqueFindersCache(FreezeAccountPolicyModelImpl freezeAccountPolicyModelImpl)
     {
-        Object[] args = new Object[]{freezeAccountPolicyModelImpl.getFreezeAccountPolicyName()};
+        Object[] args = new Object[]{freezeAccountPolicyModelImpl.getFreezeAccountPolicyName(), freezeAccountPolicyModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByFreezeAccountPolicyName, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByFreezeAccountPolicyName, args, freezeAccountPolicyModelImpl);
     }
@@ -914,6 +1451,7 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
         FreezeAccountPolicy freezeAccountPolicy = new FreezeAccountPolicyImpl();
         freezeAccountPolicy.setNew(true);
         freezeAccountPolicy.setPrimaryKey(freezeAccountPolicyIndex);
+        freezeAccountPolicy.setCompanyId(CompanyThreadLocal.getCompanyId());
         return freezeAccountPolicy;
     }
 
@@ -1357,16 +1895,24 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathFetchByFreezeAccountPolicyName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByFreezeAccountPolicyName",
-                new String[]{String.class.getName()}, new String[]{"FreezeAccountPolicyName"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"FreezeAccountPolicyName", "companyId"}, true);
         _finderPathCountByFreezeAccountPolicyName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByFreezeAccountPolicyName",
-                new String[]{String.class.getName()}, new String[]{"FreezeAccountPolicyName"}, false);
-        _finderPathWithPaginationFindByActiveFreezePolicies = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByActiveFreezePolicies",
-                new String[]{Boolean.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"Active"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"FreezeAccountPolicyName", "companyId"}, false);
+        _finderPathWithPaginationFindByActiveFreezePolicies = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByActiveFreezePolicies", new String[]{Boolean.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"Active", "companyId"}, true);
         _finderPathWithoutPaginationFindByActiveFreezePolicies = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByActiveFreezePolicies", new String[]{Boolean.class.getName()}, new String[]{"Active"}, true);
+                "findByActiveFreezePolicies", new String[]{Boolean.class.getName(), Long.class.getName()}, new String[]{"Active", "companyId"}, true);
         _finderPathCountByActiveFreezePolicies = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByActiveFreezePolicies",
-                new String[]{Boolean.class.getName()}, new String[]{"Active"}, false);
+                new String[]{Boolean.class.getName(), Long.class.getName()}, new String[]{"Active", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

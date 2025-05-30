@@ -33,6 +33,7 @@ public class PackageAdvisorLogSoap implements Serializable
     public static PackageAdvisorLogSoap toSoapModel(PackageAdvisorLog model)
     {
         PackageAdvisorLogSoap soapModel = new PackageAdvisorLogSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPackageAdvisorLogIndex(model.getPackageAdvisorLogIndex());
         soapModel.setSessionID(model.getSessionID());
         soapModel.setUserID(model.getUserID());
@@ -100,6 +101,18 @@ public class PackageAdvisorLogSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPackageAdvisorLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -198,6 +211,7 @@ public class PackageAdvisorLogSoap implements Serializable
         _suggestedPlanList = suggestedPlanList;
     }
 
+    private long _companyId;
     private long _packageAdvisorLogIndex;
     private String _sessionID;
     private int _userID;

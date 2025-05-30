@@ -28,6 +28,7 @@ public class LocationMappingTable extends BaseTable<LocationMappingTable>
 {
 
     public static final LocationMappingTable INSTANCE = new LocationMappingTable();
+    public final Column<LocationMappingTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<LocationMappingTable, Long> locationMappingIndex = createColumn("LocationMappingIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<LocationMappingTable, String> portalId = createColumn("PortalId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

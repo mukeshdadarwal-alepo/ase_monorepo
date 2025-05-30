@@ -30,6 +30,7 @@ public class PaymentPromotionPolicyTable extends BaseTable<PaymentPromotionPolic
 {
 
     public static final PaymentPromotionPolicyTable INSTANCE = new PaymentPromotionPolicyTable();
+    public final Column<PaymentPromotionPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PaymentPromotionPolicyTable, Long> promotionIndex = createColumn("PromotionIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<PaymentPromotionPolicyTable, Long> paymentMethod = createColumn("PaymentMethod", Long.class, Types.BIGINT,

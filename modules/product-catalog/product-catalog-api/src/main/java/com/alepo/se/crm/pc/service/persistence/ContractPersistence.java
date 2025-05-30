@@ -42,55 +42,225 @@ public interface ContractPersistence extends BasePersistence<Contract>
      * ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the contract where name = &#63; or throws a
+     * Returns the contract where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchContractException</code> if it could not be found.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching contract
      * @throws NoSuchContractException if a matching contract could not be found
      */
-    public Contract findByName(String name) throws NoSuchContractException;
+    public Contract findByName(String name, long companyId) throws NoSuchContractException;
 
 
     /**
-     * Returns the contract where name = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the contract where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching contract, or <code>null</code> if a matching contract could
      *         not be found
      */
-    public Contract fetchByName(String name);
+    public Contract fetchByName(String name, long companyId);
 
 
     /**
-     * Returns the contract where name = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the contract where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching contract, or <code>null</code> if a matching contract could
      *         not be found
      */
-    public Contract fetchByName(String name, boolean useFinderCache);
+    public Contract fetchByName(String name, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the contract where name = &#63; from the database.
+     * Removes the contract where name = &#63; and companyId = &#63; from the database.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the contract that was removed
      */
-    public Contract removeByName(String name) throws NoSuchContractException;
+    public Contract removeByName(String name, long companyId) throws NoSuchContractException;
 
 
     /**
-     * Returns the number of contracts where name = &#63;.
+     * Returns the number of contracts where name = &#63; and companyId = &#63;.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the number of matching contracts
      */
-    public int countByName(String name);
+    public int countByName(String name, long companyId);
+
+
+    /**
+     * Returns all the contracts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching contracts
+     */
+    public java.util.List<Contract> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the contracts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ContractModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of contracts
+     * @param end the upper bound of the range of contracts (not inclusive)
+     * @return the range of matching contracts
+     */
+    public java.util.List<Contract> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the contracts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ContractModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of contracts
+     * @param end the upper bound of the range of contracts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching contracts
+     */
+    public java.util.List<Contract> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<Contract> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the contracts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ContractModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of contracts
+     * @param end the upper bound of the range of contracts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching contracts
+     */
+    public java.util.List<Contract> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<Contract> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first contract in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching contract
+     * @throws NoSuchContractException if a matching contract could not be found
+     */
+    public Contract findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Contract> orderByComparator)
+            throws NoSuchContractException;
+
+
+    /**
+     * Returns the first contract in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching contract, or <code>null</code> if a matching contract
+     *         could not be found
+     */
+    public Contract fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Contract> orderByComparator);
+
+
+    /**
+     * Returns the last contract in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching contract
+     * @throws NoSuchContractException if a matching contract could not be found
+     */
+    public Contract findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Contract> orderByComparator)
+            throws NoSuchContractException;
+
+
+    /**
+     * Returns the last contract in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching contract, or <code>null</code> if a matching contract
+     *         could not be found
+     */
+    public Contract fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Contract> orderByComparator);
+
+
+    /**
+     * Returns the contracts before and after the current contract in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param contractIndex the primary key of the current contract
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next contract
+     * @throws NoSuchContractException if a contract with the primary key could not be
+     *             found
+     */
+    public Contract[] findByCompanyId_PrevAndNext(long contractIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<Contract> orderByComparator) throws NoSuchContractException;
+
+
+    /**
+     * Removes all the contracts where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of contracts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching contracts
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

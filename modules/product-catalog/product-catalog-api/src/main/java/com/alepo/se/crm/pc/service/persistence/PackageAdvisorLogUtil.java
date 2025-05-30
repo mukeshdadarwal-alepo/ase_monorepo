@@ -138,6 +138,205 @@ public class PackageAdvisorLogUtil
 
 
     /**
+     * Returns all the package advisor logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching package advisor logs
+     */
+    public static List<PackageAdvisorLog> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the package advisor logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PackageAdvisorLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of package advisor logs
+     * @param end the upper bound of the range of package advisor logs (not inclusive)
+     * @return the range of matching package advisor logs
+     */
+    public static List<PackageAdvisorLog> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the package advisor logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PackageAdvisorLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of package advisor logs
+     * @param end the upper bound of the range of package advisor logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching package advisor logs
+     */
+    public static List<PackageAdvisorLog> findByCompanyId(long companyId, int start, int end, OrderByComparator<PackageAdvisorLog> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the package advisor logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PackageAdvisorLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of package advisor logs
+     * @param end the upper bound of the range of package advisor logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching package advisor logs
+     */
+    public static List<PackageAdvisorLog> findByCompanyId(long companyId, int start, int end, OrderByComparator<PackageAdvisorLog> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first package advisor log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching package advisor log
+     * @throws NoSuchPackageAdvisorLogException if a matching package advisor log could
+     *             not be found
+     */
+    public static PackageAdvisorLog findByCompanyId_First(long companyId, OrderByComparator<PackageAdvisorLog> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchPackageAdvisorLogException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first package advisor log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching package advisor log, or <code>null</code> if a matching
+     *         package advisor log could not be found
+     */
+    public static PackageAdvisorLog fetchByCompanyId_First(long companyId, OrderByComparator<PackageAdvisorLog> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last package advisor log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching package advisor log
+     * @throws NoSuchPackageAdvisorLogException if a matching package advisor log could
+     *             not be found
+     */
+    public static PackageAdvisorLog findByCompanyId_Last(long companyId, OrderByComparator<PackageAdvisorLog> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchPackageAdvisorLogException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last package advisor log in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching package advisor log, or <code>null</code> if a matching
+     *         package advisor log could not be found
+     */
+    public static PackageAdvisorLog fetchByCompanyId_Last(long companyId, OrderByComparator<PackageAdvisorLog> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the package advisor logs before and after the current package advisor log
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param packageAdvisorLogIndex the primary key of the current package advisor log
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next package advisor log
+     * @throws NoSuchPackageAdvisorLogException if a package advisor log with the primary
+     *             key could not be found
+     */
+    public static PackageAdvisorLog[] findByCompanyId_PrevAndNext(long packageAdvisorLogIndex, long companyId,
+            OrderByComparator<PackageAdvisorLog> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchPackageAdvisorLogException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(packageAdvisorLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the package advisor logs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of package advisor logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching package advisor logs
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the package advisor log in the entity cache if it is enabled.
      *
      * @param packageAdvisorLog the package advisor log

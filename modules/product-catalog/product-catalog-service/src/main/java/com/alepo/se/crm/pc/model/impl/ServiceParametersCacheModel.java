@@ -62,8 +62,10 @@ public class ServiceParametersCacheModel implements CacheModel<ServiceParameters
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(43);
-        sb.append("{serviceParameterIndex=");
+        StringBundler sb = new StringBundler(45);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serviceParameterIndex=");
         sb.append(serviceParameterIndex);
         sb.append(", serviceIndex=");
         sb.append(serviceIndex);
@@ -114,6 +116,7 @@ public class ServiceParametersCacheModel implements CacheModel<ServiceParameters
     public ServiceParameters toEntityModel()
     {
         ServiceParametersImpl serviceParametersImpl = new ServiceParametersImpl();
+        serviceParametersImpl.setCompanyId(companyId);
         serviceParametersImpl.setServiceParameterIndex(serviceParameterIndex);
         serviceParametersImpl.setServiceIndex(serviceIndex);
         serviceParametersImpl.setServiceOptionIndex(serviceOptionIndex);
@@ -227,6 +230,7 @@ public class ServiceParametersCacheModel implements CacheModel<ServiceParameters
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serviceParameterIndex = objectInput.readLong();
         serviceIndex = objectInput.readInt();
         serviceOptionIndex = objectInput.readInt();
@@ -254,6 +258,7 @@ public class ServiceParametersCacheModel implements CacheModel<ServiceParameters
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serviceParameterIndex);
         objectOutput.writeInt(serviceIndex);
         objectOutput.writeInt(serviceOptionIndex);
@@ -361,6 +366,7 @@ public class ServiceParametersCacheModel implements CacheModel<ServiceParameters
         }
     }
 
+    public long companyId;
     public long serviceParameterIndex;
     public int serviceIndex;
     public int serviceOptionIndex;

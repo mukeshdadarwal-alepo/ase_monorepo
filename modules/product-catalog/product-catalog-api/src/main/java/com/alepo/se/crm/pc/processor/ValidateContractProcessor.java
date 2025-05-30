@@ -85,8 +85,8 @@ public class ValidateContractProcessor extends RequestProcessorAbstract
         DelegateResponse response = new DelegateResponse();
         logger_.info("contract response primarykey.... " + ctx.getStringValue("primaryKey"));
         String contractIndex = ctx.getStringValue("primaryKey");
-        String query = "select count(*) from users where contractIndex=" + contractIndex;
-        String planQuery = "select count(*) from plancontractmapping where contractIndex=" + contractIndex;
+        String query = "select count(*) from users where  companyId=${CompanyId} and contractIndex=" + contractIndex;
+        String planQuery = "select count(*) from plancontractmapping where companyId=${CompanyId} and contractIndex=" + contractIndex;
         String sqlQuery = SqlQueriesUtil.getInstance().getQuery(query);
         try
         {

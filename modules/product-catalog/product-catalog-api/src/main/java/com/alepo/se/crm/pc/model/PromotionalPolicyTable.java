@@ -28,6 +28,7 @@ public class PromotionalPolicyTable extends BaseTable<PromotionalPolicyTable>
 {
 
     public static final PromotionalPolicyTable INSTANCE = new PromotionalPolicyTable();
+    public final Column<PromotionalPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PromotionalPolicyTable, Long> promotionalPolicyIndex = createColumn("PromotionalPolicyIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<PromotionalPolicyTable, String> name = createColumn("Name", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

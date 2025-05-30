@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -94,20 +95,23 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
 
 
     /**
-     * Returns all the billing policies where taxPolicyIndex = &#63;.
+     * Returns all the billing policies where taxPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @return the matching billing policies
      */
     @Override
-    public List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex)
+    public List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId)
     {
-        return findBytaxTypeIndex(taxPolicyIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBytaxTypeIndex(taxPolicyIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the billing policies where taxPolicyIndex = &#63;.
+     * Returns a range of all the billing policies where taxPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,19 +125,21 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
      * </p>
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billing policies
      * @param end the upper bound of the range of billing policies (not inclusive)
      * @return the range of matching billing policies
      */
     @Override
-    public List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, int start, int end)
+    public List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId, int start, int end)
     {
-        return findBytaxTypeIndex(taxPolicyIndex, start, end, null);
+        return findBytaxTypeIndex(taxPolicyIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;.
+     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -147,6 +153,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
      * </p>
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billing policies
      * @param end the upper bound of the range of billing policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -154,14 +161,16 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
      * @return the ordered range of matching billing policies
      */
     @Override
-    public List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, int start, int end, OrderByComparator<BillingPolicy> orderByComparator)
+    public List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId, int start, int end,
+            OrderByComparator<BillingPolicy> orderByComparator)
     {
-        return findBytaxTypeIndex(taxPolicyIndex, start, end, orderByComparator, true);
+        return findBytaxTypeIndex(taxPolicyIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;.
+     * Returns an ordered range of all the billing policies where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -175,6 +184,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
      * </p>
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billing policies
      * @param end the upper bound of the range of billing policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -183,8 +193,8 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
      * @return the ordered range of matching billing policies
      */
     @Override
-    public List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, int start, int end, OrderByComparator<BillingPolicy> orderByComparator,
-            boolean useFinderCache)
+    public List<BillingPolicy> findBytaxTypeIndex(int taxPolicyIndex, long companyId, int start, int end,
+            OrderByComparator<BillingPolicy> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -193,13 +203,13 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBytaxTypeIndex;
-                finderArgs = new Object[]{taxPolicyIndex};
+                finderArgs = new Object[]{taxPolicyIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBytaxTypeIndex;
-            finderArgs = new Object[]{taxPolicyIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{taxPolicyIndex, companyId, start, end, orderByComparator};
         }
         List<BillingPolicy> list = null;
         if (useFinderCache)
@@ -209,7 +219,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
             {
                 for (BillingPolicy billingPolicy : list)
                 {
-                    if (taxPolicyIndex != billingPolicy.getTaxPolicyIndex())
+                    if ((taxPolicyIndex != billingPolicy.getTaxPolicyIndex()) || (companyId != billingPolicy.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -222,14 +232,15 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_BILLINGPOLICY_WHERE);
             sb.append(_FINDER_COLUMN_TAXTYPEINDEX_TAXPOLICYINDEX_2);
+            sb.append(_FINDER_COLUMN_TAXTYPEINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -246,6 +257,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(taxPolicyIndex);
+                queryPos.add(companyId);
                 list = (List<BillingPolicy>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -267,9 +279,11 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
 
 
     /**
-     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching billing policy
@@ -277,36 +291,40 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
      *             found
      */
     @Override
-    public BillingPolicy findBytaxTypeIndex_First(int taxPolicyIndex, OrderByComparator<BillingPolicy> orderByComparator)
+    public BillingPolicy findBytaxTypeIndex_First(int taxPolicyIndex, long companyId, OrderByComparator<BillingPolicy> orderByComparator)
             throws NoSuchBillingPolicyException
     {
-        BillingPolicy billingPolicy = fetchBytaxTypeIndex_First(taxPolicyIndex, orderByComparator);
+        BillingPolicy billingPolicy = fetchBytaxTypeIndex_First(taxPolicyIndex, companyId, orderByComparator);
         if (billingPolicy != null)
         {
             return billingPolicy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("taxPolicyIndex=");
         sb.append(taxPolicyIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchBillingPolicyException(sb.toString());
     }
 
 
     /**
-     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the first billing policy in the ordered set where taxPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching billing policy, or <code>null</code> if a matching
      *         billing policy could not be found
      */
     @Override
-    public BillingPolicy fetchBytaxTypeIndex_First(int taxPolicyIndex, OrderByComparator<BillingPolicy> orderByComparator)
+    public BillingPolicy fetchBytaxTypeIndex_First(int taxPolicyIndex, long companyId, OrderByComparator<BillingPolicy> orderByComparator)
     {
-        List<BillingPolicy> list = findBytaxTypeIndex(taxPolicyIndex, 0, 1, orderByComparator);
+        List<BillingPolicy> list = findBytaxTypeIndex(taxPolicyIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -316,9 +334,11 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
 
 
     /**
-     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching billing policy
@@ -326,41 +346,45 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
      *             found
      */
     @Override
-    public BillingPolicy findBytaxTypeIndex_Last(int taxPolicyIndex, OrderByComparator<BillingPolicy> orderByComparator)
+    public BillingPolicy findBytaxTypeIndex_Last(int taxPolicyIndex, long companyId, OrderByComparator<BillingPolicy> orderByComparator)
             throws NoSuchBillingPolicyException
     {
-        BillingPolicy billingPolicy = fetchBytaxTypeIndex_Last(taxPolicyIndex, orderByComparator);
+        BillingPolicy billingPolicy = fetchBytaxTypeIndex_Last(taxPolicyIndex, companyId, orderByComparator);
         if (billingPolicy != null)
         {
             return billingPolicy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("taxPolicyIndex=");
         sb.append(taxPolicyIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchBillingPolicyException(sb.toString());
     }
 
 
     /**
-     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63;.
+     * Returns the last billing policy in the ordered set where taxPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching billing policy, or <code>null</code> if a matching
      *         billing policy could not be found
      */
     @Override
-    public BillingPolicy fetchBytaxTypeIndex_Last(int taxPolicyIndex, OrderByComparator<BillingPolicy> orderByComparator)
+    public BillingPolicy fetchBytaxTypeIndex_Last(int taxPolicyIndex, long companyId, OrderByComparator<BillingPolicy> orderByComparator)
     {
-        int count = countBytaxTypeIndex(taxPolicyIndex);
+        int count = countBytaxTypeIndex(taxPolicyIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<BillingPolicy> list = findBytaxTypeIndex(taxPolicyIndex, count - 1, count, orderByComparator);
+        List<BillingPolicy> list = findBytaxTypeIndex(taxPolicyIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -371,10 +395,11 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
 
     /**
      * Returns the billing policies before and after the current billing policy in the
-     * ordered set where taxPolicyIndex = &#63;.
+     * ordered set where taxPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param billingPolicyIndex the primary key of the current billing policy
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next billing policy
@@ -382,7 +407,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
      *             not be found
      */
     @Override
-    public BillingPolicy[] findBytaxTypeIndex_PrevAndNext(long billingPolicyIndex, int taxPolicyIndex,
+    public BillingPolicy[] findBytaxTypeIndex_PrevAndNext(long billingPolicyIndex, int taxPolicyIndex, long companyId,
             OrderByComparator<BillingPolicy> orderByComparator) throws NoSuchBillingPolicyException
     {
         BillingPolicy billingPolicy = findByPrimaryKey(billingPolicyIndex);
@@ -391,9 +416,9 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
         {
             session = openSession();
             BillingPolicy[] array = new BillingPolicyImpl[3];
-            array[0] = getBytaxTypeIndex_PrevAndNext(session, billingPolicy, taxPolicyIndex, orderByComparator, true);
+            array[0] = getBytaxTypeIndex_PrevAndNext(session, billingPolicy, taxPolicyIndex, companyId, orderByComparator, true);
             array[1] = billingPolicy;
-            array[2] = getBytaxTypeIndex_PrevAndNext(session, billingPolicy, taxPolicyIndex, orderByComparator, false);
+            array[2] = getBytaxTypeIndex_PrevAndNext(session, billingPolicy, taxPolicyIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -407,21 +432,22 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
     }
 
 
-    protected BillingPolicy getBytaxTypeIndex_PrevAndNext(Session session, BillingPolicy billingPolicy, int taxPolicyIndex,
+    protected BillingPolicy getBytaxTypeIndex_PrevAndNext(Session session, BillingPolicy billingPolicy, int taxPolicyIndex, long companyId,
             OrderByComparator<BillingPolicy> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_BILLINGPOLICY_WHERE);
         sb.append(_FINDER_COLUMN_TAXTYPEINDEX_TAXPOLICYINDEX_2);
+        sb.append(_FINDER_COLUMN_TAXTYPEINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -496,6 +522,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(taxPolicyIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(billingPolicy))
@@ -516,14 +543,16 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
 
 
     /**
-     * Removes all the billing policies where taxPolicyIndex = &#63; from the database.
+     * Removes all the billing policies where taxPolicyIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      */
     @Override
-    public void removeBytaxTypeIndex(int taxPolicyIndex)
+    public void removeBytaxTypeIndex(int taxPolicyIndex, long companyId)
     {
-        for (BillingPolicy billingPolicy : findBytaxTypeIndex(taxPolicyIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (BillingPolicy billingPolicy : findBytaxTypeIndex(taxPolicyIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(billingPolicy);
         }
@@ -531,22 +560,25 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
 
 
     /**
-     * Returns the number of billing policies where taxPolicyIndex = &#63;.
+     * Returns the number of billing policies where taxPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param taxPolicyIndex the tax policy index
+     * @param companyId the company ID
      * @return the number of matching billing policies
      */
     @Override
-    public int countBytaxTypeIndex(int taxPolicyIndex)
+    public int countBytaxTypeIndex(int taxPolicyIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBytaxTypeIndex;
-        Object[] finderArgs = new Object[]{taxPolicyIndex};
+        Object[] finderArgs = new Object[]{taxPolicyIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_BILLINGPOLICY_WHERE);
             sb.append(_FINDER_COLUMN_TAXTYPEINDEX_TAXPOLICYINDEX_2);
+            sb.append(_FINDER_COLUMN_TAXTYPEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -555,6 +587,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(taxPolicyIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -570,30 +603,34 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_TAXTYPEINDEX_TAXPOLICYINDEX_2 = "billingPolicy.taxPolicyIndex = ?";
+    private static final String _FINDER_COLUMN_TAXTYPEINDEX_TAXPOLICYINDEX_2 = "billingPolicy.taxPolicyIndex = ? AND ";
+    private static final String _FINDER_COLUMN_TAXTYPEINDEX_COMPANYID_2 = "billingPolicy.companyId = ?";
     private FinderPath _finderPathFetchByBillingPolicyName;
     private FinderPath _finderPathCountByBillingPolicyName;
 
 
     /**
-     * Returns the billing policy where billingPolicyName = &#63; or throws a
-     * <code>NoSuchBillingPolicyException</code> if it could not be found.
+     * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchBillingPolicyException</code> if it could not be found.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the matching billing policy
      * @throws NoSuchBillingPolicyException if a matching billing policy could not be
      *             found
      */
     @Override
-    public BillingPolicy findByBillingPolicyName(String billingPolicyName) throws NoSuchBillingPolicyException
+    public BillingPolicy findByBillingPolicyName(String billingPolicyName, long companyId) throws NoSuchBillingPolicyException
     {
-        BillingPolicy billingPolicy = fetchByBillingPolicyName(billingPolicyName);
+        BillingPolicy billingPolicy = fetchByBillingPolicyName(billingPolicyName, companyId);
         if (billingPolicy == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("billingPolicyName=");
             sb.append(billingPolicyName);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -606,37 +643,40 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
 
 
     /**
-     * Returns the billing policy where billingPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the matching billing policy, or <code>null</code> if a matching billing
      *         policy could not be found
      */
     @Override
-    public BillingPolicy fetchByBillingPolicyName(String billingPolicyName)
+    public BillingPolicy fetchByBillingPolicyName(String billingPolicyName, long companyId)
     {
-        return fetchByBillingPolicyName(billingPolicyName, true);
+        return fetchByBillingPolicyName(billingPolicyName, companyId, true);
     }
 
 
     /**
-     * Returns the billing policy where billingPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching billing policy, or <code>null</code> if a matching billing
      *         policy could not be found
      */
     @Override
-    public BillingPolicy fetchByBillingPolicyName(String billingPolicyName, boolean useFinderCache)
+    public BillingPolicy fetchByBillingPolicyName(String billingPolicyName, long companyId, boolean useFinderCache)
     {
         billingPolicyName = Objects.toString(billingPolicyName, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{billingPolicyName};
+            finderArgs = new Object[]{billingPolicyName, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -646,14 +686,14 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
         if (result instanceof BillingPolicy)
         {
             BillingPolicy billingPolicy = (BillingPolicy) result;
-            if (!Objects.equals(billingPolicyName, billingPolicy.getBillingPolicyName()))
+            if (!Objects.equals(billingPolicyName, billingPolicy.getBillingPolicyName()) || (companyId != billingPolicy.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_BILLINGPOLICY_WHERE);
             boolean bindBillingPolicyName = false;
             if (billingPolicyName.isEmpty())
@@ -665,6 +705,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
                 bindBillingPolicyName = true;
                 sb.append(_FINDER_COLUMN_BILLINGPOLICYNAME_BILLINGPOLICYNAME_2);
             }
+            sb.append(_FINDER_COLUMN_BILLINGPOLICYNAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -676,6 +717,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
                 {
                     queryPos.add(billingPolicyName);
                 }
+                queryPos.add(companyId);
                 List<BillingPolicy> list = query.list();
                 if (list.isEmpty())
                 {
@@ -712,35 +754,39 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
 
 
     /**
-     * Removes the billing policy where billingPolicyName = &#63; from the database.
+     * Removes the billing policy where billingPolicyName = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the billing policy that was removed
      */
     @Override
-    public BillingPolicy removeByBillingPolicyName(String billingPolicyName) throws NoSuchBillingPolicyException
+    public BillingPolicy removeByBillingPolicyName(String billingPolicyName, long companyId) throws NoSuchBillingPolicyException
     {
-        BillingPolicy billingPolicy = findByBillingPolicyName(billingPolicyName);
+        BillingPolicy billingPolicy = findByBillingPolicyName(billingPolicyName, companyId);
         return remove(billingPolicy);
     }
 
 
     /**
-     * Returns the number of billing policies where billingPolicyName = &#63;.
+     * Returns the number of billing policies where billingPolicyName = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyName the billing policy name
+     * @param companyId the company ID
      * @return the number of matching billing policies
      */
     @Override
-    public int countByBillingPolicyName(String billingPolicyName)
+    public int countByBillingPolicyName(String billingPolicyName, long companyId)
     {
         billingPolicyName = Objects.toString(billingPolicyName, "");
         FinderPath finderPath = _finderPathCountByBillingPolicyName;
-        Object[] finderArgs = new Object[]{billingPolicyName};
+        Object[] finderArgs = new Object[]{billingPolicyName, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_BILLINGPOLICY_WHERE);
             boolean bindBillingPolicyName = false;
             if (billingPolicyName.isEmpty())
@@ -752,6 +798,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
                 bindBillingPolicyName = true;
                 sb.append(_FINDER_COLUMN_BILLINGPOLICYNAME_BILLINGPOLICYNAME_2);
             }
+            sb.append(_FINDER_COLUMN_BILLINGPOLICYNAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -763,6 +810,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
                 {
                     queryPos.add(billingPolicyName);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -778,8 +826,490 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_BILLINGPOLICYNAME_BILLINGPOLICYNAME_2 = "billingPolicy.billingPolicyName = ?";
-    private static final String _FINDER_COLUMN_BILLINGPOLICYNAME_BILLINGPOLICYNAME_3 = "(billingPolicy.billingPolicyName IS NULL OR billingPolicy.billingPolicyName = '')";
+    private static final String _FINDER_COLUMN_BILLINGPOLICYNAME_BILLINGPOLICYNAME_2 = "billingPolicy.billingPolicyName = ? AND ";
+    private static final String _FINDER_COLUMN_BILLINGPOLICYNAME_BILLINGPOLICYNAME_3 = "(billingPolicy.billingPolicyName IS NULL OR billingPolicy.billingPolicyName = '') AND ";
+    private static final String _FINDER_COLUMN_BILLINGPOLICYNAME_COMPANYID_2 = "billingPolicy.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the billing policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching billing policies
+     */
+    @Override
+    public List<BillingPolicy> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the billing policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billing policies
+     * @param end the upper bound of the range of billing policies (not inclusive)
+     * @return the range of matching billing policies
+     */
+    @Override
+    public List<BillingPolicy> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billing policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billing policies
+     * @param end the upper bound of the range of billing policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching billing policies
+     */
+    @Override
+    public List<BillingPolicy> findByCompanyId(long companyId, int start, int end, OrderByComparator<BillingPolicy> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billing policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billing policies
+     * @param end the upper bound of the range of billing policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching billing policies
+     */
+    @Override
+    public List<BillingPolicy> findByCompanyId(long companyId, int start, int end, OrderByComparator<BillingPolicy> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<BillingPolicy> list = null;
+        if (useFinderCache)
+        {
+            list = (List<BillingPolicy>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (BillingPolicy billingPolicy : list)
+                {
+                    if (companyId != billingPolicy.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_BILLINGPOLICY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(BillingPolicyModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<BillingPolicy>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching billing policy
+     * @throws NoSuchBillingPolicyException if a matching billing policy could not be
+     *             found
+     */
+    @Override
+    public BillingPolicy findByCompanyId_First(long companyId, OrderByComparator<BillingPolicy> orderByComparator) throws NoSuchBillingPolicyException
+    {
+        BillingPolicy billingPolicy = fetchByCompanyId_First(companyId, orderByComparator);
+        if (billingPolicy != null)
+        {
+            return billingPolicy;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchBillingPolicyException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching billing policy, or <code>null</code> if a matching
+     *         billing policy could not be found
+     */
+    @Override
+    public BillingPolicy fetchByCompanyId_First(long companyId, OrderByComparator<BillingPolicy> orderByComparator)
+    {
+        List<BillingPolicy> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching billing policy
+     * @throws NoSuchBillingPolicyException if a matching billing policy could not be
+     *             found
+     */
+    @Override
+    public BillingPolicy findByCompanyId_Last(long companyId, OrderByComparator<BillingPolicy> orderByComparator) throws NoSuchBillingPolicyException
+    {
+        BillingPolicy billingPolicy = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (billingPolicy != null)
+        {
+            return billingPolicy;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchBillingPolicyException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last billing policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching billing policy, or <code>null</code> if a matching
+     *         billing policy could not be found
+     */
+    @Override
+    public BillingPolicy fetchByCompanyId_Last(long companyId, OrderByComparator<BillingPolicy> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<BillingPolicy> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the billing policies before and after the current billing policy in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param billingPolicyIndex the primary key of the current billing policy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next billing policy
+     * @throws NoSuchBillingPolicyException if a billing policy with the primary key could
+     *             not be found
+     */
+    @Override
+    public BillingPolicy[] findByCompanyId_PrevAndNext(long billingPolicyIndex, long companyId, OrderByComparator<BillingPolicy> orderByComparator)
+            throws NoSuchBillingPolicyException
+    {
+        BillingPolicy billingPolicy = findByPrimaryKey(billingPolicyIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            BillingPolicy[] array = new BillingPolicyImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, billingPolicy, companyId, orderByComparator, true);
+            array[1] = billingPolicy;
+            array[2] = getByCompanyId_PrevAndNext(session, billingPolicy, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected BillingPolicy getByCompanyId_PrevAndNext(Session session, BillingPolicy billingPolicy, long companyId,
+            OrderByComparator<BillingPolicy> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_BILLINGPOLICY_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(BillingPolicyModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(billingPolicy))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<BillingPolicy> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the billing policies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (BillingPolicy billingPolicy : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(billingPolicy);
+        }
+    }
+
+
+    /**
+     * Returns the number of billing policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching billing policies
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_BILLINGPOLICY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "billingPolicy.companyId = ?";
 
 
     public BillingPolicyPersistenceImpl()
@@ -819,7 +1349,8 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
     public void cacheResult(BillingPolicy billingPolicy)
     {
         entityCache.putResult(BillingPolicyImpl.class, billingPolicy.getPrimaryKey(), billingPolicy);
-        finderCache.putResult(_finderPathFetchByBillingPolicyName, new Object[]{billingPolicy.getBillingPolicyName()}, billingPolicy);
+        finderCache.putResult(_finderPathFetchByBillingPolicyName, new Object[]{billingPolicy.getBillingPolicyName(), billingPolicy.getCompanyId()},
+                billingPolicy);
     }
 
 
@@ -895,7 +1426,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
 
     protected void cacheUniqueFindersCache(BillingPolicyModelImpl billingPolicyModelImpl)
     {
-        Object[] args = new Object[]{billingPolicyModelImpl.getBillingPolicyName()};
+        Object[] args = new Object[]{billingPolicyModelImpl.getBillingPolicyName(), billingPolicyModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByBillingPolicyName, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByBillingPolicyName, args, billingPolicyModelImpl);
     }
@@ -914,6 +1445,7 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
         BillingPolicy billingPolicy = new BillingPolicyImpl();
         billingPolicy.setNew(true);
         billingPolicy.setPrimaryKey(billingPolicyIndex);
+        billingPolicy.setCompanyId(CompanyThreadLocal.getCompanyId());
         return billingPolicy;
     }
 
@@ -1355,17 +1887,25 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindBytaxTypeIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBytaxTypeIndex",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"taxPolicyIndex"}, true);
+        _finderPathWithPaginationFindBytaxTypeIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBytaxTypeIndex", new String[]{Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"taxPolicyIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindBytaxTypeIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBytaxTypeIndex",
-                new String[]{Integer.class.getName()}, new String[]{"taxPolicyIndex"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"taxPolicyIndex", "companyId"}, true);
         _finderPathCountBytaxTypeIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBytaxTypeIndex",
-                new String[]{Integer.class.getName()}, new String[]{"taxPolicyIndex"}, false);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"taxPolicyIndex", "companyId"}, false);
         _finderPathFetchByBillingPolicyName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByBillingPolicyName",
-                new String[]{String.class.getName()}, new String[]{"billingPolicyName"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"billingPolicyName", "companyId"}, true);
         _finderPathCountByBillingPolicyName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBillingPolicyName",
-                new String[]{String.class.getName()}, new String[]{"billingPolicyName"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"billingPolicyName", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

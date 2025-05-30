@@ -28,6 +28,7 @@ public class ServiceParametersTable extends BaseTable<ServiceParametersTable>
 {
 
     public static final ServiceParametersTable INSTANCE = new ServiceParametersTable();
+    public final Column<ServiceParametersTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ServiceParametersTable, Long> serviceParameterIndex = createColumn("serviceParameterIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ServiceParametersTable, Integer> serviceIndex = createColumn("serviceIndex", Integer.class, Types.INTEGER,

@@ -70,18 +70,19 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
      * model instance should use the <code>FeesType</code> interface instead.
      */
     public static final String TABLE_NAME = "feesType";
-    public static final Object[][] TABLE_COLUMNS = {{"FeeTypeIndex", Types.BIGINT}, {"Name", Types.VARCHAR}, {"Description", Types.VARCHAR},
-            {"GLCode", Types.INTEGER}, {"FeeCategory", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"FeeTypeIndex", Types.BIGINT}, {"Name", Types.VARCHAR},
+            {"Description", Types.VARCHAR}, {"GLCode", Types.INTEGER}, {"FeeCategory", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("FeeTypeIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Name", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("GLCode", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("FeeCategory", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table feesType (FeeTypeIndex LONG not null primary key,Name VARCHAR(75) null,Description VARCHAR(75) null,GLCode INTEGER,FeeCategory INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table feesType (companyId LONG,FeeTypeIndex LONG not null primary key,Name VARCHAR(75) null,Description VARCHAR(75) null,GLCode INTEGER,FeeCategory INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table feesType";
     public static final String ORDER_BY_JPQL = " ORDER BY feesType.feeTypeIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY feesType.FeeTypeIndex ASC";
@@ -92,22 +93,27 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long FEECATEGORY_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long GLCODE_COLUMN_BITMASK = 2L;
+    public static final long FEECATEGORY_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NAME_COLUMN_BITMASK = 4L;
+    public static final long GLCODE_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long FEETYPEINDEX_COLUMN_BITMASK = 8L;
+    public static final long NAME_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long FEETYPEINDEX_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -143,6 +149,7 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
             return null;
         }
         FeesType model = new FeesTypeImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setFeeTypeIndex(soapModel.getFeeTypeIndex());
         model.setName(soapModel.getName());
         model.setDescription(soapModel.getDescription());
@@ -294,6 +301,8 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
     {
         Map<String, Function<FeesType, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<FeesType, Object>>();
         Map<String, BiConsumer<FeesType, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<FeesType, ?>>();
+        attributeGetterFunctions.put("companyId", FeesType::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<FeesType, Long>) FeesType::setCompanyId);
         attributeGetterFunctions.put("feeTypeIndex", FeesType::getFeeTypeIndex);
         attributeSetterBiConsumers.put("feeTypeIndex", (BiConsumer<FeesType, Long>) FeesType::setFeeTypeIndex);
         attributeGetterFunctions.put("name", FeesType::getName);
@@ -306,6 +315,36 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
         attributeSetterBiConsumers.put("feeCategory", (BiConsumer<FeesType, Integer>) FeesType::setFeeCategory);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -475,7 +514,7 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, FeesType.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), FeesType.class.getName(), getPrimaryKey());
     }
 
 
@@ -503,6 +542,7 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
     public Object clone()
     {
         FeesTypeImpl feesTypeImpl = new FeesTypeImpl();
+        feesTypeImpl.setCompanyId(getCompanyId());
         feesTypeImpl.setFeeTypeIndex(getFeeTypeIndex());
         feesTypeImpl.setName(getName());
         feesTypeImpl.setDescription(getDescription());
@@ -597,6 +637,7 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
     public CacheModel<FeesType> toCacheModel()
     {
         FeesTypeCacheModel feesTypeCacheModel = new FeesTypeCacheModel();
+        feesTypeCacheModel.companyId = getCompanyId();
         feesTypeCacheModel.feeTypeIndex = getFeeTypeIndex();
         feesTypeCacheModel.name = getName();
         String name = feesTypeCacheModel.name;
@@ -668,6 +709,7 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
         private static final Function<InvocationHandler, FeesType> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _feeTypeIndex;
     private String _name;
     private String _description;
@@ -704,6 +746,7 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("FeeTypeIndex", _feeTypeIndex);
         _columnOriginalValues.put("Name", _name);
         _columnOriginalValues.put("Description", _description);
@@ -734,11 +777,12 @@ public class FeesTypeModelImpl extends BaseModelImpl<FeesType> implements FeesTy
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("FeeTypeIndex", 1L);
-        columnBitmasks.put("Name", 2L);
-        columnBitmasks.put("Description", 4L);
-        columnBitmasks.put("GLCode", 8L);
-        columnBitmasks.put("FeeCategory", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("FeeTypeIndex", 2L);
+        columnBitmasks.put("Name", 4L);
+        columnBitmasks.put("Description", 8L);
+        columnBitmasks.put("GLCode", 16L);
+        columnBitmasks.put("FeeCategory", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

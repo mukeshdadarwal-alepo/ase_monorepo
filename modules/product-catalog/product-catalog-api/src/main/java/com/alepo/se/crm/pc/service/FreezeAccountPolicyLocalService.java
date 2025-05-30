@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.FreezeAccountPolicy;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface FreezeAccountPolicyLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -238,11 +239,13 @@ public interface FreezeAccountPolicyLocalService extends BaseLocalService, Persi
 
 
     /**
-     * This method is used to fetch all Active Freeze Policies.
+     * Retrieves a list of all active freeze account policies.
      *
-     * @param active
-     * @return
-     * @throws SystemException
+     * This method queries the database to find all FreezeAccountPolicy instances that are
+     * currently active and returns them in a list.
+     *
+     * @return A list of FreezeAccountPolicy objects representing the active
+     *         policies. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<FreezeAccountPolicy> getActiveFreezePolicies();
@@ -281,11 +284,14 @@ public interface FreezeAccountPolicyLocalService extends BaseLocalService, Persi
 
 
     /**
-     * This method is used to fetch Freeze Account policy.
+     * Fetches the freeze account policy.
      *
-     * @param active
-     * @return
-     * @throws SystemException
+     * This method retrieves the current freeze account policy from the database. If
+     * multiple policies exist, it should define the logic to determine which policy is
+     * applicable, typically the most recently added or updated.
+     *
+     * @return The FreezeAccountPolicy object, or null if no policy is
+     *         found. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public FreezeAccountPolicy getFreezeAccountPolicy();

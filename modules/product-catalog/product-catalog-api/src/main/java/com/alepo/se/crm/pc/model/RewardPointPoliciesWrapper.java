@@ -43,6 +43,7 @@ public class RewardPointPoliciesWrapper extends BaseModelWrapper<RewardPointPoli
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("rewardPointPolicyIndex", getRewardPointPolicyIndex());
         attributes.put("planIndex", getPlanIndex());
         attributes.put("rewardPoints", getRewardPoints());
@@ -54,6 +55,11 @@ public class RewardPointPoliciesWrapper extends BaseModelWrapper<RewardPointPoli
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long rewardPointPolicyIndex = (Long) attributes.get("rewardPointPolicyIndex");
         if (rewardPointPolicyIndex != null)
         {
@@ -86,6 +92,18 @@ public class RewardPointPoliciesWrapper extends BaseModelWrapper<RewardPointPoli
     public float getAmount()
     {
         return model.getAmount();
+    }
+
+
+    /**
+     * Returns the company ID of this reward point policies.
+     *
+     * @return the company ID of this reward point policies
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -153,6 +171,18 @@ public class RewardPointPoliciesWrapper extends BaseModelWrapper<RewardPointPoli
     public void setAmount(float amount)
     {
         model.setAmount(amount);
+    }
+
+
+    /**
+     * Sets the company ID of this reward point policies.
+     *
+     * @param companyId the company ID of this reward point policies
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

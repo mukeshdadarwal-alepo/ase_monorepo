@@ -64,8 +64,10 @@ public class CreditTransferPolicyCacheModel implements CacheModel<CreditTransfer
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(27);
-        sb.append("{creditTransferPolicyIndex=");
+        StringBundler sb = new StringBundler(29);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", creditTransferPolicyIndex=");
         sb.append(creditTransferPolicyIndex);
         sb.append(", policyName=");
         sb.append(policyName);
@@ -100,6 +102,7 @@ public class CreditTransferPolicyCacheModel implements CacheModel<CreditTransfer
     public CreditTransferPolicy toEntityModel()
     {
         CreditTransferPolicyImpl creditTransferPolicyImpl = new CreditTransferPolicyImpl();
+        creditTransferPolicyImpl.setCompanyId(companyId);
         creditTransferPolicyImpl.setCreditTransferPolicyIndex(creditTransferPolicyIndex);
         if (policyName == null)
         {
@@ -177,6 +180,7 @@ public class CreditTransferPolicyCacheModel implements CacheModel<CreditTransfer
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         creditTransferPolicyIndex = objectInput.readLong();
         policyName = objectInput.readUTF();
         allowedPlanIndex = objectInput.readUTF();
@@ -196,6 +200,7 @@ public class CreditTransferPolicyCacheModel implements CacheModel<CreditTransfer
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(creditTransferPolicyIndex);
         if (policyName == null)
         {
@@ -253,6 +258,7 @@ public class CreditTransferPolicyCacheModel implements CacheModel<CreditTransfer
         }
     }
 
+    public long companyId;
     public long creditTransferPolicyIndex;
     public String policyName;
     public String allowedPlanIndex;

@@ -33,6 +33,7 @@ public class CreditTransferLimitsSoap implements Serializable
     public static CreditTransferLimitsSoap toSoapModel(CreditTransferLimits model)
     {
         CreditTransferLimitsSoap soapModel = new CreditTransferLimitsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setCreditTransferLimitIndex(model.getCreditTransferLimitIndex());
         soapModel.setCreditTransferPolicyIndex(model.getCreditTransferPolicyIndex());
         soapModel.setBankTypeIndex(model.getBankTypeIndex());
@@ -114,6 +115,18 @@ public class CreditTransferLimitsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setCreditTransferLimitIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -380,6 +393,7 @@ public class CreditTransferLimitsSoap implements Serializable
         _customDate5 = customDate5;
     }
 
+    private long _companyId;
     private long _creditTransferLimitIndex;
     private Long _creditTransferPolicyIndex;
     private Long _bankTypeIndex;

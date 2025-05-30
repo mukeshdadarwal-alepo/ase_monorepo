@@ -139,21 +139,22 @@ public class ServiceParametersUtil
 
     /**
      * Returns all the service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service parameterses
      */
-    public static List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex)
+    public static List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        return getPersistence().findByOverridenAllParameter(serviceIndex, serviceOptionIndex);
+        return getPersistence().findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -168,19 +169,20 @@ public class ServiceParametersUtil
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @return the range of matching service parameterses
      */
-    public static List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, int start, int end)
+    public static List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByOverridenAllParameter(serviceIndex, serviceOptionIndex, start, end);
+        return getPersistence().findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -195,22 +197,23 @@ public class ServiceParametersUtil
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching service parameterses
      */
-    public static List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, int start, int end,
+    public static List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().findByOverridenAllParameter(serviceIndex, serviceOptionIndex, start, end, orderByComparator);
+        return getPersistence().findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -225,6 +228,7 @@ public class ServiceParametersUtil
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -232,94 +236,101 @@ public class ServiceParametersUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service parameterses
      */
-    public static List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, int start, int end,
+    public static List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByOverridenAllParameter(serviceIndex, serviceOptionIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId, start, end, orderByComparator,
+                useFinderCache);
     }
 
 
     /**
      * Returns the first service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findByOverridenAllParameter_First(int serviceIndex, int serviceOptionIndex,
+    public static ServiceParameters findByOverridenAllParameter_First(int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByOverridenAllParameter_First(serviceIndex, serviceOptionIndex, orderByComparator);
+        return getPersistence().findByOverridenAllParameter_First(serviceIndex, serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
-    public static ServiceParameters fetchByOverridenAllParameter_First(int serviceIndex, int serviceOptionIndex,
+    public static ServiceParameters fetchByOverridenAllParameter_First(int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().fetchByOverridenAllParameter_First(serviceIndex, serviceOptionIndex, orderByComparator);
+        return getPersistence().fetchByOverridenAllParameter_First(serviceIndex, serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findByOverridenAllParameter_Last(int serviceIndex, int serviceOptionIndex,
+    public static ServiceParameters findByOverridenAllParameter_Last(int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByOverridenAllParameter_Last(serviceIndex, serviceOptionIndex, orderByComparator);
+        return getPersistence().findByOverridenAllParameter_Last(serviceIndex, serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
-    public static ServiceParameters fetchByOverridenAllParameter_Last(int serviceIndex, int serviceOptionIndex,
+    public static ServiceParameters fetchByOverridenAllParameter_Last(int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().fetchByOverridenAllParameter_Last(serviceIndex, serviceOptionIndex, orderByComparator);
+        return getPersistence().fetchByOverridenAllParameter_Last(serviceIndex, serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the service parameterses before and after the current service parameters in
-     * the ordered set where serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * the ordered set where serviceIndex = &#63; and serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the primary key of the current service parameters
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service parameters
@@ -327,225 +338,244 @@ public class ServiceParametersUtil
      *             key could not be found
      */
     public static ServiceParameters[] findByOverridenAllParameter_PrevAndNext(long serviceParameterIndex, int serviceIndex, int serviceOptionIndex,
-            OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
+            long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByOverridenAllParameter_PrevAndNext(serviceParameterIndex, serviceIndex, serviceOptionIndex, orderByComparator);
+        return getPersistence().findByOverridenAllParameter_PrevAndNext(serviceParameterIndex, serviceIndex, serviceOptionIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Removes all the service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63; from the database.
+     * serviceOptionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      */
-    public static void removeByOverridenAllParameter(int serviceIndex, int serviceOptionIndex)
+    public static void removeByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        getPersistence().removeByOverridenAllParameter(serviceIndex, serviceOptionIndex);
+        getPersistence().removeByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns the number of service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
-    public static int countByOverridenAllParameter(int serviceIndex, int serviceOptionIndex)
+    public static int countByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        return getPersistence().countByOverridenAllParameter(serviceIndex, serviceOptionIndex);
+        return getPersistence().countByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns the service parameters where parameterName = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; or throws a
+     * and serviceOptionIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchServiceParametersException</code> if it could not be found.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex)
+    public static ServiceParameters findByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex);
+        return getPersistence().findByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns the service parameters where parameterName = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; or returns <code>null</code> if it could not be
-     * found. Uses the finder cache.
+     * and serviceOptionIndex = &#63; and companyId = &#63; or returns <code>null</code>
+     * if it could not be found. Uses the finder cache.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service parameters, or <code>null</code> if a matching service
      *         parameters could not be found
      */
-    public static ServiceParameters fetchByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex)
+    public static ServiceParameters fetchByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        return getPersistence().fetchByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex);
+        return getPersistence().fetchByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns the service parameters where parameterName = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; or returns <code>null</code> if it could not be
-     * found, optionally using the finder cache.
+     * and serviceOptionIndex = &#63; and companyId = &#63; or returns <code>null</code>
+     * if it could not be found, optionally using the finder cache.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching service parameters, or <code>null</code> if a matching service
      *         parameters could not be found
      */
-    public static ServiceParameters fetchByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex,
+    public static ServiceParameters fetchByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId,
             boolean useFinderCache)
     {
-        return getPersistence().fetchByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, useFinderCache);
+        return getPersistence().fetchByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the service parameters where parameterName = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; from the database.
+     * and serviceOptionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the service parameters that was removed
      */
-    public static ServiceParameters removeByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex)
+    public static ServiceParameters removeByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().removeByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex);
+        return getPersistence().removeByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns the number of service parameterses where parameterName = &#63; and
-     * serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
-    public static int countByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex)
+    public static int countByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        return getPersistence().countByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex);
+        return getPersistence().countByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns the service parameters where serviceIndex = &#63; and serviceOptionIndex =
-     * &#63; and serviceTransactionColumn = &#63; or throws a
+     * &#63; and serviceTransactionColumn = &#63; and companyId = &#63; or throws a
      * <code>NoSuchServiceParametersException</code> if it could not be found.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @return the matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn)
-            throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
+    public static ServiceParameters findByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn,
+            long companyId) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn);
+        return getPersistence().findByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId);
     }
 
 
     /**
      * Returns the service parameters where serviceIndex = &#63; and serviceOptionIndex =
-     * &#63; and serviceTransactionColumn = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * &#63; and serviceTransactionColumn = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @return the matching service parameters, or <code>null</code> if a matching service
      *         parameters could not be found
      */
-    public static ServiceParameters fetchByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn)
+    public static ServiceParameters fetchByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn,
+            long companyId)
     {
-        return getPersistence().fetchByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn);
+        return getPersistence().fetchByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId);
     }
 
 
     /**
      * Returns the service parameters where serviceIndex = &#63; and serviceOptionIndex =
-     * &#63; and serviceTransactionColumn = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * &#63; and serviceTransactionColumn = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching service parameters, or <code>null</code> if a matching service
      *         parameters could not be found
      */
     public static ServiceParameters fetchByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn,
-            boolean useFinderCache)
+            long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, useFinderCache);
+        return getPersistence().fetchByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the service parameters where serviceIndex = &#63; and serviceOptionIndex =
-     * &#63; and serviceTransactionColumn = &#63; from the database.
+     * &#63; and serviceTransactionColumn = &#63; and companyId = &#63; from the database.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @return the service parameters that was removed
      */
-    public static ServiceParameters removeByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn)
-            throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
+    public static ServiceParameters removeByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn,
+            long companyId) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().removeByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn);
+        return getPersistence().removeByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId);
     }
 
 
     /**
      * Returns the number of service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63; and serviceTransactionColumn = &#63;.
+     * serviceOptionIndex = &#63; and serviceTransactionColumn = &#63; and companyId =
+     * &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
-    public static int countByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn)
+    public static int countByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn, long companyId)
     {
-        return getPersistence().countByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn);
+        return getPersistence().countByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId);
     }
 
 
     /**
-     * Returns all the service parameterses where inventoryTypeIndex = &#63;.
+     * Returns all the service parameterses where inventoryTypeIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching service parameterses
      */
-    public static List<ServiceParameters> findByInventoryType(int inventoryTypeIndex)
+    public static List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        return getPersistence().findByInventoryType(inventoryTypeIndex);
+        return getPersistence().findByInventoryType(inventoryTypeIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the service parameterses where inventoryTypeIndex = &#63;.
+     * Returns a range of all the service parameterses where inventoryTypeIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -559,19 +589,20 @@ public class ServiceParametersUtil
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @return the range of matching service parameterses
      */
-    public static List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, int start, int end)
+    public static List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByInventoryType(inventoryTypeIndex, start, end);
+        return getPersistence().findByInventoryType(inventoryTypeIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -585,22 +616,23 @@ public class ServiceParametersUtil
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching service parameterses
      */
-    public static List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, int start, int end,
+    public static List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().findByInventoryType(inventoryTypeIndex, start, end, orderByComparator);
+        return getPersistence().findByInventoryType(inventoryTypeIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -614,6 +646,7 @@ public class ServiceParametersUtil
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -621,138 +654,151 @@ public class ServiceParametersUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service parameterses
      */
-    public static List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, int start, int end,
+    public static List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByInventoryType(inventoryTypeIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByInventoryType(inventoryTypeIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first service parameters in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findByInventoryType_First(int inventoryTypeIndex, OrderByComparator<ServiceParameters> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
+    public static ServiceParameters findByInventoryType_First(int inventoryTypeIndex, long companyId,
+            OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByInventoryType_First(inventoryTypeIndex, orderByComparator);
+        return getPersistence().findByInventoryType_First(inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first service parameters in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
-    public static ServiceParameters fetchByInventoryType_First(int inventoryTypeIndex, OrderByComparator<ServiceParameters> orderByComparator)
+    public static ServiceParameters fetchByInventoryType_First(int inventoryTypeIndex, long companyId,
+            OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().fetchByInventoryType_First(inventoryTypeIndex, orderByComparator);
+        return getPersistence().fetchByInventoryType_First(inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service parameters in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findByInventoryType_Last(int inventoryTypeIndex, OrderByComparator<ServiceParameters> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
+    public static ServiceParameters findByInventoryType_Last(int inventoryTypeIndex, long companyId,
+            OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByInventoryType_Last(inventoryTypeIndex, orderByComparator);
+        return getPersistence().findByInventoryType_Last(inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service parameters in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
-    public static ServiceParameters fetchByInventoryType_Last(int inventoryTypeIndex, OrderByComparator<ServiceParameters> orderByComparator)
+    public static ServiceParameters fetchByInventoryType_Last(int inventoryTypeIndex, long companyId,
+            OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().fetchByInventoryType_Last(inventoryTypeIndex, orderByComparator);
+        return getPersistence().fetchByInventoryType_Last(inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the service parameterses before and after the current service parameters in
-     * the ordered set where inventoryTypeIndex = &#63;.
+     * the ordered set where inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the primary key of the current service parameters
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service parameters
      * @throws NoSuchServiceParametersException if a service parameters with the primary
      *             key could not be found
      */
-    public static ServiceParameters[] findByInventoryType_PrevAndNext(long serviceParameterIndex, int inventoryTypeIndex,
+    public static ServiceParameters[] findByInventoryType_PrevAndNext(long serviceParameterIndex, int inventoryTypeIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByInventoryType_PrevAndNext(serviceParameterIndex, inventoryTypeIndex, orderByComparator);
+        return getPersistence().findByInventoryType_PrevAndNext(serviceParameterIndex, inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the service parameterses where inventoryTypeIndex = &#63; from the
-     * database.
+     * Removes all the service parameterses where inventoryTypeIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      */
-    public static void removeByInventoryType(int inventoryTypeIndex)
+    public static void removeByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        getPersistence().removeByInventoryType(inventoryTypeIndex);
+        getPersistence().removeByInventoryType(inventoryTypeIndex, companyId);
     }
 
 
     /**
-     * Returns the number of service parameterses where inventoryTypeIndex = &#63;.
+     * Returns the number of service parameterses where inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
-    public static int countByInventoryType(int inventoryTypeIndex)
+    public static int countByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        return getPersistence().countByInventoryType(inventoryTypeIndex);
+        return getPersistence().countByInventoryType(inventoryTypeIndex, companyId);
     }
 
 
     /**
-     * Returns all the service parameterses where serviceIdentifier = &#63;.
+     * Returns all the service parameterses where serviceIdentifier = &#63; and companyId
+     * = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @return the matching service parameterses
      */
-    public static List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier)
+    public static List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId)
     {
-        return getPersistence().findBySubscriptionIdentifierParameter(serviceIdentifier);
+        return getPersistence().findBySubscriptionIdentifierParameter(serviceIdentifier, companyId);
     }
 
 
     /**
-     * Returns a range of all the service parameterses where serviceIdentifier = &#63;.
+     * Returns a range of all the service parameterses where serviceIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -766,19 +812,20 @@ public class ServiceParametersUtil
      * </p>
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @return the range of matching service parameterses
      */
-    public static List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, int start, int end)
+    public static List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriptionIdentifierParameter(serviceIdentifier, start, end);
+        return getPersistence().findBySubscriptionIdentifierParameter(serviceIdentifier, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -792,22 +839,23 @@ public class ServiceParametersUtil
      * </p>
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching service parameterses
      */
-    public static List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, int start, int end,
+    public static List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().findBySubscriptionIdentifierParameter(serviceIdentifier, start, end, orderByComparator);
+        return getPersistence().findBySubscriptionIdentifierParameter(serviceIdentifier, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -821,6 +869,7 @@ public class ServiceParametersUtil
      * </p>
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -828,89 +877,94 @@ public class ServiceParametersUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service parameterses
      */
-    public static List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, int start, int end,
+    public static List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriptionIdentifierParameter(serviceIdentifier, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriptionIdentifierParameter(serviceIdentifier, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first service parameters in the ordered set where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findBySubscriptionIdentifierParameter_First(boolean serviceIdentifier,
+    public static ServiceParameters findBySubscriptionIdentifierParameter_First(boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findBySubscriptionIdentifierParameter_First(serviceIdentifier, orderByComparator);
+        return getPersistence().findBySubscriptionIdentifierParameter_First(serviceIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first service parameters in the ordered set where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
-    public static ServiceParameters fetchBySubscriptionIdentifierParameter_First(boolean serviceIdentifier,
+    public static ServiceParameters fetchBySubscriptionIdentifierParameter_First(boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().fetchBySubscriptionIdentifierParameter_First(serviceIdentifier, orderByComparator);
+        return getPersistence().fetchBySubscriptionIdentifierParameter_First(serviceIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service parameters in the ordered set where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findBySubscriptionIdentifierParameter_Last(boolean serviceIdentifier,
+    public static ServiceParameters findBySubscriptionIdentifierParameter_Last(boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findBySubscriptionIdentifierParameter_Last(serviceIdentifier, orderByComparator);
+        return getPersistence().findBySubscriptionIdentifierParameter_Last(serviceIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service parameters in the ordered set where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
-    public static ServiceParameters fetchBySubscriptionIdentifierParameter_Last(boolean serviceIdentifier,
+    public static ServiceParameters fetchBySubscriptionIdentifierParameter_Last(boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().fetchBySubscriptionIdentifierParameter_Last(serviceIdentifier, orderByComparator);
+        return getPersistence().fetchBySubscriptionIdentifierParameter_Last(serviceIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the service parameterses before and after the current service parameters in
-     * the ordered set where serviceIdentifier = &#63;.
+     * the ordered set where serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the primary key of the current service parameters
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service parameters
@@ -918,53 +972,59 @@ public class ServiceParametersUtil
      *             key could not be found
      */
     public static ServiceParameters[] findBySubscriptionIdentifierParameter_PrevAndNext(long serviceParameterIndex, boolean serviceIdentifier,
-            OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
+            long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findBySubscriptionIdentifierParameter_PrevAndNext(serviceParameterIndex, serviceIdentifier, orderByComparator);
+        return getPersistence().findBySubscriptionIdentifierParameter_PrevAndNext(serviceParameterIndex, serviceIdentifier, companyId,
+                orderByComparator);
     }
 
 
     /**
-     * Removes all the service parameterses where serviceIdentifier = &#63; from the
-     * database.
+     * Removes all the service parameterses where serviceIdentifier = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      */
-    public static void removeBySubscriptionIdentifierParameter(boolean serviceIdentifier)
+    public static void removeBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId)
     {
-        getPersistence().removeBySubscriptionIdentifierParameter(serviceIdentifier);
+        getPersistence().removeBySubscriptionIdentifierParameter(serviceIdentifier, companyId);
     }
 
 
     /**
-     * Returns the number of service parameterses where serviceIdentifier = &#63;.
+     * Returns the number of service parameterses where serviceIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
-    public static int countBySubscriptionIdentifierParameter(boolean serviceIdentifier)
+    public static int countBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId)
     {
-        return getPersistence().countBySubscriptionIdentifierParameter(serviceIdentifier);
+        return getPersistence().countBySubscriptionIdentifierParameter(serviceIdentifier, companyId);
     }
 
 
     /**
      * Returns all the service parameterses where serviceIndex = &#63; and
-     * serviceIdentifier = &#63;.
+     * serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @return the matching service parameterses
      */
-    public static List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier)
+    public static List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId)
     {
-        return getPersistence().findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier);
+        return getPersistence().findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId);
     }
 
 
     /**
      * Returns a range of all the service parameterses where serviceIndex = &#63; and
-     * serviceIdentifier = &#63;.
+     * serviceIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -979,20 +1039,21 @@ public class ServiceParametersUtil
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @return the range of matching service parameterses
      */
-    public static List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, int start,
-            int end)
+    public static List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId,
+            int start, int end)
     {
-        return getPersistence().findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, start, end);
+        return getPersistence().findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1007,22 +1068,24 @@ public class ServiceParametersUtil
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching service parameterses
      */
-    public static List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, int start,
-            int end, OrderByComparator<ServiceParameters> orderByComparator)
+    public static List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId,
+            int start, int end, OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, start, end, orderByComparator);
+        return getPersistence().findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId, start, end,
+                orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1037,6 +1100,7 @@ public class ServiceParametersUtil
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1044,95 +1108,101 @@ public class ServiceParametersUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service parameterses
      */
-    public static List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, int start,
-            int end, OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
+    public static List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId,
+            int start, int end, OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, start, end, orderByComparator,
-                useFinderCache);
+        return getPersistence().findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId, start, end,
+                orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findByServiceAndSubscriptionIdentifierParameter_First(int serviceIndex, boolean serviceIdentifier,
+    public static ServiceParameters findByServiceAndSubscriptionIdentifierParameter_First(int serviceIndex, boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByServiceAndSubscriptionIdentifierParameter_First(serviceIndex, serviceIdentifier, orderByComparator);
+        return getPersistence().findByServiceAndSubscriptionIdentifierParameter_First(serviceIndex, serviceIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
     public static ServiceParameters fetchByServiceAndSubscriptionIdentifierParameter_First(int serviceIndex, boolean serviceIdentifier,
-            OrderByComparator<ServiceParameters> orderByComparator)
+            long companyId, OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().fetchByServiceAndSubscriptionIdentifierParameter_First(serviceIndex, serviceIdentifier, orderByComparator);
+        return getPersistence().fetchByServiceAndSubscriptionIdentifierParameter_First(serviceIndex, serviceIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
-    public static ServiceParameters findByServiceAndSubscriptionIdentifierParameter_Last(int serviceIndex, boolean serviceIdentifier,
+    public static ServiceParameters findByServiceAndSubscriptionIdentifierParameter_Last(int serviceIndex, boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
-        return getPersistence().findByServiceAndSubscriptionIdentifierParameter_Last(serviceIndex, serviceIdentifier, orderByComparator);
+        return getPersistence().findByServiceAndSubscriptionIdentifierParameter_Last(serviceIndex, serviceIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
-    public static ServiceParameters fetchByServiceAndSubscriptionIdentifierParameter_Last(int serviceIndex, boolean serviceIdentifier,
+    public static ServiceParameters fetchByServiceAndSubscriptionIdentifierParameter_Last(int serviceIndex, boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return getPersistence().fetchByServiceAndSubscriptionIdentifierParameter_Last(serviceIndex, serviceIdentifier, orderByComparator);
+        return getPersistence().fetchByServiceAndSubscriptionIdentifierParameter_Last(serviceIndex, serviceIdentifier, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the service parameterses before and after the current service parameters in
-     * the ordered set where serviceIndex = &#63; and serviceIdentifier = &#63;.
+     * the ordered set where serviceIndex = &#63; and serviceIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the primary key of the current service parameters
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service parameters
@@ -1140,38 +1210,239 @@ public class ServiceParametersUtil
      *             key could not be found
      */
     public static ServiceParameters[] findByServiceAndSubscriptionIdentifierParameter_PrevAndNext(long serviceParameterIndex, int serviceIndex,
-            boolean serviceIdentifier, OrderByComparator<ServiceParameters> orderByComparator)
+            boolean serviceIdentifier, long companyId, OrderByComparator<ServiceParameters> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
     {
         return getPersistence().findByServiceAndSubscriptionIdentifierParameter_PrevAndNext(serviceParameterIndex, serviceIndex, serviceIdentifier,
-                orderByComparator);
+                companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the service parameterses where serviceIndex = &#63; and
-     * serviceIdentifier = &#63; from the database.
+     * serviceIdentifier = &#63; and companyId = &#63; from the database.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      */
-    public static void removeByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier)
+    public static void removeByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId)
     {
-        getPersistence().removeByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier);
+        getPersistence().removeByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId);
     }
 
 
     /**
      * Returns the number of service parameterses where serviceIndex = &#63; and
-     * serviceIdentifier = &#63;.
+     * serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
-    public static int countByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier)
+    public static int countByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId)
     {
-        return getPersistence().countByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier);
+        return getPersistence().countByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId);
+    }
+
+
+    /**
+     * Returns all the service parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching service parameterses
+     */
+    public static List<ServiceParameters> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the service parameterses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service parameterses
+     * @param end the upper bound of the range of service parameterses (not inclusive)
+     * @return the range of matching service parameterses
+     */
+    public static List<ServiceParameters> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service parameterses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service parameterses
+     * @param end the upper bound of the range of service parameterses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching service parameterses
+     */
+    public static List<ServiceParameters> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServiceParameters> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service parameterses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service parameterses
+     * @param end the upper bound of the range of service parameterses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching service parameterses
+     */
+    public static List<ServiceParameters> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServiceParameters> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first service parameters in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service parameters
+     * @throws NoSuchServiceParametersException if a matching service parameters could not
+     *             be found
+     */
+    public static ServiceParameters findByCompanyId_First(long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first service parameters in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service parameters, or <code>null</code> if a matching
+     *         service parameters could not be found
+     */
+    public static ServiceParameters fetchByCompanyId_First(long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service parameters in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service parameters
+     * @throws NoSuchServiceParametersException if a matching service parameters could not
+     *             be found
+     */
+    public static ServiceParameters findByCompanyId_Last(long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service parameters in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service parameters, or <code>null</code> if a matching
+     *         service parameters could not be found
+     */
+    public static ServiceParameters fetchByCompanyId_Last(long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the service parameterses before and after the current service parameters in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param serviceParameterIndex the primary key of the current service parameters
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next service parameters
+     * @throws NoSuchServiceParametersException if a service parameters with the primary
+     *             key could not be found
+     */
+    public static ServiceParameters[] findByCompanyId_PrevAndNext(long serviceParameterIndex, long companyId,
+            OrderByComparator<ServiceParameters> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServiceParametersException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(serviceParameterIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the service parameterses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of service parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching service parameterses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

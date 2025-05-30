@@ -65,9 +65,10 @@ public interface ServiceAllowance extends PersistedModel, ServiceAllowanceModel
 
 
     /**
-     * Returns the integer value for boolean field.
+     * Retrieves the unlimited service allowance status.
      *
-     * @return int
+     * @return An integer representing the unlimited status, typically 0 for not unlimited
+     *         and 1 for unlimited. @AIGeneratedComment.
      */
     public int getUnlimited();
 }

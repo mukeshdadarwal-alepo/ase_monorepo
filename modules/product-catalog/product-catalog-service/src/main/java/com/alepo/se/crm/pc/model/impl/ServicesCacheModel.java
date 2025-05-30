@@ -62,8 +62,10 @@ public class ServicesCacheModel implements CacheModel<Services>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
-        sb.append("{serviceIndex=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serviceIndex=");
         sb.append(serviceIndex);
         sb.append(", serviceName=");
         sb.append(serviceName);
@@ -90,6 +92,7 @@ public class ServicesCacheModel implements CacheModel<Services>, Externalizable
     public Services toEntityModel()
     {
         ServicesImpl servicesImpl = new ServicesImpl();
+        servicesImpl.setCompanyId(companyId);
         servicesImpl.setServiceIndex(serviceIndex);
         if (serviceName == null)
         {
@@ -156,6 +159,7 @@ public class ServicesCacheModel implements CacheModel<Services>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serviceIndex = objectInput.readLong();
         serviceName = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -171,6 +175,7 @@ public class ServicesCacheModel implements CacheModel<Services>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serviceIndex);
         if (serviceName == null)
         {
@@ -231,6 +236,7 @@ public class ServicesCacheModel implements CacheModel<Services>, Externalizable
         }
     }
 
+    public long companyId;
     public long serviceIndex;
     public String serviceName;
     public String description;

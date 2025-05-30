@@ -40,6 +40,7 @@ public class UsageActivityRangeWrapper extends BaseModelWrapper<UsageActivityRan
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("activityRangeID", getActivityRangeID());
         attributes.put("activityID", getActivityID());
         attributes.put("activityRangePeriod", getActivityRangePeriod());
@@ -53,6 +54,11 @@ public class UsageActivityRangeWrapper extends BaseModelWrapper<UsageActivityRan
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long activityRangeID = (Long) attributes.get("activityRangeID");
         if (activityRangeID != null)
         {
@@ -119,6 +125,18 @@ public class UsageActivityRangeWrapper extends BaseModelWrapper<UsageActivityRan
     public String getActivityRangePeriod()
     {
         return model.getActivityRangePeriod();
+    }
+
+
+    /**
+     * Returns the company ID of this usage activity range.
+     *
+     * @return the company ID of this usage activity range
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -210,6 +228,18 @@ public class UsageActivityRangeWrapper extends BaseModelWrapper<UsageActivityRan
     public void setActivityRangePeriod(String activityRangePeriod)
     {
         model.setActivityRangePeriod(activityRangePeriod);
+    }
+
+
+    /**
+     * Sets the company ID of this usage activity range.
+     *
+     * @param companyId the company ID of this usage activity range
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

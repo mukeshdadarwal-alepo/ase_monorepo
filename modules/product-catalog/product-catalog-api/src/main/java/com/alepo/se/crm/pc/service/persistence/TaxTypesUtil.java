@@ -137,69 +137,271 @@ public class TaxTypesUtil
 
 
     /**
-     * Returns the tax types where name = &#63; or throws a
+     * Returns the tax types where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchTaxTypesException</code> if it could not be found.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching tax types
      * @throws NoSuchTaxTypesException if a matching tax types could not be found
      */
-    public static TaxTypes findByName(String name) throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesException
+    public static TaxTypes findByName(String name, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesException
     {
-        return getPersistence().findByName(name);
+        return getPersistence().findByName(name, companyId);
     }
 
 
     /**
-     * Returns the tax types where name = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the tax types where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching tax types, or <code>null</code> if a matching tax types could
      *         not be found
      */
-    public static TaxTypes fetchByName(String name)
+    public static TaxTypes fetchByName(String name, long companyId)
     {
-        return getPersistence().fetchByName(name);
+        return getPersistence().fetchByName(name, companyId);
     }
 
 
     /**
-     * Returns the tax types where name = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the tax types where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching tax types, or <code>null</code> if a matching tax types could
      *         not be found
      */
-    public static TaxTypes fetchByName(String name, boolean useFinderCache)
+    public static TaxTypes fetchByName(String name, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByName(name, useFinderCache);
+        return getPersistence().fetchByName(name, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the tax types where name = &#63; from the database.
+     * Removes the tax types where name = &#63; and companyId = &#63; from the database.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the tax types that was removed
      */
-    public static TaxTypes removeByName(String name) throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesException
+    public static TaxTypes removeByName(String name, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesException
     {
-        return getPersistence().removeByName(name);
+        return getPersistence().removeByName(name, companyId);
     }
 
 
     /**
-     * Returns the number of tax typeses where name = &#63;.
+     * Returns the number of tax typeses where name = &#63; and companyId = &#63;.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the number of matching tax typeses
      */
-    public static int countByName(String name)
+    public static int countByName(String name, long companyId)
     {
-        return getPersistence().countByName(name);
+        return getPersistence().countByName(name, companyId);
+    }
+
+
+    /**
+     * Returns all the tax typeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tax typeses
+     */
+    public static List<TaxTypes> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the tax typeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tax typeses
+     * @param end the upper bound of the range of tax typeses (not inclusive)
+     * @return the range of matching tax typeses
+     */
+    public static List<TaxTypes> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tax typeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tax typeses
+     * @param end the upper bound of the range of tax typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tax typeses
+     */
+    public static List<TaxTypes> findByCompanyId(long companyId, int start, int end, OrderByComparator<TaxTypes> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tax typeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tax typeses
+     * @param end the upper bound of the range of tax typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tax typeses
+     */
+    public static List<TaxTypes> findByCompanyId(long companyId, int start, int end, OrderByComparator<TaxTypes> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first tax types in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tax types
+     * @throws NoSuchTaxTypesException if a matching tax types could not be found
+     */
+    public static TaxTypes findByCompanyId_First(long companyId, OrderByComparator<TaxTypes> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first tax types in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tax types, or <code>null</code> if a matching tax types
+     *         could not be found
+     */
+    public static TaxTypes fetchByCompanyId_First(long companyId, OrderByComparator<TaxTypes> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tax types in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tax types
+     * @throws NoSuchTaxTypesException if a matching tax types could not be found
+     */
+    public static TaxTypes findByCompanyId_Last(long companyId, OrderByComparator<TaxTypes> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last tax types in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tax types, or <code>null</code> if a matching tax types
+     *         could not be found
+     */
+    public static TaxTypes fetchByCompanyId_Last(long companyId, OrderByComparator<TaxTypes> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the tax typeses before and after the current tax types in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param taxTypeIndex the primary key of the current tax types
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tax types
+     * @throws NoSuchTaxTypesException if a tax types with the primary key could not be
+     *             found
+     */
+    public static TaxTypes[] findByCompanyId_PrevAndNext(long taxTypeIndex, long companyId, OrderByComparator<TaxTypes> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchTaxTypesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(taxTypeIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the tax typeses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of tax typeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tax typeses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

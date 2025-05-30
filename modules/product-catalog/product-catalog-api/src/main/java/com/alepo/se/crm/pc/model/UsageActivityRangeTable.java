@@ -28,6 +28,7 @@ public class UsageActivityRangeTable extends BaseTable<UsageActivityRangeTable>
 {
 
     public static final UsageActivityRangeTable INSTANCE = new UsageActivityRangeTable();
+    public final Column<UsageActivityRangeTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<UsageActivityRangeTable, Long> activityRangeID = createColumn("ActivityRangeID", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<UsageActivityRangeTable, Integer> activityID = createColumn("ActivityID", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);

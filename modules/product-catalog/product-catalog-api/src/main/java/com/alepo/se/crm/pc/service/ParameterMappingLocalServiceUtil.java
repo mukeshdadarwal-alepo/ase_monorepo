@@ -65,6 +65,12 @@ public class ParameterMappingLocalServiceUtil
     }
 
 
+    /**
+     * Clears the cache holding ParameterMapping instances. This method should be called
+     * to remove all cached data when updates are made to the parameter mappings.
+     *
+     * @AIGeneratedComment.
+     */
     public static void clearCache()
     {
         getService().clearCache();
@@ -252,6 +258,16 @@ public class ParameterMappingLocalServiceUtil
     }
 
 
+    /**
+     * Finds a single ParameterMapping entry that matches both the provisioning target and
+     * service parameter indices. This method is intended for use cases where a unique
+     * parameter mapping is expected for the given criteria.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target.
+     * @param serviceParameterIndex The index of the service parameter.
+     * @return The ParameterMapping object if found, or null if no match is
+     *         found. @AIGeneratedComment.
+     */
     public static ParameterMapping findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
             throws SystemException
     {
@@ -259,6 +275,17 @@ public class ParameterMappingLocalServiceUtil
     }
 
 
+    /**
+     * Finds all ParameterMapping entries that are associated with a given service
+     * parameter index. This method is used when it is necessary to locate all parameter
+     * mappings that correspond to a particular service parameter.
+     *
+     * @param serviceParameterIndex The index of the service parameter to search for.
+     * @return A list of ParameterMapping objects associated with the service parameter
+     *         index.
+     * @throws SystemException If there is a problem querying the
+     *             datastore. @AIGeneratedComment.
+     */
     public static List<ParameterMapping> findByServiceParameter(long serviceParameterIndex) throws SystemException
     {
         return getService().findByServiceParameter(serviceParameterIndex);
@@ -302,12 +329,34 @@ public class ParameterMappingLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of ParameterMapping objects associated with a specific
+     * provisioning target. This method queries the cache or datastore using the
+     * provisioning target index to find all related parameter mappings.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target to look up.
+     * @return A list of ParameterMapping objects linked to the specified provisioning
+     *         target.
+     * @throws SystemException If there is an issue accessing the
+     *             datastore. @AIGeneratedComment.
+     */
     public static List<ParameterMapping> getParameterMappingByProvisioningTarget(long provisioningTargetIndex) throws SystemException
     {
         return getService().getParameterMappingByProvisioningTarget(provisioningTargetIndex);
     }
 
 
+    /**
+     * Retrieves a list of ParameterMapping objects based on a combination of provisioning
+     * target and service parameter indices. This method is useful for finding the
+     * specific set of parameter mappings that apply to both a given provisioning target
+     * and service parameter.
+     *
+     * @param provisioningTargetIndex The provisioning target index to match against.
+     * @param serviceParameterIndex The service parameter index to match against.
+     * @return A list of matching ParameterMapping objects, or an empty list if no matches
+     *         are found. @AIGeneratedComment.
+     */
     public static List<ParameterMapping> getParameterMappingByProvisioningTargetAndServiceParameter(long provisioningTargetIndex,
             long serviceParameterIndex) throws SystemException
     {

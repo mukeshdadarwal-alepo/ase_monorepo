@@ -78,6 +78,15 @@ public class AffiliatePlanLocalServiceUtil
     }
 
 
+    /**
+     * Creates a new mapping between an affiliate and a plan using the provided indices.
+     * This method is exposed publicly to allow the creation of new associations.
+     *
+     * @param planIndex The index of the plan to which the affiliate will be mapped.
+     * @param affiliateIndex The index of the affiliate to be mapped to the plan.
+     * @throws SystemException if there is an error during the mapping
+     *             creation. @AIGeneratedComment.
+     */
     public static void createAffiliatePlanMaping(long planIndex, String affiliateIndex) throws SystemException
     {
         getService().createAffiliatePlanMaping(planIndex, affiliateIndex);
@@ -295,6 +304,14 @@ public class AffiliatePlanLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of AffiliatePlan objects associated with the specified plan index.
+     *
+     * @param planIndex The index of the plan for which to retrieve the affiliate plans.
+     * @return A list of AffiliatePlan objects associated with the given plan index.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
+     */
     public static List<AffiliatePlan> getAffiliatePlans(long planIndex) throws SystemException
     {
         return getService().getAffiliatePlans(planIndex);
@@ -312,6 +329,14 @@ public class AffiliatePlanLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of affiliate IDs associated with the given plan index.
+     *
+     * @param planIndex The index of the plan for which to retrieve associated affiliates.
+     * @return A list of affiliate IDs associated with the plan index.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
+     */
     public static List<Long> getAffiliates(long planIndex) throws SystemException
     {
         return getService().getAffiliates(planIndex);
@@ -344,6 +369,15 @@ public class AffiliatePlanLocalServiceUtil
     }
 
 
+    /**
+     * Removes the mapping between an affiliate and a plan using the plan's index. This
+     * method deletes the association from the persistent store.
+     *
+     * @param planIndex The index of the plan for which the affiliate plan mapping should
+     *            be removed.
+     * @throws SystemException if there is an error performing the removal
+     *             operation. @AIGeneratedComment.
+     */
     public static void removeAffiliatePlanMapping(long planIndex) throws SystemException
     {
         getService().removeAffiliatePlanMapping(planIndex);

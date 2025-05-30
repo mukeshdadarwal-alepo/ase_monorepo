@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface CreditTransferLimitsModel extends BaseModel<CreditTransferLimits>
+public interface CreditTransferLimitsModel extends BaseModel<CreditTransferLimits>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface CreditTransferLimitsModel extends BaseModel<CreditTransferLimit
      * @param primaryKey the primary key of this credit transfer limits
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this credit transfer limits.
+     *
+     * @return the company ID of this credit transfer limits
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this credit transfer limits.
+     *
+     * @param companyId the company ID of this credit transfer limits
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

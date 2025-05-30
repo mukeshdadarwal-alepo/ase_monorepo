@@ -30,6 +30,7 @@ public class ContractTable extends BaseTable<ContractTable>
 {
 
     public static final ContractTable INSTANCE = new ContractTable();
+    public final Column<ContractTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ContractTable, Long> contractIndex = createColumn("ContractIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ContractTable, String> name = createColumn("Name", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ContractTable, String> description = createColumn("Description", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

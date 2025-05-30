@@ -30,6 +30,7 @@ public class ServiceOptionsTable extends BaseTable<ServiceOptionsTable>
 {
 
     public static final ServiceOptionsTable INSTANCE = new ServiceOptionsTable();
+    public final Column<ServiceOptionsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ServiceOptionsTable, Long> serviceOptionIndex = createColumn("ServiceOptionIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ServiceOptionsTable, Integer> serviceIndex = createColumn("ServiceIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);

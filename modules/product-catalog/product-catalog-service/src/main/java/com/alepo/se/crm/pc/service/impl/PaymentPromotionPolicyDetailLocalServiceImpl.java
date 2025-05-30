@@ -5,6 +5,7 @@ import com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail;
 import com.alepo.se.crm.pc.service.base.PaymentPromotionPolicyDetailLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -52,7 +53,7 @@ public class PaymentPromotionPolicyDetailLocalServiceImpl extends PaymentPromoti
      */
     public List<PaymentPromotionPolicyDetail> getPaymentPromotionPolicyDetailByPromotionIndex(long promotionIndex) throws SystemException
     {
-        return this.paymentPromotionPolicyDetailPersistence.findByPromotionIndex(promotionIndex);
+        return this.paymentPromotionPolicyDetailPersistence.findByPromotionIndex(promotionIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -72,7 +73,8 @@ public class PaymentPromotionPolicyDetailLocalServiceImpl extends PaymentPromoti
     {
         try
         {
-            return this.paymentPromotionPolicyDetailPersistence.findByPromotionAndDetail(promotionDetailIndex, promotionIndex);
+            return this.paymentPromotionPolicyDetailPersistence.findByPromotionAndDetail(promotionDetailIndex, promotionIndex,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchPaymentPromotionPolicyDetailException e)
         {
@@ -93,7 +95,8 @@ public class PaymentPromotionPolicyDetailLocalServiceImpl extends PaymentPromoti
      */
     public void deletePaymentPromotionPolicyDetailByPromotionIndex(long promotionIndex) throws SystemException
     {
-        List<PaymentPromotionPolicyDetail> findByPromotionDetails = this.paymentPromotionPolicyDetailPersistence.findByPromotionIndex(promotionIndex);
+        List<PaymentPromotionPolicyDetail> findByPromotionDetails = this.paymentPromotionPolicyDetailPersistence.findByPromotionIndex(promotionIndex,
+                CompanyThreadLocal.getCompanyId());
         for (PaymentPromotionPolicyDetail paymentPromotionPolicyDetail : findByPromotionDetails)
         {
             deletePaymentPromotionPolicyDetail(paymentPromotionPolicyDetail);

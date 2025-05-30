@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.Contract;
 import com.alepo.se.crm.pc.model.PlanContractMapping;
 
@@ -48,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface PlanContractMappingLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -80,6 +81,17 @@ public interface PlanContractMappingLocalService extends BaseLocalService, Persi
     public PlanContractMapping addPlanContractMapping(PlanContractMapping planContractMapping);
 
 
+    /**
+     * Creates an association between a plan and a contract in the system. This method
+     * takes a plan index and a contract object and associates the two within the system's
+     * database. If the association fails, a SystemException is thrown.
+     *
+     * @param planIndex The index of the plan to associate with a contract.
+     * @param contractObj The contract object to associate with the plan.
+     * @return The newly created PlanContractMapping object representing the association.
+     * @throws SystemException if there is an error during the creation of the
+     *             association. @AIGeneratedComment.
+     */
     public PlanContractMapping createContractAssociationWithPlan(long planIndex, Contract contractObj) throws SystemException;
 
 
@@ -237,6 +249,16 @@ public interface PlanContractMappingLocalService extends BaseLocalService, Persi
     public PlanContractMapping fetchPlanContractMapping(long planContractMappingIndex);
 
 
+    /**
+     * Finds all plan-contract mappings for a given plan index. This method is used to
+     * retrieve all mappings between plans and contracts that correspond to the specified
+     * plan index. If there is an issue accessing the data, a SystemException is thrown.
+     *
+     * @param planIndex The plan index for which to find associated contract mappings.
+     * @return A list of PlanContractMapping objects for the specified plan index.
+     * @throws SystemException if there is a problem accessing the mappings in the
+     *             database. @AIGeneratedComment.
+     */
     public List<PlanContractMapping> findByPlan(long planIndex) throws SystemException;
 
 
@@ -244,6 +266,15 @@ public interface PlanContractMappingLocalService extends BaseLocalService, Persi
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Retrieves a list of contracts associated with a given plan index. This method
+     * queries the database to find all contracts linked to the specified plan. It is
+     * useful for understanding the contractual obligations tied to a plan.
+     *
+     * @param planIndex The index of the plan for which to retrieve associated contracts.
+     * @return A list of Contract objects associated with the specified plan
+     *         index. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<Contract> getContractsByPlan(long planIndex);
 

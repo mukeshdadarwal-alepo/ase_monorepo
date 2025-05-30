@@ -43,85 +43,94 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      */
     /**
      * Returns the plan service options where planIndex = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; or throws a
+     * and serviceOptionIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchPlanServiceOptionsException</code> if it could not be found.
      *
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching plan service options
      * @throws NoSuchPlanServiceOptionsException if a matching plan service options could
      *             not be found
      */
-    public PlanServiceOptions findByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex)
+    public PlanServiceOptions findByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex, long companyId)
             throws NoSuchPlanServiceOptionsException;
 
 
     /**
      * Returns the plan service options where planIndex = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; or returns <code>null</code> if it could not be
-     * found. Uses the finder cache.
+     * and serviceOptionIndex = &#63; and companyId = &#63; or returns <code>null</code>
+     * if it could not be found. Uses the finder cache.
      *
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching plan service options, or <code>null</code> if a matching plan
      *         service options could not be found
      */
-    public PlanServiceOptions fetchByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex);
+    public PlanServiceOptions fetchByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex, long companyId);
 
 
     /**
      * Returns the plan service options where planIndex = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; or returns <code>null</code> if it could not be
-     * found, optionally using the finder cache.
+     * and serviceOptionIndex = &#63; and companyId = &#63; or returns <code>null</code>
+     * if it could not be found, optionally using the finder cache.
      *
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching plan service options, or <code>null</code> if a matching plan
      *         service options could not be found
      */
-    public PlanServiceOptions fetchByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex, boolean useFinderCache);
+    public PlanServiceOptions fetchByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex, long companyId,
+            boolean useFinderCache);
 
 
     /**
      * Removes the plan service options where planIndex = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; from the database.
+     * and serviceOptionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the plan service options that was removed
      */
-    public PlanServiceOptions removeByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex)
+    public PlanServiceOptions removeByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex, long companyId)
             throws NoSuchPlanServiceOptionsException;
 
 
     /**
      * Returns the number of plan service optionses where planIndex = &#63; and
-     * serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching plan service optionses
      */
-    public int countByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex);
+    public int countByPlanServiceOptionsEntity(long planIndex, long serviceIndex, long serviceOptionIndex, long companyId);
 
 
     /**
-     * Returns all the plan service optionses where planIndex = &#63;.
+     * Returns all the plan service optionses where planIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the matching plan service optionses
      */
-    public java.util.List<PlanServiceOptions> findByPlanServiceOptionsByPlan(long planIndex);
+    public java.util.List<PlanServiceOptions> findByPlanServiceOptionsByPlan(long planIndex, long companyId);
 
 
     /**
-     * Returns a range of all the plan service optionses where planIndex = &#63;.
+     * Returns a range of all the plan service optionses where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -135,15 +144,17 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plan service optionses
      * @param end the upper bound of the range of plan service optionses (not inclusive)
      * @return the range of matching plan service optionses
      */
-    public java.util.List<PlanServiceOptions> findByPlanServiceOptionsByPlan(long planIndex, int start, int end);
+    public java.util.List<PlanServiceOptions> findByPlanServiceOptionsByPlan(long planIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the plan service optionses where planIndex = &#63;.
+     * Returns an ordered range of all the plan service optionses where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -157,18 +168,20 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plan service optionses
      * @param end the upper bound of the range of plan service optionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching plan service optionses
      */
-    public java.util.List<PlanServiceOptions> findByPlanServiceOptionsByPlan(long planIndex, int start, int end,
+    public java.util.List<PlanServiceOptions> findByPlanServiceOptionsByPlan(long planIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the plan service optionses where planIndex = &#63;.
+     * Returns an ordered range of all the plan service optionses where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -182,6 +195,7 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plan service optionses
      * @param end the upper bound of the range of plan service optionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -189,108 +203,124 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching plan service optionses
      */
-    public java.util.List<PlanServiceOptions> findByPlanServiceOptionsByPlan(long planIndex, int start, int end,
+    public java.util.List<PlanServiceOptions> findByPlanServiceOptionsByPlan(long planIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first plan service options in the ordered set where planIndex = &#63;.
+     * Returns the first plan service options in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan service options
      * @throws NoSuchPlanServiceOptionsException if a matching plan service options could
      *             not be found
      */
-    public PlanServiceOptions findByPlanServiceOptionsByPlan_First(long planIndex,
+    public PlanServiceOptions findByPlanServiceOptionsByPlan_First(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator) throws NoSuchPlanServiceOptionsException;
 
 
     /**
-     * Returns the first plan service options in the ordered set where planIndex = &#63;.
+     * Returns the first plan service options in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan service options, or <code>null</code> if a matching
      *         plan service options could not be found
      */
-    public PlanServiceOptions fetchByPlanServiceOptionsByPlan_First(long planIndex,
+    public PlanServiceOptions fetchByPlanServiceOptionsByPlan_First(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator);
 
 
     /**
-     * Returns the last plan service options in the ordered set where planIndex = &#63;.
+     * Returns the last plan service options in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan service options
      * @throws NoSuchPlanServiceOptionsException if a matching plan service options could
      *             not be found
      */
-    public PlanServiceOptions findByPlanServiceOptionsByPlan_Last(long planIndex,
+    public PlanServiceOptions findByPlanServiceOptionsByPlan_Last(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator) throws NoSuchPlanServiceOptionsException;
 
 
     /**
-     * Returns the last plan service options in the ordered set where planIndex = &#63;.
+     * Returns the last plan service options in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan service options, or <code>null</code> if a matching
      *         plan service options could not be found
      */
-    public PlanServiceOptions fetchByPlanServiceOptionsByPlan_Last(long planIndex,
+    public PlanServiceOptions fetchByPlanServiceOptionsByPlan_Last(long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator);
 
 
     /**
      * Returns the plan service optionses before and after the current plan service
-     * options in the ordered set where planIndex = &#63;.
+     * options in the ordered set where planIndex = &#63; and companyId = &#63;.
      *
      * @param planServiceOptionIndex the primary key of the current plan service options
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next plan service options
      * @throws NoSuchPlanServiceOptionsException if a plan service options with the
      *             primary key could not be found
      */
-    public PlanServiceOptions[] findByPlanServiceOptionsByPlan_PrevAndNext(long planServiceOptionIndex, long planIndex,
+    public PlanServiceOptions[] findByPlanServiceOptionsByPlan_PrevAndNext(long planServiceOptionIndex, long planIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator) throws NoSuchPlanServiceOptionsException;
 
 
     /**
-     * Removes all the plan service optionses where planIndex = &#63; from the database.
+     * Removes all the plan service optionses where planIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      */
-    public void removeByPlanServiceOptionsByPlan(long planIndex);
+    public void removeByPlanServiceOptionsByPlan(long planIndex, long companyId);
 
 
     /**
-     * Returns the number of plan service optionses where planIndex = &#63;.
+     * Returns the number of plan service optionses where planIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the number of matching plan service optionses
      */
-    public int countByPlanServiceOptionsByPlan(long planIndex);
+    public int countByPlanServiceOptionsByPlan(long planIndex, long companyId);
 
 
     /**
-     * Returns all the plan service optionses where serviceOptionIndex = &#63;.
+     * Returns all the plan service optionses where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching plan service optionses
      */
-    public java.util.List<PlanServiceOptions> findByServiceOption(long serviceOptionIndex);
+    public java.util.List<PlanServiceOptions> findByServiceOption(long serviceOptionIndex, long companyId);
 
 
     /**
-     * Returns a range of all the plan service optionses where serviceOptionIndex = &#63;.
+     * Returns a range of all the plan service optionses where serviceOptionIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -304,16 +334,17 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plan service optionses
      * @param end the upper bound of the range of plan service optionses (not inclusive)
      * @return the range of matching plan service optionses
      */
-    public java.util.List<PlanServiceOptions> findByServiceOption(long serviceOptionIndex, int start, int end);
+    public java.util.List<PlanServiceOptions> findByServiceOption(long serviceOptionIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the plan service optionses where serviceOptionIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -327,19 +358,20 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plan service optionses
      * @param end the upper bound of the range of plan service optionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching plan service optionses
      */
-    public java.util.List<PlanServiceOptions> findByServiceOption(long serviceOptionIndex, int start, int end,
+    public java.util.List<PlanServiceOptions> findByServiceOption(long serviceOptionIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the plan service optionses where serviceOptionIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -353,6 +385,7 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plan service optionses
      * @param end the upper bound of the range of plan service optionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -360,100 +393,277 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching plan service optionses
      */
-    public java.util.List<PlanServiceOptions> findByServiceOption(long serviceOptionIndex, int start, int end,
+    public java.util.List<PlanServiceOptions> findByServiceOption(long serviceOptionIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first plan service options in the ordered set where serviceOptionIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan service options
      * @throws NoSuchPlanServiceOptionsException if a matching plan service options could
      *             not be found
      */
-    public PlanServiceOptions findByServiceOption_First(long serviceOptionIndex,
+    public PlanServiceOptions findByServiceOption_First(long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator) throws NoSuchPlanServiceOptionsException;
 
 
     /**
      * Returns the first plan service options in the ordered set where serviceOptionIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan service options, or <code>null</code> if a matching
      *         plan service options could not be found
      */
-    public PlanServiceOptions fetchByServiceOption_First(long serviceOptionIndex,
+    public PlanServiceOptions fetchByServiceOption_First(long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator);
 
 
     /**
      * Returns the last plan service options in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan service options
      * @throws NoSuchPlanServiceOptionsException if a matching plan service options could
      *             not be found
      */
-    public PlanServiceOptions findByServiceOption_Last(long serviceOptionIndex,
+    public PlanServiceOptions findByServiceOption_Last(long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator) throws NoSuchPlanServiceOptionsException;
 
 
     /**
      * Returns the last plan service options in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan service options, or <code>null</code> if a matching
      *         plan service options could not be found
      */
-    public PlanServiceOptions fetchByServiceOption_Last(long serviceOptionIndex,
+    public PlanServiceOptions fetchByServiceOption_Last(long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator);
 
 
     /**
      * Returns the plan service optionses before and after the current plan service
-     * options in the ordered set where serviceOptionIndex = &#63;.
+     * options in the ordered set where serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param planServiceOptionIndex the primary key of the current plan service options
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next plan service options
      * @throws NoSuchPlanServiceOptionsException if a plan service options with the
      *             primary key could not be found
      */
-    public PlanServiceOptions[] findByServiceOption_PrevAndNext(long planServiceOptionIndex, long serviceOptionIndex,
+    public PlanServiceOptions[] findByServiceOption_PrevAndNext(long planServiceOptionIndex, long serviceOptionIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator) throws NoSuchPlanServiceOptionsException;
 
 
     /**
-     * Removes all the plan service optionses where serviceOptionIndex = &#63; from the
-     * database.
+     * Removes all the plan service optionses where serviceOptionIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      */
-    public void removeByServiceOption(long serviceOptionIndex);
+    public void removeByServiceOption(long serviceOptionIndex, long companyId);
 
 
     /**
-     * Returns the number of plan service optionses where serviceOptionIndex = &#63;.
+     * Returns the number of plan service optionses where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching plan service optionses
      */
-    public int countByServiceOption(long serviceOptionIndex);
+    public int countByServiceOption(long serviceOptionIndex, long companyId);
+
+
+    /**
+     * Returns all the plan service optionses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching plan service optionses
+     */
+    public java.util.List<PlanServiceOptions> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the plan service optionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanServiceOptionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plan service optionses
+     * @param end the upper bound of the range of plan service optionses (not inclusive)
+     * @return the range of matching plan service optionses
+     */
+    public java.util.List<PlanServiceOptions> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the plan service optionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanServiceOptionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plan service optionses
+     * @param end the upper bound of the range of plan service optionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching plan service optionses
+     */
+    public java.util.List<PlanServiceOptions> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the plan service optionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanServiceOptionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plan service optionses
+     * @param end the upper bound of the range of plan service optionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching plan service optionses
+     */
+    public java.util.List<PlanServiceOptions> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first plan service options in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching plan service options
+     * @throws NoSuchPlanServiceOptionsException if a matching plan service options could
+     *             not be found
+     */
+    public PlanServiceOptions findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator) throws NoSuchPlanServiceOptionsException;
+
+
+    /**
+     * Returns the first plan service options in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching plan service options, or <code>null</code> if a matching
+     *         plan service options could not be found
+     */
+    public PlanServiceOptions fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator);
+
+
+    /**
+     * Returns the last plan service options in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching plan service options
+     * @throws NoSuchPlanServiceOptionsException if a matching plan service options could
+     *             not be found
+     */
+    public PlanServiceOptions findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator) throws NoSuchPlanServiceOptionsException;
+
+
+    /**
+     * Returns the last plan service options in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching plan service options, or <code>null</code> if a matching
+     *         plan service options could not be found
+     */
+    public PlanServiceOptions fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator);
+
+
+    /**
+     * Returns the plan service optionses before and after the current plan service
+     * options in the ordered set where companyId = &#63;.
+     *
+     * @param planServiceOptionIndex the primary key of the current plan service options
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next plan service options
+     * @throws NoSuchPlanServiceOptionsException if a plan service options with the
+     *             primary key could not be found
+     */
+    public PlanServiceOptions[] findByCompanyId_PrevAndNext(long planServiceOptionIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PlanServiceOptions> orderByComparator) throws NoSuchPlanServiceOptionsException;
+
+
+    /**
+     * Removes all the plan service optionses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of plan service optionses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching plan service optionses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

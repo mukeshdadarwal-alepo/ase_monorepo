@@ -30,6 +30,7 @@ public class BillingPolicyTable extends BaseTable<BillingPolicyTable>
 {
 
     public static final BillingPolicyTable INSTANCE = new BillingPolicyTable();
+    public final Column<BillingPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BillingPolicyTable, Long> billingPolicyIndex = createColumn("billingPolicyIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<BillingPolicyTable, String> billingPolicyName = createColumn("billingPolicyName", String.class, Types.VARCHAR,

@@ -72,12 +72,13 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
      * interface instead.
      */
     public static final String TABLE_NAME = "serviceOptionsFees";
-    public static final Object[][] TABLE_COLUMNS = {{"ServiceOptionFeeIndex", Types.BIGINT}, {"ServiceOptionIndex", Types.BIGINT},
-            {"FeeTypeIndex", Types.BIGINT}, {"FeeType", Types.BOOLEAN}, {"FeeAmount", Types.DOUBLE}, {"ReferenceColumn", Types.VARCHAR},
-            {"FeeMultiplier", Types.DOUBLE}, {"FeeCategory", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ServiceOptionFeeIndex", Types.BIGINT},
+            {"ServiceOptionIndex", Types.BIGINT}, {"FeeTypeIndex", Types.BIGINT}, {"FeeType", Types.BOOLEAN}, {"FeeAmount", Types.DOUBLE},
+            {"ReferenceColumn", Types.VARCHAR}, {"FeeMultiplier", Types.DOUBLE}, {"FeeCategory", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceOptionFeeIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceOptionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("FeeTypeIndex", Types.BIGINT);
@@ -87,7 +88,7 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
         TABLE_COLUMNS_MAP.put("FeeMultiplier", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("FeeCategory", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table serviceOptionsFees (ServiceOptionFeeIndex LONG not null primary key,ServiceOptionIndex LONG,FeeTypeIndex LONG,FeeType BOOLEAN,FeeAmount DOUBLE,ReferenceColumn VARCHAR(75) null,FeeMultiplier DOUBLE,FeeCategory INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table serviceOptionsFees (companyId LONG,ServiceOptionFeeIndex LONG not null primary key,ServiceOptionIndex LONG,FeeTypeIndex LONG,FeeType BOOLEAN,FeeAmount DOUBLE,ReferenceColumn VARCHAR(75) null,FeeMultiplier DOUBLE,FeeCategory INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table serviceOptionsFees";
     public static final String ORDER_BY_JPQL = " ORDER BY serviceOptionsFees.serviceOptionFeeIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY serviceOptionsFees.ServiceOptionFeeIndex ASC";
@@ -98,22 +99,27 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long FEECATEGORY_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long FEETYPEINDEX_COLUMN_BITMASK = 2L;
+    public static final long FEECATEGORY_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 4L;
+    public static final long FEETYPEINDEX_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEOPTIONFEEINDEX_COLUMN_BITMASK = 8L;
+    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SERVICEOPTIONFEEINDEX_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -149,6 +155,7 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
             return null;
         }
         ServiceOptionsFees model = new ServiceOptionsFeesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServiceOptionFeeIndex(soapModel.getServiceOptionFeeIndex());
         model.setServiceOptionIndex(soapModel.getServiceOptionIndex());
         model.setFeeTypeIndex(soapModel.getFeeTypeIndex());
@@ -303,6 +310,8 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
     {
         Map<String, Function<ServiceOptionsFees, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ServiceOptionsFees, Object>>();
         Map<String, BiConsumer<ServiceOptionsFees, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ServiceOptionsFees, ?>>();
+        attributeGetterFunctions.put("companyId", ServiceOptionsFees::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ServiceOptionsFees, Long>) ServiceOptionsFees::setCompanyId);
         attributeGetterFunctions.put("serviceOptionFeeIndex", ServiceOptionsFees::getServiceOptionFeeIndex);
         attributeSetterBiConsumers.put("serviceOptionFeeIndex", (BiConsumer<ServiceOptionsFees, Long>) ServiceOptionsFees::setServiceOptionFeeIndex);
         attributeGetterFunctions.put("serviceOptionIndex", ServiceOptionsFees::getServiceOptionIndex);
@@ -321,6 +330,36 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
         attributeSetterBiConsumers.put("feeCategory", (BiConsumer<ServiceOptionsFees, Integer>) ServiceOptionsFees::setFeeCategory);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -548,7 +587,7 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ServiceOptionsFees.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ServiceOptionsFees.class.getName(), getPrimaryKey());
     }
 
 
@@ -576,6 +615,7 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
     public Object clone()
     {
         ServiceOptionsFeesImpl serviceOptionsFeesImpl = new ServiceOptionsFeesImpl();
+        serviceOptionsFeesImpl.setCompanyId(getCompanyId());
         serviceOptionsFeesImpl.setServiceOptionFeeIndex(getServiceOptionFeeIndex());
         serviceOptionsFeesImpl.setServiceOptionIndex(getServiceOptionIndex());
         serviceOptionsFeesImpl.setFeeTypeIndex(getFeeTypeIndex());
@@ -673,6 +713,7 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
     public CacheModel<ServiceOptionsFees> toCacheModel()
     {
         ServiceOptionsFeesCacheModel serviceOptionsFeesCacheModel = new ServiceOptionsFeesCacheModel();
+        serviceOptionsFeesCacheModel.companyId = getCompanyId();
         serviceOptionsFeesCacheModel.serviceOptionFeeIndex = getServiceOptionFeeIndex();
         Long serviceOptionIndex = getServiceOptionIndex();
         if (serviceOptionIndex != null)
@@ -746,6 +787,7 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
         private static final Function<InvocationHandler, ServiceOptionsFees> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _serviceOptionFeeIndex;
     private Long _serviceOptionIndex;
     private long _feeTypeIndex;
@@ -785,6 +827,7 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ServiceOptionFeeIndex", _serviceOptionFeeIndex);
         _columnOriginalValues.put("ServiceOptionIndex", _serviceOptionIndex);
         _columnOriginalValues.put("FeeTypeIndex", _feeTypeIndex);
@@ -821,14 +864,15 @@ public class ServiceOptionsFeesModelImpl extends BaseModelImpl<ServiceOptionsFee
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ServiceOptionFeeIndex", 1L);
-        columnBitmasks.put("ServiceOptionIndex", 2L);
-        columnBitmasks.put("FeeTypeIndex", 4L);
-        columnBitmasks.put("FeeType", 8L);
-        columnBitmasks.put("FeeAmount", 16L);
-        columnBitmasks.put("ReferenceColumn", 32L);
-        columnBitmasks.put("FeeMultiplier", 64L);
-        columnBitmasks.put("FeeCategory", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ServiceOptionFeeIndex", 2L);
+        columnBitmasks.put("ServiceOptionIndex", 4L);
+        columnBitmasks.put("FeeTypeIndex", 8L);
+        columnBitmasks.put("FeeType", 16L);
+        columnBitmasks.put("FeeAmount", 32L);
+        columnBitmasks.put("ReferenceColumn", 64L);
+        columnBitmasks.put("FeeMultiplier", 128L);
+        columnBitmasks.put("FeeCategory", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -73,12 +73,13 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
      * interface instead.
      */
     public static final String TABLE_NAME = "paymentPromotionPolicy";
-    public static final Object[][] TABLE_COLUMNS = {{"PromotionIndex", Types.BIGINT}, {"PaymentMethod", Types.BIGINT}, {"Description", Types.VARCHAR},
-            {"AvailableFrom", Types.TIMESTAMP}, {"AvailableUpto", Types.TIMESTAMP}, {"PromotionType", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PromotionIndex", Types.BIGINT}, {"PaymentMethod", Types.BIGINT},
+            {"Description", Types.VARCHAR}, {"AvailableFrom", Types.TIMESTAMP}, {"AvailableUpto", Types.TIMESTAMP}, {"PromotionType", Types.INTEGER},
             {"CreateDate", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PromotionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PaymentMethod", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
@@ -87,7 +88,7 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
         TABLE_COLUMNS_MAP.put("PromotionType", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("CreateDate", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table paymentPromotionPolicy (PromotionIndex LONG not null primary key,PaymentMethod LONG,Description VARCHAR(75) null,AvailableFrom DATE null,AvailableUpto DATE null,PromotionType INTEGER,CreateDate DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table paymentPromotionPolicy (companyId LONG,PromotionIndex LONG not null primary key,PaymentMethod LONG,Description VARCHAR(75) null,AvailableFrom DATE null,AvailableUpto DATE null,PromotionType INTEGER,CreateDate DATE null)";
     public static final String TABLE_SQL_DROP = "drop table paymentPromotionPolicy";
     public static final String ORDER_BY_JPQL = " ORDER BY paymentPromotionPolicy.promotionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY paymentPromotionPolicy.PromotionIndex ASC";
@@ -98,12 +99,17 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PAYMENTMETHOD_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROMOTIONINDEX_COLUMN_BITMASK = 2L;
+    public static final long PAYMENTMETHOD_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PROMOTIONINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -139,6 +145,7 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
             return null;
         }
         PaymentPromotionPolicy model = new PaymentPromotionPolicyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPromotionIndex(soapModel.getPromotionIndex());
         model.setPaymentMethod(soapModel.getPaymentMethod());
         model.setDescription(soapModel.getDescription());
@@ -294,6 +301,8 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
     {
         Map<String, Function<PaymentPromotionPolicy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PaymentPromotionPolicy, Object>>();
         Map<String, BiConsumer<PaymentPromotionPolicy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PaymentPromotionPolicy, ?>>();
+        attributeGetterFunctions.put("companyId", PaymentPromotionPolicy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PaymentPromotionPolicy, Long>) PaymentPromotionPolicy::setCompanyId);
         attributeGetterFunctions.put("promotionIndex", PaymentPromotionPolicy::getPromotionIndex);
         attributeSetterBiConsumers.put("promotionIndex", (BiConsumer<PaymentPromotionPolicy, Long>) PaymentPromotionPolicy::setPromotionIndex);
         attributeGetterFunctions.put("paymentMethod", PaymentPromotionPolicy::getPaymentMethod);
@@ -310,6 +319,36 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
         attributeSetterBiConsumers.put("createDate", (BiConsumer<PaymentPromotionPolicy, Date>) PaymentPromotionPolicy::setCreateDate);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -488,7 +527,7 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PaymentPromotionPolicy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PaymentPromotionPolicy.class.getName(), getPrimaryKey());
     }
 
 
@@ -516,6 +555,7 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
     public Object clone()
     {
         PaymentPromotionPolicyImpl paymentPromotionPolicyImpl = new PaymentPromotionPolicyImpl();
+        paymentPromotionPolicyImpl.setCompanyId(getCompanyId());
         paymentPromotionPolicyImpl.setPromotionIndex(getPromotionIndex());
         paymentPromotionPolicyImpl.setPaymentMethod(getPaymentMethod());
         paymentPromotionPolicyImpl.setDescription(getDescription());
@@ -612,6 +652,7 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
     public CacheModel<PaymentPromotionPolicy> toCacheModel()
     {
         PaymentPromotionPolicyCacheModel paymentPromotionPolicyCacheModel = new PaymentPromotionPolicyCacheModel();
+        paymentPromotionPolicyCacheModel.companyId = getCompanyId();
         paymentPromotionPolicyCacheModel.promotionIndex = getPromotionIndex();
         paymentPromotionPolicyCacheModel.paymentMethod = getPaymentMethod();
         paymentPromotionPolicyCacheModel.description = getDescription();
@@ -704,6 +745,7 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
         private static final Function<InvocationHandler, PaymentPromotionPolicy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _promotionIndex;
     private long _paymentMethod;
     private String _description;
@@ -742,6 +784,7 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PromotionIndex", _promotionIndex);
         _columnOriginalValues.put("PaymentMethod", _paymentMethod);
         _columnOriginalValues.put("Description", _description);
@@ -776,13 +819,14 @@ public class PaymentPromotionPolicyModelImpl extends BaseModelImpl<PaymentPromot
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PromotionIndex", 1L);
-        columnBitmasks.put("PaymentMethod", 2L);
-        columnBitmasks.put("Description", 4L);
-        columnBitmasks.put("AvailableFrom", 8L);
-        columnBitmasks.put("AvailableUpto", 16L);
-        columnBitmasks.put("PromotionType", 32L);
-        columnBitmasks.put("CreateDate", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PromotionIndex", 2L);
+        columnBitmasks.put("PaymentMethod", 4L);
+        columnBitmasks.put("Description", 8L);
+        columnBitmasks.put("AvailableFrom", 16L);
+        columnBitmasks.put("AvailableUpto", 32L);
+        columnBitmasks.put("PromotionType", 64L);
+        columnBitmasks.put("CreateDate", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

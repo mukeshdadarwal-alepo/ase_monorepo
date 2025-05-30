@@ -32,6 +32,7 @@ public class PackageAdvisorActivityLogSoap implements Serializable
     public static PackageAdvisorActivityLogSoap toSoapModel(PackageAdvisorActivityLog model)
     {
         PackageAdvisorActivityLogSoap soapModel = new PackageAdvisorActivityLogSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPackageAdvisorActivityLogID(model.getPackageAdvisorActivityLogID());
         soapModel.setPackageAdvisorLogIndex(model.getPackageAdvisorLogIndex());
         soapModel.setActivityName(model.getActivityName());
@@ -99,6 +100,18 @@ public class PackageAdvisorActivityLogSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getPackageAdvisorActivityLogID()
     {
         return _packageAdvisorActivityLogID;
@@ -158,6 +171,7 @@ public class PackageAdvisorActivityLogSoap implements Serializable
         _activityUsagePeriod = activityUsagePeriod;
     }
 
+    private long _companyId;
     private long _packageAdvisorActivityLogID;
     private long _packageAdvisorLogIndex;
     private String _activityName;

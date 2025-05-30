@@ -73,15 +73,16 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
      * instead.
      */
     public static final String TABLE_NAME = "discountpolicies";
-    public static final Object[][] TABLE_COLUMNS = {{"DiscountPolicyIndex", Types.BIGINT}, {"DiscountPolicyName", Types.VARCHAR},
-            {"Active", Types.BOOLEAN}, {"Description", Types.VARCHAR}, {"ReferralCount", Types.INTEGER}, {"PercentDiscount", Types.DOUBLE},
-            {"FixedDiscount", Types.DOUBLE}, {"minReferralRevenue", Types.INTEGER}, {"creditGlCode", Types.INTEGER},
-            {"PromotionOfferId", Types.VARCHAR}, {"rule", Types.VARCHAR}, {"ignoreInvoiceTotal", Types.BOOLEAN}, {"type", Types.INTEGER},
-            {"NoOfRentals", Types.INTEGER}, {"OfferDetails", Types.VARCHAR}, {"PRORATEFLATDISCOUNT", Types.BOOLEAN}, {"priority", Types.INTEGER},
-            {"cap", Types.DOUBLE}, {"StartDate", Types.TIMESTAMP}, {"EndDate", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"DiscountPolicyIndex", Types.BIGINT},
+            {"DiscountPolicyName", Types.VARCHAR}, {"Active", Types.BOOLEAN}, {"Description", Types.VARCHAR}, {"ReferralCount", Types.INTEGER},
+            {"PercentDiscount", Types.DOUBLE}, {"FixedDiscount", Types.DOUBLE}, {"minReferralRevenue", Types.INTEGER},
+            {"creditGlCode", Types.INTEGER}, {"PromotionOfferId", Types.VARCHAR}, {"rule", Types.VARCHAR}, {"ignoreInvoiceTotal", Types.BOOLEAN},
+            {"type", Types.INTEGER}, {"NoOfRentals", Types.INTEGER}, {"OfferDetails", Types.VARCHAR}, {"PRORATEFLATDISCOUNT", Types.BOOLEAN},
+            {"priority", Types.INTEGER}, {"cap", Types.DOUBLE}, {"StartDate", Types.TIMESTAMP}, {"EndDate", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DiscountPolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DiscountPolicyName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Active", Types.BOOLEAN);
@@ -103,7 +104,7 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
         TABLE_COLUMNS_MAP.put("StartDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("EndDate", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table discountpolicies (DiscountPolicyIndex LONG not null primary key,DiscountPolicyName VARCHAR(75) null,Active BOOLEAN,Description VARCHAR(75) null,ReferralCount INTEGER,PercentDiscount DOUBLE,FixedDiscount DOUBLE,minReferralRevenue INTEGER,creditGlCode INTEGER,PromotionOfferId VARCHAR(75) null,rule VARCHAR(75) null,ignoreInvoiceTotal BOOLEAN,type INTEGER,NoOfRentals INTEGER,OfferDetails VARCHAR(75) null,PRORATEFLATDISCOUNT BOOLEAN,priority INTEGER,cap DOUBLE,StartDate DATE null,EndDate DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table discountpolicies (companyId LONG,DiscountPolicyIndex LONG not null primary key,DiscountPolicyName VARCHAR(75) null,Active BOOLEAN,Description VARCHAR(75) null,ReferralCount INTEGER,PercentDiscount DOUBLE,FixedDiscount DOUBLE,minReferralRevenue INTEGER,creditGlCode INTEGER,PromotionOfferId VARCHAR(75) null,rule VARCHAR(75) null,ignoreInvoiceTotal BOOLEAN,type INTEGER,NoOfRentals INTEGER,OfferDetails VARCHAR(75) null,PRORATEFLATDISCOUNT BOOLEAN,priority INTEGER,cap DOUBLE,StartDate DATE null,EndDate DATE null)";
     public static final String TABLE_SQL_DROP = "drop table discountpolicies";
     public static final String ORDER_BY_JPQL = " ORDER BY discountPolicies.discountPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY discountpolicies.DiscountPolicyIndex ASC";
@@ -114,17 +115,22 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DISCOUNTPOLICYNAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NOOFRENTALS_COLUMN_BITMASK = 2L;
+    public static final long DISCOUNTPOLICYNAME_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DISCOUNTPOLICYINDEX_COLUMN_BITMASK = 4L;
+    public static final long NOOFRENTALS_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long DISCOUNTPOLICYINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -160,6 +166,7 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
             return null;
         }
         DiscountPolicies model = new DiscountPoliciesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setDiscountPolicyIndex(soapModel.getDiscountPolicyIndex());
         model.setDiscountPolicyName(soapModel.getDiscountPolicyName());
         model.setActive(soapModel.isActive());
@@ -326,6 +333,8 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
     {
         Map<String, Function<DiscountPolicies, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<DiscountPolicies, Object>>();
         Map<String, BiConsumer<DiscountPolicies, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<DiscountPolicies, ?>>();
+        attributeGetterFunctions.put("companyId", DiscountPolicies::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<DiscountPolicies, Long>) DiscountPolicies::setCompanyId);
         attributeGetterFunctions.put("discountPolicyIndex", DiscountPolicies::getDiscountPolicyIndex);
         attributeSetterBiConsumers.put("discountPolicyIndex", (BiConsumer<DiscountPolicies, Long>) DiscountPolicies::setDiscountPolicyIndex);
         attributeGetterFunctions.put("discountPolicyName", DiscountPolicies::getDiscountPolicyName);
@@ -368,6 +377,36 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
         attributeSetterBiConsumers.put("endDate", (BiConsumer<DiscountPolicies, Date>) DiscountPolicies::setEndDate);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -856,7 +895,7 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, DiscountPolicies.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), DiscountPolicies.class.getName(), getPrimaryKey());
     }
 
 
@@ -884,6 +923,7 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
     public Object clone()
     {
         DiscountPoliciesImpl discountPoliciesImpl = new DiscountPoliciesImpl();
+        discountPoliciesImpl.setCompanyId(getCompanyId());
         discountPoliciesImpl.setDiscountPolicyIndex(getDiscountPolicyIndex());
         discountPoliciesImpl.setDiscountPolicyName(getDiscountPolicyName());
         discountPoliciesImpl.setActive(isActive());
@@ -993,6 +1033,7 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
     public CacheModel<DiscountPolicies> toCacheModel()
     {
         DiscountPoliciesCacheModel discountPoliciesCacheModel = new DiscountPoliciesCacheModel();
+        discountPoliciesCacheModel.companyId = getCompanyId();
         discountPoliciesCacheModel.discountPolicyIndex = getDiscountPolicyIndex();
         discountPoliciesCacheModel.discountPolicyName = getDiscountPolicyName();
         String discountPolicyName = discountPoliciesCacheModel.discountPolicyName;
@@ -1110,6 +1151,7 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
         private static final Function<InvocationHandler, DiscountPolicies> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _discountPolicyIndex;
     private String _discountPolicyName;
     private boolean _active;
@@ -1161,6 +1203,7 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("DiscountPolicyIndex", _discountPolicyIndex);
         _columnOriginalValues.put("DiscountPolicyName", _discountPolicyName);
         _columnOriginalValues.put("Active", _active);
@@ -1214,26 +1257,27 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("DiscountPolicyIndex", 1L);
-        columnBitmasks.put("DiscountPolicyName", 2L);
-        columnBitmasks.put("Active", 4L);
-        columnBitmasks.put("Description", 8L);
-        columnBitmasks.put("ReferralCount", 16L);
-        columnBitmasks.put("PercentDiscount", 32L);
-        columnBitmasks.put("FixedDiscount", 64L);
-        columnBitmasks.put("minReferralRevenue", 128L);
-        columnBitmasks.put("creditGlCode", 256L);
-        columnBitmasks.put("PromotionOfferId", 512L);
-        columnBitmasks.put("rule", 1024L);
-        columnBitmasks.put("ignoreInvoiceTotal", 2048L);
-        columnBitmasks.put("type", 4096L);
-        columnBitmasks.put("NoOfRentals", 8192L);
-        columnBitmasks.put("OfferDetails", 16384L);
-        columnBitmasks.put("PRORATEFLATDISCOUNT", 32768L);
-        columnBitmasks.put("priority", 65536L);
-        columnBitmasks.put("cap", 131072L);
-        columnBitmasks.put("StartDate", 262144L);
-        columnBitmasks.put("EndDate", 524288L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("DiscountPolicyIndex", 2L);
+        columnBitmasks.put("DiscountPolicyName", 4L);
+        columnBitmasks.put("Active", 8L);
+        columnBitmasks.put("Description", 16L);
+        columnBitmasks.put("ReferralCount", 32L);
+        columnBitmasks.put("PercentDiscount", 64L);
+        columnBitmasks.put("FixedDiscount", 128L);
+        columnBitmasks.put("minReferralRevenue", 256L);
+        columnBitmasks.put("creditGlCode", 512L);
+        columnBitmasks.put("PromotionOfferId", 1024L);
+        columnBitmasks.put("rule", 2048L);
+        columnBitmasks.put("ignoreInvoiceTotal", 4096L);
+        columnBitmasks.put("type", 8192L);
+        columnBitmasks.put("NoOfRentals", 16384L);
+        columnBitmasks.put("OfferDetails", 32768L);
+        columnBitmasks.put("PRORATEFLATDISCOUNT", 65536L);
+        columnBitmasks.put("priority", 131072L);
+        columnBitmasks.put("cap", 262144L);
+        columnBitmasks.put("StartDate", 524288L);
+        columnBitmasks.put("EndDate", 1048576L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

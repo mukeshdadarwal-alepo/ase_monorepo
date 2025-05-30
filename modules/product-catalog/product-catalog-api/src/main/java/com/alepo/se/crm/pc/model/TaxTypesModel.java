@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface TaxTypesModel extends BaseModel<TaxTypes>
+public interface TaxTypesModel extends BaseModel<TaxTypes>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface TaxTypesModel extends BaseModel<TaxTypes>
      * @param primaryKey the primary key of this tax types
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this tax types.
+     *
+     * @return the company ID of this tax types
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this tax types.
+     *
+     * @param companyId the company ID of this tax types
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
@@ -355,4 +374,29 @@ public interface TaxTypesModel extends BaseModel<TaxTypes>
      * @param inclusive the inclusive of this tax types
      */
     public void setInclusive(boolean inclusive);
+
+
+    /**
+     * Returns the use external tax service of this tax types.
+     *
+     * @return the use external tax service of this tax types
+     */
+    public boolean getUseExternalTaxService();
+
+
+    /**
+     * Returns <code>true</code> if this tax types is use external tax service.
+     *
+     * @return <code>true</code> if this tax types is use external tax service;
+     *         <code>false</code> otherwise
+     */
+    public boolean isUseExternalTaxService();
+
+
+    /**
+     * Sets whether this tax types is use external tax service.
+     *
+     * @param useExternalTaxService the use external tax service of this tax types
+     */
+    public void setUseExternalTaxService(boolean useExternalTaxService);
 }

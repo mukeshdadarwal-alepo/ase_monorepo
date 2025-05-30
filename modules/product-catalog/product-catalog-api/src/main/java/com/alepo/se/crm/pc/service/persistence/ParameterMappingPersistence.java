@@ -43,18 +43,20 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      */
     /**
      * Returns all the parameter mappings where provisioningTargetIndex = &#63; and
-     * serviceParameterIndex = &#63;.
+     * serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the matching parameter mappings
      */
-    public java.util.List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex);
+    public java.util.List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
+            long companyId);
 
 
     /**
      * Returns a range of all the parameter mappings where provisioningTargetIndex = &#63;
-     * and serviceParameterIndex = &#63;.
+     * and serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -69,17 +71,19 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @return the range of matching parameter mappings
      */
     public java.util.List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
-            int start, int end);
+            long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -94,6 +98,7 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -101,12 +106,13 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * @return the ordered range of matching parameter mappings
      */
     public java.util.List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
-            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
+            long companyId, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,6 +127,7 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -129,15 +136,18 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * @return the ordered range of matching parameter mappings
      */
     public java.util.List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
-            int start, int end, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache);
+            long companyId, int start, int end, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator,
+            boolean useFinderCache);
 
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping
@@ -145,63 +155,69 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      *             be found
      */
     public ParameterMapping findByProvisioningTargetAndServiceParameter_First(long provisioningTargetIndex, long serviceParameterIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator)
+            throws NoSuchParameterMappingException;
 
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
     public ParameterMapping fetchByProvisioningTargetAndServiceParameter_First(long provisioningTargetIndex, long serviceParameterIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
 
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63; and serviceParameterIndex = &#63;.
+     * = &#63; and serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping
      * @throws NoSuchParameterMappingException if a matching parameter mapping could not
      *             be found
      */
-    public ParameterMapping findByProvisioningTargetAndServiceParameter_Last(long provisioningTargetIndex, long serviceParameterIndex,
+    public ParameterMapping findByProvisioningTargetAndServiceParameter_Last(long provisioningTargetIndex, long serviceParameterIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
 
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63; and serviceParameterIndex = &#63;.
+     * = &#63; and serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
     public ParameterMapping fetchByProvisioningTargetAndServiceParameter_Last(long provisioningTargetIndex, long serviceParameterIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
 
 
     /**
      * Returns the parameter mappings before and after the current parameter mapping in
      * the ordered set where provisioningTargetIndex = &#63; and serviceParameterIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parameterMappingIndex the primary key of the current parameter mapping
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next parameter mapping
@@ -209,42 +225,47 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      *             could not be found
      */
     public ParameterMapping[] findByProvisioningTargetAndServiceParameter_PrevAndNext(long parameterMappingIndex, long provisioningTargetIndex,
-            long serviceParameterIndex, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator)
+            long serviceParameterIndex, long companyId, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator)
             throws NoSuchParameterMappingException;
 
 
     /**
      * Removes all the parameter mappings where provisioningTargetIndex = &#63; and
-     * serviceParameterIndex = &#63; from the database.
+     * serviceParameterIndex = &#63; and companyId = &#63; from the database.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      */
-    public void removeByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex);
+    public void removeByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex, long companyId);
 
 
     /**
      * Returns the number of parameter mappings where provisioningTargetIndex = &#63; and
-     * serviceParameterIndex = &#63;.
+     * serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the number of matching parameter mappings
      */
-    public int countByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex);
+    public int countByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex, long companyId);
 
 
     /**
-     * Returns all the parameter mappings where serviceParameterIndex = &#63;.
+     * Returns all the parameter mappings where serviceParameterIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the matching parameter mappings
      */
-    public java.util.List<ParameterMapping> findByServiceParameter(long serviceParameterIndex);
+    public java.util.List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId);
 
 
     /**
-     * Returns a range of all the parameter mappings where serviceParameterIndex = &#63;.
+     * Returns a range of all the parameter mappings where serviceParameterIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -258,16 +279,17 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * </p>
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @return the range of matching parameter mappings
      */
-    public java.util.List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, int start, int end);
+    public java.util.List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the parameter mappings where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -281,19 +303,20 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * </p>
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching parameter mappings
      */
-    public java.util.List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, int start, int end,
+    public java.util.List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the parameter mappings where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -307,6 +330,7 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * </p>
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -314,114 +338,124 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching parameter mappings
      */
-    public java.util.List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, int start, int end,
+    public java.util.List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first parameter mapping in the ordered set where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping
      * @throws NoSuchParameterMappingException if a matching parameter mapping could not
      *             be found
      */
-    public ParameterMapping findByServiceParameter_First(long serviceParameterIndex,
+    public ParameterMapping findByServiceParameter_First(long serviceParameterIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
 
 
     /**
      * Returns the first parameter mapping in the ordered set where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
-    public ParameterMapping fetchByServiceParameter_First(long serviceParameterIndex,
+    public ParameterMapping fetchByServiceParameter_First(long serviceParameterIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
 
 
     /**
      * Returns the last parameter mapping in the ordered set where serviceParameterIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping
      * @throws NoSuchParameterMappingException if a matching parameter mapping could not
      *             be found
      */
-    public ParameterMapping findByServiceParameter_Last(long serviceParameterIndex,
+    public ParameterMapping findByServiceParameter_Last(long serviceParameterIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
 
 
     /**
      * Returns the last parameter mapping in the ordered set where serviceParameterIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
-    public ParameterMapping fetchByServiceParameter_Last(long serviceParameterIndex,
+    public ParameterMapping fetchByServiceParameter_Last(long serviceParameterIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
 
 
     /**
      * Returns the parameter mappings before and after the current parameter mapping in
-     * the ordered set where serviceParameterIndex = &#63;.
+     * the ordered set where serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param parameterMappingIndex the primary key of the current parameter mapping
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next parameter mapping
      * @throws NoSuchParameterMappingException if a parameter mapping with the primary key
      *             could not be found
      */
-    public ParameterMapping[] findByServiceParameter_PrevAndNext(long parameterMappingIndex, long serviceParameterIndex,
+    public ParameterMapping[] findByServiceParameter_PrevAndNext(long parameterMappingIndex, long serviceParameterIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
 
 
     /**
-     * Removes all the parameter mappings where serviceParameterIndex = &#63; from the
-     * database.
+     * Removes all the parameter mappings where serviceParameterIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      */
-    public void removeByServiceParameter(long serviceParameterIndex);
+    public void removeByServiceParameter(long serviceParameterIndex, long companyId);
 
 
     /**
-     * Returns the number of parameter mappings where serviceParameterIndex = &#63;.
+     * Returns the number of parameter mappings where serviceParameterIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the number of matching parameter mappings
      */
-    public int countByServiceParameter(long serviceParameterIndex);
+    public int countByServiceParameter(long serviceParameterIndex, long companyId);
 
 
     /**
-     * Returns all the parameter mappings where provisioningTargetIndex = &#63;.
+     * Returns all the parameter mappings where provisioningTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the matching parameter mappings
      */
-    public java.util.List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex);
+    public java.util.List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId);
 
 
     /**
-     * Returns a range of all the parameter mappings where provisioningTargetIndex =
-     * &#63;.
+     * Returns a range of all the parameter mappings where provisioningTargetIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -435,16 +469,17 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @return the range of matching parameter mappings
      */
-    public java.util.List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end);
+    public java.util.List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -458,19 +493,20 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching parameter mappings
      */
-    public java.util.List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
+    public java.util.List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -484,6 +520,7 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -491,100 +528,277 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching parameter mappings
      */
-    public java.util.List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
+    public java.util.List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping
      * @throws NoSuchParameterMappingException if a matching parameter mapping could not
      *             be found
      */
-    public ParameterMapping findByProvisioningTargetIndex_First(long provisioningTargetIndex,
+    public ParameterMapping findByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
 
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
-    public ParameterMapping fetchByProvisioningTargetIndex_First(long provisioningTargetIndex,
+    public ParameterMapping fetchByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
 
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping
      * @throws NoSuchParameterMappingException if a matching parameter mapping could not
      *             be found
      */
-    public ParameterMapping findByProvisioningTargetIndex_Last(long provisioningTargetIndex,
+    public ParameterMapping findByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
 
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
-    public ParameterMapping fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex,
+    public ParameterMapping fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
 
 
     /**
      * Returns the parameter mappings before and after the current parameter mapping in
-     * the ordered set where provisioningTargetIndex = &#63;.
+     * the ordered set where provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param parameterMappingIndex the primary key of the current parameter mapping
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next parameter mapping
      * @throws NoSuchParameterMappingException if a parameter mapping with the primary key
      *             could not be found
      */
-    public ParameterMapping[] findByProvisioningTargetIndex_PrevAndNext(long parameterMappingIndex, long provisioningTargetIndex,
+    public ParameterMapping[] findByProvisioningTargetIndex_PrevAndNext(long parameterMappingIndex, long provisioningTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
 
 
     /**
-     * Removes all the parameter mappings where provisioningTargetIndex = &#63; from the
-     * database.
+     * Removes all the parameter mappings where provisioningTargetIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      */
-    public void removeByProvisioningTargetIndex(long provisioningTargetIndex);
+    public void removeByProvisioningTargetIndex(long provisioningTargetIndex, long companyId);
 
 
     /**
-     * Returns the number of parameter mappings where provisioningTargetIndex = &#63;.
+     * Returns the number of parameter mappings where provisioningTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the number of matching parameter mappings
      */
-    public int countByProvisioningTargetIndex(long provisioningTargetIndex);
+    public int countByProvisioningTargetIndex(long provisioningTargetIndex, long companyId);
+
+
+    /**
+     * Returns all the parameter mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching parameter mappings
+     */
+    public java.util.List<ParameterMapping> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the parameter mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ParameterMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of parameter mappings
+     * @param end the upper bound of the range of parameter mappings (not inclusive)
+     * @return the range of matching parameter mappings
+     */
+    public java.util.List<ParameterMapping> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the parameter mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ParameterMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of parameter mappings
+     * @param end the upper bound of the range of parameter mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching parameter mappings
+     */
+    public java.util.List<ParameterMapping> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the parameter mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ParameterMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of parameter mappings
+     * @param end the upper bound of the range of parameter mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching parameter mappings
+     */
+    public java.util.List<ParameterMapping> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching parameter mapping
+     * @throws NoSuchParameterMappingException if a matching parameter mapping could not
+     *             be found
+     */
+    public ParameterMapping findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
+
+
+    /**
+     * Returns the first parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching parameter mapping, or <code>null</code> if a matching
+     *         parameter mapping could not be found
+     */
+    public ParameterMapping fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
+
+
+    /**
+     * Returns the last parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching parameter mapping
+     * @throws NoSuchParameterMappingException if a matching parameter mapping could not
+     *             be found
+     */
+    public ParameterMapping findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator)
+            throws NoSuchParameterMappingException;
+
+
+    /**
+     * Returns the last parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching parameter mapping, or <code>null</code> if a matching
+     *         parameter mapping could not be found
+     */
+    public ParameterMapping fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator);
+
+
+    /**
+     * Returns the parameter mappings before and after the current parameter mapping in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param parameterMappingIndex the primary key of the current parameter mapping
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next parameter mapping
+     * @throws NoSuchParameterMappingException if a parameter mapping with the primary key
+     *             could not be found
+     */
+    public ParameterMapping[] findByCompanyId_PrevAndNext(long parameterMappingIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException;
+
+
+    /**
+     * Removes all the parameter mappings where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of parameter mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching parameter mappings
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

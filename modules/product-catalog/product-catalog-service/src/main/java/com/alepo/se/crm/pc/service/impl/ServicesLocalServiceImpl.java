@@ -6,11 +6,13 @@ import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.pc.service.base.ServicesLocalServiceBaseImpl;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Collections;
 import java.util.List;
@@ -68,14 +70,15 @@ public class ServicesLocalServiceImpl extends ServicesLocalServiceBaseImpl
      */
     public Services getServices(String serviceName) throws SystemException, NoSuchServicesException
     {
-        if (allServiceMap.isEmpty() || !allServiceMap.containsKey(serviceName))
+        String cacheKey = CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + serviceName;
+        if (allServiceMap.isEmpty() || !allServiceMap.containsKey(cacheKey))
         {
             synchronized (allServiceMap)
             {
-                allServiceMap.put(serviceName, servicesPersistence.findByServiceName(serviceName));
+                allServiceMap.put(cacheKey, servicesPersistence.findByServiceName(serviceName, CompanyThreadLocal.getCompanyId()));
             }
         }
-        return allServiceMap.get(serviceName);
+        return allServiceMap.get(cacheKey);
     }
 
 
@@ -99,7 +102,7 @@ public class ServicesLocalServiceImpl extends ServicesLocalServiceBaseImpl
     {
         try
         {
-            if (servicesPersistence.findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex) == null)
+            if (servicesPersistence.findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, CompanyThreadLocal.getCompanyId()) == null)
             {
                 return false;
             }
@@ -131,7 +134,7 @@ public class ServicesLocalServiceImpl extends ServicesLocalServiceBaseImpl
         List<Services> servicesList = Collections.emptyList();
         try
         {
-            servicesList = servicesPersistence.findBySubscriptionType(subscriptionType);
+            servicesList = servicesPersistence.findBySubscriptionType(subscriptionType, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

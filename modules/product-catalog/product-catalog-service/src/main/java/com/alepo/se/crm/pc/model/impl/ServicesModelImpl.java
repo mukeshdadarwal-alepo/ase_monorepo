@@ -70,12 +70,13 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
      * model instance should use the <code>Services</code> interface instead.
      */
     public static final String TABLE_NAME = "services";
-    public static final Object[][] TABLE_COLUMNS = {{"ServiceIndex", Types.BIGINT}, {"ServiceName", Types.VARCHAR}, {"Description", Types.VARCHAR},
-            {"ServiceType", Types.INTEGER}, {"OnAddCommand", Types.VARCHAR}, {"OnUpdateCommand", Types.VARCHAR}, {"OnRemoveCommand", Types.VARCHAR},
-            {"subscriptionType", Types.VARCHAR}, {"ServiceDisplayName", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ServiceIndex", Types.BIGINT}, {"ServiceName", Types.VARCHAR},
+            {"Description", Types.VARCHAR}, {"ServiceType", Types.INTEGER}, {"OnAddCommand", Types.VARCHAR}, {"OnUpdateCommand", Types.VARCHAR},
+            {"OnRemoveCommand", Types.VARCHAR}, {"subscriptionType", Types.VARCHAR}, {"ServiceDisplayName", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
@@ -86,7 +87,7 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
         TABLE_COLUMNS_MAP.put("subscriptionType", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ServiceDisplayName", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table services (ServiceIndex LONG not null primary key,ServiceName VARCHAR(75) null,Description VARCHAR(75) null,ServiceType INTEGER,OnAddCommand VARCHAR(75) null,OnUpdateCommand VARCHAR(75) null,OnRemoveCommand VARCHAR(75) null,subscriptionType VARCHAR(75) null,ServiceDisplayName VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table services (companyId LONG,ServiceIndex LONG not null primary key,ServiceName VARCHAR(75) null,Description VARCHAR(75) null,ServiceType INTEGER,OnAddCommand VARCHAR(75) null,OnUpdateCommand VARCHAR(75) null,OnRemoveCommand VARCHAR(75) null,subscriptionType VARCHAR(75) null,ServiceDisplayName VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table services";
     public static final String ORDER_BY_JPQL = " ORDER BY services.serviceIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY services.ServiceIndex ASC";
@@ -97,17 +98,22 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICENAME_COLUMN_BITMASK = 2L;
+    public static final long SERVICEINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIPTIONTYPE_COLUMN_BITMASK = 4L;
+    public static final long SERVICENAME_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SUBSCRIPTIONTYPE_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -143,6 +149,7 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
             return null;
         }
         Services model = new ServicesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServiceIndex(soapModel.getServiceIndex());
         model.setServiceName(soapModel.getServiceName());
         model.setDescription(soapModel.getDescription());
@@ -298,6 +305,8 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
     {
         Map<String, Function<Services, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Services, Object>>();
         Map<String, BiConsumer<Services, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Services, ?>>();
+        attributeGetterFunctions.put("companyId", Services::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Services, Long>) Services::setCompanyId);
         attributeGetterFunctions.put("serviceIndex", Services::getServiceIndex);
         attributeSetterBiConsumers.put("serviceIndex", (BiConsumer<Services, Long>) Services::setServiceIndex);
         attributeGetterFunctions.put("serviceName", Services::getServiceName);
@@ -318,6 +327,36 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
         attributeSetterBiConsumers.put("serviceDisplayName", (BiConsumer<Services, String>) Services::setServiceDisplayName);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -598,7 +637,7 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Services.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Services.class.getName(), getPrimaryKey());
     }
 
 
@@ -626,6 +665,7 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
     public Object clone()
     {
         ServicesImpl servicesImpl = new ServicesImpl();
+        servicesImpl.setCompanyId(getCompanyId());
         servicesImpl.setServiceIndex(getServiceIndex());
         servicesImpl.setServiceName(getServiceName());
         servicesImpl.setDescription(getDescription());
@@ -724,6 +764,7 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
     public CacheModel<Services> toCacheModel()
     {
         ServicesCacheModel servicesCacheModel = new ServicesCacheModel();
+        servicesCacheModel.companyId = getCompanyId();
         servicesCacheModel.serviceIndex = getServiceIndex();
         servicesCacheModel.serviceName = getServiceName();
         String serviceName = servicesCacheModel.serviceName;
@@ -824,6 +865,7 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
         private static final Function<InvocationHandler, Services> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _serviceIndex;
     private String _serviceName;
     private String _description;
@@ -864,6 +906,7 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ServiceIndex", _serviceIndex);
         _columnOriginalValues.put("ServiceName", _serviceName);
         _columnOriginalValues.put("Description", _description);
@@ -901,15 +944,16 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ServiceIndex", 1L);
-        columnBitmasks.put("ServiceName", 2L);
-        columnBitmasks.put("Description", 4L);
-        columnBitmasks.put("ServiceType", 8L);
-        columnBitmasks.put("OnAddCommand", 16L);
-        columnBitmasks.put("OnUpdateCommand", 32L);
-        columnBitmasks.put("OnRemoveCommand", 64L);
-        columnBitmasks.put("subscriptionType", 128L);
-        columnBitmasks.put("ServiceDisplayName", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ServiceIndex", 2L);
+        columnBitmasks.put("ServiceName", 4L);
+        columnBitmasks.put("Description", 8L);
+        columnBitmasks.put("ServiceType", 16L);
+        columnBitmasks.put("OnAddCommand", 32L);
+        columnBitmasks.put("OnUpdateCommand", 64L);
+        columnBitmasks.put("OnRemoveCommand", 128L);
+        columnBitmasks.put("subscriptionType", 256L);
+        columnBitmasks.put("ServiceDisplayName", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

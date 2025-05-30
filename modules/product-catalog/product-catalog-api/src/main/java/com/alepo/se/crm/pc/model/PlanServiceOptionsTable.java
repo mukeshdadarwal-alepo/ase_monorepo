@@ -28,6 +28,7 @@ public class PlanServiceOptionsTable extends BaseTable<PlanServiceOptionsTable>
 {
 
     public static final PlanServiceOptionsTable INSTANCE = new PlanServiceOptionsTable();
+    public final Column<PlanServiceOptionsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PlanServiceOptionsTable, Long> planServiceOptionIndex = createColumn("planserviceoptionindex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<PlanServiceOptionsTable, Long> serviceIndex = createColumn("serviceindex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

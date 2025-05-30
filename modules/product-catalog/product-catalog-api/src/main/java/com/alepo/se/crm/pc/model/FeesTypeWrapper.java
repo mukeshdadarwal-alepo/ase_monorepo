@@ -40,6 +40,7 @@ public class FeesTypeWrapper extends BaseModelWrapper<FeesType> implements FeesT
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("feeTypeIndex", getFeeTypeIndex());
         attributes.put("name", getName());
         attributes.put("description", getDescription());
@@ -52,6 +53,11 @@ public class FeesTypeWrapper extends BaseModelWrapper<FeesType> implements FeesT
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long feeTypeIndex = (Long) attributes.get("feeTypeIndex");
         if (feeTypeIndex != null)
         {
@@ -77,6 +83,18 @@ public class FeesTypeWrapper extends BaseModelWrapper<FeesType> implements FeesT
         {
             setFeeCategory(feeCategory);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this fees type.
+     *
+     * @return the company ID of this fees type
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -156,6 +174,18 @@ public class FeesTypeWrapper extends BaseModelWrapper<FeesType> implements FeesT
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this fees type.
+     *
+     * @param companyId the company ID of this fees type
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

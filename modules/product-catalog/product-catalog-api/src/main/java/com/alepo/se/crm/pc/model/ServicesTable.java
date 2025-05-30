@@ -28,6 +28,7 @@ public class ServicesTable extends BaseTable<ServicesTable>
 {
 
     public static final ServicesTable INSTANCE = new ServicesTable();
+    public final Column<ServicesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ServicesTable, Long> serviceIndex = createColumn("ServiceIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ServicesTable, String> serviceName = createColumn("ServiceName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ServicesTable, String> description = createColumn("Description", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -95,23 +96,26 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
 
     /**
-     * Returns the services where serviceName = &#63; or throws a
+     * Returns the services where serviceName = &#63; and companyId = &#63; or throws a
      * <code>NoSuchServicesException</code> if it could not be found.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @return the matching services
      * @throws NoSuchServicesException if a matching services could not be found
      */
     @Override
-    public Services findByServiceName(String serviceName) throws NoSuchServicesException
+    public Services findByServiceName(String serviceName, long companyId) throws NoSuchServicesException
     {
-        Services services = fetchByServiceName(serviceName);
+        Services services = fetchByServiceName(serviceName, companyId);
         if (services == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("serviceName=");
             sb.append(serviceName);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -124,37 +128,39 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
 
     /**
-     * Returns the services where serviceName = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
+     * Returns the services where serviceName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @return the matching services, or <code>null</code> if a matching services could
      *         not be found
      */
     @Override
-    public Services fetchByServiceName(String serviceName)
+    public Services fetchByServiceName(String serviceName, long companyId)
     {
-        return fetchByServiceName(serviceName, true);
+        return fetchByServiceName(serviceName, companyId, true);
     }
 
 
     /**
-     * Returns the services where serviceName = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
+     * Returns the services where serviceName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching services, or <code>null</code> if a matching services could
      *         not be found
      */
     @Override
-    public Services fetchByServiceName(String serviceName, boolean useFinderCache)
+    public Services fetchByServiceName(String serviceName, long companyId, boolean useFinderCache)
     {
         serviceName = Objects.toString(serviceName, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{serviceName};
+            finderArgs = new Object[]{serviceName, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -164,14 +170,14 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
         if (result instanceof Services)
         {
             Services services = (Services) result;
-            if (!Objects.equals(serviceName, services.getServiceName()))
+            if (!Objects.equals(serviceName, services.getServiceName()) || (companyId != services.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_SERVICES_WHERE);
             boolean bindServiceName = false;
             if (serviceName.isEmpty())
@@ -183,6 +189,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 bindServiceName = true;
                 sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_2);
             }
+            sb.append(_FINDER_COLUMN_SERVICENAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -194,6 +201,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 {
                     queryPos.add(serviceName);
                 }
+                queryPos.add(companyId);
                 List<Services> list = query.list();
                 if (list.isEmpty())
                 {
@@ -230,35 +238,38 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
 
     /**
-     * Removes the services where serviceName = &#63; from the database.
+     * Removes the services where serviceName = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @return the services that was removed
      */
     @Override
-    public Services removeByServiceName(String serviceName) throws NoSuchServicesException
+    public Services removeByServiceName(String serviceName, long companyId) throws NoSuchServicesException
     {
-        Services services = findByServiceName(serviceName);
+        Services services = findByServiceName(serviceName, companyId);
         return remove(services);
     }
 
 
     /**
-     * Returns the number of serviceses where serviceName = &#63;.
+     * Returns the number of serviceses where serviceName = &#63; and companyId = &#63;.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @return the number of matching serviceses
      */
     @Override
-    public int countByServiceName(String serviceName)
+    public int countByServiceName(String serviceName, long companyId)
     {
         serviceName = Objects.toString(serviceName, "");
         FinderPath finderPath = _finderPathCountByServiceName;
-        Object[] finderArgs = new Object[]{serviceName};
+        Object[] finderArgs = new Object[]{serviceName, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SERVICES_WHERE);
             boolean bindServiceName = false;
             if (serviceName.isEmpty())
@@ -270,6 +281,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 bindServiceName = true;
                 sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_2);
             }
+            sb.append(_FINDER_COLUMN_SERVICENAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -281,6 +293,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 {
                     queryPos.add(serviceName);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -296,33 +309,38 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SERVICENAME_SERVICENAME_2 = "services.serviceName = ?";
-    private static final String _FINDER_COLUMN_SERVICENAME_SERVICENAME_3 = "(services.serviceName IS NULL OR services.serviceName = '')";
+    private static final String _FINDER_COLUMN_SERVICENAME_SERVICENAME_2 = "services.serviceName = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICENAME_SERVICENAME_3 = "(services.serviceName IS NULL OR services.serviceName = '') AND ";
+    private static final String _FINDER_COLUMN_SERVICENAME_COMPANYID_2 = "services.companyId = ?";
     private FinderPath _finderPathFetchBySubscriptionTypeAndServiceIndex;
     private FinderPath _finderPathCountBySubscriptionTypeAndServiceIndex;
 
 
     /**
-     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or
-     * throws a <code>NoSuchServicesException</code> if it could not be found.
+     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchServicesException</code> if it could not
+     * be found.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the matching services
      * @throws NoSuchServicesException if a matching services could not be found
      */
     @Override
-    public Services findBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex) throws NoSuchServicesException
+    public Services findBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId) throws NoSuchServicesException
     {
-        Services services = fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex);
+        Services services = fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, companyId);
         if (services == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("subscriptionType=");
             sb.append(subscriptionType);
             sb.append(", serviceIndex=");
             sb.append(serviceIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -335,40 +353,43 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
 
     /**
-     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the matching services, or <code>null</code> if a matching services could
      *         not be found
      */
     @Override
-    public Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex)
+    public Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId)
     {
-        return fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, true);
+        return fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, companyId, true);
     }
 
 
     /**
-     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching services, or <code>null</code> if a matching services could
      *         not be found
      */
     @Override
-    public Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, boolean useFinderCache)
+    public Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId, boolean useFinderCache)
     {
         subscriptionType = Objects.toString(subscriptionType, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{subscriptionType, serviceIndex};
+            finderArgs = new Object[]{subscriptionType, serviceIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -378,14 +399,15 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
         if (result instanceof Services)
         {
             Services services = (Services) result;
-            if (!Objects.equals(subscriptionType, services.getSubscriptionType()) || (serviceIndex != services.getServiceIndex()))
+            if (!Objects.equals(subscriptionType, services.getSubscriptionType()) || (serviceIndex != services.getServiceIndex())
+                    || (companyId != services.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_SERVICES_WHERE);
             boolean bindSubscriptionType = false;
             if (subscriptionType.isEmpty())
@@ -398,6 +420,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_2);
             }
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -410,6 +433,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                     queryPos.add(subscriptionType);
                 }
                 queryPos.add(serviceIndex);
+                queryPos.add(companyId);
                 List<Services> list = query.list();
                 if (list.isEmpty())
                 {
@@ -427,9 +451,9 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{subscriptionType, serviceIndex};
+                                finderArgs = new Object[]{subscriptionType, serviceIndex, companyId};
                             }
-                            _log.warn("ServicesPersistenceImpl.fetchBySubscriptionTypeAndServiceIndex(String, long, boolean) with parameters ("
+                            _log.warn("ServicesPersistenceImpl.fetchBySubscriptionTypeAndServiceIndex(String, long, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -460,39 +484,41 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
 
     /**
-     * Removes the services where subscriptionType = &#63; and serviceIndex = &#63; from
-     * the database.
+     * Removes the services where subscriptionType = &#63; and serviceIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the services that was removed
      */
     @Override
-    public Services removeBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex) throws NoSuchServicesException
+    public Services removeBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId) throws NoSuchServicesException
     {
-        Services services = findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex);
+        Services services = findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, companyId);
         return remove(services);
     }
 
 
     /**
      * Returns the number of serviceses where subscriptionType = &#63; and serviceIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the number of matching serviceses
      */
     @Override
-    public int countBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex)
+    public int countBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId)
     {
         subscriptionType = Objects.toString(subscriptionType, "");
         FinderPath finderPath = _finderPathCountBySubscriptionTypeAndServiceIndex;
-        Object[] finderArgs = new Object[]{subscriptionType, serviceIndex};
+        Object[] finderArgs = new Object[]{subscriptionType, serviceIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SERVICES_WHERE);
             boolean bindSubscriptionType = false;
             if (subscriptionType.isEmpty())
@@ -505,6 +531,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_2);
             }
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -517,6 +544,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                     queryPos.add(subscriptionType);
                 }
                 queryPos.add(serviceIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -534,27 +562,30 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
     private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_2 = "services.subscriptionType = ? AND ";
     private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_3 = "(services.subscriptionType IS NULL OR services.subscriptionType = '') AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2 = "services.serviceIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2 = "services.serviceIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_COMPANYID_2 = "services.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriptionType;
     private FinderPath _finderPathWithoutPaginationFindBySubscriptionType;
     private FinderPath _finderPathCountBySubscriptionType;
 
 
     /**
-     * Returns all the serviceses where subscriptionType = &#63;.
+     * Returns all the serviceses where subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching serviceses
      */
     @Override
-    public List<Services> findBySubscriptionType(String subscriptionType)
+    public List<Services> findBySubscriptionType(String subscriptionType, long companyId)
     {
-        return findBySubscriptionType(subscriptionType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriptionType(subscriptionType, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the serviceses where subscriptionType = &#63;.
+     * Returns a range of all the serviceses where subscriptionType = &#63; and companyId
+     * = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -568,19 +599,21 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
      * </p>
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of serviceses
      * @param end the upper bound of the range of serviceses (not inclusive)
      * @return the range of matching serviceses
      */
     @Override
-    public List<Services> findBySubscriptionType(String subscriptionType, int start, int end)
+    public List<Services> findBySubscriptionType(String subscriptionType, long companyId, int start, int end)
     {
-        return findBySubscriptionType(subscriptionType, start, end, null);
+        return findBySubscriptionType(subscriptionType, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the serviceses where subscriptionType = &#63;.
+     * Returns an ordered range of all the serviceses where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -594,6 +627,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
      * </p>
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of serviceses
      * @param end the upper bound of the range of serviceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -601,14 +635,16 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
      * @return the ordered range of matching serviceses
      */
     @Override
-    public List<Services> findBySubscriptionType(String subscriptionType, int start, int end, OrderByComparator<Services> orderByComparator)
+    public List<Services> findBySubscriptionType(String subscriptionType, long companyId, int start, int end,
+            OrderByComparator<Services> orderByComparator)
     {
-        return findBySubscriptionType(subscriptionType, start, end, orderByComparator, true);
+        return findBySubscriptionType(subscriptionType, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the serviceses where subscriptionType = &#63;.
+     * Returns an ordered range of all the serviceses where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -622,6 +658,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
      * </p>
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of serviceses
      * @param end the upper bound of the range of serviceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -630,8 +667,8 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
      * @return the ordered range of matching serviceses
      */
     @Override
-    public List<Services> findBySubscriptionType(String subscriptionType, int start, int end, OrderByComparator<Services> orderByComparator,
-            boolean useFinderCache)
+    public List<Services> findBySubscriptionType(String subscriptionType, long companyId, int start, int end,
+            OrderByComparator<Services> orderByComparator, boolean useFinderCache)
     {
         subscriptionType = Objects.toString(subscriptionType, "");
         FinderPath finderPath = null;
@@ -641,13 +678,13 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriptionType;
-                finderArgs = new Object[]{subscriptionType};
+                finderArgs = new Object[]{subscriptionType, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriptionType;
-            finderArgs = new Object[]{subscriptionType, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriptionType, companyId, start, end, orderByComparator};
         }
         List<Services> list = null;
         if (useFinderCache)
@@ -657,7 +694,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
             {
                 for (Services services : list)
                 {
-                    if (!subscriptionType.equals(services.getSubscriptionType()))
+                    if (!subscriptionType.equals(services.getSubscriptionType()) || (companyId != services.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -670,11 +707,11 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SERVICES_WHERE);
             boolean bindSubscriptionType = false;
@@ -687,6 +724,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 bindSubscriptionType = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -706,6 +744,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 {
                     queryPos.add(subscriptionType);
                 }
+                queryPos.add(companyId);
                 list = (List<Services>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -727,45 +766,51 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
 
     /**
-     * Returns the first services in the ordered set where subscriptionType = &#63;.
+     * Returns the first services in the ordered set where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services
      * @throws NoSuchServicesException if a matching services could not be found
      */
     @Override
-    public Services findBySubscriptionType_First(String subscriptionType, OrderByComparator<Services> orderByComparator)
+    public Services findBySubscriptionType_First(String subscriptionType, long companyId, OrderByComparator<Services> orderByComparator)
             throws NoSuchServicesException
     {
-        Services services = fetchBySubscriptionType_First(subscriptionType, orderByComparator);
+        Services services = fetchBySubscriptionType_First(subscriptionType, companyId, orderByComparator);
         if (services != null)
         {
             return services;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriptionType=");
         sb.append(subscriptionType);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesException(sb.toString());
     }
 
 
     /**
-     * Returns the first services in the ordered set where subscriptionType = &#63;.
+     * Returns the first services in the ordered set where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services, or <code>null</code> if a matching services
      *         could not be found
      */
     @Override
-    public Services fetchBySubscriptionType_First(String subscriptionType, OrderByComparator<Services> orderByComparator)
+    public Services fetchBySubscriptionType_First(String subscriptionType, long companyId, OrderByComparator<Services> orderByComparator)
     {
-        List<Services> list = findBySubscriptionType(subscriptionType, 0, 1, orderByComparator);
+        List<Services> list = findBySubscriptionType(subscriptionType, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -775,49 +820,56 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
 
     /**
-     * Returns the last services in the ordered set where subscriptionType = &#63;.
+     * Returns the last services in the ordered set where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services
      * @throws NoSuchServicesException if a matching services could not be found
      */
     @Override
-    public Services findBySubscriptionType_Last(String subscriptionType, OrderByComparator<Services> orderByComparator) throws NoSuchServicesException
+    public Services findBySubscriptionType_Last(String subscriptionType, long companyId, OrderByComparator<Services> orderByComparator)
+            throws NoSuchServicesException
     {
-        Services services = fetchBySubscriptionType_Last(subscriptionType, orderByComparator);
+        Services services = fetchBySubscriptionType_Last(subscriptionType, companyId, orderByComparator);
         if (services != null)
         {
             return services;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriptionType=");
         sb.append(subscriptionType);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesException(sb.toString());
     }
 
 
     /**
-     * Returns the last services in the ordered set where subscriptionType = &#63;.
+     * Returns the last services in the ordered set where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services, or <code>null</code> if a matching services
      *         could not be found
      */
     @Override
-    public Services fetchBySubscriptionType_Last(String subscriptionType, OrderByComparator<Services> orderByComparator)
+    public Services fetchBySubscriptionType_Last(String subscriptionType, long companyId, OrderByComparator<Services> orderByComparator)
     {
-        int count = countBySubscriptionType(subscriptionType);
+        int count = countBySubscriptionType(subscriptionType, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<Services> list = findBySubscriptionType(subscriptionType, count - 1, count, orderByComparator);
+        List<Services> list = findBySubscriptionType(subscriptionType, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -828,10 +880,11 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
     /**
      * Returns the serviceses before and after the current services in the ordered set
-     * where subscriptionType = &#63;.
+     * where subscriptionType = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the primary key of the current services
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services
@@ -839,8 +892,8 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
      *             found
      */
     @Override
-    public Services[] findBySubscriptionType_PrevAndNext(long serviceIndex, String subscriptionType, OrderByComparator<Services> orderByComparator)
-            throws NoSuchServicesException
+    public Services[] findBySubscriptionType_PrevAndNext(long serviceIndex, String subscriptionType, long companyId,
+            OrderByComparator<Services> orderByComparator) throws NoSuchServicesException
     {
         subscriptionType = Objects.toString(subscriptionType, "");
         Services services = findByPrimaryKey(serviceIndex);
@@ -849,9 +902,9 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
         {
             session = openSession();
             Services[] array = new ServicesImpl[3];
-            array[0] = getBySubscriptionType_PrevAndNext(session, services, subscriptionType, orderByComparator, true);
+            array[0] = getBySubscriptionType_PrevAndNext(session, services, subscriptionType, companyId, orderByComparator, true);
             array[1] = services;
-            array[2] = getBySubscriptionType_PrevAndNext(session, services, subscriptionType, orderByComparator, false);
+            array[2] = getBySubscriptionType_PrevAndNext(session, services, subscriptionType, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -865,18 +918,18 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
     }
 
 
-    protected Services getBySubscriptionType_PrevAndNext(Session session, Services services, String subscriptionType,
+    protected Services getBySubscriptionType_PrevAndNext(Session session, Services services, String subscriptionType, long companyId,
             OrderByComparator<Services> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SERVICES_WHERE);
         boolean bindSubscriptionType = false;
@@ -889,6 +942,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
             bindSubscriptionType = true;
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
         }
+        sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -966,6 +1020,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
         {
             queryPos.add(subscriptionType);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(services))
@@ -986,14 +1041,16 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
 
     /**
-     * Removes all the serviceses where subscriptionType = &#63; from the database.
+     * Removes all the serviceses where subscriptionType = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriptionType(String subscriptionType)
+    public void removeBySubscriptionType(String subscriptionType, long companyId)
     {
-        for (Services services : findBySubscriptionType(subscriptionType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (Services services : findBySubscriptionType(subscriptionType, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(services);
         }
@@ -1001,21 +1058,23 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
 
     /**
-     * Returns the number of serviceses where subscriptionType = &#63;.
+     * Returns the number of serviceses where subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching serviceses
      */
     @Override
-    public int countBySubscriptionType(String subscriptionType)
+    public int countBySubscriptionType(String subscriptionType, long companyId)
     {
         subscriptionType = Objects.toString(subscriptionType, "");
         FinderPath finderPath = _finderPathCountBySubscriptionType;
-        Object[] finderArgs = new Object[]{subscriptionType};
+        Object[] finderArgs = new Object[]{subscriptionType, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SERVICES_WHERE);
             boolean bindSubscriptionType = false;
             if (subscriptionType.isEmpty())
@@ -1027,6 +1086,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 bindSubscriptionType = true;
                 sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
             }
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1038,6 +1098,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
                 {
                     queryPos.add(subscriptionType);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1053,8 +1114,487 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2 = "services.subscriptionType = ?";
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3 = "(services.subscriptionType IS NULL OR services.subscriptionType = '')";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2 = "services.subscriptionType = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3 = "(services.subscriptionType IS NULL OR services.subscriptionType = '') AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPE_COMPANYID_2 = "services.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the serviceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching serviceses
+     */
+    @Override
+    public List<Services> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the serviceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of serviceses
+     * @param end the upper bound of the range of serviceses (not inclusive)
+     * @return the range of matching serviceses
+     */
+    @Override
+    public List<Services> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the serviceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of serviceses
+     * @param end the upper bound of the range of serviceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching serviceses
+     */
+    @Override
+    public List<Services> findByCompanyId(long companyId, int start, int end, OrderByComparator<Services> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the serviceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of serviceses
+     * @param end the upper bound of the range of serviceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching serviceses
+     */
+    @Override
+    public List<Services> findByCompanyId(long companyId, int start, int end, OrderByComparator<Services> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<Services> list = null;
+        if (useFinderCache)
+        {
+            list = (List<Services>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (Services services : list)
+                {
+                    if (companyId != services.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SERVICES_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ServicesModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<Services>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first services in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services
+     * @throws NoSuchServicesException if a matching services could not be found
+     */
+    @Override
+    public Services findByCompanyId_First(long companyId, OrderByComparator<Services> orderByComparator) throws NoSuchServicesException
+    {
+        Services services = fetchByCompanyId_First(companyId, orderByComparator);
+        if (services != null)
+        {
+            return services;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first services in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services, or <code>null</code> if a matching services
+     *         could not be found
+     */
+    @Override
+    public Services fetchByCompanyId_First(long companyId, OrderByComparator<Services> orderByComparator)
+    {
+        List<Services> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last services in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services
+     * @throws NoSuchServicesException if a matching services could not be found
+     */
+    @Override
+    public Services findByCompanyId_Last(long companyId, OrderByComparator<Services> orderByComparator) throws NoSuchServicesException
+    {
+        Services services = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (services != null)
+        {
+            return services;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last services in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services, or <code>null</code> if a matching services
+     *         could not be found
+     */
+    @Override
+    public Services fetchByCompanyId_Last(long companyId, OrderByComparator<Services> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<Services> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the serviceses before and after the current services in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param serviceIndex the primary key of the current services
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next services
+     * @throws NoSuchServicesException if a services with the primary key could not be
+     *             found
+     */
+    @Override
+    public Services[] findByCompanyId_PrevAndNext(long serviceIndex, long companyId, OrderByComparator<Services> orderByComparator)
+            throws NoSuchServicesException
+    {
+        Services services = findByPrimaryKey(serviceIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            Services[] array = new ServicesImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, services, companyId, orderByComparator, true);
+            array[1] = services;
+            array[2] = getByCompanyId_PrevAndNext(session, services, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected Services getByCompanyId_PrevAndNext(Session session, Services services, long companyId, OrderByComparator<Services> orderByComparator,
+            boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SERVICES_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ServicesModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(services))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<Services> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the serviceses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (Services services : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(services);
+        }
+    }
+
+
+    /**
+     * Returns the number of serviceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching serviceses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SERVICES_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "services.companyId = ?";
 
 
     public ServicesPersistenceImpl()
@@ -1085,9 +1625,9 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
     public void cacheResult(Services services)
     {
         entityCache.putResult(ServicesImpl.class, services.getPrimaryKey(), services);
-        finderCache.putResult(_finderPathFetchByServiceName, new Object[]{services.getServiceName()}, services);
+        finderCache.putResult(_finderPathFetchByServiceName, new Object[]{services.getServiceName(), services.getCompanyId()}, services);
         finderCache.putResult(_finderPathFetchBySubscriptionTypeAndServiceIndex,
-                new Object[]{services.getSubscriptionType(), services.getServiceIndex()}, services);
+                new Object[]{services.getSubscriptionType(), services.getServiceIndex(), services.getCompanyId()}, services);
     }
 
 
@@ -1163,10 +1703,10 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
 
     protected void cacheUniqueFindersCache(ServicesModelImpl servicesModelImpl)
     {
-        Object[] args = new Object[]{servicesModelImpl.getServiceName()};
+        Object[] args = new Object[]{servicesModelImpl.getServiceName(), servicesModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByServiceName, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByServiceName, args, servicesModelImpl);
-        args = new Object[]{servicesModelImpl.getSubscriptionType(), servicesModelImpl.getServiceIndex()};
+        args = new Object[]{servicesModelImpl.getSubscriptionType(), servicesModelImpl.getServiceIndex(), servicesModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountBySubscriptionTypeAndServiceIndex, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchBySubscriptionTypeAndServiceIndex, args, servicesModelImpl);
     }
@@ -1185,6 +1725,7 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
         Services services = new ServicesImpl();
         services.setNew(true);
         services.setPrimaryKey(serviceIndex);
+        services.setCompanyId(CompanyThreadLocal.getCompanyId());
         return services;
     }
 
@@ -1626,22 +2167,31 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchByServiceName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByServiceName", new String[]{String.class.getName()},
-                new String[]{"ServiceName"}, true);
+        _finderPathFetchByServiceName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByServiceName",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"ServiceName", "companyId"}, true);
         _finderPathCountByServiceName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServiceName",
-                new String[]{String.class.getName()}, new String[]{"ServiceName"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"ServiceName", "companyId"}, false);
         _finderPathFetchBySubscriptionTypeAndServiceIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriptionTypeAndServiceIndex",
-                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"subscriptionType", "ServiceIndex"}, true);
+                new String[]{String.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"subscriptionType", "ServiceIndex", "companyId"}, true);
         _finderPathCountBySubscriptionTypeAndServiceIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySubscriptionTypeAndServiceIndex", new String[]{String.class.getName(), Long.class.getName()},
-                new String[]{"subscriptionType", "ServiceIndex"}, false);
-        _finderPathWithPaginationFindBySubscriptionType = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriptionType",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriptionType"}, true);
+                "countBySubscriptionTypeAndServiceIndex", new String[]{String.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"subscriptionType", "ServiceIndex", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriptionType = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriptionType", new String[]{String.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"subscriptionType", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriptionType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriptionType",
-                new String[]{String.class.getName()}, new String[]{"subscriptionType"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"subscriptionType", "companyId"}, true);
         _finderPathCountBySubscriptionType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriptionType",
-                new String[]{String.class.getName()}, new String[]{"subscriptionType"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"subscriptionType", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

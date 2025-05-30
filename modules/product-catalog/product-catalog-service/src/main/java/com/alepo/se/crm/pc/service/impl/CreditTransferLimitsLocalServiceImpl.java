@@ -9,6 +9,7 @@ import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -77,7 +78,7 @@ public class CreditTransferLimitsLocalServiceImpl extends CreditTransferLimitsLo
      */
     public List<CreditTransferLimits> findByCreditTransferPolicyIndex(long creditTransferPolicyIndex) throws PortalException, SystemException
     {
-        return this.creditTransferLimitsPersistence.findByCreditTransferPolicyIndex(creditTransferPolicyIndex);
+        return this.creditTransferLimitsPersistence.findByCreditTransferPolicyIndex(creditTransferPolicyIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -98,7 +99,8 @@ public class CreditTransferLimitsLocalServiceImpl extends CreditTransferLimitsLo
     {
         try
         {
-            return this.creditTransferLimitsPersistence.findByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex);
+            return this.creditTransferLimitsPersistence.findByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchCreditTransferLimitsException | SystemException e)
         {

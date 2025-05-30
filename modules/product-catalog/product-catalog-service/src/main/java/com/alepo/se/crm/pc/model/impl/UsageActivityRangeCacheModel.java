@@ -62,8 +62,10 @@ public class UsageActivityRangeCacheModel implements CacheModel<UsageActivityRan
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{activityRangeID=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", activityRangeID=");
         sb.append(activityRangeID);
         sb.append(", activityID=");
         sb.append(activityID);
@@ -84,6 +86,7 @@ public class UsageActivityRangeCacheModel implements CacheModel<UsageActivityRan
     public UsageActivityRange toEntityModel()
     {
         UsageActivityRangeImpl usageActivityRangeImpl = new UsageActivityRangeImpl();
+        usageActivityRangeImpl.setCompanyId(companyId);
         usageActivityRangeImpl.setActivityRangeID(activityRangeID);
         usageActivityRangeImpl.setActivityID(activityID);
         if (activityRangePeriod == null)
@@ -105,6 +108,7 @@ public class UsageActivityRangeCacheModel implements CacheModel<UsageActivityRan
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         activityRangeID = objectInput.readLong();
         activityID = objectInput.readInt();
         activityRangePeriod = objectInput.readUTF();
@@ -117,6 +121,7 @@ public class UsageActivityRangeCacheModel implements CacheModel<UsageActivityRan
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(activityRangeID);
         objectOutput.writeInt(activityID);
         if (activityRangePeriod == null)
@@ -132,6 +137,7 @@ public class UsageActivityRangeCacheModel implements CacheModel<UsageActivityRan
         objectOutput.writeInt(heavyUsageValue);
     }
 
+    public long companyId;
     public long activityRangeID;
     public int activityID;
     public String activityRangePeriod;

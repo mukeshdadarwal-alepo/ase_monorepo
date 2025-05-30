@@ -30,6 +30,7 @@ public class ChargePolicyTable extends BaseTable<ChargePolicyTable>
 {
 
     public static final ChargePolicyTable INSTANCE = new ChargePolicyTable();
+    public final Column<ChargePolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ChargePolicyTable, Long> chargePolicyIndex = createColumn("chargePolicyIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ChargePolicyTable, Integer> chargeType = createColumn("chargeType", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<ChargePolicyTable, String> chargePolicyName = createColumn("chargePolicyName", String.class, Types.VARCHAR,

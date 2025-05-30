@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,7 +72,7 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
      * policy model instance should use the <code>ChargePolicy</code> interface instead.
      */
     public static final String TABLE_NAME = "ChargePolicy";
-    public static final Object[][] TABLE_COLUMNS = {{"chargePolicyIndex", Types.BIGINT}, {"chargeType", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"chargePolicyIndex", Types.BIGINT}, {"chargeType", Types.INTEGER},
             {"chargePolicyName", Types.VARCHAR}, {"chargePolicyDescription", Types.VARCHAR}, {"active", Types.BOOLEAN}, {"glcode", Types.INTEGER},
             {"charge", Types.DOUBLE}, {"taxPolicy", Types.INTEGER}, {"customField1", Types.VARCHAR}, {"customField2", Types.VARCHAR},
             {"customField3", Types.VARCHAR}, {"customField4", Types.VARCHAR}, {"customField5", Types.VARCHAR}, {"customNumField1", Types.BIGINT},
@@ -81,6 +82,7 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("chargePolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("chargeType", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("chargePolicyName", Types.VARCHAR);
@@ -105,7 +107,7 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
         TABLE_COLUMNS_MAP.put("customDate4", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("customDate5", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table ChargePolicy (chargePolicyIndex LONG not null primary key,chargeType INTEGER,chargePolicyName VARCHAR(75) null,chargePolicyDescription VARCHAR(75) null,active BOOLEAN,glcode INTEGER,charge DOUBLE,taxPolicy INTEGER,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table ChargePolicy (companyId LONG,chargePolicyIndex LONG not null primary key,chargeType INTEGER,chargePolicyName VARCHAR(75) null,chargePolicyDescription VARCHAR(75) null,active BOOLEAN,glcode INTEGER,charge DOUBLE,taxPolicy INTEGER,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
     public static final String TABLE_SQL_DROP = "drop table ChargePolicy";
     public static final String ORDER_BY_JPQL = " ORDER BY chargePolicy.chargePolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ChargePolicy.chargePolicyIndex ASC";
@@ -121,7 +123,12 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CHARGEPOLICYINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CHARGEPOLICYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -157,6 +164,7 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
             return null;
         }
         ChargePolicy model = new ChargePolicyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setChargePolicyIndex(soapModel.getChargePolicyIndex());
         model.setChargeType(soapModel.getChargeType());
         model.setChargePolicyName(soapModel.getChargePolicyName());
@@ -326,6 +334,8 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     {
         Map<String, Function<ChargePolicy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ChargePolicy, Object>>();
         Map<String, BiConsumer<ChargePolicy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ChargePolicy, ?>>();
+        attributeGetterFunctions.put("companyId", ChargePolicy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ChargePolicy, Long>) ChargePolicy::setCompanyId);
         attributeGetterFunctions.put("chargePolicyIndex", ChargePolicy::getChargePolicyIndex);
         attributeSetterBiConsumers.put("chargePolicyIndex", (BiConsumer<ChargePolicy, Long>) ChargePolicy::setChargePolicyIndex);
         attributeGetterFunctions.put("chargeType", ChargePolicy::getChargeType);
@@ -374,6 +384,36 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
         attributeSetterBiConsumers.put("customDate5", (BiConsumer<ChargePolicy, Date>) ChargePolicy::setCustomDate5);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -906,7 +946,7 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ChargePolicy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ChargePolicy.class.getName(), getPrimaryKey());
     }
 
 
@@ -934,6 +974,7 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     public Object clone()
     {
         ChargePolicyImpl chargePolicyImpl = new ChargePolicyImpl();
+        chargePolicyImpl.setCompanyId(getCompanyId());
         chargePolicyImpl.setChargePolicyIndex(getChargePolicyIndex());
         chargePolicyImpl.setChargeType(getChargeType());
         chargePolicyImpl.setChargePolicyName(getChargePolicyName());
@@ -1046,6 +1087,7 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     public CacheModel<ChargePolicy> toCacheModel()
     {
         ChargePolicyCacheModel chargePolicyCacheModel = new ChargePolicyCacheModel();
+        chargePolicyCacheModel.companyId = getCompanyId();
         chargePolicyCacheModel.chargePolicyIndex = getChargePolicyIndex();
         chargePolicyCacheModel.chargeType = getChargeType();
         chargePolicyCacheModel.chargePolicyName = getChargePolicyName();
@@ -1200,6 +1242,7 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
         private static final Function<InvocationHandler, ChargePolicy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _chargePolicyIndex;
     private int _chargeType;
     private String _chargePolicyName;
@@ -1253,6 +1296,7 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("chargePolicyIndex", _chargePolicyIndex);
         _columnOriginalValues.put("chargeType", _chargeType);
         _columnOriginalValues.put("chargePolicyName", _chargePolicyName);
@@ -1290,29 +1334,30 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("chargePolicyIndex", 1L);
-        columnBitmasks.put("chargeType", 2L);
-        columnBitmasks.put("chargePolicyName", 4L);
-        columnBitmasks.put("chargePolicyDescription", 8L);
-        columnBitmasks.put("active", 16L);
-        columnBitmasks.put("glcode", 32L);
-        columnBitmasks.put("charge", 64L);
-        columnBitmasks.put("taxPolicy", 128L);
-        columnBitmasks.put("customField1", 256L);
-        columnBitmasks.put("customField2", 512L);
-        columnBitmasks.put("customField3", 1024L);
-        columnBitmasks.put("customField4", 2048L);
-        columnBitmasks.put("customField5", 4096L);
-        columnBitmasks.put("customNumField1", 8192L);
-        columnBitmasks.put("customNumField2", 16384L);
-        columnBitmasks.put("customNumField3", 32768L);
-        columnBitmasks.put("customNumField4", 65536L);
-        columnBitmasks.put("customNumField5", 131072L);
-        columnBitmasks.put("customDate1", 262144L);
-        columnBitmasks.put("customDate2", 524288L);
-        columnBitmasks.put("customDate3", 1048576L);
-        columnBitmasks.put("customDate4", 2097152L);
-        columnBitmasks.put("customDate5", 4194304L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("chargePolicyIndex", 2L);
+        columnBitmasks.put("chargeType", 4L);
+        columnBitmasks.put("chargePolicyName", 8L);
+        columnBitmasks.put("chargePolicyDescription", 16L);
+        columnBitmasks.put("active", 32L);
+        columnBitmasks.put("glcode", 64L);
+        columnBitmasks.put("charge", 128L);
+        columnBitmasks.put("taxPolicy", 256L);
+        columnBitmasks.put("customField1", 512L);
+        columnBitmasks.put("customField2", 1024L);
+        columnBitmasks.put("customField3", 2048L);
+        columnBitmasks.put("customField4", 4096L);
+        columnBitmasks.put("customField5", 8192L);
+        columnBitmasks.put("customNumField1", 16384L);
+        columnBitmasks.put("customNumField2", 32768L);
+        columnBitmasks.put("customNumField3", 65536L);
+        columnBitmasks.put("customNumField4", 131072L);
+        columnBitmasks.put("customNumField5", 262144L);
+        columnBitmasks.put("customDate1", 524288L);
+        columnBitmasks.put("customDate2", 1048576L);
+        columnBitmasks.put("customDate3", 2097152L);
+        columnBitmasks.put("customDate4", 4194304L);
+        columnBitmasks.put("customDate5", 8388608L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

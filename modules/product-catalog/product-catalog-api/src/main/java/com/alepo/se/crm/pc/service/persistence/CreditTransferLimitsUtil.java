@@ -138,20 +138,22 @@ public class CreditTransferLimitsUtil
 
 
     /**
-     * Returns all the credit transfer limitses where creditTransferPolicyIndex = &#63;.
+     * Returns all the credit transfer limitses where creditTransferPolicyIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @return the matching credit transfer limitses
      */
-    public static List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex)
+    public static List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId)
     {
-        return getPersistence().findByCreditTransferPolicyIndex(creditTransferPolicyIndex);
+        return getPersistence().findByCreditTransferPolicyIndex(creditTransferPolicyIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the credit transfer limitses where creditTransferPolicyIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -165,19 +167,20 @@ public class CreditTransferLimitsUtil
      * </p>
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of credit transfer limitses
      * @param end the upper bound of the range of credit transfer limitses (not inclusive)
      * @return the range of matching credit transfer limitses
      */
-    public static List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, int start, int end)
+    public static List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByCreditTransferPolicyIndex(creditTransferPolicyIndex, start, end);
+        return getPersistence().findByCreditTransferPolicyIndex(creditTransferPolicyIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the credit transfer limitses where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -191,22 +194,23 @@ public class CreditTransferLimitsUtil
      * </p>
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of credit transfer limitses
      * @param end the upper bound of the range of credit transfer limitses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching credit transfer limitses
      */
-    public static List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, int start, int end,
+    public static List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId, int start, int end,
             OrderByComparator<CreditTransferLimits> orderByComparator)
     {
-        return getPersistence().findByCreditTransferPolicyIndex(creditTransferPolicyIndex, start, end, orderByComparator);
+        return getPersistence().findByCreditTransferPolicyIndex(creditTransferPolicyIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the credit transfer limitses where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -220,6 +224,7 @@ public class CreditTransferLimitsUtil
      * </p>
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of credit transfer limitses
      * @param end the upper bound of the range of credit transfer limitses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -227,90 +232,96 @@ public class CreditTransferLimitsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching credit transfer limitses
      */
-    public static List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, int start, int end,
+    public static List<CreditTransferLimits> findByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId, int start, int end,
             OrderByComparator<CreditTransferLimits> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByCreditTransferPolicyIndex(creditTransferPolicyIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCreditTransferPolicyIndex(creditTransferPolicyIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first credit transfer limits in the ordered set where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching credit transfer limits
      * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
      *             could not be found
      */
-    public static CreditTransferLimits findByCreditTransferPolicyIndex_First(Long creditTransferPolicyIndex,
+    public static CreditTransferLimits findByCreditTransferPolicyIndex_First(Long creditTransferPolicyIndex, long companyId,
             OrderByComparator<CreditTransferLimits> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
     {
-        return getPersistence().findByCreditTransferPolicyIndex_First(creditTransferPolicyIndex, orderByComparator);
+        return getPersistence().findByCreditTransferPolicyIndex_First(creditTransferPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first credit transfer limits in the ordered set where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching credit transfer limits, or <code>null</code> if a
      *         matching credit transfer limits could not be found
      */
-    public static CreditTransferLimits fetchByCreditTransferPolicyIndex_First(Long creditTransferPolicyIndex,
+    public static CreditTransferLimits fetchByCreditTransferPolicyIndex_First(Long creditTransferPolicyIndex, long companyId,
             OrderByComparator<CreditTransferLimits> orderByComparator)
     {
-        return getPersistence().fetchByCreditTransferPolicyIndex_First(creditTransferPolicyIndex, orderByComparator);
+        return getPersistence().fetchByCreditTransferPolicyIndex_First(creditTransferPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last credit transfer limits in the ordered set where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching credit transfer limits
      * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
      *             could not be found
      */
-    public static CreditTransferLimits findByCreditTransferPolicyIndex_Last(Long creditTransferPolicyIndex,
+    public static CreditTransferLimits findByCreditTransferPolicyIndex_Last(Long creditTransferPolicyIndex, long companyId,
             OrderByComparator<CreditTransferLimits> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
     {
-        return getPersistence().findByCreditTransferPolicyIndex_Last(creditTransferPolicyIndex, orderByComparator);
+        return getPersistence().findByCreditTransferPolicyIndex_Last(creditTransferPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last credit transfer limits in the ordered set where
-     * creditTransferPolicyIndex = &#63;.
+     * creditTransferPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching credit transfer limits, or <code>null</code> if a
      *         matching credit transfer limits could not be found
      */
-    public static CreditTransferLimits fetchByCreditTransferPolicyIndex_Last(Long creditTransferPolicyIndex,
+    public static CreditTransferLimits fetchByCreditTransferPolicyIndex_Last(Long creditTransferPolicyIndex, long companyId,
             OrderByComparator<CreditTransferLimits> orderByComparator)
     {
-        return getPersistence().fetchByCreditTransferPolicyIndex_Last(creditTransferPolicyIndex, orderByComparator);
+        return getPersistence().fetchByCreditTransferPolicyIndex_Last(creditTransferPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the credit transfer limitses before and after the current credit transfer
-     * limits in the ordered set where creditTransferPolicyIndex = &#63;.
+     * limits in the ordered set where creditTransferPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param creditTransferLimitIndex the primary key of the current credit transfer
      *            limits
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next credit transfer limits
@@ -318,120 +329,336 @@ public class CreditTransferLimitsUtil
      *             primary key could not be found
      */
     public static CreditTransferLimits[] findByCreditTransferPolicyIndex_PrevAndNext(long creditTransferLimitIndex, Long creditTransferPolicyIndex,
-            OrderByComparator<CreditTransferLimits> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
+            long companyId, OrderByComparator<CreditTransferLimits> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
     {
-        return getPersistence().findByCreditTransferPolicyIndex_PrevAndNext(creditTransferLimitIndex, creditTransferPolicyIndex, orderByComparator);
+        return getPersistence().findByCreditTransferPolicyIndex_PrevAndNext(creditTransferLimitIndex, creditTransferPolicyIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Removes all the credit transfer limitses where creditTransferPolicyIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      */
-    public static void removeByCreditTransferPolicyIndex(Long creditTransferPolicyIndex)
+    public static void removeByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId)
     {
-        getPersistence().removeByCreditTransferPolicyIndex(creditTransferPolicyIndex);
+        getPersistence().removeByCreditTransferPolicyIndex(creditTransferPolicyIndex, companyId);
     }
 
 
     /**
      * Returns the number of credit transfer limitses where creditTransferPolicyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
+     * @param companyId the company ID
      * @return the number of matching credit transfer limitses
      */
-    public static int countByCreditTransferPolicyIndex(Long creditTransferPolicyIndex)
+    public static int countByCreditTransferPolicyIndex(Long creditTransferPolicyIndex, long companyId)
     {
-        return getPersistence().countByCreditTransferPolicyIndex(creditTransferPolicyIndex);
+        return getPersistence().countByCreditTransferPolicyIndex(creditTransferPolicyIndex, companyId);
     }
 
 
     /**
      * Returns the credit transfer limits where creditTransferPolicyIndex = &#63; and
-     * limitType = &#63; and bankTypeIndex = &#63; or throws a
+     * limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchCreditTransferLimitsException</code> if it could not be found.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching credit transfer limits
      * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
      *             could not be found
      */
-    public static CreditTransferLimits findByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex)
-            throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
+    public static CreditTransferLimits findByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex,
+            long companyId) throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
     {
-        return getPersistence().findByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex);
+        return getPersistence().findByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns the credit transfer limits where creditTransferPolicyIndex = &#63; and
-     * limitType = &#63; and bankTypeIndex = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
+     * limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the matching credit transfer limits, or <code>null</code> if a matching
      *         credit transfer limits could not be found
      */
-    public static CreditTransferLimits fetchByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex)
+    public static CreditTransferLimits fetchByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex,
+            long companyId)
     {
-        return getPersistence().fetchByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex);
+        return getPersistence().fetchByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns the credit transfer limits where creditTransferPolicyIndex = &#63; and
-     * limitType = &#63; and bankTypeIndex = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
+     * limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching credit transfer limits, or <code>null</code> if a matching
      *         credit transfer limits could not be found
      */
     public static CreditTransferLimits fetchByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex,
-            boolean useFinderCache)
+            long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex, useFinderCache);
+        return getPersistence().fetchByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the credit transfer limits where creditTransferPolicyIndex = &#63; and
-     * limitType = &#63; and bankTypeIndex = &#63; from the database.
+     * limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the credit transfer limits that was removed
      */
-    public static CreditTransferLimits removeByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex)
-            throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
+    public static CreditTransferLimits removeByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex,
+            long companyId) throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
     {
-        return getPersistence().removeByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex);
+        return getPersistence().removeByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex, companyId);
     }
 
 
     /**
      * Returns the number of credit transfer limitses where creditTransferPolicyIndex =
-     * &#63; and limitType = &#63; and bankTypeIndex = &#63;.
+     * &#63; and limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63;.
      *
      * @param creditTransferPolicyIndex the credit transfer policy index
      * @param limitType the limit type
      * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
      * @return the number of matching credit transfer limitses
      */
-    public static int countByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex)
+    public static int countByPolicyLimitypeAndBank(Long creditTransferPolicyIndex, Integer limitType, Long bankTypeIndex, long companyId)
     {
-        return getPersistence().countByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex);
+        return getPersistence().countByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the credit transfer limitses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching credit transfer limitses
+     */
+    public static List<CreditTransferLimits> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the credit transfer limitses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CreditTransferLimitsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer limitses
+     * @param end the upper bound of the range of credit transfer limitses (not inclusive)
+     * @return the range of matching credit transfer limitses
+     */
+    public static List<CreditTransferLimits> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the credit transfer limitses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CreditTransferLimitsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer limitses
+     * @param end the upper bound of the range of credit transfer limitses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching credit transfer limitses
+     */
+    public static List<CreditTransferLimits> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<CreditTransferLimits> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the credit transfer limitses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CreditTransferLimitsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of credit transfer limitses
+     * @param end the upper bound of the range of credit transfer limitses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching credit transfer limitses
+     */
+    public static List<CreditTransferLimits> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<CreditTransferLimits> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first credit transfer limits in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching credit transfer limits
+     * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
+     *             could not be found
+     */
+    public static CreditTransferLimits findByCompanyId_First(long companyId, OrderByComparator<CreditTransferLimits> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first credit transfer limits in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching credit transfer limits, or <code>null</code> if a
+     *         matching credit transfer limits could not be found
+     */
+    public static CreditTransferLimits fetchByCompanyId_First(long companyId, OrderByComparator<CreditTransferLimits> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last credit transfer limits in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching credit transfer limits
+     * @throws NoSuchCreditTransferLimitsException if a matching credit transfer limits
+     *             could not be found
+     */
+    public static CreditTransferLimits findByCompanyId_Last(long companyId, OrderByComparator<CreditTransferLimits> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last credit transfer limits in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching credit transfer limits, or <code>null</code> if a
+     *         matching credit transfer limits could not be found
+     */
+    public static CreditTransferLimits fetchByCompanyId_Last(long companyId, OrderByComparator<CreditTransferLimits> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the credit transfer limitses before and after the current credit transfer
+     * limits in the ordered set where companyId = &#63;.
+     *
+     * @param creditTransferLimitIndex the primary key of the current credit transfer
+     *            limits
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next credit transfer limits
+     * @throws NoSuchCreditTransferLimitsException if a credit transfer limits with the
+     *             primary key could not be found
+     */
+    public static CreditTransferLimits[] findByCompanyId_PrevAndNext(long creditTransferLimitIndex, long companyId,
+            OrderByComparator<CreditTransferLimits> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(creditTransferLimitIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the credit transfer limitses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of credit transfer limitses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching credit transfer limitses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

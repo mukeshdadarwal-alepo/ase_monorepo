@@ -33,6 +33,7 @@ public class ServiceOptionsSoap implements Serializable
     public static ServiceOptionsSoap toSoapModel(ServiceOptions model)
     {
         ServiceOptionsSoap soapModel = new ServiceOptionsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
         soapModel.setServiceIndex(model.getServiceIndex());
         soapModel.setActive(model.isActive());
@@ -128,6 +129,18 @@ public class ServiceOptionsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setServiceOptionIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -622,6 +635,7 @@ public class ServiceOptionsSoap implements Serializable
         _commitmentPeriod = commitmentPeriod;
     }
 
+    private long _companyId;
     private long _serviceOptionIndex;
     private int _serviceIndex;
     private boolean _active;

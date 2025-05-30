@@ -4,6 +4,7 @@ import com.alepo.se.crm.pc.model.RewardPointPolicies;
 import com.alepo.se.crm.pc.service.base.RewardPointPoliciesLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -49,7 +50,7 @@ public class RewardPointPoliciesLocalServiceImpl extends RewardPointPoliciesLoca
      */
     public RewardPointPolicies getRedemptionPoliciesByPlan(long planIndex) throws SystemException
     {
-        return rewardPointPoliciesPersistence.findByPlanIndex(planIndex).get(0);
+        return rewardPointPoliciesPersistence.findByPlanIndex(planIndex, CompanyThreadLocal.getCompanyId()).get(0);
     }
 
 
@@ -69,7 +70,7 @@ public class RewardPointPoliciesLocalServiceImpl extends RewardPointPoliciesLoca
      */
     public boolean isRewardPointPolicyDefine(long planIndex) throws SystemException
     {
-        List<RewardPointPolicies> rewardPointPolicies = rewardPointPoliciesPersistence.findByPlanIndex(planIndex);
+        List<RewardPointPolicies> rewardPointPolicies = rewardPointPoliciesPersistence.findByPlanIndex(planIndex, CompanyThreadLocal.getCompanyId());
         if (rewardPointPolicies.isEmpty())
         {
             return false;

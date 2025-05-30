@@ -53,7 +53,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface BillingPolicyLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -244,12 +244,11 @@ public interface BillingPolicyLocalService extends BaseLocalService, PersistedMo
 
 
     /**
-     * This method is used to fetch freeze policy associated with the billing policy.
+     * Retrieves the freeze account policy associated with the given billing policy index.
      *
-     * @param billingPolicyIndex
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * @param billingPolicyIndex The index of the billing policy.
+     * @return The FreezeAccountPolicy object if found, otherwise
+     *         null. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public FreezeAccountPolicy fetchFreezeAccountPolicy(long billingPolicyIndex);
@@ -260,10 +259,10 @@ public interface BillingPolicyLocalService extends BaseLocalService, PersistedMo
 
 
     /**
-     * This method will return list of active billing policies.
+     * Retrieves a list of all active billing policies.
      *
-     * @return list of Billing Policy
-     * @throws SystemException the system exception
+     * @return An ArrayList of active BillingPolicy objects.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public ArrayList<BillingPolicy> getActiveBillingPolicies() throws SystemException;
@@ -312,51 +311,85 @@ public interface BillingPolicyLocalService extends BaseLocalService, PersistedMo
     public BillingPolicy getBillingPolicy(long billingPolicyIndex) throws PortalException;
 
 
+    /**
+     * Retrieves the billing policy object based on its name.
+     *
+     * @param billingPolicyName The name of the billing policy to retrieve.
+     * @return The billing policy object if found, otherwise throws
+     *         SystemException. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public BillingPolicy getBillingPolicy(String billingPolicyName) throws SystemException;
 
 
     /**
-     * This method will give Billing Policy details according to the TaxType Index.
+     * Retrieves a list of billing policies associated with a specific tax type index.
      *
-     * @param taxTypeIndex the tax type index
-     * @return Billing Policy Object
-     * @throws SystemException the system exception
-     * @throws NoSuchBillingPolicyException the no such billing policy exception
+     * @param taxTypeIndex The index of the tax type used to filter billing policies.
+     * @return A list of BillingPolicy objects that match the given tax type index.
+     * @throws SystemException If a system-level error occurs.
+     * @throws NoSuchBillingPolicyException If no billing policies are found for the given
+     *             tax type index. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<BillingPolicy> getBillingPolicyByTaxType(int taxTypeIndex) throws NoSuchBillingPolicyException, SystemException;
 
 
     /**
-     * purpose of this function to return billing policy name on the base of billing
-     * index.
+     * Retrieves the name of the billing policy corresponding to the given index.
      *
-     * @param billingPolicyIndex the billing policy index
-     * @return billing policy name
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param billingPolicyIndex The index of the billing policy to retrieve the name for.
+     * @return The name of the billing policy if found, otherwise throws PortalException
+     *         or SystemException. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public String getBillingPolicyName(Long billingPolicyIndex) throws PortalException, SystemException;
 
 
     /**
-     * This method will give Billing Policy details according to the billing Policy Name.
+     * Retrieves a billing policy by its name.
      *
-     * @param billingPolicyName
-     * @return
-     * @throws SystemException
-     * @throws NoSuchBillingPolicyException
+     * @param billingPolicyName The name of the billing policy to retrieve.
+     * @return The BillingPolicy object if found.
+     * @throws SystemException If a system-level error occurs.
+     * @throws NoSuchBillingPolicyException If no billing policy is found with the given
+     *             name. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public BillingPolicy getBillingPolicyName(String billingPolicyName) throws NoSuchBillingPolicyException, SystemException;
 
 
+    /**
+     * Determines the end date for a service based on the account index, service option,
+     * and start date.
+     *
+     * @param accountIndex The index of the account for which to calculate the end date.
+     * @param serviceOption The service option associated with the account.
+     * @param startDate The start date of the service.
+     * @param dateStamp The current date used for calculation.
+     * @return The calculated end date as a Date object.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Date getEndDate(long accountIndex, ServiceOptions serviceOption, Date startDate, Date dateStamp) throws PortalException, SystemException;
 
 
+    /**
+     * Calculates the end date of a renew option based on various billing parameters.
+     *
+     * @param cycleDuration The duration of a billing cycle.
+     * @param cyclesBeforeInvoicing The number of cycles before invoicing is required.
+     * @param billOnAnniversary Whether billing should occur on the anniversary date.
+     * @param cycleDate The specific day of the cycle to consider.
+     * @param autoRenew Whether the renewal is automatic.
+     * @param recurringFeeCycle The recurring fee cycle.
+     * @param startDate The start date of the service.
+     * @param dateStamp The date stamp used for calculation.
+     * @return The calculated end date as a Date object.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Date getEndDateOfRenewOption(int cycleDuration, int cyclesBeforeInvoicing, boolean billOnAnniversary, int cycleDate, boolean autoRenew,
             int recurringFeeCycle, Date startDate, Date dateStamp) throws PortalException, SystemException;
@@ -383,47 +416,53 @@ public interface BillingPolicyLocalService extends BaseLocalService, PersistedMo
 
 
     /**
-     * This method calculate proratedCofficent as per service start date and end date
+     * Calculates the prorate coefficient for a given billing policy and service option up
+     * to a specified end date.
      *
-     * @param proratedCofficent
-     * @return
-     * @throws SystemException
-     * @throws PortalException
+     * @param billingPolicyIndex The index of the billing policy.
+     * @param servicEndDate The end date for the prorate calculation.
+     * @param serviceOptionIndex The index of the service option.
+     * @return The prorate coefficient as a double.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public double getProrateCoefficient(long billingPolicyIndex, Date servicEndDate, long serviceOptionIndex) throws PortalException, SystemException;
 
 
     /**
-     * Purpose of this function is to check given billing policy contain advance advance
-     * payment discount type.
+     * Checks if the provided billing policy includes an advance payment promotion type.
      *
-     * @param billingPolicy the billing policy
-     * @return true or false
+     * @param billingPolicy The billing policy to check.
+     * @return True if the billing policy includes an advance payment promotion, false
+     *         otherwise. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean hasAdvancePaymentPromotionType(BillingPolicy billingPolicy);
 
 
     /**
-     * purpose of this function is to check wither given billing policy index is
-     * associated with subscriber.
+     * Checks if the billing policy with the given index is associated with any
+     * subscriber.
      *
-     * @param billingPolicyIndex the billing policy index
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param billingPolicyIndex The index of the billing policy to check for association
+     *            with subscribers.
+     * @throws SystemException If there is a system-level error during the check.
+     * @throws AlepoRollBackException If there is an error that requires transaction
+     *             rollback. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public void isBillingPolicyAssociateWithSubscriber(Long billingPolicyIndex) throws AlepoRollBackException, SystemException;
 
 
     /**
-     * purpose of this function is to check wither given billing policy is cyclic.
+     * Determines if the billing policy identified by the given index is cyclic.
      *
-     * @param billingPolicyIndex the billing policy index
-     * @return cyclic or not
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param billingPolicyIndex The index of the billing policy to check for cyclic
+     *            nature.
+     * @return True if the billing policy is cyclic, false otherwise.
+     * @throws PortalException If the billing policy index is invalid or not found.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean isCyclic(Long billingPolicyIndex) throws PortalException, SystemException;

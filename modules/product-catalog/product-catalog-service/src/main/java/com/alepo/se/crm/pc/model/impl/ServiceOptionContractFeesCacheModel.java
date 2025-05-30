@@ -62,8 +62,10 @@ public class ServiceOptionContractFeesCacheModel implements CacheModel<ServiceOp
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{serviceOptionContractFeeIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serviceOptionContractFeeIndex=");
         sb.append(serviceOptionContractFeeIndex);
         sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
@@ -82,6 +84,7 @@ public class ServiceOptionContractFeesCacheModel implements CacheModel<ServiceOp
     public ServiceOptionContractFees toEntityModel()
     {
         ServiceOptionContractFeesImpl serviceOptionContractFeesImpl = new ServiceOptionContractFeesImpl();
+        serviceOptionContractFeesImpl.setCompanyId(companyId);
         serviceOptionContractFeesImpl.setServiceOptionContractFeeIndex(serviceOptionContractFeeIndex);
         serviceOptionContractFeesImpl.setServiceOptionIndex(serviceOptionIndex);
         serviceOptionContractFeesImpl.setContractIndex(contractIndex);
@@ -95,6 +98,7 @@ public class ServiceOptionContractFeesCacheModel implements CacheModel<ServiceOp
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serviceOptionContractFeeIndex = objectInput.readLong();
         serviceOptionIndex = objectInput.readLong();
         contractIndex = objectInput.readLong();
@@ -106,6 +110,7 @@ public class ServiceOptionContractFeesCacheModel implements CacheModel<ServiceOp
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serviceOptionContractFeeIndex);
         objectOutput.writeLong(serviceOptionIndex);
         objectOutput.writeLong(contractIndex);
@@ -113,6 +118,7 @@ public class ServiceOptionContractFeesCacheModel implements CacheModel<ServiceOp
         objectOutput.writeDouble(feeAmount);
     }
 
+    public long companyId;
     public long serviceOptionContractFeeIndex;
     public long serviceOptionIndex;
     public long contractIndex;

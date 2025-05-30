@@ -28,6 +28,7 @@ public class TagsAndTokensTable extends BaseTable<TagsAndTokensTable>
 {
 
     public static final TagsAndTokensTable INSTANCE = new TagsAndTokensTable();
+    public final Column<TagsAndTokensTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TagsAndTokensTable, String> entity = createColumn("entity", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<TagsAndTokensTable, Long> entityIndex = createColumn("entityindex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<TagsAndTokensTable, Integer> type = createColumn("type", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);

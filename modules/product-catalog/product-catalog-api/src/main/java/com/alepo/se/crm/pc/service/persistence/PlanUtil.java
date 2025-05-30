@@ -137,86 +137,93 @@ public class PlanUtil
 
 
     /**
-     * Returns the plan where planName = &#63; or throws a
+     * Returns the plan where planName = &#63; and companyId = &#63; or throws a
      * <code>NoSuchPlanException</code> if it could not be found.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the matching plan
      * @throws NoSuchPlanException if a matching plan could not be found
      */
-    public static Plan findByplanName(String planName) throws com.alepo.se.crm.pc.exception.NoSuchPlanException
+    public static Plan findByplanName(String planName, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchPlanException
     {
-        return getPersistence().findByplanName(planName);
+        return getPersistence().findByplanName(planName, companyId);
     }
 
 
     /**
-     * Returns the plan where planName = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the plan where planName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the matching plan, or <code>null</code> if a matching plan could not be
      *         found
      */
-    public static Plan fetchByplanName(String planName)
+    public static Plan fetchByplanName(String planName, long companyId)
     {
-        return getPersistence().fetchByplanName(planName);
+        return getPersistence().fetchByplanName(planName, companyId);
     }
 
 
     /**
-     * Returns the plan where planName = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the plan where planName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching plan, or <code>null</code> if a matching plan could not be
      *         found
      */
-    public static Plan fetchByplanName(String planName, boolean useFinderCache)
+    public static Plan fetchByplanName(String planName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByplanName(planName, useFinderCache);
+        return getPersistence().fetchByplanName(planName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the plan where planName = &#63; from the database.
+     * Removes the plan where planName = &#63; and companyId = &#63; from the database.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the plan that was removed
      */
-    public static Plan removeByplanName(String planName) throws com.alepo.se.crm.pc.exception.NoSuchPlanException
+    public static Plan removeByplanName(String planName, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchPlanException
     {
-        return getPersistence().removeByplanName(planName);
+        return getPersistence().removeByplanName(planName, companyId);
     }
 
 
     /**
-     * Returns the number of plans where planName = &#63;.
+     * Returns the number of plans where planName = &#63; and companyId = &#63;.
      *
      * @param planName the plan name
+     * @param companyId the company ID
      * @return the number of matching plans
      */
-    public static int countByplanName(String planName)
+    public static int countByplanName(String planName, long companyId)
     {
-        return getPersistence().countByplanName(planName);
+        return getPersistence().countByplanName(planName, companyId);
     }
 
 
     /**
-     * Returns all the plans where billingPolicyIndex = &#63;.
+     * Returns all the plans where billingPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @return the matching plans
      */
-    public static List<Plan> findByBillingIndex(long billingPolicyIndex)
+    public static List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId)
     {
-        return getPersistence().findByBillingIndex(billingPolicyIndex);
+        return getPersistence().findByBillingIndex(billingPolicyIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the plans where billingPolicyIndex = &#63;.
+     * Returns a range of all the plans where billingPolicyIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -230,18 +237,20 @@ public class PlanUtil
      * </p>
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plans
      * @param end the upper bound of the range of plans (not inclusive)
      * @return the range of matching plans
      */
-    public static List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end)
+    public static List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByBillingIndex(billingPolicyIndex, start, end);
+        return getPersistence().findByBillingIndex(billingPolicyIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
+     * Returns an ordered range of all the plans where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -255,20 +264,23 @@ public class PlanUtil
      * </p>
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plans
      * @param end the upper bound of the range of plans (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching plans
      */
-    public static List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end, OrderByComparator<Plan> orderByComparator)
+    public static List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId, int start, int end,
+            OrderByComparator<Plan> orderByComparator)
     {
-        return getPersistence().findByBillingIndex(billingPolicyIndex, start, end, orderByComparator);
+        return getPersistence().findByBillingIndex(billingPolicyIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
+     * Returns an ordered range of all the plans where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -282,6 +294,7 @@ public class PlanUtil
      * </p>
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param start the lower bound of the range of plans
      * @param end the upper bound of the range of plans (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -289,113 +302,320 @@ public class PlanUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching plans
      */
-    public static List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end, OrderByComparator<Plan> orderByComparator,
-            boolean useFinderCache)
+    public static List<Plan> findByBillingIndex(long billingPolicyIndex, long companyId, int start, int end,
+            OrderByComparator<Plan> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByBillingIndex(billingPolicyIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByBillingIndex(billingPolicyIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the first plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan
      * @throws NoSuchPlanException if a matching plan could not be found
      */
-    public static Plan findByBillingIndex_First(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
+    public static Plan findByBillingIndex_First(long billingPolicyIndex, long companyId, OrderByComparator<Plan> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchPlanException
     {
-        return getPersistence().findByBillingIndex_First(billingPolicyIndex, orderByComparator);
+        return getPersistence().findByBillingIndex_First(billingPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the first plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching plan, or <code>null</code> if a matching plan could not
      *         be found
      */
-    public static Plan fetchByBillingIndex_First(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
+    public static Plan fetchByBillingIndex_First(long billingPolicyIndex, long companyId, OrderByComparator<Plan> orderByComparator)
     {
-        return getPersistence().fetchByBillingIndex_First(billingPolicyIndex, orderByComparator);
+        return getPersistence().fetchByBillingIndex_First(billingPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the last plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan
      * @throws NoSuchPlanException if a matching plan could not be found
      */
-    public static Plan findByBillingIndex_Last(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
+    public static Plan findByBillingIndex_Last(long billingPolicyIndex, long companyId, OrderByComparator<Plan> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchPlanException
     {
-        return getPersistence().findByBillingIndex_Last(billingPolicyIndex, orderByComparator);
+        return getPersistence().findByBillingIndex_Last(billingPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
+     * Returns the last plan in the ordered set where billingPolicyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching plan, or <code>null</code> if a matching plan could not
      *         be found
      */
-    public static Plan fetchByBillingIndex_Last(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
+    public static Plan fetchByBillingIndex_Last(long billingPolicyIndex, long companyId, OrderByComparator<Plan> orderByComparator)
     {
-        return getPersistence().fetchByBillingIndex_Last(billingPolicyIndex, orderByComparator);
+        return getPersistence().fetchByBillingIndex_Last(billingPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the plans before and after the current plan in the ordered set where
-     * billingPolicyIndex = &#63;.
+     * billingPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param planIndex the primary key of the current plan
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next plan
      * @throws NoSuchPlanException if a plan with the primary key could not be found
      */
-    public static Plan[] findByBillingIndex_PrevAndNext(long planIndex, long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchPlanException
+    public static Plan[] findByBillingIndex_PrevAndNext(long planIndex, long billingPolicyIndex, long companyId,
+            OrderByComparator<Plan> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchPlanException
     {
-        return getPersistence().findByBillingIndex_PrevAndNext(planIndex, billingPolicyIndex, orderByComparator);
+        return getPersistence().findByBillingIndex_PrevAndNext(planIndex, billingPolicyIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the plans where billingPolicyIndex = &#63; from the database.
+     * Removes all the plans where billingPolicyIndex = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      */
-    public static void removeByBillingIndex(long billingPolicyIndex)
+    public static void removeByBillingIndex(long billingPolicyIndex, long companyId)
     {
-        getPersistence().removeByBillingIndex(billingPolicyIndex);
+        getPersistence().removeByBillingIndex(billingPolicyIndex, companyId);
     }
 
 
     /**
-     * Returns the number of plans where billingPolicyIndex = &#63;.
+     * Returns the number of plans where billingPolicyIndex = &#63; and companyId = &#63;.
      *
      * @param billingPolicyIndex the billing policy index
+     * @param companyId the company ID
      * @return the number of matching plans
      */
-    public static int countByBillingIndex(long billingPolicyIndex)
+    public static int countByBillingIndex(long billingPolicyIndex, long companyId)
     {
-        return getPersistence().countByBillingIndex(billingPolicyIndex);
+        return getPersistence().countByBillingIndex(billingPolicyIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the plans where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching plans
+     */
+    public static List<Plan> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plans
+     * @param end the upper bound of the range of plans (not inclusive)
+     * @return the range of matching plans
+     */
+    public static List<Plan> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plans
+     * @param end the upper bound of the range of plans (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching plans
+     */
+    public static List<Plan> findByCompanyId(long companyId, int start, int end, OrderByComparator<Plan> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the plans where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of plans
+     * @param end the upper bound of the range of plans (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching plans
+     */
+    public static List<Plan> findByCompanyId(long companyId, int start, int end, OrderByComparator<Plan> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching plan
+     * @throws NoSuchPlanException if a matching plan could not be found
+     */
+    public static Plan findByCompanyId_First(long companyId, OrderByComparator<Plan> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchPlanException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching plan, or <code>null</code> if a matching plan could not
+     *         be found
+     */
+    public static Plan fetchByCompanyId_First(long companyId, OrderByComparator<Plan> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching plan
+     * @throws NoSuchPlanException if a matching plan could not be found
+     */
+    public static Plan findByCompanyId_Last(long companyId, OrderByComparator<Plan> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchPlanException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last plan in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching plan, or <code>null</code> if a matching plan could not
+     *         be found
+     */
+    public static Plan fetchByCompanyId_Last(long companyId, OrderByComparator<Plan> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the plans before and after the current plan in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param planIndex the primary key of the current plan
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next plan
+     * @throws NoSuchPlanException if a plan with the primary key could not be found
+     */
+    public static Plan[] findByCompanyId_PrevAndNext(long planIndex, long companyId, OrderByComparator<Plan> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchPlanException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(planIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the plans where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of plans where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching plans
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

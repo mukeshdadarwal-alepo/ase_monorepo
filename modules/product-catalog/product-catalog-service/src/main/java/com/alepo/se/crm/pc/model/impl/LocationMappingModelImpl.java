@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -66,13 +67,15 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
      * instead.
      */
     public static final String TABLE_NAME = "locationMapping";
-    public static final Object[][] TABLE_COLUMNS = {{"LocationMappingIndex", Types.BIGINT}, {"PortalId", Types.VARCHAR}, {"StartIP", Types.INTEGER},
-            {"EndIP", Types.INTEGER}, {"AffiliateIndex", Types.BIGINT}, {"IdentificationMethod", Types.VARCHAR}, {"commision", Types.BIGINT},
-            {"SSID", Types.VARCHAR}, {"MacAddress", Types.VARCHAR}, {"locationName", Types.VARCHAR}, {"locationId", Types.VARCHAR},
-            {"locationDescription", Types.VARCHAR}, {"AccessControllerMAC", Types.VARCHAR}, {"NASIndex", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"LocationMappingIndex", Types.BIGINT}, {"PortalId", Types.VARCHAR},
+            {"StartIP", Types.INTEGER}, {"EndIP", Types.INTEGER}, {"AffiliateIndex", Types.BIGINT}, {"IdentificationMethod", Types.VARCHAR},
+            {"commision", Types.BIGINT}, {"SSID", Types.VARCHAR}, {"MacAddress", Types.VARCHAR}, {"locationName", Types.VARCHAR},
+            {"locationId", Types.VARCHAR}, {"locationDescription", Types.VARCHAR}, {"AccessControllerMAC", Types.VARCHAR},
+            {"NASIndex", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("LocationMappingIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PortalId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("StartIP", Types.INTEGER);
@@ -88,7 +91,7 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
         TABLE_COLUMNS_MAP.put("AccessControllerMAC", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("NASIndex", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table locationMapping (LocationMappingIndex LONG not null primary key,PortalId VARCHAR(75) null,StartIP INTEGER,EndIP INTEGER,AffiliateIndex LONG,IdentificationMethod VARCHAR(75) null,commision LONG,SSID VARCHAR(75) null,MacAddress VARCHAR(75) null,locationName VARCHAR(75) null,locationId VARCHAR(75) null,locationDescription VARCHAR(75) null,AccessControllerMAC VARCHAR(75) null,NASIndex INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table locationMapping (companyId LONG,LocationMappingIndex LONG not null primary key,PortalId VARCHAR(75) null,StartIP INTEGER,EndIP INTEGER,AffiliateIndex LONG,IdentificationMethod VARCHAR(75) null,commision LONG,SSID VARCHAR(75) null,MacAddress VARCHAR(75) null,locationName VARCHAR(75) null,locationId VARCHAR(75) null,locationDescription VARCHAR(75) null,AccessControllerMAC VARCHAR(75) null,NASIndex INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table locationMapping";
     public static final String ORDER_BY_JPQL = " ORDER BY locationMapping.locationMappingIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY locationMapping.LocationMappingIndex ASC";
@@ -99,7 +102,12 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long LOCATIONMAPPINGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long LOCATIONMAPPINGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -239,6 +247,8 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
     {
         Map<String, Function<LocationMapping, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<LocationMapping, Object>>();
         Map<String, BiConsumer<LocationMapping, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<LocationMapping, ?>>();
+        attributeGetterFunctions.put("companyId", LocationMapping::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<LocationMapping, Long>) LocationMapping::setCompanyId);
         attributeGetterFunctions.put("locationMappingIndex", LocationMapping::getLocationMappingIndex);
         attributeSetterBiConsumers.put("locationMappingIndex", (BiConsumer<LocationMapping, Long>) LocationMapping::setLocationMappingIndex);
         attributeGetterFunctions.put("portalId", LocationMapping::getPortalId);
@@ -269,6 +279,35 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
         attributeSetterBiConsumers.put("nasIndex", (BiConsumer<LocationMapping, Integer>) LocationMapping::setNasIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -604,7 +643,7 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, LocationMapping.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), LocationMapping.class.getName(), getPrimaryKey());
     }
 
 
@@ -632,6 +671,7 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
     public Object clone()
     {
         LocationMappingImpl locationMappingImpl = new LocationMappingImpl();
+        locationMappingImpl.setCompanyId(getCompanyId());
         locationMappingImpl.setLocationMappingIndex(getLocationMappingIndex());
         locationMappingImpl.setPortalId(getPortalId());
         locationMappingImpl.setStartIP(getStartIP());
@@ -735,6 +775,7 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
     public CacheModel<LocationMapping> toCacheModel()
     {
         LocationMappingCacheModel locationMappingCacheModel = new LocationMappingCacheModel();
+        locationMappingCacheModel.companyId = getCompanyId();
         locationMappingCacheModel.locationMappingIndex = getLocationMappingIndex();
         locationMappingCacheModel.portalId = getPortalId();
         String portalId = locationMappingCacheModel.portalId;
@@ -857,6 +898,7 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
         private static final Function<InvocationHandler, LocationMapping> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _locationMappingIndex;
     private String _portalId;
     private Integer _startIP;
@@ -902,6 +944,7 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("LocationMappingIndex", _locationMappingIndex);
         _columnOriginalValues.put("PortalId", _portalId);
         _columnOriginalValues.put("StartIP", _startIP);
@@ -945,20 +988,21 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("LocationMappingIndex", 1L);
-        columnBitmasks.put("PortalId", 2L);
-        columnBitmasks.put("StartIP", 4L);
-        columnBitmasks.put("EndIP", 8L);
-        columnBitmasks.put("AffiliateIndex", 16L);
-        columnBitmasks.put("IdentificationMethod", 32L);
-        columnBitmasks.put("commision", 64L);
-        columnBitmasks.put("SSID", 128L);
-        columnBitmasks.put("MacAddress", 256L);
-        columnBitmasks.put("locationName", 512L);
-        columnBitmasks.put("locationId", 1024L);
-        columnBitmasks.put("locationDescription", 2048L);
-        columnBitmasks.put("AccessControllerMAC", 4096L);
-        columnBitmasks.put("NASIndex", 8192L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("LocationMappingIndex", 2L);
+        columnBitmasks.put("PortalId", 4L);
+        columnBitmasks.put("StartIP", 8L);
+        columnBitmasks.put("EndIP", 16L);
+        columnBitmasks.put("AffiliateIndex", 32L);
+        columnBitmasks.put("IdentificationMethod", 64L);
+        columnBitmasks.put("commision", 128L);
+        columnBitmasks.put("SSID", 256L);
+        columnBitmasks.put("MacAddress", 512L);
+        columnBitmasks.put("locationName", 1024L);
+        columnBitmasks.put("locationId", 2048L);
+        columnBitmasks.put("locationDescription", 4096L);
+        columnBitmasks.put("AccessControllerMAC", 8192L);
+        columnBitmasks.put("NASIndex", 16384L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

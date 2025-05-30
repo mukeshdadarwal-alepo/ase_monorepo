@@ -12,6 +12,7 @@
 package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface RewardPointPoliciesModel extends BaseModel<RewardPointPolicies>
+public interface RewardPointPoliciesModel extends BaseModel<RewardPointPolicies>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface RewardPointPoliciesModel extends BaseModel<RewardPointPolicies>
      * @param primaryKey the primary key of this reward point policies
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this reward point policies.
+     *
+     * @return the company ID of this reward point policies
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this reward point policies.
+     *
+     * @param companyId the company ID of this reward point policies
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -94,20 +95,23 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
 
 
     /**
-     * Returns all the reward point policieses where planIndex = &#63;.
+     * Returns all the reward point policieses where planIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the matching reward point policieses
      */
     @Override
-    public List<RewardPointPolicies> findByPlanIndex(long planIndex)
+    public List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId)
     {
-        return findByPlanIndex(planIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByPlanIndex(planIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the reward point policieses where planIndex = &#63;.
+     * Returns a range of all the reward point policieses where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,20 +125,21 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of reward point policieses
      * @param end the upper bound of the range of reward point policieses (not inclusive)
      * @return the range of matching reward point policieses
      */
     @Override
-    public List<RewardPointPolicies> findByPlanIndex(long planIndex, int start, int end)
+    public List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId, int start, int end)
     {
-        return findByPlanIndex(planIndex, start, end, null);
+        return findByPlanIndex(planIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the reward point policieses where planIndex =
-     * &#63;.
+     * Returns an ordered range of all the reward point policieses where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -148,6 +153,7 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of reward point policieses
      * @param end the upper bound of the range of reward point policieses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -155,15 +161,16 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
      * @return the ordered range of matching reward point policieses
      */
     @Override
-    public List<RewardPointPolicies> findByPlanIndex(long planIndex, int start, int end, OrderByComparator<RewardPointPolicies> orderByComparator)
+    public List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId, int start, int end,
+            OrderByComparator<RewardPointPolicies> orderByComparator)
     {
-        return findByPlanIndex(planIndex, start, end, orderByComparator, true);
+        return findByPlanIndex(planIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the reward point policieses where planIndex =
-     * &#63;.
+     * Returns an ordered range of all the reward point policieses where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -177,6 +184,7 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of reward point policieses
      * @param end the upper bound of the range of reward point policieses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -185,8 +193,8 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
      * @return the ordered range of matching reward point policieses
      */
     @Override
-    public List<RewardPointPolicies> findByPlanIndex(long planIndex, int start, int end, OrderByComparator<RewardPointPolicies> orderByComparator,
-            boolean useFinderCache)
+    public List<RewardPointPolicies> findByPlanIndex(long planIndex, long companyId, int start, int end,
+            OrderByComparator<RewardPointPolicies> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -195,13 +203,13 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByPlanIndex;
-                finderArgs = new Object[]{planIndex};
+                finderArgs = new Object[]{planIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByPlanIndex;
-            finderArgs = new Object[]{planIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{planIndex, companyId, start, end, orderByComparator};
         }
         List<RewardPointPolicies> list = null;
         if (useFinderCache)
@@ -211,7 +219,7 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
             {
                 for (RewardPointPolicies rewardPointPolicies : list)
                 {
-                    if (planIndex != rewardPointPolicies.getPlanIndex())
+                    if ((planIndex != rewardPointPolicies.getPlanIndex()) || (companyId != rewardPointPolicies.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -224,14 +232,15 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_REWARDPOINTPOLICIES_WHERE);
             sb.append(_FINDER_COLUMN_PLANINDEX_PLANINDEX_2);
+            sb.append(_FINDER_COLUMN_PLANINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -248,6 +257,7 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(planIndex);
+                queryPos.add(companyId);
                 list = (List<RewardPointPolicies>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -269,9 +279,11 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
 
 
     /**
-     * Returns the first reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the first reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching reward point policies
@@ -279,36 +291,40 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
      *             could not be found
      */
     @Override
-    public RewardPointPolicies findByPlanIndex_First(long planIndex, OrderByComparator<RewardPointPolicies> orderByComparator)
+    public RewardPointPolicies findByPlanIndex_First(long planIndex, long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
             throws NoSuchRewardPointPoliciesException
     {
-        RewardPointPolicies rewardPointPolicies = fetchByPlanIndex_First(planIndex, orderByComparator);
+        RewardPointPolicies rewardPointPolicies = fetchByPlanIndex_First(planIndex, companyId, orderByComparator);
         if (rewardPointPolicies != null)
         {
             return rewardPointPolicies;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("planIndex=");
         sb.append(planIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRewardPointPoliciesException(sb.toString());
     }
 
 
     /**
-     * Returns the first reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the first reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching reward point policies, or <code>null</code> if a
      *         matching reward point policies could not be found
      */
     @Override
-    public RewardPointPolicies fetchByPlanIndex_First(long planIndex, OrderByComparator<RewardPointPolicies> orderByComparator)
+    public RewardPointPolicies fetchByPlanIndex_First(long planIndex, long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
     {
-        List<RewardPointPolicies> list = findByPlanIndex(planIndex, 0, 1, orderByComparator);
+        List<RewardPointPolicies> list = findByPlanIndex(planIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -318,9 +334,11 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
 
 
     /**
-     * Returns the last reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the last reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching reward point policies
@@ -328,41 +346,45 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
      *             could not be found
      */
     @Override
-    public RewardPointPolicies findByPlanIndex_Last(long planIndex, OrderByComparator<RewardPointPolicies> orderByComparator)
+    public RewardPointPolicies findByPlanIndex_Last(long planIndex, long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
             throws NoSuchRewardPointPoliciesException
     {
-        RewardPointPolicies rewardPointPolicies = fetchByPlanIndex_Last(planIndex, orderByComparator);
+        RewardPointPolicies rewardPointPolicies = fetchByPlanIndex_Last(planIndex, companyId, orderByComparator);
         if (rewardPointPolicies != null)
         {
             return rewardPointPolicies;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("planIndex=");
         sb.append(planIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRewardPointPoliciesException(sb.toString());
     }
 
 
     /**
-     * Returns the last reward point policies in the ordered set where planIndex = &#63;.
+     * Returns the last reward point policies in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching reward point policies, or <code>null</code> if a matching
      *         reward point policies could not be found
      */
     @Override
-    public RewardPointPolicies fetchByPlanIndex_Last(long planIndex, OrderByComparator<RewardPointPolicies> orderByComparator)
+    public RewardPointPolicies fetchByPlanIndex_Last(long planIndex, long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
     {
-        int count = countByPlanIndex(planIndex);
+        int count = countByPlanIndex(planIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<RewardPointPolicies> list = findByPlanIndex(planIndex, count - 1, count, orderByComparator);
+        List<RewardPointPolicies> list = findByPlanIndex(planIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -373,10 +395,11 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
 
     /**
      * Returns the reward point policieses before and after the current reward point
-     * policies in the ordered set where planIndex = &#63;.
+     * policies in the ordered set where planIndex = &#63; and companyId = &#63;.
      *
      * @param rewardPointPolicyIndex the primary key of the current reward point policies
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next reward point policies
@@ -384,7 +407,7 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
      *             primary key could not be found
      */
     @Override
-    public RewardPointPolicies[] findByPlanIndex_PrevAndNext(long rewardPointPolicyIndex, long planIndex,
+    public RewardPointPolicies[] findByPlanIndex_PrevAndNext(long rewardPointPolicyIndex, long planIndex, long companyId,
             OrderByComparator<RewardPointPolicies> orderByComparator) throws NoSuchRewardPointPoliciesException
     {
         RewardPointPolicies rewardPointPolicies = findByPrimaryKey(rewardPointPolicyIndex);
@@ -393,9 +416,9 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
         {
             session = openSession();
             RewardPointPolicies[] array = new RewardPointPoliciesImpl[3];
-            array[0] = getByPlanIndex_PrevAndNext(session, rewardPointPolicies, planIndex, orderByComparator, true);
+            array[0] = getByPlanIndex_PrevAndNext(session, rewardPointPolicies, planIndex, companyId, orderByComparator, true);
             array[1] = rewardPointPolicies;
-            array[2] = getByPlanIndex_PrevAndNext(session, rewardPointPolicies, planIndex, orderByComparator, false);
+            array[2] = getByPlanIndex_PrevAndNext(session, rewardPointPolicies, planIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -409,21 +432,22 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
     }
 
 
-    protected RewardPointPolicies getByPlanIndex_PrevAndNext(Session session, RewardPointPolicies rewardPointPolicies, long planIndex,
+    protected RewardPointPolicies getByPlanIndex_PrevAndNext(Session session, RewardPointPolicies rewardPointPolicies, long planIndex, long companyId,
             OrderByComparator<RewardPointPolicies> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_REWARDPOINTPOLICIES_WHERE);
         sb.append(_FINDER_COLUMN_PLANINDEX_PLANINDEX_2);
+        sb.append(_FINDER_COLUMN_PLANINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -498,6 +522,7 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(planIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(rewardPointPolicies))
@@ -518,14 +543,16 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
 
 
     /**
-     * Removes all the reward point policieses where planIndex = &#63; from the database.
+     * Removes all the reward point policieses where planIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByPlanIndex(long planIndex)
+    public void removeByPlanIndex(long planIndex, long companyId)
     {
-        for (RewardPointPolicies rewardPointPolicies : findByPlanIndex(planIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (RewardPointPolicies rewardPointPolicies : findByPlanIndex(planIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(rewardPointPolicies);
         }
@@ -533,22 +560,25 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
 
 
     /**
-     * Returns the number of reward point policieses where planIndex = &#63;.
+     * Returns the number of reward point policieses where planIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the number of matching reward point policieses
      */
     @Override
-    public int countByPlanIndex(long planIndex)
+    public int countByPlanIndex(long planIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByPlanIndex;
-        Object[] finderArgs = new Object[]{planIndex};
+        Object[] finderArgs = new Object[]{planIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_REWARDPOINTPOLICIES_WHERE);
             sb.append(_FINDER_COLUMN_PLANINDEX_PLANINDEX_2);
+            sb.append(_FINDER_COLUMN_PLANINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -557,6 +587,7 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(planIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -572,7 +603,493 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_PLANINDEX_PLANINDEX_2 = "rewardPointPolicies.planIndex = ?";
+    private static final String _FINDER_COLUMN_PLANINDEX_PLANINDEX_2 = "rewardPointPolicies.planIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PLANINDEX_COMPANYID_2 = "rewardPointPolicies.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the reward point policieses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching reward point policieses
+     */
+    @Override
+    public List<RewardPointPolicies> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the reward point policieses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RewardPointPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reward point policieses
+     * @param end the upper bound of the range of reward point policieses (not inclusive)
+     * @return the range of matching reward point policieses
+     */
+    @Override
+    public List<RewardPointPolicies> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the reward point policieses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RewardPointPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reward point policieses
+     * @param end the upper bound of the range of reward point policieses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching reward point policieses
+     */
+    @Override
+    public List<RewardPointPolicies> findByCompanyId(long companyId, int start, int end, OrderByComparator<RewardPointPolicies> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the reward point policieses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RewardPointPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reward point policieses
+     * @param end the upper bound of the range of reward point policieses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching reward point policieses
+     */
+    @Override
+    public List<RewardPointPolicies> findByCompanyId(long companyId, int start, int end, OrderByComparator<RewardPointPolicies> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<RewardPointPolicies> list = null;
+        if (useFinderCache)
+        {
+            list = (List<RewardPointPolicies>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (RewardPointPolicies rewardPointPolicies : list)
+                {
+                    if (companyId != rewardPointPolicies.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_REWARDPOINTPOLICIES_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(RewardPointPoliciesModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<RewardPointPolicies>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching reward point policies
+     * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
+     *             could not be found
+     */
+    @Override
+    public RewardPointPolicies findByCompanyId_First(long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
+            throws NoSuchRewardPointPoliciesException
+    {
+        RewardPointPolicies rewardPointPolicies = fetchByCompanyId_First(companyId, orderByComparator);
+        if (rewardPointPolicies != null)
+        {
+            return rewardPointPolicies;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchRewardPointPoliciesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching reward point policies, or <code>null</code> if a
+     *         matching reward point policies could not be found
+     */
+    @Override
+    public RewardPointPolicies fetchByCompanyId_First(long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
+    {
+        List<RewardPointPolicies> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching reward point policies
+     * @throws NoSuchRewardPointPoliciesException if a matching reward point policies
+     *             could not be found
+     */
+    @Override
+    public RewardPointPolicies findByCompanyId_Last(long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
+            throws NoSuchRewardPointPoliciesException
+    {
+        RewardPointPolicies rewardPointPolicies = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (rewardPointPolicies != null)
+        {
+            return rewardPointPolicies;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchRewardPointPoliciesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last reward point policies in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching reward point policies, or <code>null</code> if a matching
+     *         reward point policies could not be found
+     */
+    @Override
+    public RewardPointPolicies fetchByCompanyId_Last(long companyId, OrderByComparator<RewardPointPolicies> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<RewardPointPolicies> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the reward point policieses before and after the current reward point
+     * policies in the ordered set where companyId = &#63;.
+     *
+     * @param rewardPointPolicyIndex the primary key of the current reward point policies
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next reward point policies
+     * @throws NoSuchRewardPointPoliciesException if a reward point policies with the
+     *             primary key could not be found
+     */
+    @Override
+    public RewardPointPolicies[] findByCompanyId_PrevAndNext(long rewardPointPolicyIndex, long companyId,
+            OrderByComparator<RewardPointPolicies> orderByComparator) throws NoSuchRewardPointPoliciesException
+    {
+        RewardPointPolicies rewardPointPolicies = findByPrimaryKey(rewardPointPolicyIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            RewardPointPolicies[] array = new RewardPointPoliciesImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, rewardPointPolicies, companyId, orderByComparator, true);
+            array[1] = rewardPointPolicies;
+            array[2] = getByCompanyId_PrevAndNext(session, rewardPointPolicies, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected RewardPointPolicies getByCompanyId_PrevAndNext(Session session, RewardPointPolicies rewardPointPolicies, long companyId,
+            OrderByComparator<RewardPointPolicies> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_REWARDPOINTPOLICIES_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(RewardPointPoliciesModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(rewardPointPolicies))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<RewardPointPolicies> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the reward point policieses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (RewardPointPolicies rewardPointPolicies : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(rewardPointPolicies);
+        }
+    }
+
+
+    /**
+     * Returns the number of reward point policieses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching reward point policieses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_REWARDPOINTPOLICIES_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "rewardPointPolicies.companyId = ?";
 
 
     public RewardPointPoliciesPersistenceImpl()
@@ -685,6 +1202,7 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
         RewardPointPolicies rewardPointPolicies = new RewardPointPoliciesImpl();
         rewardPointPolicies.setNew(true);
         rewardPointPolicies.setPrimaryKey(rewardPointPolicyIndex);
+        rewardPointPolicies.setCompanyId(CompanyThreadLocal.getCompanyId());
         return rewardPointPolicies;
     }
 
@@ -1126,13 +1644,21 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByPlanIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByPlanIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"PlanIndex"}, true);
+        _finderPathWithPaginationFindByPlanIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByPlanIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"PlanIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByPlanIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByPlanIndex",
-                new String[]{Long.class.getName()}, new String[]{"PlanIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"PlanIndex", "companyId"}, true);
         _finderPathCountByPlanIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByPlanIndex",
-                new String[]{Long.class.getName()}, new String[]{"PlanIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"PlanIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

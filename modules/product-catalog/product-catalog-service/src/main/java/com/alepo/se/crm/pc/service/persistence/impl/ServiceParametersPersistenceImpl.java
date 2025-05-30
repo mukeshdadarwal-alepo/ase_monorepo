@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -97,22 +98,23 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns all the service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex)
+    public List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        return findByOverridenAllParameter(serviceIndex, serviceOptionIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -127,20 +129,21 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @return the range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, int start, int end)
+    public List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId, int start, int end)
     {
-        return findByOverridenAllParameter(serviceIndex, serviceOptionIndex, start, end, null);
+        return findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -155,6 +158,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -162,16 +166,16 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * @return the ordered range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, int start, int end,
+    public List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return findByOverridenAllParameter(serviceIndex, serviceOptionIndex, start, end, orderByComparator, true);
+        return findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -186,6 +190,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -194,7 +199,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * @return the ordered range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, int start, int end,
+    public List<ServiceParameters> findByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -204,13 +209,13 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByOverridenAllParameter;
-                finderArgs = new Object[]{serviceIndex, serviceOptionIndex};
+                finderArgs = new Object[]{serviceIndex, serviceOptionIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByOverridenAllParameter;
-            finderArgs = new Object[]{serviceIndex, serviceOptionIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{serviceIndex, serviceOptionIndex, companyId, start, end, orderByComparator};
         }
         List<ServiceParameters> list = null;
         if (useFinderCache)
@@ -220,7 +225,8 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             {
                 for (ServiceParameters serviceParameters : list)
                 {
-                    if ((serviceIndex != serviceParameters.getServiceIndex()) || (serviceOptionIndex != serviceParameters.getServiceOptionIndex()))
+                    if ((serviceIndex != serviceParameters.getServiceIndex()) || (serviceOptionIndex != serviceParameters.getServiceOptionIndex())
+                            || (companyId != serviceParameters.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -233,15 +239,16 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_OVERRIDENALLPARAMETER_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_OVERRIDENALLPARAMETER_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_OVERRIDENALLPARAMETER_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -259,6 +266,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 list = (List<ServiceParameters>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -281,10 +289,11 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the first service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters
@@ -292,20 +301,22 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *             be found
      */
     @Override
-    public ServiceParameters findByOverridenAllParameter_First(int serviceIndex, int serviceOptionIndex,
+    public ServiceParameters findByOverridenAllParameter_First(int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchByOverridenAllParameter_First(serviceIndex, serviceOptionIndex, orderByComparator);
+        ServiceParameters serviceParameters = fetchByOverridenAllParameter_First(serviceIndex, serviceOptionIndex, companyId, orderByComparator);
         if (serviceParameters != null)
         {
             return serviceParameters;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceIndex=");
         sb.append(serviceIndex);
         sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceParametersException(sb.toString());
     }
@@ -313,20 +324,21 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the first service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByOverridenAllParameter_First(int serviceIndex, int serviceOptionIndex,
+    public ServiceParameters fetchByOverridenAllParameter_First(int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        List<ServiceParameters> list = findByOverridenAllParameter(serviceIndex, serviceOptionIndex, 0, 1, orderByComparator);
+        List<ServiceParameters> list = findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -337,10 +349,11 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the last service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters
@@ -348,20 +361,22 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *             be found
      */
     @Override
-    public ServiceParameters findByOverridenAllParameter_Last(int serviceIndex, int serviceOptionIndex,
+    public ServiceParameters findByOverridenAllParameter_Last(int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchByOverridenAllParameter_Last(serviceIndex, serviceOptionIndex, orderByComparator);
+        ServiceParameters serviceParameters = fetchByOverridenAllParameter_Last(serviceIndex, serviceOptionIndex, companyId, orderByComparator);
         if (serviceParameters != null)
         {
             return serviceParameters;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceIndex=");
         sb.append(serviceIndex);
         sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceParametersException(sb.toString());
     }
@@ -369,25 +384,26 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the last service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByOverridenAllParameter_Last(int serviceIndex, int serviceOptionIndex,
+    public ServiceParameters fetchByOverridenAllParameter_Last(int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        int count = countByOverridenAllParameter(serviceIndex, serviceOptionIndex);
+        int count = countByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServiceParameters> list = findByOverridenAllParameter(serviceIndex, serviceOptionIndex, count - 1, count, orderByComparator);
+        List<ServiceParameters> list = findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -398,11 +414,13 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the service parameterses before and after the current service parameters in
-     * the ordered set where serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * the ordered set where serviceIndex = &#63; and serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the primary key of the current service parameters
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service parameters
@@ -411,7 +429,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      */
     @Override
     public ServiceParameters[] findByOverridenAllParameter_PrevAndNext(long serviceParameterIndex, int serviceIndex, int serviceOptionIndex,
-            OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
+            long companyId, OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
         ServiceParameters serviceParameters = findByPrimaryKey(serviceParameterIndex);
         Session session = null;
@@ -419,9 +437,11 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         {
             session = openSession();
             ServiceParameters[] array = new ServiceParametersImpl[3];
-            array[0] = getByOverridenAllParameter_PrevAndNext(session, serviceParameters, serviceIndex, serviceOptionIndex, orderByComparator, true);
+            array[0] = getByOverridenAllParameter_PrevAndNext(session, serviceParameters, serviceIndex, serviceOptionIndex, companyId,
+                    orderByComparator, true);
             array[1] = serviceParameters;
-            array[2] = getByOverridenAllParameter_PrevAndNext(session, serviceParameters, serviceIndex, serviceOptionIndex, orderByComparator, false);
+            array[2] = getByOverridenAllParameter_PrevAndNext(session, serviceParameters, serviceIndex, serviceOptionIndex, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -436,21 +456,22 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
 
     protected ServiceParameters getByOverridenAllParameter_PrevAndNext(Session session, ServiceParameters serviceParameters, int serviceIndex,
-            int serviceOptionIndex, OrderByComparator<ServiceParameters> orderByComparator, boolean previous)
+            int serviceOptionIndex, long companyId, OrderByComparator<ServiceParameters> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
         sb.append(_FINDER_COLUMN_OVERRIDENALLPARAMETER_SERVICEINDEX_2);
         sb.append(_FINDER_COLUMN_OVERRIDENALLPARAMETER_SERVICEOPTIONINDEX_2);
+        sb.append(_FINDER_COLUMN_OVERRIDENALLPARAMETER_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -526,6 +547,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(serviceIndex);
         queryPos.add(serviceOptionIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(serviceParameters))
@@ -547,16 +569,17 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Removes all the service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63; from the database.
+     * serviceOptionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByOverridenAllParameter(int serviceIndex, int serviceOptionIndex)
+    public void removeByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        for (ServiceParameters serviceParameters : findByOverridenAllParameter(serviceIndex, serviceOptionIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-                null))
+        for (ServiceParameters serviceParameters : findByOverridenAllParameter(serviceIndex, serviceOptionIndex, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
         {
             remove(serviceParameters);
         }
@@ -565,24 +588,26 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the number of service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
     @Override
-    public int countByOverridenAllParameter(int serviceIndex, int serviceOptionIndex)
+    public int countByOverridenAllParameter(int serviceIndex, int serviceOptionIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByOverridenAllParameter;
-        Object[] finderArgs = new Object[]{serviceIndex, serviceOptionIndex};
+        Object[] finderArgs = new Object[]{serviceIndex, serviceOptionIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_OVERRIDENALLPARAMETER_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_OVERRIDENALLPARAMETER_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_OVERRIDENALLPARAMETER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -592,6 +617,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -608,31 +634,33 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     }
 
     private static final String _FINDER_COLUMN_OVERRIDENALLPARAMETER_SERVICEINDEX_2 = "serviceParameters.serviceIndex = ? AND ";
-    private static final String _FINDER_COLUMN_OVERRIDENALLPARAMETER_SERVICEOPTIONINDEX_2 = "serviceParameters.serviceOptionIndex = ?";
+    private static final String _FINDER_COLUMN_OVERRIDENALLPARAMETER_SERVICEOPTIONINDEX_2 = "serviceParameters.serviceOptionIndex = ? AND ";
+    private static final String _FINDER_COLUMN_OVERRIDENALLPARAMETER_COMPANYID_2 = "serviceParameters.companyId = ?";
     private FinderPath _finderPathFetchByOverridenParameterName;
     private FinderPath _finderPathCountByOverridenParameterName;
 
 
     /**
      * Returns the service parameters where parameterName = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; or throws a
+     * and serviceOptionIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchServiceParametersException</code> if it could not be found.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
     @Override
-    public ServiceParameters findByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex)
+    public ServiceParameters findByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId)
             throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex);
+        ServiceParameters serviceParameters = fetchByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, companyId);
         if (serviceParameters == null)
         {
-            StringBundler sb = new StringBundler(8);
+            StringBundler sb = new StringBundler(10);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("parameterName=");
             sb.append(parameterName);
@@ -640,6 +668,8 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             sb.append(serviceIndex);
             sb.append(", serviceOptionIndex=");
             sb.append(serviceOptionIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -653,42 +683,45 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the service parameters where parameterName = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; or returns <code>null</code> if it could not be
-     * found. Uses the finder cache.
+     * and serviceOptionIndex = &#63; and companyId = &#63; or returns <code>null</code>
+     * if it could not be found. Uses the finder cache.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service parameters, or <code>null</code> if a matching service
      *         parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex)
+    public ServiceParameters fetchByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        return fetchByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, true);
+        return fetchByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, companyId, true);
     }
 
 
     /**
      * Returns the service parameters where parameterName = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; or returns <code>null</code> if it could not be
-     * found, optionally using the finder cache.
+     * and serviceOptionIndex = &#63; and companyId = &#63; or returns <code>null</code>
+     * if it could not be found, optionally using the finder cache.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching service parameters, or <code>null</code> if a matching service
      *         parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, boolean useFinderCache)
+    public ServiceParameters fetchByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId,
+            boolean useFinderCache)
     {
         parameterName = Objects.toString(parameterName, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{parameterName, serviceIndex, serviceOptionIndex};
+            finderArgs = new Object[]{parameterName, serviceIndex, serviceOptionIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -699,14 +732,14 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         {
             ServiceParameters serviceParameters = (ServiceParameters) result;
             if (!Objects.equals(parameterName, serviceParameters.getParameterName()) || (serviceIndex != serviceParameters.getServiceIndex())
-                    || (serviceOptionIndex != serviceParameters.getServiceOptionIndex()))
+                    || (serviceOptionIndex != serviceParameters.getServiceOptionIndex()) || (companyId != serviceParameters.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
             boolean bindParameterName = false;
             if (parameterName.isEmpty())
@@ -720,6 +753,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             }
             sb.append(_FINDER_COLUMN_OVERRIDENPARAMETERNAME_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_OVERRIDENPARAMETERNAME_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_OVERRIDENPARAMETERNAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -733,6 +767,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 }
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 List<ServiceParameters> list = query.list();
                 if (list.isEmpty())
                 {
@@ -750,11 +785,12 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{parameterName, serviceIndex, serviceOptionIndex};
+                                finderArgs = new Object[]{parameterName, serviceIndex, serviceOptionIndex, companyId};
                             }
-                            _log.warn("ServiceParametersPersistenceImpl.fetchByOverridenParameterName(String, int, int, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                            _log.warn(
+                                    "ServiceParametersPersistenceImpl.fetchByOverridenParameterName(String, int, int, long, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
                     ServiceParameters serviceParameters = list.get(0);
@@ -784,41 +820,43 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Removes the service parameters where parameterName = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63; from the database.
+     * and serviceOptionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the service parameters that was removed
      */
     @Override
-    public ServiceParameters removeByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex)
+    public ServiceParameters removeByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId)
             throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = findByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex);
+        ServiceParameters serviceParameters = findByOverridenParameterName(parameterName, serviceIndex, serviceOptionIndex, companyId);
         return remove(serviceParameters);
     }
 
 
     /**
      * Returns the number of service parameterses where parameterName = &#63; and
-     * serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param parameterName the parameter name
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
     @Override
-    public int countByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex)
+    public int countByOverridenParameterName(String parameterName, int serviceIndex, int serviceOptionIndex, long companyId)
     {
         parameterName = Objects.toString(parameterName, "");
         FinderPath finderPath = _finderPathCountByOverridenParameterName;
-        Object[] finderArgs = new Object[]{parameterName, serviceIndex, serviceOptionIndex};
+        Object[] finderArgs = new Object[]{parameterName, serviceIndex, serviceOptionIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_SERVICEPARAMETERS_WHERE);
             boolean bindParameterName = false;
             if (parameterName.isEmpty())
@@ -832,6 +870,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             }
             sb.append(_FINDER_COLUMN_OVERRIDENPARAMETERNAME_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_OVERRIDENPARAMETERNAME_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_OVERRIDENPARAMETERNAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -845,6 +884,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 }
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -863,31 +903,33 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     private static final String _FINDER_COLUMN_OVERRIDENPARAMETERNAME_PARAMETERNAME_2 = "serviceParameters.parameterName = ? AND ";
     private static final String _FINDER_COLUMN_OVERRIDENPARAMETERNAME_PARAMETERNAME_3 = "(serviceParameters.parameterName IS NULL OR serviceParameters.parameterName = '') AND ";
     private static final String _FINDER_COLUMN_OVERRIDENPARAMETERNAME_SERVICEINDEX_2 = "serviceParameters.serviceIndex = ? AND ";
-    private static final String _FINDER_COLUMN_OVERRIDENPARAMETERNAME_SERVICEOPTIONINDEX_2 = "serviceParameters.serviceOptionIndex = ?";
+    private static final String _FINDER_COLUMN_OVERRIDENPARAMETERNAME_SERVICEOPTIONINDEX_2 = "serviceParameters.serviceOptionIndex = ? AND ";
+    private static final String _FINDER_COLUMN_OVERRIDENPARAMETERNAME_COMPANYID_2 = "serviceParameters.companyId = ?";
     private FinderPath _finderPathFetchByServiceAndOptionIndex;
     private FinderPath _finderPathCountByServiceAndOptionIndex;
 
 
     /**
      * Returns the service parameters where serviceIndex = &#63; and serviceOptionIndex =
-     * &#63; and serviceTransactionColumn = &#63; or throws a
+     * &#63; and serviceTransactionColumn = &#63; and companyId = &#63; or throws a
      * <code>NoSuchServiceParametersException</code> if it could not be found.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @return the matching service parameters
      * @throws NoSuchServiceParametersException if a matching service parameters could not
      *             be found
      */
     @Override
-    public ServiceParameters findByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn)
+    public ServiceParameters findByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn, long companyId)
             throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn);
+        ServiceParameters serviceParameters = fetchByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId);
         if (serviceParameters == null)
         {
-            StringBundler sb = new StringBundler(8);
+            StringBundler sb = new StringBundler(10);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("serviceIndex=");
             sb.append(serviceIndex);
@@ -895,6 +937,8 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             sb.append(serviceOptionIndex);
             sb.append(", serviceTransactionColumn=");
             sb.append(serviceTransactionColumn);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -908,43 +952,45 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the service parameters where serviceIndex = &#63; and serviceOptionIndex =
-     * &#63; and serviceTransactionColumn = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * &#63; and serviceTransactionColumn = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @return the matching service parameters, or <code>null</code> if a matching service
      *         parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn)
+    public ServiceParameters fetchByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn, long companyId)
     {
-        return fetchByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, true);
+        return fetchByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId, true);
     }
 
 
     /**
      * Returns the service parameters where serviceIndex = &#63; and serviceOptionIndex =
-     * &#63; and serviceTransactionColumn = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * &#63; and serviceTransactionColumn = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching service parameters, or <code>null</code> if a matching service
      *         parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn,
+    public ServiceParameters fetchByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn, long companyId,
             boolean useFinderCache)
     {
         serviceTransactionColumn = Objects.toString(serviceTransactionColumn, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{serviceIndex, serviceOptionIndex, serviceTransactionColumn};
+            finderArgs = new Object[]{serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -955,14 +1001,15 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         {
             ServiceParameters serviceParameters = (ServiceParameters) result;
             if ((serviceIndex != serviceParameters.getServiceIndex()) || (serviceOptionIndex != serviceParameters.getServiceOptionIndex())
-                    || !Objects.equals(serviceTransactionColumn, serviceParameters.getServiceTransactionColumn()))
+                    || !Objects.equals(serviceTransactionColumn, serviceParameters.getServiceTransactionColumn())
+                    || (companyId != serviceParameters.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICEOPTIONINDEX_2);
@@ -976,6 +1023,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 bindServiceTransactionColumn = true;
                 sb.append(_FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICETRANSACTIONCOLUMN_2);
             }
+            sb.append(_FINDER_COLUMN_SERVICEANDOPTIONINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -989,6 +1037,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 {
                     queryPos.add(serviceTransactionColumn);
                 }
+                queryPos.add(companyId);
                 List<ServiceParameters> list = query.list();
                 if (list.isEmpty())
                 {
@@ -1006,11 +1055,12 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{serviceIndex, serviceOptionIndex, serviceTransactionColumn};
+                                finderArgs = new Object[]{serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId};
                             }
-                            _log.warn("ServiceParametersPersistenceImpl.fetchByServiceAndOptionIndex(int, int, String, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                            _log.warn(
+                                    "ServiceParametersPersistenceImpl.fetchByServiceAndOptionIndex(int, int, String, long, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
                     ServiceParameters serviceParameters = list.get(0);
@@ -1040,41 +1090,44 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Removes the service parameters where serviceIndex = &#63; and serviceOptionIndex =
-     * &#63; and serviceTransactionColumn = &#63; from the database.
+     * &#63; and serviceTransactionColumn = &#63; and companyId = &#63; from the database.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @return the service parameters that was removed
      */
     @Override
-    public ServiceParameters removeByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn)
+    public ServiceParameters removeByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn, long companyId)
             throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = findByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn);
+        ServiceParameters serviceParameters = findByServiceAndOptionIndex(serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId);
         return remove(serviceParameters);
     }
 
 
     /**
      * Returns the number of service parameterses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63; and serviceTransactionColumn = &#63;.
+     * serviceOptionIndex = &#63; and serviceTransactionColumn = &#63; and companyId =
+     * &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param serviceTransactionColumn the service transaction column
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
     @Override
-    public int countByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn)
+    public int countByServiceAndOptionIndex(int serviceIndex, int serviceOptionIndex, String serviceTransactionColumn, long companyId)
     {
         serviceTransactionColumn = Objects.toString(serviceTransactionColumn, "");
         FinderPath finderPath = _finderPathCountByServiceAndOptionIndex;
-        Object[] finderArgs = new Object[]{serviceIndex, serviceOptionIndex, serviceTransactionColumn};
+        Object[] finderArgs = new Object[]{serviceIndex, serviceOptionIndex, serviceTransactionColumn, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICEOPTIONINDEX_2);
@@ -1088,6 +1141,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 bindServiceTransactionColumn = true;
                 sb.append(_FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICETRANSACTIONCOLUMN_2);
             }
+            sb.append(_FINDER_COLUMN_SERVICEANDOPTIONINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1101,6 +1155,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 {
                     queryPos.add(serviceTransactionColumn);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1118,28 +1173,32 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     private static final String _FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICEINDEX_2 = "serviceParameters.serviceIndex = ? AND ";
     private static final String _FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICEOPTIONINDEX_2 = "serviceParameters.serviceOptionIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICETRANSACTIONCOLUMN_2 = "serviceParameters.serviceTransactionColumn = ?";
-    private static final String _FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICETRANSACTIONCOLUMN_3 = "(serviceParameters.serviceTransactionColumn IS NULL OR serviceParameters.serviceTransactionColumn = '')";
+    private static final String _FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICETRANSACTIONCOLUMN_2 = "serviceParameters.serviceTransactionColumn = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICEANDOPTIONINDEX_SERVICETRANSACTIONCOLUMN_3 = "(serviceParameters.serviceTransactionColumn IS NULL OR serviceParameters.serviceTransactionColumn = '') AND ";
+    private static final String _FINDER_COLUMN_SERVICEANDOPTIONINDEX_COMPANYID_2 = "serviceParameters.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByInventoryType;
     private FinderPath _finderPathWithoutPaginationFindByInventoryType;
     private FinderPath _finderPathCountByInventoryType;
 
 
     /**
-     * Returns all the service parameterses where inventoryTypeIndex = &#63;.
+     * Returns all the service parameterses where inventoryTypeIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByInventoryType(int inventoryTypeIndex)
+    public List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        return findByInventoryType(inventoryTypeIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByInventoryType(inventoryTypeIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the service parameterses where inventoryTypeIndex = &#63;.
+     * Returns a range of all the service parameterses where inventoryTypeIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1153,20 +1212,21 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @return the range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, int start, int end)
+    public List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end)
     {
-        return findByInventoryType(inventoryTypeIndex, start, end, null);
+        return findByInventoryType(inventoryTypeIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1180,6 +1240,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1187,16 +1248,16 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * @return the ordered range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, int start, int end,
+    public List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return findByInventoryType(inventoryTypeIndex, start, end, orderByComparator, true);
+        return findByInventoryType(inventoryTypeIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1210,6 +1271,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1218,7 +1280,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * @return the ordered range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, int start, int end,
+    public List<ServiceParameters> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -1228,13 +1290,13 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByInventoryType;
-                finderArgs = new Object[]{inventoryTypeIndex};
+                finderArgs = new Object[]{inventoryTypeIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByInventoryType;
-            finderArgs = new Object[]{inventoryTypeIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{inventoryTypeIndex, companyId, start, end, orderByComparator};
         }
         List<ServiceParameters> list = null;
         if (useFinderCache)
@@ -1244,7 +1306,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             {
                 for (ServiceParameters serviceParameters : list)
                 {
-                    if (inventoryTypeIndex != serviceParameters.getInventoryTypeIndex())
+                    if ((inventoryTypeIndex != serviceParameters.getInventoryTypeIndex()) || (companyId != serviceParameters.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1257,14 +1319,15 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_INVENTORYTYPE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1281,6 +1344,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 list = (List<ServiceParameters>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1303,9 +1367,10 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the first service parameters in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters
@@ -1313,18 +1378,20 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *             be found
      */
     @Override
-    public ServiceParameters findByInventoryType_First(int inventoryTypeIndex, OrderByComparator<ServiceParameters> orderByComparator)
+    public ServiceParameters findByInventoryType_First(int inventoryTypeIndex, long companyId, OrderByComparator<ServiceParameters> orderByComparator)
             throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchByInventoryType_First(inventoryTypeIndex, orderByComparator);
+        ServiceParameters serviceParameters = fetchByInventoryType_First(inventoryTypeIndex, companyId, orderByComparator);
         if (serviceParameters != null)
         {
             return serviceParameters;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("inventoryTypeIndex=");
         sb.append(inventoryTypeIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceParametersException(sb.toString());
     }
@@ -1332,18 +1399,20 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the first service parameters in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByInventoryType_First(int inventoryTypeIndex, OrderByComparator<ServiceParameters> orderByComparator)
+    public ServiceParameters fetchByInventoryType_First(int inventoryTypeIndex, long companyId,
+            OrderByComparator<ServiceParameters> orderByComparator)
     {
-        List<ServiceParameters> list = findByInventoryType(inventoryTypeIndex, 0, 1, orderByComparator);
+        List<ServiceParameters> list = findByInventoryType(inventoryTypeIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1354,9 +1423,10 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the last service parameters in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters
@@ -1364,18 +1434,20 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *             be found
      */
     @Override
-    public ServiceParameters findByInventoryType_Last(int inventoryTypeIndex, OrderByComparator<ServiceParameters> orderByComparator)
+    public ServiceParameters findByInventoryType_Last(int inventoryTypeIndex, long companyId, OrderByComparator<ServiceParameters> orderByComparator)
             throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchByInventoryType_Last(inventoryTypeIndex, orderByComparator);
+        ServiceParameters serviceParameters = fetchByInventoryType_Last(inventoryTypeIndex, companyId, orderByComparator);
         if (serviceParameters != null)
         {
             return serviceParameters;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("inventoryTypeIndex=");
         sb.append(inventoryTypeIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceParametersException(sb.toString());
     }
@@ -1383,23 +1455,24 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the last service parameters in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByInventoryType_Last(int inventoryTypeIndex, OrderByComparator<ServiceParameters> orderByComparator)
+    public ServiceParameters fetchByInventoryType_Last(int inventoryTypeIndex, long companyId, OrderByComparator<ServiceParameters> orderByComparator)
     {
-        int count = countByInventoryType(inventoryTypeIndex);
+        int count = countByInventoryType(inventoryTypeIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServiceParameters> list = findByInventoryType(inventoryTypeIndex, count - 1, count, orderByComparator);
+        List<ServiceParameters> list = findByInventoryType(inventoryTypeIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1410,10 +1483,11 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the service parameterses before and after the current service parameters in
-     * the ordered set where inventoryTypeIndex = &#63;.
+     * the ordered set where inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the primary key of the current service parameters
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service parameters
@@ -1421,7 +1495,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *             key could not be found
      */
     @Override
-    public ServiceParameters[] findByInventoryType_PrevAndNext(long serviceParameterIndex, int inventoryTypeIndex,
+    public ServiceParameters[] findByInventoryType_PrevAndNext(long serviceParameterIndex, int inventoryTypeIndex, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
         ServiceParameters serviceParameters = findByPrimaryKey(serviceParameterIndex);
@@ -1430,9 +1504,9 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         {
             session = openSession();
             ServiceParameters[] array = new ServiceParametersImpl[3];
-            array[0] = getByInventoryType_PrevAndNext(session, serviceParameters, inventoryTypeIndex, orderByComparator, true);
+            array[0] = getByInventoryType_PrevAndNext(session, serviceParameters, inventoryTypeIndex, companyId, orderByComparator, true);
             array[1] = serviceParameters;
-            array[2] = getByInventoryType_PrevAndNext(session, serviceParameters, inventoryTypeIndex, orderByComparator, false);
+            array[2] = getByInventoryType_PrevAndNext(session, serviceParameters, inventoryTypeIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1447,20 +1521,21 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
 
     protected ServiceParameters getByInventoryType_PrevAndNext(Session session, ServiceParameters serviceParameters, int inventoryTypeIndex,
-            OrderByComparator<ServiceParameters> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<ServiceParameters> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
         sb.append(_FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2);
+        sb.append(_FINDER_COLUMN_INVENTORYTYPE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1535,6 +1610,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(inventoryTypeIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(serviceParameters))
@@ -1555,15 +1631,16 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
 
     /**
-     * Removes all the service parameterses where inventoryTypeIndex = &#63; from the
-     * database.
+     * Removes all the service parameterses where inventoryTypeIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByInventoryType(int inventoryTypeIndex)
+    public void removeByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        for (ServiceParameters serviceParameters : findByInventoryType(inventoryTypeIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (ServiceParameters serviceParameters : findByInventoryType(inventoryTypeIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(serviceParameters);
         }
@@ -1571,22 +1648,25 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
 
     /**
-     * Returns the number of service parameterses where inventoryTypeIndex = &#63;.
+     * Returns the number of service parameterses where inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
     @Override
-    public int countByInventoryType(int inventoryTypeIndex)
+    public int countByInventoryType(int inventoryTypeIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByInventoryType;
-        Object[] finderArgs = new Object[]{inventoryTypeIndex};
+        Object[] finderArgs = new Object[]{inventoryTypeIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_INVENTORYTYPE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1595,6 +1675,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1610,27 +1691,31 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2 = "serviceParameters.inventoryTypeIndex = ?";
+    private static final String _FINDER_COLUMN_INVENTORYTYPE_INVENTORYTYPEINDEX_2 = "serviceParameters.inventoryTypeIndex = ? AND ";
+    private static final String _FINDER_COLUMN_INVENTORYTYPE_COMPANYID_2 = "serviceParameters.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriptionIdentifierParameter;
     private FinderPath _finderPathWithoutPaginationFindBySubscriptionIdentifierParameter;
     private FinderPath _finderPathCountBySubscriptionIdentifierParameter;
 
 
     /**
-     * Returns all the service parameterses where serviceIdentifier = &#63;.
+     * Returns all the service parameterses where serviceIdentifier = &#63; and companyId
+     * = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @return the matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier)
+    public List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId)
     {
-        return findBySubscriptionIdentifierParameter(serviceIdentifier, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriptionIdentifierParameter(serviceIdentifier, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the service parameterses where serviceIdentifier = &#63;.
+     * Returns a range of all the service parameterses where serviceIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1644,20 +1729,21 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * </p>
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @return the range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, int start, int end)
+    public List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId, int start, int end)
     {
-        return findBySubscriptionIdentifierParameter(serviceIdentifier, start, end, null);
+        return findBySubscriptionIdentifierParameter(serviceIdentifier, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1671,6 +1757,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * </p>
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1678,16 +1765,16 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * @return the ordered range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, int start, int end,
+    public List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return findBySubscriptionIdentifierParameter(serviceIdentifier, start, end, orderByComparator, true);
+        return findBySubscriptionIdentifierParameter(serviceIdentifier, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1701,6 +1788,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * </p>
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1709,7 +1797,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * @return the ordered range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, int start, int end,
+    public List<ServiceParameters> findBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId, int start, int end,
             OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -1719,13 +1807,13 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriptionIdentifierParameter;
-                finderArgs = new Object[]{serviceIdentifier};
+                finderArgs = new Object[]{serviceIdentifier, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriptionIdentifierParameter;
-            finderArgs = new Object[]{serviceIdentifier, start, end, orderByComparator};
+            finderArgs = new Object[]{serviceIdentifier, companyId, start, end, orderByComparator};
         }
         List<ServiceParameters> list = null;
         if (useFinderCache)
@@ -1735,7 +1823,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             {
                 for (ServiceParameters serviceParameters : list)
                 {
-                    if (serviceIdentifier != serviceParameters.isServiceIdentifier())
+                    if ((serviceIdentifier != serviceParameters.isServiceIdentifier()) || (companyId != serviceParameters.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1748,14 +1836,15 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERPARAMETER_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1772,6 +1861,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceIdentifier);
+                queryPos.add(companyId);
                 list = (List<ServiceParameters>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1794,9 +1884,10 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the first service parameters in the ordered set where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters
@@ -1804,18 +1895,20 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *             be found
      */
     @Override
-    public ServiceParameters findBySubscriptionIdentifierParameter_First(boolean serviceIdentifier,
+    public ServiceParameters findBySubscriptionIdentifierParameter_First(boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchBySubscriptionIdentifierParameter_First(serviceIdentifier, orderByComparator);
+        ServiceParameters serviceParameters = fetchBySubscriptionIdentifierParameter_First(serviceIdentifier, companyId, orderByComparator);
         if (serviceParameters != null)
         {
             return serviceParameters;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceIdentifier=");
         sb.append(serviceIdentifier);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceParametersException(sb.toString());
     }
@@ -1823,19 +1916,20 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the first service parameters in the ordered set where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
     @Override
-    public ServiceParameters fetchBySubscriptionIdentifierParameter_First(boolean serviceIdentifier,
+    public ServiceParameters fetchBySubscriptionIdentifierParameter_First(boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        List<ServiceParameters> list = findBySubscriptionIdentifierParameter(serviceIdentifier, 0, 1, orderByComparator);
+        List<ServiceParameters> list = findBySubscriptionIdentifierParameter(serviceIdentifier, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1846,9 +1940,10 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the last service parameters in the ordered set where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters
@@ -1856,18 +1951,20 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *             be found
      */
     @Override
-    public ServiceParameters findBySubscriptionIdentifierParameter_Last(boolean serviceIdentifier,
+    public ServiceParameters findBySubscriptionIdentifierParameter_Last(boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchBySubscriptionIdentifierParameter_Last(serviceIdentifier, orderByComparator);
+        ServiceParameters serviceParameters = fetchBySubscriptionIdentifierParameter_Last(serviceIdentifier, companyId, orderByComparator);
         if (serviceParameters != null)
         {
             return serviceParameters;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceIdentifier=");
         sb.append(serviceIdentifier);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceParametersException(sb.toString());
     }
@@ -1875,24 +1972,25 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the last service parameters in the ordered set where serviceIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
     @Override
-    public ServiceParameters fetchBySubscriptionIdentifierParameter_Last(boolean serviceIdentifier,
+    public ServiceParameters fetchBySubscriptionIdentifierParameter_Last(boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        int count = countBySubscriptionIdentifierParameter(serviceIdentifier);
+        int count = countBySubscriptionIdentifierParameter(serviceIdentifier, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServiceParameters> list = findBySubscriptionIdentifierParameter(serviceIdentifier, count - 1, count, orderByComparator);
+        List<ServiceParameters> list = findBySubscriptionIdentifierParameter(serviceIdentifier, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1903,10 +2001,11 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the service parameterses before and after the current service parameters in
-     * the ordered set where serviceIdentifier = &#63;.
+     * the ordered set where serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the primary key of the current service parameters
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service parameters
@@ -1915,7 +2014,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      */
     @Override
     public ServiceParameters[] findBySubscriptionIdentifierParameter_PrevAndNext(long serviceParameterIndex, boolean serviceIdentifier,
-            OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
+            long companyId, OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
         ServiceParameters serviceParameters = findByPrimaryKey(serviceParameterIndex);
         Session session = null;
@@ -1923,9 +2022,11 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         {
             session = openSession();
             ServiceParameters[] array = new ServiceParametersImpl[3];
-            array[0] = getBySubscriptionIdentifierParameter_PrevAndNext(session, serviceParameters, serviceIdentifier, orderByComparator, true);
+            array[0] = getBySubscriptionIdentifierParameter_PrevAndNext(session, serviceParameters, serviceIdentifier, companyId, orderByComparator,
+                    true);
             array[1] = serviceParameters;
-            array[2] = getBySubscriptionIdentifierParameter_PrevAndNext(session, serviceParameters, serviceIdentifier, orderByComparator, false);
+            array[2] = getBySubscriptionIdentifierParameter_PrevAndNext(session, serviceParameters, serviceIdentifier, companyId, orderByComparator,
+                    false);
             return array;
         }
         catch (Exception exception)
@@ -1940,20 +2041,21 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
 
     protected ServiceParameters getBySubscriptionIdentifierParameter_PrevAndNext(Session session, ServiceParameters serviceParameters,
-            boolean serviceIdentifier, OrderByComparator<ServiceParameters> orderByComparator, boolean previous)
+            boolean serviceIdentifier, long companyId, OrderByComparator<ServiceParameters> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERPARAMETER_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2028,6 +2130,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(serviceIdentifier);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(serviceParameters))
@@ -2048,16 +2151,17 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
 
     /**
-     * Removes all the service parameterses where serviceIdentifier = &#63; from the
-     * database.
+     * Removes all the service parameterses where serviceIdentifier = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriptionIdentifierParameter(boolean serviceIdentifier)
+    public void removeBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId)
     {
-        for (ServiceParameters serviceParameters : findBySubscriptionIdentifierParameter(serviceIdentifier, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-                null))
+        for (ServiceParameters serviceParameters : findBySubscriptionIdentifierParameter(serviceIdentifier, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
         {
             remove(serviceParameters);
         }
@@ -2065,22 +2169,25 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
 
     /**
-     * Returns the number of service parameterses where serviceIdentifier = &#63;.
+     * Returns the number of service parameterses where serviceIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
     @Override
-    public int countBySubscriptionIdentifierParameter(boolean serviceIdentifier)
+    public int countBySubscriptionIdentifierParameter(boolean serviceIdentifier, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriptionIdentifierParameter;
-        Object[] finderArgs = new Object[]{serviceIdentifier};
+        Object[] finderArgs = new Object[]{serviceIdentifier, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERPARAMETER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2089,6 +2196,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceIdentifier);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2104,7 +2212,8 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2 = "serviceParameters.serviceIdentifier = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2 = "serviceParameters.serviceIdentifier = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERPARAMETER_COMPANYID_2 = "serviceParameters.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByServiceAndSubscriptionIdentifierParameter;
     private FinderPath _finderPathWithoutPaginationFindByServiceAndSubscriptionIdentifierParameter;
     private FinderPath _finderPathCountByServiceAndSubscriptionIdentifierParameter;
@@ -2112,22 +2221,24 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns all the service parameterses where serviceIndex = &#63; and
-     * serviceIdentifier = &#63;.
+     * serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @return the matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier)
+    public List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId)
     {
-        return findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null);
     }
 
 
     /**
      * Returns a range of all the service parameterses where serviceIndex = &#63; and
-     * serviceIdentifier = &#63;.
+     * serviceIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2142,20 +2253,22 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @return the range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, int start, int end)
+    public List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId,
+            int start, int end)
     {
-        return findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, start, end, null);
+        return findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2170,6 +2283,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2177,16 +2291,16 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * @return the ordered range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, int start, int end,
-            OrderByComparator<ServiceParameters> orderByComparator)
+    public List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId,
+            int start, int end, OrderByComparator<ServiceParameters> orderByComparator)
     {
-        return findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, start, end, orderByComparator, true);
+        return findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the service parameterses where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2201,6 +2315,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of service parameterses
      * @param end the upper bound of the range of service parameterses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2209,8 +2324,8 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      * @return the ordered range of matching service parameterses
      */
     @Override
-    public List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, int start, int end,
-            OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
+    public List<ServiceParameters> findByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId,
+            int start, int end, OrderByComparator<ServiceParameters> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -2219,13 +2334,13 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByServiceAndSubscriptionIdentifierParameter;
-                finderArgs = new Object[]{serviceIndex, serviceIdentifier};
+                finderArgs = new Object[]{serviceIndex, serviceIdentifier, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByServiceAndSubscriptionIdentifierParameter;
-            finderArgs = new Object[]{serviceIndex, serviceIdentifier, start, end, orderByComparator};
+            finderArgs = new Object[]{serviceIndex, serviceIdentifier, companyId, start, end, orderByComparator};
         }
         List<ServiceParameters> list = null;
         if (useFinderCache)
@@ -2235,7 +2350,8 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             {
                 for (ServiceParameters serviceParameters : list)
                 {
-                    if ((serviceIndex != serviceParameters.getServiceIndex()) || (serviceIdentifier != serviceParameters.isServiceIdentifier()))
+                    if ((serviceIndex != serviceParameters.getServiceIndex()) || (serviceIdentifier != serviceParameters.isServiceIdentifier())
+                            || (companyId != serviceParameters.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -2248,15 +2364,16 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2);
+            sb.append(_FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -2274,6 +2391,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceIdentifier);
+                queryPos.add(companyId);
                 list = (List<ServiceParameters>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -2296,10 +2414,11 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the first service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters
@@ -2307,21 +2426,23 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *             be found
      */
     @Override
-    public ServiceParameters findByServiceAndSubscriptionIdentifierParameter_First(int serviceIndex, boolean serviceIdentifier,
+    public ServiceParameters findByServiceAndSubscriptionIdentifierParameter_First(int serviceIndex, boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchByServiceAndSubscriptionIdentifierParameter_First(serviceIndex, serviceIdentifier,
+        ServiceParameters serviceParameters = fetchByServiceAndSubscriptionIdentifierParameter_First(serviceIndex, serviceIdentifier, companyId,
                 orderByComparator);
         if (serviceParameters != null)
         {
             return serviceParameters;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceIndex=");
         sb.append(serviceIndex);
         sb.append(", serviceIdentifier=");
         sb.append(serviceIdentifier);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceParametersException(sb.toString());
     }
@@ -2329,20 +2450,22 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the first service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByServiceAndSubscriptionIdentifierParameter_First(int serviceIndex, boolean serviceIdentifier,
+    public ServiceParameters fetchByServiceAndSubscriptionIdentifierParameter_First(int serviceIndex, boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        List<ServiceParameters> list = findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, 0, 1, orderByComparator);
+        List<ServiceParameters> list = findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId, 0, 1,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2353,10 +2476,11 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the last service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters
@@ -2364,21 +2488,23 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      *             be found
      */
     @Override
-    public ServiceParameters findByServiceAndSubscriptionIdentifierParameter_Last(int serviceIndex, boolean serviceIdentifier,
+    public ServiceParameters findByServiceAndSubscriptionIdentifierParameter_Last(int serviceIndex, boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
-        ServiceParameters serviceParameters = fetchByServiceAndSubscriptionIdentifierParameter_Last(serviceIndex, serviceIdentifier,
+        ServiceParameters serviceParameters = fetchByServiceAndSubscriptionIdentifierParameter_Last(serviceIndex, serviceIdentifier, companyId,
                 orderByComparator);
         if (serviceParameters != null)
         {
             return serviceParameters;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceIndex=");
         sb.append(serviceIndex);
         sb.append(", serviceIdentifier=");
         sb.append(serviceIdentifier);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceParametersException(sb.toString());
     }
@@ -2386,25 +2512,26 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the last service parameters in the ordered set where serviceIndex = &#63;
-     * and serviceIdentifier = &#63;.
+     * and serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service parameters, or <code>null</code> if a matching
      *         service parameters could not be found
      */
     @Override
-    public ServiceParameters fetchByServiceAndSubscriptionIdentifierParameter_Last(int serviceIndex, boolean serviceIdentifier,
+    public ServiceParameters fetchByServiceAndSubscriptionIdentifierParameter_Last(int serviceIndex, boolean serviceIdentifier, long companyId,
             OrderByComparator<ServiceParameters> orderByComparator)
     {
-        int count = countByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier);
+        int count = countByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServiceParameters> list = findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, count - 1, count,
+        List<ServiceParameters> list = findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId, count - 1, count,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -2416,11 +2543,13 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the service parameterses before and after the current service parameters in
-     * the ordered set where serviceIndex = &#63; and serviceIdentifier = &#63;.
+     * the ordered set where serviceIndex = &#63; and serviceIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the primary key of the current service parameters
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service parameters
@@ -2429,7 +2558,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
      */
     @Override
     public ServiceParameters[] findByServiceAndSubscriptionIdentifierParameter_PrevAndNext(long serviceParameterIndex, int serviceIndex,
-            boolean serviceIdentifier, OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
+            boolean serviceIdentifier, long companyId, OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
     {
         ServiceParameters serviceParameters = findByPrimaryKey(serviceParameterIndex);
         Session session = null;
@@ -2438,10 +2567,10 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
             session = openSession();
             ServiceParameters[] array = new ServiceParametersImpl[3];
             array[0] = getByServiceAndSubscriptionIdentifierParameter_PrevAndNext(session, serviceParameters, serviceIndex, serviceIdentifier,
-                    orderByComparator, true);
+                    companyId, orderByComparator, true);
             array[1] = serviceParameters;
             array[2] = getByServiceAndSubscriptionIdentifierParameter_PrevAndNext(session, serviceParameters, serviceIndex, serviceIdentifier,
-                    orderByComparator, false);
+                    companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2456,21 +2585,22 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
 
     protected ServiceParameters getByServiceAndSubscriptionIdentifierParameter_PrevAndNext(Session session, ServiceParameters serviceParameters,
-            int serviceIndex, boolean serviceIdentifier, OrderByComparator<ServiceParameters> orderByComparator, boolean previous)
+            int serviceIndex, boolean serviceIdentifier, long companyId, OrderByComparator<ServiceParameters> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
         sb.append(_FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEINDEX_2);
         sb.append(_FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2);
+        sb.append(_FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2546,6 +2676,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(serviceIndex);
         queryPos.add(serviceIdentifier);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(serviceParameters))
@@ -2567,16 +2698,17 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Removes all the service parameterses where serviceIndex = &#63; and
-     * serviceIdentifier = &#63; from the database.
+     * serviceIdentifier = &#63; and companyId = &#63; from the database.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      */
     @Override
-    public void removeByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier)
+    public void removeByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId)
     {
-        for (ServiceParameters serviceParameters : findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (ServiceParameters serviceParameters : findByServiceAndSubscriptionIdentifierParameter(serviceIndex, serviceIdentifier, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(serviceParameters);
         }
@@ -2585,24 +2717,26 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
 
     /**
      * Returns the number of service parameterses where serviceIndex = &#63; and
-     * serviceIdentifier = &#63;.
+     * serviceIdentifier = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceIdentifier the service identifier
+     * @param companyId the company ID
      * @return the number of matching service parameterses
      */
     @Override
-    public int countByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier)
+    public int countByServiceAndSubscriptionIdentifierParameter(int serviceIndex, boolean serviceIdentifier, long companyId)
     {
         FinderPath finderPath = _finderPathCountByServiceAndSubscriptionIdentifierParameter;
-        Object[] finderArgs = new Object[]{serviceIndex, serviceIdentifier};
+        Object[] finderArgs = new Object[]{serviceIndex, serviceIdentifier, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SERVICEPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2);
+            sb.append(_FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2612,6 +2746,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceIdentifier);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2628,7 +2763,491 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     }
 
     private static final String _FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEINDEX_2 = "serviceParameters.serviceIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2 = "serviceParameters.serviceIdentifier = ?";
+    private static final String _FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_SERVICEIDENTIFIER_2 = "serviceParameters.serviceIdentifier = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICEANDSUBSCRIPTIONIDENTIFIERPARAMETER_COMPANYID_2 = "serviceParameters.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the service parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching service parameterses
+     */
+    @Override
+    public List<ServiceParameters> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the service parameterses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service parameterses
+     * @param end the upper bound of the range of service parameterses (not inclusive)
+     * @return the range of matching service parameterses
+     */
+    @Override
+    public List<ServiceParameters> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service parameterses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service parameterses
+     * @param end the upper bound of the range of service parameterses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching service parameterses
+     */
+    @Override
+    public List<ServiceParameters> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServiceParameters> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service parameterses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServiceParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service parameterses
+     * @param end the upper bound of the range of service parameterses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching service parameterses
+     */
+    @Override
+    public List<ServiceParameters> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServiceParameters> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<ServiceParameters> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ServiceParameters>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (ServiceParameters serviceParameters : list)
+                {
+                    if (companyId != serviceParameters.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ServiceParametersModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<ServiceParameters>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first service parameters in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service parameters
+     * @throws NoSuchServiceParametersException if a matching service parameters could not
+     *             be found
+     */
+    @Override
+    public ServiceParameters findByCompanyId_First(long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+            throws NoSuchServiceParametersException
+    {
+        ServiceParameters serviceParameters = fetchByCompanyId_First(companyId, orderByComparator);
+        if (serviceParameters != null)
+        {
+            return serviceParameters;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServiceParametersException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first service parameters in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service parameters, or <code>null</code> if a matching
+     *         service parameters could not be found
+     */
+    @Override
+    public ServiceParameters fetchByCompanyId_First(long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+    {
+        List<ServiceParameters> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last service parameters in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service parameters
+     * @throws NoSuchServiceParametersException if a matching service parameters could not
+     *             be found
+     */
+    @Override
+    public ServiceParameters findByCompanyId_Last(long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+            throws NoSuchServiceParametersException
+    {
+        ServiceParameters serviceParameters = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (serviceParameters != null)
+        {
+            return serviceParameters;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServiceParametersException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last service parameters in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service parameters, or <code>null</code> if a matching
+     *         service parameters could not be found
+     */
+    @Override
+    public ServiceParameters fetchByCompanyId_Last(long companyId, OrderByComparator<ServiceParameters> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<ServiceParameters> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the service parameterses before and after the current service parameters in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param serviceParameterIndex the primary key of the current service parameters
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next service parameters
+     * @throws NoSuchServiceParametersException if a service parameters with the primary
+     *             key could not be found
+     */
+    @Override
+    public ServiceParameters[] findByCompanyId_PrevAndNext(long serviceParameterIndex, long companyId,
+            OrderByComparator<ServiceParameters> orderByComparator) throws NoSuchServiceParametersException
+    {
+        ServiceParameters serviceParameters = findByPrimaryKey(serviceParameterIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ServiceParameters[] array = new ServiceParametersImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, serviceParameters, companyId, orderByComparator, true);
+            array[1] = serviceParameters;
+            array[2] = getByCompanyId_PrevAndNext(session, serviceParameters, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected ServiceParameters getByCompanyId_PrevAndNext(Session session, ServiceParameters serviceParameters, long companyId,
+            OrderByComparator<ServiceParameters> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SERVICEPARAMETERS_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ServiceParametersModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(serviceParameters))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<ServiceParameters> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the service parameterses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (ServiceParameters serviceParameters : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(serviceParameters);
+        }
+    }
+
+
+    /**
+     * Returns the number of service parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching service parameterses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SERVICEPARAMETERS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "serviceParameters.companyId = ?";
 
 
     public ServiceParametersPersistenceImpl()
@@ -2653,11 +3272,14 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     public void cacheResult(ServiceParameters serviceParameters)
     {
         entityCache.putResult(ServiceParametersImpl.class, serviceParameters.getPrimaryKey(), serviceParameters);
-        finderCache.putResult(_finderPathFetchByOverridenParameterName,
-                new Object[]{serviceParameters.getParameterName(), serviceParameters.getServiceIndex(), serviceParameters.getServiceOptionIndex()},
-                serviceParameters);
+        finderCache
+                .putResult(
+                        _finderPathFetchByOverridenParameterName, new Object[]{serviceParameters.getParameterName(),
+                                serviceParameters.getServiceIndex(), serviceParameters.getServiceOptionIndex(), serviceParameters.getCompanyId()},
+                        serviceParameters);
         finderCache.putResult(_finderPathFetchByServiceAndOptionIndex, new Object[]{serviceParameters.getServiceIndex(),
-                serviceParameters.getServiceOptionIndex(), serviceParameters.getServiceTransactionColumn()}, serviceParameters);
+                serviceParameters.getServiceOptionIndex(), serviceParameters.getServiceTransactionColumn(), serviceParameters.getCompanyId()},
+                serviceParameters);
     }
 
 
@@ -2734,11 +3356,11 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     protected void cacheUniqueFindersCache(ServiceParametersModelImpl serviceParametersModelImpl)
     {
         Object[] args = new Object[]{serviceParametersModelImpl.getParameterName(), serviceParametersModelImpl.getServiceIndex(),
-                serviceParametersModelImpl.getServiceOptionIndex()};
+                serviceParametersModelImpl.getServiceOptionIndex(), serviceParametersModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByOverridenParameterName, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByOverridenParameterName, args, serviceParametersModelImpl);
         args = new Object[]{serviceParametersModelImpl.getServiceIndex(), serviceParametersModelImpl.getServiceOptionIndex(),
-                serviceParametersModelImpl.getServiceTransactionColumn()};
+                serviceParametersModelImpl.getServiceTransactionColumn(), serviceParametersModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByServiceAndOptionIndex, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByServiceAndOptionIndex, args, serviceParametersModelImpl);
     }
@@ -2757,6 +3379,7 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         ServiceParameters serviceParameters = new ServiceParametersImpl();
         serviceParameters.setNew(true);
         serviceParameters.setPrimaryKey(serviceParameterIndex);
+        serviceParameters.setCompanyId(CompanyThreadLocal.getCompanyId());
         return serviceParameters;
     }
 
@@ -3200,50 +3823,63 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathWithPaginationFindByOverridenAllParameter = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByOverridenAllParameter", new String[]{Integer.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"serviceIndex", "serviceOptionIndex"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"serviceIndex", "serviceOptionIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByOverridenAllParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByOverridenAllParameter", new String[]{Integer.class.getName(), Integer.class.getName()},
-                new String[]{"serviceIndex", "serviceOptionIndex"}, true);
+                "findByOverridenAllParameter", new String[]{Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"serviceIndex", "serviceOptionIndex", "companyId"}, true);
         _finderPathCountByOverridenAllParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByOverridenAllParameter",
-                new String[]{Integer.class.getName(), Integer.class.getName()}, new String[]{"serviceIndex", "serviceOptionIndex"}, false);
+                new String[]{Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"serviceIndex", "serviceOptionIndex", "companyId"}, false);
         _finderPathFetchByOverridenParameterName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByOverridenParameterName",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName()},
-                new String[]{"parameterName", "serviceIndex", "serviceOptionIndex"}, true);
+                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"parameterName", "serviceIndex", "serviceOptionIndex", "companyId"}, true);
         _finderPathCountByOverridenParameterName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByOverridenParameterName",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName()},
-                new String[]{"parameterName", "serviceIndex", "serviceOptionIndex"}, false);
+                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"parameterName", "serviceIndex", "serviceOptionIndex", "companyId"}, false);
         _finderPathFetchByServiceAndOptionIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByServiceAndOptionIndex",
-                new String[]{Integer.class.getName(), Integer.class.getName(), String.class.getName()},
-                new String[]{"serviceIndex", "serviceOptionIndex", "serviceTransactionColumn"}, true);
+                new String[]{Integer.class.getName(), Integer.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"serviceIndex", "serviceOptionIndex", "serviceTransactionColumn", "companyId"}, true);
         _finderPathCountByServiceAndOptionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServiceAndOptionIndex",
-                new String[]{Integer.class.getName(), Integer.class.getName(), String.class.getName()},
-                new String[]{"serviceIndex", "serviceOptionIndex", "serviceTransactionColumn"}, false);
-        _finderPathWithPaginationFindByInventoryType = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByInventoryType",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"inventoryTypeIndex"}, true);
+                new String[]{Integer.class.getName(), Integer.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"serviceIndex", "serviceOptionIndex", "serviceTransactionColumn", "companyId"}, false);
+        _finderPathWithPaginationFindByInventoryType = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByInventoryType", new String[]{Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"inventoryTypeIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByInventoryType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByInventoryType",
-                new String[]{Integer.class.getName()}, new String[]{"inventoryTypeIndex"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"inventoryTypeIndex", "companyId"}, true);
         _finderPathCountByInventoryType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByInventoryType",
-                new String[]{Integer.class.getName()}, new String[]{"inventoryTypeIndex"}, false);
-        _finderPathWithPaginationFindBySubscriptionIdentifierParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findBySubscriptionIdentifierParameter",
-                new String[]{Boolean.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"isServiceIdentifier"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"inventoryTypeIndex", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriptionIdentifierParameter = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriptionIdentifierParameter", new String[]{Boolean.class.getName(),
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"isServiceIdentifier", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriptionIdentifierParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findBySubscriptionIdentifierParameter", new String[]{Boolean.class.getName()}, new String[]{"isServiceIdentifier"}, true);
+                "findBySubscriptionIdentifierParameter", new String[]{Boolean.class.getName(), Long.class.getName()},
+                new String[]{"isServiceIdentifier", "companyId"}, true);
         _finderPathCountBySubscriptionIdentifierParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySubscriptionIdentifierParameter", new String[]{Boolean.class.getName()}, new String[]{"isServiceIdentifier"}, false);
+                "countBySubscriptionIdentifierParameter", new String[]{Boolean.class.getName(), Long.class.getName()},
+                new String[]{"isServiceIdentifier", "companyId"}, false);
         _finderPathWithPaginationFindByServiceAndSubscriptionIdentifierParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
                 "findByServiceAndSubscriptionIdentifierParameter", new String[]{Integer.class.getName(), Boolean.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"serviceIndex", "isServiceIdentifier"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"serviceIndex", "isServiceIdentifier", "companyId"}, true);
         _finderPathWithoutPaginationFindByServiceAndSubscriptionIdentifierParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByServiceAndSubscriptionIdentifierParameter", new String[]{Integer.class.getName(), Boolean.class.getName()},
-                new String[]{"serviceIndex", "isServiceIdentifier"}, true);
+                "findByServiceAndSubscriptionIdentifierParameter",
+                new String[]{Integer.class.getName(), Boolean.class.getName(), Long.class.getName()},
+                new String[]{"serviceIndex", "isServiceIdentifier", "companyId"}, true);
         _finderPathCountByServiceAndSubscriptionIdentifierParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByServiceAndSubscriptionIdentifierParameter", new String[]{Integer.class.getName(), Boolean.class.getName()},
-                new String[]{"serviceIndex", "isServiceIdentifier"}, false);
+                "countByServiceAndSubscriptionIdentifierParameter",
+                new String[]{Integer.class.getName(), Boolean.class.getName(), Long.class.getName()},
+                new String[]{"serviceIndex", "isServiceIdentifier", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

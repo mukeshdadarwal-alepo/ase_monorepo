@@ -69,17 +69,18 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
      * tokens model instance should use the <code>TagsAndTokens</code> interface instead.
      */
     public static final String TABLE_NAME = "tagsandtokens";
-    public static final Object[][] TABLE_COLUMNS = {{"entity", Types.VARCHAR}, {"entityindex", Types.BIGINT}, {"type", Types.INTEGER},
-            {"tag_token", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"entity", Types.VARCHAR}, {"entityindex", Types.BIGINT},
+            {"type", Types.INTEGER}, {"tag_token", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("entity", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("entityindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("type", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("tag_token", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table tagsandtokens (entity VARCHAR(75) not null,entityindex LONG not null,type INTEGER,tag_token VARCHAR(75) not null,primary key (entity, entityindex, tag_token))";
+    public static final String TABLE_SQL_CREATE = "create table tagsandtokens (companyId LONG,entity VARCHAR(75) not null,entityindex LONG not null,type INTEGER,tag_token VARCHAR(75) not null,primary key (entity, entityindex, tag_token))";
     public static final String TABLE_SQL_DROP = "drop table tagsandtokens";
     public static final String ORDER_BY_JPQL = " ORDER BY tagsAndTokens.id.entity ASC, tagsAndTokens.id.entityIndex ASC, tagsAndTokens.id.tagToken ASC";
     public static final String ORDER_BY_SQL = " ORDER BY tagsandtokens.entity ASC, tagsandtokens.entityindex ASC, tagsandtokens.tag_token ASC";
@@ -90,7 +91,7 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ENTITYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
@@ -100,7 +101,12 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TAGTOKEN_COLUMN_BITMASK = 4L;
+    public static final long ENTITYINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TAGTOKEN_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -136,6 +142,7 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
             return null;
         }
         TagsAndTokens model = new TagsAndTokensImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setEntity(soapModel.getEntity());
         model.setEntityIndex(soapModel.getEntityIndex());
         model.setType(soapModel.getType());
@@ -288,6 +295,8 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
     {
         Map<String, Function<TagsAndTokens, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TagsAndTokens, Object>>();
         Map<String, BiConsumer<TagsAndTokens, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TagsAndTokens, ?>>();
+        attributeGetterFunctions.put("companyId", TagsAndTokens::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TagsAndTokens, Long>) TagsAndTokens::setCompanyId);
         attributeGetterFunctions.put("entity", TagsAndTokens::getEntity);
         attributeSetterBiConsumers.put("entity", (BiConsumer<TagsAndTokens, String>) TagsAndTokens::setEntity);
         attributeGetterFunctions.put("entityIndex", TagsAndTokens::getEntityIndex);
@@ -298,6 +307,36 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
         attributeSetterBiConsumers.put("tagToken", (BiConsumer<TagsAndTokens, String>) TagsAndTokens::setTagToken);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -324,6 +363,17 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
             _setColumnOriginalValues();
         }
         _entity = entity;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public String getOriginalEntity()
+    {
+        return getColumnOriginalValue("entity");
     }
 
 
@@ -402,6 +452,17 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
     }
 
 
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public String getOriginalTagToken()
+    {
+        return getColumnOriginalValue("tag_token");
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -439,6 +500,7 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
     public Object clone()
     {
         TagsAndTokensImpl tagsAndTokensImpl = new TagsAndTokensImpl();
+        tagsAndTokensImpl.setCompanyId(getCompanyId());
         tagsAndTokensImpl.setEntity(getEntity());
         tagsAndTokensImpl.setEntityIndex(getEntityIndex());
         tagsAndTokensImpl.setType(getType());
@@ -522,6 +584,7 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
     {
         TagsAndTokensCacheModel tagsAndTokensCacheModel = new TagsAndTokensCacheModel();
         tagsAndTokensCacheModel.tagsAndTokensPK = getPrimaryKey();
+        tagsAndTokensCacheModel.companyId = getCompanyId();
         tagsAndTokensCacheModel.entity = getEntity();
         String entity = tagsAndTokensCacheModel.entity;
         if ((entity != null) && (entity.length() == 0))
@@ -592,6 +655,7 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
         private static final Function<InvocationHandler, TagsAndTokens> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private String _entity;
     private long _entityIndex;
     private int _type;
@@ -627,6 +691,7 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("entity", _entity);
         _columnOriginalValues.put("entityindex", _entityIndex);
         _columnOriginalValues.put("type", _type);
@@ -653,10 +718,11 @@ public class TagsAndTokensModelImpl extends BaseModelImpl<TagsAndTokens> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("entity", 1L);
-        columnBitmasks.put("entityindex", 2L);
-        columnBitmasks.put("type", 4L);
-        columnBitmasks.put("tag_token", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("entity", 2L);
+        columnBitmasks.put("entityindex", 4L);
+        columnBitmasks.put("type", 8L);
+        columnBitmasks.put("tag_token", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

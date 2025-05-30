@@ -43,6 +43,7 @@ public class PaymentPromotionPolicyDetailWrapper extends BaseModelWrapper<Paymen
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("promotionDetailIndex", getPromotionDetailIndex());
         attributes.put("promotionIndex", getPromotionIndex());
         attributes.put("minAmount", getMinAmount());
@@ -57,6 +58,11 @@ public class PaymentPromotionPolicyDetailWrapper extends BaseModelWrapper<Paymen
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long promotionDetailIndex = (Long) attributes.get("promotionDetailIndex");
         if (promotionDetailIndex != null)
         {
@@ -116,6 +122,18 @@ public class PaymentPromotionPolicyDetailWrapper extends BaseModelWrapper<Paymen
     public int getCashbackType()
     {
         return model.getCashbackType();
+    }
+
+
+    /**
+     * Returns the company ID of this payment promotion policy detail.
+     *
+     * @return the company ID of this payment promotion policy detail
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -219,6 +237,18 @@ public class PaymentPromotionPolicyDetailWrapper extends BaseModelWrapper<Paymen
     public void setCashbackType(int cashbackType)
     {
         model.setCashbackType(cashbackType);
+    }
+
+
+    /**
+     * Sets the company ID of this payment promotion policy detail.
+     *
+     * @param companyId the company ID of this payment promotion policy detail
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

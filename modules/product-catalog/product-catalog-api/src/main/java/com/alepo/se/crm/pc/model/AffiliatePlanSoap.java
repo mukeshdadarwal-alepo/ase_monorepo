@@ -32,6 +32,7 @@ public class AffiliatePlanSoap implements Serializable
     public static AffiliatePlanSoap toSoapModel(AffiliatePlan model)
     {
         AffiliatePlanSoap soapModel = new AffiliatePlanSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAffiliatePlanIndex(model.getAffiliatePlanIndex());
         soapModel.setAffiliateIndex(model.getAffiliateIndex());
         soapModel.setPlanIndex(model.getPlanIndex());
@@ -97,6 +98,18 @@ public class AffiliatePlanSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getAffiliatePlanIndex()
     {
         return _affiliatePlanIndex;
@@ -132,6 +145,7 @@ public class AffiliatePlanSoap implements Serializable
         _planIndex = planIndex;
     }
 
+    private long _companyId;
     private long _affiliatePlanIndex;
     private long _affiliateIndex;
     private long _planIndex;

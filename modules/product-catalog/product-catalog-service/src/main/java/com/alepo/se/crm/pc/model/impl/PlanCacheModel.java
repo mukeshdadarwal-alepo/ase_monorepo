@@ -64,8 +64,10 @@ public class PlanCacheModel implements CacheModel<Plan>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(29);
-        sb.append("{planIndex=");
+        StringBundler sb = new StringBundler(31);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", planIndex=");
         sb.append(planIndex);
         sb.append(", planName=");
         sb.append(planName);
@@ -102,6 +104,7 @@ public class PlanCacheModel implements CacheModel<Plan>, Externalizable
     public Plan toEntityModel()
     {
         PlanImpl planImpl = new PlanImpl();
+        planImpl.setCompanyId(companyId);
         planImpl.setPlanIndex(planIndex);
         if (planName == null)
         {
@@ -187,6 +190,7 @@ public class PlanCacheModel implements CacheModel<Plan>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         planIndex = objectInput.readLong();
         planName = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -207,6 +211,7 @@ public class PlanCacheModel implements CacheModel<Plan>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(planIndex);
         if (planName == null)
         {
@@ -272,6 +277,7 @@ public class PlanCacheModel implements CacheModel<Plan>, Externalizable
         objectOutput.writeInt(availableOnDays);
     }
 
+    public long companyId;
     public long planIndex;
     public String planName;
     public String description;

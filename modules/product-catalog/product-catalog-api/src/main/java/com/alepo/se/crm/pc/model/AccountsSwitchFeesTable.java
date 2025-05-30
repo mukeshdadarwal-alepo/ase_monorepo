@@ -28,6 +28,7 @@ public class AccountsSwitchFeesTable extends BaseTable<AccountsSwitchFeesTable>
 {
 
     public static final AccountsSwitchFeesTable INSTANCE = new AccountsSwitchFeesTable();
+    public final Column<AccountsSwitchFeesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AccountsSwitchFeesTable, Long> accountsSwitchFeesIndex = createColumn("AccountsSwitchFeesIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<AccountsSwitchFeesTable, Integer> origAccountIndex = createColumn("OrigAccountIndex", Integer.class, Types.INTEGER,

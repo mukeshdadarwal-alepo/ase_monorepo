@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface PackageAdvisorLogModel extends BaseModel<PackageAdvisorLog>
+public interface PackageAdvisorLogModel extends BaseModel<PackageAdvisorLog>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface PackageAdvisorLogModel extends BaseModel<PackageAdvisorLog>
      * @param primaryKey the primary key of this package advisor log
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this package advisor log.
+     *
+     * @return the company ID of this package advisor log
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this package advisor log.
+     *
+     * @param companyId the company ID of this package advisor log
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

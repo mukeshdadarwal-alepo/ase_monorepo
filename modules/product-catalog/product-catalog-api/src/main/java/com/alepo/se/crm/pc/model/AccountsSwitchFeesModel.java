@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface AccountsSwitchFeesModel extends BaseModel<AccountsSwitchFees>
+public interface AccountsSwitchFeesModel extends BaseModel<AccountsSwitchFees>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface AccountsSwitchFeesModel extends BaseModel<AccountsSwitchFees>
      * @param primaryKey the primary key of this accounts switch fees
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this accounts switch fees.
+     *
+     * @return the company ID of this accounts switch fees
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this accounts switch fees.
+     *
+     * @param companyId the company ID of this accounts switch fees
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
