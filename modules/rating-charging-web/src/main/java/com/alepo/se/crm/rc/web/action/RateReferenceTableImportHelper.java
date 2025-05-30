@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.io.File;
 import java.io.IOException;
@@ -80,12 +81,14 @@ public class RateReferenceTableImportHelper
         dataFileContent.removeIf(String::isEmpty);
         String templateArray[] = dataFileContent.get(0).split("\\|");
         String templateStr = StringUtils.join(templateArray, ",").replace("@", "");
+        templateStr = templateStr + ",companyId";
         logger.info("Values for the following coulmn field " + templateStr
                 + " are passed in the imported file. Value for rest of the columns will be set as per their default values.");
         boolean first = true;
         int importPass = 0;
         int importFail = 0;
         int recordsForImport = 0;
+        String companyId = Long.toString(CompanyThreadLocal.getCompanyId());
         for (Iterator iterator = dataFileContent.iterator(); iterator.hasNext();)
         {
             recordsForImport++;
@@ -98,7 +101,7 @@ public class RateReferenceTableImportHelper
             {
                 String[] dataRowArray = columnList.split("\\|", -1);
                 String contentLabelValue = dataRowArray[0];
-                String insertQuery1 = "select * from " + tableName + " where contentlabel='" + contentLabelValue + "'";
+                String insertQuery1 = "select * from " + tableName + " where companyId=${CompanyId} and contentlabel='" + contentLabelValue + "'";
                 List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(insertQuery1, 10);
                 if (obj.isEmpty())
                 {
@@ -107,9 +110,10 @@ public class RateReferenceTableImportHelper
                     {
                         dataRowArray[i] = StringPool.APOSTROPHE + dataRowArray[i] + StringPool.APOSTROPHE;
                     }
-                    String dataRowStr = StringUtils.join(dataRowArray, StringPool.COMMA);
-                    String insertQuery = "Insert into " + tableName + StringPool.OPEN_PARENTHESIS + templateStr + ") values ( " + dataRowStr
-                            + StringPool.CLOSE_PARENTHESIS;
+                    String dataRowStr = StringUtils.join(dataRowArray, StringPool.COMMA) + StringPool.COMMA + StringPool.APOSTROPHE + companyId
+                            + StringPool.APOSTROPHE;
+                    String insertQuery = "Insert into " + tableName + StringPool.OPEN_PARENTHESIS + templateStr + StringPool.CLOSE_PARENTHESIS
+                            + " values  " + StringPool.OPEN_PARENTHESIS + dataRowStr + StringPool.CLOSE_PARENTHESIS;
                     CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                 }
                 else
@@ -158,7 +162,8 @@ public class RateReferenceTableImportHelper
         {
             String _queryColums = "SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT ," + "CONTENTLABEL VARCHAR(100) NOT NULL, "
                     + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE1 DOUBLE NOT NULL ,"
-                    + "RATE2 DOUBLE NOT NULL DEFAULT 0," + "RATE3 DOUBLE NOT NULL DEFAULT 0," + "PRIMARY KEY (SERVICECATEGORYINDEX)";
+                    + "RATE2 DOUBLE NOT NULL DEFAULT 0," + "RATE3 DOUBLE NOT NULL DEFAULT 0," + "companyId int(11) NOT NULL,"
+                    + "PRIMARY KEY (SERVICECATEGORYINDEX)," + "KEY IX_SQLQUERY_COMPANYID (companyId)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " );";
             CustomQueryLocalServiceUtil.queryExecute(_createQuery, null);
         }

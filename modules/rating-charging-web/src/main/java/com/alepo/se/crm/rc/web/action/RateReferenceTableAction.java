@@ -167,7 +167,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
             {
                 for (int i = 0; i < pKeys.length; i++)
                 {
-                    String _deleteQuery = "delete from " + rateReferenceTableName + " where servicecategoryindex = " + pKeys[i];
+                    String _deleteQuery = "delete from " + rateReferenceTableName + " where companyId=${CompanyId} and servicecategoryindex = " + pKeys[i];
                     CustomQueryLocalServiceUtil.queryExecute(_deleteQuery, null);
                     count++;
                 }
