@@ -62,8 +62,10 @@ public class BatchImportFilesCacheModel implements CacheModel<BatchImportFiles>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(5);
-        sb.append("{batchImportLogIndex=");
+        StringBundler sb = new StringBundler(7);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", batchImportLogIndex=");
         sb.append(batchImportLogIndex);
         sb.append(", importFileContents=");
         sb.append(importFileContents);
@@ -76,6 +78,7 @@ public class BatchImportFilesCacheModel implements CacheModel<BatchImportFiles>,
     public BatchImportFiles toEntityModel()
     {
         BatchImportFilesImpl batchImportFilesImpl = new BatchImportFilesImpl();
+        batchImportFilesImpl.setCompanyId(companyId);
         batchImportFilesImpl.setBatchImportLogIndex(batchImportLogIndex);
         if (importFileContents == null)
         {
@@ -93,6 +96,7 @@ public class BatchImportFilesCacheModel implements CacheModel<BatchImportFiles>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         batchImportLogIndex = objectInput.readLong();
         importFileContents = objectInput.readUTF();
     }
@@ -101,6 +105,7 @@ public class BatchImportFilesCacheModel implements CacheModel<BatchImportFiles>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(batchImportLogIndex);
         if (importFileContents == null)
         {
@@ -112,6 +117,7 @@ public class BatchImportFilesCacheModel implements CacheModel<BatchImportFiles>,
         }
     }
 
+    public long companyId;
     public long batchImportLogIndex;
     public String importFileContents;
 }

@@ -64,8 +64,10 @@ public class BatchImportLogsCacheModel implements CacheModel<BatchImportLogs>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{batchImportLogIndex=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", batchImportLogIndex=");
         sb.append(batchImportLogIndex);
         sb.append(", identifier=");
         sb.append(identifier);
@@ -90,6 +92,7 @@ public class BatchImportLogsCacheModel implements CacheModel<BatchImportLogs>, E
     public BatchImportLogs toEntityModel()
     {
         BatchImportLogsImpl batchImportLogsImpl = new BatchImportLogsImpl();
+        batchImportLogsImpl.setCompanyId(companyId);
         batchImportLogsImpl.setBatchImportLogIndex(batchImportLogIndex);
         if (identifier == null)
         {
@@ -141,6 +144,7 @@ public class BatchImportLogsCacheModel implements CacheModel<BatchImportLogs>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         batchImportLogIndex = objectInput.readLong();
         identifier = objectInput.readUTF();
         numOfThreads = objectInput.readInt();
@@ -155,6 +159,7 @@ public class BatchImportLogsCacheModel implements CacheModel<BatchImportLogs>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(batchImportLogIndex);
         if (identifier == null)
         {
@@ -193,6 +198,7 @@ public class BatchImportLogsCacheModel implements CacheModel<BatchImportLogs>, E
         }
     }
 
+    public long companyId;
     public long batchImportLogIndex;
     public String identifier;
     public int numOfThreads;

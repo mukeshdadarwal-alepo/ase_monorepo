@@ -1,4 +1,5 @@
 create table batchimportedrecords (
+	companyId LONG,
 	recordIndex LONG not null primary key,
 	batchImportLogIndex LONG,
 	ErrorCode VARCHAR(75) null,
@@ -7,11 +8,13 @@ create table batchimportedrecords (
 );
 
 create table batchimportfiles (
+	companyId LONG,
 	BatchImportLogIndex LONG not null primary key,
 	ImportFileContents VARCHAR(75) null
 );
 
 create table batchimportlogs (
+	companyId LONG,
 	BatchImportLogIndex LONG not null primary key,
 	Identifier VARCHAR(75) null,
 	NumberOfThreads INTEGER,
@@ -23,6 +26,7 @@ create table batchimportlogs (
 );
 
 create table exporttemplate (
+	companyId LONG,
 	templateIndex LONG not null primary key,
 	templateName VARCHAR(75) null,
 	templateDescription VARCHAR(75) null,

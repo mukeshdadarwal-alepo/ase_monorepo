@@ -30,6 +30,7 @@ public class BatchImportLogsTable extends BaseTable<BatchImportLogsTable>
 {
 
     public static final BatchImportLogsTable INSTANCE = new BatchImportLogsTable();
+    public final Column<BatchImportLogsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BatchImportLogsTable, Long> batchImportLogIndex = createColumn("BatchImportLogIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<BatchImportLogsTable, String> identifier = createColumn("Identifier", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

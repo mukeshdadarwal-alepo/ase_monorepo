@@ -64,8 +64,10 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{templateIndex=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", templateIndex=");
         sb.append(templateIndex);
         sb.append(", templateName=");
         sb.append(templateName);
@@ -98,6 +100,7 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
     public ExportTemplate toEntityModel()
     {
         ExportTemplateImpl exportTemplateImpl = new ExportTemplateImpl();
+        exportTemplateImpl.setCompanyId(companyId);
         exportTemplateImpl.setTemplateIndex(templateIndex);
         if (templateName == null)
         {
@@ -181,6 +184,7 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         templateIndex = objectInput.readLong();
         templateName = objectInput.readUTF();
         templateDescription = objectInput.readUTF();
@@ -199,6 +203,7 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(templateIndex);
         if (templateName == null)
         {
@@ -269,6 +274,7 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
         }
     }
 
+    public long companyId;
     public long templateIndex;
     public String templateName;
     public String templateDescription;

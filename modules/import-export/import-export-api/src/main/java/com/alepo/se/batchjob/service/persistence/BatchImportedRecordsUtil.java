@@ -138,6 +138,210 @@ public class BatchImportedRecordsUtil
 
 
     /**
+     * Returns all the batch imported recordses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching batch imported recordses
+     */
+    public static List<BatchImportedRecords> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the batch imported recordses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BatchImportedRecordsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of batch imported recordses
+     * @param end the upper bound of the range of batch imported recordses (not inclusive)
+     * @return the range of matching batch imported recordses
+     */
+    public static List<BatchImportedRecords> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the batch imported recordses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BatchImportedRecordsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of batch imported recordses
+     * @param end the upper bound of the range of batch imported recordses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching batch imported recordses
+     */
+    public static List<BatchImportedRecords> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<BatchImportedRecords> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the batch imported recordses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BatchImportedRecordsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of batch imported recordses
+     * @param end the upper bound of the range of batch imported recordses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching batch imported recordses
+     */
+    public static List<BatchImportedRecords> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<BatchImportedRecords> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first batch imported records in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching batch imported records
+     * @throws NoSuchBatchImportedRecordsException if a matching batch imported records
+     *             could not be found
+     */
+    public static BatchImportedRecords findByCompanyId_First(long companyId, OrderByComparator<BatchImportedRecords> orderByComparator)
+            throws com.alepo.se.batchjob.exception.NoSuchBatchImportedRecordsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first batch imported records in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching batch imported records, or <code>null</code> if a
+     *         matching batch imported records could not be found
+     */
+    public static BatchImportedRecords fetchByCompanyId_First(long companyId, OrderByComparator<BatchImportedRecords> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last batch imported records in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching batch imported records
+     * @throws NoSuchBatchImportedRecordsException if a matching batch imported records
+     *             could not be found
+     */
+    public static BatchImportedRecords findByCompanyId_Last(long companyId, OrderByComparator<BatchImportedRecords> orderByComparator)
+            throws com.alepo.se.batchjob.exception.NoSuchBatchImportedRecordsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last batch imported records in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching batch imported records, or <code>null</code> if a
+     *         matching batch imported records could not be found
+     */
+    public static BatchImportedRecords fetchByCompanyId_Last(long companyId, OrderByComparator<BatchImportedRecords> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the batch imported recordses before and after the current batch imported
+     * records in the ordered set where companyId = &#63;.
+     *
+     * @param recordIndex the primary key of the current batch imported records
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next batch imported records
+     * @throws NoSuchBatchImportedRecordsException if a batch imported records with the
+     *             primary key could not be found
+     */
+    public static BatchImportedRecords[] findByCompanyId_PrevAndNext(long recordIndex, long companyId,
+            OrderByComparator<BatchImportedRecords> orderByComparator) throws com.alepo.se.batchjob.exception.NoSuchBatchImportedRecordsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(recordIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the batch imported recordses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of batch imported recordses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching batch imported recordses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the batch imported records in the entity cache if it is enabled.
      *
      * @param batchImportedRecords the batch imported records

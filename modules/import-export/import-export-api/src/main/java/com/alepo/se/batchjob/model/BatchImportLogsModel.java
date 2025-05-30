@@ -13,6 +13,7 @@ package com.alepo.se.batchjob.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface BatchImportLogsModel extends BaseModel<BatchImportLogs>
+public interface BatchImportLogsModel extends BaseModel<BatchImportLogs>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface BatchImportLogsModel extends BaseModel<BatchImportLogs>
      * @param primaryKey the primary key of this batch import logs
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this batch import logs.
+     *
+     * @return the company ID of this batch import logs
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this batch import logs.
+     *
+     * @param companyId the company ID of this batch import logs
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

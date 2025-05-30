@@ -30,6 +30,7 @@ public class ExportTemplateTable extends BaseTable<ExportTemplateTable>
 {
 
     public static final ExportTemplateTable INSTANCE = new ExportTemplateTable();
+    public final Column<ExportTemplateTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ExportTemplateTable, Long> templateIndex = createColumn("templateIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ExportTemplateTable, String> templateName = createColumn("templateName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ExportTemplateTable, String> templateDescription = createColumn("templateDescription", String.class, Types.VARCHAR,

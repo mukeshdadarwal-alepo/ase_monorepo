@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,13 +73,14 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
      * instead.
      */
     public static final String TABLE_NAME = "exporttemplate";
-    public static final Object[][] TABLE_COLUMNS = {{"templateIndex", Types.BIGINT}, {"templateName", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"templateIndex", Types.BIGINT}, {"templateName", Types.VARCHAR},
             {"templateDescription", Types.VARCHAR}, {"createdBy", Types.VARCHAR}, {"lastUpdatedBy", Types.VARCHAR},
             {"lastUpdatedOn", Types.TIMESTAMP}, {"tplTables", Types.VARCHAR}, {"selectedFields", Types.VARCHAR}, {"whereClause", Types.VARCHAR},
             {"outputFormat", Types.INTEGER}, {"queryType", Types.INTEGER}, {"queryId", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("templateIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("templateName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("templateDescription", Types.VARCHAR);
@@ -92,7 +94,7 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
         TABLE_COLUMNS_MAP.put("queryType", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("queryId", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table exporttemplate (templateIndex LONG not null primary key,templateName VARCHAR(75) null,templateDescription VARCHAR(75) null,createdBy VARCHAR(75) null,lastUpdatedBy VARCHAR(75) null,lastUpdatedOn DATE null,tplTables VARCHAR(75) null,selectedFields VARCHAR(75) null,whereClause VARCHAR(75) null,outputFormat INTEGER,queryType INTEGER,queryId VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table exporttemplate (companyId LONG,templateIndex LONG not null primary key,templateName VARCHAR(75) null,templateDescription VARCHAR(75) null,createdBy VARCHAR(75) null,lastUpdatedBy VARCHAR(75) null,lastUpdatedOn DATE null,tplTables VARCHAR(75) null,selectedFields VARCHAR(75) null,whereClause VARCHAR(75) null,outputFormat INTEGER,queryType INTEGER,queryId VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table exporttemplate";
     public static final String ORDER_BY_JPQL = " ORDER BY exportTemplate.templateIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY exporttemplate.templateIndex ASC";
@@ -103,7 +105,12 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TEMPLATEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TEMPLATEINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -139,6 +146,7 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
             return null;
         }
         ExportTemplate model = new ExportTemplateImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTemplateIndex(soapModel.getTemplateIndex());
         model.setTemplateName(soapModel.getTemplateName());
         model.setTemplateDescription(soapModel.getTemplateDescription());
@@ -297,6 +305,8 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
     {
         Map<String, Function<ExportTemplate, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ExportTemplate, Object>>();
         Map<String, BiConsumer<ExportTemplate, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ExportTemplate, ?>>();
+        attributeGetterFunctions.put("companyId", ExportTemplate::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ExportTemplate, Long>) ExportTemplate::setCompanyId);
         attributeGetterFunctions.put("templateIndex", ExportTemplate::getTemplateIndex);
         attributeSetterBiConsumers.put("templateIndex", (BiConsumer<ExportTemplate, Long>) ExportTemplate::setTemplateIndex);
         attributeGetterFunctions.put("templateName", ExportTemplate::getTemplateName);
@@ -323,6 +333,36 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
         attributeSetterBiConsumers.put("queryId", (BiConsumer<ExportTemplate, String>) ExportTemplate::setQueryId);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -634,7 +674,7 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ExportTemplate.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ExportTemplate.class.getName(), getPrimaryKey());
     }
 
 
@@ -662,6 +702,7 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
     public Object clone()
     {
         ExportTemplateImpl exportTemplateImpl = new ExportTemplateImpl();
+        exportTemplateImpl.setCompanyId(getCompanyId());
         exportTemplateImpl.setTemplateIndex(getTemplateIndex());
         exportTemplateImpl.setTemplateName(getTemplateName());
         exportTemplateImpl.setTemplateDescription(getTemplateDescription());
@@ -763,6 +804,7 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
     public CacheModel<ExportTemplate> toCacheModel()
     {
         ExportTemplateCacheModel exportTemplateCacheModel = new ExportTemplateCacheModel();
+        exportTemplateCacheModel.companyId = getCompanyId();
         exportTemplateCacheModel.templateIndex = getTemplateIndex();
         exportTemplateCacheModel.templateName = getTemplateName();
         String templateName = exportTemplateCacheModel.templateName;
@@ -879,6 +921,7 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
         private static final Function<InvocationHandler, ExportTemplate> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _templateIndex;
     private String _templateName;
     private String _templateDescription;
@@ -921,6 +964,7 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("templateIndex", _templateIndex);
         _columnOriginalValues.put("templateName", _templateName);
         _columnOriginalValues.put("templateDescription", _templateDescription);
@@ -947,18 +991,19 @@ public class ExportTemplateModelImpl extends BaseModelImpl<ExportTemplate> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("templateIndex", 1L);
-        columnBitmasks.put("templateName", 2L);
-        columnBitmasks.put("templateDescription", 4L);
-        columnBitmasks.put("createdBy", 8L);
-        columnBitmasks.put("lastUpdatedBy", 16L);
-        columnBitmasks.put("lastUpdatedOn", 32L);
-        columnBitmasks.put("tplTables", 64L);
-        columnBitmasks.put("selectedFields", 128L);
-        columnBitmasks.put("whereClause", 256L);
-        columnBitmasks.put("outputFormat", 512L);
-        columnBitmasks.put("queryType", 1024L);
-        columnBitmasks.put("queryId", 2048L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("templateIndex", 2L);
+        columnBitmasks.put("templateName", 4L);
+        columnBitmasks.put("templateDescription", 8L);
+        columnBitmasks.put("createdBy", 16L);
+        columnBitmasks.put("lastUpdatedBy", 32L);
+        columnBitmasks.put("lastUpdatedOn", 64L);
+        columnBitmasks.put("tplTables", 128L);
+        columnBitmasks.put("selectedFields", 256L);
+        columnBitmasks.put("whereClause", 512L);
+        columnBitmasks.put("outputFormat", 1024L);
+        columnBitmasks.put("queryType", 2048L);
+        columnBitmasks.put("queryId", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;
