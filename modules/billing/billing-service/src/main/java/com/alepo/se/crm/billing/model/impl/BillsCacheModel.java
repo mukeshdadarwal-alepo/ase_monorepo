@@ -64,8 +64,10 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(85);
-        sb.append("{billIndex=");
+        StringBundler sb = new StringBundler(87);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", billIndex=");
         sb.append(billIndex);
         sb.append(", billType=");
         sb.append(billType);
@@ -135,6 +137,20 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
         sb.append(customField5);
         sb.append(", lastUpdateDate=");
         sb.append(lastUpdateDate);
+        sb.append(", externalRefNo=");
+        sb.append(externalRefNo);
+        sb.append(", usagePeriodStartDate=");
+        sb.append(usagePeriodStartDate);
+        sb.append(", usagePeriodEndDate=");
+        sb.append(usagePeriodEndDate);
+        sb.append(", srcAcctIndex=");
+        sb.append(srcAcctIndex);
+        sb.append(", descAcctIndex=");
+        sb.append(descAcctIndex);
+        sb.append(", billingFunctionalCode=");
+        sb.append(billingFunctionalCode);
+        sb.append(", billTestTargetIndex=");
+        sb.append(billTestTargetIndex);
         sb.append("}");
         return sb.toString();
     }
@@ -144,6 +160,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     public Bills toEntityModel()
     {
         BillsImpl billsImpl = new BillsImpl();
+        billsImpl.setCompanyId(companyId);
         billsImpl.setBillIndex(billIndex);
         billsImpl.setBillType(billType);
         billsImpl.setUserIndex(userIndex);
@@ -270,6 +287,34 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
         {
             billsImpl.setLastUpdateDate(new Date(lastUpdateDate));
         }
+        if (externalRefNo == null)
+        {
+            billsImpl.setExternalRefNo("");
+        }
+        else
+        {
+            billsImpl.setExternalRefNo(externalRefNo);
+        }
+        if (usagePeriodStartDate == Long.MIN_VALUE)
+        {
+            billsImpl.setUsagePeriodStartDate(null);
+        }
+        else
+        {
+            billsImpl.setUsagePeriodStartDate(new Date(usagePeriodStartDate));
+        }
+        if (usagePeriodEndDate == Long.MIN_VALUE)
+        {
+            billsImpl.setUsagePeriodEndDate(null);
+        }
+        else
+        {
+            billsImpl.setUsagePeriodEndDate(new Date(usagePeriodEndDate));
+        }
+        billsImpl.setSrcAcctIndex(srcAcctIndex);
+        billsImpl.setDescAcctIndex(descAcctIndex);
+        billsImpl.setBillingFunctionalCode(billingFunctionalCode);
+        billsImpl.setBillTestTargetIndex(billTestTargetIndex);
         billsImpl.resetOriginalValues();
         return billsImpl;
     }
@@ -278,6 +323,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         billIndex = objectInput.readLong();
         billType = objectInput.readInt();
         userIndex = objectInput.readLong();
@@ -313,12 +359,20 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
         customField4 = objectInput.readUTF();
         customField5 = objectInput.readUTF();
         lastUpdateDate = objectInput.readLong();
+        externalRefNo = objectInput.readUTF();
+        usagePeriodStartDate = objectInput.readLong();
+        usagePeriodEndDate = objectInput.readLong();
+        srcAcctIndex = objectInput.readInt();
+        descAcctIndex = objectInput.readInt();
+        billingFunctionalCode = objectInput.readInt();
+        billTestTargetIndex = objectInput.readInt();
     }
 
 
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(billIndex);
         objectOutput.writeInt(billType);
         objectOutput.writeLong(userIndex);
@@ -403,8 +457,23 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
             objectOutput.writeUTF(customField5);
         }
         objectOutput.writeLong(lastUpdateDate);
+        if (externalRefNo == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(externalRefNo);
+        }
+        objectOutput.writeLong(usagePeriodStartDate);
+        objectOutput.writeLong(usagePeriodEndDate);
+        objectOutput.writeInt(srcAcctIndex);
+        objectOutput.writeInt(descAcctIndex);
+        objectOutput.writeInt(billingFunctionalCode);
+        objectOutput.writeInt(billTestTargetIndex);
     }
 
+    public long companyId;
     public long billIndex;
     public int billType;
     public long userIndex;
@@ -440,4 +509,11 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     public String customField4;
     public String customField5;
     public long lastUpdateDate;
+    public String externalRefNo;
+    public long usagePeriodStartDate;
+    public long usagePeriodEndDate;
+    public int srcAcctIndex;
+    public int descAcctIndex;
+    public int billingFunctionalCode;
+    public int billTestTargetIndex;
 }

@@ -44,6 +44,7 @@ public class ProvisioningTransactionWrapper extends BaseModelWrapper<Provisionin
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("provisioningTransactionIndex", getProvisioningTransactionIndex());
         attributes.put("createDate", getCreateDate());
         attributes.put("billIndex", getBillIndex());
@@ -60,6 +61,11 @@ public class ProvisioningTransactionWrapper extends BaseModelWrapper<Provisionin
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long provisioningTransactionIndex = (Long) attributes.get("provisioningTransactionIndex");
         if (provisioningTransactionIndex != null)
         {
@@ -117,6 +123,18 @@ public class ProvisioningTransactionWrapper extends BaseModelWrapper<Provisionin
     public long getBillIndex()
     {
         return model.getBillIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this provisioning transaction.
+     *
+     * @return the company ID of this provisioning transaction
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -244,6 +262,18 @@ public class ProvisioningTransactionWrapper extends BaseModelWrapper<Provisionin
     public void setBillIndex(long billIndex)
     {
         model.setBillIndex(billIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this provisioning transaction.
+     *
+     * @param companyId the company ID of this provisioning transaction
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

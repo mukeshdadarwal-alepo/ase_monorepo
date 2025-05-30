@@ -64,8 +64,10 @@ public class UserAccumulateDaysCacheModel implements CacheModel<UserAccumulateDa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(29);
-        sb.append("{accumulateDaysIndex=");
+        StringBundler sb = new StringBundler(31);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", accumulateDaysIndex=");
         sb.append(accumulateDaysIndex);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -102,6 +104,7 @@ public class UserAccumulateDaysCacheModel implements CacheModel<UserAccumulateDa
     public UserAccumulateDays toEntityModel()
     {
         UserAccumulateDaysImpl userAccumulateDaysImpl = new UserAccumulateDaysImpl();
+        userAccumulateDaysImpl.setCompanyId(companyId);
         userAccumulateDaysImpl.setAccumulateDaysIndex(accumulateDaysIndex);
         userAccumulateDaysImpl.setUserIndex(userIndex);
         if (adjustedOnDate == Long.MIN_VALUE)
@@ -166,6 +169,7 @@ public class UserAccumulateDaysCacheModel implements CacheModel<UserAccumulateDa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         accumulateDaysIndex = objectInput.readLong();
         userIndex = objectInput.readLong();
         adjustedOnDate = objectInput.readLong();
@@ -186,6 +190,7 @@ public class UserAccumulateDaysCacheModel implements CacheModel<UserAccumulateDa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(accumulateDaysIndex);
         objectOutput.writeLong(userIndex);
         objectOutput.writeLong(adjustedOnDate);
@@ -237,6 +242,7 @@ public class UserAccumulateDaysCacheModel implements CacheModel<UserAccumulateDa
         }
     }
 
+    public long companyId;
     public long accumulateDaysIndex;
     public long userIndex;
     public long adjustedOnDate;

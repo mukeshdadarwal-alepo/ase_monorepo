@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -32,6 +33,7 @@ public class ManualBillingSoap implements Serializable
     public static ManualBillingSoap toSoapModel(ManualBilling model)
     {
         ManualBillingSoap soapModel = new ManualBillingSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setManualBillingIndex(model.getManualBillingIndex());
         soapModel.setCreateDate(model.getCreateDate());
         soapModel.setType(model.getType());
@@ -103,6 +105,18 @@ public class ManualBillingSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setManualBillingIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -249,6 +263,7 @@ public class ManualBillingSoap implements Serializable
         _info2 = info2;
     }
 
+    private long _companyId;
     private long _manualBillingIndex;
     private Date _createDate;
     private int _type;

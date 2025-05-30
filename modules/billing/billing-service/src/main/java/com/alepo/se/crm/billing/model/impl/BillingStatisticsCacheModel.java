@@ -64,8 +64,10 @@ public class BillingStatisticsCacheModel implements CacheModel<BillingStatistics
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{billingStatisticsIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", billingStatisticsIndex=");
         sb.append(billingStatisticsIndex);
         sb.append(", actionDate=");
         sb.append(actionDate);
@@ -96,6 +98,7 @@ public class BillingStatisticsCacheModel implements CacheModel<BillingStatistics
     public BillingStatistics toEntityModel()
     {
         BillingStatisticsImpl billingStatisticsImpl = new BillingStatisticsImpl();
+        billingStatisticsImpl.setCompanyId(companyId);
         billingStatisticsImpl.setBillingStatisticsIndex(billingStatisticsIndex);
         if (actionDate == Long.MIN_VALUE)
         {
@@ -143,6 +146,7 @@ public class BillingStatisticsCacheModel implements CacheModel<BillingStatistics
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         billingStatisticsIndex = objectInput.readLong();
         actionDate = objectInput.readLong();
         startTime = objectInput.readLong();
@@ -160,6 +164,7 @@ public class BillingStatisticsCacheModel implements CacheModel<BillingStatistics
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(billingStatisticsIndex);
         objectOutput.writeLong(actionDate);
         objectOutput.writeLong(startTime);
@@ -180,6 +185,7 @@ public class BillingStatisticsCacheModel implements CacheModel<BillingStatistics
         objectOutput.writeLong(duration);
     }
 
+    public long companyId;
     public long billingStatisticsIndex;
     public long actionDate;
     public long startTime;

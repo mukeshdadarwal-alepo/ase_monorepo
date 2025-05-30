@@ -73,13 +73,14 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
      * <code>ProvisioningTransaction</code> interface instead.
      */
     public static final String TABLE_NAME = "provisioningtransactions";
-    public static final Object[][] TABLE_COLUMNS = {{"provisioningTransactionIndex", Types.BIGINT}, {"createDate", Types.TIMESTAMP},
-            {"billIndex", Types.BIGINT}, {"OperationName", Types.VARCHAR}, {"serviceTransactionIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"provisioningTransactionIndex", Types.BIGINT},
+            {"createDate", Types.TIMESTAMP}, {"billIndex", Types.BIGINT}, {"OperationName", Types.VARCHAR}, {"serviceTransactionIndex", Types.BIGINT},
             {"SubscriberIndex", Types.BIGINT}, {"serviceOptionIndex", Types.BIGINT}, {"serviceOptionName", Types.VARCHAR},
             {"serviceIndex", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("provisioningTransactionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("createDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("billIndex", Types.BIGINT);
@@ -90,7 +91,7 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
         TABLE_COLUMNS_MAP.put("serviceOptionName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("serviceIndex", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table provisioningtransactions (provisioningTransactionIndex LONG not null primary key,createDate DATE null,billIndex LONG,OperationName VARCHAR(75) null,serviceTransactionIndex LONG,SubscriberIndex LONG,serviceOptionIndex LONG,serviceOptionName VARCHAR(75) null,serviceIndex VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table provisioningtransactions (companyId LONG,provisioningTransactionIndex LONG not null primary key,createDate DATE null,billIndex LONG,OperationName VARCHAR(75) null,serviceTransactionIndex LONG,SubscriberIndex LONG,serviceOptionIndex LONG,serviceOptionName VARCHAR(75) null,serviceIndex VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table provisioningtransactions";
     public static final String ORDER_BY_JPQL = " ORDER BY provisioningTransaction.provisioningTransactionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY provisioningtransactions.provisioningTransactionIndex ASC";
@@ -106,7 +107,12 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROVISIONINGTRANSACTIONINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PROVISIONINGTRANSACTIONINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -142,6 +148,7 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
             return null;
         }
         ProvisioningTransaction model = new ProvisioningTransactionImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setProvisioningTransactionIndex(soapModel.getProvisioningTransactionIndex());
         model.setCreateDate(soapModel.getCreateDate());
         model.setBillIndex(soapModel.getBillIndex());
@@ -299,6 +306,8 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
     {
         Map<String, Function<ProvisioningTransaction, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ProvisioningTransaction, Object>>();
         Map<String, BiConsumer<ProvisioningTransaction, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ProvisioningTransaction, ?>>();
+        attributeGetterFunctions.put("companyId", ProvisioningTransaction::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ProvisioningTransaction, Long>) ProvisioningTransaction::setCompanyId);
         attributeGetterFunctions.put("provisioningTransactionIndex", ProvisioningTransaction::getProvisioningTransactionIndex);
         attributeSetterBiConsumers.put("provisioningTransactionIndex",
                 (BiConsumer<ProvisioningTransaction, Long>) ProvisioningTransaction::setProvisioningTransactionIndex);
@@ -323,6 +332,36 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
         attributeSetterBiConsumers.put("serviceIndex", (BiConsumer<ProvisioningTransaction, String>) ProvisioningTransaction::setServiceIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -553,7 +592,7 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ProvisioningTransaction.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ProvisioningTransaction.class.getName(), getPrimaryKey());
     }
 
 
@@ -581,6 +620,7 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
     public Object clone()
     {
         ProvisioningTransactionImpl provisioningTransactionImpl = new ProvisioningTransactionImpl();
+        provisioningTransactionImpl.setCompanyId(getCompanyId());
         provisioningTransactionImpl.setProvisioningTransactionIndex(getProvisioningTransactionIndex());
         provisioningTransactionImpl.setCreateDate(getCreateDate());
         provisioningTransactionImpl.setBillIndex(getBillIndex());
@@ -679,6 +719,7 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
     public CacheModel<ProvisioningTransaction> toCacheModel()
     {
         ProvisioningTransactionCacheModel provisioningTransactionCacheModel = new ProvisioningTransactionCacheModel();
+        provisioningTransactionCacheModel.companyId = getCompanyId();
         provisioningTransactionCacheModel.provisioningTransactionIndex = getProvisioningTransactionIndex();
         Date createDate = getCreateDate();
         if (createDate != null)
@@ -779,6 +820,7 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
         private static final Function<InvocationHandler, ProvisioningTransaction> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _provisioningTransactionIndex;
     private Date _createDate;
     private long _billIndex;
@@ -819,6 +861,7 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("provisioningTransactionIndex", _provisioningTransactionIndex);
         _columnOriginalValues.put("createDate", _createDate);
         _columnOriginalValues.put("billIndex", _billIndex);
@@ -850,15 +893,16 @@ public class ProvisioningTransactionModelImpl extends BaseModelImpl<Provisioning
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("provisioningTransactionIndex", 1L);
-        columnBitmasks.put("createDate", 2L);
-        columnBitmasks.put("billIndex", 4L);
-        columnBitmasks.put("OperationName", 8L);
-        columnBitmasks.put("serviceTransactionIndex", 16L);
-        columnBitmasks.put("SubscriberIndex", 32L);
-        columnBitmasks.put("serviceOptionIndex", 64L);
-        columnBitmasks.put("serviceOptionName", 128L);
-        columnBitmasks.put("serviceIndex", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("provisioningTransactionIndex", 2L);
+        columnBitmasks.put("createDate", 4L);
+        columnBitmasks.put("billIndex", 8L);
+        columnBitmasks.put("OperationName", 16L);
+        columnBitmasks.put("serviceTransactionIndex", 32L);
+        columnBitmasks.put("SubscriberIndex", 64L);
+        columnBitmasks.put("serviceOptionIndex", 128L);
+        columnBitmasks.put("serviceOptionName", 256L);
+        columnBitmasks.put("serviceIndex", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

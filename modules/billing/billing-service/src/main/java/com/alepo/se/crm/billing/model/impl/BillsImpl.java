@@ -41,7 +41,8 @@ public class BillsImpl extends BillsBaseImpl
      */
     public String getCreateDateString()
     {
-        if (super.getCreateDate() != null) {
+        if (super.getCreateDate() != null)
+        {
             return DateParserHelper.getInstance().getFormattedDateTime(super.getCreateDate());
         }
         return "";

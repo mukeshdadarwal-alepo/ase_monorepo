@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -32,6 +33,7 @@ public class CurrencyExchangeRatesSoap implements Serializable
     public static CurrencyExchangeRatesSoap toSoapModel(CurrencyExchangeRates model)
     {
         CurrencyExchangeRatesSoap soapModel = new CurrencyExchangeRatesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setCurrencyRatesIndex(model.getCurrencyRatesIndex());
         soapModel.setFromCurrencyName(model.getFromCurrencyName());
         soapModel.setToCurrencyName(model.getToCurrencyName());
@@ -99,6 +101,18 @@ public class CurrencyExchangeRatesSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getCurrencyRatesIndex()
     {
         return _currencyRatesIndex;
@@ -158,6 +172,7 @@ public class CurrencyExchangeRatesSoap implements Serializable
         _importDate = importDate;
     }
 
+    private long _companyId;
     private long _currencyRatesIndex;
     private String _fromCurrencyName;
     private String _toCurrencyName;

@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -32,6 +33,7 @@ public class BillingStatisticsSoap implements Serializable
     public static BillingStatisticsSoap toSoapModel(BillingStatistics model)
     {
         BillingStatisticsSoap soapModel = new BillingStatisticsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBillingStatisticsIndex(model.getBillingStatisticsIndex());
         soapModel.setActionDate(model.getActionDate());
         soapModel.setStartTime(model.getStartTime());
@@ -102,6 +104,18 @@ public class BillingStatisticsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setBillingStatisticsIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -236,6 +250,7 @@ public class BillingStatisticsSoap implements Serializable
         _duration = duration;
     }
 
+    private long _companyId;
     private long _billingStatisticsIndex;
     private Date _actionDate;
     private Date _startTime;

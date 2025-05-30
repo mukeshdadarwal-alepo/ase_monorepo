@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -29,6 +30,7 @@ public class CurrencyExchangeRatesTable extends BaseTable<CurrencyExchangeRatesT
 {
 
     public static final CurrencyExchangeRatesTable INSTANCE = new CurrencyExchangeRatesTable();
+    public final Column<CurrencyExchangeRatesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CurrencyExchangeRatesTable, Long> currencyRatesIndex = createColumn("CurrencyRatesIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<CurrencyExchangeRatesTable, String> fromCurrencyName = createColumn("FromCurrencyName", String.class, Types.VARCHAR,

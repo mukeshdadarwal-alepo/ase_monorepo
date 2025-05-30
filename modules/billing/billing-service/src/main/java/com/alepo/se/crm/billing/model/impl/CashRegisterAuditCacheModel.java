@@ -64,8 +64,10 @@ public class CashRegisterAuditCacheModel implements CacheModel<CashRegisterAudit
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{auditIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", auditIndex=");
         sb.append(auditIndex);
         sb.append(", cashRegisterId=");
         sb.append(cashRegisterId);
@@ -96,6 +98,7 @@ public class CashRegisterAuditCacheModel implements CacheModel<CashRegisterAudit
     public CashRegisterAudit toEntityModel()
     {
         CashRegisterAuditImpl cashRegisterAuditImpl = new CashRegisterAuditImpl();
+        cashRegisterAuditImpl.setCompanyId(companyId);
         cashRegisterAuditImpl.setAuditIndex(auditIndex);
         if (cashRegisterId == null)
         {
@@ -150,6 +153,7 @@ public class CashRegisterAuditCacheModel implements CacheModel<CashRegisterAudit
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         auditIndex = objectInput.readLong();
         cashRegisterId = objectInput.readUTF();
         remarks = objectInput.readUTF();
@@ -167,6 +171,7 @@ public class CashRegisterAuditCacheModel implements CacheModel<CashRegisterAudit
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(auditIndex);
         if (cashRegisterId == null)
         {
@@ -201,6 +206,7 @@ public class CashRegisterAuditCacheModel implements CacheModel<CashRegisterAudit
         objectOutput.writeBoolean(isVerified);
     }
 
+    public long companyId;
     public long auditIndex;
     public String cashRegisterId;
     public String remarks;

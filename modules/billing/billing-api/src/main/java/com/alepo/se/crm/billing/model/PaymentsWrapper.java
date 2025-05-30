@@ -41,6 +41,7 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("paymentNumber", getPaymentNumber());
         attributes.put("paymentMethod", getPaymentMethod());
         attributes.put("createDate", getCreateDate());
@@ -76,6 +77,11 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long paymentNumber = (Long) attributes.get("paymentNumber");
         if (paymentNumber != null)
         {
@@ -242,6 +248,18 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
     public String getAmountString()
     {
         return model.getAmountString();
+    }
+
+
+    /**
+     * Returns the company ID of this payments.
+     *
+     * @return the company ID of this payments
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -610,6 +628,18 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
     public void setAmount(double amount)
     {
         model.setAmount(amount);
+    }
+
+
+    /**
+     * Sets the company ID of this payments.
+     *
+     * @param companyId the company ID of this payments
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

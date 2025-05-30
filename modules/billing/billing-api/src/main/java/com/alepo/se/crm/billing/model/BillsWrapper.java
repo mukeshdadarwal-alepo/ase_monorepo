@@ -41,6 +41,7 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("billIndex", getBillIndex());
         attributes.put("billType", getBillType());
         attributes.put("userIndex", getUserIndex());
@@ -76,6 +77,13 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
         attributes.put("customField4", getCustomField4());
         attributes.put("customField5", getCustomField5());
         attributes.put("lastUpdateDate", getLastUpdateDate());
+        attributes.put("externalRefNo", getExternalRefNo());
+        attributes.put("usagePeriodStartDate", getUsagePeriodStartDate());
+        attributes.put("usagePeriodEndDate", getUsagePeriodEndDate());
+        attributes.put("srcAcctIndex", getSrcAcctIndex());
+        attributes.put("descAcctIndex", getDescAcctIndex());
+        attributes.put("billingFunctionalCode", getBillingFunctionalCode());
+        attributes.put("billTestTargetIndex", getBillTestTargetIndex());
         return attributes;
     }
 
@@ -83,6 +91,11 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long billIndex = (Long) attributes.get("billIndex");
         if (billIndex != null)
         {
@@ -258,6 +271,41 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
         {
             setLastUpdateDate(lastUpdateDate);
         }
+        String externalRefNo = (String) attributes.get("externalRefNo");
+        if (externalRefNo != null)
+        {
+            setExternalRefNo(externalRefNo);
+        }
+        Date usagePeriodStartDate = (Date) attributes.get("usagePeriodStartDate");
+        if (usagePeriodStartDate != null)
+        {
+            setUsagePeriodStartDate(usagePeriodStartDate);
+        }
+        Date usagePeriodEndDate = (Date) attributes.get("usagePeriodEndDate");
+        if (usagePeriodEndDate != null)
+        {
+            setUsagePeriodEndDate(usagePeriodEndDate);
+        }
+        Integer srcAcctIndex = (Integer) attributes.get("srcAcctIndex");
+        if (srcAcctIndex != null)
+        {
+            setSrcAcctIndex(srcAcctIndex);
+        }
+        Integer descAcctIndex = (Integer) attributes.get("descAcctIndex");
+        if (descAcctIndex != null)
+        {
+            setDescAcctIndex(descAcctIndex);
+        }
+        Integer billingFunctionalCode = (Integer) attributes.get("billingFunctionalCode");
+        if (billingFunctionalCode != null)
+        {
+            setBillingFunctionalCode(billingFunctionalCode);
+        }
+        Integer billTestTargetIndex = (Integer) attributes.get("billTestTargetIndex");
+        if (billTestTargetIndex != null)
+        {
+            setBillTestTargetIndex(billTestTargetIndex);
+        }
     }
 
 
@@ -286,6 +334,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
 
 
     /**
+     * Returns the billing functional code of this bills.
+     *
+     * @return the billing functional code of this bills
+     */
+    @Override
+    public int getBillingFunctionalCode()
+    {
+        return model.getBillingFunctionalCode();
+    }
+
+
+    /**
      * Returns the bill start date of this bills.
      *
      * @return the bill start date of this bills
@@ -294,6 +354,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public Date getBillStartDate()
     {
         return model.getBillStartDate();
+    }
+
+
+    /**
+     * Returns the bill test target index of this bills.
+     *
+     * @return the bill test target index of this bills
+     */
+    @Override
+    public int getBillTestTargetIndex()
+    {
+        return model.getBillTestTargetIndex();
     }
 
 
@@ -322,6 +394,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
 
 
     /**
+     * Returns the company ID of this bills.
+     *
+     * @return the company ID of this bills
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
+    }
+
+
+    /**
      * Returns the create date of this bills.
      *
      * @return the create date of this bills
@@ -333,6 +417,13 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     }
 
 
+    /**
+     * Retrieves a string representation of the bill's creation date. The format for the
+     * date string is determined by the system's locale-specific date format settings.
+     *
+     * @return A formatted string representing the creation date of the
+     *         bill. @AIGeneratedComment.
+     */
     @Override
     public String getCreateDateString()
     {
@@ -397,6 +488,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public String getCustomField5()
     {
         return model.getCustomField5();
+    }
+
+
+    /**
+     * Returns the desc acct index of this bills.
+     *
+     * @return the desc acct index of this bills
+     */
+    @Override
+    public int getDescAcctIndex()
+    {
+        return model.getDescAcctIndex();
     }
 
 
@@ -469,6 +572,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public int getExported3()
     {
         return model.getExported3();
+    }
+
+
+    /**
+     * Returns the external ref no of this bills.
+     *
+     * @return the external ref no of this bills
+     */
+    @Override
+    public String getExternalRefNo()
+    {
+        return model.getExternalRefNo();
     }
 
 
@@ -614,13 +729,28 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     {
         return model.getSendForAllocation();
     }
+
+
+    /**
+     * Returns the src acct index of this bills.
+     *
+     * @return the src acct index of this bills
+     */
+    @Override
+    public int getSrcAcctIndex()
+    {
+        return model.getSrcAcctIndex();
+    }
+
+
     /**
      * Returns the status of this bills.
      *
      * @return the status of this bills
      */
     @Override
-    public int getStatus() {
+    public int getStatus()
+    {
         return model.getStatus();
     }
 
@@ -673,6 +803,12 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     }
 
 
+    /**
+     * Retrieves a string representation of the total bill amount. The total amount is
+     * formatted according to the currency format specified in the system's constants map.
+     *
+     * @return A formatted string representing the total bill amount. @AIGeneratedComment.
+     */
     @Override
     public String getTotalString()
     {
@@ -689,6 +825,30 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public double getUnpaidAmount()
     {
         return model.getUnpaidAmount();
+    }
+
+
+    /**
+     * Returns the usage period end date of this bills.
+     *
+     * @return the usage period end date of this bills
+     */
+    @Override
+    public Date getUsagePeriodEndDate()
+    {
+        return model.getUsagePeriodEndDate();
+    }
+
+
+    /**
+     * Returns the usage period start date of this bills.
+     *
+     * @return the usage period start date of this bills
+     */
+    @Override
+    public Date getUsagePeriodStartDate()
+    {
+        return model.getUsagePeriodStartDate();
     }
 
 
@@ -810,6 +970,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
 
 
     /**
+     * Sets the billing functional code of this bills.
+     *
+     * @param billingFunctionalCode the billing functional code of this bills
+     */
+    @Override
+    public void setBillingFunctionalCode(int billingFunctionalCode)
+    {
+        model.setBillingFunctionalCode(billingFunctionalCode);
+    }
+
+
+    /**
      * Sets the bill start date of this bills.
      *
      * @param billStartDate the bill start date of this bills
@@ -818,6 +990,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public void setBillStartDate(Date billStartDate)
     {
         model.setBillStartDate(billStartDate);
+    }
+
+
+    /**
+     * Sets the bill test target index of this bills.
+     *
+     * @param billTestTargetIndex the bill test target index of this bills
+     */
+    @Override
+    public void setBillTestTargetIndex(int billTestTargetIndex)
+    {
+        model.setBillTestTargetIndex(billTestTargetIndex);
     }
 
 
@@ -842,6 +1026,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public void setCharged(boolean charged)
     {
         model.setCharged(charged);
+    }
+
+
+    /**
+     * Sets the company ID of this bills.
+     *
+     * @param companyId the company ID of this bills
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
@@ -918,6 +1114,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
 
 
     /**
+     * Sets the desc acct index of this bills.
+     *
+     * @param descAcctIndex the desc acct index of this bills
+     */
+    @Override
+    public void setDescAcctIndex(int descAcctIndex)
+    {
+        model.setDescAcctIndex(descAcctIndex);
+    }
+
+
+    /**
      * Sets the due date of this bills.
      *
      * @param dueDate the due date of this bills
@@ -986,6 +1194,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public void setExported3(int exported3)
     {
         model.setExported3(exported3);
+    }
+
+
+    /**
+     * Sets the external ref no of this bills.
+     *
+     * @param externalRefNo the external ref no of this bills
+     */
+    @Override
+    public void setExternalRefNo(String externalRefNo)
+    {
+        model.setExternalRefNo(externalRefNo);
     }
 
 
@@ -1134,6 +1354,17 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     }
 
 
+    /**
+     * Sets the src acct index of this bills.
+     *
+     * @param srcAcctIndex the src acct index of this bills
+     */
+    @Override
+    public void setSrcAcctIndex(int srcAcctIndex)
+    {
+        model.setSrcAcctIndex(srcAcctIndex);
+    }
+
 
     /**
      * Sets the status of this bills.
@@ -1204,6 +1435,30 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public void setUnpaidAmount(double unpaidAmount)
     {
         model.setUnpaidAmount(unpaidAmount);
+    }
+
+
+    /**
+     * Sets the usage period end date of this bills.
+     *
+     * @param usagePeriodEndDate the usage period end date of this bills
+     */
+    @Override
+    public void setUsagePeriodEndDate(Date usagePeriodEndDate)
+    {
+        model.setUsagePeriodEndDate(usagePeriodEndDate);
+    }
+
+
+    /**
+     * Sets the usage period start date of this bills.
+     *
+     * @param usagePeriodStartDate the usage period start date of this bills
+     */
+    @Override
+    public void setUsagePeriodStartDate(Date usagePeriodStartDate)
+    {
+        model.setUsagePeriodStartDate(usagePeriodStartDate);
     }
 
 

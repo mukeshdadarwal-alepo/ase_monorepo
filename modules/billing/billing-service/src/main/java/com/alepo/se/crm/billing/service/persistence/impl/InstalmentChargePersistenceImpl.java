@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -95,24 +96,26 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
 
     /**
      * Returns all the instalment charges where userIndex = &#63; and productIndex = &#63;
-     * and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * and serviceOptionIndex = &#63; and chargeType = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @return the matching instalment charges
      */
     @Override
-    public List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType)
+    public List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId)
     {
-        return findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the instalment charges where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -129,21 +132,23 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param start the lower bound of the range of instalment charges
      * @param end the upper bound of the range of instalment charges (not inclusive)
      * @return the range of matching instalment charges
      */
     @Override
-    public List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, int start,
-            int end)
+    public List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId,
+            int start, int end)
     {
-        return findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, start, end, null);
+        return findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the instalment charges where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -160,6 +165,7 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param start the lower bound of the range of instalment charges
      * @param end the upper bound of the range of instalment charges (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -167,16 +173,17 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
      * @return the ordered range of matching instalment charges
      */
     @Override
-    public List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, int start,
-            int end, OrderByComparator<InstalmentCharge> orderByComparator)
+    public List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId,
+            int start, int end, OrderByComparator<InstalmentCharge> orderByComparator)
     {
-        return findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, start, end, orderByComparator, true);
+        return findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the instalment charges where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -193,6 +200,7 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param start the lower bound of the range of instalment charges
      * @param end the upper bound of the range of instalment charges (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -201,8 +209,8 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
      * @return the ordered range of matching instalment charges
      */
     @Override
-    public List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, int start,
-            int end, OrderByComparator<InstalmentCharge> orderByComparator, boolean useFinderCache)
+    public List<InstalmentCharge> findByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId,
+            int start, int end, OrderByComparator<InstalmentCharge> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -211,13 +219,13 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByBalanceSetupFee;
-                finderArgs = new Object[]{userIndex, productIndex, serviceOptionIndex, chargeType};
+                finderArgs = new Object[]{userIndex, productIndex, serviceOptionIndex, chargeType, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByBalanceSetupFee;
-            finderArgs = new Object[]{userIndex, productIndex, serviceOptionIndex, chargeType, start, end, orderByComparator};
+            finderArgs = new Object[]{userIndex, productIndex, serviceOptionIndex, chargeType, companyId, start, end, orderByComparator};
         }
         List<InstalmentCharge> list = null;
         if (useFinderCache)
@@ -230,7 +238,7 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
                     if (!Objects.equals(userIndex, instalmentCharge.getUserIndex())
                             || !Objects.equals(productIndex, instalmentCharge.getProductIndex())
                             || !Objects.equals(serviceOptionIndex, instalmentCharge.getServiceOptionIndex())
-                            || (chargeType != instalmentCharge.getChargeType()))
+                            || (chargeType != instalmentCharge.getChargeType()) || (companyId != instalmentCharge.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -243,17 +251,18 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(7 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(6);
+                sb = new StringBundler(7);
             }
             sb.append(_SQL_SELECT_INSTALMENTCHARGE_WHERE);
             sb.append(_FINDER_COLUMN_BALANCESETUPFEE_USERINDEX_2);
             sb.append(_FINDER_COLUMN_BALANCESETUPFEE_PRODUCTINDEX_2);
             sb.append(_FINDER_COLUMN_BALANCESETUPFEE_SERVICEOPTIONINDEX_2);
             sb.append(_FINDER_COLUMN_BALANCESETUPFEE_CHARGETYPE_2);
+            sb.append(_FINDER_COLUMN_BALANCESETUPFEE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -273,6 +282,7 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
                 queryPos.add(productIndex.longValue());
                 queryPos.add(serviceOptionIndex.longValue());
                 queryPos.add(chargeType);
+                queryPos.add(companyId);
                 list = (List<InstalmentCharge>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -295,12 +305,14 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
 
     /**
      * Returns the first instalment charge in the ordered set where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching instalment charge
@@ -308,15 +320,16 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
      *             be found
      */
     @Override
-    public InstalmentCharge findByBalanceSetupFee_First(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
+    public InstalmentCharge findByBalanceSetupFee_First(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId,
             OrderByComparator<InstalmentCharge> orderByComparator) throws NoSuchInstalmentChargeException
     {
-        InstalmentCharge instalmentCharge = fetchByBalanceSetupFee_First(userIndex, productIndex, serviceOptionIndex, chargeType, orderByComparator);
+        InstalmentCharge instalmentCharge = fetchByBalanceSetupFee_First(userIndex, productIndex, serviceOptionIndex, chargeType, companyId,
+                orderByComparator);
         if (instalmentCharge != null)
         {
             return instalmentCharge;
         }
-        StringBundler sb = new StringBundler(10);
+        StringBundler sb = new StringBundler(12);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -326,6 +339,8 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
         sb.append(serviceOptionIndex);
         sb.append(", chargeType=");
         sb.append(chargeType);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInstalmentChargeException(sb.toString());
     }
@@ -333,22 +348,25 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
 
     /**
      * Returns the first instalment charge in the ordered set where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching instalment charge, or <code>null</code> if a matching
      *         instalment charge could not be found
      */
     @Override
-    public InstalmentCharge fetchByBalanceSetupFee_First(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
+    public InstalmentCharge fetchByBalanceSetupFee_First(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId,
             OrderByComparator<InstalmentCharge> orderByComparator)
     {
-        List<InstalmentCharge> list = findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, 0, 1, orderByComparator);
+        List<InstalmentCharge> list = findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, 0, 1,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -359,12 +377,14 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
 
     /**
      * Returns the last instalment charge in the ordered set where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching instalment charge
@@ -372,15 +392,16 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
      *             be found
      */
     @Override
-    public InstalmentCharge findByBalanceSetupFee_Last(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
+    public InstalmentCharge findByBalanceSetupFee_Last(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId,
             OrderByComparator<InstalmentCharge> orderByComparator) throws NoSuchInstalmentChargeException
     {
-        InstalmentCharge instalmentCharge = fetchByBalanceSetupFee_Last(userIndex, productIndex, serviceOptionIndex, chargeType, orderByComparator);
+        InstalmentCharge instalmentCharge = fetchByBalanceSetupFee_Last(userIndex, productIndex, serviceOptionIndex, chargeType, companyId,
+                orderByComparator);
         if (instalmentCharge != null)
         {
             return instalmentCharge;
         }
-        StringBundler sb = new StringBundler(10);
+        StringBundler sb = new StringBundler(12);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -390,6 +411,8 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
         sb.append(serviceOptionIndex);
         sb.append(", chargeType=");
         sb.append(chargeType);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInstalmentChargeException(sb.toString());
     }
@@ -397,27 +420,29 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
 
     /**
      * Returns the last instalment charge in the ordered set where userIndex = &#63; and
-     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * productIndex = &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching instalment charge, or <code>null</code> if a matching
      *         instalment charge could not be found
      */
     @Override
-    public InstalmentCharge fetchByBalanceSetupFee_Last(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType,
+    public InstalmentCharge fetchByBalanceSetupFee_Last(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId,
             OrderByComparator<InstalmentCharge> orderByComparator)
     {
-        int count = countByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType);
+        int count = countByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InstalmentCharge> list = findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, count - 1, count,
+        List<InstalmentCharge> list = findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId, count - 1, count,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -430,13 +455,14 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
     /**
      * Returns the instalment charges before and after the current instalment charge in
      * the ordered set where userIndex = &#63; and productIndex = &#63; and
-     * serviceOptionIndex = &#63; and chargeType = &#63;.
+     * serviceOptionIndex = &#63; and chargeType = &#63; and companyId = &#63;.
      *
      * @param instalmentChargeIndex the primary key of the current instalment charge
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next instalment charge
@@ -445,7 +471,8 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
      */
     @Override
     public InstalmentCharge[] findByBalanceSetupFee_PrevAndNext(long instalmentChargeIndex, Long userIndex, Long productIndex,
-            Long serviceOptionIndex, int chargeType, OrderByComparator<InstalmentCharge> orderByComparator) throws NoSuchInstalmentChargeException
+            Long serviceOptionIndex, int chargeType, long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+            throws NoSuchInstalmentChargeException
     {
         InstalmentCharge instalmentCharge = findByPrimaryKey(instalmentChargeIndex);
         Session session = null;
@@ -453,10 +480,10 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
         {
             session = openSession();
             InstalmentCharge[] array = new InstalmentChargeImpl[3];
-            array[0] = getByBalanceSetupFee_PrevAndNext(session, instalmentCharge, userIndex, productIndex, serviceOptionIndex, chargeType,
+            array[0] = getByBalanceSetupFee_PrevAndNext(session, instalmentCharge, userIndex, productIndex, serviceOptionIndex, chargeType, companyId,
                     orderByComparator, true);
             array[1] = instalmentCharge;
-            array[2] = getByBalanceSetupFee_PrevAndNext(session, instalmentCharge, userIndex, productIndex, serviceOptionIndex, chargeType,
+            array[2] = getByBalanceSetupFee_PrevAndNext(session, instalmentCharge, userIndex, productIndex, serviceOptionIndex, chargeType, companyId,
                     orderByComparator, false);
             return array;
         }
@@ -472,23 +499,24 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
 
 
     protected InstalmentCharge getByBalanceSetupFee_PrevAndNext(Session session, InstalmentCharge instalmentCharge, Long userIndex, Long productIndex,
-            Long serviceOptionIndex, int chargeType, OrderByComparator<InstalmentCharge> orderByComparator, boolean previous)
+            Long serviceOptionIndex, int chargeType, long companyId, OrderByComparator<InstalmentCharge> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    8 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(6);
+            sb = new StringBundler(7);
         }
         sb.append(_SQL_SELECT_INSTALMENTCHARGE_WHERE);
         sb.append(_FINDER_COLUMN_BALANCESETUPFEE_USERINDEX_2);
         sb.append(_FINDER_COLUMN_BALANCESETUPFEE_PRODUCTINDEX_2);
         sb.append(_FINDER_COLUMN_BALANCESETUPFEE_SERVICEOPTIONINDEX_2);
         sb.append(_FINDER_COLUMN_BALANCESETUPFEE_CHARGETYPE_2);
+        sb.append(_FINDER_COLUMN_BALANCESETUPFEE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -566,6 +594,7 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
         queryPos.add(productIndex.longValue());
         queryPos.add(serviceOptionIndex.longValue());
         queryPos.add(chargeType);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(instalmentCharge))
@@ -587,18 +616,20 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
 
     /**
      * Removes all the instalment charges where userIndex = &#63; and productIndex = &#63;
-     * and serviceOptionIndex = &#63; and chargeType = &#63; from the database.
+     * and serviceOptionIndex = &#63; and chargeType = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      */
     @Override
-    public void removeByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType)
+    public void removeByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId)
     {
-        for (InstalmentCharge instalmentCharge : findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (InstalmentCharge instalmentCharge : findByBalanceSetupFee(userIndex, productIndex, serviceOptionIndex, chargeType, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(instalmentCharge);
         }
@@ -607,28 +638,30 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
 
     /**
      * Returns the number of instalment charges where userIndex = &#63; and productIndex =
-     * &#63; and serviceOptionIndex = &#63; and chargeType = &#63;.
+     * &#63; and serviceOptionIndex = &#63; and chargeType = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param productIndex the product index
      * @param serviceOptionIndex the service option index
      * @param chargeType the charge type
+     * @param companyId the company ID
      * @return the number of matching instalment charges
      */
     @Override
-    public int countByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType)
+    public int countByBalanceSetupFee(Long userIndex, Long productIndex, Long serviceOptionIndex, int chargeType, long companyId)
     {
         FinderPath finderPath = _finderPathCountByBalanceSetupFee;
-        Object[] finderArgs = new Object[]{userIndex, productIndex, serviceOptionIndex, chargeType};
+        Object[] finderArgs = new Object[]{userIndex, productIndex, serviceOptionIndex, chargeType, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_COUNT_INSTALMENTCHARGE_WHERE);
             sb.append(_FINDER_COLUMN_BALANCESETUPFEE_USERINDEX_2);
             sb.append(_FINDER_COLUMN_BALANCESETUPFEE_PRODUCTINDEX_2);
             sb.append(_FINDER_COLUMN_BALANCESETUPFEE_SERVICEOPTIONINDEX_2);
             sb.append(_FINDER_COLUMN_BALANCESETUPFEE_CHARGETYPE_2);
+            sb.append(_FINDER_COLUMN_BALANCESETUPFEE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -640,6 +673,7 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
                 queryPos.add(productIndex.longValue());
                 queryPos.add(serviceOptionIndex.longValue());
                 queryPos.add(chargeType);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -658,7 +692,491 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
     private static final String _FINDER_COLUMN_BALANCESETUPFEE_USERINDEX_2 = "instalmentCharge.userIndex = ? AND ";
     private static final String _FINDER_COLUMN_BALANCESETUPFEE_PRODUCTINDEX_2 = "instalmentCharge.productIndex = ? AND ";
     private static final String _FINDER_COLUMN_BALANCESETUPFEE_SERVICEOPTIONINDEX_2 = "instalmentCharge.serviceOptionIndex = ? AND ";
-    private static final String _FINDER_COLUMN_BALANCESETUPFEE_CHARGETYPE_2 = "instalmentCharge.chargeType = ?";
+    private static final String _FINDER_COLUMN_BALANCESETUPFEE_CHARGETYPE_2 = "instalmentCharge.chargeType = ? AND ";
+    private static final String _FINDER_COLUMN_BALANCESETUPFEE_COMPANYID_2 = "instalmentCharge.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the instalment charges where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching instalment charges
+     */
+    @Override
+    public List<InstalmentCharge> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the instalment charges where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InstalmentChargeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of instalment charges
+     * @param end the upper bound of the range of instalment charges (not inclusive)
+     * @return the range of matching instalment charges
+     */
+    @Override
+    public List<InstalmentCharge> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the instalment charges where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InstalmentChargeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of instalment charges
+     * @param end the upper bound of the range of instalment charges (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching instalment charges
+     */
+    @Override
+    public List<InstalmentCharge> findByCompanyId(long companyId, int start, int end, OrderByComparator<InstalmentCharge> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the instalment charges where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InstalmentChargeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of instalment charges
+     * @param end the upper bound of the range of instalment charges (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching instalment charges
+     */
+    @Override
+    public List<InstalmentCharge> findByCompanyId(long companyId, int start, int end, OrderByComparator<InstalmentCharge> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<InstalmentCharge> list = null;
+        if (useFinderCache)
+        {
+            list = (List<InstalmentCharge>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (InstalmentCharge instalmentCharge : list)
+                {
+                    if (companyId != instalmentCharge.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_INSTALMENTCHARGE_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(InstalmentChargeModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<InstalmentCharge>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first instalment charge in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching instalment charge
+     * @throws NoSuchInstalmentChargeException if a matching instalment charge could not
+     *             be found
+     */
+    @Override
+    public InstalmentCharge findByCompanyId_First(long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+            throws NoSuchInstalmentChargeException
+    {
+        InstalmentCharge instalmentCharge = fetchByCompanyId_First(companyId, orderByComparator);
+        if (instalmentCharge != null)
+        {
+            return instalmentCharge;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchInstalmentChargeException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first instalment charge in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching instalment charge, or <code>null</code> if a matching
+     *         instalment charge could not be found
+     */
+    @Override
+    public InstalmentCharge fetchByCompanyId_First(long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+    {
+        List<InstalmentCharge> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last instalment charge in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching instalment charge
+     * @throws NoSuchInstalmentChargeException if a matching instalment charge could not
+     *             be found
+     */
+    @Override
+    public InstalmentCharge findByCompanyId_Last(long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+            throws NoSuchInstalmentChargeException
+    {
+        InstalmentCharge instalmentCharge = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (instalmentCharge != null)
+        {
+            return instalmentCharge;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchInstalmentChargeException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last instalment charge in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching instalment charge, or <code>null</code> if a matching
+     *         instalment charge could not be found
+     */
+    @Override
+    public InstalmentCharge fetchByCompanyId_Last(long companyId, OrderByComparator<InstalmentCharge> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<InstalmentCharge> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the instalment charges before and after the current instalment charge in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param instalmentChargeIndex the primary key of the current instalment charge
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next instalment charge
+     * @throws NoSuchInstalmentChargeException if a instalment charge with the primary key
+     *             could not be found
+     */
+    @Override
+    public InstalmentCharge[] findByCompanyId_PrevAndNext(long instalmentChargeIndex, long companyId,
+            OrderByComparator<InstalmentCharge> orderByComparator) throws NoSuchInstalmentChargeException
+    {
+        InstalmentCharge instalmentCharge = findByPrimaryKey(instalmentChargeIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            InstalmentCharge[] array = new InstalmentChargeImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, instalmentCharge, companyId, orderByComparator, true);
+            array[1] = instalmentCharge;
+            array[2] = getByCompanyId_PrevAndNext(session, instalmentCharge, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected InstalmentCharge getByCompanyId_PrevAndNext(Session session, InstalmentCharge instalmentCharge, long companyId,
+            OrderByComparator<InstalmentCharge> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_INSTALMENTCHARGE_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(InstalmentChargeModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(instalmentCharge))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<InstalmentCharge> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the instalment charges where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (InstalmentCharge instalmentCharge : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(instalmentCharge);
+        }
+    }
+
+
+    /**
+     * Returns the number of instalment charges where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching instalment charges
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_INSTALMENTCHARGE_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "instalmentCharge.companyId = ?";
 
 
     public InstalmentChargePersistenceImpl()
@@ -777,6 +1295,7 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
         InstalmentCharge instalmentCharge = new InstalmentChargeImpl();
         instalmentCharge.setNew(true);
         instalmentCharge.setPrimaryKey(instalmentChargeIndex);
+        instalmentCharge.setCompanyId(CompanyThreadLocal.getCompanyId());
         return instalmentCharge;
     }
 
@@ -1218,15 +1737,22 @@ public class InstalmentChargePersistenceImpl extends BasePersistenceImpl<Instalm
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathWithPaginationFindByBalanceSetupFee = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByBalanceSetupFee",
-                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(), Integer.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "ProductIndex", "ServiceOptionIndex", "ChargeType"}, true);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "ProductIndex", "ServiceOptionIndex", "ChargeType", "companyId"}, true);
         _finderPathWithoutPaginationFindByBalanceSetupFee = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByBalanceSetupFee",
-                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(), Integer.class.getName()},
-                new String[]{"UserIndex", "ProductIndex", "ServiceOptionIndex", "ChargeType"}, true);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "ProductIndex", "ServiceOptionIndex", "ChargeType", "companyId"}, true);
         _finderPathCountByBalanceSetupFee = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBalanceSetupFee",
-                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(), Integer.class.getName()},
-                new String[]{"UserIndex", "ProductIndex", "ServiceOptionIndex", "ChargeType"}, false);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "ProductIndex", "ServiceOptionIndex", "ChargeType", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

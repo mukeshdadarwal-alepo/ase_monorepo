@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.Bills;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -20,6 +21,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 
@@ -62,6 +64,15 @@ public class BillsLocalServiceUtil
     }
 
 
+    /**
+     * Checks if a payment for the given bill has already been processed to prevent
+     * duplicate processing.
+     *
+     * @param bill The bill to check for processed payment.
+     * @param userIndex The index of the user associated with the bill.
+     * @throws AlepoRollBackException If the payment has already been processed and an
+     *             error needs to be signaled. @AIGeneratedComment.
+     */
     public static void checkIfPaymentAlreadyProcessed(Bills bill, long userIndex)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException
     {
@@ -247,6 +258,15 @@ public class BillsLocalServiceUtil
     }
 
 
+    /**
+     * Fetches all bills associated with a specific subscriber index.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @return A list of Bills objects for the specified subscriber index.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system error while retrieving the
+     *             bills. @AIGeneratedComment.
+     */
     public static List<Bills> fetchBillsBySubscriberIndex(long subscriberIndex) throws PortalException, SystemException
     {
         return getService().fetchBillsBySubscriberIndex(subscriberIndex);
@@ -260,13 +280,14 @@ public class BillsLocalServiceUtil
 
 
     /**
-     * Returns the bill amount.
+     * Retrieves the amount due for a bill identified by the bill index.
      *
-     * @param billIndex the bill index
-     * @param userIndex the user index
-     * @return the bill amount
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param billIndex The index of the bill.
+     * @param userIndex The index of the user associated with the bill.
+     * @return The amount due for the specified bill.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system error while retrieving the bill
+     *             amount. @AIGeneratedComment.
      */
     public static float getBillAmount(Long billIndex, long userIndex) throws PortalException, SystemException
     {
@@ -288,13 +309,14 @@ public class BillsLocalServiceUtil
 
 
     /**
-     * Returns the bill object by bill index and user index.
+     * Retrieves a specific bill using its bill index and the user index.
      *
-     * @param billIndex the bill index
-     * @param userIndex the user index
-     * @return the bills
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param billIndex The index of the bill to retrieve.
+     * @param userIndex The index of the user associated with the bill.
+     * @return The requested Bills object or null if the bill cannot be found.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system error while retrieving the
+     *             bill. @AIGeneratedComment.
      */
     public static Bills getBills(Long billIndex, long userIndex) throws PortalException, SystemException
     {
@@ -344,6 +366,13 @@ public class BillsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the most recent bill for a given subscriber index.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @return The last Bills object generated for the subscriber or null if no bills are
+     *         found. @AIGeneratedComment.
+     */
     public static Bills getLastBill(long subscriberIndex)
     {
         return getService().getLastBill(subscriberIndex);
@@ -362,12 +391,14 @@ public class BillsLocalServiceUtil
 
 
     /**
-     * Returns the outstanding invoice of a subscriber.
+     * Retrieves a list of outstanding invoices for a subscriber identified by the user
+     * index.
      *
-     * @param userIndex the user index
-     * @return the bills
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param userIndex The unique identifier for the subscriber.
+     * @return A list of outstanding Bills objects for the subscriber.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system error while retrieving the
+     *             invoices. @AIGeneratedComment.
      */
     public static List<Bills> getOutstandingInvociesOfSubscriber(long userIndex) throws PortalException, SystemException
     {
@@ -384,6 +415,14 @@ public class BillsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of unpaid bills for a given subscriber index.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @return A list of Bills objects representing unpaid bills for the subscriber.
+     * @throws SystemException If there is a system error while retrieving the
+     *             bills. @AIGeneratedComment.
+     */
     public static List<Bills> getUnPaidBills(long subscriberIndex) throws SystemException
     {
         return getService().getUnPaidBills(subscriberIndex);

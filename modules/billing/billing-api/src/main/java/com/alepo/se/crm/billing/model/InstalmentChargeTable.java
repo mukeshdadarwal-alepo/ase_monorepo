@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -29,6 +30,7 @@ public class InstalmentChargeTable extends BaseTable<InstalmentChargeTable>
 {
 
     public static final InstalmentChargeTable INSTANCE = new InstalmentChargeTable();
+    public final Column<InstalmentChargeTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<InstalmentChargeTable, Long> instalmentChargeIndex = createColumn("InstalmentChargeIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<InstalmentChargeTable, Long> serviceOptionIndex = createColumn("ServiceOptionIndex", Long.class, Types.BIGINT,
@@ -41,6 +43,9 @@ public class InstalmentChargeTable extends BaseTable<InstalmentChargeTable>
     public final Column<InstalmentChargeTable, Date> billDate = createColumn("BillDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<InstalmentChargeTable, Long> productIndex = createColumn("ProductIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<InstalmentChargeTable, Integer> chargeType = createColumn("ChargeType", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+    public final Column<InstalmentChargeTable, Integer> instalmentNumber = createColumn("instalmentNumber", Integer.class, Types.INTEGER,
+            Column.FLAG_DEFAULT);
+    public final Column<InstalmentChargeTable, Long> billIndex = createColumn("billIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
 
 
     private InstalmentChargeTable()

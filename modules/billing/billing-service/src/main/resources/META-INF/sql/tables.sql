@@ -1,4 +1,5 @@
 create table CashRegisterAudit (
+	companyId LONG,
 	auditIndex LONG not null primary key,
 	cashRegisterId VARCHAR(75) null,
 	remarks VARCHAR(75) null,
@@ -13,6 +14,7 @@ create table CashRegisterAudit (
 );
 
 create table CashRegisterLedger (
+	companyId LONG,
 	ledgerIndex LONG not null primary key,
 	cashRegisterIndex LONG,
 	cashTendered DOUBLE,
@@ -31,7 +33,13 @@ create table CashRegisterLedger (
 	number VARCHAR(75) null
 );
 
+create table QustomQuery (
+	companyId LONG,
+	queryId LONG not null primary key
+);
+
 create table billingstatistics (
+	companyId LONG,
 	billingstatisticsindex LONG not null primary key,
 	actiondate DATE null,
 	starttime DATE null,
@@ -46,6 +54,7 @@ create table billingstatistics (
 );
 
 create table bills (
+	companyId LONG,
 	BillIndex LONG not null primary key,
 	BillType INTEGER,
 	UserIndex LONG,
@@ -80,10 +89,18 @@ create table bills (
 	CustomField3 VARCHAR(75) null,
 	CustomField4 VARCHAR(75) null,
 	CustomField5 VARCHAR(75) null,
-	LastUpdateDate DATE null
+	LastUpdateDate DATE null,
+	ExternalRefNo VARCHAR(75) null,
+	UsagePeriodStartDate DATE null,
+	UsagePeriodEndDate DATE null,
+	SrcAcctIndex INTEGER,
+	destAcctIndex INTEGER,
+	billingFunctionCode INTEGER,
+	BillTestTargetIndex INTEGER
 );
 
 create table billssections (
+	companyId LONG,
 	BillSectionIndex LONG not null,
 	BillIndex INTEGER not null,
 	Type INTEGER,
@@ -100,10 +117,14 @@ create table billssections (
 	CustomField4 VARCHAR(75) null,
 	CustomField5 VARCHAR(75) null,
 	ServiceTransactionIndex LONG,
+	ServiceOptionIndex INTEGER,
+	ProductIndex INTEGER,
+	serviceIdentifier VARCHAR(75) null,
 	primary key (BillSectionIndex, BillIndex)
 );
 
 create table cashRegister (
+	companyId LONG,
 	cashRegisterIndex LONG not null primary key,
 	cashRegisterId VARCHAR(75) null,
 	description VARCHAR(75) null,
@@ -117,6 +138,7 @@ create table cashRegister (
 );
 
 create table currencyexchangerates (
+	companyId LONG,
 	CurrencyRatesIndex LONG not null primary key,
 	FromCurrencyName VARCHAR(75) null,
 	ToCurrencyName VARCHAR(75) null,
@@ -125,6 +147,7 @@ create table currencyexchangerates (
 );
 
 create table instalmentcharge (
+	companyId LONG,
 	InstalmentChargeIndex LONG not null primary key,
 	ServiceOptionIndex LONG,
 	ServiceIndex LONG,
@@ -134,10 +157,13 @@ create table instalmentcharge (
 	ChargeDate DATE null,
 	BillDate DATE null,
 	ProductIndex LONG,
-	ChargeType INTEGER
+	ChargeType INTEGER,
+	instalmentNumber INTEGER,
+	billIndex LONG
 );
 
 create table manualbilling (
+	companyId LONG,
 	ManualBillingIndex LONG not null primary key,
 	CreateDate DATE null,
 	Type INTEGER,
@@ -153,6 +179,7 @@ create table manualbilling (
 );
 
 create table paymentallocation (
+	companyId LONG,
 	PaymentAllocationIndex LONG not null primary key,
 	UserIndex LONG,
 	PaymentIndex LONG,
@@ -181,6 +208,7 @@ create table paymentallocation (
 );
 
 create table payments (
+	companyId LONG,
 	PaymentNumber LONG not null primary key,
 	PaymentMethod INTEGER,
 	CreateDate DATE null,
@@ -207,10 +235,12 @@ create table payments (
 	customDate1 DATE null,
 	customDate2 DATE null,
 	Transactionfee DOUBLE,
-	UnAllocatedAmount DOUBLE
+	UnAllocatedAmount DOUBLE,
+	ReversalPaymentNumber LONG
 );
 
 create table provisioningtransactions (
+	companyId LONG,
 	provisioningTransactionIndex LONG not null primary key,
 	createDate DATE null,
 	billIndex LONG,
@@ -223,14 +253,17 @@ create table provisioningtransactions (
 );
 
 create table systemactionhistory (
+	companyId LONG,
 	ActionType INTEGER not null primary key,
 	ActionDate DATE null,
 	StartTime DATE null,
 	EndTime DATE null,
-	Status VARCHAR(75) null
+	Status VARCHAR(75) null,
+	MaxBillingErrorAllowed INTEGER
 );
 
 create table useraccumulatedays (
+	companyId LONG,
 	AccumulateDaysIndex LONG not null primary key,
 	UserIndex LONG,
 	AdjustedOnDate DATE null,

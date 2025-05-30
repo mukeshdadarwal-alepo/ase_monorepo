@@ -64,8 +64,10 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(21);
-        sb.append("{instalmentChargeIndex=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", instalmentChargeIndex=");
         sb.append(instalmentChargeIndex);
         sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
@@ -85,6 +87,10 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
         sb.append(productIndex);
         sb.append(", chargeType=");
         sb.append(chargeType);
+        sb.append(", instalmentNumber=");
+        sb.append(instalmentNumber);
+        sb.append(", billIndex=");
+        sb.append(billIndex);
         sb.append("}");
         return sb.toString();
     }
@@ -94,6 +100,7 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     public InstalmentCharge toEntityModel()
     {
         InstalmentChargeImpl instalmentChargeImpl = new InstalmentChargeImpl();
+        instalmentChargeImpl.setCompanyId(companyId);
         instalmentChargeImpl.setInstalmentChargeIndex(instalmentChargeIndex);
         instalmentChargeImpl.setServiceOptionIndex(serviceOptionIndex);
         instalmentChargeImpl.setServiceIndex(serviceIndex);
@@ -118,6 +125,8 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
         }
         instalmentChargeImpl.setProductIndex(productIndex);
         instalmentChargeImpl.setChargeType(chargeType);
+        instalmentChargeImpl.setInstalmentNumber(instalmentNumber);
+        instalmentChargeImpl.setBillIndex(billIndex);
         instalmentChargeImpl.resetOriginalValues();
         return instalmentChargeImpl;
     }
@@ -126,6 +135,7 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         instalmentChargeIndex = objectInput.readLong();
         serviceOptionIndex = objectInput.readLong();
         serviceIndex = objectInput.readLong();
@@ -136,12 +146,15 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
         billDate = objectInput.readLong();
         productIndex = objectInput.readLong();
         chargeType = objectInput.readInt();
+        instalmentNumber = objectInput.readInt();
+        billIndex = objectInput.readLong();
     }
 
 
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(instalmentChargeIndex);
         objectOutput.writeLong(serviceOptionIndex);
         objectOutput.writeLong(serviceIndex);
@@ -152,8 +165,11 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
         objectOutput.writeLong(billDate);
         objectOutput.writeLong(productIndex);
         objectOutput.writeInt(chargeType);
+        objectOutput.writeInt(instalmentNumber);
+        objectOutput.writeLong(billIndex);
     }
 
+    public long companyId;
     public long instalmentChargeIndex;
     public long serviceOptionIndex;
     public long serviceIndex;
@@ -164,4 +180,6 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     public long billDate;
     public long productIndex;
     public int chargeType;
+    public int instalmentNumber;
+    public long billIndex;
 }

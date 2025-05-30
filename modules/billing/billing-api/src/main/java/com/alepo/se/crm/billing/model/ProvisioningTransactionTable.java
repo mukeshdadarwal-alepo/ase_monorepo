@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -29,6 +30,7 @@ public class ProvisioningTransactionTable extends BaseTable<ProvisioningTransact
 {
 
     public static final ProvisioningTransactionTable INSTANCE = new ProvisioningTransactionTable();
+    public final Column<ProvisioningTransactionTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ProvisioningTransactionTable, Long> provisioningTransactionIndex = createColumn("provisioningTransactionIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ProvisioningTransactionTable, Date> createDate = createColumn("createDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

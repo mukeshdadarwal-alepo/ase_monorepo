@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -29,6 +30,7 @@ public class BillingStatisticsTable extends BaseTable<BillingStatisticsTable>
 {
 
     public static final BillingStatisticsTable INSTANCE = new BillingStatisticsTable();
+    public final Column<BillingStatisticsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BillingStatisticsTable, Long> billingStatisticsIndex = createColumn("billingstatisticsindex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<BillingStatisticsTable, Date> actionDate = createColumn("actiondate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

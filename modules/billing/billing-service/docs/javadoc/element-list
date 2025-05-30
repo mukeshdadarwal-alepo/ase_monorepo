@@ -1,0 +1,7 @@
+com.alepo.se.crm.billing.aspect
+com.alepo.se.crm.billing.model.impl
+com.alepo.se.crm.billing.service.base
+com.alepo.se.crm.billing.service.http
+com.alepo.se.crm.billing.service.impl
+com.alepo.se.crm.billing.service.persistence.impl
+com.alepo.se.crm.billing.service.persistence.impl.constants

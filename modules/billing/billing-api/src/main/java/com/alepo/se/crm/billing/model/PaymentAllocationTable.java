@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -29,6 +30,7 @@ public class PaymentAllocationTable extends BaseTable<PaymentAllocationTable>
 {
 
     public static final PaymentAllocationTable INSTANCE = new PaymentAllocationTable();
+    public final Column<PaymentAllocationTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PaymentAllocationTable, Long> paymentAllocationIndex = createColumn("PaymentAllocationIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<PaymentAllocationTable, Long> userIndex = createColumn("UserIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

@@ -5,15 +5,21 @@
 	<namespace>billing</namespace>
 	<entity name="CurrencyExchangeRates" table="currencyexchangerates"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="currencyRatesIndex" type="long" primary="true"
 			db-name="CurrencyRatesIndex" />
 		<column name="fromCurrencyName" type="String" db-name="FromCurrencyName" />
 		<column name="toCurrencyName" type="String" db-name="ToCurrencyName" />
 		<column name="exchangeRate" type="Double" db-name="ExchangeRate" />
 		<column name="importDate" type="Date" db-name="ImportDate" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ProvisioningTransaction" table="provisioningtransactions"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="provisioningTransactionIndex" type="long"
 			primary="true" db-name="provisioningTransactionIndex" />
 		<column name="createDate" type="Date" db-name="createDate" />
@@ -27,23 +33,34 @@
 		<column name="serviceIndex" type="String" db-name="serviceIndex" />
 		<finder return-type="Collection" name="BillIndex">
 			<finder-column name="billIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- billing logs -->
 	<entity name="SystemActionHistory" table="systemactionhistory"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="actionType" type="int" primary="true" db-name="ActionType" />
 		<column name="actionDate" type="Date" db-name="ActionDate" />
 		<column name="startTime" type="Date" db-name="StartTime" />
 		<column name="endTime" type="Date" db-name="EndTime" />
 		<column name="status" type="String" db-name="Status" />
 		<column name="maxBillingErrorAllowed" type="int" db-name="MaxBillingErrorAllowed" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 
 	<entity name="Payments" table="payments" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="paymentNumber" type="long" primary="true" db-name="PaymentNumber"></column>
 		<column name="paymentMethod" type="int" db-name="PaymentMethod"></column>
 		<column name="createDate" type="Date" db-name="CreateDate"></column>
@@ -75,16 +92,24 @@
 		<finder return-type="Collection" name="UnAllocatedAmount">
 			<finder-column name="userIndex" />
 			<finder-column name="unAllocatedAmount" comparator="&gt;"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="debitedPayment">
 			<finder-column name="userIndex" />
 			<finder-column name="unAllocatedAmount" comparator="&lt;"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ReversalPaymentsList">
 			<finder-column name="reversalPaymentNumber" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="Bills" table="bills" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="billIndex" type="long" primary="true" db-name="BillIndex" />
 		<column name="billType" type="int" db-name="BillType" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
@@ -124,8 +149,8 @@
 		<column name="usagePeriodStartDate" type="Date" db-name="UsagePeriodStartDate" />
 		<column name="usagePeriodEndDate" type="Date" db-name="UsagePeriodEndDate" />
 		<column name="srcAcctIndex" type="int" db-name="SrcAcctIndex" />
-		<column name="descAcctIndex" type="int" db-name="descAcctIndex" />
-		<column name="billingFunctionalCode" type="int" db-name="BillingFunctionalCode" />
+		<column name="descAcctIndex" type="int" db-name="destAcctIndex" />
+		<column name="billingFunctionalCode" type="int" db-name="billingFunctionCode" />
 		<column name="billTestTargetIndex" type="int" db-name="BillTestTargetIndex" />
 		<order>
 			<order-column name="createDate" order-by="asc" />
@@ -133,18 +158,26 @@
 		<finder return-type="Bills" name="Bills">
 			<finder-column name="billIndex" />
 			<finder-column name="userIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="BillsBySubscriberIndex">
 			<finder-column name="userIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="UnPaidAmount">
 			<finder-column name="userIndex" />
 			<finder-column name="unpaidAmount" comparator="&gt;"/>
 			<finder-column name="status" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="BillsSections" table="billssections"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="billSectionIndex" type="long" primary="true"
 			db-name="BillSectionIndex" />
 		<column name="billIndex" type="int" db-name="BillIndex"
@@ -166,9 +199,14 @@
 		<column name="serviceOptionIndex" type="int" db-name="ServiceOptionIndex" />
 		<column name="productIndex" type="int" db-name="ProductIndex" />
 		<column name="serviceIdentifier" type="String" db-name="serviceIdentifier" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ManualBilling" table="manualbilling"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="manualBillingIndex" type="long" primary="true"
 			db-name="ManualBillingIndex" /> <!--Not Null -->
 		<column name="createDate" type="Date" db-name="CreateDate" />
@@ -182,10 +220,15 @@
 		<column name="status" type="int" db-name="Status" />
 		<column name="info1" type="String" db-name="Info1" />
 		<column name="info2" type="String" db-name="Info2" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="UserAccumulateDays" table="useraccumulatedays"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="accumulateDaysIndex" type="long" primary="true"
 			db-name="AccumulateDaysIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
@@ -204,11 +247,17 @@
 		<finder return-type="UserAccumulateDays" name="UserAccumulateDays">
 			<finder-column name="userIndex" />
 			<finder-column name="adjustedOnDate" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 		
 	<!-- Payment Allocation -->
 	<entity name="PaymentAllocation" table="paymentallocation" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="paymentAllocationIndex" type="long" primary="true" db-name="PaymentAllocationIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex"/>
 		<column name="paymentIndex" type="long" db-name="PaymentIndex"/>
@@ -236,11 +285,17 @@
 		<column name="customDate5" type="Date" db-name="customDate5" />
 		<finder return-type="Collection" name="AllocatedPaymentDetails">
 			<finder-column name="paymentIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<!-- Instalment Charge -->
 	<entity name="InstalmentCharge" table="instalmentcharge" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="instalmentChargeIndex" type="long" primary="true" db-name="InstalmentChargeIndex" />
 		<column name="serviceOptionIndex" type="Long" db-name="ServiceOptionIndex" />
 		<column name="serviceIndex" type="Long" db-name="ServiceIndex" />
@@ -258,12 +313,18 @@
 			<finder-column name="productIndex" />
 			<finder-column name="serviceOptionIndex" />
 			<finder-column name="chargeType" />
-		</finder>	
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<!-- Cash Drawer  -->
 	<entity name="CashRegister" table="cashRegister"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="cashRegisterIndex" type="long" primary="true"
 			db-name="cashRegisterIndex" />
 		<column name="cashRegisterId" type="String" db-name="cashRegisterId" />
@@ -277,11 +338,17 @@
 		<column name="status" type="int" db-name="status" />
 		<finder return-type="cashRegister" name="AssignedTo">
 			<finder-column name="assignedTo" />
-		</finder>	
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- Cash Register  -->
 	<entity name="CashRegisterLedger" table="CashRegisterLedger"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="ledgerIndex" type="long" primary="true"
 			db-name="ledgerIndex" />
 		<column name="cashRegisterIndex" type="long" db-name="cashRegisterIndex" />
@@ -299,8 +366,13 @@
 		<column name="reference" type="int" db-name="reference" />
 		<column name="adjustmentType" type="String" db-name="adjustmentType" />
 		<column name="number" type="String" db-name="number" /> <!-- it is store to used checq/credit/debit card numbers -->
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="CashRegisterAudit" table="CashRegisterAudit" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="auditIndex" type="long" primary="true" db-name="auditIndex"></column>
 		<column name="cashRegisterId" type="String" db-name="cashRegisterId"></column>
 		<column name="remarks" type="String" db-name="remarks"></column>
@@ -315,9 +387,15 @@
 		<finder return-type="CashRegisterAudit" name="CashRegisterAudit">
 			<finder-column name="cashRegisterId"></finder-column>
 			<finder-column name="status"></finder-column>
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="BillingStatistics" table="billingstatistics" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="billingStatisticsIndex" type="long" primary="true" db-name="billingstatisticsindex"></column>
 		<column name="actionDate" type="Date" db-name="actiondate"></column>
 		<column name="startTime" type="Date" db-name="starttime"></column>
@@ -332,11 +410,17 @@
 
 		<finder return-type="BillingStatistics" name="BillingStatisticsByStatus">
 			<finder-column name="status"></finder-column>
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- CustomQuery -->
 	<entity name="CustomQuery" table="QustomQuery"
 		local-service="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="queryId" type="long" primary="true" />
 	</entity>
 </service-builder>

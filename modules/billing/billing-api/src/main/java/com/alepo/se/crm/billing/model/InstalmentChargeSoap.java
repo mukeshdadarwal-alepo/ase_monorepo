@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -32,6 +33,7 @@ public class InstalmentChargeSoap implements Serializable
     public static InstalmentChargeSoap toSoapModel(InstalmentCharge model)
     {
         InstalmentChargeSoap soapModel = new InstalmentChargeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setInstalmentChargeIndex(model.getInstalmentChargeIndex());
         soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
         soapModel.setServiceIndex(model.getServiceIndex());
@@ -42,6 +44,8 @@ public class InstalmentChargeSoap implements Serializable
         soapModel.setBillDate(model.getBillDate());
         soapModel.setProductIndex(model.getProductIndex());
         soapModel.setChargeType(model.getChargeType());
+        soapModel.setInstalmentNumber(model.getInstalmentNumber());
+        soapModel.setBillIndex(model.getBillIndex());
         return soapModel;
     }
 
@@ -101,6 +105,18 @@ public class InstalmentChargeSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setInstalmentChargeIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -223,6 +239,31 @@ public class InstalmentChargeSoap implements Serializable
         _chargeType = chargeType;
     }
 
+
+    public int getInstalmentNumber()
+    {
+        return _instalmentNumber;
+    }
+
+
+    public void setInstalmentNumber(int instalmentNumber)
+    {
+        _instalmentNumber = instalmentNumber;
+    }
+
+
+    public long getBillIndex()
+    {
+        return _billIndex;
+    }
+
+
+    public void setBillIndex(long billIndex)
+    {
+        _billIndex = billIndex;
+    }
+
+    private long _companyId;
     private long _instalmentChargeIndex;
     private Long _serviceOptionIndex;
     private Long _serviceIndex;
@@ -233,4 +274,6 @@ public class InstalmentChargeSoap implements Serializable
     private Date _billDate;
     private Long _productIndex;
     private int _chargeType;
+    private int _instalmentNumber;
+    private long _billIndex;
 }

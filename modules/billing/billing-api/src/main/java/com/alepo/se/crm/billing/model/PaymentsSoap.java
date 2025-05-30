@@ -33,6 +33,7 @@ public class PaymentsSoap implements Serializable
     public static PaymentsSoap toSoapModel(Payments model)
     {
         PaymentsSoap soapModel = new PaymentsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPaymentNumber(model.getPaymentNumber());
         soapModel.setPaymentMethod(model.getPaymentMethod());
         soapModel.setCreateDate(model.getCreateDate());
@@ -120,6 +121,18 @@ public class PaymentsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPaymentNumber(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -458,6 +471,7 @@ public class PaymentsSoap implements Serializable
         _reversalPaymentNumber = reversalPaymentNumber;
     }
 
+    private long _companyId;
     private long _paymentNumber;
     private int _paymentMethod;
     private Date _createDate;

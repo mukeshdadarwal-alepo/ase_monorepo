@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -32,6 +33,7 @@ public class UserAccumulateDaysSoap implements Serializable
     public static UserAccumulateDaysSoap toSoapModel(UserAccumulateDays model)
     {
         UserAccumulateDaysSoap soapModel = new UserAccumulateDaysSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAccumulateDaysIndex(model.getAccumulateDaysIndex());
         soapModel.setUserIndex(model.getUserIndex());
         soapModel.setAdjustedOnDate(model.getAdjustedOnDate());
@@ -105,6 +107,18 @@ public class UserAccumulateDaysSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAccumulateDaysIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -275,6 +289,7 @@ public class UserAccumulateDaysSoap implements Serializable
         _serviceIdentifier = serviceIdentifier;
     }
 
+    private long _companyId;
     private long _accumulateDaysIndex;
     private long _userIndex;
     private Date _adjustedOnDate;

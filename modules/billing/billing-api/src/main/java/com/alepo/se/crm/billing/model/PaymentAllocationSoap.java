@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -32,6 +33,7 @@ public class PaymentAllocationSoap implements Serializable
     public static PaymentAllocationSoap toSoapModel(PaymentAllocation model)
     {
         PaymentAllocationSoap soapModel = new PaymentAllocationSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPaymentAllocationIndex(model.getPaymentAllocationIndex());
         soapModel.setUserIndex(model.getUserIndex());
         soapModel.setPaymentIndex(model.getPaymentIndex());
@@ -116,6 +118,18 @@ public class PaymentAllocationSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPaymentAllocationIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -418,6 +432,7 @@ public class PaymentAllocationSoap implements Serializable
         _customDate5 = customDate5;
     }
 
+    private long _companyId;
     private long _paymentAllocationIndex;
     private long _userIndex;
     private long _paymentIndex;

@@ -41,6 +41,7 @@ public class CashRegisterLedgerWrapper extends BaseModelWrapper<CashRegisterLedg
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ledgerIndex", getLedgerIndex());
         attributes.put("cashRegisterIndex", getCashRegisterIndex());
         attributes.put("cashTendered", getCashTendered());
@@ -64,6 +65,11 @@ public class CashRegisterLedgerWrapper extends BaseModelWrapper<CashRegisterLedg
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long ledgerIndex = (Long) attributes.get("ledgerIndex");
         if (ledgerIndex != null)
         {
@@ -204,6 +210,18 @@ public class CashRegisterLedgerWrapper extends BaseModelWrapper<CashRegisterLedg
     public double getChangeReturned()
     {
         return model.getChangeReturned();
+    }
+
+
+    /**
+     * Returns the company ID of this cash register ledger.
+     *
+     * @return the company ID of this cash register ledger
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -415,6 +433,18 @@ public class CashRegisterLedgerWrapper extends BaseModelWrapper<CashRegisterLedg
     public void setChangeReturned(double changeReturned)
     {
         model.setChangeReturned(changeReturned);
+    }
+
+
+    /**
+     * Sets the company ID of this cash register ledger.
+     *
+     * @param companyId the company ID of this cash register ledger
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
