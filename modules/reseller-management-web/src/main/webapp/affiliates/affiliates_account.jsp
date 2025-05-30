@@ -1,6 +1,6 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
 <%@include file="../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
-
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(0L);
@@ -148,8 +148,21 @@
 	}catch(Exception e){
 	    
 	}
-	
-	String ispName=PropsUtil.get("ServiceProviderName");
+	String ispName;
+	String webId = company.getWebId();
+	if (webId != null) {
+	    StringBuilder builder = new StringBuilder();
+	    int dotIndex = webId.indexOf('.');
+	    if (dotIndex > 0) {
+	        builder.append(webId, 0, dotIndex);
+	    } else {
+	        builder.append(webId);
+	    }
+	    builder.append("ISP");
+	    ispName = builder.toString();
+	} else {
+	    ispName = "rootISP";
+	}
 	Affiliates ispAffiliate = AffiliatesLocalServiceUtil.getAffiliates(ispName);
 	
 	boolean haveSystemUsers = false;
