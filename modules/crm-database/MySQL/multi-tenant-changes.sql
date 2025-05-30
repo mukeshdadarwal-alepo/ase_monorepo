@@ -1,0 +1,128 @@
+set FOREIGN_KEY_CHECKS = 0;
+
+-- First drop the existing unique constraint on PROVISIONINGTARGETNAME 
+ALTER TABLE provisioningtargets DROP INDEX PROVISIONINGTARGETNAME_UNIQUE; 
+ 
+ --Then add the new unique constraint for the combination 
+ALTER TABLE provisioningtargets ADD UNIQUE INDEX PROVISIONINGTARGETNAME_UNIQUE (PROVISIONINGTARGETNAME, companyId);
+
+ --add the companyId at its relative place to maintain the history while delete subscriber  
+ALTER TABLE BANKINSTANCESHISTORY MODIFY COLUMN companyId int(11) NOT NULL AFTER RECURRINGBALANCE;
+
+-- Drop the existing unique index
+ALTER TABLE sqlquery DROP INDEX UQ_QUERYID_DBTYPE;
+
+-- Create the new unique index with companyId
+ALTER TABLE sqlquery ADD UNIQUE INDEX UQ_QUERYID_DBTYPE (QUERYID, DATABASETYPE, companyId);
+
+ALTER TABLE customerviewhistorytabs MODIFY COLUMN TABINDEX int(11) NOT NULL AUTO_INCREMENT COMMENT 'Index of the tab';
+
+ALTER TABLE customerviewtabs MODIFY COLUMN TABINDEX int(11) NOT NULL AUTO_INCREMENT COMMENT 'Index of the tab';
+
+ALTER TABLE customfieldsentity DROP PRIMARY KEY,ADD PRIMARY KEY (ENTITYNAME, FIELDNAME, companyId);
+
+ALTER TABLE provisioningtargets MODIFY COLUMN PROVISIONINGTARGETINDEX int(11) NOT NULL AUTO_INCREMENT COMMENT 'Index of target provisioning system';
+
+ALTER TABLE smppconfigurations MODIFY RECID bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'Unique ID';
+
+ALTER TABLE subsystems MODIFY SUBSYSTEMINDEX int(11) NOT NULL AUTO_INCREMENT;
+
+INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CONTENTS, isUpdatableByCustomer, displayname, eventCategory) VALUES ('TENANT_ONBOARD_EMAIL', '1', 'admin@alepo.com', 'New Tenant Onboarded - [TenantName]', '[Email]', 'Dear [UserName], \n\nWelcome on-board ! \n\nYour tenant [TenantName] has been successfully set up. \n\nLogin Details: \nURL: [LoginLink] \nUsername: [LoginUser] \nPassword: [Password] \n\nPlease log in and update your password at your earliest convenience. For any assistance, contact support. \n\nBest Regards, \n[longgedUserName]\n[longgedUserEmail]\n[CompanyName]', '0', 'TENANT_ONBOARD_EMAIL', '0');
+
+INSERT INTO operationsevent(COMMANDNAME,DISPLAYEVENTNAME,FIELDSUPDATED,ENTITYCLASS,ALLOWINSERT,ROLLBACKSUPPORTED,OPERATIONHISTORYSUPPORTED,RELATIVE) VALUES ('tenantOnboardNotification', 'tenantOnboardNotification', '', 'com.alepo.se.notification.model.EventType', '0', '0', '1', '0');
+
+INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,DISABLED,WhoCanUpdate) VALUES ('tenantNotificationParam', 'Email,UserName,TenantName,LoginLink,LoginUser,Password,CompanyName', 'text', '1', 'PipelineConfig', 'Notification params used to send the notification to the user on new tenant onboarding', '0', '0');
+
+CREATE TABLE ProvisioningScripts(scriptIndex INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT 'Unique identifier and ordering index for the provisioning script',scriptName VARCHAR(255) COMMENT 'Descriptive name of the provisioning script for identification and reference',scriptContent TEXT COMMENT 'The Groovy script code/content to be executed during provisioning',createDate DATETIME COMMENT 'Date and time when the provisioning script was initially created',modifiedDate DATETIME COMMENT 'Date and time when the provisioning script was last modified',provisioningTargetIndex INT NOT NULL DEFAULT 0 COMMENT 'The ID reference to the provisioning target that this script is associated with. Each script belongs to a specific provisioning target, allowing for target-specific scripting functionality.',companyId INT NOT NULL DEFAULT 0 COMMENT 'Company ID for multi-tenancy, identifies which Liferay instance the script belongs to');
+CREATE INDEX IX_PROVISIONINGSCRIPT_COMPANYID ON ProvisioningScripts(companyId);
+CREATE INDEX IX_PROVISIONINGSCRIPT_NAME ON ProvisioningScripts(scriptName);
+CREATE UNIQUE INDEX UQ_PROVISIONINGSCRIPT_NAME_COMPANY ON ProvisioningScripts(scriptName, companyId);
+
+INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED) VALUES ("PROVISIONINGSCRIPT.LIST", "Select SELECT_CLAUSE From ProvisioningScripts where companyId = ${CompanyId} AND WHERE_CLAUSE", "ALL", "This query is used to fetch tenant Specific Provisioning Script", "0");
+
+UPDATE customerviewtabs SET ACTIVE = 0 WHERE tabname IN ('USAGE','VIEW_EDR','CUSTOMER_INSIGHT','SCHEDULED_FREEZE','DUNNING_ACTIVITIES','VIEW_USER_HIERARCHY');
+UPDATE customfieldsentity SET enabled = 0 WHERE entityName = 'Subscriber' AND fieldname not IN ('CUSTOMFIELD1','CUSTOMFIELD2');
+UPDATE customfieldsentity SET enabled = 0 WHERE entityName = 'SubscriberDetail' AND fieldname not IN ('CUSTOMINFO1','CUSTOMINFO2');
+
+CREATE TABLE webhook_config (
+	webhookConfigId BIGINT(20) NOT NULL,
+	companyId BIGINT(20) NULL DEFAULT NULL,
+	createDate DATETIME NULL DEFAULT NULL COMMENT 'Users Start Date.',
+	modifiedDate DATETIME NULL DEFAULT NULL COMMENT 'Users Start Date.',
+	name VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	description VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	eventType VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	url VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	httpMethod VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	active TINYINT(1) NULL DEFAULT NULL,
+	executionOrder BIGINT(20) NULL DEFAULT NULL,
+	async SMALLINT(6) NULL DEFAULT NULL,
+	secret varchar(1045) DEFAULT NULL,
+	httpBody varchar(4096) DEFAULT NULL,
+	PRIMARY KEY (webhookConfigId) USING BTREE,
+	UNIQUE INDEX uk_webhook_config (companyId,eventType, httpMethod, executionOrder) USING BTREE
+);
+
+CREATE TABLE webhook_parameter (
+    webhookParameterId BIGINT PRIMARY KEY,
+    -- Audit fields
+    companyId BIGINT,
+    createDate TIMESTAMP,
+    modifiedDate TIMESTAMP,
+    -- Foreign key
+    webhookConfigId BIGINT,
+    -- Other fields
+    name VARCHAR(255),
+    value VARCHAR(255),
+    type VARCHAR(50), -- header, query, body
+    -- Unique constraint
+    CONSTRAINT uk_webhook_parameter UNIQUE (companyId, webhookConfigId, name)
+);
+
+-- Index for finder methods (optional but recommended)
+CREATE INDEX idx_webhook_parameter_config_id ON webhook_parameter(webhookConfigId);
+CREATE INDEX idx_webhook_parameter_w_t ON webhook_parameter(webhookConfigId, type);
+
+INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'WEBHOOKS.LIST', 'SELECT 1 FROM webhook_config P WHERE P.companyId = ${CompanyId} AND 1=1', 'ALL', NULL, 0);
+
+INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'FIELDSTABLE.LIST', 'SELECT SELECT_CLAUSE From portletFieldsTable p Where p.companyId = ${CompanyId} AND WHERE_CLAUSE', 'ALL', 'TestDescription', 0);
+
+INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED) VALUES ('COMPANY.LIST', 'SELECT SELECT_CLAUSE FROM COMPANY WHERE WHERE_CLAUSE', 'ALL', 'This query is used to fetch all the companies', '0');
+
+INSERT INTO sqlquery (QUERYID, SQLQUERY, DESCRIPTION, EXPORTENABLED) VALUES ("TENANT_FORMAT_SETTINGS", "SELECT CONFIGVALUE FROM systemconfigurations WHERE ((CONFIGGROUP = 'Constants' AND CONFIGKEY = 'currencyFormat') OR (CONFIGGROUP = 'Misc' AND (CONFIGKEY = 'admin.date.format' OR CONFIGKEY = 'admin.time.format'))) AND WHERE_CLAUSE", "This query is used to fetch tenant Specific currency and date formate", "0");
+
+ALTER TABLE portletfieldstable ADD COLUMN HIDDEN smallint(6) DEFAULT 0 COMMENT 'Indicates whether the field is hidden' AFTER CONTROLLKEY,ADD COLUMN DEPLOYEDON varchar(75) DEFAULT NULL COMMENT 'Deployment information for the field' AFTER HIDDEN;
+
+update systemconfigurations set CONFIGVALUE='$' where CONFIGGROUP='PreferredCurrency' and CONFIGKEY='Dollar';
+
+CREATE TABLE webhookexecutionlog (
+  executionLogId int(11) NOT NULL AUTO_INCREMENT,
+  companyId bigint(20) DEFAULT NULL,
+  createDate datetime DEFAULT NULL,
+  webhookConfigId bigint(20) DEFAULT NULL,
+  eventType varchar(255) DEFAULT NULL,
+  modelName varchar(255) DEFAULT NULL,
+  modelId varchar(255) DEFAULT NULL,
+  requestUrl varchar(2000) DEFAULT NULL,
+  requestMethod varchar(10) DEFAULT NULL,
+  requestBody mediumtext DEFAULT NULL,
+  responseCode int(11) DEFAULT NULL,
+  responseBody mediumtext DEFAULT NULL,
+  status tinyint(1) DEFAULT NULL,
+  errorMessage text DEFAULT NULL,
+  PRIMARY KEY (executionLogId)
+);
+
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('admin.javascript.dateformat', 'dd-mm-yy', 'text', 1, 'Misc', NULL, NULL, '0', '0');
+
+INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'WEBHOOKLOGS.LIST', 'select 1 FROM webhookexecutionlog P WHERE P.companyId = ${CompanyId} AND 1=1', 'ALL', NULL, 0);
+
+UPDATE systemconfigurations SET CONFIGVALUE = '' WHERE CONFIGKEY = 'admin.time.format' and CONFIGGROUP = 'Misc' ;
+
+UPDATE systemconfigurations SET CONFIGVALUE = 'false' WHERE (CONFIGKEY = 'IsServiceOrderShowable') and (CONFIGGROUP = 'ExternalSystems') ;
+
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('users', 'subscriber', 'text', 1, 'schema', NULL, NULL, '0', '0');
+
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('userdetails', 'subscriberDetails', 'text', 1, 'schema', NULL, NULL, '0', '0');
+
+set FOREIGN_KEY_CHECKS = 1;

@@ -3365,6 +3365,44 @@
     <changeSet author='ruhi.sharma' id='11April2025_14:30:00_tag'>
         <tagDatabase tag='12.3.4_11April2025_14:30:00' />
     </changeSet>
+	<changeSet author="jitendra.jaware" id="03Dec2024_12:20:00">
+        <comment>Adding multi-tenant support</comment>
+        <sqlFile path="multi-tenant-alter-stmt.sql" 
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 endDelimiter=";"
+                 relativeToChangelogFile="true"/>
+    </changeSet>
+    <changeSet author='jitendra.jaware' id='03Dec2024_12:20:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
+	<changeSet author="mukesh.dadarwal" id="23Dec2024_20:20:00">
+        <comment>Adding multi-tenant support SQL-Queries</comment>
+        <sqlFile path="multi-tenant-update-stmt-sqlquery.sql" 
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 endDelimiter=";"
+                 relativeToChangelogFile="true"/>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='23Dec2024_20:20:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
+	
+	<changeSet author="mukesh.dadarwal" id="26Dec2024_20:20:00">
+        <comment>Adding multi-tenant changes</comment>
+        <sqlFile path="multi-tenant-changes.sql" 
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 endDelimiter=";"
+                 relativeToChangelogFile="true"/>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='26Dec2024_20:20:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
+    
     <changeSet author='shubham.mahajan' id='22April2025_12:20:00'>
         <comment>SER-13093 : Updated webServiceEndpoint for AAA Provisioning Target</comment>
         <sql>
@@ -3399,7 +3437,7 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_14:45:30_tag'>
-        <tagDatabase tag='12.3.4_07May2025_14:45:30' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_15:10:45'>
         <comment>SER-13237 : Adding Tax Exemption Codes to systemconfigurations table</comment>
@@ -3427,7 +3465,7 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_15:10:45_tag'>
-        <tagDatabase tag='12.3.4_07May2025_15:10:45' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
     <changeSet author='shubham.mahajan' id='08May2025_15:25:12'>
         <comment>SER-13237 : Adding Tax Exemption Codes on service level to systemconfigurations table</comment>
@@ -3452,7 +3490,7 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='08May2025_15:25:12_tag'>
-        <tagDatabase tag='12.3.4_08May2025_15:25:12' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_15:40:23'>
         <comment>SER-13237 : Adding Tax Situs Rule configurations to systemconfigurations table</comment>
@@ -3475,7 +3513,7 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_15:40:23_tag'>
-        <tagDatabase tag='12.3.4_07May2025_15:40:23' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_15:55:47'>
         <comment>SER-13237 : Adding Regulatory Code configurations to systemconfigurations table</comment>
@@ -3498,7 +3536,7 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_15:55:47_tag'>
-        <tagDatabase tag='12.3.4_07May2025_15:55:47' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_16:10:35'>
         <comment>SER-13237 : Adding User Category and associated Sub-categories to systemconfigurations table required for external tax service </comment>
@@ -3526,7 +3564,7 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='07May2025_16:10:35_tag'>
-        <tagDatabase tag='12.3.4_07May2025_16:10:35' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
     <changeSet author='shubham.mahajan' id='12May2025_16:30:00'>
         <comment>SER-13241 : Adding tax and regulatory columns to servicestransactions table</comment>
@@ -3550,7 +3588,7 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='12May2025_16:30:00_tag'>
-        <tagDatabase tag='12.3.4_12May2025_16:30:00' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
     <changeSet author='shubham.mahajan' id='12May2025_16:45:00'>
         <comment>SER-13241 : Adding tax and regulatory columns to ServiceParameterDatasourceEntityColumn configuration</comment>
@@ -3574,7 +3612,7 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='12May2025_16:45:00_tag'>
-        <tagDatabase tag='12.3.4_12May2025_16:45:00' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
     <changeSet author='shubham.mahajan' id='12May2025_17:00:00'>
         <comment>SER-13237 : Updating FIELDSUPDATED for addSubscriber operation</comment>
@@ -3592,10 +3630,10 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='12May2025_17:00:00_tag'>
-        <tagDatabase tag='12.3.4_12May2025_17:00:00' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
     <changeSet author='shubham.mahajan' id='12May2025_17:15:00'>
-        <comment>SER-13185 : Increasing size of SERVICETRANSACTIONCOLUMN from VARCHAR(15) to VARCHAR(75)</comment>
+        <comment>SER-13241 : Increasing size of SERVICETRANSACTIONCOLUMN from VARCHAR(15) to VARCHAR(75)</comment>
         <sql>
             <![CDATA[
                 ALTER TABLE serviceparameters CHANGE COLUMN SERVICETRANSACTIONCOLUMN SERVICETRANSACTIONCOLUMN VARCHAR(75) NULL DEFAULT NULL COMMENT 'This column is being used to map a service parameter value with ServiceTransactions.InputData (1-30) columns. ' ;
@@ -3610,7 +3648,163 @@
         </rollback>
     </changeSet>
     <changeSet author='shubham.mahajan' id='12May2025_17:15:00_tag'>
-        <tagDatabase tag='12.3.4_12May2025_17:15:00' />
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='15May2025_17:30:00'>
+        <comment>SER-13205 : Adding UseExternalTaxService column to taxtypes table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE taxtypes ADD COLUMN UseExternalTaxService TINYINT(4) NULL DEFAULT 0 AFTER INCLUSIVE;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE taxtypes DROP COLUMN UseExternalTaxService;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='15May2025_17:30:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='19May2025_17:45:00'>
+        <comment>SER-13270 : Adding tax and regulatory columns to servicestransupdatehistory table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE servicestransupdatehistory 
+                ADD COLUMN TaxExemptionCode VARCHAR(32) NULL DEFAULT NULL AFTER billingActionPerformed,
+                ADD COLUMN TaxSitusRule VARCHAR(32) NULL DEFAULT NULL AFTER TaxExemptionCode,
+                ADD COLUMN RegulatoryCode VARCHAR(32) NULL DEFAULT NULL AFTER TaxSitusRule;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE servicestransupdatehistory 
+                    DROP COLUMN TaxExemptionCode,
+                    DROP COLUMN TaxSitusRule,
+                    DROP COLUMN RegulatoryCode;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19May2025_17:45:00_tag'>
+        <tagDatabase tag='12.3.4_19May2025_17:45:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='19May2025_18:00:00'>
+        <comment>SER-13270 : Adding TaxExemptionCode column to userdetailshistory table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE userdetailshistory 
+                ADD COLUMN TaxExemptionCode VARCHAR(32) NULL DEFAULT '00' AFTER LastAction;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE userdetailshistory 
+                    DROP COLUMN TaxExemptionCode;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19May2025_18:00:00_tag'>
+        <tagDatabase tag='12.3.4_19May2025_18:00:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='19May2025_18:15:00'>
+        <comment>SER-13269 : Adding taxExemptionCode fields to portletfieldstable</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('addcustomerwizard_WAR_subscribermanagement5231', 'UserDetails_taxExemptionCode', 'text', 'taxExemptionCode', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'UserDetails_taxExemptionCode', 'text', 'taxExemptionCode', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM portletfieldstable 
+                    WHERE (PORTLETNAME = 'addcustomerwizard_WAR_subscribermanagement5231' AND CONTROLLKEY = 'taxExemptionCode' AND CONTROLLNAME = 'UserDetails_taxExemptionCode')
+                    OR (PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLKEY = 'taxExemptionCode' AND CONTROLLNAME = 'UserDetails_taxExemptionCode');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19May2025_18:15:00_tag'>
+        <tagDatabase tag='12.3.4_19May2025_18:15:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='16May2025_14:30:00'>
+        <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE userdetails ADD COLUMN paymentGatewayIndex VARCHAR(50) AFTER TaxExemptionCode; 
+                ALTER TABLE userdetails ADD COLUMN isAutoDebitEnabled TINYINT(4) DEFAULT 0 AFTER paymentGatewayIndex; 
+                ALTER TABLE userdetails ADD COLUMN paymentGatewayCustomerId VARCHAR(50) AFTER isAutoDebitEnabled;
+                ALTER TABLE userdetails ADD COLUMN paymentGatewayTokenId VARCHAR(50) AFTER paymentGatewayCustomerId;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE userdetails DROP COLUMN paymentGatewayIndex; 
+                    ALTER TABLE userdetails DROP COLUMN isAutoDebitEnabled; 
+                    ALTER TABLE userdetails DROP COLUMN paymentGatewayCustomerId; 
+                    ALTER TABLE userdetails DROP COLUMN paymentGatewayTokenId;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='16May2025_14:30:00_tag'>
+        <tagDatabase tag='12.3.4_16May2025_14:30:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='20May2025_10:15:30'>
+        <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('updateSubscriberDetailPayment', 'Update payment related details to subscriber details', 'paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId, paymentTransactionIdentifier', 'com.alepo.se.crm.subscriber.model.SubscriberDetail', '0', '0', '1', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'updateSubscriberDetailPayment';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='20May2025_10:15:30_tag'>
+        <tagDatabase tag='13.3.4_20May2025_10:15:30' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28May2025_12:45:30'>
+        <comment>SER-13336: Adding payment-related columns to userdetails and userdetailshistory tables</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE userdetails ADD COLUMN paymentTransactionIdentifier VARCHAR(50) NULL DEFAULT NULL AFTER paymentGatewayTokenId;
+                ALTER TABLE userdetailshistory ADD COLUMN paymentGatewayIndex VARCHAR(50) AFTER TaxExemptionCode; 
+                ALTER TABLE userdetailshistory ADD COLUMN isAutoDebitEnabled TINYINT(4) DEFAULT 0 AFTER paymentGatewayIndex; 
+                ALTER TABLE userdetailshistory ADD COLUMN paymentGatewayCustomerId VARCHAR(50) AFTER isAutoDebitEnabled;
+                ALTER TABLE userdetailshistory ADD COLUMN paymentGatewayTokenId VARCHAR(50) AFTER paymentGatewayCustomerId;
+                ALTER TABLE userdetailshistory ADD COLUMN paymentTransactionIdentifier VARCHAR(50) AFTER paymentGatewayTokenId;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE userdetailshistory DROP COLUMN paymentTransactionIdentifier;
+                    ALTER TABLE userdetailshistory DROP COLUMN paymentGatewayTokenId;
+                    ALTER TABLE userdetailshistory DROP COLUMN paymentGatewayCustomerId;
+                    ALTER TABLE userdetailshistory DROP COLUMN isAutoDebitEnabled;
+                    ALTER TABLE userdetailshistory DROP COLUMN paymentGatewayIndex;
+                    ALTER TABLE userdetails DROP COLUMN paymentTransactionIdentifier;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28May2025_12:45:30_tag'>
+        <tagDatabase tag='12.3.4_28May2025_12:45:30' />
     </changeSet>
 	<changeSet author='shubham.mahajan' id='15May2025_17:30:00'>
         <comment>SER-13205 : Adding UseExternalTaxService column to taxtypes table</comment>

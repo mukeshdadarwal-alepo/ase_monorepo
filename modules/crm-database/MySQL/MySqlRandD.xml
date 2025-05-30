@@ -18,5 +18,6 @@
 		<tagDatabase tag='Partitioning-mysql' />
 	</changeSet>
 	<include file="UPGRADE_PATCH_FOR_12.0.0.xml" relativeToChangelogFile="true"/>
+	<include file="MySqlPatchBilling.xml" relativeToChangelogFile="true"/>
 	<include file="extended.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>
