@@ -28,6 +28,7 @@ public class TraceConfigurationsTable extends BaseTable<TraceConfigurationsTable
 {
 
     public static final TraceConfigurationsTable INSTANCE = new TraceConfigurationsTable();
+    public final Column<TraceConfigurationsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TraceConfigurationsTable, Long> recId = createColumn("recid", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<TraceConfigurationsTable, String> attributeName = createColumn("attributeName", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

@@ -62,8 +62,10 @@ public class DSCNotificationCacheModel implements CacheModel<DSCNotification>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{recId=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", recId=");
         sb.append(recId);
         sb.append(", configurationId=");
         sb.append(configurationId);
@@ -82,6 +84,7 @@ public class DSCNotificationCacheModel implements CacheModel<DSCNotification>, E
     public DSCNotification toEntityModel()
     {
         DSCNotificationImpl dscNotificationImpl = new DSCNotificationImpl();
+        dscNotificationImpl.setCompanyId(companyId);
         dscNotificationImpl.setRecId(recId);
         dscNotificationImpl.setConfigurationId(configurationId);
         dscNotificationImpl.setNodeId(nodeId);
@@ -109,6 +112,7 @@ public class DSCNotificationCacheModel implements CacheModel<DSCNotification>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         recId = objectInput.readLong();
         configurationId = objectInput.readLong();
         nodeId = objectInput.readLong();
@@ -120,6 +124,7 @@ public class DSCNotificationCacheModel implements CacheModel<DSCNotification>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(recId);
         objectOutput.writeLong(configurationId);
         objectOutput.writeLong(nodeId);
@@ -141,6 +146,7 @@ public class DSCNotificationCacheModel implements CacheModel<DSCNotification>, E
         }
     }
 
+    public long companyId;
     public long recId;
     public long configurationId;
     public long nodeId;

@@ -40,6 +40,7 @@ public class ConfOperationsWrapper extends BaseModelWrapper<ConfOperations> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("recId", getRecId());
         attributes.put("operationName", getOperationName());
         attributes.put("operationType", getOperationType());
@@ -55,6 +56,11 @@ public class ConfOperationsWrapper extends BaseModelWrapper<ConfOperations> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long recId = (Long) attributes.get("recId");
         if (recId != null)
         {
@@ -95,6 +101,18 @@ public class ConfOperationsWrapper extends BaseModelWrapper<ConfOperations> impl
         {
             setIsAsync(isAsync);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this conf operations.
+     *
+     * @return the company ID of this conf operations
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -210,6 +228,18 @@ public class ConfOperationsWrapper extends BaseModelWrapper<ConfOperations> impl
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this conf operations.
+     *
+     * @param companyId the company ID of this conf operations
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -28,6 +28,7 @@ public class DSCNotificationTable extends BaseTable<DSCNotificationTable>
 {
 
     public static final DSCNotificationTable INSTANCE = new DSCNotificationTable();
+    public final Column<DSCNotificationTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<DSCNotificationTable, Long> recId = createColumn("recid", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<DSCNotificationTable, Long> configurationId = createColumn("configurationId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<DSCNotificationTable, Long> nodeId = createColumn("nodeId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

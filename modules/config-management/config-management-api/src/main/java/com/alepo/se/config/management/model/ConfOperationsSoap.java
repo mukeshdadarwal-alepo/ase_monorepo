@@ -32,6 +32,7 @@ public class ConfOperationsSoap implements Serializable
     public static ConfOperationsSoap toSoapModel(ConfOperations model)
     {
         ConfOperationsSoap soapModel = new ConfOperationsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecId(model.getRecId());
         soapModel.setOperationName(model.getOperationName());
         soapModel.setOperationType(model.getOperationType());
@@ -99,6 +100,18 @@ public class ConfOperationsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRecId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -197,6 +210,7 @@ public class ConfOperationsSoap implements Serializable
         _isAsync = isAsync;
     }
 
+    private long _companyId;
     private long _recId;
     private String _operationName;
     private String _operationType;

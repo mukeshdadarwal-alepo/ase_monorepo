@@ -12,6 +12,7 @@
 package com.alepo.se.config.management.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -36,7 +37,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ConfigurationNodesModel extends BaseModel<ConfigurationNodes>
+public interface ConfigurationNodesModel extends BaseModel<ConfigurationNodes>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface ConfigurationNodesModel extends BaseModel<ConfigurationNodes>
      * @param primaryKey the primary key of this configuration nodes
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this configuration nodes.
+     *
+     * @return the company ID of this configuration nodes
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this configuration nodes.
+     *
+     * @param companyId the company ID of this configuration nodes
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

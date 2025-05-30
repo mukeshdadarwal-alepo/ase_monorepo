@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -69,12 +70,13 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
      * model instance should use the <code>ConfNode</code> interface instead.
      */
     public static final String TABLE_NAME = "confnodes";
-    public static final Object[][] TABLE_COLUMNS = {{"recid", Types.BIGINT}, {"nodeType", Types.BIGINT}, {"host", Types.VARCHAR},
-            {"hostAddress", Types.VARCHAR}, {"jmxUri", Types.VARCHAR}, {"jmxUser", Types.VARCHAR}, {"jmxPassword", Types.VARCHAR},
-            {"isMaster", Types.INTEGER}, {"port", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"recid", Types.BIGINT}, {"nodeType", Types.BIGINT},
+            {"host", Types.VARCHAR}, {"hostAddress", Types.VARCHAR}, {"jmxUri", Types.VARCHAR}, {"jmxUser", Types.VARCHAR},
+            {"jmxPassword", Types.VARCHAR}, {"isMaster", Types.INTEGER}, {"port", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("recid", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("nodeType", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("host", Types.VARCHAR);
@@ -85,7 +87,7 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
         TABLE_COLUMNS_MAP.put("isMaster", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("port", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table confnodes (recid LONG not null primary key,nodeType LONG,host VARCHAR(75) null,hostAddress VARCHAR(75) null,jmxUri VARCHAR(75) null,jmxUser VARCHAR(75) null,jmxPassword VARCHAR(75) null,isMaster INTEGER,port INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table confnodes (companyId LONG,recid LONG not null primary key,nodeType LONG,host VARCHAR(75) null,hostAddress VARCHAR(75) null,jmxUri VARCHAR(75) null,jmxUser VARCHAR(75) null,jmxPassword VARCHAR(75) null,isMaster INTEGER,port INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table confnodes";
     public static final String ORDER_BY_JPQL = " ORDER BY confNode.recId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY confnodes.recid ASC";
@@ -96,7 +98,12 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RECID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RECID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -132,6 +139,7 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
             return null;
         }
         ConfNode model = new ConfNodeImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRecId(soapModel.getRecId());
         model.setNodeType(soapModel.getNodeType());
         model.setHost(soapModel.getHost());
@@ -287,6 +295,8 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
     {
         Map<String, Function<ConfNode, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ConfNode, Object>>();
         Map<String, BiConsumer<ConfNode, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ConfNode, ?>>();
+        attributeGetterFunctions.put("companyId", ConfNode::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ConfNode, Long>) ConfNode::setCompanyId);
         attributeGetterFunctions.put("recId", ConfNode::getRecId);
         attributeSetterBiConsumers.put("recId", (BiConsumer<ConfNode, Long>) ConfNode::setRecId);
         attributeGetterFunctions.put("nodeType", ConfNode::getNodeType);
@@ -307,6 +317,36 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
         attributeSetterBiConsumers.put("port", (BiConsumer<ConfNode, Integer>) ConfNode::setPort);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -540,7 +580,7 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ConfNode.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ConfNode.class.getName(), getPrimaryKey());
     }
 
 
@@ -568,6 +608,7 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
     public Object clone()
     {
         ConfNodeImpl confNodeImpl = new ConfNodeImpl();
+        confNodeImpl.setCompanyId(getCompanyId());
         confNodeImpl.setRecId(getRecId());
         confNodeImpl.setNodeType(getNodeType());
         confNodeImpl.setHost(getHost());
@@ -666,6 +707,7 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
     public CacheModel<ConfNode> toCacheModel()
     {
         ConfNodeCacheModel confNodeCacheModel = new ConfNodeCacheModel();
+        confNodeCacheModel.companyId = getCompanyId();
         confNodeCacheModel.recId = getRecId();
         confNodeCacheModel.nodeType = getNodeType();
         confNodeCacheModel.host = getHost();
@@ -756,6 +798,7 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
         private static final Function<InvocationHandler, ConfNode> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _recId;
     private long _nodeType;
     private String _host;
@@ -796,6 +839,7 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("recid", _recId);
         _columnOriginalValues.put("nodeType", _nodeType);
         _columnOriginalValues.put("host", _host);
@@ -826,15 +870,16 @@ public class ConfNodeModelImpl extends BaseModelImpl<ConfNode> implements ConfNo
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("recid", 1L);
-        columnBitmasks.put("nodeType", 2L);
-        columnBitmasks.put("host", 4L);
-        columnBitmasks.put("hostAddress", 8L);
-        columnBitmasks.put("jmxUri", 16L);
-        columnBitmasks.put("jmxUser", 32L);
-        columnBitmasks.put("jmxPassword", 64L);
-        columnBitmasks.put("isMaster", 128L);
-        columnBitmasks.put("port", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("recid", 2L);
+        columnBitmasks.put("nodeType", 4L);
+        columnBitmasks.put("host", 8L);
+        columnBitmasks.put("hostAddress", 16L);
+        columnBitmasks.put("jmxUri", 32L);
+        columnBitmasks.put("jmxUser", 64L);
+        columnBitmasks.put("jmxPassword", 128L);
+        columnBitmasks.put("isMaster", 256L);
+        columnBitmasks.put("port", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

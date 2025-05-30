@@ -64,8 +64,10 @@ public class ConfigurationsCacheModel implements CacheModel<Configurations>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(21);
-        sb.append("{configId=");
+        StringBundler sb = new StringBundler(23);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", configId=");
         sb.append(configId);
         sb.append(", updatingHost=");
         sb.append(updatingHost);
@@ -94,6 +96,7 @@ public class ConfigurationsCacheModel implements CacheModel<Configurations>, Ext
     public Configurations toEntityModel()
     {
         ConfigurationsImpl configurationsImpl = new ConfigurationsImpl();
+        configurationsImpl.setCompanyId(companyId);
         configurationsImpl.setConfigId(configId);
         if (updatingHost == null)
         {
@@ -154,6 +157,7 @@ public class ConfigurationsCacheModel implements CacheModel<Configurations>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         configId = objectInput.readLong();
         updatingHost = objectInput.readUTF();
         operationIds = objectInput.readUTF();
@@ -170,6 +174,7 @@ public class ConfigurationsCacheModel implements CacheModel<Configurations>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(configId);
         if (updatingHost == null)
         {
@@ -217,6 +222,7 @@ public class ConfigurationsCacheModel implements CacheModel<Configurations>, Ext
         }
     }
 
+    public long companyId;
     public long configId;
     public String updatingHost;
     public String operationIds;

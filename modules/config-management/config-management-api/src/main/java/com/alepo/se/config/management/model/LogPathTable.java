@@ -28,6 +28,7 @@ public class LogPathTable extends BaseTable<LogPathTable>
 {
 
     public static final LogPathTable INSTANCE = new LogPathTable();
+    public final Column<LogPathTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<LogPathTable, Long> recId = createColumn("recid", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<LogPathTable, Long> nodeType = createColumn("nodeType", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<LogPathTable, String> pathName = createColumn("pathName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

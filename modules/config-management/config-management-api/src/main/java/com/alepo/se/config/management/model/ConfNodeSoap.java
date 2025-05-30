@@ -32,6 +32,7 @@ public class ConfNodeSoap implements Serializable
     public static ConfNodeSoap toSoapModel(ConfNode model)
     {
         ConfNodeSoap soapModel = new ConfNodeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecId(model.getRecId());
         soapModel.setNodeType(model.getNodeType());
         soapModel.setHost(model.getHost());
@@ -100,6 +101,18 @@ public class ConfNodeSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRecId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -210,6 +223,7 @@ public class ConfNodeSoap implements Serializable
         _port = port;
     }
 
+    private long _companyId;
     private long _recId;
     private long _nodeType;
     private String _host;

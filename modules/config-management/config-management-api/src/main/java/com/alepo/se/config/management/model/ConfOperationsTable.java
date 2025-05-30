@@ -28,6 +28,7 @@ public class ConfOperationsTable extends BaseTable<ConfOperationsTable>
 {
 
     public static final ConfOperationsTable INSTANCE = new ConfOperationsTable();
+    public final Column<ConfOperationsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ConfOperationsTable, Long> recId = createColumn("recid", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ConfOperationsTable, String> operationName = createColumn("operationName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ConfOperationsTable, String> operationType = createColumn("operationType", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

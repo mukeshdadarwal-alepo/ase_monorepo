@@ -40,6 +40,7 @@ public class DSCNotificationWrapper extends BaseModelWrapper<DSCNotification> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("recId", getRecId());
         attributes.put("configurationId", getConfigurationId());
         attributes.put("nodeId", getNodeId());
@@ -52,6 +53,11 @@ public class DSCNotificationWrapper extends BaseModelWrapper<DSCNotification> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long recId = (Long) attributes.get("recId");
         if (recId != null)
         {
@@ -77,6 +83,18 @@ public class DSCNotificationWrapper extends BaseModelWrapper<DSCNotification> im
         {
             setModifiedData(modifiedData);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this dsc notification.
+     *
+     * @return the company ID of this dsc notification
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -156,6 +174,18 @@ public class DSCNotificationWrapper extends BaseModelWrapper<DSCNotification> im
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this dsc notification.
+     *
+     * @param companyId the company ID of this dsc notification
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

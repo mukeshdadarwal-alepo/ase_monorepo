@@ -1,4 +1,5 @@
 create table TraceConfigurations (
+	companyId LONG,
 	recid LONG not null primary key,
 	attributeName VARCHAR(75) null,
 	attributeValue VARCHAR(75) null,
@@ -10,6 +11,7 @@ create table TraceConfigurations (
 );
 
 create table conffilepaths (
+	companyId LONG,
 	recid LONG not null primary key,
 	nodeType LONG,
 	pathName VARCHAR(75) null,
@@ -21,6 +23,7 @@ create table conffilepaths (
 );
 
 create table configurationnodes (
+	companyId LONG,
 	recid LONG not null primary key,
 	nodeId LONG,
 	svnVersion LONG,
@@ -30,6 +33,7 @@ create table configurationnodes (
 );
 
 create table configurations (
+	companyId LONG,
 	configId LONG not null primary key,
 	updatingHost VARCHAR(75) null,
 	operationIds VARCHAR(75) null,
@@ -43,6 +47,7 @@ create table configurations (
 );
 
 create table confnodes (
+	companyId LONG,
 	recid LONG not null primary key,
 	nodeType LONG,
 	host VARCHAR(75) null,
@@ -55,6 +60,7 @@ create table confnodes (
 );
 
 create table confnodetypes (
+	companyId LONG,
 	recid LONG not null primary key,
 	typeName VARCHAR(75) null,
 	description VARCHAR(75) null,
@@ -63,6 +69,7 @@ create table confnodetypes (
 );
 
 create table confoperations (
+	companyId LONG,
 	recid LONG not null primary key,
 	operationName VARCHAR(75) null,
 	operationType VARCHAR(75) null,
@@ -74,6 +81,7 @@ create table confoperations (
 );
 
 create table dscnotifications (
+	companyId LONG,
 	recid LONG not null primary key,
 	configurationId LONG,
 	nodeId LONG,
@@ -82,6 +90,7 @@ create table dscnotifications (
 );
 
 create table logpaths (
+	companyId LONG,
 	recid LONG not null primary key,
 	nodeType LONG,
 	pathName VARCHAR(75) null,

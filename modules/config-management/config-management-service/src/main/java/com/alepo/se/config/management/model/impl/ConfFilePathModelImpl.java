@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,12 +71,13 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
      * path model instance should use the <code>ConfFilePath</code> interface instead.
      */
     public static final String TABLE_NAME = "conffilepaths";
-    public static final Object[][] TABLE_COLUMNS = {{"recid", Types.BIGINT}, {"nodeType", Types.BIGINT}, {"pathName", Types.VARCHAR},
-            {"path_", Types.VARCHAR}, {"isGlobal", Types.INTEGER}, {"operationIds", Types.VARCHAR}, {"isHidden", Types.INTEGER},
-            {"isSpecial", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"recid", Types.BIGINT}, {"nodeType", Types.BIGINT},
+            {"pathName", Types.VARCHAR}, {"path_", Types.VARCHAR}, {"isGlobal", Types.INTEGER}, {"operationIds", Types.VARCHAR},
+            {"isHidden", Types.INTEGER}, {"isSpecial", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("recid", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("nodeType", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("pathName", Types.VARCHAR);
@@ -85,7 +87,7 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
         TABLE_COLUMNS_MAP.put("isHidden", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("isSpecial", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table conffilepaths (recid LONG not null primary key,nodeType LONG,pathName VARCHAR(75) null,path_ VARCHAR(75) null,isGlobal INTEGER,operationIds VARCHAR(75) null,isHidden INTEGER,isSpecial INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table conffilepaths (companyId LONG,recid LONG not null primary key,nodeType LONG,pathName VARCHAR(75) null,path_ VARCHAR(75) null,isGlobal INTEGER,operationIds VARCHAR(75) null,isHidden INTEGER,isSpecial INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table conffilepaths";
     public static final String ORDER_BY_JPQL = " ORDER BY confFilePath.recId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY conffilepaths.recid ASC";
@@ -96,7 +98,12 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RECID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RECID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -132,6 +139,7 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
             return null;
         }
         ConfFilePath model = new ConfFilePathImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRecId(soapModel.getRecId());
         model.setNodeType(soapModel.getNodeType());
         model.setPathName(soapModel.getPathName());
@@ -286,6 +294,8 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
     {
         Map<String, Function<ConfFilePath, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ConfFilePath, Object>>();
         Map<String, BiConsumer<ConfFilePath, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ConfFilePath, ?>>();
+        attributeGetterFunctions.put("companyId", ConfFilePath::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ConfFilePath, Long>) ConfFilePath::setCompanyId);
         attributeGetterFunctions.put("recId", ConfFilePath::getRecId);
         attributeSetterBiConsumers.put("recId", (BiConsumer<ConfFilePath, Long>) ConfFilePath::setRecId);
         attributeGetterFunctions.put("nodeType", ConfFilePath::getNodeType);
@@ -304,6 +314,36 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
         attributeSetterBiConsumers.put("isSpecial", (BiConsumer<ConfFilePath, Integer>) ConfFilePath::setIsSpecial);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -504,7 +544,7 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ConfFilePath.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ConfFilePath.class.getName(), getPrimaryKey());
     }
 
 
@@ -532,6 +572,7 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
     public Object clone()
     {
         ConfFilePathImpl confFilePathImpl = new ConfFilePathImpl();
+        confFilePathImpl.setCompanyId(getCompanyId());
         confFilePathImpl.setRecId(getRecId());
         confFilePathImpl.setNodeType(getNodeType());
         confFilePathImpl.setPathName(getPathName());
@@ -629,6 +670,7 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
     public CacheModel<ConfFilePath> toCacheModel()
     {
         ConfFilePathCacheModel confFilePathCacheModel = new ConfFilePathCacheModel();
+        confFilePathCacheModel.companyId = getCompanyId();
         confFilePathCacheModel.recId = getRecId();
         confFilePathCacheModel.nodeType = getNodeType();
         confFilePathCacheModel.pathName = getPathName();
@@ -708,6 +750,7 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
         private static final Function<InvocationHandler, ConfFilePath> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _recId;
     private long _nodeType;
     private String _pathName;
@@ -747,6 +790,7 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("recid", _recId);
         _columnOriginalValues.put("nodeType", _nodeType);
         _columnOriginalValues.put("pathName", _pathName);
@@ -777,14 +821,15 @@ public class ConfFilePathModelImpl extends BaseModelImpl<ConfFilePath> implement
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("recid", 1L);
-        columnBitmasks.put("nodeType", 2L);
-        columnBitmasks.put("pathName", 4L);
-        columnBitmasks.put("path_", 8L);
-        columnBitmasks.put("isGlobal", 16L);
-        columnBitmasks.put("operationIds", 32L);
-        columnBitmasks.put("isHidden", 64L);
-        columnBitmasks.put("isSpecial", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("recid", 2L);
+        columnBitmasks.put("nodeType", 4L);
+        columnBitmasks.put("pathName", 8L);
+        columnBitmasks.put("path_", 16L);
+        columnBitmasks.put("isGlobal", 32L);
+        columnBitmasks.put("operationIds", 64L);
+        columnBitmasks.put("isHidden", 128L);
+        columnBitmasks.put("isSpecial", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

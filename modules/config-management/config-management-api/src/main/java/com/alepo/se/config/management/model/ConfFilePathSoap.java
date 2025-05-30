@@ -32,6 +32,7 @@ public class ConfFilePathSoap implements Serializable
     public static ConfFilePathSoap toSoapModel(ConfFilePath model)
     {
         ConfFilePathSoap soapModel = new ConfFilePathSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecId(model.getRecId());
         soapModel.setNodeType(model.getNodeType());
         soapModel.setPathName(model.getPathName());
@@ -99,6 +100,18 @@ public class ConfFilePathSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRecId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -197,6 +210,7 @@ public class ConfFilePathSoap implements Serializable
         _isSpecial = isSpecial;
     }
 
+    private long _companyId;
     private long _recId;
     private long _nodeType;
     private String _pathName;

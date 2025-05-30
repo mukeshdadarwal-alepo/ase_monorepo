@@ -30,6 +30,7 @@ public class ConfigurationNodesTable extends BaseTable<ConfigurationNodesTable>
 {
 
     public static final ConfigurationNodesTable INSTANCE = new ConfigurationNodesTable();
+    public final Column<ConfigurationNodesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ConfigurationNodesTable, Long> recId = createColumn("recid", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ConfigurationNodesTable, Long> nodeId = createColumn("nodeId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ConfigurationNodesTable, Long> svnVersion = createColumn("svnVersion", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

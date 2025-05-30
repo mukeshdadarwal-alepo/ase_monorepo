@@ -13,6 +13,7 @@ package com.alepo.se.config.management.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ConfNodeModel extends BaseModel<ConfNode>
+public interface ConfNodeModel extends BaseModel<ConfNode>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface ConfNodeModel extends BaseModel<ConfNode>
      * @param primaryKey the primary key of this conf node
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this conf node.
+     *
+     * @return the company ID of this conf node
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this conf node.
+     *
+     * @param companyId the company ID of this conf node
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

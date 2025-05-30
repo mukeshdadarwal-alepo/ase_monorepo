@@ -28,6 +28,7 @@ public class ConfNodeTable extends BaseTable<ConfNodeTable>
 {
 
     public static final ConfNodeTable INSTANCE = new ConfNodeTable();
+    public final Column<ConfNodeTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ConfNodeTable, Long> recId = createColumn("recid", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ConfNodeTable, Long> nodeType = createColumn("nodeType", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ConfNodeTable, String> host = createColumn("host", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
