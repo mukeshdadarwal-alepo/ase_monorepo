@@ -12,8 +12,8 @@ package com.alepo.se.crm.subscriber.enums;
  * @author jitendra.jaware
  */
 public enum SubscriberState {
-    UNAPPROVED(0), NOT_STARTED(0), SUSPENDED(0), BLOCKED(6), EXPIRED(0), FINALIZED(5), INACTIVE(0), ACTIVE(0), EXTENDED1(0), EXTENDED2(0), EXTENDED3(
-            0), EXTENDED4(0), EXTENDED5(0), PAYMENTPENDING(7), FREEZE(8), DUNNING(9);
+    UNAPPROVED(0), NOT_STARTED(0), SUSPENDED(0), BLOCKED(6), EXPIRED(0), FINALIZED(5), INACTIVE(0), ACTIVE(0), PAYMENTPENDING(7), FREEZE(8), DUNNING(
+            9);
 
     public Integer getIntValue()
     {
