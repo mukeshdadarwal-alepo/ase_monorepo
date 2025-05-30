@@ -2,11 +2,13 @@
 
 <model-hints>
 	<model name="com.alepo.report.birt.model.ReportRoleMapping">
+		<field name="companyId" type="long" />
 		<field name="mappingIndex" type="long" />
 		<field name="reportIndex" type="long" />
 		<field name="roleId" type="long" />
 	</model>
 	<model name="com.alepo.report.birt.model.Reports">
+		<field name="companyId" type="long" />
 		<field name="reportIndex" type="long" />
 		<field name="reportLanguageKey" type="String" />
 		<field name="rptFileName" type="String" />

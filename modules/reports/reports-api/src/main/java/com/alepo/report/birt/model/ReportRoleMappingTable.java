@@ -28,6 +28,7 @@ public class ReportRoleMappingTable extends BaseTable<ReportRoleMappingTable>
 {
 
     public static final ReportRoleMappingTable INSTANCE = new ReportRoleMappingTable();
+    public final Column<ReportRoleMappingTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ReportRoleMappingTable, Long> mappingIndex = createColumn("mappingIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ReportRoleMappingTable, Long> reportIndex = createColumn("reportIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ReportRoleMappingTable, Long> roleId = createColumn("roleId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

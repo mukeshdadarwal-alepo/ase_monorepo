@@ -12,6 +12,7 @@
 package com.alepo.report.birt.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ReportRoleMappingModel extends BaseModel<ReportRoleMapping>
+public interface ReportRoleMappingModel extends BaseModel<ReportRoleMapping>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface ReportRoleMappingModel extends BaseModel<ReportRoleMapping>
      * @param primaryKey the primary key of this report role mapping
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this report role mapping.
+     *
+     * @return the company ID of this report role mapping
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this report role mapping.
+     *
+     * @param companyId the company ID of this report role mapping
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

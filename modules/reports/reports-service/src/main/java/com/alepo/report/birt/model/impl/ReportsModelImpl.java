@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,12 +71,13 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
      * model instance should use the <code>Reports</code> interface instead.
      */
     public static final String TABLE_NAME = "reports";
-    public static final Object[][] TABLE_COLUMNS = {{"ReportIndex", Types.BIGINT}, {"ReportLanguageKey", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ReportIndex", Types.BIGINT}, {"ReportLanguageKey", Types.VARCHAR},
             {"RptFileName", Types.VARCHAR}, {"TabLanguageKey", Types.VARCHAR}, {"Enabled", Types.BOOLEAN}, {"IconPath", Types.VARCHAR},
             {"LastUpdatedOn", Types.TIMESTAMP}, {"LastUpdatedBy", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ReportIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ReportLanguageKey", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("RptFileName", Types.VARCHAR);
@@ -85,7 +87,7 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
         TABLE_COLUMNS_MAP.put("LastUpdatedOn", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("LastUpdatedBy", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table reports (ReportIndex LONG not null primary key,ReportLanguageKey VARCHAR(75) null,RptFileName VARCHAR(75) null,TabLanguageKey VARCHAR(75) null,Enabled BOOLEAN,IconPath VARCHAR(75) null,LastUpdatedOn DATE null,LastUpdatedBy VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table reports (companyId LONG,ReportIndex LONG not null primary key,ReportLanguageKey VARCHAR(75) null,RptFileName VARCHAR(75) null,TabLanguageKey VARCHAR(75) null,Enabled BOOLEAN,IconPath VARCHAR(75) null,LastUpdatedOn DATE null,LastUpdatedBy VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table reports";
     public static final String ORDER_BY_JPQL = " ORDER BY reports.reportIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY reports.ReportIndex ASC";
@@ -96,7 +98,12 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long REPORTINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long REPORTINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -132,6 +139,7 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
             return null;
         }
         Reports model = new ReportsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setReportIndex(soapModel.getReportIndex());
         model.setReportLanguageKey(soapModel.getReportLanguageKey());
         model.setRptFileName(soapModel.getRptFileName());
@@ -286,6 +294,8 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
     {
         Map<String, Function<Reports, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Reports, Object>>();
         Map<String, BiConsumer<Reports, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Reports, ?>>();
+        attributeGetterFunctions.put("companyId", Reports::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Reports, Long>) Reports::setCompanyId);
         attributeGetterFunctions.put("reportIndex", Reports::getReportIndex);
         attributeSetterBiConsumers.put("reportIndex", (BiConsumer<Reports, Long>) Reports::setReportIndex);
         attributeGetterFunctions.put("reportLanguageKey", Reports::getReportLanguageKey);
@@ -304,6 +314,36 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
         attributeSetterBiConsumers.put("lastUpdatedBy", (BiConsumer<Reports, String>) Reports::setLastUpdatedBy);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -526,7 +566,7 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Reports.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Reports.class.getName(), getPrimaryKey());
     }
 
 
@@ -554,6 +594,7 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
     public Object clone()
     {
         ReportsImpl reportsImpl = new ReportsImpl();
+        reportsImpl.setCompanyId(getCompanyId());
         reportsImpl.setReportIndex(getReportIndex());
         reportsImpl.setReportLanguageKey(getReportLanguageKey());
         reportsImpl.setRptFileName(getRptFileName());
@@ -651,6 +692,7 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
     public CacheModel<Reports> toCacheModel()
     {
         ReportsCacheModel reportsCacheModel = new ReportsCacheModel();
+        reportsCacheModel.companyId = getCompanyId();
         reportsCacheModel.reportIndex = getReportIndex();
         reportsCacheModel.reportLanguageKey = getReportLanguageKey();
         String reportLanguageKey = reportsCacheModel.reportLanguageKey;
@@ -748,6 +790,7 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
         private static final Function<InvocationHandler, Reports> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _reportIndex;
     private String _reportLanguageKey;
     private String _rptFileName;
@@ -787,6 +830,7 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ReportIndex", _reportIndex);
         _columnOriginalValues.put("ReportLanguageKey", _reportLanguageKey);
         _columnOriginalValues.put("RptFileName", _rptFileName);
@@ -823,14 +867,15 @@ public class ReportsModelImpl extends BaseModelImpl<Reports> implements ReportsM
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ReportIndex", 1L);
-        columnBitmasks.put("ReportLanguageKey", 2L);
-        columnBitmasks.put("RptFileName", 4L);
-        columnBitmasks.put("TabLanguageKey", 8L);
-        columnBitmasks.put("Enabled", 16L);
-        columnBitmasks.put("IconPath", 32L);
-        columnBitmasks.put("LastUpdatedOn", 64L);
-        columnBitmasks.put("LastUpdatedBy", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ReportIndex", 2L);
+        columnBitmasks.put("ReportLanguageKey", 4L);
+        columnBitmasks.put("RptFileName", 8L);
+        columnBitmasks.put("TabLanguageKey", 16L);
+        columnBitmasks.put("Enabled", 32L);
+        columnBitmasks.put("IconPath", 64L);
+        columnBitmasks.put("LastUpdatedOn", 128L);
+        columnBitmasks.put("LastUpdatedBy", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

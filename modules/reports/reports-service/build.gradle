@@ -6,6 +6,7 @@ dependencies {
 
 buildService {
 	apiDir = "../reports-api/src/main/java"
+	buildNumberIncrement=false
 }
 
 group = "com.alepo.report.birt"

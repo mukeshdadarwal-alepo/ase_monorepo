@@ -1,10 +1,12 @@
 create table reportrolemapping (
+	companyId LONG,
 	mappingIndex LONG not null primary key,
 	reportIndex LONG,
 	roleId LONG
 );
 
 create table reports (
+	companyId LONG,
 	ReportIndex LONG not null primary key,
 	ReportLanguageKey VARCHAR(75) null,
 	RptFileName VARCHAR(75) null,

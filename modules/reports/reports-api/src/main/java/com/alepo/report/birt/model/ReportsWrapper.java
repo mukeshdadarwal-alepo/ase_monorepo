@@ -41,6 +41,7 @@ public class ReportsWrapper extends BaseModelWrapper<Reports> implements ModelWr
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("reportIndex", getReportIndex());
         attributes.put("reportLanguageKey", getReportLanguageKey());
         attributes.put("rptFileName", getRptFileName());
@@ -56,6 +57,11 @@ public class ReportsWrapper extends BaseModelWrapper<Reports> implements ModelWr
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long reportIndex = (Long) attributes.get("reportIndex");
         if (reportIndex != null)
         {
@@ -96,6 +102,18 @@ public class ReportsWrapper extends BaseModelWrapper<Reports> implements ModelWr
         {
             setLastUpdatedBy(lastUpdatedBy);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this reports.
+     *
+     * @return the company ID of this reports
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -223,6 +241,18 @@ public class ReportsWrapper extends BaseModelWrapper<Reports> implements ModelWr
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this reports.
+     *
+     * @param companyId the company ID of this reports
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -33,6 +33,7 @@ public class ReportsSoap implements Serializable
     public static ReportsSoap toSoapModel(Reports model)
     {
         ReportsSoap soapModel = new ReportsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setReportIndex(model.getReportIndex());
         soapModel.setReportLanguageKey(model.getReportLanguageKey());
         soapModel.setRptFileName(model.getRptFileName());
@@ -100,6 +101,18 @@ public class ReportsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setReportIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -204,6 +217,7 @@ public class ReportsSoap implements Serializable
         _lastUpdatedBy = lastUpdatedBy;
     }
 
+    private long _companyId;
     private long _reportIndex;
     private String _reportLanguageKey;
     private String _rptFileName;
