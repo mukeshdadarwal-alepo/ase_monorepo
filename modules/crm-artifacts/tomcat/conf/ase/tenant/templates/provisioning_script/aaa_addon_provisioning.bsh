@@ -1,0 +1,67 @@
+import com.alepo.se.workflow.handler.*;
+import java.util.Map.Entry;
+
+def aaaclient = restFactory.getClient(targetServerUser, targetServerPassword, "AAA");
+if(basicAuth)
+{
+	aaaclient = restFactory.getClient(targetServerUser, targetServerPassword, "AAA", "Basic");
+}
+
+def AAA_USER_ID="";
+def SERVICE_TRANSACTION_INDEX="";
+def SUBSCRIBERSTATE="";
+def SERVICESTATE="";
+def addUser=false;
+def deleteUser=false;
+def HOOK_OPERATION="";
+
+
+//added requestId for logging transactionId in log4j
+org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
+logger.info("=============================================================="+provisioningParam.get("transactionId"));
+logger.info("Provisioning Script");
+
+aaaclient.addAllParameter(provisioningParam);
+logger.info("The operation is called for "+operationName);
+
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
+SERVICESTATE = provisioningParam.get("SERVICESTATE");
+SUBSCRIBERSTATE=provisioningParam.get("SUBSCRIBERSTATE");
+AAA_USER_ID = provisioningParam.get("USERID");
+aaaclient.addParameter("subscriberId", AAA_USER_ID);
+aaaclient.addParameter("TRANSACTIONID",provisioningParam.get("transactionId"));
+
+if(provisioningParam.get("PROVISIONING_HOOK"))
+{
+	addUser = true;
+	HOOK_OPERATION = "add";
+}
+
+logger.info("Current State of Subscriber: " + SUBSCRIBERSTATE);
+if(SERVICESTATE.equalsIgnoreCase("-1") && !SUBSCRIBERSTATE.equalsIgnoreCase("NOT_STARTED"))
+{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning Skipped as service is in PENDING state");
+}
+//SER-8534 : Unapproved User Provisioning should not happen on AAA EMS
+else if("deleteSubscriber".equalsIgnoreCase(operationName) && SUBSCRIBERSTATE.equalsIgnoreCase("UNAPPROVED"))
+{
+	response.setStatusCode(0);
+    response.setStatusMessage("Provisioning Skipped as Subscriber is in Unapproved state");
+}
+//SER-4902:cancelNotActivatedService operation should skip provisioning
+else if(("cancelNotActivatedService".equalsIgnoreCase(operationName)) ||("blockSubscriberService".equalsIgnoreCase(operationName)) || ("unblockSubscriberService".equalsIgnoreCase(operationName)) || ("ScheduledFreezeJob".equalsIgnoreCase(operationName)) || ("ScheduledUnfreezeJob".equalsIgnoreCase(operationName)))
+{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning is skipped for " + operationName+ " service operation");
+}
+else
+{
+	if(addUser){
+		logger.info("In script file addUser ===================");
+		restResponse = aaaclient.addUser(targetServerURL);
+		logger.info("AAA USER ID ===================::"+AAA_USER_ID);
+	}
+	response.setStatusCode(restResponse.getStatusCode()==200?0:restResponse.getStatusCode());
+	response.setStatusMessage(restResponse.getStatusMessage());
+}
