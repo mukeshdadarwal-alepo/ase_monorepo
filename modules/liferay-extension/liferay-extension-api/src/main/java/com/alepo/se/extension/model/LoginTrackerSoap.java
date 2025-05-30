@@ -32,6 +32,7 @@ public class LoginTrackerSoap implements Serializable
     public static LoginTrackerSoap toSoapModel(LoginTracker model)
     {
         LoginTrackerSoap soapModel = new LoginTrackerSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setLoginTrackerIndex(model.getLoginTrackerIndex());
         soapModel.setEventDate(model.getEventDate());
         soapModel.setUserId(model.getUserId());
@@ -97,6 +98,18 @@ public class LoginTrackerSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setLoginTrackerIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -171,6 +184,7 @@ public class LoginTrackerSoap implements Serializable
         _comments = comments;
     }
 
+    private long _companyId;
     private long _loginTrackerIndex;
     private Date _eventDate;
     private String _userId;

@@ -32,6 +32,7 @@ public class SystemUserExtendedSoap implements Serializable
     public static SystemUserExtendedSoap toSoapModel(SystemUserExtended model)
     {
         SystemUserExtendedSoap soapModel = new SystemUserExtendedSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setUserId(model.getUserId());
         soapModel.setOtpEnabled(model.isOtpEnabled());
         soapModel.setOtpMethod(model.getOtpMethod());
@@ -123,6 +124,18 @@ public class SystemUserExtendedSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setUserId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -527,6 +540,7 @@ public class SystemUserExtendedSoap implements Serializable
         _keycloakId = keycloakId;
     }
 
+    private long _companyId;
     private long _userId;
     private boolean _otpEnabled;
     private String _otpMethod;

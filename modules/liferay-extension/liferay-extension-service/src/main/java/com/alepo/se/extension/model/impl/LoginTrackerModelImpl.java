@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -66,11 +67,12 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
      * tracker model instance should use the <code>LoginTracker</code> interface instead.
      */
     public static final String TABLE_NAME = "logintracker";
-    public static final Object[][] TABLE_COLUMNS = {{"LoginTrackerIndex", Types.BIGINT}, {"EventDate", Types.TIMESTAMP}, {"UserId", Types.VARCHAR},
-            {"Host", Types.VARCHAR}, {"Status", Types.INTEGER}, {"Comments", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"LoginTrackerIndex", Types.BIGINT}, {"EventDate", Types.TIMESTAMP},
+            {"UserId", Types.VARCHAR}, {"Host", Types.VARCHAR}, {"Status", Types.INTEGER}, {"Comments", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("LoginTrackerIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("EventDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("UserId", Types.VARCHAR);
@@ -78,7 +80,7 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
         TABLE_COLUMNS_MAP.put("Status", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("Comments", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table logintracker (LoginTrackerIndex LONG not null primary key,EventDate DATE null,UserId VARCHAR(75) null,Host VARCHAR(75) null,Status INTEGER,Comments VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table logintracker (companyId LONG,LoginTrackerIndex LONG not null primary key,EventDate DATE null,UserId VARCHAR(75) null,Host VARCHAR(75) null,Status INTEGER,Comments VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table logintracker";
     public static final String ORDER_BY_JPQL = " ORDER BY loginTracker.loginTrackerIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY logintracker.LoginTrackerIndex ASC";
@@ -89,7 +91,12 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long LOGINTRACKERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long LOGINTRACKERINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -229,6 +236,8 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
     {
         Map<String, Function<LoginTracker, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<LoginTracker, Object>>();
         Map<String, BiConsumer<LoginTracker, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<LoginTracker, ?>>();
+        attributeGetterFunctions.put("companyId", LoginTracker::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<LoginTracker, Long>) LoginTracker::setCompanyId);
         attributeGetterFunctions.put("loginTrackerIndex", LoginTracker::getLoginTrackerIndex);
         attributeSetterBiConsumers.put("loginTrackerIndex", (BiConsumer<LoginTracker, Long>) LoginTracker::setLoginTrackerIndex);
         attributeGetterFunctions.put("eventDate", LoginTracker::getEventDate);
@@ -243,6 +252,35 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
         attributeSetterBiConsumers.put("comments", (BiConsumer<LoginTracker, String>) LoginTracker::setComments);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -399,7 +437,7 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, LoginTracker.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), LoginTracker.class.getName(), getPrimaryKey());
     }
 
 
@@ -427,6 +465,7 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
     public Object clone()
     {
         LoginTrackerImpl loginTrackerImpl = new LoginTrackerImpl();
+        loginTrackerImpl.setCompanyId(getCompanyId());
         loginTrackerImpl.setLoginTrackerIndex(getLoginTrackerIndex());
         loginTrackerImpl.setEventDate(getEventDate());
         loginTrackerImpl.setUserId(getUserId());
@@ -522,6 +561,7 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
     public CacheModel<LoginTracker> toCacheModel()
     {
         LoginTrackerCacheModel loginTrackerCacheModel = new LoginTrackerCacheModel();
+        loginTrackerCacheModel.companyId = getCompanyId();
         loginTrackerCacheModel.loginTrackerIndex = getLoginTrackerIndex();
         Date eventDate = getEventDate();
         if (eventDate != null)
@@ -607,6 +647,7 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
         private static final Function<InvocationHandler, LoginTracker> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _loginTrackerIndex;
     private Date _eventDate;
     private String _userId;
@@ -644,6 +685,7 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("LoginTrackerIndex", _loginTrackerIndex);
         _columnOriginalValues.put("EventDate", _eventDate);
         _columnOriginalValues.put("UserId", _userId);
@@ -676,12 +718,13 @@ public class LoginTrackerModelImpl extends BaseModelImpl<LoginTracker> implement
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("LoginTrackerIndex", 1L);
-        columnBitmasks.put("EventDate", 2L);
-        columnBitmasks.put("UserId", 4L);
-        columnBitmasks.put("Host", 8L);
-        columnBitmasks.put("Status", 16L);
-        columnBitmasks.put("Comments", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("LoginTrackerIndex", 2L);
+        columnBitmasks.put("EventDate", 4L);
+        columnBitmasks.put("UserId", 8L);
+        columnBitmasks.put("Host", 16L);
+        columnBitmasks.put("Status", 32L);
+        columnBitmasks.put("Comments", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

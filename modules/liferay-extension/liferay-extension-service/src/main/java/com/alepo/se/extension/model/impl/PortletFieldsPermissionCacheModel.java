@@ -62,8 +62,10 @@ public class PortletFieldsPermissionCacheModel implements CacheModel<PortletFiel
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{id=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", id=");
         sb.append(id);
         sb.append(", portletFieldId=");
         sb.append(portletFieldId);
@@ -82,6 +84,7 @@ public class PortletFieldsPermissionCacheModel implements CacheModel<PortletFiel
     public PortletFieldsPermission toEntityModel()
     {
         PortletFieldsPermissionImpl portletFieldsPermissionImpl = new PortletFieldsPermissionImpl();
+        portletFieldsPermissionImpl.setCompanyId(companyId);
         portletFieldsPermissionImpl.setId(id);
         portletFieldsPermissionImpl.setPortletFieldId(portletFieldId);
         if (roleName == null)
@@ -116,6 +119,7 @@ public class PortletFieldsPermissionCacheModel implements CacheModel<PortletFiel
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         id = objectInput.readLong();
         portletFieldId = objectInput.readLong();
         roleName = objectInput.readUTF();
@@ -127,6 +131,7 @@ public class PortletFieldsPermissionCacheModel implements CacheModel<PortletFiel
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(id);
         objectOutput.writeLong(portletFieldId);
         if (roleName == null)
@@ -155,6 +160,7 @@ public class PortletFieldsPermissionCacheModel implements CacheModel<PortletFiel
         }
     }
 
+    public long companyId;
     public long id;
     public long portletFieldId;
     public String roleName;

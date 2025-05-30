@@ -138,19 +138,22 @@ public class PortletFieldsTableUtil
 
 
     /**
-     * Returns all the portlet fields tables where portletName = &#63;.
+     * Returns all the portlet fields tables where portletName = &#63; and companyId =
+     * &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @return the matching portlet fields tables
      */
-    public static List<PortletFieldsTable> findByPortletName(String portletName)
+    public static List<PortletFieldsTable> findByPortletName(String portletName, long companyId)
     {
-        return getPersistence().findByPortletName(portletName);
+        return getPersistence().findByPortletName(portletName, companyId);
     }
 
 
     /**
-     * Returns a range of all the portlet fields tables where portletName = &#63;.
+     * Returns a range of all the portlet fields tables where portletName = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class PortletFieldsTableUtil
      * </p>
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields tables
      * @param end the upper bound of the range of portlet fields tables (not inclusive)
      * @return the range of matching portlet fields tables
      */
-    public static List<PortletFieldsTable> findByPortletName(String portletName, int start, int end)
+    public static List<PortletFieldsTable> findByPortletName(String portletName, long companyId, int start, int end)
     {
-        return getPersistence().findByPortletName(portletName, start, end);
+        return getPersistence().findByPortletName(portletName, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the portlet fields tables where portletName =
-     * &#63;.
+     * Returns an ordered range of all the portlet fields tables where portletName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class PortletFieldsTableUtil
      * </p>
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields tables
      * @param end the upper bound of the range of portlet fields tables (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching portlet fields tables
      */
-    public static List<PortletFieldsTable> findByPortletName(String portletName, int start, int end,
+    public static List<PortletFieldsTable> findByPortletName(String portletName, long companyId, int start, int end,
             OrderByComparator<PortletFieldsTable> orderByComparator)
     {
-        return getPersistence().findByPortletName(portletName, start, end, orderByComparator);
+        return getPersistence().findByPortletName(portletName, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the portlet fields tables where portletName =
-     * &#63;.
+     * Returns an ordered range of all the portlet fields tables where portletName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class PortletFieldsTableUtil
      * </p>
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields tables
      * @param end the upper bound of the range of portlet fields tables (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,118 +232,331 @@ public class PortletFieldsTableUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching portlet fields tables
      */
-    public static List<PortletFieldsTable> findByPortletName(String portletName, int start, int end,
+    public static List<PortletFieldsTable> findByPortletName(String portletName, long companyId, int start, int end,
             OrderByComparator<PortletFieldsTable> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByPortletName(portletName, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByPortletName(portletName, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first portlet fields table in the ordered set where portletName =
-     * &#63;.
+     * Returns the first portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching portlet fields table
      * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
      *             not be found
      */
-    public static PortletFieldsTable findByPortletName_First(String portletName, OrderByComparator<PortletFieldsTable> orderByComparator)
-            throws com.alepo.se.extension.exception.NoSuchPortletFieldsTableException
+    public static PortletFieldsTable findByPortletName_First(String portletName, long companyId,
+            OrderByComparator<PortletFieldsTable> orderByComparator) throws com.alepo.se.extension.exception.NoSuchPortletFieldsTableException
     {
-        return getPersistence().findByPortletName_First(portletName, orderByComparator);
+        return getPersistence().findByPortletName_First(portletName, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first portlet fields table in the ordered set where portletName =
-     * &#63;.
+     * Returns the first portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching portlet fields table, or <code>null</code> if a matching
      *         portlet fields table could not be found
      */
-    public static PortletFieldsTable fetchByPortletName_First(String portletName, OrderByComparator<PortletFieldsTable> orderByComparator)
+    public static PortletFieldsTable fetchByPortletName_First(String portletName, long companyId,
+            OrderByComparator<PortletFieldsTable> orderByComparator)
     {
-        return getPersistence().fetchByPortletName_First(portletName, orderByComparator);
+        return getPersistence().fetchByPortletName_First(portletName, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last portlet fields table in the ordered set where portletName = &#63;.
+     * Returns the last portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching portlet fields table
      * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
      *             not be found
      */
-    public static PortletFieldsTable findByPortletName_Last(String portletName, OrderByComparator<PortletFieldsTable> orderByComparator)
-            throws com.alepo.se.extension.exception.NoSuchPortletFieldsTableException
+    public static PortletFieldsTable findByPortletName_Last(String portletName, long companyId,
+            OrderByComparator<PortletFieldsTable> orderByComparator) throws com.alepo.se.extension.exception.NoSuchPortletFieldsTableException
     {
-        return getPersistence().findByPortletName_Last(portletName, orderByComparator);
+        return getPersistence().findByPortletName_Last(portletName, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last portlet fields table in the ordered set where portletName = &#63;.
+     * Returns the last portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching portlet fields table, or <code>null</code> if a matching
      *         portlet fields table could not be found
      */
-    public static PortletFieldsTable fetchByPortletName_Last(String portletName, OrderByComparator<PortletFieldsTable> orderByComparator)
+    public static PortletFieldsTable fetchByPortletName_Last(String portletName, long companyId,
+            OrderByComparator<PortletFieldsTable> orderByComparator)
     {
-        return getPersistence().fetchByPortletName_Last(portletName, orderByComparator);
+        return getPersistence().fetchByPortletName_Last(portletName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the portlet fields tables before and after the current portlet fields table
-     * in the ordered set where portletName = &#63;.
+     * in the ordered set where portletName = &#63; and companyId = &#63;.
      *
      * @param id the primary key of the current portlet fields table
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next portlet fields table
      * @throws NoSuchPortletFieldsTableException if a portlet fields table with the
      *             primary key could not be found
      */
-    public static PortletFieldsTable[] findByPortletName_PrevAndNext(long id, String portletName,
+    public static PortletFieldsTable[] findByPortletName_PrevAndNext(long id, String portletName, long companyId,
             OrderByComparator<PortletFieldsTable> orderByComparator) throws com.alepo.se.extension.exception.NoSuchPortletFieldsTableException
     {
-        return getPersistence().findByPortletName_PrevAndNext(id, portletName, orderByComparator);
+        return getPersistence().findByPortletName_PrevAndNext(id, portletName, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the portlet fields tables where portletName = &#63; from the database.
+     * Removes all the portlet fields tables where portletName = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      */
-    public static void removeByPortletName(String portletName)
+    public static void removeByPortletName(String portletName, long companyId)
     {
-        getPersistence().removeByPortletName(portletName);
+        getPersistence().removeByPortletName(portletName, companyId);
     }
 
 
     /**
-     * Returns the number of portlet fields tables where portletName = &#63;.
+     * Returns the number of portlet fields tables where portletName = &#63; and companyId
+     * = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @return the number of matching portlet fields tables
      */
-    public static int countByPortletName(String portletName)
+    public static int countByPortletName(String portletName, long companyId)
     {
-        return getPersistence().countByPortletName(portletName);
+        return getPersistence().countByPortletName(portletName, companyId);
+    }
+
+
+    /**
+     * Returns all the portlet fields tables where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching portlet fields tables
+     */
+    public static List<PortletFieldsTable> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the portlet fields tables where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PortletFieldsTableModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields tables
+     * @param end the upper bound of the range of portlet fields tables (not inclusive)
+     * @return the range of matching portlet fields tables
+     */
+    public static List<PortletFieldsTable> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the portlet fields tables where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PortletFieldsTableModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields tables
+     * @param end the upper bound of the range of portlet fields tables (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching portlet fields tables
+     */
+    public static List<PortletFieldsTable> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<PortletFieldsTable> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the portlet fields tables where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PortletFieldsTableModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields tables
+     * @param end the upper bound of the range of portlet fields tables (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching portlet fields tables
+     */
+    public static List<PortletFieldsTable> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<PortletFieldsTable> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching portlet fields table
+     * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
+     *             not be found
+     */
+    public static PortletFieldsTable findByCompanyId_First(long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+            throws com.alepo.se.extension.exception.NoSuchPortletFieldsTableException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching portlet fields table, or <code>null</code> if a matching
+     *         portlet fields table could not be found
+     */
+    public static PortletFieldsTable fetchByCompanyId_First(long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching portlet fields table
+     * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
+     *             not be found
+     */
+    public static PortletFieldsTable findByCompanyId_Last(long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+            throws com.alepo.se.extension.exception.NoSuchPortletFieldsTableException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching portlet fields table, or <code>null</code> if a matching
+     *         portlet fields table could not be found
+     */
+    public static PortletFieldsTable fetchByCompanyId_Last(long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the portlet fields tables before and after the current portlet fields table
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param id the primary key of the current portlet fields table
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next portlet fields table
+     * @throws NoSuchPortletFieldsTableException if a portlet fields table with the
+     *             primary key could not be found
+     */
+    public static PortletFieldsTable[] findByCompanyId_PrevAndNext(long id, long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+            throws com.alepo.se.extension.exception.NoSuchPortletFieldsTableException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(id, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the portlet fields tables where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of portlet fields tables where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching portlet fields tables
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

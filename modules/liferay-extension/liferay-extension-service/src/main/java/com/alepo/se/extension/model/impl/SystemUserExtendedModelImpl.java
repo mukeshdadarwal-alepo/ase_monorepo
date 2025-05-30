@@ -71,18 +71,20 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
      * interface instead.
      */
     public static final String TABLE_NAME = "SystemUserExtended";
-    public static final Object[][] TABLE_COLUMNS = {{"userId", Types.BIGINT}, {"otpEnabled", Types.BOOLEAN}, {"otpMethod", Types.VARCHAR},
-            {"ipBindingOverrideGroup", Types.BOOLEAN}, {"otpOverrideGroup", Types.BOOLEAN}, {"ipBindingType", Types.VARCHAR},
-            {"ipBindingFrom", Types.BIGINT}, {"ipBindingTo", Types.BIGINT}, {"staticIps", Types.VARCHAR}, {"otp", Types.VARCHAR},
-            {"OTPExpirationDate", Types.TIMESTAMP}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR},
-            {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomField6", Types.VARCHAR}, {"CustomField7", Types.VARCHAR},
-            {"CustomField8", Types.VARCHAR}, {"CustomField9", Types.VARCHAR}, {"CustomField10", Types.VARCHAR}, {"CustomNumField1", Types.INTEGER},
-            {"CustomNumField2", Types.INTEGER}, {"CustomNumField3", Types.INTEGER}, {"CustomNumField4", Types.INTEGER},
-            {"CustomNumField5", Types.INTEGER}, {"AffiliateIndex", Types.BIGINT}, {"PushNotificationToken", Types.VARCHAR}, {"Pin", Types.VARCHAR},
-            {"Mobile", Types.BIGINT}, {"DeviceToken", Types.VARCHAR}, {"keycloakId", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"userId", Types.BIGINT}, {"otpEnabled", Types.BOOLEAN},
+            {"otpMethod", Types.VARCHAR}, {"ipBindingOverrideGroup", Types.BOOLEAN}, {"otpOverrideGroup", Types.BOOLEAN},
+            {"ipBindingType", Types.VARCHAR}, {"ipBindingFrom", Types.BIGINT}, {"ipBindingTo", Types.BIGINT}, {"staticIps", Types.VARCHAR},
+            {"otp", Types.VARCHAR}, {"OTPExpirationDate", Types.TIMESTAMP}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
+            {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomField6", Types.VARCHAR},
+            {"CustomField7", Types.VARCHAR}, {"CustomField8", Types.VARCHAR}, {"CustomField9", Types.VARCHAR}, {"CustomField10", Types.VARCHAR},
+            {"CustomNumField1", Types.INTEGER}, {"CustomNumField2", Types.INTEGER}, {"CustomNumField3", Types.INTEGER},
+            {"CustomNumField4", Types.INTEGER}, {"CustomNumField5", Types.INTEGER}, {"AffiliateIndex", Types.BIGINT},
+            {"PushNotificationToken", Types.VARCHAR}, {"Pin", Types.VARCHAR}, {"Mobile", Types.BIGINT}, {"DeviceToken", Types.VARCHAR},
+            {"keycloakId", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("userId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("otpEnabled", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("otpMethod", Types.VARCHAR);
@@ -116,7 +118,7 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
         TABLE_COLUMNS_MAP.put("DeviceToken", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("keycloakId", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table SystemUserExtended (userId LONG not null primary key,otpEnabled BOOLEAN,otpMethod VARCHAR(75) null,ipBindingOverrideGroup BOOLEAN,otpOverrideGroup BOOLEAN,ipBindingType VARCHAR(75) null,ipBindingFrom LONG,ipBindingTo LONG,staticIps VARCHAR(75) null,otp VARCHAR(75) null,OTPExpirationDate DATE null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,AffiliateIndex LONG,PushNotificationToken VARCHAR(75) null,Pin VARCHAR(75) null,Mobile LONG,DeviceToken VARCHAR(75) null,keycloakId VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table SystemUserExtended (companyId LONG,userId LONG not null primary key,otpEnabled BOOLEAN,otpMethod VARCHAR(75) null,ipBindingOverrideGroup BOOLEAN,otpOverrideGroup BOOLEAN,ipBindingType VARCHAR(75) null,ipBindingFrom LONG,ipBindingTo LONG,staticIps VARCHAR(75) null,otp VARCHAR(75) null,OTPExpirationDate DATE null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,AffiliateIndex LONG,PushNotificationToken VARCHAR(75) null,Pin VARCHAR(75) null,Mobile LONG,DeviceToken VARCHAR(75) null,keycloakId VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table SystemUserExtended";
     public static final String ORDER_BY_JPQL = " ORDER BY systemUserExtended.userId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY SystemUserExtended.userId ASC";
@@ -127,17 +129,22 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DEVICETOKEN_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long MOBILE_COLUMN_BITMASK = 2L;
+    public static final long DEVICETOKEN_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERID_COLUMN_BITMASK = 4L;
+    public static final long MOBILE_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long USERID_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -277,6 +284,8 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
     {
         Map<String, Function<SystemUserExtended, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SystemUserExtended, Object>>();
         Map<String, BiConsumer<SystemUserExtended, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SystemUserExtended, ?>>();
+        attributeGetterFunctions.put("companyId", SystemUserExtended::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SystemUserExtended, Long>) SystemUserExtended::setCompanyId);
         attributeGetterFunctions.put("userId", SystemUserExtended::getUserId);
         attributeSetterBiConsumers.put("userId", (BiConsumer<SystemUserExtended, Long>) SystemUserExtended::setUserId);
         attributeGetterFunctions.put("otpEnabled", SystemUserExtended::getOtpEnabled);
@@ -345,6 +354,35 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
         attributeSetterBiConsumers.put("keycloakId", (BiConsumer<SystemUserExtended, String>) SystemUserExtended::setKeycloakId);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1138,7 +1176,7 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SystemUserExtended.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SystemUserExtended.class.getName(), getPrimaryKey());
     }
 
 
@@ -1166,6 +1204,7 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
     public Object clone()
     {
         SystemUserExtendedImpl systemUserExtendedImpl = new SystemUserExtendedImpl();
+        systemUserExtendedImpl.setCompanyId(getCompanyId());
         systemUserExtendedImpl.setUserId(getUserId());
         systemUserExtendedImpl.setOtpEnabled(isOtpEnabled());
         systemUserExtendedImpl.setOtpMethod(getOtpMethod());
@@ -1287,6 +1326,7 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
     public CacheModel<SystemUserExtended> toCacheModel()
     {
         SystemUserExtendedCacheModel systemUserExtendedCacheModel = new SystemUserExtendedCacheModel();
+        systemUserExtendedCacheModel.companyId = getCompanyId();
         systemUserExtendedCacheModel.userId = getUserId();
         systemUserExtendedCacheModel.otpEnabled = isOtpEnabled();
         systemUserExtendedCacheModel.otpMethod = getOtpMethod();
@@ -1477,6 +1517,7 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
         private static final Function<InvocationHandler, SystemUserExtended> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _userId;
     private boolean _otpEnabled;
     private String _otpMethod;
@@ -1540,6 +1581,7 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("userId", _userId);
         _columnOriginalValues.put("otpEnabled", _otpEnabled);
         _columnOriginalValues.put("otpMethod", _otpMethod);
@@ -1613,38 +1655,39 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("userId", 1L);
-        columnBitmasks.put("otpEnabled", 2L);
-        columnBitmasks.put("otpMethod", 4L);
-        columnBitmasks.put("ipBindingOverrideGroup", 8L);
-        columnBitmasks.put("otpOverrideGroup", 16L);
-        columnBitmasks.put("ipBindingType", 32L);
-        columnBitmasks.put("ipBindingFrom", 64L);
-        columnBitmasks.put("ipBindingTo", 128L);
-        columnBitmasks.put("staticIps", 256L);
-        columnBitmasks.put("otp", 512L);
-        columnBitmasks.put("OTPExpirationDate", 1024L);
-        columnBitmasks.put("CustomField1", 2048L);
-        columnBitmasks.put("CustomField2", 4096L);
-        columnBitmasks.put("CustomField3", 8192L);
-        columnBitmasks.put("CustomField4", 16384L);
-        columnBitmasks.put("CustomField5", 32768L);
-        columnBitmasks.put("CustomField6", 65536L);
-        columnBitmasks.put("CustomField7", 131072L);
-        columnBitmasks.put("CustomField8", 262144L);
-        columnBitmasks.put("CustomField9", 524288L);
-        columnBitmasks.put("CustomField10", 1048576L);
-        columnBitmasks.put("CustomNumField1", 2097152L);
-        columnBitmasks.put("CustomNumField2", 4194304L);
-        columnBitmasks.put("CustomNumField3", 8388608L);
-        columnBitmasks.put("CustomNumField4", 16777216L);
-        columnBitmasks.put("CustomNumField5", 33554432L);
-        columnBitmasks.put("AffiliateIndex", 67108864L);
-        columnBitmasks.put("PushNotificationToken", 134217728L);
-        columnBitmasks.put("Pin", 268435456L);
-        columnBitmasks.put("Mobile", 536870912L);
-        columnBitmasks.put("DeviceToken", 1073741824L);
-        columnBitmasks.put("keycloakId", 2147483648L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("userId", 2L);
+        columnBitmasks.put("otpEnabled", 4L);
+        columnBitmasks.put("otpMethod", 8L);
+        columnBitmasks.put("ipBindingOverrideGroup", 16L);
+        columnBitmasks.put("otpOverrideGroup", 32L);
+        columnBitmasks.put("ipBindingType", 64L);
+        columnBitmasks.put("ipBindingFrom", 128L);
+        columnBitmasks.put("ipBindingTo", 256L);
+        columnBitmasks.put("staticIps", 512L);
+        columnBitmasks.put("otp", 1024L);
+        columnBitmasks.put("OTPExpirationDate", 2048L);
+        columnBitmasks.put("CustomField1", 4096L);
+        columnBitmasks.put("CustomField2", 8192L);
+        columnBitmasks.put("CustomField3", 16384L);
+        columnBitmasks.put("CustomField4", 32768L);
+        columnBitmasks.put("CustomField5", 65536L);
+        columnBitmasks.put("CustomField6", 131072L);
+        columnBitmasks.put("CustomField7", 262144L);
+        columnBitmasks.put("CustomField8", 524288L);
+        columnBitmasks.put("CustomField9", 1048576L);
+        columnBitmasks.put("CustomField10", 2097152L);
+        columnBitmasks.put("CustomNumField1", 4194304L);
+        columnBitmasks.put("CustomNumField2", 8388608L);
+        columnBitmasks.put("CustomNumField3", 16777216L);
+        columnBitmasks.put("CustomNumField4", 33554432L);
+        columnBitmasks.put("CustomNumField5", 67108864L);
+        columnBitmasks.put("AffiliateIndex", 134217728L);
+        columnBitmasks.put("PushNotificationToken", 268435456L);
+        columnBitmasks.put("Pin", 536870912L);
+        columnBitmasks.put("Mobile", 1073741824L);
+        columnBitmasks.put("DeviceToken", 2147483648L);
+        columnBitmasks.put("keycloakId", 4294967296L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -1,0 +1,11 @@
+com.alepo.auth.exceptions
+com.alepo.se.extension.constants
+com.alepo.se.extension.exception
+com.alepo.se.extension.model
+com.alepo.se.extension.processor
+com.alepo.se.extension.service
+com.alepo.se.extension.service.persistence
+com.alepo.se.extension.service.wrapper
+com.alepo.se.extension.utils
+com.alepo.se.extension.wrapper
+com.alepo.se.taglib.util

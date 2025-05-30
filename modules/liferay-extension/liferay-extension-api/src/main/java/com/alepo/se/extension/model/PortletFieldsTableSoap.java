@@ -31,6 +31,7 @@ public class PortletFieldsTableSoap implements Serializable
     public static PortletFieldsTableSoap toSoapModel(PortletFieldsTable model)
     {
         PortletFieldsTableSoap soapModel = new PortletFieldsTableSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setId(model.getId());
         soapModel.setPortletName(model.getPortletName());
         soapModel.setControllName(model.getControllName());
@@ -38,6 +39,9 @@ public class PortletFieldsTableSoap implements Serializable
         soapModel.setControllKey(model.getControllKey());
         soapModel.setMandatory(model.isMandatory());
         soapModel.setSystemMandatory(model.isSystemMandatory());
+        soapModel.setHidden(model.isHidden());
+        soapModel.setDeployedOn(model.getDeployedOn());
+
         return soapModel;
     }
 
@@ -97,6 +101,18 @@ public class PortletFieldsTableSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -195,6 +211,37 @@ public class PortletFieldsTableSoap implements Serializable
         _systemMandatory = systemMandatory;
     }
 
+
+    public boolean getHidden()
+    {
+        return _hidden;
+    }
+
+
+    public boolean isHidden()
+    {
+        return _hidden;
+    }
+
+
+    public void setHidden(boolean hidden)
+    {
+        _hidden = hidden;
+    }
+
+
+    public String getDeployedOn()
+    {
+        return _deployedOn;
+    }
+
+
+    public void setDeployedOn(String deployedOn)
+    {
+        _deployedOn = deployedOn;
+    }
+
+    private long _companyId;
     private long _id;
     private String _portletName;
     private String _controllName;
@@ -202,4 +249,6 @@ public class PortletFieldsTableSoap implements Serializable
     private String _controllKey;
     private boolean _mandatory;
     private boolean _systemMandatory;
+    private boolean _hidden;
+    private String _deployedOn;
 }

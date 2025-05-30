@@ -97,6 +97,8 @@ public class FetchRoles
         Map<String, String> portletFieldAttrMap = new ConcurrentSkipListMap<String, String>(String.CASE_INSENSITIVE_ORDER);
         Map<String, String> portletFieldMandatoryMap = new ConcurrentSkipListMap<String, String>(String.CASE_INSENSITIVE_ORDER);
         Map<Long, String> roleMap = new ConcurrentHashMap<Long, String>();
+        // Track hidden fields that are not mandatory
+        Map<String, Boolean> hiddenFieldsMap = new ConcurrentSkipListMap<String, Boolean>(String.CASE_INSENSITIVE_ORDER);
         // String portletNameVar = portletNameSpace.substring(1, portletNameSpace.length()
         // - 1);
         String portletNameVar = portletNameSpace;
@@ -131,6 +133,9 @@ public class FetchRoles
                     if (pd.getMandatory() || pd.getSystemMandatory())
                         flag = true;
                     portletFieldMandatoryMap.put(controllName, (flag) ? " class=\"required\" " : "");
+                    
+                    // Store hidden status for each field - we'll check mandatory status later
+                    hiddenFieldsMap.put(controllName, pd.getHidden());
                 }
             }
             roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
@@ -269,7 +274,18 @@ public class FetchRoles
                 portletFieldAttrMap.put(entry1.getKey() + "display", "");
                 portletFieldAttrMap.put(entry1.getKey() + "readonly", "");
                 portletFieldAttrMap.put(entry1.getKey() + "disabled", "");
-                if ("H".equals(entry1.getValue()))
+                
+                // Check if field is mandatory to prevent hiding
+                String mandatoryValue = portletFieldMandatoryMap.get(entry1.getKey());
+                boolean isMandatory = (mandatoryValue != null && mandatoryValue.contains("required"));
+                
+                // Check if field is marked as hidden in DB and if it's not mandatory
+                if (hiddenFieldsMap.containsKey(entry1.getKey()) && hiddenFieldsMap.get(entry1.getKey()) && !isMandatory) 
+                {
+                    portletFieldAttrMap.put(entry1.getKey() + "display", " style=\"display: none;\" ");
+                }
+                // If not overridden by hidden attribute, apply normal permission-based visibility
+                else if ("H".equals(entry1.getValue()) && !isMandatory)
                 {
                     portletFieldAttrMap.put(entry1.getKey() + "display", " style=\"display: none;\" ");
                 }

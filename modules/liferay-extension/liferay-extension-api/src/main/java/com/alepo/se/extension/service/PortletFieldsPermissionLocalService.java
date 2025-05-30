@@ -11,6 +11,7 @@
  */
 package com.alepo.se.extension.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.extension.model.PortletFieldsPermission;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface PortletFieldsPermissionLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -237,6 +238,20 @@ public interface PortletFieldsPermissionLocalService extends BaseLocalService, P
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Retrieves a list of PortletFieldsPermission objects associated with a given portlet
+     * name and role name. This method is used to determine the permissions that a certain
+     * role has on the fields of a specific portlet. It queries the underlying storage for
+     * the permissions and returns them.
+     *
+     * @param portletName The name of the portlet for which permissions are being queried.
+     * @param roleName The name of the role for which permissions are being queried.
+     * @return A list of PortletFieldsPermission objects representing the permissions
+     *         found, or an empty list if no permissions are associated with the given
+     *         parameters.
+     * @throws SystemException If there is an issue accessing the data
+     *             store. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<PortletFieldsPermission> getByPortletNameAndRoleName(String portletName, String roleName) throws SystemException;
 

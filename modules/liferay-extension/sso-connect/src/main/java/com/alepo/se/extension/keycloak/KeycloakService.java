@@ -78,4 +78,10 @@ public interface KeycloakService
 
 
     AccessToken verifyToken(String tokenString) throws AlepoCustomException;
+
+
+    boolean createRealm(String newRealmName);
+
+
+    String getClientSecret(String realmName);
 }

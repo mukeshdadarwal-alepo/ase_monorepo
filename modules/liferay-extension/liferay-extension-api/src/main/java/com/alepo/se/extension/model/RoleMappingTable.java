@@ -28,6 +28,7 @@ public class RoleMappingTable extends BaseTable<RoleMappingTable>
 {
 
     public static final RoleMappingTable INSTANCE = new RoleMappingTable();
+    public final Column<RoleMappingTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RoleMappingTable, Long> mappingIndex = createColumn("mappingIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<RoleMappingTable, String> parentRole = createColumn("parentRole", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<RoleMappingTable, String> childRole = createColumn("childRole", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

@@ -43,6 +43,7 @@ public class PortletFieldsPermissionWrapper extends BaseModelWrapper<PortletFiel
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("id", getId());
         attributes.put("portletFieldId", getPortletFieldId());
         attributes.put("roleName", getRoleName());
@@ -55,6 +56,11 @@ public class PortletFieldsPermissionWrapper extends BaseModelWrapper<PortletFiel
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long id = (Long) attributes.get("id");
         if (id != null)
         {
@@ -80,6 +86,18 @@ public class PortletFieldsPermissionWrapper extends BaseModelWrapper<PortletFiel
         {
             setPortletName(portletName);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this portlet fields permission.
+     *
+     * @return the company ID of this portlet fields permission
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -159,6 +177,18 @@ public class PortletFieldsPermissionWrapper extends BaseModelWrapper<PortletFiel
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this portlet fields permission.
+     *
+     * @param companyId the company ID of this portlet fields permission
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

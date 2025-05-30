@@ -31,6 +31,7 @@ public class PortletFieldsPermissionSoap implements Serializable
     public static PortletFieldsPermissionSoap toSoapModel(PortletFieldsPermission model)
     {
         PortletFieldsPermissionSoap soapModel = new PortletFieldsPermissionSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setId(model.getId());
         soapModel.setPortletFieldId(model.getPortletFieldId());
         soapModel.setRoleName(model.getRoleName());
@@ -98,6 +99,18 @@ public class PortletFieldsPermissionSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getId()
     {
         return _id;
@@ -157,6 +170,7 @@ public class PortletFieldsPermissionSoap implements Serializable
         _portletName = portletName;
     }
 
+    private long _companyId;
     private long _id;
     private long _portletFieldId;
     private String _roleName;

@@ -41,6 +41,7 @@ public class AnnouncementWrapper extends BaseModelWrapper<Announcement> implemen
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("announcementId", getAnnouncementId());
         attributes.put("createDate", getCreateDate());
         attributes.put("modifyDate", getModifyDate());
@@ -59,6 +60,11 @@ public class AnnouncementWrapper extends BaseModelWrapper<Announcement> implemen
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long announcementId = (Long) attributes.get("announcementId");
         if (announcementId != null)
         {
@@ -138,6 +144,18 @@ public class AnnouncementWrapper extends BaseModelWrapper<Announcement> implemen
     public String getCategory()
     {
         return model.getCategory();
+    }
+
+
+    /**
+     * Returns the company ID of this announcement.
+     *
+     * @return the company ID of this announcement
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -302,6 +320,18 @@ public class AnnouncementWrapper extends BaseModelWrapper<Announcement> implemen
     public void setCategory(String category)
     {
         model.setCategory(category);
+    }
+
+
+    /**
+     * Sets the company ID of this announcement.
+     *
+     * @param companyId the company ID of this announcement
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

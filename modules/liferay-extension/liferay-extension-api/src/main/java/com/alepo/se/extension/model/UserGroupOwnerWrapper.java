@@ -40,6 +40,7 @@ public class UserGroupOwnerWrapper extends BaseModelWrapper<UserGroupOwner> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("userGroupIdIndex", getUserGroupIdIndex());
         attributes.put("userGroupId", getUserGroupId());
         attributes.put("userId", getUserId());
@@ -50,6 +51,11 @@ public class UserGroupOwnerWrapper extends BaseModelWrapper<UserGroupOwner> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long userGroupIdIndex = (Long) attributes.get("userGroupIdIndex");
         if (userGroupIdIndex != null)
         {
@@ -65,6 +71,18 @@ public class UserGroupOwnerWrapper extends BaseModelWrapper<UserGroupOwner> impl
         {
             setUserId(userId);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this user group owner.
+     *
+     * @return the company ID of this user group owner
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -132,6 +150,18 @@ public class UserGroupOwnerWrapper extends BaseModelWrapper<UserGroupOwner> impl
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this user group owner.
+     *
+     * @param companyId the company ID of this user group owner
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

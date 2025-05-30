@@ -30,6 +30,7 @@ public class SystemUserExtendedTable extends BaseTable<SystemUserExtendedTable>
 {
 
     public static final SystemUserExtendedTable INSTANCE = new SystemUserExtendedTable();
+    public final Column<SystemUserExtendedTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SystemUserExtendedTable, Long> userId = createColumn("userId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SystemUserExtendedTable, Boolean> otpEnabled = createColumn("otpEnabled", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
     public final Column<SystemUserExtendedTable, String> otpMethod = createColumn("otpMethod", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

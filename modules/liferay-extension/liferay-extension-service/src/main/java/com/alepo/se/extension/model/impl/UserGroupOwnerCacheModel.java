@@ -62,8 +62,10 @@ public class UserGroupOwnerCacheModel implements CacheModel<UserGroupOwner>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{userGroupIdIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", userGroupIdIndex=");
         sb.append(userGroupIdIndex);
         sb.append(", userGroupId=");
         sb.append(userGroupId);
@@ -78,6 +80,7 @@ public class UserGroupOwnerCacheModel implements CacheModel<UserGroupOwner>, Ext
     public UserGroupOwner toEntityModel()
     {
         UserGroupOwnerImpl userGroupOwnerImpl = new UserGroupOwnerImpl();
+        userGroupOwnerImpl.setCompanyId(companyId);
         userGroupOwnerImpl.setUserGroupIdIndex(userGroupIdIndex);
         userGroupOwnerImpl.setUserGroupId(userGroupId);
         userGroupOwnerImpl.setUserId(userId);
@@ -89,6 +92,7 @@ public class UserGroupOwnerCacheModel implements CacheModel<UserGroupOwner>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         userGroupIdIndex = objectInput.readLong();
         userGroupId = objectInput.readLong();
         userId = objectInput.readLong();
@@ -98,11 +102,13 @@ public class UserGroupOwnerCacheModel implements CacheModel<UserGroupOwner>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(userGroupIdIndex);
         objectOutput.writeLong(userGroupId);
         objectOutput.writeLong(userId);
     }
 
+    public long companyId;
     public long userGroupIdIndex;
     public long userGroupId;
     public long userId;

@@ -40,6 +40,7 @@ public class RoleMappingWrapper extends BaseModelWrapper<RoleMapping> implements
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("mappingIndex", getMappingIndex());
         attributes.put("parentRole", getParentRole());
         attributes.put("childRole", getChildRole());
@@ -56,6 +57,11 @@ public class RoleMappingWrapper extends BaseModelWrapper<RoleMapping> implements
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long mappingIndex = (Long) attributes.get("mappingIndex");
         if (mappingIndex != null)
         {
@@ -113,6 +119,18 @@ public class RoleMappingWrapper extends BaseModelWrapper<RoleMapping> implements
     public String getChildRole()
     {
         return model.getChildRole();
+    }
+
+
+    /**
+     * Returns the company ID of this role mapping.
+     *
+     * @return the company ID of this role mapping
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -253,6 +271,18 @@ public class RoleMappingWrapper extends BaseModelWrapper<RoleMapping> implements
     public void setChildRole(String childRole)
     {
         model.setChildRole(childRole);
+    }
+
+
+    /**
+     * Sets the company ID of this role mapping.
+     *
+     * @param companyId the company ID of this role mapping
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

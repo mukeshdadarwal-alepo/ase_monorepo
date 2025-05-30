@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -64,12 +65,13 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
      * mapping model instance should use the <code>RoleMapping</code> interface instead.
      */
     public static final String TABLE_NAME = "rolemapping";
-    public static final Object[][] TABLE_COLUMNS = {{"mappingIndex", Types.BIGINT}, {"parentRole", Types.VARCHAR}, {"childRole", Types.VARCHAR},
-            {"otpEnabled", Types.BOOLEAN}, {"otpMethod", Types.VARCHAR}, {"ipBindingType", Types.VARCHAR}, {"ipBindingFrom", Types.BIGINT},
-            {"ipBindingTo", Types.BIGINT}, {"staticIps", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"mappingIndex", Types.BIGINT}, {"parentRole", Types.VARCHAR},
+            {"childRole", Types.VARCHAR}, {"otpEnabled", Types.BOOLEAN}, {"otpMethod", Types.VARCHAR}, {"ipBindingType", Types.VARCHAR},
+            {"ipBindingFrom", Types.BIGINT}, {"ipBindingTo", Types.BIGINT}, {"staticIps", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("mappingIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("parentRole", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("childRole", Types.VARCHAR);
@@ -80,7 +82,7 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
         TABLE_COLUMNS_MAP.put("ipBindingTo", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("staticIps", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table rolemapping (mappingIndex LONG not null primary key,parentRole VARCHAR(75) null,childRole VARCHAR(75) null,otpEnabled BOOLEAN,otpMethod VARCHAR(75) null,ipBindingType VARCHAR(75) null,ipBindingFrom LONG,ipBindingTo LONG,staticIps VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table rolemapping (companyId LONG,mappingIndex LONG not null primary key,parentRole VARCHAR(75) null,childRole VARCHAR(75) null,otpEnabled BOOLEAN,otpMethod VARCHAR(75) null,ipBindingType VARCHAR(75) null,ipBindingFrom LONG,ipBindingTo LONG,staticIps VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table rolemapping";
     public static final String ORDER_BY_JPQL = " ORDER BY roleMapping.mappingIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY rolemapping.mappingIndex ASC";
@@ -91,7 +93,12 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long MAPPINGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long MAPPINGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -231,6 +238,8 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
     {
         Map<String, Function<RoleMapping, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RoleMapping, Object>>();
         Map<String, BiConsumer<RoleMapping, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RoleMapping, ?>>();
+        attributeGetterFunctions.put("companyId", RoleMapping::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RoleMapping, Long>) RoleMapping::setCompanyId);
         attributeGetterFunctions.put("mappingIndex", RoleMapping::getMappingIndex);
         attributeSetterBiConsumers.put("mappingIndex", (BiConsumer<RoleMapping, Long>) RoleMapping::setMappingIndex);
         attributeGetterFunctions.put("parentRole", RoleMapping::getParentRole);
@@ -251,6 +260,35 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
         attributeSetterBiConsumers.put("staticIps", (BiConsumer<RoleMapping, String>) RoleMapping::setStaticIps);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -482,7 +520,7 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, RoleMapping.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), RoleMapping.class.getName(), getPrimaryKey());
     }
 
 
@@ -510,6 +548,7 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
     public Object clone()
     {
         RoleMappingImpl roleMappingImpl = new RoleMappingImpl();
+        roleMappingImpl.setCompanyId(getCompanyId());
         roleMappingImpl.setMappingIndex(getMappingIndex());
         roleMappingImpl.setParentRole(getParentRole());
         roleMappingImpl.setChildRole(getChildRole());
@@ -608,6 +647,7 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
     public CacheModel<RoleMapping> toCacheModel()
     {
         RoleMappingCacheModel roleMappingCacheModel = new RoleMappingCacheModel();
+        roleMappingCacheModel.companyId = getCompanyId();
         roleMappingCacheModel.mappingIndex = getMappingIndex();
         roleMappingCacheModel.parentRole = getParentRole();
         String parentRole = roleMappingCacheModel.parentRole;
@@ -698,6 +738,7 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
         private static final Function<InvocationHandler, RoleMapping> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _mappingIndex;
     private String _parentRole;
     private String _childRole;
@@ -737,6 +778,7 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("mappingIndex", _mappingIndex);
         _columnOriginalValues.put("parentRole", _parentRole);
         _columnOriginalValues.put("childRole", _childRole);
@@ -760,15 +802,16 @@ public class RoleMappingModelImpl extends BaseModelImpl<RoleMapping> implements 
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("mappingIndex", 1L);
-        columnBitmasks.put("parentRole", 2L);
-        columnBitmasks.put("childRole", 4L);
-        columnBitmasks.put("otpEnabled", 8L);
-        columnBitmasks.put("otpMethod", 16L);
-        columnBitmasks.put("ipBindingType", 32L);
-        columnBitmasks.put("ipBindingFrom", 64L);
-        columnBitmasks.put("ipBindingTo", 128L);
-        columnBitmasks.put("staticIps", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("mappingIndex", 2L);
+        columnBitmasks.put("parentRole", 4L);
+        columnBitmasks.put("childRole", 8L);
+        columnBitmasks.put("otpEnabled", 16L);
+        columnBitmasks.put("otpMethod", 32L);
+        columnBitmasks.put("ipBindingType", 64L);
+        columnBitmasks.put("ipBindingFrom", 128L);
+        columnBitmasks.put("ipBindingTo", 256L);
+        columnBitmasks.put("staticIps", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

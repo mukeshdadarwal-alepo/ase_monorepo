@@ -97,18 +97,23 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
         httpSession.setAttribute("accessToken", accessToken);
         LOG.debug("OIDC Access token: {}", accessToken);
         String refreshToken = null;
-        try {
+        try
+        {
             refreshToken = openIdConnectSession.getRefreshTokenValue();
-            if (refreshToken != null && !refreshToken.isEmpty()) {
+            if (refreshToken != null && !refreshToken.isEmpty())
+            {
                 httpSession.setAttribute("refreshToken", refreshToken);
                 LOG.debug("OIDC Refresh token stored in session");
-            } else {
+            }
+            else
+            {
                 LOG.debug("OIDC Refresh token is null or empty");
             }
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             LOG.warn("Error retrieving refresh token from OIDC session: {}", e.getMessage());
         }
-
         try
         {
             User user = _portal.getUser(lifecycleEvent.getRequest());

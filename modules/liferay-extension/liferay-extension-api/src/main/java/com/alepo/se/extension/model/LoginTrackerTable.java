@@ -30,6 +30,7 @@ public class LoginTrackerTable extends BaseTable<LoginTrackerTable>
 {
 
     public static final LoginTrackerTable INSTANCE = new LoginTrackerTable();
+    public final Column<LoginTrackerTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<LoginTrackerTable, Long> loginTrackerIndex = createColumn("LoginTrackerIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<LoginTrackerTable, Date> eventDate = createColumn("EventDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<LoginTrackerTable, String> userId = createColumn("UserId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

@@ -16,6 +16,7 @@ dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly project(":modules:administrator:administrator-api")
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	compileOnly project(":modules:automation")
 	extraLibs fileTree("./lib") {include "*.jar"}
 	configurations.compile.extendsFrom(configurations.extraLibs)
 	//

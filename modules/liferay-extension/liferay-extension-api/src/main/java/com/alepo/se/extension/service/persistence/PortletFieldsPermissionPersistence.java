@@ -44,18 +44,19 @@ public interface PortletFieldsPermissionPersistence extends BasePersistence<Port
      */
     /**
      * Returns all the portlet fields permissions where portletName = &#63; and roleName =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @return the matching portlet fields permissions
      */
-    public java.util.List<PortletFieldsPermission> findByPortletNameAndRoleName(String portletName, String roleName);
+    public java.util.List<PortletFieldsPermission> findByPortletNameAndRoleName(String portletName, String roleName, long companyId);
 
 
     /**
      * Returns a range of all the portlet fields permissions where portletName = &#63; and
-     * roleName = &#63;.
+     * roleName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -71,17 +72,19 @@ public interface PortletFieldsPermissionPersistence extends BasePersistence<Port
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields permissions
      * @param end the upper bound of the range of portlet fields permissions (not
      *            inclusive)
      * @return the range of matching portlet fields permissions
      */
-    public java.util.List<PortletFieldsPermission> findByPortletNameAndRoleName(String portletName, String roleName, int start, int end);
+    public java.util.List<PortletFieldsPermission> findByPortletNameAndRoleName(String portletName, String roleName, long companyId, int start,
+            int end);
 
 
     /**
      * Returns an ordered range of all the portlet fields permissions where portletName =
-     * &#63; and roleName = &#63;.
+     * &#63; and roleName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -97,6 +100,7 @@ public interface PortletFieldsPermissionPersistence extends BasePersistence<Port
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields permissions
      * @param end the upper bound of the range of portlet fields permissions (not
      *            inclusive)
@@ -104,13 +108,13 @@ public interface PortletFieldsPermissionPersistence extends BasePersistence<Port
      *            <code>null</code>)
      * @return the ordered range of matching portlet fields permissions
      */
-    public java.util.List<PortletFieldsPermission> findByPortletNameAndRoleName(String portletName, String roleName, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator);
+    public java.util.List<PortletFieldsPermission> findByPortletNameAndRoleName(String portletName, String roleName, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the portlet fields permissions where portletName =
-     * &#63; and roleName = &#63;.
+     * &#63; and roleName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -126,6 +130,7 @@ public interface PortletFieldsPermissionPersistence extends BasePersistence<Port
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields permissions
      * @param end the upper bound of the range of portlet fields permissions (not
      *            inclusive)
@@ -134,111 +139,304 @@ public interface PortletFieldsPermissionPersistence extends BasePersistence<Port
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching portlet fields permissions
      */
-    public java.util.List<PortletFieldsPermission> findByPortletNameAndRoleName(String portletName, String roleName, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator, boolean useFinderCache);
+    public java.util.List<PortletFieldsPermission> findByPortletNameAndRoleName(String portletName, String roleName, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first portlet fields permission in the ordered set where portletName =
-     * &#63; and roleName = &#63;.
+     * &#63; and roleName = &#63; and companyId = &#63;.
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching portlet fields permission
      * @throws NoSuchPortletFieldsPermissionException if a matching portlet fields
      *             permission could not be found
      */
-    public PortletFieldsPermission findByPortletNameAndRoleName_First(String portletName, String roleName,
+    public PortletFieldsPermission findByPortletNameAndRoleName_First(String portletName, String roleName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator)
             throws NoSuchPortletFieldsPermissionException;
 
 
     /**
      * Returns the first portlet fields permission in the ordered set where portletName =
-     * &#63; and roleName = &#63;.
+     * &#63; and roleName = &#63; and companyId = &#63;.
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching portlet fields permission, or <code>null</code> if a
      *         matching portlet fields permission could not be found
      */
-    public PortletFieldsPermission fetchByPortletNameAndRoleName_First(String portletName, String roleName,
+    public PortletFieldsPermission fetchByPortletNameAndRoleName_First(String portletName, String roleName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator);
 
 
     /**
      * Returns the last portlet fields permission in the ordered set where portletName =
-     * &#63; and roleName = &#63;.
+     * &#63; and roleName = &#63; and companyId = &#63;.
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching portlet fields permission
      * @throws NoSuchPortletFieldsPermissionException if a matching portlet fields
      *             permission could not be found
      */
-    public PortletFieldsPermission findByPortletNameAndRoleName_Last(String portletName, String roleName,
+    public PortletFieldsPermission findByPortletNameAndRoleName_Last(String portletName, String roleName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator)
             throws NoSuchPortletFieldsPermissionException;
 
 
     /**
      * Returns the last portlet fields permission in the ordered set where portletName =
-     * &#63; and roleName = &#63;.
+     * &#63; and roleName = &#63; and companyId = &#63;.
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching portlet fields permission, or <code>null</code> if a
      *         matching portlet fields permission could not be found
      */
-    public PortletFieldsPermission fetchByPortletNameAndRoleName_Last(String portletName, String roleName,
+    public PortletFieldsPermission fetchByPortletNameAndRoleName_Last(String portletName, String roleName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator);
 
 
     /**
      * Returns the portlet fields permissions before and after the current portlet fields
-     * permission in the ordered set where portletName = &#63; and roleName = &#63;.
+     * permission in the ordered set where portletName = &#63; and roleName = &#63; and
+     * companyId = &#63;.
      *
      * @param id the primary key of the current portlet fields permission
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next portlet fields permission
      * @throws NoSuchPortletFieldsPermissionException if a portlet fields permission with
      *             the primary key could not be found
      */
-    public PortletFieldsPermission[] findByPortletNameAndRoleName_PrevAndNext(long id, String portletName, String roleName,
+    public PortletFieldsPermission[] findByPortletNameAndRoleName_PrevAndNext(long id, String portletName, String roleName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator)
             throws NoSuchPortletFieldsPermissionException;
 
 
     /**
      * Removes all the portlet fields permissions where portletName = &#63; and roleName =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      */
-    public void removeByPortletNameAndRoleName(String portletName, String roleName);
+    public void removeByPortletNameAndRoleName(String portletName, String roleName, long companyId);
 
 
     /**
      * Returns the number of portlet fields permissions where portletName = &#63; and
-     * roleName = &#63;.
+     * roleName = &#63; and companyId = &#63;.
      *
      * @param portletName the portlet name
      * @param roleName the role name
+     * @param companyId the company ID
      * @return the number of matching portlet fields permissions
      */
-    public int countByPortletNameAndRoleName(String portletName, String roleName);
+    public int countByPortletNameAndRoleName(String portletName, String roleName, long companyId);
+
+
+    /**
+     * Returns all the portlet fields permissions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching portlet fields permissions
+     */
+    public java.util.List<PortletFieldsPermission> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the portlet fields permissions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PortletFieldsPermissionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields permissions
+     * @param end the upper bound of the range of portlet fields permissions (not
+     *            inclusive)
+     * @return the range of matching portlet fields permissions
+     */
+    public java.util.List<PortletFieldsPermission> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the portlet fields permissions where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PortletFieldsPermissionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields permissions
+     * @param end the upper bound of the range of portlet fields permissions (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching portlet fields permissions
+     */
+    public java.util.List<PortletFieldsPermission> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the portlet fields permissions where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PortletFieldsPermissionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields permissions
+     * @param end the upper bound of the range of portlet fields permissions (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching portlet fields permissions
+     */
+    public java.util.List<PortletFieldsPermission> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first portlet fields permission in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching portlet fields permission
+     * @throws NoSuchPortletFieldsPermissionException if a matching portlet fields
+     *             permission could not be found
+     */
+    public PortletFieldsPermission findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator)
+            throws NoSuchPortletFieldsPermissionException;
+
+
+    /**
+     * Returns the first portlet fields permission in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching portlet fields permission, or <code>null</code> if a
+     *         matching portlet fields permission could not be found
+     */
+    public PortletFieldsPermission fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator);
+
+
+    /**
+     * Returns the last portlet fields permission in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching portlet fields permission
+     * @throws NoSuchPortletFieldsPermissionException if a matching portlet fields
+     *             permission could not be found
+     */
+    public PortletFieldsPermission findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator)
+            throws NoSuchPortletFieldsPermissionException;
+
+
+    /**
+     * Returns the last portlet fields permission in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching portlet fields permission, or <code>null</code> if a
+     *         matching portlet fields permission could not be found
+     */
+    public PortletFieldsPermission fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator);
+
+
+    /**
+     * Returns the portlet fields permissions before and after the current portlet fields
+     * permission in the ordered set where companyId = &#63;.
+     *
+     * @param id the primary key of the current portlet fields permission
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next portlet fields permission
+     * @throws NoSuchPortletFieldsPermissionException if a portlet fields permission with
+     *             the primary key could not be found
+     */
+    public PortletFieldsPermission[] findByCompanyId_PrevAndNext(long id, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsPermission> orderByComparator)
+            throws NoSuchPortletFieldsPermissionException;
+
+
+    /**
+     * Removes all the portlet fields permissions where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of portlet fields permissions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching portlet fields permissions
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

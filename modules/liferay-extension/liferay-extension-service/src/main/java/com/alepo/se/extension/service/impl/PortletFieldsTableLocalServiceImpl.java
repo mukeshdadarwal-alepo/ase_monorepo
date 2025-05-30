@@ -4,6 +4,7 @@ import com.alepo.se.extension.model.PortletFieldsTable;
 import com.alepo.se.extension.service.base.PortletFieldsTableLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -48,6 +49,6 @@ public class PortletFieldsTableLocalServiceImpl extends PortletFieldsTableLocalS
      */
     public List<PortletFieldsTable> getByPortletName(String portletName) throws SystemException
     {
-        return portletFieldsTablePersistence.findByPortletName(portletName);
+        return portletFieldsTablePersistence.findByPortletName(portletName, CompanyThreadLocal.getCompanyId());
     }
 }

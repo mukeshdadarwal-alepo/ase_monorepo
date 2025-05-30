@@ -52,4 +52,6 @@ public interface LiferayExtensionErrorKeys extends BasicErrorCodes
     public static final String KEY_MOBILE_NUMBER_ALREADY_EXISTS_ERROR = "MOBILE_NUMBER_ALREADY_EXISTS";
     public static final String KEY_VALIDATE_PHONE_NUMBER = "VALIDATE_PHONE_NUMBER";
     public static final String KEY_FAILED_TO_UPDATE_PASSWORD = "FAILED_TO_UPDATE_PASSWORD";
+    public static final String KEY_FAILED_TO_ADD_TENANT = "FAILED_TO_ADD_TENANT";
+    public static final String KEY_FAILED_TO_UPDATE_TENANT = "FAILED_TO_UPDATE_TENANT";
 }

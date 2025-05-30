@@ -40,6 +40,7 @@ public class UserGroupExtendedWrapper extends BaseModelWrapper<UserGroupExtended
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("userGroupId", getUserGroupId());
         attributes.put("email", getEmail());
         return attributes;
@@ -49,6 +50,11 @@ public class UserGroupExtendedWrapper extends BaseModelWrapper<UserGroupExtended
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long userGroupId = (Long) attributes.get("userGroupId");
         if (userGroupId != null)
         {
@@ -59,6 +65,18 @@ public class UserGroupExtendedWrapper extends BaseModelWrapper<UserGroupExtended
         {
             setEmail(email);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this user group extended.
+     *
+     * @return the company ID of this user group extended
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -102,6 +120,18 @@ public class UserGroupExtendedWrapper extends BaseModelWrapper<UserGroupExtended
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this user group extended.
+     *
+     * @param companyId the company ID of this user group extended
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
