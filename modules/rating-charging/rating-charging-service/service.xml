@@ -5,30 +5,45 @@
 	<namespace>ratingcharging</namespace>
 	<!-- PLPMembers -->
 	<entity name="PLPMembers" table="plpmembers" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="subscriptionIndex" type="long" db-name="SubscriptionIndex" primary="true" />
 		<column name="plpMember" type="String" db-name="plpMember"  />
 		<column name="plpMemberExpiry" type="Date" db-name="ExpiryDate"/>
 		<column name="serviceTransactionIndex" type="long" db-name="ServiceTransactionIndex" primary="true"/>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
-	
 	<!-- rating-charging -->
 	<entity name="PublicHolidays" table="publicholidays"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="publicHolidayIndex" type="long" primary="true"
 			db-name="PublicHolidayIndex" />  <!--Not Null -->
 		<column name="holidayTitle" type="String" db-name="HolidayTitle" /> <!--Not Null -->
 		<column name="holidayDate" type="Date" db-name="HolidayDate" />
 		<column name="holidayPolicyIndex" type="int" db-name="HolidayPolicyIndex" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="HolidayPolicy" table="holidaypolicy"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="holidayPolicyIndex" type="long" primary="true"
 			db-name="HolidayPolicyIndex" />
 		<column name="holidayPolicyName" type="String" db-name="HolidayPolicyName" />
 		<column name="description" type="String" db-name="Description" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ZoneRateNames" table="zoneratenames"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="zoneRateID" type="long" primary="true" db-name="ZoneRateID" />
 		<column name="zoneRateName" type="String" db-name="ZoneRateName" />
 		<column name="zoneRateDescription" type="String" db-name="ZoneRateDescription"
@@ -37,10 +52,16 @@
 		<column name="isRoute" type="int" db-name="IsRoute" />
 		<finder return-type="ZoneRateNames" name="ZoneRateName">
 			<finder-column name="zoneRateName" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ZoneRates" table="zonerates" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="zoneRateID" type="long" primary="true" db-name="ZoneRateID" />
 		<column name="numberPrefix" type="String" db-name="NumberPrefix"
 			primary="true" />
@@ -56,30 +77,50 @@
 		<column name="timeBillingMetaGroupIndex" type="int"
 			db-name="TimeBillingMetaGroupIndex" />
 		<column name="destinationBanks" type="String" db-name="DestinationBanks" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="CUG" table="cug" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="cugIndex" type="long" db-name="CugIndex" />
 		<column name="cugId" type="String" primary="true" db-name="CugId" />
 		<column name="ratingIdentifier" type="String" db-name="RatingIdentifier" />
 		<column name="billingGroupId" type="Integer" db-name="BillingGroupId" />
 		<column name="cugDescription" type="String" db-name="CugDescription" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="CUGMembers" table="cugmembers" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="cugId" type="String" db-name="CugId" primary="true" />
 		<column name="msisdnNumber" type="String" db-name="MsisdnNumber"
 			primary="true" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="RateReferenceTables" table="ratereferencetables"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="rateReferenceTableIndex" type="long" primary="true"
 			db-name="RateReferenceTableIndex" />
 		<column name="referenceTableName" type="String" db-name="ReferenceTableName" />
 		<column name="description" type="String" db-name="Description" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ChargeableEvent" table="ChargeableEvent"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="chargeableEventIndex" type="long" primary="true"
 			db-name="ChargeableEventIndex" />
 		<column name="eventName" type="String" db-name="EventName" />
@@ -107,9 +148,14 @@
 		<column name="createdBy" type="int" db-name="CreatedBy" />
 		<column name="lastUpdatedOn" type="Date" db-name="LastUpdatedOn" />
 		<column name="lastUpdatedBy" type="int" db-name="LastUpdatedBy" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="Sessions" table="sessions" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="sessionId" type="String" primary="true" />
 		<column name="originHost" type="String" />
 		<column name="destinationHost" type="String" />
@@ -121,11 +167,16 @@
 		<column name="subscriptionIndex" type="long" />
 		<column name="destinationRealm" type="String" />
 		<column name="chargeLabel" type="String" />
-		<column name="acculumulatedBanks" type="String" />		
+		<column name="acculumulatedBanks" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="RatePlan" table="rateplan" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="ratePlanIndex" type="long" primary="true"
 			db-name="RatePlanIndex" />
 		<column name="name" type="String" db-name="Name" />
@@ -158,11 +209,17 @@
 		<finder return-type="RatePlan" name="RatePlanByNameAndIdentifiers">
 			<finder-column name="ratingGroupIdentifier" />
 			<finder-column name="serviceIdentifier" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="RatePlanPeriod" table="rateplanperiod"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="ratePlanIndex" type="int" primary="true" db-name="RatePlanIndex" />
 		<column name="daysInWeek" type="int" primary="true" db-name="DaysInWeek" />
 		<column name="startTime" type="int" primary="true" db-name="StartTime" />
@@ -191,11 +248,17 @@
 		<column name="ratePlanPeriodIndex" type="int" db-name="RatePlanPeriodIndex" />
 		<finder return-type="Collection" name="RatePlanPeriodByRatePlanIndex">
 			<finder-column name="ratePlanIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="TieredTariffPolicy" table="TieredTariffPolicy"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="tieredTariffPolicyIndex" type="long" primary="true"
 			db-name="TieredTariffPolicyIndex" />
 		<column name="name" type="String" db-name="Name" />
@@ -211,10 +274,15 @@
 		<column name="usageAccumulator" type="String" db-name="UsageAccumulator" />
 		<column name="serviceUnitType" type="String" db-name="ServiceUnitType" />
 		<column name="isPcrf" type="int" db-name="IsPcrf" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="TieredTariff" table="TieredTariff" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="tieredTariffIndex" type="long" primary="true"
 			db-name="TieredTariffIndex" />
 		<column name="tieredTariffPolicyIndex" type="int"
@@ -225,10 +293,15 @@
 		<column name="ratePlanIndex" type="int" db-name="RatePlanIndex" />
 		<column name="fixedCharge" type="double" db-name="FixedCharge" />
 		<column name="bankForFixedCharge" type="int" db-name="BankForFixedCharge" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="Subscriptions" table="subscriptions"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="subscriptionIndex" type="long" primary="true" />
 		<column name="msisdn" type="String" convert-null="false" />
 		<column name="imsi" type="String" convert-null="false" />
@@ -239,7 +312,7 @@
 		<column name="subscriptionCategory" type="String" />
 		<column name="subscriptionTokens" type="String" />
 		<column name="ratingTokens" type="String" />
-		<column name="priorityTokens" type="String" />		
+		<column name="priorityTokens" type="String" />
 		<column name="emailAddress" type="String" />
 		<column name="mobile" type="String" />
 		<column name="customField1" type="String" />
@@ -268,10 +341,15 @@
 		<column name="barringStatus" type="int" db-name="barringStatus" />
 		<column name="upbCharge" type="boolean" db-name="UPBCharge" />
 		<column name="subscriptionActive" type="int" db-name="subscriptionActive" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="MessageAttributes" table="messageattributes"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="messageAttributeIndex" type="long" primary="true" />
 		<column name="applicationInterface" type="String" />
 		<column name="attributeName" type="String" />
@@ -282,32 +360,47 @@
 		<column name="isParent" type="boolean" />
 		<column name="formId" type="int" />
 		<column name="valueInputControl" type="int" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="BankTypes" table="banktypes" local-service="true" cache-enabled="true">
-		<column name="bankTypeIndex" type="long" primary="true" />
-		<column name="bankName" type="String" />
-		<column name="bankDescription" type="String" />
-		<column name="bankCategory" type="int" />
-		<column name="serviceUnitType" type="String" db-name="ServiceUnitType" />
-		<column name="isActive" type="int" />
-		<column name="isSharedBank" type="boolean" />
-		<column name="creditLimitTokenLabel" type="String"
-			convert-null="false" />
-		<column name="usageMonitorKey" type="String" />
-		<column name="glCodeForOverageUsage" type="int"
-			db-name="GLCodeForOverageUsage" />
-		<column name="isExternalBank" type="int" db-name="IsExternalBank" />
-		<finder return-type="bankCategory" name="BankCategory">
-			<finder-column name="bankTypeIndex" />
-		</finder>
-		<finder return-type="BankTypes" name="BankName">
-			<finder-column name="bankName" />
-		</finder>
-		<finder return-type="Collection" name="Status">
-			<finder-column name="isActive" />
-		</finder>
-		<finder return-type="Collection" name="BankTypesByCategory">
-			<finder-column name="bankCategory" />
-		</finder>
-	</entity>
+        <!-- Add companyId as the first column after primary key -->
+        <column name="companyId" type="long"/>
+        <column name="bankTypeIndex" type="long" primary="true" />
+        <column name="bankName" type="String" />
+        <column name="bankDescription" type="String" />
+        <column name="bankCategory" type="int" />
+        <column name="serviceUnitType" type="String" db-name="ServiceUnitType" />
+        <column name="isActive" type="int" />
+        <column name="isSharedBank" type="boolean" />
+        <column name="creditLimitTokenLabel" type="String" convert-null="false" />
+        <column name="usageMonitorKey" type="String" />
+        <column name="glCodeForOverageUsage" type="int" db-name="GLCodeForOverageUsage" />
+        <column name="isExternalBank" type="int" db-name="IsExternalBank" />
+
+        <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+
+        <!-- Existing finders -->
+        <finder return-type="bankCategory" name="BankCategory">
+            <finder-column name="bankTypeIndex" />
+            <finder-column name="companyId" />
+        </finder>
+        <finder return-type="BankTypes" name="BankName">
+            <finder-column name="bankName" />
+            <finder-column name="companyId" />
+        </finder>
+        <finder return-type="Collection" name="Status">
+            <finder-column name="isActive" />
+            <finder-column name="companyId" />
+        </finder>
+        <finder return-type="Collection" name="BankTypesByCategory">
+            <finder-column name="bankCategory" />
+            <finder-column name="companyId" />
+        </finder>
+    </entity>
 </service-builder>

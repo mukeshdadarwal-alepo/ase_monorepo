@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.rc.service;
 
 import com.alepo.se.crm.rc.model.ZoneRates;
@@ -23,330 +26,278 @@ import java.io.Serializable;
 
 import java.util.List;
 
-
 /**
  * Provides the local service utility for ZoneRates. This utility wraps
- * <code>com.alepo.se.crm.rc.service.impl.ZoneRatesLocalServiceImpl</code> and is an
- * access point for service operations in application layer code running on the local
- * server. Methods of this service will not have security checks based on the propagated
- * JAAS credentials because this service can only be accessed from within the same VM.
+ * <code>com.alepo.se.crm.rc.service.impl.ZoneRatesLocalServiceImpl</code> and
+ * is an access point for service operations in application layer code running
+ * on the local server. Methods of this service will not have security checks
+ * based on the propagated JAAS credentials because this service can only be
+ * accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see ZoneRatesLocalService
  * @generated
  */
-public class ZoneRatesLocalServiceUtil
-{
+public class ZoneRatesLocalServiceUtil {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never modify this class directly. Add custom service methods to
-     * <code>com.alepo.se.crm.rc.service.impl.ZoneRatesLocalServiceImpl</code> and rerun
-     * ServiceBuilder to regenerate this class.
-     */
-    /**
-     * Adds the zone rates to the database. Also notifies the appropriate model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect ZoneRatesLocalServiceImpl for overloaded
-     * versions of the method. If provided, use these entry points to the API, as the
-     * implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param zoneRates the zone rates
-     * @return the zone rates that was added
-     */
-    public static ZoneRates addZoneRates(ZoneRates zoneRates)
-    {
-        return getService().addZoneRates(zoneRates);
-    }
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.rc.service.impl.ZoneRatesLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
+	 */
 
+	/**
+	 * Adds the zone rates to the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect ZoneRatesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param zoneRates the zone rates
+	 * @return the zone rates that was added
+	 */
+	public static ZoneRates addZoneRates(ZoneRates zoneRates) {
+		return getService().addZoneRates(zoneRates);
+	}
 
-    /**
-     * @throws PortalException
-     */
-    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
-    {
-        return getService().createPersistedModel(primaryKeyObj);
-    }
+	/**
+	 * @throws PortalException
+	 */
+	public static PersistedModel createPersistedModel(
+			Serializable primaryKeyObj)
+		throws PortalException {
 
+		return getService().createPersistedModel(primaryKeyObj);
+	}
 
-    /**
-     * Creates a new zone rates with the primary key. Does not add the zone rates to the
-     * database.
-     *
-     * @param zoneRatesPK the primary key for the new zone rates
-     * @return the new zone rates
-     */
-    public static ZoneRates createZoneRates(com.alepo.se.crm.rc.service.persistence.ZoneRatesPK zoneRatesPK)
-    {
-        return getService().createZoneRates(zoneRatesPK);
-    }
+	/**
+	 * Creates a new zone rates with the primary key. Does not add the zone rates to the database.
+	 *
+	 * @param zoneRatesPK the primary key for the new zone rates
+	 * @return the new zone rates
+	 */
+	public static ZoneRates createZoneRates(
+		com.alepo.se.crm.rc.service.persistence.ZoneRatesPK zoneRatesPK) {
 
+		return getService().createZoneRates(zoneRatesPK);
+	}
 
-    /**
-     * @throws PortalException
-     */
-    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
-    {
-        return getService().deletePersistedModel(persistedModel);
-    }
+	/**
+	 * @throws PortalException
+	 */
+	public static PersistedModel deletePersistedModel(
+			PersistedModel persistedModel)
+		throws PortalException {
 
+		return getService().deletePersistedModel(persistedModel);
+	}
 
-    /**
-     * Deletes the zone rates from the database. Also notifies the appropriate model
-     * listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect ZoneRatesLocalServiceImpl for overloaded
-     * versions of the method. If provided, use these entry points to the API, as the
-     * implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param zoneRates the zone rates
-     * @return the zone rates that was removed
-     */
-    public static ZoneRates deleteZoneRates(ZoneRates zoneRates)
-    {
-        return getService().deleteZoneRates(zoneRates);
-    }
+	/**
+	 * Deletes the zone rates from the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect ZoneRatesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param zoneRates the zone rates
+	 * @return the zone rates that was removed
+	 */
+	public static ZoneRates deleteZoneRates(ZoneRates zoneRates) {
+		return getService().deleteZoneRates(zoneRates);
+	}
 
+	/**
+	 * Deletes the zone rates with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect ZoneRatesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param zoneRatesPK the primary key of the zone rates
+	 * @return the zone rates that was removed
+	 * @throws PortalException if a zone rates with the primary key could not be found
+	 */
+	public static ZoneRates deleteZoneRates(
+			com.alepo.se.crm.rc.service.persistence.ZoneRatesPK zoneRatesPK)
+		throws PortalException {
 
-    /**
-     * Deletes the zone rates with the primary key from the database. Also notifies the
-     * appropriate model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect ZoneRatesLocalServiceImpl for overloaded
-     * versions of the method. If provided, use these entry points to the API, as the
-     * implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param zoneRatesPK the primary key of the zone rates
-     * @return the zone rates that was removed
-     * @throws PortalException if a zone rates with the primary key could not be found
-     */
-    public static ZoneRates deleteZoneRates(com.alepo.se.crm.rc.service.persistence.ZoneRatesPK zoneRatesPK) throws PortalException
-    {
-        return getService().deleteZoneRates(zoneRatesPK);
-    }
+		return getService().deleteZoneRates(zoneRatesPK);
+	}
 
+	public static <T> T dslQuery(DSLQuery dslQuery) {
+		return getService().dslQuery(dslQuery);
+	}
 
-    public static <T> T dslQuery(DSLQuery dslQuery)
-    {
-        return getService().dslQuery(dslQuery);
-    }
+	public static DynamicQuery dynamicQuery() {
+		return getService().dynamicQuery();
+	}
 
+	/**
+	 * Performs a dynamic query on the database and returns the matching rows.
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @return the matching rows
+	 */
+	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
+		return getService().dynamicQuery(dynamicQuery);
+	}
 
-    public static DynamicQuery dynamicQuery()
-    {
-        return getService().dynamicQuery();
-    }
+	/**
+	 * Performs a dynamic query on the database and returns a range of the matching rows.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.ZoneRatesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @param start the lower bound of the range of model instances
+	 * @param end the upper bound of the range of model instances (not inclusive)
+	 * @return the range of matching rows
+	 */
+	public static <T> List<T> dynamicQuery(
+		DynamicQuery dynamicQuery, int start, int end) {
 
+		return getService().dynamicQuery(dynamicQuery, start, end);
+	}
 
-    /**
-     * Performs a dynamic query on the database and returns the matching rows.
-     *
-     * @param dynamicQuery the dynamic query
-     * @return the matching rows
-     */
-    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
-    {
-        return getService().dynamicQuery(dynamicQuery);
-    }
+	/**
+	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.ZoneRatesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @param start the lower bound of the range of model instances
+	 * @param end the upper bound of the range of model instances (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching rows
+	 */
+	public static <T> List<T> dynamicQuery(
+		DynamicQuery dynamicQuery, int start, int end,
+		OrderByComparator<T> orderByComparator) {
 
+		return getService().dynamicQuery(
+			dynamicQuery, start, end, orderByComparator);
+	}
 
-    /**
-     * Performs a dynamic query on the database and returns a range of the matching rows.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
-     * full result set. If <code>orderByComparator</code> is specified, then the query
-     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
-     * then the query will include the default ORDER BY logic from
-     * <code>com.alepo.se.crm.rc.model.impl.ZoneRatesModelImpl</code>.
-     * </p>
-     *
-     * @param dynamicQuery the dynamic query
-     * @param start the lower bound of the range of model instances
-     * @param end the upper bound of the range of model instances (not inclusive)
-     * @return the range of matching rows
-     */
-    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
-    {
-        return getService().dynamicQuery(dynamicQuery, start, end);
-    }
+	/**
+	 * Returns the number of rows matching the dynamic query.
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @return the number of rows matching the dynamic query
+	 */
+	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
+		return getService().dynamicQueryCount(dynamicQuery);
+	}
 
+	/**
+	 * Returns the number of rows matching the dynamic query.
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @param projection the projection to apply to the query
+	 * @return the number of rows matching the dynamic query
+	 */
+	public static long dynamicQueryCount(
+		DynamicQuery dynamicQuery,
+		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
-    /**
-     * Performs a dynamic query on the database and returns an ordered range of the
-     * matching rows.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
-     * full result set. If <code>orderByComparator</code> is specified, then the query
-     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
-     * then the query will include the default ORDER BY logic from
-     * <code>com.alepo.se.crm.rc.model.impl.ZoneRatesModelImpl</code>.
-     * </p>
-     *
-     * @param dynamicQuery the dynamic query
-     * @param start the lower bound of the range of model instances
-     * @param end the upper bound of the range of model instances (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching rows
-     */
-    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
-    {
-        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
-    }
+		return getService().dynamicQueryCount(dynamicQuery, projection);
+	}
 
+	public static ZoneRates fetchZoneRates(
+		com.alepo.se.crm.rc.service.persistence.ZoneRatesPK zoneRatesPK) {
 
-    /**
-     * Returns the number of rows matching the dynamic query.
-     *
-     * @param dynamicQuery the dynamic query
-     * @return the number of rows matching the dynamic query
-     */
-    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
-    {
-        return getService().dynamicQueryCount(dynamicQuery);
-    }
+		return getService().fetchZoneRates(zoneRatesPK);
+	}
 
+	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
+		getActionableDynamicQuery() {
 
-    /**
-     * Returns the number of rows matching the dynamic query.
-     *
-     * @param dynamicQuery the dynamic query
-     * @param projection the projection to apply to the query
-     * @return the number of rows matching the dynamic query
-     */
-    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
-    {
-        return getService().dynamicQueryCount(dynamicQuery, projection);
-    }
+		return getService().getActionableDynamicQuery();
+	}
 
+	public static
+		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
+			getIndexableActionableDynamicQuery() {
 
-    public static ZoneRates fetchZoneRates(com.alepo.se.crm.rc.service.persistence.ZoneRatesPK zoneRatesPK)
-    {
-        return getService().fetchZoneRates(zoneRatesPK);
-    }
+		return getService().getIndexableActionableDynamicQuery();
+	}
 
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	public static String getOSGiServiceIdentifier() {
+		return getService().getOSGiServiceIdentifier();
+	}
 
-    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
-    {
-        return getService().getActionableDynamicQuery();
-    }
+	/**
+	 * @throws PortalException
+	 */
+	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
+		throws PortalException {
 
+		return getService().getPersistedModel(primaryKeyObj);
+	}
 
-    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
-    {
-        return getService().getIndexableActionableDynamicQuery();
-    }
+	/**
+	 * Returns the zone rates with the primary key.
+	 *
+	 * @param zoneRatesPK the primary key of the zone rates
+	 * @return the zone rates
+	 * @throws PortalException if a zone rates with the primary key could not be found
+	 */
+	public static ZoneRates getZoneRates(
+			com.alepo.se.crm.rc.service.persistence.ZoneRatesPK zoneRatesPK)
+		throws PortalException {
 
+		return getService().getZoneRates(zoneRatesPK);
+	}
 
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    public static String getOSGiServiceIdentifier()
-    {
-        return getService().getOSGiServiceIdentifier();
-    }
+	/**
+	 * Returns a range of all the zone rateses.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.ZoneRatesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of zone rateses
+	 * @param end the upper bound of the range of zone rateses (not inclusive)
+	 * @return the range of zone rateses
+	 */
+	public static List<ZoneRates> getZoneRateses(int start, int end) {
+		return getService().getZoneRateses(start, end);
+	}
 
+	/**
+	 * Returns the number of zone rateses.
+	 *
+	 * @return the number of zone rateses
+	 */
+	public static int getZoneRatesesCount() {
+		return getService().getZoneRatesesCount();
+	}
 
-    /**
-     * @throws PortalException
-     */
-    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
-    {
-        return getService().getPersistedModel(primaryKeyObj);
-    }
+	/**
+	 * Updates the zone rates in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect ZoneRatesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param zoneRates the zone rates
+	 * @return the zone rates that was updated
+	 */
+	public static ZoneRates updateZoneRates(ZoneRates zoneRates) {
+		return getService().updateZoneRates(zoneRates);
+	}
 
+	public static ZoneRatesLocalService getService() {
+		return _service;
+	}
 
-    /**
-     * Returns the zone rates with the primary key.
-     *
-     * @param zoneRatesPK the primary key of the zone rates
-     * @return the zone rates
-     * @throws PortalException if a zone rates with the primary key could not be found
-     */
-    public static ZoneRates getZoneRates(com.alepo.se.crm.rc.service.persistence.ZoneRatesPK zoneRatesPK) throws PortalException
-    {
-        return getService().getZoneRates(zoneRatesPK);
-    }
+	private static volatile ZoneRatesLocalService _service;
 
-
-    /**
-     * Returns a range of all the zone rateses.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
-     * full result set. If <code>orderByComparator</code> is specified, then the query
-     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
-     * then the query will include the default ORDER BY logic from
-     * <code>com.alepo.se.crm.rc.model.impl.ZoneRatesModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of zone rateses
-     * @param end the upper bound of the range of zone rateses (not inclusive)
-     * @return the range of zone rateses
-     */
-    public static List<ZoneRates> getZoneRateses(int start, int end)
-    {
-        return getService().getZoneRateses(start, end);
-    }
-
-
-    /**
-     * Returns the number of zone rateses.
-     *
-     * @return the number of zone rateses
-     */
-    public static int getZoneRatesesCount()
-    {
-        return getService().getZoneRatesesCount();
-    }
-
-
-    /**
-     * Updates the zone rates in the database or adds it if it does not yet exist. Also
-     * notifies the appropriate model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect ZoneRatesLocalServiceImpl for overloaded
-     * versions of the method. If provided, use these entry points to the API, as the
-     * implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param zoneRates the zone rates
-     * @return the zone rates that was updated
-     */
-    public static ZoneRates updateZoneRates(ZoneRates zoneRates)
-    {
-        return getService().updateZoneRates(zoneRates);
-    }
-
-
-    public static ZoneRatesLocalService getService()
-    {
-        return _service;
-    }
-
-    private static volatile ZoneRatesLocalService _service;
 }
