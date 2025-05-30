@@ -40,6 +40,7 @@ public class AffiliateHierarchyWrapper extends BaseModelWrapper<AffiliateHierarc
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("affiliateIndex", getAffiliateIndex());
         attributes.put("affiliateName", getAffiliateName());
         attributes.put("parentAffiliateIndex", getParentAffiliateIndex());
@@ -55,6 +56,11 @@ public class AffiliateHierarchyWrapper extends BaseModelWrapper<AffiliateHierarc
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long affiliateIndex = (Long) attributes.get("affiliateIndex");
         if (affiliateIndex != null)
         {
@@ -131,6 +137,18 @@ public class AffiliateHierarchyWrapper extends BaseModelWrapper<AffiliateHierarc
     public String getChildHierarchyData()
     {
         return model.getChildHierarchyData();
+    }
+
+
+    /**
+     * Returns the company ID of this affiliate hierarchy.
+     *
+     * @return the company ID of this affiliate hierarchy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -246,6 +264,18 @@ public class AffiliateHierarchyWrapper extends BaseModelWrapper<AffiliateHierarc
     public void setChildHierarchyData(String childHierarchyData)
     {
         model.setChildHierarchyData(childHierarchyData);
+    }
+
+
+    /**
+     * Sets the company ID of this affiliate hierarchy.
+     *
+     * @param companyId the company ID of this affiliate hierarchy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

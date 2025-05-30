@@ -32,6 +32,7 @@ public class AffiliateHierarchySoap implements Serializable
     public static AffiliateHierarchySoap toSoapModel(AffiliateHierarchy model)
     {
         AffiliateHierarchySoap soapModel = new AffiliateHierarchySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAffiliateIndex(model.getAffiliateIndex());
         soapModel.setAffiliateName(model.getAffiliateName());
         soapModel.setParentAffiliateIndex(model.getParentAffiliateIndex());
@@ -99,6 +100,18 @@ public class AffiliateHierarchySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAffiliateIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -197,6 +210,7 @@ public class AffiliateHierarchySoap implements Serializable
         _childHierarchyData = childHierarchyData;
     }
 
+    private long _companyId;
     private long _affiliateIndex;
     private String _affiliateName;
     private Long _parentAffiliateIndex;

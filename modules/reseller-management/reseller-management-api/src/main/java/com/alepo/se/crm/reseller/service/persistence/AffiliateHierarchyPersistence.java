@@ -42,364 +42,399 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the affiliate hierarchies where parentAffiliateIndex = &#63;.
+     * Returns all the affiliate hierarchies where parentAffiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex);
+    public java.util.List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId);
 
 
     /**
-     * Returns a range of all the affiliate hierarchies where parentAffiliateIndex =
+     * Returns a range of all the affiliate hierarchies where parentAffiliateIndex = &#63;
+     * and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where
+     * parentAffiliateIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where
+     * parentAffiliateIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
+     * = &#63; and companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public AffiliateHierarchy findByParentAffiliateIndex_First(Long parentAffiliateIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
+     * = &#63; and companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public AffiliateHierarchy fetchByParentAffiliateIndex_First(Long parentAffiliateIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
+     * = &#63; and companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public AffiliateHierarchy findByParentAffiliateIndex_Last(Long parentAffiliateIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
+     * = &#63; and companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public AffiliateHierarchy fetchByParentAffiliateIndex_Last(Long parentAffiliateIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where parentAffiliateIndex = &#63; and companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    public AffiliateHierarchy[] findByParentAffiliateIndex_PrevAndNext(long affiliateIndex, Long parentAffiliateIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+
+
+    /**
+     * Removes all the affiliate hierarchies where parentAffiliateIndex = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     */
+    public void removeByParentAffiliateIndex(Long parentAffiliateIndex, long companyId);
+
+
+    /**
+     * Returns the number of affiliate hierarchies where parentAffiliateIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
+     * @return the number of matching affiliate hierarchies
+     */
+    public int countByParentAffiliateIndex(Long parentAffiliateIndex, long companyId);
+
+
+    /**
+     * Returns all the affiliate hierarchies where isRoot = &#63; and companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @return the matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId);
+
+
+    /**
+     * Returns a range of all the affiliate hierarchies where isRoot = &#63; and companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public AffiliateHierarchy findByIsRoot_First(Boolean isRoot, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public AffiliateHierarchy fetchByIsRoot_First(Boolean isRoot, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public AffiliateHierarchy findByIsRoot_Last(Boolean isRoot, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public AffiliateHierarchy fetchByIsRoot_Last(Boolean isRoot, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where isRoot = &#63; and companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param isRoot the is root
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    public AffiliateHierarchy[] findByIsRoot_PrevAndNext(long affiliateIndex, Boolean isRoot, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+
+
+    /**
+     * Removes all the affiliate hierarchies where isRoot = &#63; and companyId = &#63;
+     * from the database.
+     *
+     * @param isRoot the is root
+     * @param companyId the company ID
+     */
+    public void removeByIsRoot(Boolean isRoot, long companyId);
+
+
+    /**
+     * Returns the number of affiliate hierarchies where isRoot = &#63; and companyId =
      * &#63;.
      *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @return the range of matching affiliate hierarchies
-     */
-    public java.util.List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, int start, int end);
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public java.util.List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public java.util.List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public AffiliateHierarchy findByParentAffiliateIndex_First(Long parentAffiliateIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public AffiliateHierarchy fetchByParentAffiliateIndex_First(Long parentAffiliateIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public AffiliateHierarchy findByParentAffiliateIndex_Last(Long parentAffiliateIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public AffiliateHierarchy fetchByParentAffiliateIndex_Last(Long parentAffiliateIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
-
-
-    /**
-     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where parentAffiliateIndex = &#63;.
-     *
-     * @param affiliateIndex the primary key of the current affiliate hierarchy
-     * @param parentAffiliateIndex the parent affiliate index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
-     *             key could not be found
-     */
-    public AffiliateHierarchy[] findByParentAffiliateIndex_PrevAndNext(long affiliateIndex, Long parentAffiliateIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
-
-
-    /**
-     * Removes all the affiliate hierarchies where parentAffiliateIndex = &#63; from the
-     * database.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
-     */
-    public void removeByParentAffiliateIndex(Long parentAffiliateIndex);
-
-
-    /**
-     * Returns the number of affiliate hierarchies where parentAffiliateIndex = &#63;.
-     *
-     * @param parentAffiliateIndex the parent affiliate index
+     * @param isRoot the is root
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
-    public int countByParentAffiliateIndex(Long parentAffiliateIndex);
+    public int countByIsRoot(Boolean isRoot, long companyId);
 
 
     /**
-     * Returns all the affiliate hierarchies where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @return the matching affiliate hierarchies
-     */
-    public java.util.List<AffiliateHierarchy> findByIsRoot(Boolean isRoot);
-
-
-    /**
-     * Returns a range of all the affiliate hierarchies where isRoot = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param isRoot the is root
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @return the range of matching affiliate hierarchies
-     */
-    public java.util.List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, int start, int end);
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param isRoot the is root
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public java.util.List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
-
-
-    /**
-     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
-     * </p>
-     *
-     * @param isRoot the is root
-     * @param start the lower bound of the range of affiliate hierarchies
-     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching affiliate hierarchies
-     */
-    public java.util.List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public AffiliateHierarchy findByIsRoot_First(Boolean isRoot,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
-
-
-    /**
-     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public AffiliateHierarchy fetchByIsRoot_First(Boolean isRoot,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
-     *             not be found
-     */
-    public AffiliateHierarchy findByIsRoot_Last(Boolean isRoot,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
-
-
-    /**
-     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
-     *         affiliate hierarchy could not be found
-     */
-    public AffiliateHierarchy fetchByIsRoot_Last(Boolean isRoot,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
-
-
-    /**
-     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where isRoot = &#63;.
-     *
-     * @param affiliateIndex the primary key of the current affiliate hierarchy
-     * @param isRoot the is root
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next affiliate hierarchy
-     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
-     *             key could not be found
-     */
-    public AffiliateHierarchy[] findByIsRoot_PrevAndNext(long affiliateIndex, Boolean isRoot,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
-
-
-    /**
-     * Removes all the affiliate hierarchies where isRoot = &#63; from the database.
-     *
-     * @param isRoot the is root
-     */
-    public void removeByIsRoot(Boolean isRoot);
-
-
-    /**
-     * Returns the number of affiliate hierarchies where isRoot = &#63;.
-     *
-     * @param isRoot the is root
-     * @return the number of matching affiliate hierarchies
-     */
-    public int countByIsRoot(Boolean isRoot);
-
-
-    /**
-     * Returns all the affiliate hierarchies where rootParent = &#63; and level = &#63;.
+     * Returns all the affiliate hierarchies where rootParent = &#63; and level = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level);
+    public java.util.List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId);
 
 
     /**
      * Returns a range of all the affiliate hierarchies where rootParent = &#63; and level
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -414,16 +449,17 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, int start, int end);
+    public java.util.List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -438,19 +474,20 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, int start, int end,
+    public java.util.List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -465,6 +502,7 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -472,121 +510,132 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, int start, int end,
+    public java.util.List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public AffiliateHierarchy findByRootParentAndLevel_First(Long rootParent, int level,
+    public AffiliateHierarchy findByRootParentAndLevel_First(Long rootParent, int level, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public AffiliateHierarchy fetchByRootParentAndLevel_First(Long rootParent, int level,
+    public AffiliateHierarchy fetchByRootParentAndLevel_First(Long rootParent, int level, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public AffiliateHierarchy findByRootParentAndLevel_Last(Long rootParent, int level,
+    public AffiliateHierarchy findByRootParentAndLevel_Last(Long rootParent, int level, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public AffiliateHierarchy fetchByRootParentAndLevel_Last(Long rootParent, int level,
+    public AffiliateHierarchy fetchByRootParentAndLevel_Last(Long rootParent, int level, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where rootParent = &#63; and level = &#63;.
+     * in the ordered set where rootParent = &#63; and level = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
      *             key could not be found
      */
-    public AffiliateHierarchy[] findByRootParentAndLevel_PrevAndNext(long affiliateIndex, Long rootParent, int level,
+    public AffiliateHierarchy[] findByRootParentAndLevel_PrevAndNext(long affiliateIndex, Long rootParent, int level, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
      * Removes all the affiliate hierarchies where rootParent = &#63; and level = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      */
-    public void removeByRootParentAndLevel(Long rootParent, int level);
+    public void removeByRootParentAndLevel(Long rootParent, int level, long companyId);
 
 
     /**
      * Returns the number of affiliate hierarchies where rootParent = &#63; and level =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
-    public int countByRootParentAndLevel(Long rootParent, int level);
+    public int countByRootParentAndLevel(Long rootParent, int level, long companyId);
 
 
     /**
-     * Returns all the affiliate hierarchies where rootParent = &#63;.
+     * Returns all the affiliate hierarchies where rootParent = &#63; and companyId =
+     * &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByRootParent(Long rootParent);
+    public java.util.List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId);
 
 
     /**
-     * Returns a range of all the affiliate hierarchies where rootParent = &#63;.
+     * Returns a range of all the affiliate hierarchies where rootParent = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -600,15 +649,17 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * </p>
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByRootParent(Long rootParent, int start, int end);
+    public java.util.List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;.
+     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -622,18 +673,20 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * </p>
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByRootParent(Long rootParent, int start, int end,
+    public java.util.List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;.
+     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -647,6 +700,7 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * </p>
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -654,108 +708,124 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByRootParent(Long rootParent, int start, int end,
+    public java.util.List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;.
+     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public AffiliateHierarchy findByRootParent_First(Long rootParent,
+    public AffiliateHierarchy findByRootParent_First(Long rootParent, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
-     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;.
+     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public AffiliateHierarchy fetchByRootParent_First(Long rootParent,
+    public AffiliateHierarchy fetchByRootParent_First(Long rootParent, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
-     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;.
+     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public AffiliateHierarchy findByRootParent_Last(Long rootParent,
+    public AffiliateHierarchy findByRootParent_Last(Long rootParent, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
-     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;.
+     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public AffiliateHierarchy fetchByRootParent_Last(Long rootParent,
+    public AffiliateHierarchy fetchByRootParent_Last(Long rootParent, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where rootParent = &#63;.
+     * in the ordered set where rootParent = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
      *             key could not be found
      */
-    public AffiliateHierarchy[] findByRootParent_PrevAndNext(long affiliateIndex, Long rootParent,
+    public AffiliateHierarchy[] findByRootParent_PrevAndNext(long affiliateIndex, Long rootParent, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
-     * Removes all the affiliate hierarchies where rootParent = &#63; from the database.
+     * Removes all the affiliate hierarchies where rootParent = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      */
-    public void removeByRootParent(Long rootParent);
+    public void removeByRootParent(Long rootParent, long companyId);
 
 
     /**
-     * Returns the number of affiliate hierarchies where rootParent = &#63;.
+     * Returns the number of affiliate hierarchies where rootParent = &#63; and companyId
+     * = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
-    public int countByRootParent(Long rootParent);
+    public int countByRootParent(Long rootParent, long companyId);
 
 
     /**
-     * Returns all the affiliate hierarchies where noOfChildAllowed &gt; &#63;.
+     * Returns all the affiliate hierarchies where noOfChildAllowed &gt; &#63; and
+     * companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed);
+    public java.util.List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId);
 
 
     /**
-     * Returns a range of all the affiliate hierarchies where noOfChildAllowed &gt; &#63;.
+     * Returns a range of all the affiliate hierarchies where noOfChildAllowed &gt; &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -769,16 +839,17 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * </p>
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, int start, int end);
+    public java.util.List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where noOfChildAllowed
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -792,19 +863,20 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * </p>
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, int start, int end,
+    public java.util.List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where noOfChildAllowed
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -818,6 +890,7 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * </p>
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -825,116 +898,125 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, int start, int end,
+    public java.util.List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where noOfChildAllowed
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public AffiliateHierarchy findByNoOfChildAllowed_First(int noOfChildAllowed,
+    public AffiliateHierarchy findByNoOfChildAllowed_First(int noOfChildAllowed, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where noOfChildAllowed
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public AffiliateHierarchy fetchByNoOfChildAllowed_First(int noOfChildAllowed,
+    public AffiliateHierarchy fetchByNoOfChildAllowed_First(int noOfChildAllowed, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where noOfChildAllowed &gt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public AffiliateHierarchy findByNoOfChildAllowed_Last(int noOfChildAllowed,
+    public AffiliateHierarchy findByNoOfChildAllowed_Last(int noOfChildAllowed, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where noOfChildAllowed &gt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public AffiliateHierarchy fetchByNoOfChildAllowed_Last(int noOfChildAllowed,
+    public AffiliateHierarchy fetchByNoOfChildAllowed_Last(int noOfChildAllowed, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where noOfChildAllowed &gt; &#63;.
+     * in the ordered set where noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
      *             key could not be found
      */
-    public AffiliateHierarchy[] findByNoOfChildAllowed_PrevAndNext(long affiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy[] findByNoOfChildAllowed_PrevAndNext(long affiliateIndex, int noOfChildAllowed, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
-     * Removes all the affiliate hierarchies where noOfChildAllowed &gt; &#63; from the
-     * database.
+     * Removes all the affiliate hierarchies where noOfChildAllowed &gt; &#63; and
+     * companyId = &#63; from the database.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      */
-    public void removeByNoOfChildAllowed(int noOfChildAllowed);
+    public void removeByNoOfChildAllowed(int noOfChildAllowed, long companyId);
 
 
     /**
-     * Returns the number of affiliate hierarchies where noOfChildAllowed &gt; &#63;.
+     * Returns the number of affiliate hierarchies where noOfChildAllowed &gt; &#63; and
+     * companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
-    public int countByNoOfChildAllowed(int noOfChildAllowed);
+    public int countByNoOfChildAllowed(int noOfChildAllowed, long companyId);
 
 
     /**
      * Returns all the affiliate hierarchies where parentAffiliateIndex = &#63; and
-     * noOfChildAllowed &gt; &#63;.
+     * noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed);
+    public java.util.List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId);
 
 
     /**
      * Returns a range of all the affiliate hierarchies where parentAffiliateIndex = &#63;
-     * and noOfChildAllowed &gt; &#63;.
+     * and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -949,16 +1031,18 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, int start, int end);
+    public java.util.List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId, int start,
+            int end);
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63;.
+     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -973,19 +1057,20 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+    public java.util.List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63;.
+     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1000,6 +1085,7 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1007,80 +1093,85 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching affiliate hierarchies
      */
-    public java.util.List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
+    public java.util.List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public AffiliateHierarchy findByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy findByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public AffiliateHierarchy fetchByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy fetchByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
      * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
      *             not be found
      */
-    public AffiliateHierarchy findByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy findByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
 
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
-    public AffiliateHierarchy fetchByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy fetchByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
 
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
      * in the ordered set where parentAffiliateIndex = &#63; and noOfChildAllowed &gt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
@@ -1088,28 +1179,200 @@ public interface AffiliateHierarchyPersistence extends BasePersistence<Affiliate
      *             key could not be found
      */
     public AffiliateHierarchy[] findByParentAndChildAllowed_PrevAndNext(long affiliateIndex, Long parentAffiliateIndex, int noOfChildAllowed,
-            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws NoSuchAffiliateHierarchyException;
 
 
     /**
      * Removes all the affiliate hierarchies where parentAffiliateIndex = &#63; and
-     * noOfChildAllowed &gt; &#63; from the database.
+     * noOfChildAllowed &gt; &#63; and companyId = &#63; from the database.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      */
-    public void removeByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed);
+    public void removeByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId);
 
 
     /**
      * Returns the number of affiliate hierarchies where parentAffiliateIndex = &#63; and
-     * noOfChildAllowed &gt; &#63;.
+     * noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
-    public int countByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed);
+    public int countByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId);
+
+
+    /**
+     * Returns all the affiliate hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the affiliate hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    public java.util.List<AffiliateHierarchy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public AffiliateHierarchy findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public AffiliateHierarchy fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    public AffiliateHierarchy findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    public AffiliateHierarchy fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator);
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    public AffiliateHierarchy[] findByCompanyId_PrevAndNext(long affiliateIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException;
+
+
+    /**
+     * Removes all the affiliate hierarchies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of affiliate hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliate hierarchies
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

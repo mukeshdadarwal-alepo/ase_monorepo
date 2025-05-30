@@ -64,8 +64,10 @@ public class AffiliatesCacheModel implements CacheModel<Affiliates>, Externaliza
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(75);
-        sb.append("{affiliateIndex=");
+        StringBundler sb = new StringBundler(77);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", affiliateIndex=");
         sb.append(affiliateIndex);
         sb.append(", affiliateName=");
         sb.append(affiliateName);
@@ -148,6 +150,7 @@ public class AffiliatesCacheModel implements CacheModel<Affiliates>, Externaliza
     public Affiliates toEntityModel()
     {
         AffiliatesImpl affiliatesImpl = new AffiliatesImpl();
+        affiliatesImpl.setCompanyId(companyId);
         affiliatesImpl.setAffiliateIndex(affiliateIndex);
         if (affiliateName == null)
         {
@@ -340,6 +343,7 @@ public class AffiliatesCacheModel implements CacheModel<Affiliates>, Externaliza
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         affiliateIndex = objectInput.readLong();
         affiliateName = objectInput.readUTF();
         address = objectInput.readUTF();
@@ -383,6 +387,7 @@ public class AffiliatesCacheModel implements CacheModel<Affiliates>, Externaliza
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(affiliateIndex);
         if (affiliateName == null)
         {
@@ -520,6 +525,7 @@ public class AffiliatesCacheModel implements CacheModel<Affiliates>, Externaliza
         objectOutput.writeLong(assignTicketOnEscalationTo);
     }
 
+    public long companyId;
     public long affiliateIndex;
     public String affiliateName;
     public String address;

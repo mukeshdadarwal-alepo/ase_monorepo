@@ -30,6 +30,7 @@ public class AffiliateAllowancesTable extends BaseTable<AffiliateAllowancesTable
 {
 
     public static final AffiliateAllowancesTable INSTANCE = new AffiliateAllowancesTable();
+    public final Column<AffiliateAllowancesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AffiliateAllowancesTable, Long> bankInstanceIndex = createColumn("bankInstanceIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<AffiliateAllowancesTable, Long> affiliateIndex = createColumn("affiliateIndex", Long.class, Types.BIGINT,

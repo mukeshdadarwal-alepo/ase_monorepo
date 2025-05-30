@@ -32,6 +32,7 @@ public class AirTimeReversalPolicySoap implements Serializable
     public static AirTimeReversalPolicySoap toSoapModel(AirTimeReversalPolicy model)
     {
         AirTimeReversalPolicySoap soapModel = new AirTimeReversalPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAirtimeReversalPolicyIndex(model.getAirtimeReversalPolicyIndex());
         soapModel.setPolicyName(model.getPolicyName());
         soapModel.setDescription(model.getDescription());
@@ -99,6 +100,18 @@ public class AirTimeReversalPolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAirtimeReversalPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -197,6 +210,7 @@ public class AirTimeReversalPolicySoap implements Serializable
         _affiliateIndex = affiliateIndex;
     }
 
+    private long _companyId;
     private long _airtimeReversalPolicyIndex;
     private String _policyName;
     private String _description;

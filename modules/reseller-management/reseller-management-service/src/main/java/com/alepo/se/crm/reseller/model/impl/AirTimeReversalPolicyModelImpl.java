@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,12 +72,13 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
      * interface instead.
      */
     public static final String TABLE_NAME = "airtimereversalpolicy";
-    public static final Object[][] TABLE_COLUMNS = {{"airtimereversalpolicyindex", Types.BIGINT}, {"policyname", Types.VARCHAR},
-            {"description", Types.VARCHAR}, {"reversaltimelimit", Types.BIGINT}, {"reversaltimeunit", Types.INTEGER}, {"limitperday", Types.BIGINT},
-            {"limitpermonth", Types.BIGINT}, {"affiliateindex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"airtimereversalpolicyindex", Types.BIGINT},
+            {"policyname", Types.VARCHAR}, {"description", Types.VARCHAR}, {"reversaltimelimit", Types.BIGINT}, {"reversaltimeunit", Types.INTEGER},
+            {"limitperday", Types.BIGINT}, {"limitpermonth", Types.BIGINT}, {"affiliateindex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("airtimereversalpolicyindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("policyname", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("description", Types.VARCHAR);
@@ -86,7 +88,7 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
         TABLE_COLUMNS_MAP.put("limitpermonth", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("affiliateindex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table airtimereversalpolicy (airtimereversalpolicyindex LONG not null primary key,policyname VARCHAR(75) null,description VARCHAR(75) null,reversaltimelimit LONG,reversaltimeunit INTEGER,limitperday LONG,limitpermonth LONG,affiliateindex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table airtimereversalpolicy (companyId LONG,airtimereversalpolicyindex LONG not null primary key,policyname VARCHAR(75) null,description VARCHAR(75) null,reversaltimelimit LONG,reversaltimeunit INTEGER,limitperday LONG,limitpermonth LONG,affiliateindex LONG)";
     public static final String TABLE_SQL_DROP = "drop table airtimereversalpolicy";
     public static final String ORDER_BY_JPQL = " ORDER BY airTimeReversalPolicy.airtimeReversalPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY airtimereversalpolicy.airtimereversalpolicyindex ASC";
@@ -97,7 +99,12 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long AIRTIMEREVERSALPOLICYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long AIRTIMEREVERSALPOLICYINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -133,6 +140,7 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
             return null;
         }
         AirTimeReversalPolicy model = new AirTimeReversalPolicyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAirtimeReversalPolicyIndex(soapModel.getAirtimeReversalPolicyIndex());
         model.setPolicyName(soapModel.getPolicyName());
         model.setDescription(soapModel.getDescription());
@@ -287,6 +295,8 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
     {
         Map<String, Function<AirTimeReversalPolicy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AirTimeReversalPolicy, Object>>();
         Map<String, BiConsumer<AirTimeReversalPolicy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AirTimeReversalPolicy, ?>>();
+        attributeGetterFunctions.put("companyId", AirTimeReversalPolicy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AirTimeReversalPolicy, Long>) AirTimeReversalPolicy::setCompanyId);
         attributeGetterFunctions.put("airtimeReversalPolicyIndex", AirTimeReversalPolicy::getAirtimeReversalPolicyIndex);
         attributeSetterBiConsumers.put("airtimeReversalPolicyIndex",
                 (BiConsumer<AirTimeReversalPolicy, Long>) AirTimeReversalPolicy::setAirtimeReversalPolicyIndex);
@@ -306,6 +316,36 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
         attributeSetterBiConsumers.put("affiliateIndex", (BiConsumer<AirTimeReversalPolicy, Long>) AirTimeReversalPolicy::setAffiliateIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -499,7 +539,7 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AirTimeReversalPolicy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AirTimeReversalPolicy.class.getName(), getPrimaryKey());
     }
 
 
@@ -527,6 +567,7 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
     public Object clone()
     {
         AirTimeReversalPolicyImpl airTimeReversalPolicyImpl = new AirTimeReversalPolicyImpl();
+        airTimeReversalPolicyImpl.setCompanyId(getCompanyId());
         airTimeReversalPolicyImpl.setAirtimeReversalPolicyIndex(getAirtimeReversalPolicyIndex());
         airTimeReversalPolicyImpl.setPolicyName(getPolicyName());
         airTimeReversalPolicyImpl.setDescription(getDescription());
@@ -624,6 +665,7 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
     public CacheModel<AirTimeReversalPolicy> toCacheModel()
     {
         AirTimeReversalPolicyCacheModel airTimeReversalPolicyCacheModel = new AirTimeReversalPolicyCacheModel();
+        airTimeReversalPolicyCacheModel.companyId = getCompanyId();
         airTimeReversalPolicyCacheModel.airtimeReversalPolicyIndex = getAirtimeReversalPolicyIndex();
         airTimeReversalPolicyCacheModel.policyName = getPolicyName();
         String policyName = airTimeReversalPolicyCacheModel.policyName;
@@ -698,6 +740,7 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
         private static final Function<InvocationHandler, AirTimeReversalPolicy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _airtimeReversalPolicyIndex;
     private String _policyName;
     private String _description;
@@ -737,6 +780,7 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("airtimereversalpolicyindex", _airtimeReversalPolicyIndex);
         _columnOriginalValues.put("policyname", _policyName);
         _columnOriginalValues.put("description", _description);
@@ -772,14 +816,15 @@ public class AirTimeReversalPolicyModelImpl extends BaseModelImpl<AirTimeReversa
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("airtimereversalpolicyindex", 1L);
-        columnBitmasks.put("policyname", 2L);
-        columnBitmasks.put("description", 4L);
-        columnBitmasks.put("reversaltimelimit", 8L);
-        columnBitmasks.put("reversaltimeunit", 16L);
-        columnBitmasks.put("limitperday", 32L);
-        columnBitmasks.put("limitpermonth", 64L);
-        columnBitmasks.put("affiliateindex", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("airtimereversalpolicyindex", 2L);
+        columnBitmasks.put("policyname", 4L);
+        columnBitmasks.put("description", 8L);
+        columnBitmasks.put("reversaltimelimit", 16L);
+        columnBitmasks.put("reversaltimeunit", 32L);
+        columnBitmasks.put("limitperday", 64L);
+        columnBitmasks.put("limitpermonth", 128L);
+        columnBitmasks.put("affiliateindex", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

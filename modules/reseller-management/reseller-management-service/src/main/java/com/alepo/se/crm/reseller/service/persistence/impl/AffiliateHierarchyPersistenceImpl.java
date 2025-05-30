@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -92,21 +93,23 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Returns all the affiliate hierarchies where parentAffiliateIndex = &#63;.
+     * Returns all the affiliate hierarchies where parentAffiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex)
+    public List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId)
     {
-        return findByParentAffiliateIndex(parentAffiliateIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByParentAffiliateIndex(parentAffiliateIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the affiliate hierarchies where parentAffiliateIndex =
-     * &#63;.
+     * Returns a range of all the affiliate hierarchies where parentAffiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -120,20 +123,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, int start, int end)
+    public List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId, int start, int end)
     {
-        return findByParentAffiliateIndex(parentAffiliateIndex, start, end, null);
+        return findByParentAffiliateIndex(parentAffiliateIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63;.
+     * parentAffiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -147,6 +151,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -154,16 +159,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, int start, int end,
+    public List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        return findByParentAffiliateIndex(parentAffiliateIndex, start, end, orderByComparator, true);
+        return findByParentAffiliateIndex(parentAffiliateIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63;.
+     * parentAffiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -177,6 +182,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -185,7 +191,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, int start, int end,
+    public List<AffiliateHierarchy> findByParentAffiliateIndex(Long parentAffiliateIndex, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -195,13 +201,13 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByParentAffiliateIndex;
-                finderArgs = new Object[]{parentAffiliateIndex};
+                finderArgs = new Object[]{parentAffiliateIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByParentAffiliateIndex;
-            finderArgs = new Object[]{parentAffiliateIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{parentAffiliateIndex, companyId, start, end, orderByComparator};
         }
         List<AffiliateHierarchy> list = null;
         if (useFinderCache)
@@ -211,7 +217,8 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             {
                 for (AffiliateHierarchy affiliateHierarchy : list)
                 {
-                    if (!Objects.equals(parentAffiliateIndex, affiliateHierarchy.getParentAffiliateIndex()))
+                    if (!Objects.equals(parentAffiliateIndex, affiliateHierarchy.getParentAffiliateIndex())
+                            || (companyId != affiliateHierarchy.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -224,14 +231,15 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_PARENTAFFILIATEINDEX_PARENTAFFILIATEINDEX_2);
+            sb.append(_FINDER_COLUMN_PARENTAFFILIATEINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -248,6 +256,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(parentAffiliateIndex.longValue());
+                queryPos.add(companyId);
                 list = (List<AffiliateHierarchy>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -270,9 +279,10 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
@@ -280,18 +290,20 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByParentAffiliateIndex_First(Long parentAffiliateIndex, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws NoSuchAffiliateHierarchyException
+    public AffiliateHierarchy findByParentAffiliateIndex_First(Long parentAffiliateIndex, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByParentAffiliateIndex_First(parentAffiliateIndex, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByParentAffiliateIndex_First(parentAffiliateIndex, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("parentAffiliateIndex=");
         sb.append(parentAffiliateIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
@@ -299,18 +311,20 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByParentAffiliateIndex_First(Long parentAffiliateIndex, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByParentAffiliateIndex_First(Long parentAffiliateIndex, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        List<AffiliateHierarchy> list = findByParentAffiliateIndex(parentAffiliateIndex, 0, 1, orderByComparator);
+        List<AffiliateHierarchy> list = findByParentAffiliateIndex(parentAffiliateIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -321,9 +335,10 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
@@ -331,18 +346,20 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByParentAffiliateIndex_Last(Long parentAffiliateIndex, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws NoSuchAffiliateHierarchyException
+    public AffiliateHierarchy findByParentAffiliateIndex_Last(Long parentAffiliateIndex, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByParentAffiliateIndex_Last(parentAffiliateIndex, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByParentAffiliateIndex_Last(parentAffiliateIndex, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("parentAffiliateIndex=");
         sb.append(parentAffiliateIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
@@ -350,23 +367,25 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByParentAffiliateIndex_Last(Long parentAffiliateIndex, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByParentAffiliateIndex_Last(Long parentAffiliateIndex, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        int count = countByParentAffiliateIndex(parentAffiliateIndex);
+        int count = countByParentAffiliateIndex(parentAffiliateIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<AffiliateHierarchy> list = findByParentAffiliateIndex(parentAffiliateIndex, count - 1, count, orderByComparator);
+        List<AffiliateHierarchy> list = findByParentAffiliateIndex(parentAffiliateIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -377,10 +396,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where parentAffiliateIndex = &#63;.
+     * in the ordered set where parentAffiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
@@ -388,7 +408,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             key could not be found
      */
     @Override
-    public AffiliateHierarchy[] findByParentAffiliateIndex_PrevAndNext(long affiliateIndex, Long parentAffiliateIndex,
+    public AffiliateHierarchy[] findByParentAffiliateIndex_PrevAndNext(long affiliateIndex, Long parentAffiliateIndex, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
         AffiliateHierarchy affiliateHierarchy = findByPrimaryKey(affiliateIndex);
@@ -397,9 +417,9 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         {
             session = openSession();
             AffiliateHierarchy[] array = new AffiliateHierarchyImpl[3];
-            array[0] = getByParentAffiliateIndex_PrevAndNext(session, affiliateHierarchy, parentAffiliateIndex, orderByComparator, true);
+            array[0] = getByParentAffiliateIndex_PrevAndNext(session, affiliateHierarchy, parentAffiliateIndex, companyId, orderByComparator, true);
             array[1] = affiliateHierarchy;
-            array[2] = getByParentAffiliateIndex_PrevAndNext(session, affiliateHierarchy, parentAffiliateIndex, orderByComparator, false);
+            array[2] = getByParentAffiliateIndex_PrevAndNext(session, affiliateHierarchy, parentAffiliateIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -414,20 +434,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     protected AffiliateHierarchy getByParentAffiliateIndex_PrevAndNext(Session session, AffiliateHierarchy affiliateHierarchy,
-            Long parentAffiliateIndex, OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
+            Long parentAffiliateIndex, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
         sb.append(_FINDER_COLUMN_PARENTAFFILIATEINDEX_PARENTAFFILIATEINDEX_2);
+        sb.append(_FINDER_COLUMN_PARENTAFFILIATEINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -502,6 +523,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(parentAffiliateIndex.longValue());
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(affiliateHierarchy))
@@ -522,15 +544,17 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Removes all the affiliate hierarchies where parentAffiliateIndex = &#63; from the
-     * database.
+     * Removes all the affiliate hierarchies where parentAffiliateIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByParentAffiliateIndex(Long parentAffiliateIndex)
+    public void removeByParentAffiliateIndex(Long parentAffiliateIndex, long companyId)
     {
-        for (AffiliateHierarchy affiliateHierarchy : findByParentAffiliateIndex(parentAffiliateIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (AffiliateHierarchy affiliateHierarchy : findByParentAffiliateIndex(parentAffiliateIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null))
         {
             remove(affiliateHierarchy);
         }
@@ -538,22 +562,25 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Returns the number of affiliate hierarchies where parentAffiliateIndex = &#63;.
+     * Returns the number of affiliate hierarchies where parentAffiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
     @Override
-    public int countByParentAffiliateIndex(Long parentAffiliateIndex)
+    public int countByParentAffiliateIndex(Long parentAffiliateIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByParentAffiliateIndex;
-        Object[] finderArgs = new Object[]{parentAffiliateIndex};
+        Object[] finderArgs = new Object[]{parentAffiliateIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_PARENTAFFILIATEINDEX_PARENTAFFILIATEINDEX_2);
+            sb.append(_FINDER_COLUMN_PARENTAFFILIATEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -562,6 +589,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(parentAffiliateIndex.longValue());
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -577,27 +605,30 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_PARENTAFFILIATEINDEX_PARENTAFFILIATEINDEX_2 = "affiliateHierarchy.parentAffiliateIndex = ?";
+    private static final String _FINDER_COLUMN_PARENTAFFILIATEINDEX_PARENTAFFILIATEINDEX_2 = "affiliateHierarchy.parentAffiliateIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PARENTAFFILIATEINDEX_COMPANYID_2 = "affiliateHierarchy.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByIsRoot;
     private FinderPath _finderPathWithoutPaginationFindByIsRoot;
     private FinderPath _finderPathCountByIsRoot;
 
 
     /**
-     * Returns all the affiliate hierarchies where isRoot = &#63;.
+     * Returns all the affiliate hierarchies where isRoot = &#63; and companyId = &#63;.
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByIsRoot(Boolean isRoot)
+    public List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId)
     {
-        return findByIsRoot(isRoot, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByIsRoot(isRoot, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the affiliate hierarchies where isRoot = &#63;.
+     * Returns a range of all the affiliate hierarchies where isRoot = &#63; and companyId
+     * = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -611,19 +642,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, int start, int end)
+    public List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId, int start, int end)
     {
-        return findByIsRoot(isRoot, start, end, null);
+        return findByIsRoot(isRoot, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63;.
+     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -637,6 +670,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -644,14 +678,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, int start, int end, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        return findByIsRoot(isRoot, start, end, orderByComparator, true);
+        return findByIsRoot(isRoot, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63;.
+     * Returns an ordered range of all the affiliate hierarchies where isRoot = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -665,6 +701,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -673,8 +710,8 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, int start, int end, OrderByComparator<AffiliateHierarchy> orderByComparator,
-            boolean useFinderCache)
+    public List<AffiliateHierarchy> findByIsRoot(Boolean isRoot, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -683,13 +720,13 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByIsRoot;
-                finderArgs = new Object[]{isRoot};
+                finderArgs = new Object[]{isRoot, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByIsRoot;
-            finderArgs = new Object[]{isRoot, start, end, orderByComparator};
+            finderArgs = new Object[]{isRoot, companyId, start, end, orderByComparator};
         }
         List<AffiliateHierarchy> list = null;
         if (useFinderCache)
@@ -699,7 +736,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             {
                 for (AffiliateHierarchy affiliateHierarchy : list)
                 {
-                    if (!Objects.equals(isRoot, affiliateHierarchy.getIsRoot()))
+                    if (!Objects.equals(isRoot, affiliateHierarchy.getIsRoot()) || (companyId != affiliateHierarchy.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -712,14 +749,15 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_ISROOT_ISROOT_2);
+            sb.append(_FINDER_COLUMN_ISROOT_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -736,6 +774,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(isRoot.booleanValue());
+                queryPos.add(companyId);
                 list = (List<AffiliateHierarchy>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -757,9 +796,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63;.
+     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
@@ -767,36 +808,40 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByIsRoot_First(Boolean isRoot, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy findByIsRoot_First(Boolean isRoot, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
             throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByIsRoot_First(isRoot, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByIsRoot_First(isRoot, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("isRoot=");
         sb.append(isRoot);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
 
 
     /**
-     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63;.
+     * Returns the first affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByIsRoot_First(Boolean isRoot, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByIsRoot_First(Boolean isRoot, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        List<AffiliateHierarchy> list = findByIsRoot(isRoot, 0, 1, orderByComparator);
+        List<AffiliateHierarchy> list = findByIsRoot(isRoot, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -806,9 +851,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63;.
+     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
@@ -816,41 +863,45 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByIsRoot_Last(Boolean isRoot, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy findByIsRoot_Last(Boolean isRoot, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
             throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByIsRoot_Last(isRoot, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByIsRoot_Last(isRoot, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("isRoot=");
         sb.append(isRoot);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
 
 
     /**
-     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63;.
+     * Returns the last affiliate hierarchy in the ordered set where isRoot = &#63; and
+     * companyId = &#63;.
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByIsRoot_Last(Boolean isRoot, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByIsRoot_Last(Boolean isRoot, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        int count = countByIsRoot(isRoot);
+        int count = countByIsRoot(isRoot, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<AffiliateHierarchy> list = findByIsRoot(isRoot, count - 1, count, orderByComparator);
+        List<AffiliateHierarchy> list = findByIsRoot(isRoot, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -861,10 +912,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where isRoot = &#63;.
+     * in the ordered set where isRoot = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param isRoot the is root
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
@@ -872,8 +924,8 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             key could not be found
      */
     @Override
-    public AffiliateHierarchy[] findByIsRoot_PrevAndNext(long affiliateIndex, Boolean isRoot, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws NoSuchAffiliateHierarchyException
+    public AffiliateHierarchy[] findByIsRoot_PrevAndNext(long affiliateIndex, Boolean isRoot, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
         AffiliateHierarchy affiliateHierarchy = findByPrimaryKey(affiliateIndex);
         Session session = null;
@@ -881,9 +933,9 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         {
             session = openSession();
             AffiliateHierarchy[] array = new AffiliateHierarchyImpl[3];
-            array[0] = getByIsRoot_PrevAndNext(session, affiliateHierarchy, isRoot, orderByComparator, true);
+            array[0] = getByIsRoot_PrevAndNext(session, affiliateHierarchy, isRoot, companyId, orderByComparator, true);
             array[1] = affiliateHierarchy;
-            array[2] = getByIsRoot_PrevAndNext(session, affiliateHierarchy, isRoot, orderByComparator, false);
+            array[2] = getByIsRoot_PrevAndNext(session, affiliateHierarchy, isRoot, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -897,21 +949,22 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
     }
 
 
-    protected AffiliateHierarchy getByIsRoot_PrevAndNext(Session session, AffiliateHierarchy affiliateHierarchy, Boolean isRoot,
+    protected AffiliateHierarchy getByIsRoot_PrevAndNext(Session session, AffiliateHierarchy affiliateHierarchy, Boolean isRoot, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
         sb.append(_FINDER_COLUMN_ISROOT_ISROOT_2);
+        sb.append(_FINDER_COLUMN_ISROOT_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -986,6 +1039,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(isRoot.booleanValue());
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(affiliateHierarchy))
@@ -1006,14 +1060,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Removes all the affiliate hierarchies where isRoot = &#63; from the database.
+     * Removes all the affiliate hierarchies where isRoot = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      */
     @Override
-    public void removeByIsRoot(Boolean isRoot)
+    public void removeByIsRoot(Boolean isRoot, long companyId)
     {
-        for (AffiliateHierarchy affiliateHierarchy : findByIsRoot(isRoot, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (AffiliateHierarchy affiliateHierarchy : findByIsRoot(isRoot, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(affiliateHierarchy);
         }
@@ -1021,22 +1077,25 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Returns the number of affiliate hierarchies where isRoot = &#63;.
+     * Returns the number of affiliate hierarchies where isRoot = &#63; and companyId =
+     * &#63;.
      *
      * @param isRoot the is root
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
     @Override
-    public int countByIsRoot(Boolean isRoot)
+    public int countByIsRoot(Boolean isRoot, long companyId)
     {
         FinderPath finderPath = _finderPathCountByIsRoot;
-        Object[] finderArgs = new Object[]{isRoot};
+        Object[] finderArgs = new Object[]{isRoot, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_ISROOT_ISROOT_2);
+            sb.append(_FINDER_COLUMN_ISROOT_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1045,6 +1104,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(isRoot.booleanValue());
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1060,29 +1120,32 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_ISROOT_ISROOT_2 = "affiliateHierarchy.isRoot = ?";
+    private static final String _FINDER_COLUMN_ISROOT_ISROOT_2 = "affiliateHierarchy.isRoot = ? AND ";
+    private static final String _FINDER_COLUMN_ISROOT_COMPANYID_2 = "affiliateHierarchy.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByRootParentAndLevel;
     private FinderPath _finderPathWithoutPaginationFindByRootParentAndLevel;
     private FinderPath _finderPathCountByRootParentAndLevel;
 
 
     /**
-     * Returns all the affiliate hierarchies where rootParent = &#63; and level = &#63;.
+     * Returns all the affiliate hierarchies where rootParent = &#63; and level = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level)
+    public List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId)
     {
-        return findByRootParentAndLevel(rootParent, level, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByRootParentAndLevel(rootParent, level, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the affiliate hierarchies where rootParent = &#63; and level
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1097,20 +1160,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, int start, int end)
+    public List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId, int start, int end)
     {
-        return findByRootParentAndLevel(rootParent, level, start, end, null);
+        return findByRootParentAndLevel(rootParent, level, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1125,6 +1189,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1132,16 +1197,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, int start, int end,
+    public List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        return findByRootParentAndLevel(rootParent, level, start, end, orderByComparator, true);
+        return findByRootParentAndLevel(rootParent, level, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1156,6 +1221,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1164,7 +1230,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, int start, int end,
+    public List<AffiliateHierarchy> findByRootParentAndLevel(Long rootParent, int level, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -1174,13 +1240,13 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByRootParentAndLevel;
-                finderArgs = new Object[]{rootParent, level};
+                finderArgs = new Object[]{rootParent, level, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByRootParentAndLevel;
-            finderArgs = new Object[]{rootParent, level, start, end, orderByComparator};
+            finderArgs = new Object[]{rootParent, level, companyId, start, end, orderByComparator};
         }
         List<AffiliateHierarchy> list = null;
         if (useFinderCache)
@@ -1190,7 +1256,8 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             {
                 for (AffiliateHierarchy affiliateHierarchy : list)
                 {
-                    if (!Objects.equals(rootParent, affiliateHierarchy.getRootParent()) || (level != affiliateHierarchy.getLevel()))
+                    if (!Objects.equals(rootParent, affiliateHierarchy.getRootParent()) || (level != affiliateHierarchy.getLevel())
+                            || (companyId != affiliateHierarchy.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1203,15 +1270,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_ROOTPARENTANDLEVEL_ROOTPARENT_2);
             sb.append(_FINDER_COLUMN_ROOTPARENTANDLEVEL_LEVEL_2);
+            sb.append(_FINDER_COLUMN_ROOTPARENTANDLEVEL_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1229,6 +1297,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(rootParent.longValue());
                 queryPos.add(level);
+                queryPos.add(companyId);
                 list = (List<AffiliateHierarchy>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1251,10 +1320,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
@@ -1262,20 +1332,22 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByRootParentAndLevel_First(Long rootParent, int level, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws NoSuchAffiliateHierarchyException
+    public AffiliateHierarchy findByRootParentAndLevel_First(Long rootParent, int level, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByRootParentAndLevel_First(rootParent, level, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByRootParentAndLevel_First(rootParent, level, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("rootParent=");
         sb.append(rootParent);
         sb.append(", level=");
         sb.append(level);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
@@ -1283,19 +1355,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByRootParentAndLevel_First(Long rootParent, int level, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByRootParentAndLevel_First(Long rootParent, int level, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        List<AffiliateHierarchy> list = findByRootParentAndLevel(rootParent, level, 0, 1, orderByComparator);
+        List<AffiliateHierarchy> list = findByRootParentAndLevel(rootParent, level, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1306,10 +1380,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
@@ -1317,20 +1392,22 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByRootParentAndLevel_Last(Long rootParent, int level, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws NoSuchAffiliateHierarchyException
+    public AffiliateHierarchy findByRootParentAndLevel_Last(Long rootParent, int level, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByRootParentAndLevel_Last(rootParent, level, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByRootParentAndLevel_Last(rootParent, level, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("rootParent=");
         sb.append(rootParent);
         sb.append(", level=");
         sb.append(level);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
@@ -1338,24 +1415,26 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
-     * and level = &#63;.
+     * and level = &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByRootParentAndLevel_Last(Long rootParent, int level, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByRootParentAndLevel_Last(Long rootParent, int level, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        int count = countByRootParentAndLevel(rootParent, level);
+        int count = countByRootParentAndLevel(rootParent, level, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<AffiliateHierarchy> list = findByRootParentAndLevel(rootParent, level, count - 1, count, orderByComparator);
+        List<AffiliateHierarchy> list = findByRootParentAndLevel(rootParent, level, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1366,11 +1445,13 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where rootParent = &#63; and level = &#63;.
+     * in the ordered set where rootParent = &#63; and level = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
@@ -1378,7 +1459,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             key could not be found
      */
     @Override
-    public AffiliateHierarchy[] findByRootParentAndLevel_PrevAndNext(long affiliateIndex, Long rootParent, int level,
+    public AffiliateHierarchy[] findByRootParentAndLevel_PrevAndNext(long affiliateIndex, Long rootParent, int level, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
         AffiliateHierarchy affiliateHierarchy = findByPrimaryKey(affiliateIndex);
@@ -1387,9 +1468,9 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         {
             session = openSession();
             AffiliateHierarchy[] array = new AffiliateHierarchyImpl[3];
-            array[0] = getByRootParentAndLevel_PrevAndNext(session, affiliateHierarchy, rootParent, level, orderByComparator, true);
+            array[0] = getByRootParentAndLevel_PrevAndNext(session, affiliateHierarchy, rootParent, level, companyId, orderByComparator, true);
             array[1] = affiliateHierarchy;
-            array[2] = getByRootParentAndLevel_PrevAndNext(session, affiliateHierarchy, rootParent, level, orderByComparator, false);
+            array[2] = getByRootParentAndLevel_PrevAndNext(session, affiliateHierarchy, rootParent, level, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1404,21 +1485,22 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     protected AffiliateHierarchy getByRootParentAndLevel_PrevAndNext(Session session, AffiliateHierarchy affiliateHierarchy, Long rootParent,
-            int level, OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
+            int level, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
         sb.append(_FINDER_COLUMN_ROOTPARENTANDLEVEL_ROOTPARENT_2);
         sb.append(_FINDER_COLUMN_ROOTPARENTANDLEVEL_LEVEL_2);
+        sb.append(_FINDER_COLUMN_ROOTPARENTANDLEVEL_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1494,6 +1576,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(rootParent.longValue());
         queryPos.add(level);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(affiliateHierarchy))
@@ -1515,15 +1598,17 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Removes all the affiliate hierarchies where rootParent = &#63; and level = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      */
     @Override
-    public void removeByRootParentAndLevel(Long rootParent, int level)
+    public void removeByRootParentAndLevel(Long rootParent, int level, long companyId)
     {
-        for (AffiliateHierarchy affiliateHierarchy : findByRootParentAndLevel(rootParent, level, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (AffiliateHierarchy affiliateHierarchy : findByRootParentAndLevel(rootParent, level, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null))
         {
             remove(affiliateHierarchy);
         }
@@ -1532,24 +1617,26 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the number of affiliate hierarchies where rootParent = &#63; and level =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param rootParent the root parent
      * @param level the level
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
     @Override
-    public int countByRootParentAndLevel(Long rootParent, int level)
+    public int countByRootParentAndLevel(Long rootParent, int level, long companyId)
     {
         FinderPath finderPath = _finderPathCountByRootParentAndLevel;
-        Object[] finderArgs = new Object[]{rootParent, level};
+        Object[] finderArgs = new Object[]{rootParent, level, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_ROOTPARENTANDLEVEL_ROOTPARENT_2);
             sb.append(_FINDER_COLUMN_ROOTPARENTANDLEVEL_LEVEL_2);
+            sb.append(_FINDER_COLUMN_ROOTPARENTANDLEVEL_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1559,6 +1646,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(rootParent.longValue());
                 queryPos.add(level);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1575,27 +1663,31 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
     }
 
     private static final String _FINDER_COLUMN_ROOTPARENTANDLEVEL_ROOTPARENT_2 = "affiliateHierarchy.rootParent = ? AND ";
-    private static final String _FINDER_COLUMN_ROOTPARENTANDLEVEL_LEVEL_2 = "affiliateHierarchy.level = ?";
+    private static final String _FINDER_COLUMN_ROOTPARENTANDLEVEL_LEVEL_2 = "affiliateHierarchy.level = ? AND ";
+    private static final String _FINDER_COLUMN_ROOTPARENTANDLEVEL_COMPANYID_2 = "affiliateHierarchy.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByRootParent;
     private FinderPath _finderPathWithoutPaginationFindByRootParent;
     private FinderPath _finderPathCountByRootParent;
 
 
     /**
-     * Returns all the affiliate hierarchies where rootParent = &#63;.
+     * Returns all the affiliate hierarchies where rootParent = &#63; and companyId =
+     * &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByRootParent(Long rootParent)
+    public List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId)
     {
-        return findByRootParent(rootParent, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByRootParent(rootParent, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the affiliate hierarchies where rootParent = &#63;.
+     * Returns a range of all the affiliate hierarchies where rootParent = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1609,19 +1701,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByRootParent(Long rootParent, int start, int end)
+    public List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId, int start, int end)
     {
-        return findByRootParent(rootParent, start, end, null);
+        return findByRootParent(rootParent, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;.
+     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1635,6 +1729,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1642,14 +1737,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByRootParent(Long rootParent, int start, int end, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        return findByRootParent(rootParent, start, end, orderByComparator, true);
+        return findByRootParent(rootParent, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;.
+     * Returns an ordered range of all the affiliate hierarchies where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1663,6 +1760,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1671,8 +1769,8 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByRootParent(Long rootParent, int start, int end, OrderByComparator<AffiliateHierarchy> orderByComparator,
-            boolean useFinderCache)
+    public List<AffiliateHierarchy> findByRootParent(Long rootParent, long companyId, int start, int end,
+            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -1681,13 +1779,13 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByRootParent;
-                finderArgs = new Object[]{rootParent};
+                finderArgs = new Object[]{rootParent, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByRootParent;
-            finderArgs = new Object[]{rootParent, start, end, orderByComparator};
+            finderArgs = new Object[]{rootParent, companyId, start, end, orderByComparator};
         }
         List<AffiliateHierarchy> list = null;
         if (useFinderCache)
@@ -1697,7 +1795,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             {
                 for (AffiliateHierarchy affiliateHierarchy : list)
                 {
-                    if (!Objects.equals(rootParent, affiliateHierarchy.getRootParent()))
+                    if (!Objects.equals(rootParent, affiliateHierarchy.getRootParent()) || (companyId != affiliateHierarchy.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1710,14 +1808,15 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_ROOTPARENT_ROOTPARENT_2);
+            sb.append(_FINDER_COLUMN_ROOTPARENT_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1734,6 +1833,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(rootParent.longValue());
+                queryPos.add(companyId);
                 list = (List<AffiliateHierarchy>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1755,9 +1855,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;.
+     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
@@ -1765,36 +1867,40 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByRootParent_First(Long rootParent, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy findByRootParent_First(Long rootParent, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
             throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByRootParent_First(rootParent, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByRootParent_First(rootParent, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("rootParent=");
         sb.append(rootParent);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
 
 
     /**
-     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;.
+     * Returns the first affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByRootParent_First(Long rootParent, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByRootParent_First(Long rootParent, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        List<AffiliateHierarchy> list = findByRootParent(rootParent, 0, 1, orderByComparator);
+        List<AffiliateHierarchy> list = findByRootParent(rootParent, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1804,9 +1910,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;.
+     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
@@ -1814,41 +1922,45 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByRootParent_Last(Long rootParent, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy findByRootParent_Last(Long rootParent, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
             throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByRootParent_Last(rootParent, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByRootParent_Last(rootParent, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("rootParent=");
         sb.append(rootParent);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
 
 
     /**
-     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;.
+     * Returns the last affiliate hierarchy in the ordered set where rootParent = &#63;
+     * and companyId = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByRootParent_Last(Long rootParent, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByRootParent_Last(Long rootParent, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        int count = countByRootParent(rootParent);
+        int count = countByRootParent(rootParent, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<AffiliateHierarchy> list = findByRootParent(rootParent, count - 1, count, orderByComparator);
+        List<AffiliateHierarchy> list = findByRootParent(rootParent, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1859,10 +1971,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where rootParent = &#63;.
+     * in the ordered set where rootParent = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
@@ -1870,7 +1983,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             key could not be found
      */
     @Override
-    public AffiliateHierarchy[] findByRootParent_PrevAndNext(long affiliateIndex, Long rootParent,
+    public AffiliateHierarchy[] findByRootParent_PrevAndNext(long affiliateIndex, Long rootParent, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
         AffiliateHierarchy affiliateHierarchy = findByPrimaryKey(affiliateIndex);
@@ -1879,9 +1992,9 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         {
             session = openSession();
             AffiliateHierarchy[] array = new AffiliateHierarchyImpl[3];
-            array[0] = getByRootParent_PrevAndNext(session, affiliateHierarchy, rootParent, orderByComparator, true);
+            array[0] = getByRootParent_PrevAndNext(session, affiliateHierarchy, rootParent, companyId, orderByComparator, true);
             array[1] = affiliateHierarchy;
-            array[2] = getByRootParent_PrevAndNext(session, affiliateHierarchy, rootParent, orderByComparator, false);
+            array[2] = getByRootParent_PrevAndNext(session, affiliateHierarchy, rootParent, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1895,21 +2008,22 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
     }
 
 
-    protected AffiliateHierarchy getByRootParent_PrevAndNext(Session session, AffiliateHierarchy affiliateHierarchy, Long rootParent,
+    protected AffiliateHierarchy getByRootParent_PrevAndNext(Session session, AffiliateHierarchy affiliateHierarchy, Long rootParent, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
         sb.append(_FINDER_COLUMN_ROOTPARENT_ROOTPARENT_2);
+        sb.append(_FINDER_COLUMN_ROOTPARENT_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1984,6 +2098,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(rootParent.longValue());
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(affiliateHierarchy))
@@ -2004,14 +2119,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Removes all the affiliate hierarchies where rootParent = &#63; from the database.
+     * Removes all the affiliate hierarchies where rootParent = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      */
     @Override
-    public void removeByRootParent(Long rootParent)
+    public void removeByRootParent(Long rootParent, long companyId)
     {
-        for (AffiliateHierarchy affiliateHierarchy : findByRootParent(rootParent, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (AffiliateHierarchy affiliateHierarchy : findByRootParent(rootParent, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(affiliateHierarchy);
         }
@@ -2019,22 +2136,25 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Returns the number of affiliate hierarchies where rootParent = &#63;.
+     * Returns the number of affiliate hierarchies where rootParent = &#63; and companyId
+     * = &#63;.
      *
      * @param rootParent the root parent
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
     @Override
-    public int countByRootParent(Long rootParent)
+    public int countByRootParent(Long rootParent, long companyId)
     {
         FinderPath finderPath = _finderPathCountByRootParent;
-        Object[] finderArgs = new Object[]{rootParent};
+        Object[] finderArgs = new Object[]{rootParent, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_ROOTPARENT_ROOTPARENT_2);
+            sb.append(_FINDER_COLUMN_ROOTPARENT_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2043,6 +2163,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(rootParent.longValue());
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2058,26 +2179,30 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_ROOTPARENT_ROOTPARENT_2 = "affiliateHierarchy.rootParent = ?";
+    private static final String _FINDER_COLUMN_ROOTPARENT_ROOTPARENT_2 = "affiliateHierarchy.rootParent = ? AND ";
+    private static final String _FINDER_COLUMN_ROOTPARENT_COMPANYID_2 = "affiliateHierarchy.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByNoOfChildAllowed;
     private FinderPath _finderPathWithPaginationCountByNoOfChildAllowed;
 
 
     /**
-     * Returns all the affiliate hierarchies where noOfChildAllowed &gt; &#63;.
+     * Returns all the affiliate hierarchies where noOfChildAllowed &gt; &#63; and
+     * companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed)
+    public List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId)
     {
-        return findByNoOfChildAllowed(noOfChildAllowed, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByNoOfChildAllowed(noOfChildAllowed, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the affiliate hierarchies where noOfChildAllowed &gt; &#63;.
+     * Returns a range of all the affiliate hierarchies where noOfChildAllowed &gt; &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2091,20 +2216,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, int start, int end)
+    public List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId, int start, int end)
     {
-        return findByNoOfChildAllowed(noOfChildAllowed, start, end, null);
+        return findByNoOfChildAllowed(noOfChildAllowed, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where noOfChildAllowed
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2118,6 +2244,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2125,16 +2252,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, int start, int end,
+    public List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        return findByNoOfChildAllowed(noOfChildAllowed, start, end, orderByComparator, true);
+        return findByNoOfChildAllowed(noOfChildAllowed, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where noOfChildAllowed
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2148,6 +2275,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * </p>
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2156,13 +2284,13 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, int start, int end,
+    public List<AffiliateHierarchy> findByNoOfChildAllowed(int noOfChildAllowed, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindByNoOfChildAllowed;
-        finderArgs = new Object[]{noOfChildAllowed, start, end, orderByComparator};
+        finderArgs = new Object[]{noOfChildAllowed, companyId, start, end, orderByComparator};
         List<AffiliateHierarchy> list = null;
         if (useFinderCache)
         {
@@ -2171,7 +2299,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             {
                 for (AffiliateHierarchy affiliateHierarchy : list)
                 {
-                    if (noOfChildAllowed >= affiliateHierarchy.getNoOfChildAllowed())
+                    if ((noOfChildAllowed >= affiliateHierarchy.getNoOfChildAllowed()) || (companyId != affiliateHierarchy.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -2184,14 +2312,15 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_NOOFCHILDALLOWED_NOOFCHILDALLOWED_2);
+            sb.append(_FINDER_COLUMN_NOOFCHILDALLOWED_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -2208,6 +2337,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(noOfChildAllowed);
+                queryPos.add(companyId);
                 list = (List<AffiliateHierarchy>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -2230,9 +2360,10 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where noOfChildAllowed
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
@@ -2240,18 +2371,20 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByNoOfChildAllowed_First(int noOfChildAllowed, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws NoSuchAffiliateHierarchyException
+    public AffiliateHierarchy findByNoOfChildAllowed_First(int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByNoOfChildAllowed_First(noOfChildAllowed, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByNoOfChildAllowed_First(noOfChildAllowed, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("noOfChildAllowed>");
         sb.append(noOfChildAllowed);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
@@ -2259,18 +2392,20 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where noOfChildAllowed
-     * &gt; &#63;.
+     * &gt; &#63; and companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByNoOfChildAllowed_First(int noOfChildAllowed, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByNoOfChildAllowed_First(int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        List<AffiliateHierarchy> list = findByNoOfChildAllowed(noOfChildAllowed, 0, 1, orderByComparator);
+        List<AffiliateHierarchy> list = findByNoOfChildAllowed(noOfChildAllowed, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2281,9 +2416,10 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where noOfChildAllowed &gt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
@@ -2291,18 +2427,20 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByNoOfChildAllowed_Last(int noOfChildAllowed, OrderByComparator<AffiliateHierarchy> orderByComparator)
-            throws NoSuchAffiliateHierarchyException
+    public AffiliateHierarchy findByNoOfChildAllowed_Last(int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByNoOfChildAllowed_Last(noOfChildAllowed, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByNoOfChildAllowed_Last(noOfChildAllowed, companyId, orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("noOfChildAllowed>");
         sb.append(noOfChildAllowed);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
@@ -2310,23 +2448,25 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where noOfChildAllowed &gt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByNoOfChildAllowed_Last(int noOfChildAllowed, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    public AffiliateHierarchy fetchByNoOfChildAllowed_Last(int noOfChildAllowed, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        int count = countByNoOfChildAllowed(noOfChildAllowed);
+        int count = countByNoOfChildAllowed(noOfChildAllowed, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<AffiliateHierarchy> list = findByNoOfChildAllowed(noOfChildAllowed, count - 1, count, orderByComparator);
+        List<AffiliateHierarchy> list = findByNoOfChildAllowed(noOfChildAllowed, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2337,10 +2477,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
-     * in the ordered set where noOfChildAllowed &gt; &#63;.
+     * in the ordered set where noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
@@ -2348,7 +2489,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             key could not be found
      */
     @Override
-    public AffiliateHierarchy[] findByNoOfChildAllowed_PrevAndNext(long affiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy[] findByNoOfChildAllowed_PrevAndNext(long affiliateIndex, int noOfChildAllowed, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
         AffiliateHierarchy affiliateHierarchy = findByPrimaryKey(affiliateIndex);
@@ -2357,9 +2498,9 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         {
             session = openSession();
             AffiliateHierarchy[] array = new AffiliateHierarchyImpl[3];
-            array[0] = getByNoOfChildAllowed_PrevAndNext(session, affiliateHierarchy, noOfChildAllowed, orderByComparator, true);
+            array[0] = getByNoOfChildAllowed_PrevAndNext(session, affiliateHierarchy, noOfChildAllowed, companyId, orderByComparator, true);
             array[1] = affiliateHierarchy;
-            array[2] = getByNoOfChildAllowed_PrevAndNext(session, affiliateHierarchy, noOfChildAllowed, orderByComparator, false);
+            array[2] = getByNoOfChildAllowed_PrevAndNext(session, affiliateHierarchy, noOfChildAllowed, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2374,20 +2515,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     protected AffiliateHierarchy getByNoOfChildAllowed_PrevAndNext(Session session, AffiliateHierarchy affiliateHierarchy, int noOfChildAllowed,
-            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
         sb.append(_FINDER_COLUMN_NOOFCHILDALLOWED_NOOFCHILDALLOWED_2);
+        sb.append(_FINDER_COLUMN_NOOFCHILDALLOWED_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2462,6 +2604,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(noOfChildAllowed);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(affiliateHierarchy))
@@ -2482,15 +2625,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Removes all the affiliate hierarchies where noOfChildAllowed &gt; &#63; from the
-     * database.
+     * Removes all the affiliate hierarchies where noOfChildAllowed &gt; &#63; and
+     * companyId = &#63; from the database.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      */
     @Override
-    public void removeByNoOfChildAllowed(int noOfChildAllowed)
+    public void removeByNoOfChildAllowed(int noOfChildAllowed, long companyId)
     {
-        for (AffiliateHierarchy affiliateHierarchy : findByNoOfChildAllowed(noOfChildAllowed, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (AffiliateHierarchy affiliateHierarchy : findByNoOfChildAllowed(noOfChildAllowed, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(affiliateHierarchy);
         }
@@ -2498,22 +2642,25 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     /**
-     * Returns the number of affiliate hierarchies where noOfChildAllowed &gt; &#63;.
+     * Returns the number of affiliate hierarchies where noOfChildAllowed &gt; &#63; and
+     * companyId = &#63;.
      *
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
     @Override
-    public int countByNoOfChildAllowed(int noOfChildAllowed)
+    public int countByNoOfChildAllowed(int noOfChildAllowed, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountByNoOfChildAllowed;
-        Object[] finderArgs = new Object[]{noOfChildAllowed};
+        Object[] finderArgs = new Object[]{noOfChildAllowed, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_NOOFCHILDALLOWED_NOOFCHILDALLOWED_2);
+            sb.append(_FINDER_COLUMN_NOOFCHILDALLOWED_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2522,6 +2669,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(noOfChildAllowed);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2537,29 +2685,31 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_NOOFCHILDALLOWED_NOOFCHILDALLOWED_2 = "affiliateHierarchy.noOfChildAllowed > ?";
+    private static final String _FINDER_COLUMN_NOOFCHILDALLOWED_NOOFCHILDALLOWED_2 = "affiliateHierarchy.noOfChildAllowed > ? AND ";
+    private static final String _FINDER_COLUMN_NOOFCHILDALLOWED_COMPANYID_2 = "affiliateHierarchy.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByParentAndChildAllowed;
     private FinderPath _finderPathWithPaginationCountByParentAndChildAllowed;
 
 
     /**
      * Returns all the affiliate hierarchies where parentAffiliateIndex = &#63; and
-     * noOfChildAllowed &gt; &#63;.
+     * noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed)
+    public List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId)
     {
-        return findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the affiliate hierarchies where parentAffiliateIndex = &#63;
-     * and noOfChildAllowed &gt; &#63;.
+     * and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2574,20 +2724,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @return the range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, int start, int end)
+    public List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId, int start, int end)
     {
-        return findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, start, end, null);
+        return findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63;.
+     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2602,6 +2753,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2609,16 +2761,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, int start, int end,
+    public List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        return findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, start, end, orderByComparator, true);
+        return findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the affiliate hierarchies where
-     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63;.
+     * parentAffiliateIndex = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2633,6 +2785,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param start the lower bound of the range of affiliate hierarchies
      * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -2641,13 +2794,13 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      * @return the ordered range of matching affiliate hierarchies
      */
     @Override
-    public List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, int start, int end,
+    public List<AffiliateHierarchy> findByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId, int start, int end,
             OrderByComparator<AffiliateHierarchy> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindByParentAndChildAllowed;
-        finderArgs = new Object[]{parentAffiliateIndex, noOfChildAllowed, start, end, orderByComparator};
+        finderArgs = new Object[]{parentAffiliateIndex, noOfChildAllowed, companyId, start, end, orderByComparator};
         List<AffiliateHierarchy> list = null;
         if (useFinderCache)
         {
@@ -2657,7 +2810,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 for (AffiliateHierarchy affiliateHierarchy : list)
                 {
                     if (!Objects.equals(parentAffiliateIndex, affiliateHierarchy.getParentAffiliateIndex())
-                            || (noOfChildAllowed >= affiliateHierarchy.getNoOfChildAllowed()))
+                            || (noOfChildAllowed >= affiliateHierarchy.getNoOfChildAllowed()) || (companyId != affiliateHierarchy.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -2670,15 +2823,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_PARENTANDCHILDALLOWED_PARENTAFFILIATEINDEX_2);
             sb.append(_FINDER_COLUMN_PARENTANDCHILDALLOWED_NOOFCHILDALLOWED_2);
+            sb.append(_FINDER_COLUMN_PARENTANDCHILDALLOWED_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -2696,6 +2850,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(parentAffiliateIndex.longValue());
                 queryPos.add(noOfChildAllowed);
+                queryPos.add(companyId);
                 list = (List<AffiliateHierarchy>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -2718,10 +2873,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy
@@ -2729,20 +2885,23 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy findByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByParentAndChildAllowed_First(parentAffiliateIndex, noOfChildAllowed, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByParentAndChildAllowed_First(parentAffiliateIndex, noOfChildAllowed, companyId,
+                orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("parentAffiliateIndex=");
         sb.append(parentAffiliateIndex);
         sb.append(", noOfChildAllowed>");
         sb.append(noOfChildAllowed);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
@@ -2750,20 +2909,21 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the first affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy fetchByParentAndChildAllowed_First(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        List<AffiliateHierarchy> list = findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, 0, 1, orderByComparator);
+        List<AffiliateHierarchy> list = findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2774,10 +2934,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy
@@ -2785,20 +2946,23 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      *             not be found
      */
     @Override
-    public AffiliateHierarchy findByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy findByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
-        AffiliateHierarchy affiliateHierarchy = fetchByParentAndChildAllowed_Last(parentAffiliateIndex, noOfChildAllowed, orderByComparator);
+        AffiliateHierarchy affiliateHierarchy = fetchByParentAndChildAllowed_Last(parentAffiliateIndex, noOfChildAllowed, companyId,
+                orderByComparator);
         if (affiliateHierarchy != null)
         {
             return affiliateHierarchy;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("parentAffiliateIndex=");
         sb.append(parentAffiliateIndex);
         sb.append(", noOfChildAllowed>");
         sb.append(noOfChildAllowed);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchAffiliateHierarchyException(sb.toString());
     }
@@ -2806,25 +2970,27 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the last affiliate hierarchy in the ordered set where parentAffiliateIndex
-     * = &#63; and noOfChildAllowed &gt; &#63;.
+     * = &#63; and noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
      *         affiliate hierarchy could not be found
      */
     @Override
-    public AffiliateHierarchy fetchByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed,
+    public AffiliateHierarchy fetchByParentAndChildAllowed_Last(Long parentAffiliateIndex, int noOfChildAllowed, long companyId,
             OrderByComparator<AffiliateHierarchy> orderByComparator)
     {
-        int count = countByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed);
+        int count = countByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<AffiliateHierarchy> list = findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, count - 1, count, orderByComparator);
+        List<AffiliateHierarchy> list = findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2836,11 +3002,12 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
     /**
      * Returns the affiliate hierarchies before and after the current affiliate hierarchy
      * in the ordered set where parentAffiliateIndex = &#63; and noOfChildAllowed &gt;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the primary key of the current affiliate hierarchy
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next affiliate hierarchy
@@ -2849,7 +3016,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
      */
     @Override
     public AffiliateHierarchy[] findByParentAndChildAllowed_PrevAndNext(long affiliateIndex, Long parentAffiliateIndex, int noOfChildAllowed,
-            OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
+            long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
     {
         AffiliateHierarchy affiliateHierarchy = findByPrimaryKey(affiliateIndex);
         Session session = null;
@@ -2857,11 +3024,11 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         {
             session = openSession();
             AffiliateHierarchy[] array = new AffiliateHierarchyImpl[3];
-            array[0] = getByParentAndChildAllowed_PrevAndNext(session, affiliateHierarchy, parentAffiliateIndex, noOfChildAllowed, orderByComparator,
-                    true);
+            array[0] = getByParentAndChildAllowed_PrevAndNext(session, affiliateHierarchy, parentAffiliateIndex, noOfChildAllowed, companyId,
+                    orderByComparator, true);
             array[1] = affiliateHierarchy;
-            array[2] = getByParentAndChildAllowed_PrevAndNext(session, affiliateHierarchy, parentAffiliateIndex, noOfChildAllowed, orderByComparator,
-                    false);
+            array[2] = getByParentAndChildAllowed_PrevAndNext(session, affiliateHierarchy, parentAffiliateIndex, noOfChildAllowed, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2876,21 +3043,23 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
 
     protected AffiliateHierarchy getByParentAndChildAllowed_PrevAndNext(Session session, AffiliateHierarchy affiliateHierarchy,
-            Long parentAffiliateIndex, int noOfChildAllowed, OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
+            Long parentAffiliateIndex, int noOfChildAllowed, long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator,
+            boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
         sb.append(_FINDER_COLUMN_PARENTANDCHILDALLOWED_PARENTAFFILIATEINDEX_2);
         sb.append(_FINDER_COLUMN_PARENTANDCHILDALLOWED_NOOFCHILDALLOWED_2);
+        sb.append(_FINDER_COLUMN_PARENTANDCHILDALLOWED_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2966,6 +3135,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(parentAffiliateIndex.longValue());
         queryPos.add(noOfChildAllowed);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(affiliateHierarchy))
@@ -2987,15 +3157,16 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Removes all the affiliate hierarchies where parentAffiliateIndex = &#63; and
-     * noOfChildAllowed &gt; &#63; from the database.
+     * noOfChildAllowed &gt; &#63; and companyId = &#63; from the database.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      */
     @Override
-    public void removeByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed)
+    public void removeByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId)
     {
-        for (AffiliateHierarchy affiliateHierarchy : findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, QueryUtil.ALL_POS,
+        for (AffiliateHierarchy affiliateHierarchy : findByParentAndChildAllowed(parentAffiliateIndex, noOfChildAllowed, companyId, QueryUtil.ALL_POS,
                 QueryUtil.ALL_POS, null))
         {
             remove(affiliateHierarchy);
@@ -3005,24 +3176,26 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
 
     /**
      * Returns the number of affiliate hierarchies where parentAffiliateIndex = &#63; and
-     * noOfChildAllowed &gt; &#63;.
+     * noOfChildAllowed &gt; &#63; and companyId = &#63;.
      *
      * @param parentAffiliateIndex the parent affiliate index
      * @param noOfChildAllowed the no of child allowed
+     * @param companyId the company ID
      * @return the number of matching affiliate hierarchies
      */
     @Override
-    public int countByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed)
+    public int countByParentAndChildAllowed(Long parentAffiliateIndex, int noOfChildAllowed, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountByParentAndChildAllowed;
-        Object[] finderArgs = new Object[]{parentAffiliateIndex, noOfChildAllowed};
+        Object[] finderArgs = new Object[]{parentAffiliateIndex, noOfChildAllowed, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_AFFILIATEHIERARCHY_WHERE);
             sb.append(_FINDER_COLUMN_PARENTANDCHILDALLOWED_PARENTAFFILIATEINDEX_2);
             sb.append(_FINDER_COLUMN_PARENTANDCHILDALLOWED_NOOFCHILDALLOWED_2);
+            sb.append(_FINDER_COLUMN_PARENTANDCHILDALLOWED_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3032,6 +3205,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(parentAffiliateIndex.longValue());
                 queryPos.add(noOfChildAllowed);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3048,7 +3222,491 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
     }
 
     private static final String _FINDER_COLUMN_PARENTANDCHILDALLOWED_PARENTAFFILIATEINDEX_2 = "affiliateHierarchy.parentAffiliateIndex = ? AND ";
-    private static final String _FINDER_COLUMN_PARENTANDCHILDALLOWED_NOOFCHILDALLOWED_2 = "affiliateHierarchy.noOfChildAllowed > ?";
+    private static final String _FINDER_COLUMN_PARENTANDCHILDALLOWED_NOOFCHILDALLOWED_2 = "affiliateHierarchy.noOfChildAllowed > ? AND ";
+    private static final String _FINDER_COLUMN_PARENTANDCHILDALLOWED_COMPANYID_2 = "affiliateHierarchy.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the affiliate hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliate hierarchies
+     */
+    @Override
+    public List<AffiliateHierarchy> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of matching affiliate hierarchies
+     */
+    @Override
+    public List<AffiliateHierarchy> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    @Override
+    public List<AffiliateHierarchy> findByCompanyId(long companyId, int start, int end, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate hierarchies
+     */
+    @Override
+    public List<AffiliateHierarchy> findByCompanyId(long companyId, int start, int end, OrderByComparator<AffiliateHierarchy> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<AffiliateHierarchy> list = null;
+        if (useFinderCache)
+        {
+            list = (List<AffiliateHierarchy>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (AffiliateHierarchy affiliateHierarchy : list)
+                {
+                    if (companyId != affiliateHierarchy.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(AffiliateHierarchyModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<AffiliateHierarchy>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    @Override
+    public AffiliateHierarchy findByCompanyId_First(long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws NoSuchAffiliateHierarchyException
+    {
+        AffiliateHierarchy affiliateHierarchy = fetchByCompanyId_First(companyId, orderByComparator);
+        if (affiliateHierarchy != null)
+        {
+            return affiliateHierarchy;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchAffiliateHierarchyException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    @Override
+    public AffiliateHierarchy fetchByCompanyId_First(long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        List<AffiliateHierarchy> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a matching affiliate hierarchy could
+     *             not be found
+     */
+    @Override
+    public AffiliateHierarchy findByCompanyId_Last(long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+            throws NoSuchAffiliateHierarchyException
+    {
+        AffiliateHierarchy affiliateHierarchy = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (affiliateHierarchy != null)
+        {
+            return affiliateHierarchy;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchAffiliateHierarchyException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last affiliate hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate hierarchy, or <code>null</code> if a matching
+     *         affiliate hierarchy could not be found
+     */
+    @Override
+    public AffiliateHierarchy fetchByCompanyId_Last(long companyId, OrderByComparator<AffiliateHierarchy> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<AffiliateHierarchy> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the affiliate hierarchies before and after the current affiliate hierarchy
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param affiliateIndex the primary key of the current affiliate hierarchy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate hierarchy
+     * @throws NoSuchAffiliateHierarchyException if a affiliate hierarchy with the primary
+     *             key could not be found
+     */
+    @Override
+    public AffiliateHierarchy[] findByCompanyId_PrevAndNext(long affiliateIndex, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator) throws NoSuchAffiliateHierarchyException
+    {
+        AffiliateHierarchy affiliateHierarchy = findByPrimaryKey(affiliateIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            AffiliateHierarchy[] array = new AffiliateHierarchyImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, affiliateHierarchy, companyId, orderByComparator, true);
+            array[1] = affiliateHierarchy;
+            array[2] = getByCompanyId_PrevAndNext(session, affiliateHierarchy, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected AffiliateHierarchy getByCompanyId_PrevAndNext(Session session, AffiliateHierarchy affiliateHierarchy, long companyId,
+            OrderByComparator<AffiliateHierarchy> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_AFFILIATEHIERARCHY_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(AffiliateHierarchyModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(affiliateHierarchy))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<AffiliateHierarchy> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the affiliate hierarchies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (AffiliateHierarchy affiliateHierarchy : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(affiliateHierarchy);
+        }
+    }
+
+
+    /**
+     * Returns the number of affiliate hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliate hierarchies
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_AFFILIATEHIERARCHY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "affiliateHierarchy.companyId = ?";
 
 
     public AffiliateHierarchyPersistenceImpl()
@@ -3155,6 +3813,7 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         AffiliateHierarchy affiliateHierarchy = new AffiliateHierarchyImpl();
         affiliateHierarchy.setNew(true);
         affiliateHierarchy.setPrimaryKey(affiliateIndex);
+        affiliateHierarchy.setCompanyId(CompanyThreadLocal.getCompanyId());
         return affiliateHierarchy;
     }
 
@@ -3588,46 +4247,61 @@ public class AffiliateHierarchyPersistenceImpl extends BasePersistenceImpl<Affil
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByParentAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByParentAffiliateIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"parentAffiliateIndex"}, true);
+        _finderPathWithPaginationFindByParentAffiliateIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByParentAffiliateIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"parentAffiliateIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByParentAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByParentAffiliateIndex", new String[]{Long.class.getName()}, new String[]{"parentAffiliateIndex"}, true);
+                "findByParentAffiliateIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"parentAffiliateIndex", "companyId"}, true);
         _finderPathCountByParentAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByParentAffiliateIndex",
-                new String[]{Long.class.getName()}, new String[]{"parentAffiliateIndex"}, false);
-        _finderPathWithPaginationFindByIsRoot = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByIsRoot",
-                new String[]{Boolean.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"isRoot"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"parentAffiliateIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByIsRoot = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByIsRoot", new String[]{Boolean.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"isRoot", "companyId"}, true);
         _finderPathWithoutPaginationFindByIsRoot = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByIsRoot",
-                new String[]{Boolean.class.getName()}, new String[]{"isRoot"}, true);
-        _finderPathCountByIsRoot = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByIsRoot", new String[]{Boolean.class.getName()},
-                new String[]{"isRoot"}, false);
+                new String[]{Boolean.class.getName(), Long.class.getName()}, new String[]{"isRoot", "companyId"}, true);
+        _finderPathCountByIsRoot = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByIsRoot",
+                new String[]{Boolean.class.getName(), Long.class.getName()}, new String[]{"isRoot", "companyId"}, false);
         _finderPathWithPaginationFindByRootParentAndLevel = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByRootParentAndLevel", new String[]{Long.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"rootParent", "level"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"rootParent", "level", "companyId"}, true);
         _finderPathWithoutPaginationFindByRootParentAndLevel = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByRootParentAndLevel",
-                new String[]{Long.class.getName(), Integer.class.getName()}, new String[]{"rootParent", "level"}, true);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()}, new String[]{"rootParent", "level", "companyId"},
+                true);
         _finderPathCountByRootParentAndLevel = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByRootParentAndLevel",
-                new String[]{Long.class.getName(), Integer.class.getName()}, new String[]{"rootParent", "level"}, false);
-        _finderPathWithPaginationFindByRootParent = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByRootParent",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"rootParent"}, true);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()}, new String[]{"rootParent", "level", "companyId"},
+                false);
+        _finderPathWithPaginationFindByRootParent = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByRootParent", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"rootParent", "companyId"}, true);
         _finderPathWithoutPaginationFindByRootParent = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByRootParent",
-                new String[]{Long.class.getName()}, new String[]{"rootParent"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"rootParent", "companyId"}, true);
         _finderPathCountByRootParent = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByRootParent",
-                new String[]{Long.class.getName()}, new String[]{"rootParent"}, false);
-        _finderPathWithPaginationFindByNoOfChildAllowed = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByNoOfChildAllowed",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"noOfChildAllowed"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"rootParent", "companyId"}, false);
+        _finderPathWithPaginationFindByNoOfChildAllowed = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByNoOfChildAllowed", new String[]{Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"noOfChildAllowed", "companyId"}, true);
         _finderPathWithPaginationCountByNoOfChildAllowed = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "countByNoOfChildAllowed",
-                new String[]{Integer.class.getName()}, new String[]{"noOfChildAllowed"}, false);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"noOfChildAllowed", "companyId"}, false);
         _finderPathWithPaginationFindByParentAndChildAllowed = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByParentAndChildAllowed", new String[]{Long.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"parentAffiliateIndex", "noOfChildAllowed"}, true);
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"parentAffiliateIndex", "noOfChildAllowed", "companyId"}, true);
         _finderPathWithPaginationCountByParentAndChildAllowed = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "countByParentAndChildAllowed",
-                new String[]{Long.class.getName(), Integer.class.getName()}, new String[]{"parentAffiliateIndex", "noOfChildAllowed"}, false);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"parentAffiliateIndex", "noOfChildAllowed", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

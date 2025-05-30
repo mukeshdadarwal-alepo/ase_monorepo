@@ -30,6 +30,7 @@ public class AffiliatesTable extends BaseTable<AffiliatesTable>
 {
 
     public static final AffiliatesTable INSTANCE = new AffiliatesTable();
+    public final Column<AffiliatesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AffiliatesTable, Long> affiliateIndex = createColumn("affiliateIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<AffiliatesTable, String> affiliateName = createColumn("affiliateName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<AffiliatesTable, String> address = createColumn("address", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

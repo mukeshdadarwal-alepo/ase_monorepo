@@ -33,6 +33,7 @@ public class AffiliateAllowancesSoap implements Serializable
     public static AffiliateAllowancesSoap toSoapModel(AffiliateAllowances model)
     {
         AffiliateAllowancesSoap soapModel = new AffiliateAllowancesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBankInstanceIndex(model.getBankInstanceIndex());
         soapModel.setAffiliateIndex(model.getAffiliateIndex());
         soapModel.setBankTypeIndex(model.getBankTypeIndex());
@@ -106,6 +107,18 @@ public class AffiliateAllowancesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setBankInstanceIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -282,6 +295,7 @@ public class AffiliateAllowancesSoap implements Serializable
         _customNumField2 = customNumField2;
     }
 
+    private long _companyId;
     private long _bankInstanceIndex;
     private Long _affiliateIndex;
     private Long _bankTypeIndex;

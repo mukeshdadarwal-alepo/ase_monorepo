@@ -28,6 +28,7 @@ public class AffiliateHierarchyTable extends BaseTable<AffiliateHierarchyTable>
 {
 
     public static final AffiliateHierarchyTable INSTANCE = new AffiliateHierarchyTable();
+    public final Column<AffiliateHierarchyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AffiliateHierarchyTable, Long> affiliateIndex = createColumn("affiliateIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<AffiliateHierarchyTable, String> affiliateName = createColumn("affiliateName", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

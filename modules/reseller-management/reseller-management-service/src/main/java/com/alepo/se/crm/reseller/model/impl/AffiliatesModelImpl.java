@@ -71,20 +71,21 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
      * model instance should use the <code>Affiliates</code> interface instead.
      */
     public static final String TABLE_NAME = "affiliates";
-    public static final Object[][] TABLE_COLUMNS = {{"affiliateIndex", Types.BIGINT}, {"affiliateName", Types.VARCHAR}, {"address", Types.VARCHAR},
-            {"city", Types.VARCHAR}, {"phone", Types.VARCHAR}, {"affiliateCommission", Types.FLOAT}, {"userIndex", Types.BIGINT},
-            {"PartnerType", Types.INTEGER}, {"PartnerSubType", Types.VARCHAR}, {"Zip", Types.VARCHAR}, {"State", Types.VARCHAR},
-            {"Country", Types.BIGINT}, {"Email", Types.VARCHAR}, {"customField1", Types.VARCHAR}, {"customField2", Types.VARCHAR},
-            {"customField3", Types.VARCHAR}, {"customField4", Types.VARCHAR}, {"customField5", Types.VARCHAR}, {"customNumField1", Types.BIGINT},
-            {"customNumField2", Types.BIGINT}, {"customNumField3", Types.BIGINT}, {"customNumField4", Types.BIGINT},
-            {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP},
-            {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}, {"policyIndex", Types.BIGINT}, {"accountStatus", Types.INTEGER},
-            {"ServiceIdentifier", Types.VARCHAR}, {"airtimereversalpolicyindex", Types.BIGINT}, {"UserPaymentBalance", Types.DOUBLE},
-            {"CreditLimit", Types.DOUBLE}, {"CreationDate", Types.TIMESTAMP}, {"LastUpdateDate", Types.TIMESTAMP},
-            {"AssignTicketOnEscalationTo", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"affiliateIndex", Types.BIGINT}, {"affiliateName", Types.VARCHAR},
+            {"address", Types.VARCHAR}, {"city", Types.VARCHAR}, {"phone", Types.VARCHAR}, {"affiliateCommission", Types.FLOAT},
+            {"userIndex", Types.BIGINT}, {"PartnerType", Types.INTEGER}, {"PartnerSubType", Types.VARCHAR}, {"Zip", Types.VARCHAR},
+            {"State", Types.VARCHAR}, {"Country", Types.BIGINT}, {"Email", Types.VARCHAR}, {"customField1", Types.VARCHAR},
+            {"customField2", Types.VARCHAR}, {"customField3", Types.VARCHAR}, {"customField4", Types.VARCHAR}, {"customField5", Types.VARCHAR},
+            {"customNumField1", Types.BIGINT}, {"customNumField2", Types.BIGINT}, {"customNumField3", Types.BIGINT},
+            {"customNumField4", Types.BIGINT}, {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP},
+            {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}, {"policyIndex", Types.BIGINT},
+            {"accountStatus", Types.INTEGER}, {"ServiceIdentifier", Types.VARCHAR}, {"airtimereversalpolicyindex", Types.BIGINT},
+            {"UserPaymentBalance", Types.DOUBLE}, {"CreditLimit", Types.DOUBLE}, {"CreationDate", Types.TIMESTAMP},
+            {"LastUpdateDate", Types.TIMESTAMP}, {"AssignTicketOnEscalationTo", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("affiliateIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("affiliateName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("address", Types.VARCHAR);
@@ -123,7 +124,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
         TABLE_COLUMNS_MAP.put("LastUpdateDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("AssignTicketOnEscalationTo", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table affiliates (affiliateIndex LONG not null primary key,affiliateName VARCHAR(75) null,address VARCHAR(75) null,city VARCHAR(75) null,phone VARCHAR(75) null,affiliateCommission DOUBLE,userIndex LONG,PartnerType INTEGER,PartnerSubType VARCHAR(75) null,Zip VARCHAR(75) null,State VARCHAR(75) null,Country LONG,Email VARCHAR(75) null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,policyIndex LONG,accountStatus INTEGER,ServiceIdentifier VARCHAR(75) null,airtimereversalpolicyindex LONG,UserPaymentBalance DOUBLE,CreditLimit DOUBLE,CreationDate DATE null,LastUpdateDate DATE null,AssignTicketOnEscalationTo LONG)";
+    public static final String TABLE_SQL_CREATE = "create table affiliates (companyId LONG,affiliateIndex LONG not null primary key,affiliateName VARCHAR(75) null,address VARCHAR(75) null,city VARCHAR(75) null,phone VARCHAR(75) null,affiliateCommission DOUBLE,userIndex LONG,PartnerType INTEGER,PartnerSubType VARCHAR(75) null,Zip VARCHAR(75) null,State VARCHAR(75) null,Country LONG,Email VARCHAR(75) null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,policyIndex LONG,accountStatus INTEGER,ServiceIdentifier VARCHAR(75) null,airtimereversalpolicyindex LONG,UserPaymentBalance DOUBLE,CreditLimit DOUBLE,CreationDate DATE null,LastUpdateDate DATE null,AssignTicketOnEscalationTo LONG)";
     public static final String TABLE_SQL_DROP = "drop table affiliates";
     public static final String ORDER_BY_JPQL = " ORDER BY affiliates.partnerType ASC, affiliates.affiliateName ASC";
     public static final String ORDER_BY_SQL = " ORDER BY affiliates.PartnerType ASC, affiliates.affiliateName ASC";
@@ -144,12 +145,17 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PARTNERTYPE_COLUMN_BITMASK = 4L;
+    public static final long COMPANYID_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PHONE_COLUMN_BITMASK = 8L;
+    public static final long PARTNERTYPE_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PHONE_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -185,6 +191,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
             return null;
         }
         Affiliates model = new AffiliatesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAffiliateIndex(soapModel.getAffiliateIndex());
         model.setAffiliateName(soapModel.getAffiliateName());
         model.setAddress(soapModel.getAddress());
@@ -368,6 +375,8 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
     {
         Map<String, Function<Affiliates, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Affiliates, Object>>();
         Map<String, BiConsumer<Affiliates, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Affiliates, ?>>();
+        attributeGetterFunctions.put("companyId", Affiliates::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Affiliates, Long>) Affiliates::setCompanyId);
         attributeGetterFunctions.put("affiliateIndex", Affiliates::getAffiliateIndex);
         attributeSetterBiConsumers.put("affiliateIndex", (BiConsumer<Affiliates, Long>) Affiliates::setAffiliateIndex);
         attributeGetterFunctions.put("affiliateName", Affiliates::getAffiliateName);
@@ -444,6 +453,36 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
         attributeSetterBiConsumers.put("assignTicketOnEscalationTo", (BiConsumer<Affiliates, Long>) Affiliates::setAssignTicketOnEscalationTo);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1316,7 +1355,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Affiliates.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Affiliates.class.getName(), getPrimaryKey());
     }
 
 
@@ -1344,6 +1383,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
     public Object clone()
     {
         AffiliatesImpl affiliatesImpl = new AffiliatesImpl();
+        affiliatesImpl.setCompanyId(getCompanyId());
         affiliatesImpl.setAffiliateIndex(getAffiliateIndex());
         affiliatesImpl.setAffiliateName(getAffiliateName());
         affiliatesImpl.setAddress(getAddress());
@@ -1480,6 +1520,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
     public CacheModel<Affiliates> toCacheModel()
     {
         AffiliatesCacheModel affiliatesCacheModel = new AffiliatesCacheModel();
+        affiliatesCacheModel.companyId = getCompanyId();
         affiliatesCacheModel.affiliateIndex = getAffiliateIndex();
         affiliatesCacheModel.affiliateName = getAffiliateName();
         String affiliateName = affiliatesCacheModel.affiliateName;
@@ -1731,6 +1772,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
         private static final Function<InvocationHandler, Affiliates> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _affiliateIndex;
     private String _affiliateName;
     private String _address;
@@ -1799,6 +1841,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("affiliateIndex", _affiliateIndex);
         _columnOriginalValues.put("affiliateName", _affiliateName);
         _columnOriginalValues.put("address", _address);
@@ -1869,43 +1912,44 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("affiliateIndex", 1L);
-        columnBitmasks.put("affiliateName", 2L);
-        columnBitmasks.put("address", 4L);
-        columnBitmasks.put("city", 8L);
-        columnBitmasks.put("phone", 16L);
-        columnBitmasks.put("affiliateCommission", 32L);
-        columnBitmasks.put("userIndex", 64L);
-        columnBitmasks.put("PartnerType", 128L);
-        columnBitmasks.put("PartnerSubType", 256L);
-        columnBitmasks.put("Zip", 512L);
-        columnBitmasks.put("State", 1024L);
-        columnBitmasks.put("Country", 2048L);
-        columnBitmasks.put("Email", 4096L);
-        columnBitmasks.put("customField1", 8192L);
-        columnBitmasks.put("customField2", 16384L);
-        columnBitmasks.put("customField3", 32768L);
-        columnBitmasks.put("customField4", 65536L);
-        columnBitmasks.put("customField5", 131072L);
-        columnBitmasks.put("customNumField1", 262144L);
-        columnBitmasks.put("customNumField2", 524288L);
-        columnBitmasks.put("customNumField3", 1048576L);
-        columnBitmasks.put("customNumField4", 2097152L);
-        columnBitmasks.put("customNumField5", 4194304L);
-        columnBitmasks.put("customDate1", 8388608L);
-        columnBitmasks.put("customDate2", 16777216L);
-        columnBitmasks.put("customDate3", 33554432L);
-        columnBitmasks.put("customDate4", 67108864L);
-        columnBitmasks.put("customDate5", 134217728L);
-        columnBitmasks.put("policyIndex", 268435456L);
-        columnBitmasks.put("accountStatus", 536870912L);
-        columnBitmasks.put("ServiceIdentifier", 1073741824L);
-        columnBitmasks.put("airtimereversalpolicyindex", 2147483648L);
-        columnBitmasks.put("UserPaymentBalance", 4294967296L);
-        columnBitmasks.put("CreditLimit", 8589934592L);
-        columnBitmasks.put("CreationDate", 17179869184L);
-        columnBitmasks.put("LastUpdateDate", 34359738368L);
-        columnBitmasks.put("AssignTicketOnEscalationTo", 68719476736L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("affiliateIndex", 2L);
+        columnBitmasks.put("affiliateName", 4L);
+        columnBitmasks.put("address", 8L);
+        columnBitmasks.put("city", 16L);
+        columnBitmasks.put("phone", 32L);
+        columnBitmasks.put("affiliateCommission", 64L);
+        columnBitmasks.put("userIndex", 128L);
+        columnBitmasks.put("PartnerType", 256L);
+        columnBitmasks.put("PartnerSubType", 512L);
+        columnBitmasks.put("Zip", 1024L);
+        columnBitmasks.put("State", 2048L);
+        columnBitmasks.put("Country", 4096L);
+        columnBitmasks.put("Email", 8192L);
+        columnBitmasks.put("customField1", 16384L);
+        columnBitmasks.put("customField2", 32768L);
+        columnBitmasks.put("customField3", 65536L);
+        columnBitmasks.put("customField4", 131072L);
+        columnBitmasks.put("customField5", 262144L);
+        columnBitmasks.put("customNumField1", 524288L);
+        columnBitmasks.put("customNumField2", 1048576L);
+        columnBitmasks.put("customNumField3", 2097152L);
+        columnBitmasks.put("customNumField4", 4194304L);
+        columnBitmasks.put("customNumField5", 8388608L);
+        columnBitmasks.put("customDate1", 16777216L);
+        columnBitmasks.put("customDate2", 33554432L);
+        columnBitmasks.put("customDate3", 67108864L);
+        columnBitmasks.put("customDate4", 134217728L);
+        columnBitmasks.put("customDate5", 268435456L);
+        columnBitmasks.put("policyIndex", 536870912L);
+        columnBitmasks.put("accountStatus", 1073741824L);
+        columnBitmasks.put("ServiceIdentifier", 2147483648L);
+        columnBitmasks.put("airtimereversalpolicyindex", 4294967296L);
+        columnBitmasks.put("UserPaymentBalance", 8589934592L);
+        columnBitmasks.put("CreditLimit", 17179869184L);
+        columnBitmasks.put("CreationDate", 34359738368L);
+        columnBitmasks.put("LastUpdateDate", 68719476736L);
+        columnBitmasks.put("AssignTicketOnEscalationTo", 137438953472L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

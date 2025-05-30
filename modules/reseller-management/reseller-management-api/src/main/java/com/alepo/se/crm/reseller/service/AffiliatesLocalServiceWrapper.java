@@ -50,15 +50,19 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
 
 
     /**
-     * Adds a new affiliate.
+     * Creates a new Affiliates instance and associates it with a subscriber and
+     * subscriber details.
      *
-     * @param affiliates the affiliates
-     * @param subscriber the subscriber
-     * @param subscriberDetail the subscriber detail
-     * @return Return refresh object of affiliates
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * This method persists a new Affiliates record in the database along with its related
+     * AffiliateSubscriber and AffiliateSubscriberDetail data. It is used to create a new
+     * affiliation record with the necessary associations in place.
+     *
+     * @param affiliates The Affiliates instance to create.
+     * @param subscriber The AffiliateSubscriber associated with the Affiliates instance.
+     * @param subscriberDetail The AffiliateSubscriberDetail associated with the
+     *            AffiliateSubscriber.
+     * @return The newly created Affiliates instance with its
+     *         associations. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.reseller.model.Affiliates createAffiliates(com.alepo.se.crm.reseller.model.Affiliates affiliates,
@@ -266,10 +270,13 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
 
 
     /**
-     * fetches the active system users from the affiliate Index.
+     * Fetches a map of active system users' IDs and names associated with a particular
+     * affiliate.
      *
-     * @param affiliateIndex the affiliateIndex
-     * @throws SystemException the system exception
+     * @param affiliateIndex The index of the affiliate to filter active system users.
+     * @return A map of user IDs to user names.
+     * @throws SystemException If there is an issue accessing the system
+     *             data. @AIGeneratedComment.
      */
     @Override
     public java.util.Map<Long, String> fetchActiveSystemUsersByAffiliateIndex(long affiliateIndex)
@@ -286,6 +293,17 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
     }
 
 
+    /**
+     * Fetches an Affiliates instance based on the provided mobile number.
+     *
+     * This method retrieves the Affiliates record that is associated with the given
+     * mobile number. If no matching record is found, it may return null.
+     *
+     * @param mobileNumber The mobile number associated with the Affiliates record to
+     *            fetch.
+     * @return The Affiliates instance associated with the mobile number, or null if not
+     *         found. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.reseller.model.Affiliates fetchByMobileNumber(String mobileNumber)
     {
@@ -294,11 +312,12 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
 
 
     /**
-     * fetches the SystemUserExtended from affiliate Index.
+     * Retrieves an extended list of system users associated with a specific affiliate.
      *
-     * @param affiliates the affiliates
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * @param affiliates The affiliate entity to filter system users.
+     * @return A list of extended system user entities.
+     * @throws SystemException If there is a system-level error.
+     * @throws PortalException If there is a portal-level error. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.extension.model.SystemUserExtended> fetchSystemUserExtendedByAffiliateIndex(
@@ -331,11 +350,12 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
 
 
     /**
-     * Returns the affiliate name.
+     * Fetches an affiliate entity by its name.
      *
-     * @param affiliateName the affiliate name
-     * @return affiliate Object
-     * @throws SystemException the system exception
+     * @param affiliateName The name of the affiliate to retrieve.
+     * @return The affiliate entity with the given name, or null if it does not exist.
+     * @throws SystemException If there is an issue accessing the system
+     *             data. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.reseller.model.Affiliates getAffiliates(String affiliateName) throws com.liferay.portal.kernel.exception.SystemException
@@ -345,11 +365,13 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
 
 
     /**
-     * Returns the affiliate by serviceIdentifier.
+     * Retrieves an affiliate entity based on a service identifier.
      *
-     * @param phoneNumber the affiliate phone
-     * @return affiliate Object
-     * @throws SystemException the system exception
+     * @param serviceIdentifier The service identifier used to locate the affiliate.
+     * @return The affiliate entity associated with the given service identifier, or null
+     *         if not found.
+     * @throws SystemException If there is an issue accessing the system
+     *             data. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.reseller.model.Affiliates getAffiliatesByServiceIdentifier(String serviceIdentifier)
@@ -397,6 +419,20 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
     }
 
 
+    /**
+     * Retrieves a list of all affiliates filtered by partner category and transfer rules.
+     *
+     * @param affiliateIndex The index of the affiliate to base the search on.
+     * @param allowExternalToInternalTransfers Flag indicating if external to internal
+     *            transfers are allowed.
+     * @param transferFromAffiliateIndex The index of the affiliate from which transfers
+     *            are allowed.
+     * @param allowTransfersUpwardsInHierarchy Flag indicating if transfers upwards in the
+     *            hierarchy are allowed.
+     * @return A list of affiliates that meet the filtering criteria.
+     * @throws AlepoRollBackException If an error occurs that necessitates a transaction
+     *             rollback. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.reseller.model.Affiliates> getAllAffiliateListByPartnerCategory(Long affiliateIndex,
             boolean allowExternalToInternalTransfers, Long transferFromAffiliateIndex, boolean allowTransfersUpwardsInHierarchy)
@@ -407,6 +443,22 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
     }
 
 
+    /**
+     * Constructs a map of all affiliates by their partner category with consideration for
+     * specific transfer rules.
+     *
+     * @param affiliateIndex The index of the affiliate to base the search on.
+     * @param allowExternalToInternalTransfers Flag indicating if external to internal
+     *            transfers are allowed.
+     * @param transferFromAffiliateIndex The index of the affiliate from which transfers
+     *            are allowed.
+     * @param allowTransfersUpwardsInHierarchy Flag indicating if transfers upwards in the
+     *            hierarchy are allowed.
+     * @return A map where the keys are affiliate names and the values are their string
+     *         representations.
+     * @throws AlepoRollBackException If an error occurs that necessitates a transaction
+     *             rollback. @AIGeneratedComment.
+     */
     @Override
     public java.util.Map<String, String> getAllAffiliateMapByPartnerCategory(Long affiliateIndex, boolean allowExternalToInternalTransfers,
             Long transferFromAffiliateIndex, boolean allowTransfersUpwardsInHierarchy)
@@ -447,6 +499,16 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
     }
 
 
+    /**
+     * Checks if the current status of an affiliate matches the provided status code.
+     *
+     * @param affiliateIndex The index of the affiliate to check the status for.
+     * @param status The status code to compare against the affiliate's current status.
+     * @return True if the current status matches the provided status code, false
+     *         otherwise.
+     * @throws PortalException If there is a portal-level error.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     @Override
     public boolean isCurrentStatus(Long affiliateIndex, int status)
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -475,6 +537,21 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
     }
 
 
+    /**
+     * Updates an existing Affiliates instance and its associated subscriber and
+     * subscriber details.
+     *
+     * This method modifies an existing Affiliates record in the database. It also updates
+     * the related AffiliateSubscriber and AffiliateSubscriberDetail records to ensure
+     * that all associated data is kept in sync.
+     *
+     * @param affiliates The Affiliates instance to update.
+     * @param subscriber The AffiliateSubscriber associated with the Affiliates instance.
+     * @param subscriberDetail The AffiliateSubscriberDetail associated with the
+     *            AffiliateSubscriber.
+     * @return The updated Affiliates instance with refreshed
+     *         associations. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.reseller.model.Affiliates updateAffiliates(com.alepo.se.crm.reseller.model.Affiliates affiliates,
             com.alepo.se.crm.reseller.vo.AffiliateSubscriber subscriber, com.alepo.se.crm.reseller.vo.AffiliateSubscriberDetail subscriberDetail)
@@ -486,14 +563,12 @@ public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, Se
 
 
     /**
-     * Validates the affiliate name. Throws exception if affiliate name is not a valid
-     * affiliate but if the affiliate name is valid, sets affiliate index in the users
-     * details.
+     * Validates the existence of an affiliate by its name and returns its identifier.
      *
-     * @param affiliateName the affiliate name
-     * @return the long
-     * @throws NoSuchAffiliatesException the no such affiliates exception
-     * @throws SystemException the system exception
+     * @param affiliateName The name of the affiliate to validate.
+     * @return The identifier of the validated affiliate.
+     * @throws SystemException If there is an issue accessing the system
+     *             data. @AIGeneratedComment.
      */
     @Override
     public long validateAffiliate(String affiliateName) throws com.liferay.portal.kernel.exception.SystemException

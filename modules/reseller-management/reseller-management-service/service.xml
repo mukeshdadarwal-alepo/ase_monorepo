@@ -6,6 +6,7 @@
 	<!-- Reseller-management -->
 	<entity name="Affiliates" table="affiliates" local-service="true"
 		cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="affiliateIndex" type="long" primary="true"
 			db-name="affiliateIndex" />
 		<column name="affiliateName" type="String" db-name="affiliateName" />
@@ -50,19 +51,28 @@
 		</order>
 		<finder return-type="Affiliates" name="AffiliateName">
 			<finder-column name="affiliateName" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="AccountStatus">
 			<finder-column name="accountStatus" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="AccountStatusAndPartnerType">
 			<finder-column name="accountStatus" />
 			<finder-column name="partnerType" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Affiliates" name="MobileNumber">
 			<finder-column name="phone" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="AffiliateHierarchy" table="affiliateHierarchy" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="affiliateIndex" type="long" db-name="affiliateIndex" primary="true"/>
 		<column name="affiliateName" type="String" db-name="affiliateName"/>
 		<column name="parentAffiliateIndex" type="Long" db-name="parentAffiliateIndex"/>
@@ -73,27 +83,38 @@
 		<column name="childHierarchyData" type="String" db-name="childHierarchyData"/>
 		<finder return-type="Collection" name="ParentAffiliateIndex">
 			<finder-column name="parentAffiliateIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="IsRoot">
 			<finder-column name="isRoot" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="RootParentAndLevel">
 			<finder-column name="rootParent" />
 			<finder-column name="level" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="RootParent">
 			<finder-column name="rootParent" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="NoOfChildAllowed">
 			<finder-column name="noOfChildAllowed" comparator=">" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ParentAndChildAllowed">
 			<finder-column name="parentAffiliateIndex" />
 			<finder-column name="noOfChildAllowed" comparator=">" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="AffiliateCommission" table="AffiliateCommission"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="affiliateCommissionIndex" type="long" primary="true"
 			db-name="AffiliateCommissionIndex" />
 		<column name="affiliateUserIndex" type="int" db-name="AffiliateUserIndex" />
@@ -103,8 +124,13 @@
 		<column name="createDate" type="Date" db-name="CreateDate" />
 		<column name="commissionPer" type="int" db-name="CommissionPer" />
 		<column name="locationId" type="int" db-name="locationId" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="AirTimeReversalPolicy" table="airtimereversalpolicy" local-service="true" cache-enabled="false">
+        <column name="companyId" type="long"/>
         <column name="airtimeReversalPolicyIndex" type="long" primary="true" db-name="airtimereversalpolicyindex"></column>
         <column name="policyName" type="String" db-name="policyname"></column>
         <column name="description" type="String" db-name="description"></column>
@@ -113,9 +139,14 @@
         <column name="limitPerDay" type="long" db-name="limitperday"></column>
 		<column name="limitPerMonth" type="long" db-name="limitpermonth"></column>
 		<column name="affiliateIndex" type="long" db-name="affiliateindex"></column>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
     </entity>
     
     <entity name="AffiliateAllowances" table="affiliateAllowances" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="bankInstanceIndex" type="long" primary="true" db-name="bankInstanceIndex"></column>
 		<column name="affiliateIndex" type="Long" db-name="affiliateIndex"></column>
 		<column name="bankTypeIndex" type="Long" db-name="bankTypeIndex"></column>
@@ -133,9 +164,15 @@
 		<finder name="AffiliateIndexAndBankTypeIndex" return-type="affiliateAllowances">
 			<finder-column name="affiliateIndex" />
 			<finder-column name="bankTypeIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="AffiliateIndex" return-type="Collection">
 			<finder-column name="affiliateIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>

@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.reseller.model.AffiliateAllowances">
+		<field name="companyId" type="long" />
 		<field name="bankInstanceIndex" type="long" />
 		<field name="affiliateIndex" type="Long" />
 		<field name="bankTypeIndex" type="Long" />
@@ -18,6 +19,7 @@
 		<field name="customNumField2" type="Long" />
 	</model>
 	<model name="com.alepo.se.crm.reseller.model.AffiliateCommission">
+		<field name="companyId" type="long" />
 		<field name="affiliateCommissionIndex" type="long" />
 		<field name="affiliateUserIndex" type="int" />
 		<field name="billIndex" type="int" />
@@ -28,6 +30,7 @@
 		<field name="locationId" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.reseller.model.AffiliateHierarchy">
+		<field name="companyId" type="long" />
 		<field name="affiliateIndex" type="long" />
 		<field name="affiliateName" type="String" />
 		<field name="parentAffiliateIndex" type="Long" />
@@ -38,6 +41,7 @@
 		<field name="childHierarchyData" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.reseller.model.Affiliates">
+		<field name="companyId" type="long" />
 		<field name="affiliateIndex" type="long" />
 		<field name="affiliateName" type="String" />
 		<field name="address" type="String" />
@@ -77,6 +81,7 @@
 		<field name="assignTicketOnEscalationTo" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.reseller.model.AirTimeReversalPolicy">
+		<field name="companyId" type="long" />
 		<field name="airtimeReversalPolicyIndex" type="long" />
 		<field name="policyName" type="String" />
 		<field name="description" type="String" />

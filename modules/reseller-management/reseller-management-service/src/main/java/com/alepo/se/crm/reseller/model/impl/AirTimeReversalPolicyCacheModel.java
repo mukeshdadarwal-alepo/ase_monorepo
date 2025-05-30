@@ -62,8 +62,10 @@ public class AirTimeReversalPolicyCacheModel implements CacheModel<AirTimeRevers
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{airtimeReversalPolicyIndex=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", airtimeReversalPolicyIndex=");
         sb.append(airtimeReversalPolicyIndex);
         sb.append(", policyName=");
         sb.append(policyName);
@@ -88,6 +90,7 @@ public class AirTimeReversalPolicyCacheModel implements CacheModel<AirTimeRevers
     public AirTimeReversalPolicy toEntityModel()
     {
         AirTimeReversalPolicyImpl airTimeReversalPolicyImpl = new AirTimeReversalPolicyImpl();
+        airTimeReversalPolicyImpl.setCompanyId(companyId);
         airTimeReversalPolicyImpl.setAirtimeReversalPolicyIndex(airtimeReversalPolicyIndex);
         if (policyName == null)
         {
@@ -118,6 +121,7 @@ public class AirTimeReversalPolicyCacheModel implements CacheModel<AirTimeRevers
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         airtimeReversalPolicyIndex = objectInput.readLong();
         policyName = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -132,6 +136,7 @@ public class AirTimeReversalPolicyCacheModel implements CacheModel<AirTimeRevers
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(airtimeReversalPolicyIndex);
         if (policyName == null)
         {
@@ -156,6 +161,7 @@ public class AirTimeReversalPolicyCacheModel implements CacheModel<AirTimeRevers
         objectOutput.writeLong(affiliateIndex);
     }
 
+    public long companyId;
     public long airtimeReversalPolicyIndex;
     public String policyName;
     public String description;
