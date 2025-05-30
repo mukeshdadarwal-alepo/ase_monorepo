@@ -64,8 +64,10 @@ public class EscalationJobCacheModel implements CacheModel<EscalationJob>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{escalationJobIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", escalationJobIndex=");
         sb.append(escalationJobIndex);
         sb.append(", troubleTicketIndex=");
         sb.append(troubleTicketIndex);
@@ -88,6 +90,7 @@ public class EscalationJobCacheModel implements CacheModel<EscalationJob>, Exter
     public EscalationJob toEntityModel()
     {
         EscalationJobImpl escalationJobImpl = new EscalationJobImpl();
+        escalationJobImpl.setCompanyId(companyId);
         escalationJobImpl.setEscalationJobIndex(escalationJobIndex);
         escalationJobImpl.setTroubleTicketIndex(troubleTicketIndex);
         if (createDate == Long.MIN_VALUE)
@@ -131,6 +134,7 @@ public class EscalationJobCacheModel implements CacheModel<EscalationJob>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         escalationJobIndex = objectInput.readLong();
         troubleTicketIndex = objectInput.readLong();
         createDate = objectInput.readLong();
@@ -144,6 +148,7 @@ public class EscalationJobCacheModel implements CacheModel<EscalationJob>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(escalationJobIndex);
         objectOutput.writeLong(troubleTicketIndex);
         objectOutput.writeLong(createDate);
@@ -160,6 +165,7 @@ public class EscalationJobCacheModel implements CacheModel<EscalationJob>, Exter
         objectOutput.writeLong(troubleTicketEscalationRuleIndex);
     }
 
+    public long companyId;
     public long escalationJobIndex;
     public long troubleTicketIndex;
     public long createDate;

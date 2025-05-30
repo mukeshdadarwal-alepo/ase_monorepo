@@ -72,17 +72,18 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
      * interface instead.
      */
     public static final String TABLE_NAME = "TTSubcategoryDept";
-    public static final Object[][] TABLE_COLUMNS = {{"ttSubcategoryDeptIndex", Types.BIGINT}, {"ttCategoryIndex", Types.BIGINT},
-            {"ttSubcategoryIndex", Types.BIGINT}, {"ttUserGroupIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ttSubcategoryDeptIndex", Types.BIGINT},
+            {"ttCategoryIndex", Types.BIGINT}, {"ttSubcategoryIndex", Types.BIGINT}, {"ttUserGroupIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttSubcategoryDeptIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttCategoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttSubcategoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttUserGroupIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table TTSubcategoryDept (ttSubcategoryDeptIndex LONG not null primary key,ttCategoryIndex LONG,ttSubcategoryIndex LONG,ttUserGroupIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table TTSubcategoryDept (companyId LONG,ttSubcategoryDeptIndex LONG not null primary key,ttCategoryIndex LONG,ttSubcategoryIndex LONG,ttUserGroupIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table TTSubcategoryDept";
     public static final String ORDER_BY_JPQL = " ORDER BY ttSubcategoryDept.ttSubcategoryDeptIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY TTSubcategoryDept.ttSubcategoryDeptIndex ASC";
@@ -93,17 +94,22 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTCATEGORYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTSUBCATEGORYINDEX_COLUMN_BITMASK = 2L;
+    public static final long TTCATEGORYINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTSUBCATEGORYDEPTINDEX_COLUMN_BITMASK = 4L;
+    public static final long TTSUBCATEGORYINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TTSUBCATEGORYDEPTINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -139,6 +145,7 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
             return null;
         }
         TTSubcategoryDept model = new TTSubcategoryDeptImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTtSubcategoryDeptIndex(soapModel.getTtSubcategoryDeptIndex());
         model.setTtCategoryIndex(soapModel.getTtCategoryIndex());
         model.setTtSubcategoryIndex(soapModel.getTtSubcategoryIndex());
@@ -289,6 +296,8 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
     {
         Map<String, Function<TTSubcategoryDept, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TTSubcategoryDept, Object>>();
         Map<String, BiConsumer<TTSubcategoryDept, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TTSubcategoryDept, ?>>();
+        attributeGetterFunctions.put("companyId", TTSubcategoryDept::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TTSubcategoryDept, Long>) TTSubcategoryDept::setCompanyId);
         attributeGetterFunctions.put("ttSubcategoryDeptIndex", TTSubcategoryDept::getTtSubcategoryDeptIndex);
         attributeSetterBiConsumers.put("ttSubcategoryDeptIndex", (BiConsumer<TTSubcategoryDept, Long>) TTSubcategoryDept::setTtSubcategoryDeptIndex);
         attributeGetterFunctions.put("ttCategoryIndex", TTSubcategoryDept::getTtCategoryIndex);
@@ -299,6 +308,36 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
         attributeSetterBiConsumers.put("ttUserGroupIndex", (BiConsumer<TTSubcategoryDept, Long>) TTSubcategoryDept::setTtUserGroupIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -424,7 +463,7 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TTSubcategoryDept.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TTSubcategoryDept.class.getName(), getPrimaryKey());
     }
 
 
@@ -452,6 +491,7 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
     public Object clone()
     {
         TTSubcategoryDeptImpl ttSubcategoryDeptImpl = new TTSubcategoryDeptImpl();
+        ttSubcategoryDeptImpl.setCompanyId(getCompanyId());
         ttSubcategoryDeptImpl.setTtSubcategoryDeptIndex(getTtSubcategoryDeptIndex());
         ttSubcategoryDeptImpl.setTtCategoryIndex(getTtCategoryIndex());
         ttSubcategoryDeptImpl.setTtSubcategoryIndex(getTtSubcategoryIndex());
@@ -545,6 +585,7 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
     public CacheModel<TTSubcategoryDept> toCacheModel()
     {
         TTSubcategoryDeptCacheModel ttSubcategoryDeptCacheModel = new TTSubcategoryDeptCacheModel();
+        ttSubcategoryDeptCacheModel.companyId = getCompanyId();
         ttSubcategoryDeptCacheModel.ttSubcategoryDeptIndex = getTtSubcategoryDeptIndex();
         ttSubcategoryDeptCacheModel.ttCategoryIndex = getTtCategoryIndex();
         ttSubcategoryDeptCacheModel.ttSubcategoryIndex = getTtSubcategoryIndex();
@@ -605,6 +646,7 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
         private static final Function<InvocationHandler, TTSubcategoryDept> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ttSubcategoryDeptIndex;
     private long _ttCategoryIndex;
     private long _ttSubcategoryIndex;
@@ -639,6 +681,7 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ttSubcategoryDeptIndex", _ttSubcategoryDeptIndex);
         _columnOriginalValues.put("ttCategoryIndex", _ttCategoryIndex);
         _columnOriginalValues.put("ttSubcategoryIndex", _ttSubcategoryIndex);
@@ -657,10 +700,11 @@ public class TTSubcategoryDeptModelImpl extends BaseModelImpl<TTSubcategoryDept>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ttSubcategoryDeptIndex", 1L);
-        columnBitmasks.put("ttCategoryIndex", 2L);
-        columnBitmasks.put("ttSubcategoryIndex", 4L);
-        columnBitmasks.put("ttUserGroupIndex", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ttSubcategoryDeptIndex", 2L);
+        columnBitmasks.put("ttCategoryIndex", 4L);
+        columnBitmasks.put("ttSubcategoryIndex", 8L);
+        columnBitmasks.put("ttUserGroupIndex", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

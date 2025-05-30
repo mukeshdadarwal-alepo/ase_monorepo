@@ -248,6 +248,15 @@ public class AppliedEscalationRuleLocalServiceUtil
     }
 
 
+    /**
+     * Finds all applied escalation rules associated with a specific trouble ticket.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket whose escalation rules
+     *            are to be retrieved.
+     * @return A list of AppliedEscalationRule objects associated with the trouble ticket.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     public static List<AppliedEscalationRule> findByTroubleTicket(long troubleTicketIndex) throws SystemException
     {
         return getService().findByTroubleTicket(troubleTicketIndex);
@@ -274,6 +283,14 @@ public class AppliedEscalationRuleLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the count of applied escalation rules for a given trouble ticket.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket for which to count the
+     *            applied escalation rules.
+     * @return The number of applied escalation rules associated with the trouble
+     *         ticket. @AIGeneratedComment.
+     */
     public static int getAppliedEscalationRuleCount(long troubleTicketIndex)
     {
         return getService().getAppliedEscalationRuleCount(troubleTicketIndex);

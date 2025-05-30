@@ -43,6 +43,7 @@ public class TroubleTicketCategoryWrapper extends BaseModelWrapper<TroubleTicket
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ttCategoryIndex", getTtCategoryIndex());
         attributes.put("ttType", getTtType());
         attributes.put("ttCategoryName", getTtCategoryName());
@@ -55,6 +56,11 @@ public class TroubleTicketCategoryWrapper extends BaseModelWrapper<TroubleTicket
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long ttCategoryIndex = (Long) attributes.get("ttCategoryIndex");
         if (ttCategoryIndex != null)
         {
@@ -80,6 +86,18 @@ public class TroubleTicketCategoryWrapper extends BaseModelWrapper<TroubleTicket
         {
             setTtApplicableFor(ttApplicableFor);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this trouble ticket category.
+     *
+     * @return the company ID of this trouble ticket category
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -159,6 +177,18 @@ public class TroubleTicketCategoryWrapper extends BaseModelWrapper<TroubleTicket
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this trouble ticket category.
+     *
+     * @param companyId the company ID of this trouble ticket category
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

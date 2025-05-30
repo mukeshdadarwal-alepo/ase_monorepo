@@ -32,6 +32,7 @@ public class TicketHierarchySoap implements Serializable
     public static TicketHierarchySoap toSoapModel(TicketHierarchy model)
     {
         TicketHierarchySoap soapModel = new TicketHierarchySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTicketIndex(model.getTicketIndex());
         soapModel.setParentTicketIndex(model.getParentTicketIndex());
         soapModel.setRootTicketIndex(model.getRootTicketIndex());
@@ -97,6 +98,18 @@ public class TicketHierarchySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTicketIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -171,6 +184,7 @@ public class TicketHierarchySoap implements Serializable
         _level = level;
     }
 
+    private long _companyId;
     private long _ticketIndex;
     private long _parentTicketIndex;
     private long _rootTicketIndex;

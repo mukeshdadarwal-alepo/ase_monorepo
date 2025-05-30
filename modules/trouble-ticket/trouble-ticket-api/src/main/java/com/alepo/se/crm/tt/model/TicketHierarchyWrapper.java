@@ -40,6 +40,7 @@ public class TicketHierarchyWrapper extends BaseModelWrapper<TicketHierarchy> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ticketIndex", getTicketIndex());
         attributes.put("parentTicketIndex", getParentTicketIndex());
         attributes.put("rootTicketIndex", getRootTicketIndex());
@@ -53,6 +54,11 @@ public class TicketHierarchyWrapper extends BaseModelWrapper<TicketHierarchy> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long ticketIndex = (Long) attributes.get("ticketIndex");
         if (ticketIndex != null)
         {
@@ -83,6 +89,18 @@ public class TicketHierarchyWrapper extends BaseModelWrapper<TicketHierarchy> im
         {
             setLevel(level);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this ticket hierarchy.
+     *
+     * @return the company ID of this ticket hierarchy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -174,6 +192,18 @@ public class TicketHierarchyWrapper extends BaseModelWrapper<TicketHierarchy> im
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this ticket hierarchy.
+     *
+     * @param companyId the company ID of this ticket hierarchy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -72,11 +72,12 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
      * instead.
      */
     public static final String TABLE_NAME = "tickethierarchy";
-    public static final Object[][] TABLE_COLUMNS = {{"ticketIndex", Types.BIGINT}, {"parentTicketIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ticketIndex", Types.BIGINT}, {"parentTicketIndex", Types.BIGINT},
             {"rootTicketIndex", Types.BIGINT}, {"isRoot", Types.INTEGER}, {"isParent", Types.INTEGER}, {"level", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ticketIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("parentTicketIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("rootTicketIndex", Types.BIGINT);
@@ -84,7 +85,7 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
         TABLE_COLUMNS_MAP.put("isParent", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("level", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table tickethierarchy (ticketIndex LONG not null primary key,parentTicketIndex LONG,rootTicketIndex LONG,isRoot INTEGER,isParent INTEGER,level INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table tickethierarchy (companyId LONG,ticketIndex LONG not null primary key,parentTicketIndex LONG,rootTicketIndex LONG,isRoot INTEGER,isParent INTEGER,level INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table tickethierarchy";
     public static final String ORDER_BY_JPQL = " ORDER BY ticketHierarchy.ticketIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY tickethierarchy.ticketIndex ASC";
@@ -95,17 +96,22 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PARENTTICKETINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ROOTTICKETINDEX_COLUMN_BITMASK = 2L;
+    public static final long PARENTTICKETINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TICKETINDEX_COLUMN_BITMASK = 4L;
+    public static final long ROOTTICKETINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TICKETINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -141,6 +147,7 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
             return null;
         }
         TicketHierarchy model = new TicketHierarchyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTicketIndex(soapModel.getTicketIndex());
         model.setParentTicketIndex(soapModel.getParentTicketIndex());
         model.setRootTicketIndex(soapModel.getRootTicketIndex());
@@ -293,6 +300,8 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
     {
         Map<String, Function<TicketHierarchy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TicketHierarchy, Object>>();
         Map<String, BiConsumer<TicketHierarchy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TicketHierarchy, ?>>();
+        attributeGetterFunctions.put("companyId", TicketHierarchy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TicketHierarchy, Long>) TicketHierarchy::setCompanyId);
         attributeGetterFunctions.put("ticketIndex", TicketHierarchy::getTicketIndex);
         attributeSetterBiConsumers.put("ticketIndex", (BiConsumer<TicketHierarchy, Long>) TicketHierarchy::setTicketIndex);
         attributeGetterFunctions.put("parentTicketIndex", TicketHierarchy::getParentTicketIndex);
@@ -307,6 +316,36 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
         attributeSetterBiConsumers.put("level", (BiConsumer<TicketHierarchy, Integer>) TicketHierarchy::setLevel);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -470,7 +509,7 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TicketHierarchy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TicketHierarchy.class.getName(), getPrimaryKey());
     }
 
 
@@ -498,6 +537,7 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
     public Object clone()
     {
         TicketHierarchyImpl ticketHierarchyImpl = new TicketHierarchyImpl();
+        ticketHierarchyImpl.setCompanyId(getCompanyId());
         ticketHierarchyImpl.setTicketIndex(getTicketIndex());
         ticketHierarchyImpl.setParentTicketIndex(getParentTicketIndex());
         ticketHierarchyImpl.setRootTicketIndex(getRootTicketIndex());
@@ -593,6 +633,7 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
     public CacheModel<TicketHierarchy> toCacheModel()
     {
         TicketHierarchyCacheModel ticketHierarchyCacheModel = new TicketHierarchyCacheModel();
+        ticketHierarchyCacheModel.companyId = getCompanyId();
         ticketHierarchyCacheModel.ticketIndex = getTicketIndex();
         ticketHierarchyCacheModel.parentTicketIndex = getParentTicketIndex();
         ticketHierarchyCacheModel.rootTicketIndex = getRootTicketIndex();
@@ -655,6 +696,7 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
         private static final Function<InvocationHandler, TicketHierarchy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ticketIndex;
     private long _parentTicketIndex;
     private long _rootTicketIndex;
@@ -691,6 +733,7 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ticketIndex", _ticketIndex);
         _columnOriginalValues.put("parentTicketIndex", _parentTicketIndex);
         _columnOriginalValues.put("rootTicketIndex", _rootTicketIndex);
@@ -711,12 +754,13 @@ public class TicketHierarchyModelImpl extends BaseModelImpl<TicketHierarchy> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ticketIndex", 1L);
-        columnBitmasks.put("parentTicketIndex", 2L);
-        columnBitmasks.put("rootTicketIndex", 4L);
-        columnBitmasks.put("isRoot", 8L);
-        columnBitmasks.put("isParent", 16L);
-        columnBitmasks.put("level", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ticketIndex", 2L);
+        columnBitmasks.put("parentTicketIndex", 4L);
+        columnBitmasks.put("rootTicketIndex", 8L);
+        columnBitmasks.put("isRoot", 16L);
+        columnBitmasks.put("isParent", 32L);
+        columnBitmasks.put("level", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

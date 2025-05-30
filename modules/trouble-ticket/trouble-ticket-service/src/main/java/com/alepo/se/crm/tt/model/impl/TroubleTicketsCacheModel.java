@@ -64,8 +64,10 @@ public class TroubleTicketsCacheModel implements CacheModel<TroubleTickets>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(101);
-        sb.append("{troubleTicketIndex=");
+        StringBundler sb = new StringBundler(103);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", troubleTicketIndex=");
         sb.append(troubleTicketIndex);
         sb.append(", troubleTicketType=");
         sb.append(troubleTicketType);
@@ -174,6 +176,7 @@ public class TroubleTicketsCacheModel implements CacheModel<TroubleTickets>, Ext
     public TroubleTickets toEntityModel()
     {
         TroubleTicketsImpl troubleTicketsImpl = new TroubleTicketsImpl();
+        troubleTicketsImpl.setCompanyId(companyId);
         troubleTicketsImpl.setTroubleTicketIndex(troubleTicketIndex);
         if (troubleTicketType == null)
         {
@@ -491,6 +494,7 @@ public class TroubleTicketsCacheModel implements CacheModel<TroubleTickets>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         troubleTicketIndex = objectInput.readLong();
         troubleTicketType = objectInput.readUTF();
         problemDescription = objectInput.readUTF();
@@ -547,6 +551,7 @@ public class TroubleTicketsCacheModel implements CacheModel<TroubleTickets>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(troubleTicketIndex);
         if (troubleTicketType == null)
         {
@@ -823,6 +828,7 @@ public class TroubleTicketsCacheModel implements CacheModel<TroubleTickets>, Ext
         }
     }
 
+    public long companyId;
     public long troubleTicketIndex;
     public String troubleTicketType;
     public String problemDescription;

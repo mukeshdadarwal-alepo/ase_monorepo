@@ -62,8 +62,10 @@ public class TroubleTicketSubcategoryCacheModel implements CacheModel<TroubleTic
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{ttSubcategoryIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ttSubcategoryIndex=");
         sb.append(ttSubcategoryIndex);
         sb.append(", ttSubcategoryName=");
         sb.append(ttSubcategoryName);
@@ -94,6 +96,7 @@ public class TroubleTicketSubcategoryCacheModel implements CacheModel<TroubleTic
     public TroubleTicketSubcategory toEntityModel()
     {
         TroubleTicketSubcategoryImpl troubleTicketSubcategoryImpl = new TroubleTicketSubcategoryImpl();
+        troubleTicketSubcategoryImpl.setCompanyId(companyId);
         troubleTicketSubcategoryImpl.setTtSubcategoryIndex(ttSubcategoryIndex);
         if (ttSubcategoryName == null)
         {
@@ -162,6 +165,7 @@ public class TroubleTicketSubcategoryCacheModel implements CacheModel<TroubleTic
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ttSubcategoryIndex = objectInput.readLong();
         ttSubcategoryName = objectInput.readUTF();
         ttSubcategoryDescription = objectInput.readUTF();
@@ -179,6 +183,7 @@ public class TroubleTicketSubcategoryCacheModel implements CacheModel<TroubleTic
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ttSubcategoryIndex);
         if (ttSubcategoryName == null)
         {
@@ -241,6 +246,7 @@ public class TroubleTicketSubcategoryCacheModel implements CacheModel<TroubleTic
         }
     }
 
+    public long companyId;
     public long ttSubcategoryIndex;
     public String ttSubcategoryName;
     public String ttSubcategoryDescription;

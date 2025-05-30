@@ -33,6 +33,7 @@ public class TroubleTicketEscalationRuleSoap implements Serializable
     public static TroubleTicketEscalationRuleSoap toSoapModel(TroubleTicketEscalationRule model)
     {
         TroubleTicketEscalationRuleSoap soapModel = new TroubleTicketEscalationRuleSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTroubleTicketEscalationRuleIndex(model.getTroubleTicketEscalationRuleIndex());
         soapModel.setCategoryIndex(model.getCategoryIndex());
         soapModel.setSubCategoryIndex(model.getSubCategoryIndex());
@@ -116,6 +117,18 @@ public class TroubleTicketEscalationRuleSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTroubleTicketEscalationRuleIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -418,6 +431,7 @@ public class TroubleTicketEscalationRuleSoap implements Serializable
         _assignedTo = assignedTo;
     }
 
+    private long _companyId;
     private long _troubleTicketEscalationRuleIndex;
     private long _categoryIndex;
     private long _subCategoryIndex;

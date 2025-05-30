@@ -41,6 +41,7 @@ public class TicketAttachmentsWrapper extends BaseModelWrapper<TicketAttachments
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("attachmentIndex", getAttachmentIndex());
         attributes.put("description", getDescription());
         attributes.put("contents", getContents());
@@ -57,6 +58,11 @@ public class TicketAttachmentsWrapper extends BaseModelWrapper<TicketAttachments
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long attachmentIndex = (Long) attributes.get("attachmentIndex");
         if (attachmentIndex != null)
         {
@@ -114,6 +120,18 @@ public class TicketAttachmentsWrapper extends BaseModelWrapper<TicketAttachments
     public long getAttachmentIndex()
     {
         return model.getAttachmentIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this ticket attachments.
+     *
+     * @return the company ID of this ticket attachments
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -241,6 +259,18 @@ public class TicketAttachmentsWrapper extends BaseModelWrapper<TicketAttachments
     public void setAttachmentIndex(long attachmentIndex)
     {
         model.setAttachmentIndex(attachmentIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this ticket attachments.
+     *
+     * @param companyId the company ID of this ticket attachments
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

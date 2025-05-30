@@ -13,6 +13,7 @@ package com.alepo.se.crm.tt.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface TTStandardReplyModel extends BaseModel<TTStandardReply>
+public interface TTStandardReplyModel extends BaseModel<TTStandardReply>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface TTStandardReplyModel extends BaseModel<TTStandardReply>
      * @param primaryKey the primary key of this tt standard reply
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this tt standard reply.
+     *
+     * @return the company ID of this tt standard reply
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this tt standard reply.
+     *
+     * @param companyId the company ID of this tt standard reply
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

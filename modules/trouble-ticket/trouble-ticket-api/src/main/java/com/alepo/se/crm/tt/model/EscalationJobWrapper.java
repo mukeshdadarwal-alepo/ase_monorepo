@@ -41,6 +41,7 @@ public class EscalationJobWrapper extends BaseModelWrapper<EscalationJob> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("escalationJobIndex", getEscalationJobIndex());
         attributes.put("troubleTicketIndex", getTroubleTicketIndex());
         attributes.put("createDate", getCreateDate());
@@ -55,6 +56,11 @@ public class EscalationJobWrapper extends BaseModelWrapper<EscalationJob> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long escalationJobIndex = (Long) attributes.get("escalationJobIndex");
         if (escalationJobIndex != null)
         {
@@ -90,6 +96,18 @@ public class EscalationJobWrapper extends BaseModelWrapper<EscalationJob> implem
         {
             setTroubleTicketEscalationRuleIndex(troubleTicketEscalationRuleIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this escalation job.
+     *
+     * @return the company ID of this escalation job
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -193,6 +211,18 @@ public class EscalationJobWrapper extends BaseModelWrapper<EscalationJob> implem
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this escalation job.
+     *
+     * @param companyId the company ID of this escalation job
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

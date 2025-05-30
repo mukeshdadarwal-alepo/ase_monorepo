@@ -64,8 +64,10 @@ public class TroubleTicketEscalationRuleCacheModel implements CacheModel<Trouble
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(49);
-        sb.append("{troubleTicketEscalationRuleIndex=");
+        StringBundler sb = new StringBundler(51);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", troubleTicketEscalationRuleIndex=");
         sb.append(troubleTicketEscalationRuleIndex);
         sb.append(", categoryIndex=");
         sb.append(categoryIndex);
@@ -122,6 +124,7 @@ public class TroubleTicketEscalationRuleCacheModel implements CacheModel<Trouble
     public TroubleTicketEscalationRule toEntityModel()
     {
         TroubleTicketEscalationRuleImpl troubleTicketEscalationRuleImpl = new TroubleTicketEscalationRuleImpl();
+        troubleTicketEscalationRuleImpl.setCompanyId(companyId);
         troubleTicketEscalationRuleImpl.setTroubleTicketEscalationRuleIndex(troubleTicketEscalationRuleIndex);
         troubleTicketEscalationRuleImpl.setCategoryIndex(categoryIndex);
         troubleTicketEscalationRuleImpl.setSubCategoryIndex(subCategoryIndex);
@@ -245,6 +248,7 @@ public class TroubleTicketEscalationRuleCacheModel implements CacheModel<Trouble
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         troubleTicketEscalationRuleIndex = objectInput.readLong();
         categoryIndex = objectInput.readLong();
         subCategoryIndex = objectInput.readLong();
@@ -275,6 +279,7 @@ public class TroubleTicketEscalationRuleCacheModel implements CacheModel<Trouble
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(troubleTicketEscalationRuleIndex);
         objectOutput.writeLong(categoryIndex);
         objectOutput.writeLong(subCategoryIndex);
@@ -350,6 +355,7 @@ public class TroubleTicketEscalationRuleCacheModel implements CacheModel<Trouble
         objectOutput.writeBoolean(assignedTo);
     }
 
+    public long companyId;
     public long troubleTicketEscalationRuleIndex;
     public long categoryIndex;
     public long subCategoryIndex;

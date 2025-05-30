@@ -41,6 +41,7 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("troubleTicketIndex", getTroubleTicketIndex());
         attributes.put("troubleTicketType", getTroubleTicketType());
         attributes.put("problemDescription", getProblemDescription());
@@ -98,6 +99,11 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long troubleTicketIndex = (Long) attributes.get("troubleTicketIndex");
         if (troubleTicketIndex != null)
         {
@@ -387,10 +393,28 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     }
 
 
+    /**
+     * Retrieves the category of the trouble ticket.
+     *
+     * @return The category string of the current trouble ticket
+     *         instance. @AIGeneratedComment.
+     */
     @Override
     public String getCategory()
     {
         return model.getCategory();
+    }
+
+
+    /**
+     * Returns the company ID of this trouble tickets.
+     *
+     * @return the company ID of this trouble tickets
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -658,6 +682,12 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     }
 
 
+    /**
+     * Retrieves the name of the department associated with the trouble ticket.
+     *
+     * @return The department name string linked to the trouble
+     *         ticket. @AIGeneratedComment.
+     */
     @Override
     public String getDepartmentName()
     {
@@ -773,6 +803,13 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     }
 
 
+    /**
+     * Retrieves the numerical representation of the previous status of the trouble
+     * ticket.
+     *
+     * @return The integer value representing the old status of the trouble
+     *         ticket. @AIGeneratedComment.
+     */
     @Override
     public int getOldStatus()
     {
@@ -864,6 +901,12 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     }
 
 
+    /**
+     * Retrieves the subcategory of the trouble ticket.
+     *
+     * @return The subcategory string of the current trouble ticket
+     *         instance. @AIGeneratedComment.
+     */
     @Override
     public String getSubCategory()
     {
@@ -907,6 +950,12 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     }
 
 
+    /**
+     * Retrieves the previous status of the trouble ticket.
+     *
+     * @return The old status string of the trouble ticket before the last
+     *         update. @AIGeneratedComment.
+     */
     @Override
     public String getTicketOldStatus()
     {
@@ -926,6 +975,12 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     }
 
 
+    /**
+     * Retrieves the priority level of the trouble ticket.
+     *
+     * @return The priority string indicating the urgency of the trouble
+     *         ticket. @AIGeneratedComment.
+     */
     @Override
     public String getTicketPriority()
     {
@@ -933,6 +988,11 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     }
 
 
+    /**
+     * Retrieves the current status of the trouble ticket.
+     *
+     * @return The current status string of the trouble ticket. @AIGeneratedComment.
+     */
     @Override
     public String getTicketStatus()
     {
@@ -1065,6 +1125,18 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     public void setAssignedAffiliateIndex(long assignedAffiliateIndex)
     {
         model.setAssignedAffiliateIndex(assignedAffiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this trouble tickets.
+     *
+     * @param companyId the company ID of this trouble tickets
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
@@ -1440,6 +1512,12 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     }
 
 
+    /**
+     * Updates the previous status of the trouble ticket with the provided value.
+     *
+     * @param oldStatus The integer value representing the previous status to
+     *            set. @AIGeneratedComment.
+     */
     @Override
     public void setOldStatus(int oldStatus)
     {

@@ -70,16 +70,17 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
      * dept model instance should use the <code>TTReplyDept</code> interface instead.
      */
     public static final String TABLE_NAME = "ttreplydept";
-    public static final Object[][] TABLE_COLUMNS = {{"ttReplyDeptIndex", Types.BIGINT}, {"ttStandardReplyIndex", Types.BIGINT},
-            {"userGroupIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ttReplyDeptIndex", Types.BIGINT},
+            {"ttStandardReplyIndex", Types.BIGINT}, {"userGroupIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttReplyDeptIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttStandardReplyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("userGroupIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table ttreplydept (ttReplyDeptIndex LONG not null primary key,ttStandardReplyIndex LONG,userGroupIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table ttreplydept (companyId LONG,ttReplyDeptIndex LONG not null primary key,ttStandardReplyIndex LONG,userGroupIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table ttreplydept";
     public static final String ORDER_BY_JPQL = " ORDER BY ttReplyDept.ttReplyDeptIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ttreplydept.ttReplyDeptIndex ASC";
@@ -90,12 +91,17 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTSTANDARDREPLYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTREPLYDEPTINDEX_COLUMN_BITMASK = 2L;
+    public static final long TTSTANDARDREPLYINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TTREPLYDEPTINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -131,6 +137,7 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
             return null;
         }
         TTReplyDept model = new TTReplyDeptImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTtReplyDeptIndex(soapModel.getTtReplyDeptIndex());
         model.setTtStandardReplyIndex(soapModel.getTtStandardReplyIndex());
         model.setUserGroupIndex(soapModel.getUserGroupIndex());
@@ -280,6 +287,8 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
     {
         Map<String, Function<TTReplyDept, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TTReplyDept, Object>>();
         Map<String, BiConsumer<TTReplyDept, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TTReplyDept, ?>>();
+        attributeGetterFunctions.put("companyId", TTReplyDept::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TTReplyDept, Long>) TTReplyDept::setCompanyId);
         attributeGetterFunctions.put("ttReplyDeptIndex", TTReplyDept::getTtReplyDeptIndex);
         attributeSetterBiConsumers.put("ttReplyDeptIndex", (BiConsumer<TTReplyDept, Long>) TTReplyDept::setTtReplyDeptIndex);
         attributeGetterFunctions.put("ttStandardReplyIndex", TTReplyDept::getTtStandardReplyIndex);
@@ -288,6 +297,36 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
         attributeSetterBiConsumers.put("userGroupIndex", (BiConsumer<TTReplyDept, Long>) TTReplyDept::setUserGroupIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -383,7 +422,7 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TTReplyDept.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TTReplyDept.class.getName(), getPrimaryKey());
     }
 
 
@@ -411,6 +450,7 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
     public Object clone()
     {
         TTReplyDeptImpl ttReplyDeptImpl = new TTReplyDeptImpl();
+        ttReplyDeptImpl.setCompanyId(getCompanyId());
         ttReplyDeptImpl.setTtReplyDeptIndex(getTtReplyDeptIndex());
         ttReplyDeptImpl.setTtStandardReplyIndex(getTtStandardReplyIndex());
         ttReplyDeptImpl.setUserGroupIndex(getUserGroupIndex());
@@ -503,6 +543,7 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
     public CacheModel<TTReplyDept> toCacheModel()
     {
         TTReplyDeptCacheModel ttReplyDeptCacheModel = new TTReplyDeptCacheModel();
+        ttReplyDeptCacheModel.companyId = getCompanyId();
         ttReplyDeptCacheModel.ttReplyDeptIndex = getTtReplyDeptIndex();
         ttReplyDeptCacheModel.ttStandardReplyIndex = getTtStandardReplyIndex();
         ttReplyDeptCacheModel.userGroupIndex = getUserGroupIndex();
@@ -562,6 +603,7 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
         private static final Function<InvocationHandler, TTReplyDept> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ttReplyDeptIndex;
     private long _ttStandardReplyIndex;
     private long _userGroupIndex;
@@ -595,6 +637,7 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ttReplyDeptIndex", _ttReplyDeptIndex);
         _columnOriginalValues.put("ttStandardReplyIndex", _ttStandardReplyIndex);
         _columnOriginalValues.put("userGroupIndex", _userGroupIndex);
@@ -612,9 +655,10 @@ public class TTReplyDeptModelImpl extends BaseModelImpl<TTReplyDept> implements 
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ttReplyDeptIndex", 1L);
-        columnBitmasks.put("ttStandardReplyIndex", 2L);
-        columnBitmasks.put("userGroupIndex", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ttReplyDeptIndex", 2L);
+        columnBitmasks.put("ttStandardReplyIndex", 4L);
+        columnBitmasks.put("userGroupIndex", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

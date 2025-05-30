@@ -62,8 +62,10 @@ public class TTSubcategoryDeptCacheModel implements CacheModel<TTSubcategoryDept
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{ttSubcategoryDeptIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ttSubcategoryDeptIndex=");
         sb.append(ttSubcategoryDeptIndex);
         sb.append(", ttCategoryIndex=");
         sb.append(ttCategoryIndex);
@@ -80,6 +82,7 @@ public class TTSubcategoryDeptCacheModel implements CacheModel<TTSubcategoryDept
     public TTSubcategoryDept toEntityModel()
     {
         TTSubcategoryDeptImpl ttSubcategoryDeptImpl = new TTSubcategoryDeptImpl();
+        ttSubcategoryDeptImpl.setCompanyId(companyId);
         ttSubcategoryDeptImpl.setTtSubcategoryDeptIndex(ttSubcategoryDeptIndex);
         ttSubcategoryDeptImpl.setTtCategoryIndex(ttCategoryIndex);
         ttSubcategoryDeptImpl.setTtSubcategoryIndex(ttSubcategoryIndex);
@@ -92,6 +95,7 @@ public class TTSubcategoryDeptCacheModel implements CacheModel<TTSubcategoryDept
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ttSubcategoryDeptIndex = objectInput.readLong();
         ttCategoryIndex = objectInput.readLong();
         ttSubcategoryIndex = objectInput.readLong();
@@ -102,12 +106,14 @@ public class TTSubcategoryDeptCacheModel implements CacheModel<TTSubcategoryDept
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ttSubcategoryDeptIndex);
         objectOutput.writeLong(ttCategoryIndex);
         objectOutput.writeLong(ttSubcategoryIndex);
         objectOutput.writeLong(ttUserGroupIndex);
     }
 
+    public long companyId;
     public long ttSubcategoryDeptIndex;
     public long ttCategoryIndex;
     public long ttSubcategoryIndex;

@@ -117,14 +117,14 @@ public class TroubleTicketUtil
                 DynamicQuery getSubcategoryIndex = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("ttCategoryIndex").eq(ttCategorySubcategoryIndex));
                 List<Object> subcategoryObjList = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery(getSubcategoryIndex);
-                String deleteSubcategory = "delete from troubleticketsubcategory where ttCategoryIndex = '" + ttCategorySubcategoryIndex + "'";
+                String deleteSubcategory = "delete from troubleticketsubcategory where companyId=${CompanyId} and ttCategoryIndex = '" + ttCategorySubcategoryIndex + "'";
                 CustomQueryLocalServiceUtil.queryExecute(deleteSubcategory, null);
                 if (!subcategoryObjList.isEmpty())
                 {
                     for (Object object : subcategoryObjList)
                     {
                         TroubleTicketSubcategory subcategoryObj = (TroubleTicketSubcategory) object;
-                        String deleteSubcategoryDept = "delete from ttsubcategorydept where ttSubcategoryIndex = '"
+                        String deleteSubcategoryDept = "delete from ttsubcategorydept where companyId=${CompanyId} and ttSubcategoryIndex = '"
                                 + subcategoryObj.getTtSubcategoryIndex() + "'";
                         CustomQueryLocalServiceUtil.queryExecute(deleteSubcategoryDept, null);
                     }
@@ -135,7 +135,7 @@ public class TroubleTicketUtil
                 logger.info("Deleting Subcategory and subcategory department");
                 TroubleTicketSubcategoryLocalServiceUtil.deleteTroubleTicketSubcategory(
                         TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(ttCategorySubcategoryIndex));
-                String deleteSubcategoryDept = "delete from ttsubcategorydept where ttSubcategoryIndex = '" + ttCategorySubcategoryIndex + "'";
+                String deleteSubcategoryDept = "delete from ttsubcategorydept where companyId=${CompanyId} and ttSubcategoryIndex = '" + ttCategorySubcategoryIndex + "'";
                 CustomQueryLocalServiceUtil.queryExecute(deleteSubcategoryDept, null);
             }
         }

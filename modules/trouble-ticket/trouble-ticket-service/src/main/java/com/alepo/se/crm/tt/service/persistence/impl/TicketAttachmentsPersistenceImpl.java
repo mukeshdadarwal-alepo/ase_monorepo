@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -93,20 +94,23 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
 
 
     /**
-     * Returns all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns all the ticket attachmentses where ticketIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @return the matching ticket attachmentses
      */
     @Override
-    public List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex)
+    public List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId)
     {
-        return findByTicketAttachmentsByTicketIndex(ticketIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByTicketAttachmentsByTicketIndex(ticketIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns a range of all the ticket attachmentses where ticketIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -120,19 +124,21 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
      * </p>
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket attachmentses
      * @param end the upper bound of the range of ticket attachmentses (not inclusive)
      * @return the range of matching ticket attachmentses
      */
     @Override
-    public List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, int start, int end)
+    public List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId, int start, int end)
     {
-        return findByTicketAttachmentsByTicketIndex(ticketIndex, start, end, null);
+        return findByTicketAttachmentsByTicketIndex(ticketIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -146,6 +152,7 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
      * </p>
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket attachmentses
      * @param end the upper bound of the range of ticket attachmentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -153,15 +160,16 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
      * @return the ordered range of matching ticket attachmentses
      */
     @Override
-    public List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, int start, int end,
+    public List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId, int start, int end,
             OrderByComparator<TicketAttachments> orderByComparator)
     {
-        return findByTicketAttachmentsByTicketIndex(ticketIndex, start, end, orderByComparator, true);
+        return findByTicketAttachmentsByTicketIndex(ticketIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -175,6 +183,7 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
      * </p>
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket attachmentses
      * @param end the upper bound of the range of ticket attachmentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -183,7 +192,7 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
      * @return the ordered range of matching ticket attachmentses
      */
     @Override
-    public List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, int start, int end,
+    public List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId, int start, int end,
             OrderByComparator<TicketAttachments> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -193,13 +202,13 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByTicketAttachmentsByTicketIndex;
-                finderArgs = new Object[]{ticketIndex};
+                finderArgs = new Object[]{ticketIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByTicketAttachmentsByTicketIndex;
-            finderArgs = new Object[]{ticketIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{ticketIndex, companyId, start, end, orderByComparator};
         }
         List<TicketAttachments> list = null;
         if (useFinderCache)
@@ -209,7 +218,7 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
             {
                 for (TicketAttachments ticketAttachments : list)
                 {
-                    if (ticketIndex != ticketAttachments.getTicketIndex())
+                    if ((ticketIndex != ticketAttachments.getTicketIndex()) || (companyId != ticketAttachments.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -222,14 +231,15 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_TICKETATTACHMENTS_WHERE);
             sb.append(_FINDER_COLUMN_TICKETATTACHMENTSBYTICKETINDEX_TICKETINDEX_2);
+            sb.append(_FINDER_COLUMN_TICKETATTACHMENTSBYTICKETINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -246,6 +256,7 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(ticketIndex);
+                queryPos.add(companyId);
                 list = (List<TicketAttachments>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -267,9 +278,11 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
 
 
     /**
-     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket attachments
@@ -277,36 +290,41 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
      *             be found
      */
     @Override
-    public TicketAttachments findByTicketAttachmentsByTicketIndex_First(long ticketIndex, OrderByComparator<TicketAttachments> orderByComparator)
-            throws NoSuchTicketAttachmentsException
+    public TicketAttachments findByTicketAttachmentsByTicketIndex_First(long ticketIndex, long companyId,
+            OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException
     {
-        TicketAttachments ticketAttachments = fetchByTicketAttachmentsByTicketIndex_First(ticketIndex, orderByComparator);
+        TicketAttachments ticketAttachments = fetchByTicketAttachmentsByTicketIndex_First(ticketIndex, companyId, orderByComparator);
         if (ticketAttachments != null)
         {
             return ticketAttachments;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ticketIndex=");
         sb.append(ticketIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTicketAttachmentsException(sb.toString());
     }
 
 
     /**
-     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket attachments, or <code>null</code> if a matching
      *         ticket attachments could not be found
      */
     @Override
-    public TicketAttachments fetchByTicketAttachmentsByTicketIndex_First(long ticketIndex, OrderByComparator<TicketAttachments> orderByComparator)
+    public TicketAttachments fetchByTicketAttachmentsByTicketIndex_First(long ticketIndex, long companyId,
+            OrderByComparator<TicketAttachments> orderByComparator)
     {
-        List<TicketAttachments> list = findByTicketAttachmentsByTicketIndex(ticketIndex, 0, 1, orderByComparator);
+        List<TicketAttachments> list = findByTicketAttachmentsByTicketIndex(ticketIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -316,9 +334,11 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
 
 
     /**
-     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket attachments
@@ -326,41 +346,46 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
      *             be found
      */
     @Override
-    public TicketAttachments findByTicketAttachmentsByTicketIndex_Last(long ticketIndex, OrderByComparator<TicketAttachments> orderByComparator)
-            throws NoSuchTicketAttachmentsException
+    public TicketAttachments findByTicketAttachmentsByTicketIndex_Last(long ticketIndex, long companyId,
+            OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException
     {
-        TicketAttachments ticketAttachments = fetchByTicketAttachmentsByTicketIndex_Last(ticketIndex, orderByComparator);
+        TicketAttachments ticketAttachments = fetchByTicketAttachmentsByTicketIndex_Last(ticketIndex, companyId, orderByComparator);
         if (ticketAttachments != null)
         {
             return ticketAttachments;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ticketIndex=");
         sb.append(ticketIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTicketAttachmentsException(sb.toString());
     }
 
 
     /**
-     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket attachments, or <code>null</code> if a matching
      *         ticket attachments could not be found
      */
     @Override
-    public TicketAttachments fetchByTicketAttachmentsByTicketIndex_Last(long ticketIndex, OrderByComparator<TicketAttachments> orderByComparator)
+    public TicketAttachments fetchByTicketAttachmentsByTicketIndex_Last(long ticketIndex, long companyId,
+            OrderByComparator<TicketAttachments> orderByComparator)
     {
-        int count = countByTicketAttachmentsByTicketIndex(ticketIndex);
+        int count = countByTicketAttachmentsByTicketIndex(ticketIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<TicketAttachments> list = findByTicketAttachmentsByTicketIndex(ticketIndex, count - 1, count, orderByComparator);
+        List<TicketAttachments> list = findByTicketAttachmentsByTicketIndex(ticketIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -371,10 +396,11 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
 
     /**
      * Returns the ticket attachmentses before and after the current ticket attachments in
-     * the ordered set where ticketIndex = &#63;.
+     * the ordered set where ticketIndex = &#63; and companyId = &#63;.
      *
      * @param attachmentIndex the primary key of the current ticket attachments
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next ticket attachments
@@ -382,7 +408,7 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
      *             key could not be found
      */
     @Override
-    public TicketAttachments[] findByTicketAttachmentsByTicketIndex_PrevAndNext(long attachmentIndex, long ticketIndex,
+    public TicketAttachments[] findByTicketAttachmentsByTicketIndex_PrevAndNext(long attachmentIndex, long ticketIndex, long companyId,
             OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException
     {
         TicketAttachments ticketAttachments = findByPrimaryKey(attachmentIndex);
@@ -391,9 +417,9 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
         {
             session = openSession();
             TicketAttachments[] array = new TicketAttachmentsImpl[3];
-            array[0] = getByTicketAttachmentsByTicketIndex_PrevAndNext(session, ticketAttachments, ticketIndex, orderByComparator, true);
+            array[0] = getByTicketAttachmentsByTicketIndex_PrevAndNext(session, ticketAttachments, ticketIndex, companyId, orderByComparator, true);
             array[1] = ticketAttachments;
-            array[2] = getByTicketAttachmentsByTicketIndex_PrevAndNext(session, ticketAttachments, ticketIndex, orderByComparator, false);
+            array[2] = getByTicketAttachmentsByTicketIndex_PrevAndNext(session, ticketAttachments, ticketIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -408,20 +434,21 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
 
 
     protected TicketAttachments getByTicketAttachmentsByTicketIndex_PrevAndNext(Session session, TicketAttachments ticketAttachments,
-            long ticketIndex, OrderByComparator<TicketAttachments> orderByComparator, boolean previous)
+            long ticketIndex, long companyId, OrderByComparator<TicketAttachments> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_TICKETATTACHMENTS_WHERE);
         sb.append(_FINDER_COLUMN_TICKETATTACHMENTSBYTICKETINDEX_TICKETINDEX_2);
+        sb.append(_FINDER_COLUMN_TICKETATTACHMENTSBYTICKETINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -496,6 +523,7 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(ticketIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(ticketAttachments))
@@ -516,14 +544,17 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
 
 
     /**
-     * Removes all the ticket attachmentses where ticketIndex = &#63; from the database.
+     * Removes all the ticket attachmentses where ticketIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByTicketAttachmentsByTicketIndex(long ticketIndex)
+    public void removeByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId)
     {
-        for (TicketAttachments ticketAttachments : findByTicketAttachmentsByTicketIndex(ticketIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (TicketAttachments ticketAttachments : findByTicketAttachmentsByTicketIndex(ticketIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null))
         {
             remove(ticketAttachments);
         }
@@ -531,22 +562,25 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
 
 
     /**
-     * Returns the number of ticket attachmentses where ticketIndex = &#63;.
+     * Returns the number of ticket attachmentses where ticketIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @return the number of matching ticket attachmentses
      */
     @Override
-    public int countByTicketAttachmentsByTicketIndex(long ticketIndex)
+    public int countByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByTicketAttachmentsByTicketIndex;
-        Object[] finderArgs = new Object[]{ticketIndex};
+        Object[] finderArgs = new Object[]{ticketIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_TICKETATTACHMENTS_WHERE);
             sb.append(_FINDER_COLUMN_TICKETATTACHMENTSBYTICKETINDEX_TICKETINDEX_2);
+            sb.append(_FINDER_COLUMN_TICKETATTACHMENTSBYTICKETINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -555,6 +589,7 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(ticketIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -570,7 +605,491 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_TICKETATTACHMENTSBYTICKETINDEX_TICKETINDEX_2 = "ticketAttachments.ticketIndex = ?";
+    private static final String _FINDER_COLUMN_TICKETATTACHMENTSBYTICKETINDEX_TICKETINDEX_2 = "ticketAttachments.ticketIndex = ? AND ";
+    private static final String _FINDER_COLUMN_TICKETATTACHMENTSBYTICKETINDEX_COMPANYID_2 = "ticketAttachments.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the ticket attachmentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching ticket attachmentses
+     */
+    @Override
+    public List<TicketAttachments> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the ticket attachmentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketAttachmentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket attachmentses
+     * @param end the upper bound of the range of ticket attachmentses (not inclusive)
+     * @return the range of matching ticket attachmentses
+     */
+    @Override
+    public List<TicketAttachments> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the ticket attachmentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketAttachmentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket attachmentses
+     * @param end the upper bound of the range of ticket attachmentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching ticket attachmentses
+     */
+    @Override
+    public List<TicketAttachments> findByCompanyId(long companyId, int start, int end, OrderByComparator<TicketAttachments> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the ticket attachmentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketAttachmentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket attachmentses
+     * @param end the upper bound of the range of ticket attachmentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching ticket attachmentses
+     */
+    @Override
+    public List<TicketAttachments> findByCompanyId(long companyId, int start, int end, OrderByComparator<TicketAttachments> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<TicketAttachments> list = null;
+        if (useFinderCache)
+        {
+            list = (List<TicketAttachments>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (TicketAttachments ticketAttachments : list)
+                {
+                    if (companyId != ticketAttachments.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_TICKETATTACHMENTS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(TicketAttachmentsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<TicketAttachments>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket attachments
+     * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
+     *             be found
+     */
+    @Override
+    public TicketAttachments findByCompanyId_First(long companyId, OrderByComparator<TicketAttachments> orderByComparator)
+            throws NoSuchTicketAttachmentsException
+    {
+        TicketAttachments ticketAttachments = fetchByCompanyId_First(companyId, orderByComparator);
+        if (ticketAttachments != null)
+        {
+            return ticketAttachments;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTicketAttachmentsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket attachments, or <code>null</code> if a matching
+     *         ticket attachments could not be found
+     */
+    @Override
+    public TicketAttachments fetchByCompanyId_First(long companyId, OrderByComparator<TicketAttachments> orderByComparator)
+    {
+        List<TicketAttachments> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket attachments
+     * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
+     *             be found
+     */
+    @Override
+    public TicketAttachments findByCompanyId_Last(long companyId, OrderByComparator<TicketAttachments> orderByComparator)
+            throws NoSuchTicketAttachmentsException
+    {
+        TicketAttachments ticketAttachments = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (ticketAttachments != null)
+        {
+            return ticketAttachments;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTicketAttachmentsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket attachments, or <code>null</code> if a matching
+     *         ticket attachments could not be found
+     */
+    @Override
+    public TicketAttachments fetchByCompanyId_Last(long companyId, OrderByComparator<TicketAttachments> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<TicketAttachments> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the ticket attachmentses before and after the current ticket attachments in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param attachmentIndex the primary key of the current ticket attachments
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next ticket attachments
+     * @throws NoSuchTicketAttachmentsException if a ticket attachments with the primary
+     *             key could not be found
+     */
+    @Override
+    public TicketAttachments[] findByCompanyId_PrevAndNext(long attachmentIndex, long companyId,
+            OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException
+    {
+        TicketAttachments ticketAttachments = findByPrimaryKey(attachmentIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            TicketAttachments[] array = new TicketAttachmentsImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, ticketAttachments, companyId, orderByComparator, true);
+            array[1] = ticketAttachments;
+            array[2] = getByCompanyId_PrevAndNext(session, ticketAttachments, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected TicketAttachments getByCompanyId_PrevAndNext(Session session, TicketAttachments ticketAttachments, long companyId,
+            OrderByComparator<TicketAttachments> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_TICKETATTACHMENTS_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(TicketAttachmentsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(ticketAttachments))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<TicketAttachments> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the ticket attachmentses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (TicketAttachments ticketAttachments : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(ticketAttachments);
+        }
+    }
+
+
+    /**
+     * Returns the number of ticket attachmentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching ticket attachmentses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_TICKETATTACHMENTS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "ticketAttachments.companyId = ?";
 
 
     public TicketAttachmentsPersistenceImpl()
@@ -685,6 +1204,7 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
         TicketAttachments ticketAttachments = new TicketAttachmentsImpl();
         ticketAttachments.setNew(true);
         ticketAttachments.setPrimaryKey(attachmentIndex);
+        ticketAttachments.setCompanyId(CompanyThreadLocal.getCompanyId());
         return ticketAttachments;
     }
 
@@ -1125,14 +1645,23 @@ public class TicketAttachmentsPersistenceImpl extends BasePersistenceImpl<Ticket
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByTicketAttachmentsByTicketIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByTicketAttachmentsByTicketIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ticketIndex"}, true);
+        _finderPathWithPaginationFindByTicketAttachmentsByTicketIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByTicketAttachmentsByTicketIndex", new String[]{Long.class.getName(),
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"ticketIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByTicketAttachmentsByTicketIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByTicketAttachmentsByTicketIndex", new String[]{Long.class.getName()}, new String[]{"ticketIndex"}, true);
+                "findByTicketAttachmentsByTicketIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"ticketIndex", "companyId"}, true);
         _finderPathCountByTicketAttachmentsByTicketIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByTicketAttachmentsByTicketIndex", new String[]{Long.class.getName()}, new String[]{"ticketIndex"}, false);
+                "countByTicketAttachmentsByTicketIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"ticketIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

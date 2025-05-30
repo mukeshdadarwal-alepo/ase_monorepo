@@ -33,6 +33,7 @@ public class TicketAttachmentsSoap implements Serializable
     public static TicketAttachmentsSoap toSoapModel(TicketAttachments model)
     {
         TicketAttachmentsSoap soapModel = new TicketAttachmentsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAttachmentIndex(model.getAttachmentIndex());
         soapModel.setDescription(model.getDescription());
         soapModel.setContents(model.getContents());
@@ -101,6 +102,18 @@ public class TicketAttachmentsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAttachmentIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -211,6 +224,7 @@ public class TicketAttachmentsSoap implements Serializable
         _createdBy = createdBy;
     }
 
+    private long _companyId;
     private long _attachmentIndex;
     private String _description;
     private String _contents;

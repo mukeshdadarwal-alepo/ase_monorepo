@@ -32,6 +32,7 @@ public class AppliedEscalationRuleSoap implements Serializable
     public static AppliedEscalationRuleSoap toSoapModel(AppliedEscalationRule model)
     {
         AppliedEscalationRuleSoap soapModel = new AppliedEscalationRuleSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAppliedEscalationRuleIndex(model.getAppliedEscalationRuleIndex());
         soapModel.setTroubleTicketIndex(model.getTroubleTicketIndex());
         soapModel.setEscalationRuleIndex(model.getEscalationRuleIndex());
@@ -97,6 +98,18 @@ public class AppliedEscalationRuleSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getAppliedEscalationRuleIndex()
     {
         return _appliedEscalationRuleIndex;
@@ -132,6 +145,7 @@ public class AppliedEscalationRuleSoap implements Serializable
         _escalationRuleIndex = escalationRuleIndex;
     }
 
+    private long _companyId;
     private long _appliedEscalationRuleIndex;
     private long _troubleTicketIndex;
     private long _escalationRuleIndex;

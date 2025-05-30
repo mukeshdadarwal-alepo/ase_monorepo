@@ -72,13 +72,15 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
      * <code>TroubleTicketSubcategory</code> interface instead.
      */
     public static final String TABLE_NAME = "troubleTicketsubcategory";
-    public static final Object[][] TABLE_COLUMNS = {{"ttSubcategoryIndex", Types.BIGINT}, {"ttSubcategoryName", Types.VARCHAR},
-            {"ttSubcategoryDescription", Types.VARCHAR}, {"ttSubcategoryPriority", Types.VARCHAR}, {"ttSubcategorySeverity", Types.VARCHAR},
-            {"estimatedHoursToClose", Types.INTEGER}, {"ttCategoryIndex", Types.BIGINT}, {"availableFor", Types.VARCHAR},
-            {"additionalDetails", Types.VARCHAR}, {"assignToAffiliate", Types.BOOLEAN}, {"ttApplicableFor", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ttSubcategoryIndex", Types.BIGINT},
+            {"ttSubcategoryName", Types.VARCHAR}, {"ttSubcategoryDescription", Types.VARCHAR}, {"ttSubcategoryPriority", Types.VARCHAR},
+            {"ttSubcategorySeverity", Types.VARCHAR}, {"estimatedHoursToClose", Types.INTEGER}, {"ttCategoryIndex", Types.BIGINT},
+            {"availableFor", Types.VARCHAR}, {"additionalDetails", Types.VARCHAR}, {"assignToAffiliate", Types.BOOLEAN},
+            {"ttApplicableFor", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttSubcategoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttSubcategoryName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ttSubcategoryDescription", Types.VARCHAR);
@@ -91,7 +93,7 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
         TABLE_COLUMNS_MAP.put("assignToAffiliate", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("ttApplicableFor", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table troubleTicketsubcategory (ttSubcategoryIndex LONG not null primary key,ttSubcategoryName VARCHAR(75) null,ttSubcategoryDescription VARCHAR(75) null,ttSubcategoryPriority VARCHAR(75) null,ttSubcategorySeverity VARCHAR(75) null,estimatedHoursToClose INTEGER,ttCategoryIndex LONG,availableFor VARCHAR(75) null,additionalDetails VARCHAR(75) null,assignToAffiliate BOOLEAN,ttApplicableFor VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table troubleTicketsubcategory (companyId LONG,ttSubcategoryIndex LONG not null primary key,ttSubcategoryName VARCHAR(75) null,ttSubcategoryDescription VARCHAR(75) null,ttSubcategoryPriority VARCHAR(75) null,ttSubcategorySeverity VARCHAR(75) null,estimatedHoursToClose INTEGER,ttCategoryIndex LONG,availableFor VARCHAR(75) null,additionalDetails VARCHAR(75) null,assignToAffiliate BOOLEAN,ttApplicableFor VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table troubleTicketsubcategory";
     public static final String ORDER_BY_JPQL = " ORDER BY troubleTicketSubcategory.ttSubcategoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY troubleTicketsubcategory.ttSubcategoryIndex ASC";
@@ -102,17 +104,22 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTCATEGORYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTSUBCATEGORYNAME_COLUMN_BITMASK = 2L;
+    public static final long TTCATEGORYINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTSUBCATEGORYINDEX_COLUMN_BITMASK = 4L;
+    public static final long TTSUBCATEGORYNAME_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TTSUBCATEGORYINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -148,6 +155,7 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
             return null;
         }
         TroubleTicketSubcategory model = new TroubleTicketSubcategoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTtSubcategoryIndex(soapModel.getTtSubcategoryIndex());
         model.setTtSubcategoryName(soapModel.getTtSubcategoryName());
         model.setTtSubcategoryDescription(soapModel.getTtSubcategoryDescription());
@@ -307,6 +315,8 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
     {
         Map<String, Function<TroubleTicketSubcategory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TroubleTicketSubcategory, Object>>();
         Map<String, BiConsumer<TroubleTicketSubcategory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TroubleTicketSubcategory, ?>>();
+        attributeGetterFunctions.put("companyId", TroubleTicketSubcategory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TroubleTicketSubcategory, Long>) TroubleTicketSubcategory::setCompanyId);
         attributeGetterFunctions.put("ttSubcategoryIndex", TroubleTicketSubcategory::getTtSubcategoryIndex);
         attributeSetterBiConsumers.put("ttSubcategoryIndex",
                 (BiConsumer<TroubleTicketSubcategory, Long>) TroubleTicketSubcategory::setTtSubcategoryIndex);
@@ -340,6 +350,36 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
                 (BiConsumer<TroubleTicketSubcategory, String>) TroubleTicketSubcategory::setTtApplicableFor);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -655,7 +695,7 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TroubleTicketSubcategory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TroubleTicketSubcategory.class.getName(), getPrimaryKey());
     }
 
 
@@ -683,6 +723,7 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
     public Object clone()
     {
         TroubleTicketSubcategoryImpl troubleTicketSubcategoryImpl = new TroubleTicketSubcategoryImpl();
+        troubleTicketSubcategoryImpl.setCompanyId(getCompanyId());
         troubleTicketSubcategoryImpl.setTtSubcategoryIndex(getTtSubcategoryIndex());
         troubleTicketSubcategoryImpl.setTtSubcategoryName(getTtSubcategoryName());
         troubleTicketSubcategoryImpl.setTtSubcategoryDescription(getTtSubcategoryDescription());
@@ -783,6 +824,7 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
     public CacheModel<TroubleTicketSubcategory> toCacheModel()
     {
         TroubleTicketSubcategoryCacheModel troubleTicketSubcategoryCacheModel = new TroubleTicketSubcategoryCacheModel();
+        troubleTicketSubcategoryCacheModel.companyId = getCompanyId();
         troubleTicketSubcategoryCacheModel.ttSubcategoryIndex = getTtSubcategoryIndex();
         troubleTicketSubcategoryCacheModel.ttSubcategoryName = getTtSubcategoryName();
         String ttSubcategoryName = troubleTicketSubcategoryCacheModel.ttSubcategoryName;
@@ -885,6 +927,7 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
         private static final Function<InvocationHandler, TroubleTicketSubcategory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ttSubcategoryIndex;
     private String _ttSubcategoryName;
     private String _ttSubcategoryDescription;
@@ -926,6 +969,7 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ttSubcategoryIndex", _ttSubcategoryIndex);
         _columnOriginalValues.put("ttSubcategoryName", _ttSubcategoryName);
         _columnOriginalValues.put("ttSubcategoryDescription", _ttSubcategoryDescription);
@@ -951,17 +995,18 @@ public class TroubleTicketSubcategoryModelImpl extends BaseModelImpl<TroubleTick
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ttSubcategoryIndex", 1L);
-        columnBitmasks.put("ttSubcategoryName", 2L);
-        columnBitmasks.put("ttSubcategoryDescription", 4L);
-        columnBitmasks.put("ttSubcategoryPriority", 8L);
-        columnBitmasks.put("ttSubcategorySeverity", 16L);
-        columnBitmasks.put("estimatedHoursToClose", 32L);
-        columnBitmasks.put("ttCategoryIndex", 64L);
-        columnBitmasks.put("availableFor", 128L);
-        columnBitmasks.put("additionalDetails", 256L);
-        columnBitmasks.put("assignToAffiliate", 512L);
-        columnBitmasks.put("ttApplicableFor", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ttSubcategoryIndex", 2L);
+        columnBitmasks.put("ttSubcategoryName", 4L);
+        columnBitmasks.put("ttSubcategoryDescription", 8L);
+        columnBitmasks.put("ttSubcategoryPriority", 16L);
+        columnBitmasks.put("ttSubcategorySeverity", 32L);
+        columnBitmasks.put("estimatedHoursToClose", 64L);
+        columnBitmasks.put("ttCategoryIndex", 128L);
+        columnBitmasks.put("availableFor", 256L);
+        columnBitmasks.put("additionalDetails", 512L);
+        columnBitmasks.put("assignToAffiliate", 1024L);
+        columnBitmasks.put("ttApplicableFor", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

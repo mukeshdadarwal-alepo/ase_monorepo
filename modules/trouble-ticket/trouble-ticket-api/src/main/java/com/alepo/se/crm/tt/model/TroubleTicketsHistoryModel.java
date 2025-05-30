@@ -13,6 +13,7 @@ package com.alepo.se.crm.tt.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface TroubleTicketsHistoryModel extends BaseModel<TroubleTicketsHistory>
+public interface TroubleTicketsHistoryModel extends BaseModel<TroubleTicketsHistory>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface TroubleTicketsHistoryModel extends BaseModel<TroubleTicketsHist
      * @param primaryKey the primary key of this trouble tickets history
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this trouble tickets history.
+     *
+     * @return the company ID of this trouble tickets history
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this trouble tickets history.
+     *
+     * @param companyId the company ID of this trouble tickets history
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

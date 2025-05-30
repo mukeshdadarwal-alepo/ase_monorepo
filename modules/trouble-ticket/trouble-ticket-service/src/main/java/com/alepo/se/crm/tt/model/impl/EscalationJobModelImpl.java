@@ -72,12 +72,13 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
      * job model instance should use the <code>EscalationJob</code> interface instead.
      */
     public static final String TABLE_NAME = "escalationJob";
-    public static final Object[][] TABLE_COLUMNS = {{"EscalationJobIndex", Types.BIGINT}, {"TroubleTicketIndex", Types.BIGINT},
-            {"CreateDate", Types.TIMESTAMP}, {"CreatedBy", Types.VARCHAR}, {"UpdateDate", Types.TIMESTAMP}, {"EscalationDate", Types.TIMESTAMP},
-            {"TroubleTicketEscalationRuleIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"EscalationJobIndex", Types.BIGINT},
+            {"TroubleTicketIndex", Types.BIGINT}, {"CreateDate", Types.TIMESTAMP}, {"CreatedBy", Types.VARCHAR}, {"UpdateDate", Types.TIMESTAMP},
+            {"EscalationDate", Types.TIMESTAMP}, {"TroubleTicketEscalationRuleIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("EscalationJobIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TroubleTicketIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CreateDate", Types.TIMESTAMP);
@@ -86,7 +87,7 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
         TABLE_COLUMNS_MAP.put("EscalationDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("TroubleTicketEscalationRuleIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table escalationJob (EscalationJobIndex LONG not null primary key,TroubleTicketIndex LONG,CreateDate DATE null,CreatedBy VARCHAR(75) null,UpdateDate DATE null,EscalationDate DATE null,TroubleTicketEscalationRuleIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table escalationJob (companyId LONG,EscalationJobIndex LONG not null primary key,TroubleTicketIndex LONG,CreateDate DATE null,CreatedBy VARCHAR(75) null,UpdateDate DATE null,EscalationDate DATE null,TroubleTicketEscalationRuleIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table escalationJob";
     public static final String ORDER_BY_JPQL = " ORDER BY escalationJob.escalationJobIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY escalationJob.EscalationJobIndex ASC";
@@ -97,12 +98,17 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TROUBLETICKETINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ESCALATIONJOBINDEX_COLUMN_BITMASK = 2L;
+    public static final long TROUBLETICKETINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ESCALATIONJOBINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -138,6 +144,7 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
             return null;
         }
         EscalationJob model = new EscalationJobImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setEscalationJobIndex(soapModel.getEscalationJobIndex());
         model.setTroubleTicketIndex(soapModel.getTroubleTicketIndex());
         model.setCreateDate(soapModel.getCreateDate());
@@ -291,6 +298,8 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
     {
         Map<String, Function<EscalationJob, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<EscalationJob, Object>>();
         Map<String, BiConsumer<EscalationJob, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<EscalationJob, ?>>();
+        attributeGetterFunctions.put("companyId", EscalationJob::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<EscalationJob, Long>) EscalationJob::setCompanyId);
         attributeGetterFunctions.put("escalationJobIndex", EscalationJob::getEscalationJobIndex);
         attributeSetterBiConsumers.put("escalationJobIndex", (BiConsumer<EscalationJob, Long>) EscalationJob::setEscalationJobIndex);
         attributeGetterFunctions.put("troubleTicketIndex", EscalationJob::getTroubleTicketIndex);
@@ -308,6 +317,36 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
                 (BiConsumer<EscalationJob, Long>) EscalationJob::setTroubleTicketEscalationRuleIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -486,7 +525,7 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, EscalationJob.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), EscalationJob.class.getName(), getPrimaryKey());
     }
 
 
@@ -514,6 +553,7 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
     public Object clone()
     {
         EscalationJobImpl escalationJobImpl = new EscalationJobImpl();
+        escalationJobImpl.setCompanyId(getCompanyId());
         escalationJobImpl.setEscalationJobIndex(getEscalationJobIndex());
         escalationJobImpl.setTroubleTicketIndex(getTroubleTicketIndex());
         escalationJobImpl.setCreateDate(getCreateDate());
@@ -610,6 +650,7 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
     public CacheModel<EscalationJob> toCacheModel()
     {
         EscalationJobCacheModel escalationJobCacheModel = new EscalationJobCacheModel();
+        escalationJobCacheModel.companyId = getCompanyId();
         escalationJobCacheModel.escalationJobIndex = getEscalationJobIndex();
         escalationJobCacheModel.troubleTicketIndex = getTroubleTicketIndex();
         Date createDate = getCreateDate();
@@ -702,6 +743,7 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
         private static final Function<InvocationHandler, EscalationJob> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _escalationJobIndex;
     private long _troubleTicketIndex;
     private Date _createDate;
@@ -740,6 +782,7 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("EscalationJobIndex", _escalationJobIndex);
         _columnOriginalValues.put("TroubleTicketIndex", _troubleTicketIndex);
         _columnOriginalValues.put("CreateDate", _createDate);
@@ -774,13 +817,14 @@ public class EscalationJobModelImpl extends BaseModelImpl<EscalationJob> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("EscalationJobIndex", 1L);
-        columnBitmasks.put("TroubleTicketIndex", 2L);
-        columnBitmasks.put("CreateDate", 4L);
-        columnBitmasks.put("CreatedBy", 8L);
-        columnBitmasks.put("UpdateDate", 16L);
-        columnBitmasks.put("EscalationDate", 32L);
-        columnBitmasks.put("TroubleTicketEscalationRuleIndex", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("EscalationJobIndex", 2L);
+        columnBitmasks.put("TroubleTicketIndex", 4L);
+        columnBitmasks.put("CreateDate", 8L);
+        columnBitmasks.put("CreatedBy", 16L);
+        columnBitmasks.put("UpdateDate", 32L);
+        columnBitmasks.put("EscalationDate", 64L);
+        columnBitmasks.put("TroubleTicketEscalationRuleIndex", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

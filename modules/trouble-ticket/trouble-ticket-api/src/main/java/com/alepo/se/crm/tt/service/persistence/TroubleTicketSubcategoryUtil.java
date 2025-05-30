@@ -139,82 +139,302 @@ public class TroubleTicketSubcategoryUtil
 
     /**
      * Returns the trouble ticket subcategory where ttSubcategoryName = &#63; and
-     * ttCategoryIndex = &#63; or throws a
+     * ttCategoryIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchTroubleTicketSubcategoryException</code> if it could not be found.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the matching trouble ticket subcategory
      * @throws NoSuchTroubleTicketSubcategoryException if a matching trouble ticket
      *             subcategory could not be found
      */
-    public static TroubleTicketSubcategory findByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex)
-            throws com.alepo.se.crm.tt.exception.NoSuchTroubleTicketSubcategoryException
+    public static TroubleTicketSubcategory findByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex,
+            long companyId) throws com.alepo.se.crm.tt.exception.NoSuchTroubleTicketSubcategoryException
     {
-        return getPersistence().findByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex);
+        return getPersistence().findByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex, companyId);
     }
 
 
     /**
      * Returns the trouble ticket subcategory where ttSubcategoryName = &#63; and
-     * ttCategoryIndex = &#63; or returns <code>null</code> if it could not be found. Uses
-     * the finder cache.
+     * ttCategoryIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the matching trouble ticket subcategory, or <code>null</code> if a matching
      *         trouble ticket subcategory could not be found
      */
-    public static TroubleTicketSubcategory fetchByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex)
+    public static TroubleTicketSubcategory fetchByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex,
+            long companyId)
     {
-        return getPersistence().fetchByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex);
+        return getPersistence().fetchByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex, companyId);
     }
 
 
     /**
      * Returns the trouble ticket subcategory where ttSubcategoryName = &#63; and
-     * ttCategoryIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * ttCategoryIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching trouble ticket subcategory, or <code>null</code> if a matching
      *         trouble ticket subcategory could not be found
      */
     public static TroubleTicketSubcategory fetchByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex,
-            boolean useFinderCache)
+            long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex, useFinderCache);
+        return getPersistence().fetchByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the trouble ticket subcategory where ttSubcategoryName = &#63; and
-     * ttCategoryIndex = &#63; from the database.
+     * ttCategoryIndex = &#63; and companyId = &#63; from the database.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the trouble ticket subcategory that was removed
      */
-    public static TroubleTicketSubcategory removeByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex)
-            throws com.alepo.se.crm.tt.exception.NoSuchTroubleTicketSubcategoryException
+    public static TroubleTicketSubcategory removeByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex,
+            long companyId) throws com.alepo.se.crm.tt.exception.NoSuchTroubleTicketSubcategoryException
     {
-        return getPersistence().removeByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex);
+        return getPersistence().removeByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex, companyId);
     }
 
 
     /**
      * Returns the number of trouble ticket subcategories where ttSubcategoryName = &#63;
-     * and ttCategoryIndex = &#63;.
+     * and ttCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the number of matching trouble ticket subcategories
      */
-    public static int countByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex)
+    public static int countByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex, long companyId)
     {
-        return getPersistence().countByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex);
+        return getPersistence().countByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the trouble ticket subcategories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching trouble ticket subcategories
+     */
+    public static List<TroubleTicketSubcategory> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the trouble ticket subcategories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketSubcategoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket subcategories
+     * @param end the upper bound of the range of trouble ticket subcategories (not
+     *            inclusive)
+     * @return the range of matching trouble ticket subcategories
+     */
+    public static List<TroubleTicketSubcategory> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the trouble ticket subcategories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketSubcategoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket subcategories
+     * @param end the upper bound of the range of trouble ticket subcategories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching trouble ticket subcategories
+     */
+    public static List<TroubleTicketSubcategory> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the trouble ticket subcategories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketSubcategoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket subcategories
+     * @param end the upper bound of the range of trouble ticket subcategories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching trouble ticket subcategories
+     */
+    public static List<TroubleTicketSubcategory> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<TroubleTicketSubcategory> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first trouble ticket subcategory in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trouble ticket subcategory
+     * @throws NoSuchTroubleTicketSubcategoryException if a matching trouble ticket
+     *             subcategory could not be found
+     */
+    public static TroubleTicketSubcategory findByCompanyId_First(long companyId, OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTroubleTicketSubcategoryException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first trouble ticket subcategory in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trouble ticket subcategory, or <code>null</code> if a
+     *         matching trouble ticket subcategory could not be found
+     */
+    public static TroubleTicketSubcategory fetchByCompanyId_First(long companyId, OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last trouble ticket subcategory in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trouble ticket subcategory
+     * @throws NoSuchTroubleTicketSubcategoryException if a matching trouble ticket
+     *             subcategory could not be found
+     */
+    public static TroubleTicketSubcategory findByCompanyId_Last(long companyId, OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTroubleTicketSubcategoryException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last trouble ticket subcategory in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trouble ticket subcategory, or <code>null</code> if a
+     *         matching trouble ticket subcategory could not be found
+     */
+    public static TroubleTicketSubcategory fetchByCompanyId_Last(long companyId, OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the trouble ticket subcategories before and after the current trouble
+     * ticket subcategory in the ordered set where companyId = &#63;.
+     *
+     * @param ttSubcategoryIndex the primary key of the current trouble ticket subcategory
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next trouble ticket subcategory
+     * @throws NoSuchTroubleTicketSubcategoryException if a trouble ticket subcategory
+     *             with the primary key could not be found
+     */
+    public static TroubleTicketSubcategory[] findByCompanyId_PrevAndNext(long ttSubcategoryIndex, long companyId,
+            OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTroubleTicketSubcategoryException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(ttSubcategoryIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the trouble ticket subcategories where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of trouble ticket subcategories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching trouble ticket subcategories
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

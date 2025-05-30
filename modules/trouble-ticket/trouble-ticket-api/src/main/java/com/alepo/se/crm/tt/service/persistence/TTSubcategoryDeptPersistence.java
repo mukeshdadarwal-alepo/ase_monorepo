@@ -42,16 +42,19 @@ public interface TTSubcategoryDeptPersistence extends BasePersistence<TTSubcateg
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the tt subcategory depts where ttSubcategoryIndex = &#63;.
+     * Returns all the tt subcategory depts where ttSubcategoryIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @return the matching tt subcategory depts
      */
-    public java.util.List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex);
+    public java.util.List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId);
 
 
     /**
-     * Returns a range of all the tt subcategory depts where ttSubcategoryIndex = &#63;.
+     * Returns a range of all the tt subcategory depts where ttSubcategoryIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,16 +68,17 @@ public interface TTSubcategoryDeptPersistence extends BasePersistence<TTSubcateg
      * </p>
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @return the range of matching tt subcategory depts
      */
-    public java.util.List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, int start, int end);
+    public java.util.List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,19 +92,20 @@ public interface TTSubcategoryDeptPersistence extends BasePersistence<TTSubcateg
      * </p>
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching tt subcategory depts
      */
-    public java.util.List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, int start, int end,
+    public java.util.List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -114,6 +119,7 @@ public interface TTSubcategoryDeptPersistence extends BasePersistence<TTSubcateg
      * </p>
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,113 +127,124 @@ public interface TTSubcategoryDeptPersistence extends BasePersistence<TTSubcateg
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching tt subcategory depts
      */
-    public java.util.List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, int start, int end,
+    public java.util.List<TTSubcategoryDept> findBySubCategoryDepartment(long ttSubcategoryIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
      *             not be found
      */
-    public TTSubcategoryDept findBySubCategoryDepartment_First(long ttSubcategoryIndex,
+    public TTSubcategoryDept findBySubCategoryDepartment_First(long ttSubcategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException;
 
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
-    public TTSubcategoryDept fetchBySubCategoryDepartment_First(long ttSubcategoryIndex,
+    public TTSubcategoryDept fetchBySubCategoryDepartment_First(long ttSubcategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator);
 
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
      *             not be found
      */
-    public TTSubcategoryDept findBySubCategoryDepartment_Last(long ttSubcategoryIndex,
+    public TTSubcategoryDept findBySubCategoryDepartment_Last(long ttSubcategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException;
 
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttSubcategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
-    public TTSubcategoryDept fetchBySubCategoryDepartment_Last(long ttSubcategoryIndex,
+    public TTSubcategoryDept fetchBySubCategoryDepartment_Last(long ttSubcategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator);
 
 
     /**
      * Returns the tt subcategory depts before and after the current tt subcategory dept
-     * in the ordered set where ttSubcategoryIndex = &#63;.
+     * in the ordered set where ttSubcategoryIndex = &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryDeptIndex the primary key of the current tt subcategory dept
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a tt subcategory dept with the primary
      *             key could not be found
      */
-    public TTSubcategoryDept[] findBySubCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttSubcategoryIndex,
+    public TTSubcategoryDept[] findBySubCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttSubcategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException;
 
 
     /**
-     * Removes all the tt subcategory depts where ttSubcategoryIndex = &#63; from the
-     * database.
+     * Removes all the tt subcategory depts where ttSubcategoryIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      */
-    public void removeBySubCategoryDepartment(long ttSubcategoryIndex);
+    public void removeBySubCategoryDepartment(long ttSubcategoryIndex, long companyId);
 
 
     /**
-     * Returns the number of tt subcategory depts where ttSubcategoryIndex = &#63;.
+     * Returns the number of tt subcategory depts where ttSubcategoryIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ttSubcategoryIndex the tt subcategory index
+     * @param companyId the company ID
      * @return the number of matching tt subcategory depts
      */
-    public int countBySubCategoryDepartment(long ttSubcategoryIndex);
+    public int countBySubCategoryDepartment(long ttSubcategoryIndex, long companyId);
 
 
     /**
-     * Returns all the tt subcategory depts where ttCategoryIndex = &#63;.
+     * Returns all the tt subcategory depts where ttCategoryIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the matching tt subcategory depts
      */
-    public java.util.List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex);
+    public java.util.List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId);
 
 
     /**
-     * Returns a range of all the tt subcategory depts where ttCategoryIndex = &#63;.
+     * Returns a range of all the tt subcategory depts where ttCategoryIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -241,16 +258,17 @@ public interface TTSubcategoryDeptPersistence extends BasePersistence<TTSubcateg
      * </p>
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @return the range of matching tt subcategory depts
      */
-    public java.util.List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, int start, int end);
+    public java.util.List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -264,19 +282,20 @@ public interface TTSubcategoryDeptPersistence extends BasePersistence<TTSubcateg
      * </p>
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching tt subcategory depts
      */
-    public java.util.List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, int start, int end,
+    public java.util.List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the tt subcategory depts where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -290,6 +309,7 @@ public interface TTSubcategoryDeptPersistence extends BasePersistence<TTSubcateg
      * </p>
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt subcategory depts
      * @param end the upper bound of the range of tt subcategory depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -297,100 +317,277 @@ public interface TTSubcategoryDeptPersistence extends BasePersistence<TTSubcateg
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching tt subcategory depts
      */
-    public java.util.List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, int start, int end,
+    public java.util.List<TTSubcategoryDept> findByCategoryDepartment(long ttCategoryIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
      *             not be found
      */
-    public TTSubcategoryDept findByCategoryDepartment_First(long ttCategoryIndex,
+    public TTSubcategoryDept findByCategoryDepartment_First(long ttCategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException;
 
 
     /**
      * Returns the first tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
-    public TTSubcategoryDept fetchByCategoryDepartment_First(long ttCategoryIndex,
+    public TTSubcategoryDept fetchByCategoryDepartment_First(long ttCategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator);
 
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
      *             not be found
      */
-    public TTSubcategoryDept findByCategoryDepartment_Last(long ttCategoryIndex,
+    public TTSubcategoryDept findByCategoryDepartment_Last(long ttCategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException;
 
 
     /**
      * Returns the last tt subcategory dept in the ordered set where ttCategoryIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt subcategory dept, or <code>null</code> if a matching
      *         tt subcategory dept could not be found
      */
-    public TTSubcategoryDept fetchByCategoryDepartment_Last(long ttCategoryIndex,
+    public TTSubcategoryDept fetchByCategoryDepartment_Last(long ttCategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator);
 
 
     /**
      * Returns the tt subcategory depts before and after the current tt subcategory dept
-     * in the ordered set where ttCategoryIndex = &#63;.
+     * in the ordered set where ttCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryDeptIndex the primary key of the current tt subcategory dept
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tt subcategory dept
      * @throws NoSuchTTSubcategoryDeptException if a tt subcategory dept with the primary
      *             key could not be found
      */
-    public TTSubcategoryDept[] findByCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttCategoryIndex,
+    public TTSubcategoryDept[] findByCategoryDepartment_PrevAndNext(long ttSubcategoryDeptIndex, long ttCategoryIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException;
 
 
     /**
-     * Removes all the tt subcategory depts where ttCategoryIndex = &#63; from the
-     * database.
+     * Removes all the tt subcategory depts where ttCategoryIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      */
-    public void removeByCategoryDepartment(long ttCategoryIndex);
+    public void removeByCategoryDepartment(long ttCategoryIndex, long companyId);
 
 
     /**
-     * Returns the number of tt subcategory depts where ttCategoryIndex = &#63;.
+     * Returns the number of tt subcategory depts where ttCategoryIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the number of matching tt subcategory depts
      */
-    public int countByCategoryDepartment(long ttCategoryIndex);
+    public int countByCategoryDepartment(long ttCategoryIndex, long companyId);
+
+
+    /**
+     * Returns all the tt subcategory depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tt subcategory depts
+     */
+    public java.util.List<TTSubcategoryDept> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the tt subcategory depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTSubcategoryDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt subcategory depts
+     * @param end the upper bound of the range of tt subcategory depts (not inclusive)
+     * @return the range of matching tt subcategory depts
+     */
+    public java.util.List<TTSubcategoryDept> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the tt subcategory depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTSubcategoryDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt subcategory depts
+     * @param end the upper bound of the range of tt subcategory depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tt subcategory depts
+     */
+    public java.util.List<TTSubcategoryDept> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the tt subcategory depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTSubcategoryDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt subcategory depts
+     * @param end the upper bound of the range of tt subcategory depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tt subcategory depts
+     */
+    public java.util.List<TTSubcategoryDept> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt subcategory dept
+     * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
+     *             not be found
+     */
+    public TTSubcategoryDept findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException;
+
+
+    /**
+     * Returns the first tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt subcategory dept, or <code>null</code> if a matching
+     *         tt subcategory dept could not be found
+     */
+    public TTSubcategoryDept fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator);
+
+
+    /**
+     * Returns the last tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt subcategory dept
+     * @throws NoSuchTTSubcategoryDeptException if a matching tt subcategory dept could
+     *             not be found
+     */
+    public TTSubcategoryDept findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException;
+
+
+    /**
+     * Returns the last tt subcategory dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt subcategory dept, or <code>null</code> if a matching
+     *         tt subcategory dept could not be found
+     */
+    public TTSubcategoryDept fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator);
+
+
+    /**
+     * Returns the tt subcategory depts before and after the current tt subcategory dept
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param ttSubcategoryDeptIndex the primary key of the current tt subcategory dept
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tt subcategory dept
+     * @throws NoSuchTTSubcategoryDeptException if a tt subcategory dept with the primary
+     *             key could not be found
+     */
+    public TTSubcategoryDept[] findByCompanyId_PrevAndNext(long ttSubcategoryDeptIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TTSubcategoryDept> orderByComparator) throws NoSuchTTSubcategoryDeptException;
+
+
+    /**
+     * Removes all the tt subcategory depts where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of tt subcategory depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tt subcategory depts
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

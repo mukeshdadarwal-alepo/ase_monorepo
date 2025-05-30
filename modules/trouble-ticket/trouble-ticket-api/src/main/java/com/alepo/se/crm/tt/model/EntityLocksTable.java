@@ -30,6 +30,7 @@ public class EntityLocksTable extends BaseTable<EntityLocksTable>
 {
 
     public static final EntityLocksTable INSTANCE = new EntityLocksTable();
+    public final Column<EntityLocksTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<EntityLocksTable, Long> lockIndex = createColumn("lockIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<EntityLocksTable, String> entity = createColumn("entity", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<EntityLocksTable, Long> lockID = createColumn("lockID", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

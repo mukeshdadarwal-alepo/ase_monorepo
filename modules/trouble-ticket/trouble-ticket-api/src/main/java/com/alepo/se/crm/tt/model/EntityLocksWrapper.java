@@ -41,6 +41,7 @@ public class EntityLocksWrapper extends BaseModelWrapper<EntityLocks> implements
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("lockIndex", getLockIndex());
         attributes.put("entity", getEntity());
         attributes.put("lockID", getLockID());
@@ -55,6 +56,11 @@ public class EntityLocksWrapper extends BaseModelWrapper<EntityLocks> implements
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long lockIndex = (Long) attributes.get("lockIndex");
         if (lockIndex != null)
         {
@@ -90,6 +96,18 @@ public class EntityLocksWrapper extends BaseModelWrapper<EntityLocks> implements
         {
             setUnlockTime(unlockTime);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this entity locks.
+     *
+     * @return the company ID of this entity locks
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -193,6 +211,18 @@ public class EntityLocksWrapper extends BaseModelWrapper<EntityLocks> implements
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this entity locks.
+     *
+     * @param companyId the company ID of this entity locks
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

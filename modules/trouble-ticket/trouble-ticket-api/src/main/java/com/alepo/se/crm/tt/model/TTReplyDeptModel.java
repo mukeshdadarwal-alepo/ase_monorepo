@@ -12,6 +12,7 @@
 package com.alepo.se.crm.tt.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface TTReplyDeptModel extends BaseModel<TTReplyDept>
+public interface TTReplyDeptModel extends BaseModel<TTReplyDept>, ShardedModel
 {
 
     /*
@@ -57,6 +58,24 @@ public interface TTReplyDeptModel extends BaseModel<TTReplyDept>
      * @param primaryKey the primary key of this tt reply dept
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this tt reply dept.
+     *
+     * @return the company ID of this tt reply dept
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this tt reply dept.
+     *
+     * @param companyId the company ID of this tt reply dept
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

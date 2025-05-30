@@ -138,19 +138,22 @@ public class TicketHierarchyUtil
 
 
     /**
-     * Returns all the ticket hierarchies where parentTicketIndex = &#63;.
+     * Returns all the ticket hierarchies where parentTicketIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @return the matching ticket hierarchies
      */
-    public static List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex)
+    public static List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, long companyId)
     {
-        return getPersistence().findByParentTicketIndex(parentTicketIndex);
+        return getPersistence().findByParentTicketIndex(parentTicketIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the ticket hierarchies where parentTicketIndex = &#63;.
+     * Returns a range of all the ticket hierarchies where parentTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class TicketHierarchyUtil
      * </p>
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @return the range of matching ticket hierarchies
      */
-    public static List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, int start, int end)
+    public static List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByParentTicketIndex(parentTicketIndex, start, end);
+        return getPersistence().findByParentTicketIndex(parentTicketIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the ticket hierarchies where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class TicketHierarchyUtil
      * </p>
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching ticket hierarchies
      */
-    public static List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, int start, int end,
+    public static List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, long companyId, int start, int end,
             OrderByComparator<TicketHierarchy> orderByComparator)
     {
-        return getPersistence().findByParentTicketIndex(parentTicketIndex, start, end, orderByComparator);
+        return getPersistence().findByParentTicketIndex(parentTicketIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the ticket hierarchies where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class TicketHierarchyUtil
      * </p>
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,138 +232,151 @@ public class TicketHierarchyUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching ticket hierarchies
      */
-    public static List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, int start, int end,
+    public static List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, long companyId, int start, int end,
             OrderByComparator<TicketHierarchy> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByParentTicketIndex(parentTicketIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByParentTicketIndex(parentTicketIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first ticket hierarchy in the ordered set where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
      *             found
      */
-    public static TicketHierarchy findByParentTicketIndex_First(long parentTicketIndex, OrderByComparator<TicketHierarchy> orderByComparator)
-            throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
+    public static TicketHierarchy findByParentTicketIndex_First(long parentTicketIndex, long companyId,
+            OrderByComparator<TicketHierarchy> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
     {
-        return getPersistence().findByParentTicketIndex_First(parentTicketIndex, orderByComparator);
+        return getPersistence().findByParentTicketIndex_First(parentTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first ticket hierarchy in the ordered set where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket hierarchy, or <code>null</code> if a matching
      *         ticket hierarchy could not be found
      */
-    public static TicketHierarchy fetchByParentTicketIndex_First(long parentTicketIndex, OrderByComparator<TicketHierarchy> orderByComparator)
+    public static TicketHierarchy fetchByParentTicketIndex_First(long parentTicketIndex, long companyId,
+            OrderByComparator<TicketHierarchy> orderByComparator)
     {
-        return getPersistence().fetchByParentTicketIndex_First(parentTicketIndex, orderByComparator);
+        return getPersistence().fetchByParentTicketIndex_First(parentTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last ticket hierarchy in the ordered set where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
      *             found
      */
-    public static TicketHierarchy findByParentTicketIndex_Last(long parentTicketIndex, OrderByComparator<TicketHierarchy> orderByComparator)
-            throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
+    public static TicketHierarchy findByParentTicketIndex_Last(long parentTicketIndex, long companyId,
+            OrderByComparator<TicketHierarchy> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
     {
-        return getPersistence().findByParentTicketIndex_Last(parentTicketIndex, orderByComparator);
+        return getPersistence().findByParentTicketIndex_Last(parentTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last ticket hierarchy in the ordered set where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket hierarchy, or <code>null</code> if a matching
      *         ticket hierarchy could not be found
      */
-    public static TicketHierarchy fetchByParentTicketIndex_Last(long parentTicketIndex, OrderByComparator<TicketHierarchy> orderByComparator)
+    public static TicketHierarchy fetchByParentTicketIndex_Last(long parentTicketIndex, long companyId,
+            OrderByComparator<TicketHierarchy> orderByComparator)
     {
-        return getPersistence().fetchByParentTicketIndex_Last(parentTicketIndex, orderByComparator);
+        return getPersistence().fetchByParentTicketIndex_Last(parentTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the ticket hierarchies before and after the current ticket hierarchy in the
-     * ordered set where parentTicketIndex = &#63;.
+     * ordered set where parentTicketIndex = &#63; and companyId = &#63;.
      *
      * @param ticketIndex the primary key of the current ticket hierarchy
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a ticket hierarchy with the primary key
      *             could not be found
      */
-    public static TicketHierarchy[] findByParentTicketIndex_PrevAndNext(long ticketIndex, long parentTicketIndex,
+    public static TicketHierarchy[] findByParentTicketIndex_PrevAndNext(long ticketIndex, long parentTicketIndex, long companyId,
             OrderByComparator<TicketHierarchy> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
     {
-        return getPersistence().findByParentTicketIndex_PrevAndNext(ticketIndex, parentTicketIndex, orderByComparator);
+        return getPersistence().findByParentTicketIndex_PrevAndNext(ticketIndex, parentTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the ticket hierarchies where parentTicketIndex = &#63; from the
-     * database.
+     * Removes all the ticket hierarchies where parentTicketIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      */
-    public static void removeByParentTicketIndex(long parentTicketIndex)
+    public static void removeByParentTicketIndex(long parentTicketIndex, long companyId)
     {
-        getPersistence().removeByParentTicketIndex(parentTicketIndex);
+        getPersistence().removeByParentTicketIndex(parentTicketIndex, companyId);
     }
 
 
     /**
-     * Returns the number of ticket hierarchies where parentTicketIndex = &#63;.
+     * Returns the number of ticket hierarchies where parentTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @return the number of matching ticket hierarchies
      */
-    public static int countByParentTicketIndex(long parentTicketIndex)
+    public static int countByParentTicketIndex(long parentTicketIndex, long companyId)
     {
-        return getPersistence().countByParentTicketIndex(parentTicketIndex);
+        return getPersistence().countByParentTicketIndex(parentTicketIndex, companyId);
     }
 
 
     /**
-     * Returns all the ticket hierarchies where rootTicketIndex = &#63;.
+     * Returns all the ticket hierarchies where rootTicketIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @return the matching ticket hierarchies
      */
-    public static List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex)
+    public static List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, long companyId)
     {
-        return getPersistence().findByRootTicketIndex(rootTicketIndex);
+        return getPersistence().findByRootTicketIndex(rootTicketIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the ticket hierarchies where rootTicketIndex = &#63;.
+     * Returns a range of all the ticket hierarchies where rootTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -371,19 +390,20 @@ public class TicketHierarchyUtil
      * </p>
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @return the range of matching ticket hierarchies
      */
-    public static List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, int start, int end)
+    public static List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByRootTicketIndex(rootTicketIndex, start, end);
+        return getPersistence().findByRootTicketIndex(rootTicketIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the ticket hierarchies where rootTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -397,22 +417,23 @@ public class TicketHierarchyUtil
      * </p>
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching ticket hierarchies
      */
-    public static List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, int start, int end,
+    public static List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, long companyId, int start, int end,
             OrderByComparator<TicketHierarchy> orderByComparator)
     {
-        return getPersistence().findByRootTicketIndex(rootTicketIndex, start, end, orderByComparator);
+        return getPersistence().findByRootTicketIndex(rootTicketIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the ticket hierarchies where rootTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -426,6 +447,7 @@ public class TicketHierarchyUtil
      * </p>
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -433,118 +455,330 @@ public class TicketHierarchyUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching ticket hierarchies
      */
-    public static List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, int start, int end,
+    public static List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, long companyId, int start, int end,
             OrderByComparator<TicketHierarchy> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByRootTicketIndex(rootTicketIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByRootTicketIndex(rootTicketIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first ticket hierarchy in the ordered set where rootTicketIndex =
-     * &#63;.
+     * Returns the first ticket hierarchy in the ordered set where rootTicketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
      *             found
      */
-    public static TicketHierarchy findByRootTicketIndex_First(long rootTicketIndex, OrderByComparator<TicketHierarchy> orderByComparator)
-            throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
+    public static TicketHierarchy findByRootTicketIndex_First(long rootTicketIndex, long companyId,
+            OrderByComparator<TicketHierarchy> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
     {
-        return getPersistence().findByRootTicketIndex_First(rootTicketIndex, orderByComparator);
+        return getPersistence().findByRootTicketIndex_First(rootTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first ticket hierarchy in the ordered set where rootTicketIndex =
-     * &#63;.
+     * Returns the first ticket hierarchy in the ordered set where rootTicketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket hierarchy, or <code>null</code> if a matching
      *         ticket hierarchy could not be found
      */
-    public static TicketHierarchy fetchByRootTicketIndex_First(long rootTicketIndex, OrderByComparator<TicketHierarchy> orderByComparator)
+    public static TicketHierarchy fetchByRootTicketIndex_First(long rootTicketIndex, long companyId,
+            OrderByComparator<TicketHierarchy> orderByComparator)
     {
-        return getPersistence().fetchByRootTicketIndex_First(rootTicketIndex, orderByComparator);
+        return getPersistence().fetchByRootTicketIndex_First(rootTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last ticket hierarchy in the ordered set where rootTicketIndex = &#63;.
+     * Returns the last ticket hierarchy in the ordered set where rootTicketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
      *             found
      */
-    public static TicketHierarchy findByRootTicketIndex_Last(long rootTicketIndex, OrderByComparator<TicketHierarchy> orderByComparator)
-            throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
+    public static TicketHierarchy findByRootTicketIndex_Last(long rootTicketIndex, long companyId,
+            OrderByComparator<TicketHierarchy> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
     {
-        return getPersistence().findByRootTicketIndex_Last(rootTicketIndex, orderByComparator);
+        return getPersistence().findByRootTicketIndex_Last(rootTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last ticket hierarchy in the ordered set where rootTicketIndex = &#63;.
+     * Returns the last ticket hierarchy in the ordered set where rootTicketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket hierarchy, or <code>null</code> if a matching
      *         ticket hierarchy could not be found
      */
-    public static TicketHierarchy fetchByRootTicketIndex_Last(long rootTicketIndex, OrderByComparator<TicketHierarchy> orderByComparator)
+    public static TicketHierarchy fetchByRootTicketIndex_Last(long rootTicketIndex, long companyId,
+            OrderByComparator<TicketHierarchy> orderByComparator)
     {
-        return getPersistence().fetchByRootTicketIndex_Last(rootTicketIndex, orderByComparator);
+        return getPersistence().fetchByRootTicketIndex_Last(rootTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the ticket hierarchies before and after the current ticket hierarchy in the
-     * ordered set where rootTicketIndex = &#63;.
+     * ordered set where rootTicketIndex = &#63; and companyId = &#63;.
      *
      * @param ticketIndex the primary key of the current ticket hierarchy
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a ticket hierarchy with the primary key
      *             could not be found
      */
-    public static TicketHierarchy[] findByRootTicketIndex_PrevAndNext(long ticketIndex, long rootTicketIndex,
+    public static TicketHierarchy[] findByRootTicketIndex_PrevAndNext(long ticketIndex, long rootTicketIndex, long companyId,
             OrderByComparator<TicketHierarchy> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
     {
-        return getPersistence().findByRootTicketIndex_PrevAndNext(ticketIndex, rootTicketIndex, orderByComparator);
+        return getPersistence().findByRootTicketIndex_PrevAndNext(ticketIndex, rootTicketIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the ticket hierarchies where rootTicketIndex = &#63; from the database.
+     * Removes all the ticket hierarchies where rootTicketIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      */
-    public static void removeByRootTicketIndex(long rootTicketIndex)
+    public static void removeByRootTicketIndex(long rootTicketIndex, long companyId)
     {
-        getPersistence().removeByRootTicketIndex(rootTicketIndex);
+        getPersistence().removeByRootTicketIndex(rootTicketIndex, companyId);
     }
 
 
     /**
-     * Returns the number of ticket hierarchies where rootTicketIndex = &#63;.
+     * Returns the number of ticket hierarchies where rootTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @return the number of matching ticket hierarchies
      */
-    public static int countByRootTicketIndex(long rootTicketIndex)
+    public static int countByRootTicketIndex(long rootTicketIndex, long companyId)
     {
-        return getPersistence().countByRootTicketIndex(rootTicketIndex);
+        return getPersistence().countByRootTicketIndex(rootTicketIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the ticket hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching ticket hierarchies
+     */
+    public static List<TicketHierarchy> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the ticket hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket hierarchies
+     * @param end the upper bound of the range of ticket hierarchies (not inclusive)
+     * @return the range of matching ticket hierarchies
+     */
+    public static List<TicketHierarchy> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the ticket hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket hierarchies
+     * @param end the upper bound of the range of ticket hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching ticket hierarchies
+     */
+    public static List<TicketHierarchy> findByCompanyId(long companyId, int start, int end, OrderByComparator<TicketHierarchy> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the ticket hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket hierarchies
+     * @param end the upper bound of the range of ticket hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching ticket hierarchies
+     */
+    public static List<TicketHierarchy> findByCompanyId(long companyId, int start, int end, OrderByComparator<TicketHierarchy> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first ticket hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket hierarchy
+     * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
+     *             found
+     */
+    public static TicketHierarchy findByCompanyId_First(long companyId, OrderByComparator<TicketHierarchy> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first ticket hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket hierarchy, or <code>null</code> if a matching
+     *         ticket hierarchy could not be found
+     */
+    public static TicketHierarchy fetchByCompanyId_First(long companyId, OrderByComparator<TicketHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last ticket hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket hierarchy
+     * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
+     *             found
+     */
+    public static TicketHierarchy findByCompanyId_Last(long companyId, OrderByComparator<TicketHierarchy> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last ticket hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket hierarchy, or <code>null</code> if a matching
+     *         ticket hierarchy could not be found
+     */
+    public static TicketHierarchy fetchByCompanyId_Last(long companyId, OrderByComparator<TicketHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the ticket hierarchies before and after the current ticket hierarchy in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param ticketIndex the primary key of the current ticket hierarchy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next ticket hierarchy
+     * @throws NoSuchTicketHierarchyException if a ticket hierarchy with the primary key
+     *             could not be found
+     */
+    public static TicketHierarchy[] findByCompanyId_PrevAndNext(long ticketIndex, long companyId,
+            OrderByComparator<TicketHierarchy> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(ticketIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the ticket hierarchies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of ticket hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching ticket hierarchies
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

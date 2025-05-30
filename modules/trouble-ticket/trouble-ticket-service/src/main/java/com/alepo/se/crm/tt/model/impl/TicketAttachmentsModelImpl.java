@@ -73,12 +73,13 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
      * instead.
      */
     public static final String TABLE_NAME = "ticketAttachments";
-    public static final Object[][] TABLE_COLUMNS = {{"attachmentIndex", Types.BIGINT}, {"Description", Types.VARCHAR}, {"Contents", Types.VARCHAR},
-            {"ContentType", Types.VARCHAR}, {"ContentLength", Types.BIGINT}, {"FileName", Types.VARCHAR}, {"ticketIndex", Types.BIGINT},
-            {"CreatedDate", Types.TIMESTAMP}, {"createdBy", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"attachmentIndex", Types.BIGINT}, {"Description", Types.VARCHAR},
+            {"Contents", Types.VARCHAR}, {"ContentType", Types.VARCHAR}, {"ContentLength", Types.BIGINT}, {"FileName", Types.VARCHAR},
+            {"ticketIndex", Types.BIGINT}, {"CreatedDate", Types.TIMESTAMP}, {"createdBy", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("attachmentIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Contents", Types.VARCHAR);
@@ -89,7 +90,7 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
         TABLE_COLUMNS_MAP.put("CreatedDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("createdBy", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table ticketAttachments (attachmentIndex LONG not null primary key,Description VARCHAR(75) null,Contents VARCHAR(75) null,ContentType VARCHAR(75) null,ContentLength LONG,FileName VARCHAR(75) null,ticketIndex LONG,CreatedDate DATE null,createdBy VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table ticketAttachments (companyId LONG,attachmentIndex LONG not null primary key,Description VARCHAR(75) null,Contents VARCHAR(75) null,ContentType VARCHAR(75) null,ContentLength LONG,FileName VARCHAR(75) null,ticketIndex LONG,CreatedDate DATE null,createdBy VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table ticketAttachments";
     public static final String ORDER_BY_JPQL = " ORDER BY ticketAttachments.attachmentIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ticketAttachments.attachmentIndex ASC";
@@ -100,12 +101,17 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TICKETINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ATTACHMENTINDEX_COLUMN_BITMASK = 2L;
+    public static final long TICKETINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ATTACHMENTINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -141,6 +147,7 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
             return null;
         }
         TicketAttachments model = new TicketAttachmentsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAttachmentIndex(soapModel.getAttachmentIndex());
         model.setDescription(soapModel.getDescription());
         model.setContents(soapModel.getContents());
@@ -296,6 +303,8 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
     {
         Map<String, Function<TicketAttachments, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TicketAttachments, Object>>();
         Map<String, BiConsumer<TicketAttachments, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TicketAttachments, ?>>();
+        attributeGetterFunctions.put("companyId", TicketAttachments::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TicketAttachments, Long>) TicketAttachments::setCompanyId);
         attributeGetterFunctions.put("attachmentIndex", TicketAttachments::getAttachmentIndex);
         attributeSetterBiConsumers.put("attachmentIndex", (BiConsumer<TicketAttachments, Long>) TicketAttachments::setAttachmentIndex);
         attributeGetterFunctions.put("description", TicketAttachments::getDescription);
@@ -316,6 +325,36 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
         attributeSetterBiConsumers.put("createdBy", (BiConsumer<TicketAttachments, String>) TicketAttachments::setCreatedBy);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -560,7 +599,7 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TicketAttachments.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TicketAttachments.class.getName(), getPrimaryKey());
     }
 
 
@@ -588,6 +627,7 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
     public Object clone()
     {
         TicketAttachmentsImpl ticketAttachmentsImpl = new TicketAttachmentsImpl();
+        ticketAttachmentsImpl.setCompanyId(getCompanyId());
         ticketAttachmentsImpl.setAttachmentIndex(getAttachmentIndex());
         ticketAttachmentsImpl.setDescription(getDescription());
         ticketAttachmentsImpl.setContents(getContents());
@@ -686,6 +726,7 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
     public CacheModel<TicketAttachments> toCacheModel()
     {
         TicketAttachmentsCacheModel ticketAttachmentsCacheModel = new TicketAttachmentsCacheModel();
+        ticketAttachmentsCacheModel.companyId = getCompanyId();
         ticketAttachmentsCacheModel.attachmentIndex = getAttachmentIndex();
         ticketAttachmentsCacheModel.description = getDescription();
         String description = ticketAttachmentsCacheModel.description;
@@ -784,6 +825,7 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
         private static final Function<InvocationHandler, TicketAttachments> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _attachmentIndex;
     private String _description;
     private String _contents;
@@ -824,6 +866,7 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("attachmentIndex", _attachmentIndex);
         _columnOriginalValues.put("Description", _description);
         _columnOriginalValues.put("Contents", _contents);
@@ -859,15 +902,16 @@ public class TicketAttachmentsModelImpl extends BaseModelImpl<TicketAttachments>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("attachmentIndex", 1L);
-        columnBitmasks.put("Description", 2L);
-        columnBitmasks.put("Contents", 4L);
-        columnBitmasks.put("ContentType", 8L);
-        columnBitmasks.put("ContentLength", 16L);
-        columnBitmasks.put("FileName", 32L);
-        columnBitmasks.put("ticketIndex", 64L);
-        columnBitmasks.put("CreatedDate", 128L);
-        columnBitmasks.put("createdBy", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("attachmentIndex", 2L);
+        columnBitmasks.put("Description", 4L);
+        columnBitmasks.put("Contents", 8L);
+        columnBitmasks.put("ContentType", 16L);
+        columnBitmasks.put("ContentLength", 32L);
+        columnBitmasks.put("FileName", 64L);
+        columnBitmasks.put("ticketIndex", 128L);
+        columnBitmasks.put("CreatedDate", 256L);
+        columnBitmasks.put("createdBy", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

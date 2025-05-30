@@ -328,6 +328,15 @@ public class TTStandardReplyLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the TTStandardReply object based on the provided title.
+     *
+     * @param title The title of the TTStandardReply to retrieve.
+     * @return The TTStandardReply object corresponding to the given title, or null if not
+     *         found.
+     * @throws SystemException if a system-level error occurs during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     public static TTStandardReply getTTStandardReplyByTitle(String title) throws SystemException
     {
         return getService().getTTStandardReplyByTitle(title);

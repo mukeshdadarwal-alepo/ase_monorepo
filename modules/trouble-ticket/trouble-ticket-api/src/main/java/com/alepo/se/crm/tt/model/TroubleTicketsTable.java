@@ -30,6 +30,7 @@ public class TroubleTicketsTable extends BaseTable<TroubleTicketsTable>
 {
 
     public static final TroubleTicketsTable INSTANCE = new TroubleTicketsTable();
+    public final Column<TroubleTicketsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TroubleTicketsTable, Long> troubleTicketIndex = createColumn("TroubleTicketIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<TroubleTicketsTable, String> troubleTicketType = createColumn("troubleTicketType", String.class, Types.VARCHAR,

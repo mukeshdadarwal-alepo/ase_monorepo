@@ -62,8 +62,10 @@ public class TicketHierarchyCacheModel implements CacheModel<TicketHierarchy>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{ticketIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ticketIndex=");
         sb.append(ticketIndex);
         sb.append(", parentTicketIndex=");
         sb.append(parentTicketIndex);
@@ -84,6 +86,7 @@ public class TicketHierarchyCacheModel implements CacheModel<TicketHierarchy>, E
     public TicketHierarchy toEntityModel()
     {
         TicketHierarchyImpl ticketHierarchyImpl = new TicketHierarchyImpl();
+        ticketHierarchyImpl.setCompanyId(companyId);
         ticketHierarchyImpl.setTicketIndex(ticketIndex);
         ticketHierarchyImpl.setParentTicketIndex(parentTicketIndex);
         ticketHierarchyImpl.setRootTicketIndex(rootTicketIndex);
@@ -98,6 +101,7 @@ public class TicketHierarchyCacheModel implements CacheModel<TicketHierarchy>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ticketIndex = objectInput.readLong();
         parentTicketIndex = objectInput.readLong();
         rootTicketIndex = objectInput.readLong();
@@ -110,6 +114,7 @@ public class TicketHierarchyCacheModel implements CacheModel<TicketHierarchy>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ticketIndex);
         objectOutput.writeLong(parentTicketIndex);
         objectOutput.writeLong(rootTicketIndex);
@@ -118,6 +123,7 @@ public class TicketHierarchyCacheModel implements CacheModel<TicketHierarchy>, E
         objectOutput.writeInt(level);
     }
 
+    public long companyId;
     public long ticketIndex;
     public long parentTicketIndex;
     public long rootTicketIndex;

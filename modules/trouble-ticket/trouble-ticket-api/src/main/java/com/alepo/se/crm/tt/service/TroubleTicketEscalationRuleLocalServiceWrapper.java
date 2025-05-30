@@ -256,6 +256,15 @@ public class TroubleTicketEscalationRuleLocalServiceWrapper
     }
 
 
+    /**
+     * Finds TroubleTicketEscalationRule objects by category and subcategory indices.
+     *
+     * @param categoryIndex The category index to search for escalation rules.
+     * @param subCategoryIndex The subcategory index to search for escalation rules within
+     *            the given category.
+     * @return A list of matching TroubleTicketEscalationRule
+     *         objects. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex,
             long subCategoryIndex) throws com.liferay.portal.kernel.exception.SystemException
@@ -271,6 +280,17 @@ public class TroubleTicketEscalationRuleLocalServiceWrapper
     }
 
 
+    /**
+     * Determines the appropriate escalation rules for a given trouble ticket based on its
+     * category and subcategory indices.
+     *
+     * @param ticket The TroubleTickets object for which the escalation rules need to be
+     *            determined.
+     * @param categoryIndex The category index associated with the trouble ticket.
+     * @param subCategoryIndex The subcategory index associated with the trouble ticket.
+     * @return A list of TroubleTicketEscalationRule objects that are relevant to the
+     *         ticket's category and subcategory. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.TroubleTicketEscalationRule> getAppropriateEscalationRuleByCategoryAndSubCategory(
             com.alepo.se.crm.tt.model.TroubleTickets ticket, long categoryIndex, long subCategoryIndex)
@@ -280,9 +300,14 @@ public class TroubleTicketEscalationRuleLocalServiceWrapper
 
 
     /**
-     * @return Escalation rule with combination of Category & Sub category and Category &
-     *         any.
-     * @throws SystemException
+     * Retrieves a list of TroubleTicketEscalationRule objects based on the specified
+     * category and subcategory indices.
+     *
+     * @param categoryIndex The index of the category used to filter the escalation rules.
+     * @param subCategoryIndex The index of the subcategory used to further filter the
+     *            escalation rules.
+     * @return A list of TroubleTicketEscalationRule objects for the specified category
+     *         and subcategory. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategory(long categoryIndex,
@@ -292,6 +317,15 @@ public class TroubleTicketEscalationRuleLocalServiceWrapper
     }
 
 
+    /**
+     * Retrieves a list of TroubleTicketEscalationRule objects for a specific affiliate
+     * based on the given category and subcategory indices.
+     *
+     * @param categoryIndex The index of the category to filter the escalation rules.
+     * @param subCategoryIndex The index of the subcategory to further refine the rules.
+     * @return A list of TroubleTicketEscalationRule objects matching the specified
+     *         category and subcategory for an affiliate. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategoryForAffiliate(
             long categoryIndex, long subCategoryIndex) throws com.liferay.portal.kernel.exception.SystemException
@@ -300,6 +334,16 @@ public class TroubleTicketEscalationRuleLocalServiceWrapper
     }
 
 
+    /**
+     * Fetches a list of TroubleTicketEscalationRule objects for a specific department
+     * based on the provided category and subcategory indices.
+     *
+     * @param categoryIndex The index representing the category of interest.
+     * @param subCategoryIndex The index representing the subcategory within the specified
+     *            category.
+     * @return A list of TroubleTicketEscalationRule objects applicable to the department
+     *         for the given category and subcategory. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategoryForDepartment(
             long categoryIndex, long subCategoryIndex) throws com.liferay.portal.kernel.exception.SystemException

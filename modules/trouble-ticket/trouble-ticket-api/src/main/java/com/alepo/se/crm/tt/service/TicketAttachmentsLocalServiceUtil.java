@@ -292,6 +292,15 @@ public class TicketAttachmentsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of TicketAttachments associated with a given ticket index.
+     *
+     * @param ticketIndex The index of the ticket for which attachments are to be
+     *            retrieved.
+     * @return A list of TicketAttachments corresponding to the specified ticket index.
+     * @throws SystemException If there is an issue accessing the data
+     *             source. @AIGeneratedComment.
+     */
     public static List<TicketAttachments> getTicketAttachmentsByTicketIndex(long ticketIndex) throws SystemException
     {
         return getService().getTicketAttachmentsByTicketIndex(ticketIndex);

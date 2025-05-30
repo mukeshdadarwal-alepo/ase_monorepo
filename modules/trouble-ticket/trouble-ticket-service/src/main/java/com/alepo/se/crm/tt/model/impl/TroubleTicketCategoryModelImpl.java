@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,18 +72,19 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
      * interface instead.
      */
     public static final String TABLE_NAME = "troubleTicketcategory";
-    public static final Object[][] TABLE_COLUMNS = {{"ttCategoryIndex", Types.BIGINT}, {"ttType", Types.VARCHAR}, {"ttCategoryName", Types.VARCHAR},
-            {"ttCategoryDescription", Types.VARCHAR}, {"ttApplicableFor", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ttCategoryIndex", Types.BIGINT}, {"ttType", Types.VARCHAR},
+            {"ttCategoryName", Types.VARCHAR}, {"ttCategoryDescription", Types.VARCHAR}, {"ttApplicableFor", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttCategoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ttType", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ttCategoryName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ttCategoryDescription", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ttApplicableFor", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table troubleTicketcategory (ttCategoryIndex LONG not null primary key,ttType VARCHAR(75) null,ttCategoryName VARCHAR(75) null,ttCategoryDescription VARCHAR(75) null,ttApplicableFor VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table troubleTicketcategory (companyId LONG,ttCategoryIndex LONG not null primary key,ttType VARCHAR(75) null,ttCategoryName VARCHAR(75) null,ttCategoryDescription VARCHAR(75) null,ttApplicableFor VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table troubleTicketcategory";
     public static final String ORDER_BY_JPQL = " ORDER BY troubleTicketCategory.ttCategoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY troubleTicketcategory.ttCategoryIndex ASC";
@@ -93,12 +95,17 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTAPPLICABLEFOR_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TTCATEGORYINDEX_COLUMN_BITMASK = 2L;
+    public static final long TTAPPLICABLEFOR_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TTCATEGORYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -134,6 +141,7 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
             return null;
         }
         TroubleTicketCategory model = new TroubleTicketCategoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTtCategoryIndex(soapModel.getTtCategoryIndex());
         model.setTtType(soapModel.getTtType());
         model.setTtCategoryName(soapModel.getTtCategoryName());
@@ -285,6 +293,8 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
     {
         Map<String, Function<TroubleTicketCategory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TroubleTicketCategory, Object>>();
         Map<String, BiConsumer<TroubleTicketCategory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TroubleTicketCategory, ?>>();
+        attributeGetterFunctions.put("companyId", TroubleTicketCategory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TroubleTicketCategory, Long>) TroubleTicketCategory::setCompanyId);
         attributeGetterFunctions.put("ttCategoryIndex", TroubleTicketCategory::getTtCategoryIndex);
         attributeSetterBiConsumers.put("ttCategoryIndex", (BiConsumer<TroubleTicketCategory, Long>) TroubleTicketCategory::setTtCategoryIndex);
         attributeGetterFunctions.put("ttType", TroubleTicketCategory::getTtType);
@@ -298,6 +308,36 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
         attributeSetterBiConsumers.put("ttApplicableFor", (BiConsumer<TroubleTicketCategory, String>) TroubleTicketCategory::setTtApplicableFor);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -459,7 +499,7 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TroubleTicketCategory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TroubleTicketCategory.class.getName(), getPrimaryKey());
     }
 
 
@@ -487,6 +527,7 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
     public Object clone()
     {
         TroubleTicketCategoryImpl troubleTicketCategoryImpl = new TroubleTicketCategoryImpl();
+        troubleTicketCategoryImpl.setCompanyId(getCompanyId());
         troubleTicketCategoryImpl.setTtCategoryIndex(getTtCategoryIndex());
         troubleTicketCategoryImpl.setTtType(getTtType());
         troubleTicketCategoryImpl.setTtCategoryName(getTtCategoryName());
@@ -581,6 +622,7 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
     public CacheModel<TroubleTicketCategory> toCacheModel()
     {
         TroubleTicketCategoryCacheModel troubleTicketCategoryCacheModel = new TroubleTicketCategoryCacheModel();
+        troubleTicketCategoryCacheModel.companyId = getCompanyId();
         troubleTicketCategoryCacheModel.ttCategoryIndex = getTtCategoryIndex();
         troubleTicketCategoryCacheModel.ttType = getTtType();
         String ttType = troubleTicketCategoryCacheModel.ttType;
@@ -662,6 +704,7 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
         private static final Function<InvocationHandler, TroubleTicketCategory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ttCategoryIndex;
     private String _ttType;
     private String _ttCategoryName;
@@ -697,6 +740,7 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ttCategoryIndex", _ttCategoryIndex);
         _columnOriginalValues.put("ttType", _ttType);
         _columnOriginalValues.put("ttCategoryName", _ttCategoryName);
@@ -716,11 +760,12 @@ public class TroubleTicketCategoryModelImpl extends BaseModelImpl<TroubleTicketC
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ttCategoryIndex", 1L);
-        columnBitmasks.put("ttType", 2L);
-        columnBitmasks.put("ttCategoryName", 4L);
-        columnBitmasks.put("ttCategoryDescription", 8L);
-        columnBitmasks.put("ttApplicableFor", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ttCategoryIndex", 2L);
+        columnBitmasks.put("ttType", 4L);
+        columnBitmasks.put("ttCategoryName", 8L);
+        columnBitmasks.put("ttCategoryDescription", 16L);
+        columnBitmasks.put("ttApplicableFor", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

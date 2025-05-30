@@ -62,8 +62,10 @@ public class TTReplyDeptCacheModel implements CacheModel<TTReplyDept>, Externali
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{ttReplyDeptIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ttReplyDeptIndex=");
         sb.append(ttReplyDeptIndex);
         sb.append(", ttStandardReplyIndex=");
         sb.append(ttStandardReplyIndex);
@@ -78,6 +80,7 @@ public class TTReplyDeptCacheModel implements CacheModel<TTReplyDept>, Externali
     public TTReplyDept toEntityModel()
     {
         TTReplyDeptImpl ttReplyDeptImpl = new TTReplyDeptImpl();
+        ttReplyDeptImpl.setCompanyId(companyId);
         ttReplyDeptImpl.setTtReplyDeptIndex(ttReplyDeptIndex);
         ttReplyDeptImpl.setTtStandardReplyIndex(ttStandardReplyIndex);
         ttReplyDeptImpl.setUserGroupIndex(userGroupIndex);
@@ -89,6 +92,7 @@ public class TTReplyDeptCacheModel implements CacheModel<TTReplyDept>, Externali
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ttReplyDeptIndex = objectInput.readLong();
         ttStandardReplyIndex = objectInput.readLong();
         userGroupIndex = objectInput.readLong();
@@ -98,11 +102,13 @@ public class TTReplyDeptCacheModel implements CacheModel<TTReplyDept>, Externali
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ttReplyDeptIndex);
         objectOutput.writeLong(ttStandardReplyIndex);
         objectOutput.writeLong(userGroupIndex);
     }
 
+    public long companyId;
     public long ttReplyDeptIndex;
     public long ttStandardReplyIndex;
     public long userGroupIndex;

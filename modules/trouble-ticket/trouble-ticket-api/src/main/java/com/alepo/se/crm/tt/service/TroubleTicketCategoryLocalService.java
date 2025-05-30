@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.tt.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.tt.model.TroubleTicketCategory;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface TroubleTicketCategoryLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -303,11 +304,15 @@ public interface TroubleTicketCategoryLocalService extends BaseLocalService, Per
 
 
     /**
-     * Returns the TroubleTicketCategory .
+     * Retrieves the TroubleTicketCategory object based on the trouble ticket category
+     * name provided. If the category name does not exist in the system, a SystemException
+     * is thrown.
      *
-     * @param ttCategoryName the TroubleTicketCategory name
-     * @return TroubleTicketCategory Object
-     * @throws SystemException the system exception
+     * @param ttCategoryName The name of the trouble ticket category to retrieve.
+     * @return The TroubleTicketCategory object corresponding to the provided category
+     *         name.
+     * @throws SystemException if the trouble ticket category name is not found or if
+     *             there is a database access error. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public TroubleTicketCategory getTroubleTicketCategory(String ttCategoryName) throws SystemException;
