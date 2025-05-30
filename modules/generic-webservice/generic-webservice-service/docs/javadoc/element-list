@@ -1,0 +1,6 @@
+com.alepo.product.ase.model.impl
+com.alepo.product.ase.service.base
+com.alepo.product.ase.service.http
+com.alepo.product.ase.service.impl
+com.alepo.product.ase.service.persistence.impl
+com.alepo.product.ase.service.persistence.impl.constants
