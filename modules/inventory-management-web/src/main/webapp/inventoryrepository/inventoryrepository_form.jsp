@@ -14,7 +14,21 @@
     List<InventoryType> inventoryTypeList = InventoryTypeLocalServiceUtil.getInventoryTypes(0, InventoryTypeLocalServiceUtil.getInventoryTypesCount());
     request.setAttribute("inventoryTypeList",inventoryTypeList);
     request.setAttribute("states",SystemConfigurationsLocalServiceUtil.getConfiguration("admin","InventoryStatus"));
-	String locationName=PropsUtil.get("ServiceProviderName");
+    String locationName;
+	String webId = company.getWebId();
+	if (webId != null) {
+	    StringBuilder builder = new StringBuilder();
+	    int dotIndex = webId.indexOf('.');
+	    if (dotIndex > 0) {
+	        builder.append(webId, 0, dotIndex);
+	    } else {
+	        builder.append(webId);
+	    }
+	    builder.append("ISP");
+	    locationName = builder.toString();
+	} else {
+		locationName = "rootISP";
+	}
     if(LiferayExtensionHelper.getLoggedInAffiliateIndex()>0){
 	    Affiliates affiliate=AffiliatesLocalServiceUtil.getAffiliates(LiferayExtensionHelper.getLoggedInAffiliateIndex());
 	    locationName=affiliate.getAffiliateName();		

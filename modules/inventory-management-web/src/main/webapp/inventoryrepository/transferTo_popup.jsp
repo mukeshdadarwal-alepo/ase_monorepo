@@ -8,7 +8,21 @@
 			boolean allowoutsideHierarchy=GetterUtil.getBoolean(ParamUtil.getString(request, "allowoutsideHierarchy"));
 			boolean allowExternalToInternalTransfers=GetterUtil.getBoolean(ParamUtil.getString(request, "allowExternalToInternalTransfers"));
 			boolean allowTransfersUpwardsInHierarchy=GetterUtil.getBoolean(ParamUtil.getString(request, "allowTransfersUpwardsInHierarchy"));
-			String rootParent=PropsUtil.get("ServiceProviderName");
+			String rootParent;
+			String webId = company.getWebId();
+			if (webId != null) {
+			    StringBuilder builder = new StringBuilder();
+			    int dotIndex = webId.indexOf('.');
+			    if (dotIndex > 0) {
+			        builder.append(webId, 0, dotIndex);
+			    } else {
+			        builder.append(webId);
+			    }
+			    builder.append("ISP");
+			    rootParent = builder.toString();
+			} else {
+				rootParent = "rootISP";
+			}
 			StringJoiner appFilter = new StringJoiner(",");
 			appFilter.add("table.affiliates.affiliateName:" + rootParent);
 			appFilter.add("table.affiliates.ACCOUNTSTATUS:0:OR");
