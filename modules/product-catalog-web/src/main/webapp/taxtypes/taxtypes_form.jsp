@@ -1,3 +1,4 @@
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@ include file="../init.jsp" %>
 
 <script src="${pageContext.request.contextPath}/js/taxtypes.js?"></script>
@@ -19,7 +20,8 @@
 	request.setAttribute("extended", extended);
     Map<String, String> regionMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
     request.setAttribute("stateName", regionMap);
-    List<Region> regions = RegionServiceUtil.getRegions();
+    Country country=CountryLocalServiceUtil.getCountryByA2(CompanyThreadLocal.getCompanyId(), "US");
+    List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId());
     request.setAttribute("regions", regions);
     Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");
     request.setAttribute("GLCodes", GLCodes);
@@ -46,6 +48,35 @@
 		        }
 		    });
 	    }
+
+		// Handle external tax service checkbox
+		function toggleTaxServiceFields() {
+			if($('#enableExternalTax').is(':checked')) {
+				$('#internalTaxServiceDiv').hide();
+				$('#stateFieldContainer').hide(); // Hide state field container using ID
+				$('#taxInclusiveDiv').removeClass('pt-2').addClass('pt-4');
+				$('#taxInclusiveRow').addClass('pt-1');
+				
+				// Disable all form elements inside the internal tax service div and state field
+				$('#internalTaxServiceDiv input, #internalTaxServiceDiv select, #internalTaxServiceDiv :checkbox').prop('disabled', true);
+			} else {
+				$('#internalTaxServiceDiv').show();
+				$('#stateFieldContainer').show(); // Show state field container using ID
+				$('#taxInclusiveDiv').removeClass('pt-4').addClass('pt-2'); // Change padding class
+				$('#taxInclusiveRow').removeClass('pt-1');
+				
+				// Re-enable all form elements inside the internal tax service div and state field
+				$('#internalTaxServiceDiv input, #internalTaxServiceDiv select, #internalTaxServiceDiv :checkbox').prop('disabled', false);
+			}
+		}
+
+		// Initial state on page load
+		toggleTaxServiceFields();
+
+		// Handle checkbox change
+		$('#enableExternalTax').on('change', function() {
+			toggleTaxServiceFields();
+		});
 	});
 
 	function diplayTaxSlabs() {
@@ -216,7 +247,7 @@ function renderStringUrl(){
 				            </c:choose>
 				        </alepo-core:div>
 				        
-				        <alepo-core:div class="col-md-6 pb-2" dependson="state">
+				        <alepo-core:div class="col-md-6 pb-2" dependson="state" id="stateFieldContainer">
 				            <c:choose>
 				                <c:when test="${param.CMD == 'form'}">
 				                    <alepo-core:div class="row">
@@ -250,16 +281,23 @@ function renderStringUrl(){
 				            </c:choose>
 				        </alepo-core:div>
 
-						<alepo-core:div class="col-md-6 pb" dependson="inclusive">
-								<alepo-core:div class="row px-1">
+						<alepo-core:div class="col-md-6 pt-2" dependson="inclusive" id="taxInclusiveDiv">
+								<alepo-core:div class="row px-1" id="taxInclusiveRow">
 									<alepo-core:check name="inclusive" dependson="inclusive" checked="${taxTypes.inclusive}" id="inclusive"/>
 									<label><alepo-core:message key="TAX_INCLUSIVE" dependson="inclusive" /></label>
+								</alepo-core:div>         
+						</alepo-core:div>
+
+						<alepo-core:div class="col-md-6 pt-2" dependson="enableExternalTax" id="enableExternalTaxDiv">
+								<alepo-core:div class="row px-1">
+									<alepo-core:check name="useExternalTaxService" checked="${taxTypes.useExternalTaxService}" id="enableExternalTax"/>
+									<label><alepo-core:message key="ENABLE_EXTERNAL_TAX"/></label>
 								</alepo-core:div>         
 						</alepo-core:div>
 						
 				</alepo-core:div>
 				<br/>
-			 <alepo-core:div class="row px-4">
+			 <alepo-core:div class="row px-4" id="internalTaxServiceDiv">
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxonediv">
 					<fieldset>
 							<legend>

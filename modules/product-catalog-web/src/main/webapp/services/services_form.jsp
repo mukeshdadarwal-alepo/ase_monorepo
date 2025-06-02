@@ -226,9 +226,10 @@
 					            </alepo-core:div>
 					        </alepo-core:div>
 					</alepo-core:div>
+					<alepo-core:div dependson="provisioningHooks">
 					<fieldset>
 					<legend><label><alepo-core:message key="SERVICES_PROVISIONING" /></label></legend><br/>
-					
+
 					<div class="colapse-section">
 					<%if(provisioningTargetsList.size()>0){ %>
 						<alepo-core:div class="taglib-search-iterator">
@@ -272,7 +273,7 @@
 										</alepo-core:div>
 									</alepo-core:div>
 									<% } %>
-								<alepo-core:textarea style="display: none;" maxchars="1000" name="onRemoveCommand"></alepo-core:textarea>	
+								<alepo-core:textarea style="display: none;" maxchars="1000" name="onRemoveCommand"></alepo-core:textarea>
 								</alepo-core:div>
 							</alepo-core:div>
 							<alepo-core:div class="row px-4">
@@ -296,22 +297,23 @@
 										</alepo-core:div>
 									</alepo-core:div>
 									<% } %>
-								<alepo-core:textarea style="display: none;" maxchars="1000" name="onUpdateCommand"></alepo-core:textarea>	
+								<alepo-core:textarea style="display: none;" maxchars="1000" name="onUpdateCommand"></alepo-core:textarea>
 								</alepo-core:div>
 							</alepo-core:div>
 						</alepo-core:div>
-													
+
 					<%}else{%>
 				    	<div><br><label><alepo-core:message key="NO_PROVISIONING_TARGET_DEFINED"/></label><br></div>
 				    <%} %>
 					   </div>
 					   </fieldset>
+					   </alepo-core:div>
 				<alepo-core:div class="actions alepo-card-footer mx-2">
 					<alepo-core:submit class="save-button" languageKey="SAVE" onclick="return convertCommand();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save"/>
 					<button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
 					</button>
 					<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Close()"/>
-				 </alepo-core:div>	
+				 </alepo-core:div>
 			</div>
 			</alepo-core:div>
 	</form>
