@@ -142,18 +142,33 @@ function loadProducts(){
 	$("#productName").change();
 	$("#subscriptionTypeSelect").val("").trigger("liszt:updated");
 	$('.productDescription').html("");
-	var selectedLocation=$("#location").val();
-	var selectedContractType=$('#contractType').val();
-	if(selectedContractType=="" && selectedLocation=='All'){
-		fetchProductsAndUpdateList();
-	}else if(selectedLocation!='All' && selectedContractType==''){
-		fetchProductsAndUpdateList(selectedLocation);
-	}else{ 
-		fetchProductsAndUpdateList(selectedLocation,selectedContractType);	
-	}
+	var cityValue = $("#cityLocation").val();
+	var selectedContractType = $('#contractType').val();
+	var selectedLocation = findLocationFromCity(cityValue);
 	
+	if(selectedContractType=="" && !selectedLocation){
+		fetchProductsAndUpdateList();
+	}else if(selectedLocation && selectedContractType==''){
+		fetchProductsAndUpdateList(selectedLocation);
+	}else if(selectedLocation){ 
+		fetchProductsAndUpdateList(selectedLocation,selectedContractType);	
+	} else {
+		fetchProductsAndUpdateList();
+	}
 }
 
+function findLocationFromCity(cityValue) {
+	if(!cityValue) {
+		return null;
+	}
+	
+	for(var key in allowedLocations) {
+		if(key.toLowerCase() === cityValue.toLowerCase()) {
+			return allowedLocations[key];
+		}
+	}
+	return null;
+}
 
 function fetchProductsAndUpdateList(locationIndex,contractType,data){
 	var affIndex = $("#affiliateIndex").val();	

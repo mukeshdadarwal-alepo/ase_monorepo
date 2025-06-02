@@ -298,7 +298,7 @@
 								<alepo-core:message key="City" /></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:input type="text" name="city"   maxchars="180"  />									
+							<alepo-core:input type="text" name="city" id="cityLocation" maxchars="180" onchange="loadProducts();" />									
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
