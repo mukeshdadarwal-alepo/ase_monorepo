@@ -46,7 +46,7 @@ UPDATE customfieldsentity SET enabled = 0 WHERE entityName = 'SubscriberDetail' 
 
 CREATE TABLE webhook_config (
 	webhookConfigId BIGINT(20) NOT NULL,
-	companyId BIGINT(20) NULL DEFAULT NULL,
+	companyId BIGINT(20) NULL DEFAULT 0,
 	createDate DATETIME NULL DEFAULT NULL COMMENT 'Users Start Date.',
 	modifiedDate DATETIME NULL DEFAULT NULL COMMENT 'Users Start Date.',
 	name VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
@@ -66,7 +66,7 @@ CREATE TABLE webhook_config (
 CREATE TABLE webhook_parameter (
     webhookParameterId BIGINT PRIMARY KEY,
     -- Audit fields
-    companyId BIGINT,
+    companyId BIGINT default 0,
     createDate TIMESTAMP,
     modifiedDate TIMESTAMP,
     -- Foreign key
@@ -97,7 +97,7 @@ update systemconfigurations set CONFIGVALUE='$' where CONFIGGROUP='PreferredCurr
 
 CREATE TABLE webhookexecutionlog (
   executionLogId int(11) NOT NULL AUTO_INCREMENT,
-  companyId bigint(20) DEFAULT NULL,
+  companyId bigint(20) DEFAULT 0,
   createDate datetime DEFAULT NULL,
   webhookConfigId bigint(20) DEFAULT NULL,
   eventType varchar(255) DEFAULT NULL,
@@ -124,5 +124,13 @@ UPDATE systemconfigurations SET CONFIGVALUE = 'false' WHERE (CONFIGKEY = 'IsServ
 INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('users', 'subscriber', 'text', 1, 'schema', NULL, NULL, '0', '0');
 
 INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('userdetails', 'subscriberDetails', 'text', 1, 'schema', NULL, NULL, '0', '0');
+
+INSERT INTO webhook_config (webhookConfigId, companyId, createDate, modifiedDate, name, description, eventType, url, httpMethod, active, executionOrder, asyncs, httpBody, secret) VALUES (101, 0, '2025-04-22 19:48:36', '2025-05-28 18:29:16', 'AddUser', 'This is a create user event', 'subscriber.created', 'http://10.79.8.168:8080/o/aaa-ems/v12.0/users/{{subscriber.subscriberId}}', 'PUT', 1, NULL, NULL, '{\n    \"eventType\": \"{{eventType}}\",\n    \"eventTime\": \"{{eventTime}}\",\n    \"companyId\": \"{{subscriber.companyId}}\",\n    \"subscriberId\": \"{{subscriber.subscriberId}}\",\n    \"group\": \"Default\",\n    \"password\": \"{{subscriber.password}}\",\n    \"firstName\": \"{{subscriberDetails.firstName}}\",\n    \"lastName\": \"{{subscriberDetails.lastName}}\",\n    \"address1\": \"{{subscriberDetails.address1}}\",\n    \"address2\": \"{{subscriberDetails.address2}}\",\n    \"city\": \"{{subscriberDetails.city}}\",\n    \"state\": \"{{subscriberDetails.state}}\",\n    \"country\": \"{{subscriberDetails.country}}\",\n    \"zip\": \"{{subscriberDetails.zip}}\",\n    \"shippingaddress1\": \"{{subscriberDetails.shippingAddress1}}\",\n    \"shippingaddress2\": \"{{subscriberDetails.shippingAddress2}}\",\n    \"shippingcity\": \"{{subscriberDetails.shippingCity}}\",\n    \"shippingstate\": \"{{subscriberDetails.shippingState}}\",\n    \"shippingcountry\": \"{{subscriberDetails.shippingCountry}}\",\n    \"shippingzip\": \"{{subscriberDetails.shippingZip}}\",\n    \"phoneHome\": \"{{subscriberDetails.phoneHome}}\",\n    \"phoneWork\": \"{{subscriberDetails.phoneWork}}\",\n    \"email\": \"{{subscriberDetails.email}}\",\n    \"language\": \"{{subscriberDetails.language}}\",\n    \"preferredCurrency\": \"{{subscriberDetails.preferredCurrency}}\",\n    \"userCategory\": \"{{subscriberDetails.userCategory}}\",\n    \"mobile\": \"{{subscriberDetails.mobile}}\",\n    \"dateOfBirth\": \"{{subscriberDetails.dateOfBirth}}\",\n    \"gender\": \"{{subscriberDetails.gender}}\",\n    \"tags\": \"{{subscriberDetails.tags}}\"\n}', 'd943c2cc770ffc9a93d31849b48583ca90d48338ab8c312c8a38a44cb2c90c63');
+
+INSERT INTO webhook_parameter (webhookParameterId, companyId, createDate, modifiedDate, webhookConfigId, name, value, type) VALUES (102, 0, '2025-04-22 19:50:47', '2025-05-28 18:29:17', 0, 'Authorization', 'Basic {{secret}}', 'header');
+
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('UseArrayStructure', 'true', 'text', 1, 'Misc', NULL, NULL, '0', '0');
+
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('UseNestedStructure', 'false', 'text', 1, 'Misc', NULL, NULL, '0', '0');
 
 set FOREIGN_KEY_CHECKS = 1;
