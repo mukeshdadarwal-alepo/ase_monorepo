@@ -18,6 +18,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.osgi.framework.BundleContext;
@@ -48,25 +49,30 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             Map<String, Object> modelData = new HashMap<String, Object>();
             String eventName = "";
             String className = "";
+            Map<String, String> webhooksList = new HashMap<>();
             if (ctx.getOperationCode().equalsIgnoreCase("addSubscriber"))
             {
                 eventName = "subscriber.created";
                 className = Subscriber.class.getName();
+                webhooksList = processWebhooksList(webhooksList, eventName, className);
             }
             else if (ctx.getOperationCode().equalsIgnoreCase("deleteSubscriber"))
             {
                 eventName = "subscriber.deleted";
                 className = Subscriber.class.getName();
+                webhooksList = processWebhooksList(webhooksList, eventName, className);
             }
             else if (ctx.containsKey("event.update") && ctx.getStringValue("event.update") == StringPoolExt.TRUE)
             {
                 eventName = "subscriber.updated";
                 className = Subscriber.class.getName();
+                webhooksList = processWebhooksList(webhooksList, eventName, className);
             }
-            else if (ctx.containsKey("event.create.service"))
+            if (ctx.containsKey("event.create.service"))
             {
                 eventName = "servicetransaction.purchased";
-                className = ServicesTransactions.class.getName();
+                className = "com.alepo.se.crm.subscriber.model.Service";
+                webhooksList = processWebhooksList(webhooksList, eventName, className);
             }
             else if (ctx.containsKey("event.update.service"))
             {
@@ -79,6 +85,7 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
                     eventName = "servicetransaction.cancelled";
                 }
                 className = "com.alepo.se.crm.subscriber.model.Service";
+                webhooksList = processWebhooksList(webhooksList, eventName, className);
             }
             if (eventName.isBlank())
             {
@@ -94,20 +101,35 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             }
             if (ctx.containsKey(ServicesTransactions.class.getName()))
             {
-                ServicesTransactions servicesTransactions = (ServicesTransactions) ctx.getValue(ServicesTransactions.class.getName());
-                modelData.putAll(servicesTransactions.getModelAttributes());
-                subscriber = SubscriberLocalServiceUtil.getSubscriber(servicesTransactions.getUserIndex());
+                @SuppressWarnings("unchecked")
+                List<ServicesTransactions> servicesTransactionsList = (List<ServicesTransactions>) ctx.getValue(ServicesTransactions.class.getName());
+                int idx = 1;
+                for (ServicesTransactions servicesTransactions : servicesTransactionsList)
+                {
+                    modelData.put("service" + idx, servicesTransactions.getServiceTransactionIndex());
+                    idx++;
+                }
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(servicesTransactionsList.get(0).getUserIndex());
             }
             logger.info("Subscriber created: " + subscriber.getSubscriberId());
             Map<String, Object> subscriberAttributes = extractModelData(subscriber);
             modelData.putAll(subscriberAttributes);
-            publishEvent(eventName, className, modelData, Long.valueOf(String.valueOf(subscriberAttributes.get("companyId"))));
+            webhooksList.entrySet().forEach(entry -> {
+                publishEvent(entry.getKey(), entry.getValue(), modelData, Long.valueOf(String.valueOf(subscriberAttributes.get("companyId"))));
+            });
         }
         catch (Exception e)
         {
             logger.error("Error publishing subscriber.created event: " + e.getMessage(), e);
             throw new ModelListenerException(e);
         }
+    }
+
+
+    protected Map<String, String> processWebhooksList(Map<String, String> webhooksList, String eventName, String className)
+    {
+        webhooksList.put(eventName, className);
+        return webhooksList;
     }
 
 
@@ -139,7 +161,9 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
 
     protected Map<String, Object> extractModelData(Subscriber subscriber)
     {
-        return subscriber.getModelAttributes();
+        Map<String, Object> subscriberObject = subscriber.getModelAttributes();
+        subscriberObject.put("password", subscriber.getPassword());
+        return subscriberObject;
     }
 
 
