@@ -57,7 +57,8 @@ public class ServicesTransactionsProvisioningAspect
         // SER-4834:Provisioning failure on running purchaseService API on multi thread
         ServicesTransactions servicesTransactions = (ServicesTransactions) objectToLog;
         DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
-        context.setValue(ServicesTransactions.class.getName(), servicesTransactions);
+        String key = ServicesTransactions.class.getName();
+        addToContextList(context, key, servicesTransactions);
         context.setValue("event.create.service", StringPoolExt.TRUE);
         ProvisioningAdviceHelper.serviceTransactionProvisioningAdviceWrapper(servicesTransactions, ProvisioningConstants.SERVICESONADDCOMMAND);
     }
@@ -89,8 +90,63 @@ public class ServicesTransactionsProvisioningAspect
                 ? ProvisioningConstants.SERVICESONREMOVECOMMAND
                 : ProvisioningConstants.SERVICESONUPDATECOMMAND;
         DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
-        context.setValue(ServicesTransactions.class.getName(), servicesTransactions);
+        String key = ServicesTransactions.class.getName();
+        addToContextList(context, key, servicesTransactions);
         context.setValue("event.update.service", provisioningCommand);
         ProvisioningAdviceHelper.serviceTransactionProvisioningAdviceWrapper(servicesTransactions, provisioningCommand);
+    }
+
+
+    /**
+     * Adds a value to the context for the given key. If the key already exists, it
+     * appends the value to a list. If the existing value is not a list, it creates a new
+     * list with the old and new values.
+     */
+    private static void addToContextList(DelegateContext context, String key, Object value)
+    {
+        Object existingValue = context.getValue(key);
+        if (existingValue != null)
+        {
+            java.util.List<Object> list;
+            if (existingValue instanceof java.util.List)
+            {
+                list = (java.util.List<Object>) existingValue;
+            }
+            else
+            {
+                list = new java.util.ArrayList<>();
+                list.add(existingValue);
+            }
+            // Check for duplicate serviceTransactionIndex and replace only the matching
+            // one
+            boolean replaced = false;
+            if (value instanceof com.alepo.se.crm.subscriber.model.ServicesTransactions)
+            {
+                Long newIndex = ((com.alepo.se.crm.subscriber.model.ServicesTransactions) value).getServiceTransactionIndex();
+                for (int i = 0; i < list.size(); i++)
+                {
+                    Object obj = list.get(i);
+                    if (obj instanceof com.alepo.se.crm.subscriber.model.ServicesTransactions)
+                    {
+                        Long existingIndex = ((com.alepo.se.crm.subscriber.model.ServicesTransactions) obj).getServiceTransactionIndex();
+                        if (existingIndex != null && existingIndex.equals(newIndex))
+                        {
+                            list.set(i, value);
+                            replaced = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!replaced)
+            {
+                list.add(value);
+            }
+            context.setValue(key, list);
+        }
+        else
+        {
+            context.setValue(key, value);
+        }
     }
 }
