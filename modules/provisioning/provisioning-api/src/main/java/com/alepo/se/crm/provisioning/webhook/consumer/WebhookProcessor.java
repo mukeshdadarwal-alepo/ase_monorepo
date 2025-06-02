@@ -1,5 +1,6 @@
 package com.alepo.se.crm.provisioning.webhook.consumer;
 
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.provisioning.model.WebhookConfig;
 import com.alepo.se.crm.provisioning.model.WebhookParameter;
 import com.alepo.se.crm.provisioning.service.WebhookConfigLocalServiceUtil;
@@ -9,8 +10,12 @@ import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.alepo.se.crm.provisioning.webhook.service.WebhookDeadLetterService;
 import com.alepo.se.crm.provisioning.webhook.util.WebhookCommonUtil;
 import com.alepo.se.crm.provisioning.webhook.util.WebhookHttpExecutor;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
@@ -126,6 +131,39 @@ public class WebhookProcessor
                             CompanyThreadLocal.setCompanyId(eventMessage.getCompanyId());
                         }
                         SubscriberDetail details = SubscriberDetailLocalServiceUtil.getSubscriberDetail(userIndex);
+                        if (context.containsKey("service"))
+                        {
+                            try
+                            {
+                                JSONObject serviceObject = JSONFactoryUtil.getJSONFactory().createJSONObject(String.valueOf(context.get("service")));
+                                if (serviceObject != null)
+                                {
+                                    // Extract all keys like service1, service2, ... and
+                                    // get
+                                    // their values
+                                    java.util.Iterator<String> keys = serviceObject.keys();
+                                    while (keys.hasNext())
+                                    {
+                                        String key = keys.next();
+                                        if (key.matches("service\\d+"))
+                                        {
+                                            Object value = serviceObject.get(key);
+                                            // You can process the value here as needed
+                                            ServicesTransactions servicesTransactions = ServicesTransactionsLocalServiceUtil
+                                                    .getServicesTransactions(GetterUtil.getLong(value));
+                                            Map<String, Object> transactions = servicesTransactions.getModelAttributes();
+                                            transactions.put("subscriptionType", ServicesLocalServiceUtil
+                                                    .getServices(servicesTransactions.getServiceIndex()).getSubscriptionType());
+                                            context.putAll(WebhookCommonUtil.addJSONContext(transactions, key));
+                                        }
+                                    }
+                                }
+                            }
+                            catch (Exception e)
+                            {
+                                _log.error("unable to fetch service txns: " + e.getMessage());
+                            }
+                        }
                         context.putAll(WebhookCommonUtil.addJSONContext(details.getModelAttributes(), "subscriberDetails"));
                     }
                     catch (Exception e)
