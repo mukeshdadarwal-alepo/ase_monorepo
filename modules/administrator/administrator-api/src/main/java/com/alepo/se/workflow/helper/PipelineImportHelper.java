@@ -268,6 +268,7 @@ public class PipelineImportHelper
                 else
                 {
                     _log.fatal("No export*.txt file exist to import !");
+                    initializePipeline();
                 }
             }
         }
