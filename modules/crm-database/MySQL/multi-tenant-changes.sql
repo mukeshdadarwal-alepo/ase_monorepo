@@ -133,22 +133,26 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 
 INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('UseNestedStructure', 'false', 'text', 1, 'Misc', NULL, NULL, '0', '0');
 
-INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP,DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate, tags, companyId) VALUES
-			('United States - USD', '$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for United States Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('European Union - EUR', '€', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Euro', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('United Kingdom - GBP', '£', 'text', '2', 'AvailableCurrencies', 'Currency configuration for British Pound Sterling', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('Japan - JPY', '¥', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Japanese Yen', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('Australia - AUD', 'A$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Australian Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('Canada - CAD', 'C$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Canadian Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('Switzerland - CHF', 'CHF', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Swiss Franc', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('China - CNY', '¥', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Chinese Yuan', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('Hong Kong - HKD', 'HK$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Hong Kong Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('New Zealand - NZD', 'NZ$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for New Zealand Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('Sweden - SEK', 'kr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Swedish Krona', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('South Korea - KRW', '₩', 'text', '2', 'AvailableCurrencies', 'Currency configuration for South Korean Won', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('Singapore - SGD', 'S$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Singapore Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('Norway - NOK', 'kr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Norwegian Krone', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('Mexico - MXN', '$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Mexican Peso', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
-			('India - INR', '₹', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Indian Rupee', NULL, NULL, 'Authorized System User,SI', NULL, '0');
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate, tags, companyId) VALUES
+	('US Dollar - USD', '$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for US Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Euro - EUR', '€', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Euro', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Japanese Yen - JPY', '¥', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Japanese Yen', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('British Pound - GBP', '£', 'text', '2', 'AvailableCurrencies', 'Currency configuration for British Pound', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Chinese Yuan - CNY', '¥', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Chinese Yuan', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Australian Dollar - AUD', 'A$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Australian Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Canadian Dollar - CAD', 'C$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Canadian Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Swiss Franc - CHF', 'Fr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Swiss Franc', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Hong Kong Dollar - HKD', 'HK$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Hong Kong Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Singapore Dollar - SGD', 'S$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Singapore Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Swedish Krona - SEK', 'kr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Swedish Krona', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('South Korean Won - KRW', '₩', 'text', '2', 'AvailableCurrencies', 'Currency configuration for South Korean Won', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Norwegian Krone - NOK', 'kr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Norwegian Krone', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('New Zealand Dollar - NZD', 'NZ$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for New Zealand Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Indian Rupee - INR', '₹', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Indian Rupee', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Mexican Peso - MXN', '$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Mexican Peso', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Taiwan Dollar - TWD', 'NT$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Taiwan Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Brazilian Real - BRL', 'R$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Brazilian Real', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('South African Rand - ZAR', 'R', 'text', '2', 'AvailableCurrencies', 'Currency configuration for South African Rand', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Danish Krone - DKK', 'kr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Danish Krone', NULL, NULL, 'Authorized System User,SI', NULL, '0');
 
 set FOREIGN_KEY_CHECKS = 1;
