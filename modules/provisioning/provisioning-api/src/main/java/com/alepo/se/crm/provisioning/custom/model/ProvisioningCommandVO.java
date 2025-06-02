@@ -46,6 +46,7 @@ public class ProvisioningCommandVO implements Cloneable
     private String scriptFilePath;
     private boolean skipProvisioning;
     private int retryCount = -1;
+    private long companyId = 0;
 
 
     /**
@@ -64,7 +65,7 @@ public class ProvisioningCommandVO implements Cloneable
      * @AIGeneratedComment.
      */
     public ProvisioningCommandVO(long subscriberIndex, String provisioningHook, long serviceTransactionIndex, String operationName,
-            long provisioningTargetIndex, String provisioningTargetName)
+            long provisioningTargetIndex, String provisioningTargetName, long companyId)
     {
         this.subscriberIndex = subscriberIndex;
         this.provisioningHook = provisioningHook;
@@ -72,6 +73,7 @@ public class ProvisioningCommandVO implements Cloneable
         this.operationName = operationName;
         this.provisioningTargetIndex = provisioningTargetIndex;
         this.provisioningTargetName = provisioningTargetName;
+        this.companyId = companyId;
     }
 
 
@@ -684,7 +686,7 @@ public class ProvisioningCommandVO implements Cloneable
                 + provisioningParameterMap + ", operationName: " + operationName + ", provisioningTargetIndex : " + provisioningTargetIndex
                 + ", provisioningTransactionID : " + provisioningTransactionID + ", async : " + async + ", basicAuth : " + basicAuth
                 + ", targetServerUser : " + targetServerUser + ", targetServerPassword : " + targetServerPassword + ", scriptFilePath: "
-                + scriptFilePath + " }");
+                + scriptFilePath + ", companyId = " + companyId + "}");
         return buff.toString();
     }
 
@@ -719,6 +721,7 @@ public class ProvisioningCommandVO implements Cloneable
         provisioningItem.setTargetServerPassword(targetServerPassword);
         provisioningItem.setTargetServerURL(targetServerURL);
         provisioningItem.setScriptFilePath(scriptFilePath);
+        provisioningItem.setCompanyId(companyId);
         return provisioningItem;
     }
 
@@ -773,5 +776,17 @@ public class ProvisioningCommandVO implements Cloneable
     public void setRetryCount(int retryCount)
     {
         this.retryCount = retryCount;
+    }
+
+
+    public long getCompanyId()
+    {
+        return companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        this.companyId = companyId;
     }
 }

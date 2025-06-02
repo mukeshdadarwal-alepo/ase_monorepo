@@ -27,10 +27,10 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsUpdateHistoryLoca
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.SQLQueryPlaceHolderUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -63,7 +63,6 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 
 
 /**
@@ -861,11 +860,12 @@ public class ProvisioningUtil
         proLog.setCommandName(provisioningCommandVO.getProvisioningHook());
         // ProvisioningLogIdentifier is same for multiple ProvisioningLog belonging to
         // the same operation event
-        proLog.setProvisioningLogIdentifier(UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+        proLog.setProvisioningLogIdentifier(UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
         proLog.setServiceTransactionIndex(provisioningCommandVO.getServiceTransactionIndex());
         proLog.setProvisioningTargetIndex(provisioningCommandVO.getProvisioningTargetIndex());
         proLog.setOperationName(provisioningCommandVO.getOperationName());
         proLog.setJobName(jobName);
+        proLog.setCompanyId(provisioningCommandVO.getCompanyId());
         ProvisioningLogsLocalServiceUtil.addProvisioningLogs(proLog);
         //
         provisioningCommandVO.setProvisioningLogIndex(proLog.getProvisioningLogIndex());

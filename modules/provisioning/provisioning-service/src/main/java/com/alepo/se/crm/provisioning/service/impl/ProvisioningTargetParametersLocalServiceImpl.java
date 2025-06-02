@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -73,7 +74,7 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
      */
     public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex) throws SystemException
     {
-        return ProvisioningTargetParametersUtil.findByProvisioningTargetIndex(provisioningTargetIndex);
+        return ProvisioningTargetParametersUtil.findByProvisioningTargetIndex(provisioningTargetIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -155,7 +156,7 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
     public List<ProvisioningTargetParameters> getAllParametersByProvisioningTarget(Long provisioningTargetIndex)
             throws SystemException, AlepoRollBackException
     {
-        return provisioningTargetParametersPersistence.findByProvisioningTargetIndex(provisioningTargetIndex);
+        return provisioningTargetParametersPersistence.findByProvisioningTargetIndex(provisioningTargetIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -212,7 +213,8 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
             for (ServiceParameters serviceParameters : allParameters)
             {
                 List<ParameterMapping> parameterMappingList = ParameterMappingUtil.findByProvisioningTargetAndServiceParameter(
-                        provisioningTarget.getProvisioningTargetIndex(), serviceParameters.getServiceParameterIndex());
+                        provisioningTarget.getProvisioningTargetIndex(), serviceParameters.getServiceParameterIndex(),
+                        CompanyThreadLocal.getCompanyId());
                 if (parameterMappingList.size() > 0)
                 {
                     ParameterMapping parameterMapping = parameterMappingList.get(0);

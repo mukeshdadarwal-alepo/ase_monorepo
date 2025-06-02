@@ -1,8 +1,7 @@
 package com.alepo.se.crm.provisioning.custom.model;
 
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
-
-import org.apache.log4j.MDC;
 
 
 /**
@@ -38,7 +37,7 @@ public class ProvisioningCommandLocalThreadObject
         if (object == null)
         {
             ProvisioningCommandThreadObject provisioningItemObj = new ProvisioningCommandThreadObject(
-                    UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+                    UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
             provisioningItemThreadObject.set(provisioningItemObj);
         }
         return provisioningItemThreadObject.get();
