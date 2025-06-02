@@ -215,10 +215,10 @@ $(document).ready(function() {
 		return  '<a href="#" onclick="return downloadFile(\''+row['documentIndex']+'\')">Download Doc</a>';
 	</fnrender>
 	<fnrender columnIndex="10"> 
-		return toDateTimeFormat(row['createdDate']);
+		return row['createdDate'];
 	</fnrender>
 	<fnrender columnIndex="11"> 
-		return toDateTimeFormat(row['lastModifiedDate']);
+		return row['lastModifiedDate'];
 	</fnrender>
 	
 	<actionHTML> 
