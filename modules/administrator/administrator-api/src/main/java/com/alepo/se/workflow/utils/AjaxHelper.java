@@ -672,7 +672,18 @@ public class AjaxHelper
 		}
 		
 	}
-
+	
+	public static String formatDate(Date d, String timezone) {
+		if(timezone == null) {
+			return formatDate(d);
+		}
+		else {
+			LocalDateTime localDateTime = getTenantLocalDateTime(d, timezone);
+			String returnValue = localDateTime.format(DateTimeFormatter.ofPattern(getConfigDateFormat()));
+	    	LOGGER.info("UI value - "+returnValue);
+	    	return returnValue;
+		}
+	}
 
     /**
      * Converts a string representation of a date to a Date object. This method is
