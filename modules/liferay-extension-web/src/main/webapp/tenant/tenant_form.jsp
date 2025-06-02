@@ -632,7 +632,7 @@
             $('#webId').on('input', function() {
                 var webId = $(this).val();
                 if(webId) {
-                    $('#virtualHost').val(webId + '.alepo.com');
+                    $('#virtualHost').val(webId + '.bss.alepo.com');
                     $('#mx').val(webId + '.com');
                 } else {
                     $('#virtualHost').val('');
