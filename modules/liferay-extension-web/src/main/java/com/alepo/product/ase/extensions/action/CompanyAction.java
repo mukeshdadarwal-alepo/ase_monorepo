@@ -1,5 +1,6 @@
 package com.alepo.product.ase.extensions.action;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.SubSystems;
 import com.alepo.se.administrator.model.SystemConfigurations;
@@ -44,7 +45,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
@@ -68,10 +68,12 @@ public class CompanyAction extends GenericCRUDPortlet
     private static final String DATE_FORMAT_KEY = "admin.date.format";
     private static final String TIME_FORMAT_KEY = "admin.time.format";
     private static final String CURRENCY_FORMAT_KEY = "currencyFormat";
+    private static final String CURRENCY_NAME = "CurrencyName";
+    private static final String CURRENCY_SYMBOL = "CurrencySymbol";
     private static final String MISC_GROUP = "Misc";
     private static final String CONSTANTS_GROUP = "Constants";
     private static final List<String> CUSTOM_FIELDS = Arrays.asList("primaryEmail", "contactName", "addressLine1", "addressLine2", "city", "zipCode",
-            "countryId", "regionId", "phone");
+            "countryId", "regionId", "phone", "timeZone");
 
 
     /**
@@ -138,11 +140,12 @@ public class CompanyAction extends GenericCRUDPortlet
                     ParamUtil.getBoolean(req, "active_"));
             String dateFormat = ParamUtil.getString(req, "dateFormat");
             String timeFormat = ParamUtil.getString(req, "timeFormat");
+            String currency = ParamUtil.getString(req, "selectedCurrency");
             String currencyFormat = ParamUtil.getString(req, "currencyFormat");
-            UpdateFormatSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat);
+            UpdateSystemConfigurationSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat, currency);
             addCustomFields(company, req);
             updateLanguageAndTimeZone(company.getCompanyId(), ParamUtil.getString(req, "selectedLanguage", "en_US"),
-                    ParamUtil.getString(req, "timeZone", "IST"));
+                    ParamUtil.getString(req, "timeZone", "UTC"));
             sendTenantCreationNotification(company, req);
             logger.info("Successfully created new company: " + webId);
             return new ActionResponseClass(0, "Tenant Added Successfully", company);
@@ -176,12 +179,13 @@ public class CompanyAction extends GenericCRUDPortlet
             boolean active = ParamUtil.getBoolean(req, "active_");
             String dateFormat = ParamUtil.getString(req, "dateFormat");
             String timeFormat = ParamUtil.getString(req, "timeFormat");
+            String currency = ParamUtil.getString(req, "selectedCurrency");
             String currencyFormat = ParamUtil.getString(req, "currencyFormat");
             Company company = CompanyLocalServiceUtil.getCompany(companyId);
             updateCompanyProperties(company, virtualHost, mx, maxUsers, active);
-            UpdateFormatSettings(companyId, dateFormat, timeFormat, currencyFormat);
+            UpdateSystemConfigurationSettings(companyId, dateFormat, timeFormat, currencyFormat, currency);
             updateCustomFields(company, req);
-            updateLanguageAndTimeZone(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"), ParamUtil.getString(req, "timeZone", "IST"));
+            updateLanguageAndTimeZone(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"), ParamUtil.getString(req, "timeZone", "UTC"));
             return new ActionResponseClass(0, "Tenant Updated Successfully", company);
         }
         catch (Exception ex)
@@ -196,15 +200,22 @@ public class CompanyAction extends GenericCRUDPortlet
     {
         try
         {
-            User user = UserLocalServiceUtil.getUserByScreenName(companyId,
+            // Update admin user settings
+            User adminUser = UserLocalServiceUtil.getUserByScreenName(companyId,
                     GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
-            user.setLanguageId(languageId);
-            user.setTimeZoneId(timeZoneId);
-            UserLocalServiceUtil.updateUser(user);
+            adminUser.setLanguageId(languageId);
+            adminUser.setTimeZoneId(timeZoneId);
+            UserLocalServiceUtil.updateUser(adminUser);
+            // Update default user settings
+            User defaultUser = UserLocalServiceUtil.getDefaultUser(companyId);
+            defaultUser.setLanguageId(languageId);
+            defaultUser.setTimeZoneId(timeZoneId);
+            UserLocalServiceUtil.updateUser(defaultUser);
+            logger.info("Successfully updated language and timezone settings for both admin and default users in company: " + companyId);
         }
         catch (PortalException e)
         {
-            logger.error("Error occured while setting the language" + e.getMessage());
+            logger.error("Error occurred while setting the language and timezone: " + e.getMessage());
         }
     }
 
@@ -339,8 +350,10 @@ public class CompanyAction extends GenericCRUDPortlet
      * @param newCurrencyFormat The new currency format.
      * @return true if any format settings were updated, false otherwise.
      */
-    private void UpdateFormatSettings(long companyId, String newDateFormat, String newTimeFormat, String newCurrencyFormat)
+    private void UpdateSystemConfigurationSettings(long companyId, String newDateFormat, String newTimeFormat, String newCurrencyFormat,
+            String newCurrency)
     {
+        Map<String, String> avaliableCurrenciesMap = ConfUtil.getInstance().getKeyValues("[AvaliableCurrencies]", "admin.conf");
         if (Validator.isNull(newDateFormat) || Validator.isNull(newTimeFormat) || Validator.isNull(newCurrencyFormat))
         {
             logger.warn("Skipping format update - one or more format values is null or empty");
@@ -364,6 +377,12 @@ public class CompanyAction extends GenericCRUDPortlet
             if (!newCurrencyFormat.equals(currentCurrencyFormat))
             {
                 updateSystemConfiguration(CONSTANTS_GROUP, CURRENCY_FORMAT_KEY, newCurrencyFormat);
+            }
+            String currentCurrency = currentFormats.getOrDefault("selectedCurrency", "");
+            if (!newCurrency.equals(currentCurrency))
+            {
+                updateSystemConfiguration(CONSTANTS_GROUP, CURRENCY_NAME, newCurrency);
+                updateSystemConfiguration(CONSTANTS_GROUP, CURRENCY_SYMBOL, avaliableCurrenciesMap.getOrDefault(newCurrency, "$"));
             }
         }
         catch (Exception ex)
@@ -391,11 +410,12 @@ public class CompanyAction extends GenericCRUDPortlet
             String queryStr = SqlQueriesUtil.getInstance().getQuery("TENANT_FORMAT_SETTINGS");
             queryStr = queryStr.replace("WHERE_CLAUSE", "companyId=" + companyId);
             List<Object> results = CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null);
-            if (results != null && results.size() >= 3)
+            if (results != null && results.size() >= 4)
             {
                 formatSettings.put("dateFormat", convertToString(results.get(0)));
                 formatSettings.put("timeFormat", convertToString(results.get(1)));
                 formatSettings.put("currencyFormat", convertToString(results.get(2)));
+                formatSettings.put("selectedCurrency", convertToString(results.get(3)));
             }
             else
             {

@@ -173,18 +173,18 @@
     formatSettings.put("timeFormat", "");
     formatSettings.put("currencyFormat", "");
     formatSettings.put("selectedLanguage", "en_US");
-    formatSettings.put("selectedCurrency", "USD");
-    formatSettings.put("selectedTimeZone", "Pacific/Midway");
+    formatSettings.put("selectedCurrency", "");
+    formatSettings.put("selectedTimeZone", "");
     
     try {
         String queryStr = SqlQueriesUtil.getInstance().getQuery("TENANT_FORMAT_SETTINGS");
         queryStr = queryStr.replace("WHERE_CLAUSE", "companyId=" + recId);
-        
         List<Object> dbFormatSettings = CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null);
         if (dbFormatSettings != null && !dbFormatSettings.isEmpty()) {
             formatSettings.put("dateFormat", (String)dbFormatSettings.get(0));
             formatSettings.put("timeFormat", (String)dbFormatSettings.get(1));
             formatSettings.put("currencyFormat", (String)dbFormatSettings.get(2));
+            formatSettings.put("selectedCurrency", (String)dbFormatSettings.get(3));
         }
     } catch (Exception ex) {
     	logger.info("Could not retrieve format settings: " + ex.getMessage());
@@ -192,6 +192,8 @@
     
     Set<Locale> supportedLocales = LanguageUtil.getSupportedLocales();
     request.setAttribute("supportedLocales", supportedLocales);
+    Map<String, String> avaliableCurrenciesMap = ConfUtil.getInstance().getKeyValues("[AvaliableCurrencies]", "admin.conf");
+    request.setAttribute("avaliableCurrenciesMap", avaliableCurrenciesMap);
     
     if (recId == 0) {
         actionURL.setParameter("CMD", "addTenant");
@@ -434,22 +436,11 @@
                         </div>
                         <div class="row">
                             <select name="selectedCurrency" id="selectedCurrency" class="form-control required">
-                                <option value="USD" <c:if test="${selectedCurrency eq 'USD'}">selected</c:if>>United States - USD</option>
-                                <option value="EUR" <c:if test="${selectedCurrency eq 'EUR'}">selected</c:if>>European Union - EUR</option>
-                                <option value="GBP" <c:if test="${selectedCurrency eq 'GBP'}">selected</c:if>>United Kingdom - GBP</option>
-                                <option value="JPY" <c:if test="${selectedCurrency eq 'JPY'}">selected</c:if>>Japan - JPY</option>
-                                <option value="AUD" <c:if test="${selectedCurrency eq 'AUD'}">selected</c:if>>Australia - AUD</option>
-                                <option value="CAD" <c:if test="${selectedCurrency eq 'CAD'}">selected</c:if>>Canada - CAD</option>
-                                <option value="CHF" <c:if test="${selectedCurrency eq 'CHF'}">selected</c:if>>Switzerland - CHF</option>
-                                <option value="CNY" <c:if test="${selectedCurrency eq 'CNY'}">selected</c:if>>China - CNY</option>
-                                <option value="HKD" <c:if test="${selectedCurrency eq 'HKD'}">selected</c:if>>Hong Kong - HKD</option>
-                                <option value="NZD" <c:if test="${selectedCurrency eq 'NZD'}">selected</c:if>>New Zealand - NZD</option>
-                                <option value="SEK" <c:if test="${selectedCurrency eq 'SEK'}">selected</c:if>>Sweden - SEK</option>
-                                <option value="KRW" <c:if test="${selectedCurrency eq 'KRW'}">selected</c:if>>South Korea - KRW</option>
-                                <option value="SGD" <c:if test="${selectedCurrency eq 'SGD'}">selected</c:if>>Singapore - SGD</option>
-                                <option value="NOK" <c:if test="${selectedCurrency eq 'NOK'}">selected</c:if>>Norway - NOK</option>
-                                <option value="MXN" <c:if test="${selectedCurrency eq 'MXN'}">selected</c:if>>Mexico - MXN</option>
-                                <option value="INR" <c:if test="${selectedCurrency eq 'INR'}">selected</c:if>>India - INR</option>
+                                <c:forEach items="${avaliableCurrenciesMap}" var="currency">
+                                    <option value="${currency.key}" <c:if test="${selectedCurrency eq currency.key}">selected</c:if>>
+                                        ${currency.key}
+                                    </option>
+                                </c:forEach>
                             </select>
                         </div>
                     </alepo-core:div>
@@ -667,10 +658,6 @@
             $('#hiddenRegionId').val(regionId);
         });
         
-        $('#selectedCurrency').change(function() {
-            updateCurrencyFormat($(this).val());
-        });
-        
         jQuery('#save-button').on('click', function() {
             if (jQuery('#alepo-tenant-fm').valid()) {
                 showLoadingOverlay();
@@ -678,10 +665,6 @@
         });
     }
 })(jQuery);
-
-function updateCurrencyFormat(currency) {
-    $('input[name="currencyFormat"]').val('#,##0.00');
-}
 
 function getEditUrl(pKey) {
     var url = "<%=editURL%>";
@@ -697,7 +680,6 @@ function resetForm(formId) {
     jQuery('#webId').trigger('input');
     $('#hiddenCountryId').val('');
     $('#hiddenRegionId').val('');
-    updateCurrencyFormat('USD');
 }
 
 function setState(countryId) {
@@ -722,7 +704,6 @@ function setState(countryId) {
         countryId);
 }
 
-
 function onSuccessExecute(data) {
     hideLoadingOverlay();
     
@@ -744,6 +725,5 @@ function showLoadingOverlay() {
 function hideLoadingOverlay() {
     jQuery('#loadingOverlay').css('display', 'none');
 }
-
 
 </script>
