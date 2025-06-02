@@ -192,8 +192,8 @@
     
     Set<Locale> supportedLocales = LanguageUtil.getSupportedLocales();
     request.setAttribute("supportedLocales", supportedLocales);
-    Map<String, String> avaliableCurrenciesMap = ConfUtil.getInstance().getKeyValues("[AvaliableCurrencies]", "admin.conf");
-    request.setAttribute("avaliableCurrenciesMap", avaliableCurrenciesMap);
+    Map<String, String> availableCurrenciesMap = ConfUtil.getInstance().getKeyValues("[AvailableCurrencies]", "admin.conf");
+    request.setAttribute("availableCurrenciesMap", availableCurrenciesMap);
     
     if (recId == 0) {
         actionURL.setParameter("CMD", "addTenant");
@@ -436,7 +436,7 @@
                         </div>
                         <div class="row">
                             <select name="selectedCurrency" id="selectedCurrency" class="form-control required">
-                                <c:forEach items="${avaliableCurrenciesMap}" var="currency">
+                                <c:forEach items="${availableCurrenciesMap}" var="currency">
                                     <option value="${currency.key}" <c:if test="${selectedCurrency eq currency.key}">selected</c:if>>
                                         ${currency.key}
                                     </option>

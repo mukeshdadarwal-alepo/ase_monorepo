@@ -142,7 +142,7 @@ public class CompanyAction extends GenericCRUDPortlet
             String timeFormat = ParamUtil.getString(req, "timeFormat");
             String currency = ParamUtil.getString(req, "selectedCurrency");
             String currencyFormat = ParamUtil.getString(req, "currencyFormat");
-            UpdateSystemConfigurationSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat, currency);
+            updateSystemConfigurationSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat, currency);
             addCustomFields(company, req);
             updateLanguageAndTimeZone(company.getCompanyId(), ParamUtil.getString(req, "selectedLanguage", "en_US"),
                     ParamUtil.getString(req, "timeZone", "UTC"));
@@ -183,7 +183,7 @@ public class CompanyAction extends GenericCRUDPortlet
             String currencyFormat = ParamUtil.getString(req, "currencyFormat");
             Company company = CompanyLocalServiceUtil.getCompany(companyId);
             updateCompanyProperties(company, virtualHost, mx, maxUsers, active);
-            UpdateSystemConfigurationSettings(companyId, dateFormat, timeFormat, currencyFormat, currency);
+            updateSystemConfigurationSettings(companyId, dateFormat, timeFormat, currencyFormat, currency);
             updateCustomFields(company, req);
             updateLanguageAndTimeZone(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"), ParamUtil.getString(req, "timeZone", "UTC"));
             return new ActionResponseClass(0, "Tenant Updated Successfully", company);
@@ -200,13 +200,11 @@ public class CompanyAction extends GenericCRUDPortlet
     {
         try
         {
-            // Update admin user settings
             User adminUser = UserLocalServiceUtil.getUserByScreenName(companyId,
                     GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
             adminUser.setLanguageId(languageId);
             adminUser.setTimeZoneId(timeZoneId);
             UserLocalServiceUtil.updateUser(adminUser);
-            // Update default user settings
             User defaultUser = UserLocalServiceUtil.getDefaultUser(companyId);
             defaultUser.setLanguageId(languageId);
             defaultUser.setTimeZoneId(timeZoneId);
@@ -350,10 +348,10 @@ public class CompanyAction extends GenericCRUDPortlet
      * @param newCurrencyFormat The new currency format.
      * @return true if any format settings were updated, false otherwise.
      */
-    private void UpdateSystemConfigurationSettings(long companyId, String newDateFormat, String newTimeFormat, String newCurrencyFormat,
+    private void updateSystemConfigurationSettings(long companyId, String newDateFormat, String newTimeFormat, String newCurrencyFormat,
             String newCurrency)
     {
-        Map<String, String> avaliableCurrenciesMap = ConfUtil.getInstance().getKeyValues("[AvaliableCurrencies]", "admin.conf");
+        Map<String, String> availableCurrenciesMap = ConfUtil.getInstance().getKeyValues("[AvailableCurrencies]", "admin.conf");
         if (Validator.isNull(newDateFormat) || Validator.isNull(newTimeFormat) || Validator.isNull(newCurrencyFormat))
         {
             logger.warn("Skipping format update - one or more format values is null or empty");
@@ -382,7 +380,7 @@ public class CompanyAction extends GenericCRUDPortlet
             if (!newCurrency.equals(currentCurrency))
             {
                 updateSystemConfiguration(CONSTANTS_GROUP, CURRENCY_NAME, newCurrency);
-                updateSystemConfiguration(CONSTANTS_GROUP, CURRENCY_SYMBOL, avaliableCurrenciesMap.getOrDefault(newCurrency, "$"));
+                updateSystemConfiguration(CONSTANTS_GROUP, CURRENCY_SYMBOL, availableCurrenciesMap.getOrDefault(newCurrency, "$"));
             }
         }
         catch (Exception ex)
