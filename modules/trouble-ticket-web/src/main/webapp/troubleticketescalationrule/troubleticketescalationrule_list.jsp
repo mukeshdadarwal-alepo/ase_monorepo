@@ -14,7 +14,7 @@ datatableColumns="
 	table.escalationRule.assignedTo,
 	table.escalationRule.escalationTime,
 	table.user.screenName,
-	[d]table.escalationRule.createDate,
+	table.escalationRule.createDate,
 	table.escalationRule.active,
 	table.escalationRule.userRoleNames"
 aaSorting="[[2,'asc'],[3,'asc'],[5,'asc']]"

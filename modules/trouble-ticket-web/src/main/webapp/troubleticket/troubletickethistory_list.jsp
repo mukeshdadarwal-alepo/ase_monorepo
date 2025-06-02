@@ -63,14 +63,14 @@ $(document).ready(function() {
 
 <alepo-datatable:datatable tableIdentifier="oTableTroubleTicketsHistory"
 	datatableColumns="
-		[d]table.TROUBLETICKETS.historyDate,
+		table.TROUBLETICKETS.historyDate,
 		table.TROUBLETICKETS.operator,
 		table.TROUBLETICKETS.problemDescription,
 		table.TROUBLETICKETS.resoultionDescription,
 		table.TROUBLETICKETS.severity,
 		table.TROUBLETICKETS.status,
-		[d]table.TROUBLETICKETS.lastStatusUpdateTime,
-		[d]table.TROUBLETICKETS.createDate,
+		table.TROUBLETICKETS.lastStatusUpdateTime,
+		table.TROUBLETICKETS.createDate,
 		table.TROUBLETICKETS.createdBy,
 		table.CATEGORY.TTCATEGORYNAME,
 		table.ASSIGNEDUSER.SCREENNAME,
@@ -117,16 +117,16 @@ $(document).ready(function() {
 	usePostMethod="true">
 
 	<fnrender columnIndex="0"> 
-		return toDateTimeFormat(row['historyDate']);		
+		return row['historyDate'];		
 	</fnrender>
 	<fnrender columnIndex="5"> 
 		return getStatusName(row['status']);		
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		return toDateTimeFormat(row['lastStatusUpdateTime']);		
+		return row['lastStatusUpdateTime'];		
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		return toDateTimeFormat(row['createDate']);		
+		return row['createDate'];		
 	</fnrender>
 	<fnrender columnIndex="10"> 
 		if(row['SCREENNAME']=="") {
