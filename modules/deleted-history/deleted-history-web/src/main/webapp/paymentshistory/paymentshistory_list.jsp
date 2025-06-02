@@ -61,10 +61,10 @@ $(document).on('click', '.buttons-collection', function() {
     </searchColumnValues>
     
     <fnrender columnIndex="1">
-    	return toDateTimeFormat(row['HistoryDate']);
+    	return row['HistoryDate'];
     </fnrender>
     <fnrender columnIndex="3">
-    	return toDateTimeFormat(row['CreateDate']);
+    	return toDateTimeFormat(row['CreateDate'];
     </fnrender>
     <fnrender columnIndex="4">
     	return row['FirstName'] + " " + row['LastName'];

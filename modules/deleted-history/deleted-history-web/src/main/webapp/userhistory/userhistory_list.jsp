@@ -57,7 +57,7 @@ function createRenderURL(userId, userIndex)
         return createRenderURL(row['UserId'], row['UserIndex']);
     </fnrender>
     <fnrender columnIndex="1">
-        return toDateTimeFormat(row['HistoryDate']);
+        return row['HistoryDate'];
     </fnrender>
     <fnrender columnIndex="2">
         return row['FirstName'] + " " + row['LastName'];

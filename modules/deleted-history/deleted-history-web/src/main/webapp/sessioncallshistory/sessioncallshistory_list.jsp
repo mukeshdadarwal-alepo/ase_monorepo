@@ -203,7 +203,7 @@ $(document).ready(function()
     </searchColumnValues>
 	
 	<fnrender columnIndex="3">
-    	return toDateTimeFormat(row['StartTime']);
+    	return row['StartTime'];
     </fnrender>
     <fnrender columnIndex="4">
     	return toDateTimeFormat(row['EndTime']);

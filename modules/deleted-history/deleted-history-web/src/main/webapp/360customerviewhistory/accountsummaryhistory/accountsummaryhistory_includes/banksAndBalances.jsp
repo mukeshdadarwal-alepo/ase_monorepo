@@ -103,7 +103,7 @@ function prepareBalanceForDisplay(bankCategory, balance, isUnlimited)
                 return prepareBalanceForDisplay(row['BankCategory'], row['AccumulatedUsage'], row['IsUnlimitedBank']);
             </fnrender>
             <fnrender columnIndex="6">
-                return toDateTimeFormat(row['ValidityDate']);
+                return row['ValidityDate'];
             </fnrender>
       </alepo-datatable:datatable>
 </alepo-core:div>
