@@ -284,7 +284,15 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
                     }
                     else
                     {
-                        ja.put(valueToDisplay(entityAttr, String.valueOf(values[resultArrayIndex])));
+                    	String value = String.valueOf(values[resultArrayIndex]);
+						if (entityAttr.startsWith("[d]table.")) {
+							String date = AjaxHelper.getTenantDateTime(value, AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT);
+							ja.put(date);
+						}
+						else {
+							ja.put(valueToDisplay(entityAttr, value));
+						}
+                        
                     }
                     resultArrayIndex++;
                 }
