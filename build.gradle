@@ -1,7 +1,7 @@
 import java.text.SimpleDateFormat
 // Check GETTING_STARTED.markdown for information regarding usage.
-sourceCompatibility = '11.0'
-targetCompatibility = '11.0'
+sourceCompatibility = JavaVersion.VERSION_11
+targetCompatibility = JavaVersion.VERSION_11
 buildscript {
     repositories {
         mavenLocal()
@@ -18,9 +18,13 @@ buildscript {
 }
 apply from: "gradle/nexus.gradle"
 apply from: "gradle/dist.gradle"
-project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
-project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
-project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.property('dbvendor') : 'MySQL'}")
+
+// Project properties
+ext {
+    tomcatPath = "${rootDir}/configs/${project.findProperty('liferay.workspace.environment') ?: 'local'}/${project.property('liferay.workspace.product.tomcat')}"
+    bundlePath = "${rootDir}/bundles/${project.findProperty('liferay.workspace.environment') ?: 'local'}/${project.property('liferay.workspace.product.tomcat')}"
+    dbvendor = project.findProperty('dbvendor') ?: 'MySQL'
+}
 
 // Define the path to the common test.exec file
 def commonTestExecFile = "${rootDir}/test.exec"
@@ -53,6 +57,14 @@ allprojects {
         onlyIf { project.ext.hasPublicClasses }
         dependsOn checkPublicClasses
     }
+
+    task copyDocs(type: Copy) {
+        description = 'Copies generated Javadoc from build/docs to docs folder at project root.'
+        from("${buildDir}/docs")
+        into("${projectDir}/docs")
+        onlyIf { file("${buildDir}/docs").exists() }
+    }
+    javadoc.finalizedBy(copyDocs)
 }
 
 // Add this new task to run jacocoTestReport for all subprojects
