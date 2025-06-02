@@ -254,39 +254,19 @@ function dobValidate()
             </alepo-core:div>
             </alepo-core:div>
             <alepo-core:div class="row"><label for="userIdentificationNo"><alepo-core:message key="NATIONALID_PASSPORT" dependson="userIdentificationNo"/></label></alepo-core:div>
-            <alepo-core:div id="test" class="row pb-2" dependson="userIdentificationNo">
-                <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
+                <alepo-core:div id="test" class="row pb-2" dependson="userIdentificationNo">
+                    <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
+                </alepo-core:div>
+            <alepo-core:div class="row"><label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label></alepo-core:div>
+            <alepo-core:div class="row pb-2">
+                <span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>
             </alepo-core:div>
 
-			<% if(subscriberOj.getReferredByUserIndex() == null || subscriberOj.getReferredByUserIndex() == 0) { %>
-			        <alepo-core:div class="row" dependson="referredByUserIndex"><label> <alepo-core:message key="REFERRED_BY_USER" /></label></alepo-core:div>
-			        <alepo-core:div class="row pb-2"><input type="hidden" name="referredByUserIndex" id="userIndex"/>
-			            <portlet:renderURL var="referredByUrl" windowState="pop_up">
-			                <portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
-			                <portlet:param name="CMD" value="referreduser_popup" />
-			                <portlet:param name="currentUserIndex" value="<%=String.valueOf(subscriberOj.getSubscriberIndex())%>" />
-			            </portlet:renderURL>
-			            <alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
-			        </alepo-core:div>
-			<% } else { %>
-			    <alepo-core:div class="row pt-2" dependson="referredByUserIndex">
-			        <alepo-core:div class="col-md-3 px-0">
-			            <label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER" dependson="referredByUserIndex"/></label>
-			        </alepo-core:div>
-			        <alepo-core:div class="col-md-9 px-0">
-			            <span><%=(subscriberOj.getReferredByUserIndex()!=null && subscriberOj.getReferredByUserIndex()!=0)?SubscriberLocalServiceUtil.getSubscriber(subscriberOj.getReferredByUserIndex().longValue()).getSubscriberId():""%></span>
-			            <input type="hidden" name="referredByUserIndex" value="<%=(subscriberOj.getReferredByUserIndex()!=null)?subscriberOj.getReferredByUserIndex():""%>" />
-			        </alepo-core:div>
-			    </alepo-core:div>
-			<% } %>
-			<alepo-core:div class="row pb-2 pt-3">
-        		<alepo-core:div class="col-md-3 px-0">
-            		<label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label>
-        		</alepo-core:div>
-        		<alepo-core:div class="col-md-9 px-0">
-            		<span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>
-        		</alepo-core:div>
-    		</alepo-core:div>
+            <alepo-core:div class="row"><label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER"  dependson="referredByUserIndex"/></label></alepo-core:div>
+            <alepo-core:div class="row pb-2" dependson="referredByUserIndex">
+                <span><%=(subscriberOj.getReferredByUserIndex()!=null && subscriberOj.getReferredByUserIndex()!=0)?SubscriberLocalServiceUtil.getSubscriber(subscriberOj.getReferredByUserIndex().longValue()).getSubscriberId():""%></span>
+                <input type="hidden" name="referredByUserIndex"  value="<%=(subscriberOj.getReferredByUserIndex()!=null)?subscriberOj.getReferredByUserIndex():""%>" />
+            </alepo-core:div>
 		</alepo-core:div>
         <alepo-core:div class="col-md-6 pb-2">
             <alepo-core:div class="row"><label for="company"><alepo-core:message key="COMPANY_NAME" dependson="company" /></label></alepo-core:div>
@@ -302,13 +282,18 @@ function dobValidate()
                 </alepo-core:select>
                 <span></span>
             </alepo-core:div>
-            <alepo-core:div class="row"><label for="preferredCurrency"><alepo-core:message key="PREFERRED_CURRENCY" dependson="preferredCurrency" /></label></alepo-core:div>
-            <alepo-core:div class="row pb-2" dependson="preferredCurrency">
-                <alepo-core:select name="preferredCurrency"  onchange="preferredCurrencySwitch();" id="preferredCurrency">
-                    <c:forEach items="${preferredCurrencyMap}" var="preferredCurrencyEntry">
-                        <option value="${preferredCurrencyEntry.key}" <c:out value="${subscriberDetailOj.preferredCurrency==preferredCurrencyEntry.key?'selected':''}"/>>${preferredCurrencyEntry.key}</option>
+            <alepo-core:div class="row"><label><alepo-core:message key="SECURITY_QUESTION" dependson="securityQuestion"/></label></alepo-core:div>
+            <alepo-core:div class="row pb-2" dependson="securityQuestion">
+                <alepo-core:select name="securityQuestion"   >
+                    <option value="">Choose One</option>
+                    <c:forEach items="${securityQuestionMap}" var="securityQuestionEntry">
+                        <option value="${securityQuestionEntry.key}" <c:out value="${subscriberDetailOj.securityQuestion==securityQuestionEntry.key?'selected':''}"/>>${securityQuestionEntry.value}</option>
                     </c:forEach>
                 </alepo-core:select>
+            </alepo-core:div>
+            <alepo-core:div class="row"><label><alepo-core:message key="SECURITY_ANSWER" dependson="securityAnswer"/></label></alepo-core:div>
+            <alepo-core:div class="row pb-2" dependson="securityAnswer">
+                <alepo-core:input type="text" maxchars="150" id="securityAnswer" name="securityAnswer" value="${subscriberDetailOj.securityAnswer}"> </alepo-core:input>
             </alepo-core:div>
             <alepo-core:div class="row"><label for="userCategory"><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory"/></label></alepo-core:div>
             <alepo-core:div class="row pb-2" dependson="userCategory">
@@ -326,21 +311,8 @@ function dobValidate()
                     <option value=""><liferay-ui:message key="--None--"/></option>
                 </alepo-core:select>
             </alepo-core:div>
-            <alepo-core:div class="row"><label><alepo-core:message key="SECURITY_QUESTION" dependson="securityQuestion"/></label></alepo-core:div>
-            <alepo-core:div class="row pb-2" dependson="securityQuestion">
-                <alepo-core:select name="securityQuestion"   >
-                    <option value="">Choose One</option>
-                    <c:forEach items="${securityQuestionMap}" var="securityQuestionEntry">
-                        <option value="${securityQuestionEntry.key}" <c:out value="${subscriberDetailOj.securityQuestion==securityQuestionEntry.key?'selected':''}"/>>${securityQuestionEntry.value}</option>
-                    </c:forEach>
-                </alepo-core:select>
-            </alepo-core:div>
-            <alepo-core:div class="row"><label><alepo-core:message key="SECURITY_ANSWER" dependson="securityAnswer"/></label></alepo-core:div>
-            <alepo-core:div class="row pb-2" dependson="securityAnswer">
-                <alepo-core:input type="text" maxchars="150" id="securityAnswer" name="securityAnswer" value="${subscriberDetailOj.securityAnswer}"> </alepo-core:input>
-            </alepo-core:div>
             <alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
-			<alepo-core:div class="row" dependson="tags">
+			<alepo-core:div class="row pb-2" dependson="tags">
 				<div class="scrollContainer">
 					<div class="tagContainer">
 						<div id="myTags" class="simple-tags autocomplete" ></div>

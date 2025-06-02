@@ -29,24 +29,11 @@ hr{
   <div class="quicklink-header">
         <h4><liferay-ui:message key="QUICK_ACTIONS" /></h4>
   </div>
-	<alepo-core:div class="row qk-row" dependson="block">
+   	<alepo-core:div class="row qk-row" dependson="changeProduct" >
 		<div class="col-lg-12">
-			<c:choose>
-				<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
-					<c:choose>
-						<c:when test="${not empty cusPojo.subscriber.accountStatusDate && cusPojo.subscriber.accountStatus eq 6}">
-							<a href="javascript:;;" id="quickLinkUnBlockURL" onclick='confirmUnBlockDialog("UnBlock",400,270);'>
-								<liferay-ui:message key="UNBLOCK" />
-							</a>
-						</c:when>
-						<c:otherwise>
-							<a href="javascript:;;" id="quickLinkBlockURL" onclick='confirmBlockDialog("Block",400,270);' >
-								<liferay-ui:message key="BLOCK" />
-							</a>
-						</c:otherwise>
-					</c:choose>
-				</c:when>
-			</c:choose>
+			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=changePlanURL%>',600,440);  return false;	">
+			<liferay-ui:message key="NOW" />
+			</a>
 		</div>
 	</alepo-core:div>
 	<c:if test="${isActive eq 'true'}">
@@ -72,7 +59,7 @@ hr{
 			</div>
 		</alepo-core:div>
 	</c:if>
-
+ <div class="qk-line"></div>
 	<c:if test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="postPayment">
 			<div class="col-lg-12">
@@ -109,22 +96,15 @@ hr{
 	</alepo-core:div>
 
 	<c:if test="${ cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
-		<alepo-core:div class="row qk-row " dependson="manualBillingInfo">
+		<!-- <alepo-core:div class="row qk-row " dependson="manualBillingInfo">
 			<div class="col-lg-12">
 				<a href="javascript:;;" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />', '<%=balanceAdjustment%>',550,480);  return false;	">
 					<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
 				</a>
 			</div>
-		</alepo-core:div>
+		</alepo-core:div>-->
 	</c:if>
 	<div class="qk-line"></div>
-	<alepo-core:div class="row qk-row" dependson="changeProduct" >
-		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=changePlanURL%>',600,440);  return false;	">
-			<liferay-ui:message key="NOW" />
-			</a>
-		</div>
-	</alepo-core:div>
 
 	<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'ACTIVE'}">
 	<alepo-core:div class="row qk-row" dependson="manualRenew" >

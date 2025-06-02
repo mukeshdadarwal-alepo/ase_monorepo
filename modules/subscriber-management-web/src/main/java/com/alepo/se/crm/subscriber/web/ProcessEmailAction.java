@@ -13,6 +13,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserGroupRole;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -274,7 +275,7 @@ public class ProcessEmailAction extends GenericPortlet
                 }
                 else
                 {
-                    BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false, session);
+                    BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false, session, CompanyThreadLocal.getCompanyId());
                     dataSize = helper.getUserBulkSMSCount();
                 }
             }
@@ -299,7 +300,7 @@ public class ProcessEmailAction extends GenericPortlet
                 return new ActionResponseClass(2, "" + dataSize);
             }
         }
-        new Thread(new BulkEmailProcessorHelper(req, propertyFile, false, session)).start();
+        new Thread(new BulkEmailProcessorHelper(req, propertyFile, false, session, CompanyThreadLocal.getCompanyId())).start();
         return new ActionResponseClass(0, "Email Send Request is Queued for Processing");
     }
 }
