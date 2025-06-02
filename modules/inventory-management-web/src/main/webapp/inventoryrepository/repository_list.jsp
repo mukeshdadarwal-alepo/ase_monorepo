@@ -525,7 +525,7 @@ $(document).ready(function() {
         	return renderURL(row['userid'],row['userIndex']) ;
     	</fnrender>
 		<fnrender columnIndex="3">
-        	return toDateTimeFormat(row['dateofuse']);
+        	return row['dateofuse'];
     	</fnrender> 
     	<fnrender columnIndex="6">
         	return renderStatus(row['quarantineperiod@repopqp'],row['releasedate'],row['status'],row['quarantineperiod@typeqp']);
@@ -533,7 +533,7 @@ $(document).ready(function() {
     	
 
 		<fnrender columnIndex="42">
-        	return toDateTimeFormat(row['createDate']);
+        	return row['createDate']);
     	</fnrender>
 		<fnrender columnIndex="43">
 		    return currencyFormater(row['cost'],'<%=currencyPattern%>');
@@ -542,7 +542,7 @@ $(document).ready(function() {
 		   return row['availableCapacity'];
 		</fnrender>
 		<fnrender columnIndex="48">
-        	return toDateTimeFormat(row['releasedate']);
+        	return row['releasedate'];
     	</fnrender>
 		<fnrender columnIndex="49">
         	return capitalize(row['isAutoAccept']);
