@@ -1,0 +1,4 @@
+com.alepo.se.extdb.exception
+com.alepo.se.extdb.model
+com.alepo.se.extdb.service
+com.alepo.se.extdb.service.persistence

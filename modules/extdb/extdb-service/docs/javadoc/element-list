@@ -1,0 +1,6 @@
+com.alepo.se.extdb.config
+com.alepo.se.extdb.model.impl
+com.alepo.se.extdb.service.base
+com.alepo.se.extdb.service.impl
+com.alepo.se.extdb.service.persistence.impl
+com.alepo.se.extdb.service.persistence.impl.constants
