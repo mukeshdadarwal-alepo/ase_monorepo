@@ -3806,46 +3806,4 @@
     <changeSet author='shubham.mahajan' id='28May2025_12:45:30_tag'>
         <tagDatabase tag='12.3.4_28May2025_12:45:30' />
     </changeSet>
-	<changeSet author='shubham.mahajan' id='15May2025_17:30:00'>
-        <comment>SER-13205 : Adding UseExternalTaxService column to taxtypes table</comment>
-        <sql>
-            <![CDATA[
-                ALTER TABLE taxtypes ADD COLUMN UseExternalTaxService TINYINT(4) NULL DEFAULT 0 AFTER INCLUSIVE;
-			]]>
-        </sql>
-        <rollback>
-            <sql>
-                <![CDATA[
-                    ALTER TABLE taxtypes DROP COLUMN UseExternalTaxService;
-				]]>
-            </sql>
-        </rollback>
-    </changeSet>
-    <changeSet author='shubham.mahajan' id='15May2025_17:30:00_tag'>
-        <tagDatabase tag='12.3.4_15May2025_17:30:00' />
-    </changeSet>
-	<changeSet author='ruhi.sharma' id='16May2025_14:30:00'>
-        <comment>CRMUP-13286 : Add New fields in userdetails table: paymentGatewayIndex, isAutoDebitEnabled, paymentGatewayCustomerId, paymentGatewayTokenId for payment processing</comment>
-        <sql>
-            <![CDATA[
-				ALTER TABLE userdetails ADD COLUMN paymentGatewayIndex VARCHAR(50); 
-                ALTER TABLE userdetails ADD COLUMN isAutoDebitEnabled TINYINT(4) DEFAULT 0; 
-                ALTER TABLE userdetails ADD COLUMN paymentGatewayCustomerId VARCHAR(50);
-                ALTER TABLE userdetails ADD COLUMN paymentGatewayTokenId VARCHAR(50);
-			]]>
-        </sql>
-        <rollback>
-            <sql>
-                <![CDATA[
-					ALTER TABLE userdetails DROP COLUMN paymentGatewayIndex; 
-                    ALTER TABLE userdetails DROP COLUMN isAutoDebitEnabled; 
-                    ALTER TABLE userdetails DROP COLUMN paymentGatewayCustomerId; 
-                    ALTER TABLE userdetails DROP COLUMN paymentGatewayTokenId;
-				]]>
-            </sql>
-        </rollback>
-    </changeSet>
-    <changeSet author='ruhi.sharma' id='16May2025_14:30:00_tag'>
-        <tagDatabase tag='12.3.4_16May2025_14:30:00' />
-    </changeSet>
 </databaseChangeLog>
