@@ -226,7 +226,7 @@ ErrorCondition@|@900100100@|@true
 <errorCodeProcessors>
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.DeleteSubscriberProcessor@|@
 </errorCodeProcessors>
-Operation@|@requestPassword
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|WELCOME_EMAIL|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@parentChildAssociation|PARENT_CHILD_ASSOCIATION|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@userOnboardedNotificationParam|NOTIFICATION_ON_ONBOARDING_CUSTOMER|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@systemUserNotificationParam|SYSTEMUSER_NOTIFICATION_ONBOARD_USER|true|false
