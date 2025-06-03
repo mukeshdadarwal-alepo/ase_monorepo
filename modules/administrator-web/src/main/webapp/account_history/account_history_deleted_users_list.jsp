@@ -100,7 +100,7 @@ $(document).ready(function()
 <alepo-datatable:datatable tableIdentifier="oTablehistoryDeletedLog"	
 	datatableColumns="
 		table.UsersHistory.UserId,
-		[d]table.DeletedOperationsHistory.EventDate,
+		table.DeletedOperationsHistory.EventDate,
 		table.DeletedOperationsHistory.UpdateSummary,
 		table.DeletedOperationsEvent.DisplayEventName,
 		table.DeletedOperationsEvent.CommandName,
@@ -117,7 +117,7 @@ $(document).ready(function()
 		table.DeletedOperationsHistory.OperatorId,
 		table.DeletedOperationsHistory.OperationsEventIndex,
 		table.UsersHistory.UserId,
-		[d]table.DeletedOperationsHistory.EventDate"
+		table.DeletedOperationsHistory.EventDate"
 	queryId="accounthistory_deleted.list" 	
 	languageKeyPrefix="DELETED_ACCOUNT_HISTORY"
 	hiddenColumnsIndex="2,4,7,8,10,11"

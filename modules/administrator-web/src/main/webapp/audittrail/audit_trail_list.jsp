@@ -54,7 +54,7 @@ jQuery(document).ready(function() {
 	<alepo-datatable:datatable tableIdentifier="oTableAuditTrail"	
 		datatableColumns="
 			table.actionLog.actionLogIndex,
-			[d]table.actionLog.actionTime,
+			table.actionLog.actionTime,
 			table.actionLog.userId,
 			table.actionLog.operation,
 			table.actionLog.tableName,
@@ -65,7 +65,7 @@ jQuery(document).ready(function() {
 		searchColumns="
 			table.actionLog.operation,
 			table.actionLog.userId,
-			[d]table.actionLog.actionTime,
+			table.actionLog.actionTime,
 			table.actionLog.tableName,
 			table.actionLog.recordId"
 		queryId="auditTrail.list" 	
@@ -86,7 +86,7 @@ jQuery(document).ready(function() {
 		</searchColumnValues>
 		
 		<fnrender columnIndex="1">
-			return toDateTimeFormat(row['actionTime']);
+			return row['actionTime'];
 		</fnrender>
 		
 		<fnrender columnIndex="3">

@@ -35,7 +35,7 @@ function onSuccessExecute(data){
 		<%
 		DateFormat df=new SimpleDateFormat(ConfUtil.get("admin.date.format")+" "+ConfUtil.get("admin.time.format"));
 		 %>
-		<input type="hidden" name="<portlet:namespace/>eventDate" value="<%=df.format(new Date()) %>" /><br/>
+		<input type="hidden" name="<portlet:namespace/>eventDate" value="<%=AjaxHelper.getCurrentDateTimeAsString() %>" /><br/>
 		<% String userIndex= request.getParameter("userIndex");
 		if(userIndex==null)
 		userIndex=String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX));

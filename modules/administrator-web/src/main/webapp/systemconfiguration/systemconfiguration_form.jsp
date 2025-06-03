@@ -59,7 +59,7 @@
  	renderEdit.setParameter("mvcPath", "/systemconfiguration/view.jsp");
  	renderEdit.setParameter("CMD", "view");
  	renderEdit.setWindowState(LiferayWindowState.NORMAL);
-	Date currentTime=new Date();
+	Date currentTime=AjaxHelper.getCurrentDateTime();
 %>
 <script type="text/javascript" src="<%=ctxPath%>/js/tagsinput/tagsinput.js?t=<%=currentTime%>"></script>
 <link rel="stylesheet" type="text/css"  href="<%=ctxPath%>/js/tagsinput/tagsinput.css?t=<%=currentTime%>"/>
