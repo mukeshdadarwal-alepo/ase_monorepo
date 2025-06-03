@@ -89,7 +89,7 @@ INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenable
 
 INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED) VALUES ('COMPANY.LIST', 'SELECT SELECT_CLAUSE FROM COMPANY WHERE WHERE_CLAUSE', 'ALL', 'This query is used to fetch all the companies', '0');
 
-INSERT INTO sqlquery (QUERYID, SQLQUERY, DESCRIPTION, EXPORTENABLED) VALUES ("TENANT_FORMAT_SETTINGS", "SELECT CONFIGVALUE FROM systemconfigurations WHERE ((CONFIGGROUP = 'Constants' AND CONFIGKEY = 'currencyFormat') OR (CONFIGGROUP = 'Misc' AND (CONFIGKEY = 'admin.date.format' OR CONFIGKEY = 'admin.time.format'))) AND WHERE_CLAUSE", "This query is used to fetch tenant Specific currency and date formate", "0");
+INSERT INTO sqlquery (QUERYID, SQLQUERY, DESCRIPTION, EXPORTENABLED) VALUES ("TENANT_FORMAT_SETTINGS", "SELECT CONFIGVALUE FROM systemconfigurations WHERE ((CONFIGGROUP = 'Constants' AND CONFIGKEY IN ('currencyFormat', 'CurrencyName')) OR (CONFIGGROUP = 'Misc' AND CONFIGKEY IN ('admin.date.format', 'admin.time.format'))) AND WHERE_CLAUSE", "This query is used to fetch tenant Specific currency and date formate", "0");
 
 ALTER TABLE portletfieldstable ADD COLUMN HIDDEN smallint(6) DEFAULT 0 COMMENT 'Indicates whether the field is hidden' AFTER CONTROLLKEY,ADD COLUMN DEPLOYEDON varchar(75) DEFAULT NULL COMMENT 'Deployment information for the field' AFTER HIDDEN;
 
@@ -132,5 +132,27 @@ INSERT INTO webhook_parameter (webhookParameterId, companyId, createDate, modifi
 INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('UseArrayStructure', 'true', 'text', 1, 'Misc', NULL, NULL, '0', '0');
 
 INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('UseNestedStructure', 'false', 'text', 1, 'Misc', NULL, NULL, '0', '0');
+
+INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate, tags, companyId) VALUES
+	('US Dollar - USD', '$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for US Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Euro - EUR', '€', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Euro', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Japanese Yen - JPY', '¥', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Japanese Yen', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('British Pound - GBP', '£', 'text', '2', 'AvailableCurrencies', 'Currency configuration for British Pound', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Chinese Yuan - CNY', '¥', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Chinese Yuan', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Australian Dollar - AUD', 'A$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Australian Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Canadian Dollar - CAD', 'C$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Canadian Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Swiss Franc - CHF', 'Fr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Swiss Franc', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Hong Kong Dollar - HKD', 'HK$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Hong Kong Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Singapore Dollar - SGD', 'S$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Singapore Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Swedish Krona - SEK', 'kr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Swedish Krona', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('South Korean Won - KRW', '₩', 'text', '2', 'AvailableCurrencies', 'Currency configuration for South Korean Won', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Norwegian Krone - NOK', 'kr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Norwegian Krone', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('New Zealand Dollar - NZD', 'NZ$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for New Zealand Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Indian Rupee - INR', '₹', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Indian Rupee', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Mexican Peso - MXN', '$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Mexican Peso', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Taiwan Dollar - TWD', 'NT$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Taiwan Dollar', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Brazilian Real - BRL', 'R$', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Brazilian Real', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('South African Rand - ZAR', 'R', 'text', '2', 'AvailableCurrencies', 'Currency configuration for South African Rand', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
+	('Danish Krone - DKK', 'kr', 'text', '2', 'AvailableCurrencies', 'Currency configuration for Danish Krone', NULL, NULL, 'Authorized System User,SI', NULL, '0');
 
 set FOREIGN_KEY_CHECKS = 1;
