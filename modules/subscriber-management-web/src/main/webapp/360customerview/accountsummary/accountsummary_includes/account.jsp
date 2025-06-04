@@ -748,15 +748,6 @@
 						</div>
 		    		</div>
 	    		</alepo-core:div>
-
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block1_preferredCommunicationMethod">
-					<div class="col-lg-6 col-md-6 col-xs-6 ">
-						<label class="pull-text-right"><liferay-ui:message key="PREFERRED_COMMUNICATION_METHOD" /></label>
-					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6 preferredCommunicationMethod">
-						${cusPojo.subscriberDetail.preferredCommunicationMethod}
-					</div>
-				</alepo-core:div>
 			</alepo-core:div>
 		</div>
 	</alepo-core:div>
