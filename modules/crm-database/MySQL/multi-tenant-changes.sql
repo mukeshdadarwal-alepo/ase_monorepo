@@ -155,4 +155,6 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 	('South African Rand - ZAR', 'R', 'text', '1', 'AvailableCurrencies', 'Currency configuration for South African Rand', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
 	('Danish Krone - DKK', 'kr', 'text', '1', 'AvailableCurrencies', 'Currency configuration for Danish Krone', NULL, NULL, 'Authorized System User,SI', NULL, '0');
 
+	update systemconfigurations set CONFIGKEY='US Dollar - USD' where CONFIGGROUP='PreferredCurrency';
+	
 set FOREIGN_KEY_CHECKS = 1;
