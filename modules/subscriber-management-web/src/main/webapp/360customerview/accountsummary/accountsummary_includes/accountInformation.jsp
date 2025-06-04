@@ -237,11 +237,8 @@
 		</alepo-core:tr>
 		<%} %>
 		<alepo-core:tr>
-			
-			 <alepo-core:td><label><liferay-ui:message key="USE_MANUAL_EXPIRATION_ACCOUNT" /></label></alepo-core:td>
-			  <alepo-core:td class="expirationAccount">
-			  	<%if(prePaySuspension){ %> <liferay-ui:message key="PREPAID_CONTRACT_TYPE" /><%}else{%> <liferay-ui:message key="POSTPAID_CONTRACT_TYPE" /><%} %>
-			  </alepo-core:td>			  
+			<alepo-core:td><label><liferay-ui:message key="PREFERRED_COMMUNICATION_METHOD" /></label></alepo-core:td>
+			<alepo-core:td class="preferredCommunicationMethod"><%=subscriberDetail.getPreferredCommunicationMethod()%></alepo-core:td>
 		</alepo-core:tr>
 		<%if(currentState != SubscriberState.FINALIZED && currentState != SubscriberState.UNAPPROVED && currentState != SubscriberState.NOT_STARTED && currentState != SubscriberState.BLOCKED  ){%>
 		<alepo-core:tr>

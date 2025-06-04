@@ -143,6 +143,14 @@ $(document).ready(function() {
                                         <span class="discountPolicyIndex"></span>
                                     </alepo-core:div>
                                 </alepo-core:div>
+                                <alepo-core:div class="row pb-2 mb-1">
+                                    <alepo-core:div class="col-md-2">
+                                        <label><liferay-ui:message key="PREFERRED_COMMUNICATION_METHOD" /></label>
+                                    </alepo-core:div>
+                                    <alepo-core:div class="col-md-2">
+                                        <span class="preferredCommunicationMethod"></span>
+                                    </alepo-core:div>
+                                </alepo-core:div>
                             </div>
                         </alepo-core:div>
                     </alepo-core:div>

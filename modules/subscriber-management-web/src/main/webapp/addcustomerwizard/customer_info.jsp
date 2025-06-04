@@ -280,6 +280,22 @@
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row">
+							<label><alepo-core:message key="PREFERRED_COMMUNICATION_METHOD" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:select name="preferredCommunicationMethod" id="preferredCommunicationMethod">
+								<option value=""><liferay-ui:message key="--None--"/></option>
+								<option value="Email">Email</option>
+								<option value="Phone Call">Phone Call</option>
+								<option value="SMS/Text">SMS/Text</option>
+								<option value="WhatsApp">WhatsApp</option>
+								<option value="Postal Mail">Postal Mail</option>
+								<option value="No Contact Preferred">No Contact Preferred</option>
+							</alepo-core:select>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label>	<alepo-core:message key="ADDRESS1" /></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
