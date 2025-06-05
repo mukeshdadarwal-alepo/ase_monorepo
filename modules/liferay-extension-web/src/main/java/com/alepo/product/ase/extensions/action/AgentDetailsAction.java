@@ -134,6 +134,9 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             {
                 UsersImportAction usersImportAction = new UsersImportAction();
                 return usersImportAction.processSpecific(req, url, entity);
+            }else if (cmd.equals("addSystemUser"))
+            {
+                return super.processSpecific(req, url, entity);
             }
             else
             {

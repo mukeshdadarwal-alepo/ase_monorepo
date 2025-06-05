@@ -161,9 +161,9 @@
 		selectedUserMobile =selectedUserHome =selectedUserBusiness= PhoneLocalServiceUtil.createPhone(0);		
 	}
 	if(createUser){
-		actionURL.setParameter("CMD", "processCreate");
+		actionURL.setParameter("CMD", "addSystemUser");
 	}else{
-		actionURL.setParameter("CMD", "processUpdate");
+		actionURL.setParameter("CMD", "updateSystemUser");
 	}
 	
 	boolean myAccount = (user.getUserId() == selectedUser.getUserId())?true:false;
@@ -220,7 +220,7 @@
 					 <label><alepo-core:message key="SYSUSEREMAIL" /> <font color="red">*</font> </label>
 				</div>
 				<div class="row">
-					<input type="text" id="systemUserEmail"   name="<portlet:namespace/>email" size="30" value="<%=selectedUser.getEmailAddress() %>"  class="email required"    />
+					<input type="text" id="systemUserEmail"   name="<portlet:namespace/>emailAddress" size="30" value="<%=selectedUser.getEmailAddress() %>"  class="email required"    />
 				</div>
 			</div>
 			 <% if(createUser){ %>
@@ -310,7 +310,7 @@
 					<label><alepo-core:message key="SYSUSERLIFERAYROLEID" /><font color="red">*</font></label>
 				</div>
 				<div class="row roleIdWrapper">
-                   <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
+                   <select name="<portlet:namespace/>rolename" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
                        <%	for (String roleName : applicationRoleMap.keySet()) 
                           {	
                           	String selected = "";
@@ -319,7 +319,7 @@
                           		selected = "selected = selected";
                           	}
                           %>
-                       	<option value="<%=applicationRoleMap.get(roleName) %>" <%=selected %>><%=roleName %></option>
+                       	<option value="<%=roleName %>" <%=selected %>><%=roleName %></option>
                        <%	} %>
                    </select>
 				</div>
@@ -331,7 +331,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input id="systemUserFirstName" name="firstName" value="<%=selectedUser.getFirstName() %>" />
+					<alepo-core:input id="systemUserFirstName" name="firstName" value="<%=selectedUser.getFirstName() %>" class="required"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -351,7 +351,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input type="text"  name="lastName" value="<%=selectedUser.getLastName() %>" />
+					<alepo-core:input type="text" name="lastName" value="<%=selectedUser.getLastName() %>" class="required"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -361,7 +361,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selectedUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
+					<alepo-core:input type="text" name="mobile" value="<%=selectedUserMobile.getNumber() %>" maxlength="16" id="mobile" class="phoneNumbers required"/>
 					<%if(!createUser &&  selectedUserMobile.getNumber().isEmpty()){%>
                        	<liferay-ui:icon-help message="phoneNumber3-help" />
                     <%}%>
@@ -377,11 +377,12 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selectedUserHome.getNumber() %>"  maxlength="16" class="phoneNumbers" />
-                    <input type="hidden" name="phoneNumber1"  value="<%=selectedUserHome.getNumber() %>"  maxlength="16"/>
-                    <input type="hidden" name="<portlet:namespace/>phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
-                    <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selectedUserHome.getPhoneId() %>" />
-                    <input type="hidden" name="<portlet:namespace/>phoneExtension1"  value="0" />
+					<input type="text" id="homePhoneNumber" name="<portlet:namespace/>phonehome" value="<%=selectedUserHome.getNumber() %>" maxlength="16" class="phoneNumbers" />
+					<input type="hidden" name="<portlet:namespace/>phoneNumber1" value="<%=selectedUserHome.getNumber() %>" maxlength="16"/>
+					<input type="hidden" name="<portlet:namespace/>phoneTypeId1" value="<%=phoneTypeMap.get("personal") %>" />
+					<input type="hidden" name="<portlet:namespace/>phoneId1" value="<%=selectedUserHome.getPhoneId() %>" />
+					<input type="hidden" name="<portlet:namespace/>phoneExtension1" value="0" />
+					<input type="hidden" name="<portlet:namespace/>phonePrimary1" value="1" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -391,11 +392,11 @@
                     </label>
 				</div>
 				<div class="row">
-					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
-                        <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
-                        <input type="hidden" name="<portlet:namespace/>phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selectedUserBusiness.getPhoneId() %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneExtension2"  value="0" />
+					<input type="text" id="businessPhoneNumber" name="<portlet:namespace/>phonework" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
+					<input type="hidden" name="<portlet:namespace/>phoneNumber2" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers"/>
+					<input type="hidden" name="<portlet:namespace/>phoneTypeId2" value="<%=phoneTypeMap.get("business") %>" />
+					<input type="hidden" name="<portlet:namespace/>phoneId2" value="<%=selectedUserBusiness.getPhoneId() %>" />
+					<input type="hidden" name="<portlet:namespace/>phoneExtension2" value="0" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2 pt-4">
@@ -546,7 +547,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="systemUserAddressStreet1" value="<%=selecteUserAddress.getStreet1() %>" name="<portlet:namespace/>addressStreet1_1"/>
+					<input type="text" id="systemUserAddressStreet1" value="<%=selecteUserAddress.getStreet1() %>" name="<portlet:namespace/>address1"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -556,7 +557,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="systemUseraddressStreet2" value="<%=selecteUserAddress.getStreet2() %>" name="<portlet:namespace/>addressStreet2_1"/>
+					<input type="text" id="systemUseraddressStreet2" value="<%=selecteUserAddress.getStreet2() %>" name="<portlet:namespace/>address2"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -566,9 +567,10 @@
                     </label>
 				</div>
 				<div class="row">
-					<select name="<portlet:namespace/>addressCountryId1" id="<portlet:namespace/>addressCountryId1">
-                           <option value="">-- Select --</option>
+					<select name="<portlet:namespace/>addressCountryId1" id="<portlet:namespace/>addressCountryId1" onchange="updateCountryAndRegion(this);">
+                        <option value="">-- Select --</option>
                     </select>
+                    <input type="hidden" name="<portlet:namespace/>country" id="<portlet:namespace/>countryName" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -578,7 +580,8 @@
                     </label>
 				</div>
 				<div class="row">
-					 <select id="<portlet:namespace/>addressRegionId1"   name="<portlet:namespace/>addressRegionId1"></select>
+                    <select id="<portlet:namespace/>addressRegionId1" name="<portlet:namespace/>addressRegionId1" onchange="updateStateName(this);"></select>
+                    <input type="hidden" name="<portlet:namespace/>state" id="<portlet:namespace/>stateName" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -588,7 +591,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="addressCity1" value="<%=selecteUserAddress.getCity() %>" name="<portlet:namespace/>addressCity1"    />
+					<input type="text" id="addressCity1" value="<%=selecteUserAddress.getCity() %>" name="<portlet:namespace/>city" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -598,7 +601,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="addressZip1" value="<%=selecteUserAddress.getZip() %>" name="<portlet:namespace/>addressZip1" />
+					<input type="text" id="addressZip1" value="<%=selecteUserAddress.getZip() %>" name="<portlet:namespace/>zip" />
 				</div>
 			</div>
 			<%
@@ -644,8 +647,14 @@
             <input type="hidden" value="true" name="<portlet:namespace/>addressMailing1">
             <input type="hidden" value="<%=selecteUserAddress.getAddressId() %>" name="<portlet:namespace/>addressId1">
             <input type="hidden" value="1,2,3" name="<portlet:namespace/>phonesIndexes">
-            <input type="hidden" name="<portlet:namespace/>affiliateIndex"/>
-			<%
+            <%
+            if(!StringUtils.isEmpty(affiliateUser)) {
+            %>
+                <input type="hidden" name="<portlet:namespace/>affiliateIndex"/>
+            <%
+            }
+            %>
+            <%
                   //List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.ADDRESS);
            	      //Constant ADDRESS is removed from com.liferay.portal.model.impl.ListTypeImpl so direct value has been used here.
                   List<ListType> addressTypes = ListTypeServiceUtil.getListTypes("com.liferay.portal.kernel.model.Contact.address");
@@ -673,31 +682,93 @@
 </div>
 		
 <script type="text/javascript">
-         jQuery(
-         	function () {
-         		new Liferay.DynamicSelect(
-         			[
-         				{
-         					select: "<portlet:namespace/>addressCountryId1",
-         					selectId: "countryId",
-         					selectDesc: "nameCurrentValue",
-         					selectVal: "<%=selecteUserAddress.getCountryId() %>",
-         					selectData: Liferay.Address.getCountries
-         				},
-         				{
-         					select: "<portlet:namespace/>addressRegionId1",
-         					selectId: "regionId",
-         					selectDesc: "name",
-         					selectVal: "<%=selecteUserAddress.getRegionId() %>",
-         					selectData: Liferay.Address.getRegions
-         				}
-         			]
-         		);
-         	}
-         );
-</script>
+jQuery(
+    function () {
+        new Liferay.DynamicSelect(
+            [
+                {
+                    select: "<portlet:namespace/>addressCountryId1",
+                    selectId: "countryId",
+                    selectDesc: "nameCurrentValue",
+                    selectVal: "<%=selecteUserAddress.getCountryId() %>",
+                    selectData: Liferay.Address.getCountries,
+                    selectCallback: function(list, value) {
+                        if (list && list.length > 0) {
+                            setTimeout(function() {
+                                var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
+                                if (countrySelect) {
+                                    updateCountryAndRegion(countrySelect);
+                                }
+                            }, 100);
+                        }
+                        return list;
+                    }
+                },
+                {
+                    select: "<portlet:namespace/>addressRegionId1",
+                    selectId: "regionId",
+                    selectDesc: "name",
+                    selectVal: "<%=selecteUserAddress.getRegionId() %>",
+                    selectData: Liferay.Address.getRegions,
+                    selectCallback: function(list, value) {
+                        if (list && list.length > 0) {
+                            setTimeout(function() {
+                                var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
+                                if (stateSelect) {
+                                    updateStateName(stateSelect);
+                                }
+                            }, 100);
+                        }
+                        return list;
+                    }
+                }
+            ]
+        );
 
-<script type="text/javascript">
+        // Initial population of country and state names
+        setTimeout(function() {
+            var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
+            var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
+            if (countrySelect) {
+                updateCountryAndRegion(countrySelect);
+            }
+            if (stateSelect) {
+                updateStateName(stateSelect);
+            }
+        }, 500);
+    }
+);
+
+function updateCountryAndRegion(selectElement) {
+    var selectedOption = selectElement.options[selectElement.selectedIndex];
+    if (selectedOption && selectedOption.text !== "-- Select --") {
+        // Set the actual country name (e.g., "United States")
+        $("#<portlet:namespace/>countryName").val(selectedOption.text);
+        
+        // Clear state when country changes
+        $("#<portlet:namespace/>stateName").val("");
+        
+        // Trigger state dropdown update
+        var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
+        if (stateSelect) {
+            stateSelect.selectedIndex = 0;
+        }
+    } else {
+        $("#<portlet:namespace/>countryName").val("");
+        $("#<portlet:namespace/>stateName").val("");
+    }
+}
+
+function updateStateName(selectElement) {
+    var selectedOption = selectElement.options[selectElement.selectedIndex];
+    if (selectedOption && selectedOption.text !== "-- Select --") {
+        // Set the actual state name (e.g., "Alaska")
+        $("#<portlet:namespace/>stateName").val(selectedOption.text);
+    } else {
+        $("#<portlet:namespace/>stateName").val("");
+    }
+}
+
 var isAffiliateLoggedIn='<%=isAffiliateLoggedIn %>';
 function resetFormLater(){
 	setTimeout(function(){
@@ -775,20 +846,27 @@ function resetFormLater(){
 	});
 	function updatePhoneNumbers()
 	{
-		if('<%=selectedUserHome.getNumber() %>' == "0")
-			{
-				$("#homePhoneNumber").val("");
-			}
-		else{
-				$("#homePhoneNumber").val('<%=selectedUserHome.getNumber() %>');
-			}
-		if('<%=selectedUserBusiness.getNumber() %>' == "0")
-			{
-				$("#businessPhoneNumber").val("");
-			}
-		else{
-				$("#businessPhoneNumber").val('<%=selectedUserBusiness.getNumber() %>');
-			}
+		if('<%=selectedUserHome.getNumber() %>' == "0") {
+			$("#homePhoneNumber").val("");
+			$("[name=<portlet:namespace/>phonehome]").val("");
+			$("[name=<portlet:namespace/>phoneNumber1]").val("0");
+		} else {
+			var homePhone = '<%=selectedUserHome.getNumber() %>';
+			$("#homePhoneNumber").val(homePhone);
+			$("[name=<portlet:namespace/>phonehome]").val(homePhone);
+			$("[name=<portlet:namespace/>phoneNumber1]").val(homePhone);
+		}
+		
+		if('<%=selectedUserBusiness.getNumber() %>' == "0") {
+			$("#businessPhoneNumber").val("");
+			$("[name=<portlet:namespace/>phonework]").val("");
+			$("[name=<portlet:namespace/>phoneNumber2]").val("0");
+		} else {
+			var workPhone = '<%=selectedUserBusiness.getNumber() %>';
+			$("#businessPhoneNumber").val(workPhone);
+			$("[name=<portlet:namespace/>phonework]").val(workPhone);
+			$("[name=<portlet:namespace/>phoneNumber2]").val(workPhone);
+		}
 	}
 	function enableDisableOTP(val){
 		if(val=='0'){
@@ -818,74 +896,69 @@ function resetFormLater(){
 		}
 		showHideIPRange($("#ipcriteria").val(),val);
 	}
-	function showHideIPRange(val,enableDisabelFlag){
-		    $("#ipBindingTo,#ipBindingFrom,#staticIps").html("");	
-			$("[name=<portlet:namespace/>ipBindingFrom],[name=<portlet:namespace/>ipBindingTo],[name=<portlet:namespace/>staticIps]").removeClass("required");	
-			if(val == 'STATICIP'){
-				//$("#ipstaticval").show();
-				$("#iptoval").hide();
-				$("#ipfromval").hide();
-				if(enableDisabelFlag=='2'){
-					$("#staticIps").html("<font color=\"red\">*</font>");
-					$("[name=<portlet:namespace/>staticIps]").addClass("required");
-				}
-			}else{
-				$("#ipstaticval").hide();
-				$("#iptoval").show();
-				$("#ipfromval").show();
-				if(enableDisabelFlag=='2'){
-					$("#ipBindingTo,#ipBindingFrom").html("<font color=\"red\">*</font>");
-					$("[name=<portlet:namespace/>ipBindingFrom],[name=<portlet:namespace/>ipBindingTo]").addClass("required");
-				}
-			}
-			if(enableDisabelFlag!='2'){
-				$("[name=<portlet:namespace/>staticIps]").val("");
-				$("[name=<portlet:namespace/>ipBindingFromField]").val("");
-				$("[name=<portlet:namespace/>ipBindingToIdField]").val("");
-			}
-	}
 	
 	 function saveCustomerForm(){
+
 		//update values of multiselect	
-	 
-		 $(".populateIpAddress").each(function(){
-			 if($(this).val()!=""){
+		$(".populateIpAddress").each(function(){
+			if($(this).val()!=""){
 				$("[name="+$(this).attr("id")+"]").val("[ip]"+$(this).val());		
-			 }
-		 }); 		 
-		 $(".checkboxField").each(function(){
-				if($(this).is(":checked")){
-					$("[name="+$(this).attr("id")+"]").val("true");	
-				}else{
-					$("[name="+$(this).attr("id")+"]").val("false");
-				}			 
-		 });
-		 $("[name=<portlet:namespace/>staticIps]").removeAttr("disabled");
-		 //set phoneindexes
-		 var phoneIndexes = [];
-
-		if ($.trim($("#homePhoneNumber").val()) == "") {
-			$("[name=phoneNumber1]").val("0");
-
+			}
+		}); 		 
+		
+		$(".checkboxField").each(function(){
+			if($(this).is(":checked")){
+				$("[name="+$(this).attr("id")+"]").val("true");	
+			}else{
+				$("[name="+$(this).attr("id")+"]").val("false");
+			}			 
+		});
+		
+		$("[name=<portlet:namespace/>staticIps]").removeAttr("disabled");
+		
+		// Handle phones
+		var homePhone = $.trim($("#homePhoneNumber").val());
+		if (homePhone == "") {
+			$("[name=<portlet:namespace/>phoneNumber1]").val("0");
+			$("[name=<portlet:namespace/>phonehome]").val("");
 		} else {
-			$("[name=phoneNumber1]").val($("#homePhoneNumber").val());
+			$("[name=<portlet:namespace/>phoneNumber1]").val(homePhone);
+			$("[name=<portlet:namespace/>phonehome]").val(homePhone);
 		}
-		phoneIndexes.push("1");
 		
-		if ($.trim($("#businessPhoneNumber").val()) == "") {
+		var workPhone = $.trim($("#businessPhoneNumber").val());
+		if (workPhone == "") {
 			$("[name=<portlet:namespace/>phoneNumber2]").val("0");
-	 	} else {
-			$("[name=<portlet:namespace/>phoneNumber2]").val($("#businessPhoneNumber").val());
+			$("[name=<portlet:namespace/>phonework]").val("");
+		} else {
+			$("[name=<portlet:namespace/>phoneNumber2]").val(workPhone);
+			$("[name=<portlet:namespace/>phonework]").val(workPhone);
 		}
-		phoneIndexes.push("2");
 		
-		if ($.trim($("[name=<portlet:namespace/>phoneNumber3]").val()) != "") {
-			phoneIndexes.push("3");
+		// Update country and state names
+		var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
+		var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
+		
+		if (countrySelect) {
+			var selectedCountry = countrySelect.options[countrySelect.selectedIndex];
+			if (selectedCountry && selectedCountry.text !== "-- Select --") {
+				$("[name=<portlet:namespace/>country]").val(selectedCountry.text);
+			} else {
+				$("[name=<portlet:namespace/>country]").val("");
+			}
 		}
-		$("[name=<portlet:namespace/>phonesIndexes]").val(phoneIndexes);
 		
-		 return true;
-	 }
+		if (stateSelect) {
+			var selectedState = stateSelect.options[stateSelect.selectedIndex];
+			if (selectedState && selectedState.text !== "-- Select --") {
+				$("[name=<portlet:namespace/>state]").val(selectedState.text);
+			} else {
+				$("[name=<portlet:namespace/>state]").val("");
+			}
+		}
+
+		return true;
+	}
 
   	function onSuccessExecute(data)
 	{
@@ -970,3 +1043,7 @@ function resetFormLater(){
 		float:left;		
 	}
 </style>
+
+<input type="hidden" name="<portlet:namespace/>addressTypeId1" value="<%=addressTypes.get(0).getListTypeId() %>" />
+<input type="hidden" name="<portlet:namespace/>addressPrimary1" value="1" />
+<input type="hidden" name="<portlet:namespace/>addressMailing1" value="1" />
