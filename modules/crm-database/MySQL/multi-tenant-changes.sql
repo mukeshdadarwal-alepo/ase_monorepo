@@ -93,7 +93,9 @@ INSERT INTO sqlquery (QUERYID, SQLQUERY, DESCRIPTION, EXPORTENABLED) VALUES ("TE
 
 ALTER TABLE portletfieldstable ADD COLUMN HIDDEN smallint(6) DEFAULT 0 COMMENT 'Indicates whether the field is hidden' AFTER CONTROLLKEY,ADD COLUMN DEPLOYEDON varchar(75) DEFAULT NULL COMMENT 'Deployment information for the field' AFTER HIDDEN;
 
-update systemconfigurations set CONFIGVALUE='$' where CONFIGGROUP='PreferredCurrency' and CONFIGKEY='Dollar';
+UPDATE systemconfigurations SET CONFIGVALUE = '$', CONFIGKEY = 'US Dollar - USD' WHERE CONFIGGROUP = 'PreferredCurrency' AND CONFIGKEY = 'Dollar';
+
+UPDATE systemconfigurations SET CONFIGVALUE = 'US Dollar - USD' WHERE CONFIGGROUP = 'Constants' AND CONFIGKEY in ('CurrencyName','ForeignCurrencyName');
 
 CREATE TABLE webhookexecutionlog (
   executionLogId int(11) NOT NULL AUTO_INCREMENT,
@@ -155,6 +157,4 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 	('South African Rand - ZAR', 'R', 'text', '1', 'AvailableCurrencies', 'Currency configuration for South African Rand', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
 	('Danish Krone - DKK', 'kr', 'text', '1', 'AvailableCurrencies', 'Currency configuration for Danish Krone', NULL, NULL, 'Authorized System User,SI', NULL, '0');
 
-	update systemconfigurations set CONFIGKEY='US Dollar - USD' where CONFIGGROUP='PreferredCurrency';
-	
 set FOREIGN_KEY_CHECKS = 1;
