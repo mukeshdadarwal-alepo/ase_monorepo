@@ -1,0 +1,27 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+---
+description: Cursor Rules for Alepo Service Enabler (ASE)
+globs:
+alwaysApply: true
+---
+
+## Project Context
+This is the Alepo Service Enabler (ASE) project - a comprehensive telecommunications service management platform built on Liferay 7.4.2. When working with this codebase, always refer to the appropriate README files for module-specific guidance.
+
+## Documentation References
+
+### Primary Documentation
+1. **Main Project README**: `./README.md`
+   - Contains overall project architecture, installation steps, and configuration guidelines
+   - Refer to this for environment setup, build commands, and deployment procedures
+   - Check the module organization section (3.3) for understanding project structure
+
+### Module-Specific Documentation
+
+
+When working with individual modules, ALWAYS check for module-specific README files:
