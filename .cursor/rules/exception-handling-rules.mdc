@@ -1,7 +1,7 @@
 ---
-description: Enforces Alepo-specific Java error handling best practices for the ASE Administrator module.
+description: Alepo Error Handling Rules
 globs: "**/src/main/java/com/alepo/**/*.java"
-alwaysApply: true
+alwaysApply: false
 ---
 
 When writing or refactoring Java code within the Alepo ASE Administrator module, strictly adhere to the following error handling guidelines:
@@ -16,8 +16,8 @@ When writing or refactoring Java code within the Alepo ASE Administrator module,
 Example:
 ```java
 throw new AlepoCustomException(
-    ctx.getOperationCode(), 
-    AdminErrorCodes.KEY_ALREADY_EXISTS, 
+    ctx.getOperationCode(),
+    AdminErrorCodes.KEY_ALREADY_EXISTS,
     columnNameDisplay,
     String.valueOf(columnValue)
 );
@@ -42,7 +42,7 @@ public DelegateResponse processRequest(DelegateContext ctx) {
     DelegateResponse delegateResponse = getNewResponseObject();
     try {
         // Business logic implementation
-        
+
         // Set success status on completion
         delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
     }
@@ -161,7 +161,7 @@ Document all thrown exceptions in Javadoc:
  * @return delegate response with operation status
  * @throws AlepoCustomException if deletion fails due to constraints or data issues
  */
-public DelegateResponse processDelete(DelegateContext ctx, Class<?> entity) 
+public DelegateResponse processDelete(DelegateContext ctx, Class<?> entity)
     throws AlepoCustomException {
     // Implementation
 }

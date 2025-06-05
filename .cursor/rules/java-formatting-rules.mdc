@@ -1,13 +1,7 @@
 ---
-description:
-globs: *.java
-alwaysApply: false
----
----
 description: Alepo Java Code Formatting Rules
-globs:
-  - "**/*.java"
-alwaysApply: true
+globs: "**/src/main/java/com/alepo/**/*.java"
+alwaysApply: false
 ---
 
 # Indentation size should be 4 spaces
@@ -78,6 +72,4 @@ level: info
 # No space between empty parentheses in method declarations and calls
 pattern: '\\(\\s*\\)'
 message: "Do not insert spaces between empty parentheses in method declarations and calls."
-
-
 level: info

@@ -1,13 +1,7 @@
 ---
-description:
+description: Coding Rules For JSP
 globs: *.jsp
 alwaysApply: false
----
----
-description: JSP Coding Guidelines
-globs:
-  - "**/*.jsp"
-alwaysApply: true
 ---
 
 # Use external CSS files for styling in JSP

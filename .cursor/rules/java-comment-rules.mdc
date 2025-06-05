@@ -1,13 +1,7 @@
 ---
-description:
-globs: *.java
-alwaysApply: false
----
----
 description: Java Commenting Guidelines
-globs:
-  - "**/*.java"
-alwaysApply: true
+globs: **/src/main/java/com/alepo/**/*.java
+alwaysApply: false
 ---
 
 # Ensure methods have Javadoc comments with business logic explanation
@@ -49,7 +43,6 @@ level: info
 pattern: '@author'
 message: "Ensure all class and interface Javadoc comments include an @author tag."
 level: info
-
 
 
 
