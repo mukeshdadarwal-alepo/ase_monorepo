@@ -1,0 +1,35 @@
+---
+description: Coding Rules For JSP
+globs: *.jsp
+alwaysApply: false
+---
+
+# Use external CSS files for styling in JSP
+pattern: '<style>'
+message: "Use external CSS files for styling to maintain a clean JSP."
+level: info
+
+# Do not use tables for layout in JSP
+pattern: '<table|<tr|<td'
+message: "Do not use <table>, <tr>, or <td> tags for layout purposes. Use div, CSS Flexbox, or Grid."
+level: info
+
+# Place JavaScript at the bottom of JSP or in external files
+pattern: '<script>'
+message: "Place JavaScript code in external files or at the bottom of the JSP to improve loading performance."
+level: info
+
+# Specify error pages in JSP
+pattern: '<%@ page '
+message: "Specify error pages to handle exceptions gracefully using errorPage attribute."
+level: info
+
+# Use portlet tag library for portlet-specific actions
+pattern: '<portlet:'
+message: "Use portlet tag library for portlet-specific actions in JSP."
+level: info
+
+# Combine resources to minimize server requests
+pattern: '<link.*\\.css|<script.*\\.js'
+message: "Combine CSS and JavaScript resources to reduce the number of server requests."
+level: info
