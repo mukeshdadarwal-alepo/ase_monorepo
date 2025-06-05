@@ -4,32 +4,387 @@ globs: *.jsp
 alwaysApply: false
 ---
 
-# Use external CSS files for styling in JSP
-pattern: '<style>'
-message: "Use external CSS files for styling to maintain a clean JSP."
-level: info
+## 1. Taglib Declaration
+Always include these taglib declarations at the top of your JSP files (typically in init.jsp):
+```jsp
+<%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
+<%@ taglib uri="http://www.alepo.com/alepodatatable" prefix="alepo-datatable"%>
+```
 
-# Do not use tables for layout in JSP
-pattern: '<table|<tr|<td'
-message: "Do not use <table>, <tr>, or <td> tags for layout purposes. Use div, CSS Flexbox, or Grid."
-level: info
+## 2. Alepo Core Taglib (`alepo-core`)
 
-# Place JavaScript at the bottom of JSP or in external files
-pattern: '<script>'
-message: "Place JavaScript code in external files or at the bottom of the JSP to improve loading performance."
-level: info
+### 2.1 Role-Based Access Control
+The core taglib automatically applies role-based permissions to form fields based on:
+- User roles from Liferay
+- Field permissions stored in `PortletFieldsTable` and `PortletFieldsPermission` tables
+- Permission levels: `E` (Editable), `R` (Read-only), `H` (Hidden)
 
-# Specify error pages in JSP
-pattern: '<%@ page '
-message: "Specify error pages to handle exceptions gracefully using errorPage attribute."
-level: info
+### 2.2 Available Tags
 
-# Use portlet tag library for portlet-specific actions
-pattern: '<portlet:'
-message: "Use portlet tag library for portlet-specific actions in JSP."
-level: info
+#### Input Fields
+```jsp
+<!-- Basic input with automatic role-based access -->
+<alepo-core:input name="fieldName" value="<%=variable%>" />
 
-# Combine resources to minimize server requests
-pattern: '<link.*\\.css|<script.*\\.js'
-message: "Combine CSS and JavaScript resources to reduce the number of server requests."
-level: info
+<!-- With additional attributes -->
+<alepo-core:input 
+    id="systemUserFirstName" 
+    name="firstName" 
+    value="<%=user.getFirstName()%>"
+    class="form-control required"
+    maxlength="50" />
+```
+
+#### Password Fields
+```jsp
+<alepo-core:password name="password" id="passwordId" class="required" />
+```
+
+#### Textarea
+```jsp
+<alepo-core:textarea 
+    name="description" 
+    value="<%=description%>"
+    rows="5" 
+    cols="50" />
+```
+
+#### Select Dropdown
+```jsp
+<alepo-core:select name="status" id="statusSelect" class="form-control">
+    <option value="active">Active</option>
+    <option value="inactive">Inactive</option>
+</alepo-core:select>
+```
+
+#### Configuration Select (System Configurations)
+```jsp
+<alepo-core:configselect 
+    name="configValue" 
+    configGroup="GROUP_NAME"
+    configKey="KEY_NAME" />
+```
+
+#### Checkbox
+```jsp
+<alepo-core:check 
+    name="isActive" 
+    checked="<%=user.isActive()%>"
+    value="true" />
+```
+
+#### Radio Button
+```jsp
+<alepo-core:radio 
+    name="gender" 
+    value="M" 
+    checked="<%=gender.equals('M')%>" />
+```
+
+#### Button
+```jsp
+<alepo-core:button 
+    id="add-button" 
+    languageKey="ADD_USER" 
+    iconClass="fa-solid fa-plus btn-icon" 
+    onClick="addUser();" />
+```
+
+#### Submit Button
+```jsp
+<alepo-core:submit 
+    class="save-button" 
+    languageKey="SAVE" 
+    iconClass="fa-solid fa-floppy-disk btn-icon"
+    dependson="save" />
+```
+
+#### Message (i18n)
+```jsp
+<alepo-core:message key="USER_NAME" />
+```
+
+#### Container Elements with Dependencies
+```jsp
+<!-- Div that shows/hides based on dependency -->
+<alepo-core:div dependson="showAdvanced">
+    Advanced options content...
+</alepo-core:div>
+
+<!-- Table elements -->
+<alepo-core:tr>
+    <alepo-core:td>Cell content</alepo-core:td>
+</alepo-core:tr>
+
+<!-- Lists -->
+<alepo-core:ul dependson="showList">
+    <alepo-core:li>Item 1</alepo-core:li>
+    <alepo-core:li>Item 2</alepo-core:li>
+</alepo-core:ul>
+```
+
+### 2.3 Key Features
+
+#### Dynamic Attributes
+All tags support dynamic attributes through JSP's dynamic-attributes feature:
+```jsp
+<alepo-core:input 
+    name="email" 
+    data-validation="email" 
+    placeholder="Enter email" />
+```
+
+#### Namespace Support
+Tags automatically prepend Liferay portlet namespace to form field names:
+```jsp
+<!-- This will render as <portlet:namespace/>fieldName -->
+<alepo-core:input name="fieldName" />
+```
+
+#### Role-Based Visibility Helper Methods
+Use these helper methods (from init_RoleBasedAccess.jsp):
+```jsp
+<%
+// Check if field should be shown
+boolean showField = isShowable("fieldName");
+
+// Get display CSS
+String displayStyle = getDisplay("fieldName");
+
+// Check if field is readonly
+boolean isReadonly = getReadonly("fieldName");
+
+// Check if field is required
+String requiredClass = getRequiredClass("fieldName");
+%>
+```
+
+## 3. Alepo DataTable Taglib (`alepo-datatable`)
+
+### 3.1 Basic DataTable Usage
+```jsp
+<alepo-datatable:datatable 
+    tableIdentifier="userTable"
+    entityClass="<%=User.class.getName()%>"
+    languageKeyPrefix="USER"
+    datatableColumns="userId,screenName,firstName,lastName,email"
+    queryId="user.list"
+    sAjaxSource="<%=resourceURL.toString()%>"
+    processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+    addVisible="true"
+    deleteVisible="true">
+</alepo-datatable:datatable>
+```
+
+### 3.2 Advanced Features
+
+#### Search Configuration
+```jsp
+<alepo-datatable:datatable
+    searchColumns="screenName,firstName,email,[d]createDate"
+    ...>
+    <!-- Search column with predefined values -->
+    <searchColumnValues columnName="status">
+        =Select,0=Active,5=Inactive
+    </searchColumnValues>
+    
+    <!-- Multi-select search -->
+    <searchColumnValues columnName="roleId">
+        [multiselect]=All,<%
+        for (String role : roles) {
+            out.print(role.getId() + "=" + role.getName() + ",");
+        }
+        %>
+    </searchColumnValues>
+</alepo-datatable:datatable>
+```
+
+#### Custom Column Rendering
+```jsp
+<alepo-datatable:datatable ...>
+    <!-- Custom render for column index 2 -->
+    <fnrender columnIndex="2">
+        return '<a href="javascript:;" onclick="editUser('+row['userId']+')">'+row['screenName']+'</a>';
+    </fnrender>
+    
+    <!-- Status column rendering -->
+    <fnrender columnIndex="3">
+        if(row['status'] == 0) return '<span class="active">Active</span>';
+        else return '<span class="inactive">Inactive</span>';
+    </fnrender>
+</alepo-datatable:datatable>
+```
+
+#### Action Buttons
+```jsp
+<alepo-datatable:datatable ...>
+    <actionHTML>
+        <alepo-core:button 
+            id="import-button" 
+            languageKey="IMPORT_USERS" 
+            iconClass="fa-solid fa-file-import btn-icon" 
+            onClick="openImportPopup();" />
+        <alepo-core:button 
+            id="export-button" 
+            languageKey="EXPORT_USERS" 
+            iconClass="fa-solid fa-file-export btn-icon" 
+            onClick="exportData();" />
+    </actionHTML>
+</alepo-datatable:datatable>
+```
+
+### 3.3 DataTable Attributes
+
+#### Required Attributes
+- `tableIdentifier`: Unique identifier for the table
+- `entityClass`: Full class name of the entity
+- `languageKeyPrefix`: Prefix for i18n keys
+- `datatableColumns`: Comma-separated list of columns
+
+#### Optional Attributes
+- `queryId`: Database query identifier
+- `sAjaxSource`: URL for AJAX data source
+- `processorClass`: Class to process data
+- `searchColumns`: Columns available for search
+- `hiddenColumnsIndex`: Comma-separated indices of hidden columns
+- `sortedColumnIndex`: Comma-separated indices of sortable columns
+- `addVisible`: Show add button (true/false)
+- `deleteVisible`: Show delete button (true/false)
+- `enableImportExport`: Enable import/export functionality
+- `addMvcPath`: JSP path for add form
+- `updateMvcPath`: JSP path for update form
+- `addUpdateWithPopup`: Open forms in popup (true/false)
+- `popupWidthHeight`: Popup dimensions (e.g., "800,600")
+- `beforecallbackfunction`: JavaScript function to call before data load
+- `afterCallBackFunction`: JavaScript function to call after data load
+- `dateRangeRestriction`: Restrict date range in search
+
+### 3.4 Column Format Specifiers
+- `[d]columnName`: Date column (enables date picker in search)
+- `table.alias@displayName`: Use alias for display
+- `table.group_concat(column)`: Group concatenation
+
+## 4. Best Practices
+
+### 4.1 Form Development
+1. Always use alepo-core tags for form fields to ensure role-based access
+2. Include validation classes (required, email, phoneNumbers, etc.)
+3. Use proper naming conventions that match backend expectations
+4. Implement client-side validation with jQuery Validator
+
+### 4.2 DataTable Development
+1. Define clear column identifiers that match database fields
+2. Use fnrender for custom formatting instead of server-side processing
+3. Implement proper search columns for user convenience
+4. Use appropriate language keys for internationalization
+
+### 4.3 Role-Based Access
+1. Configure field permissions in the database before deployment
+2. Test with different user roles to ensure proper visibility
+3. Use helper methods to check field visibility in conditional logic
+4. Document role requirements for each field
+
+### 4.4 JavaScript Integration
+```javascript
+// Form submission with AJAX
+makeAjaxSubmit('formId', isCreate, showSuccessMessage);
+
+// Modal popup for forms
+modalPopup('Title', 'url', width, height);
+
+// DataTable refresh
+oTableIdentifier.draw(true);
+
+// Custom validation
+jQuery.validator.addMethod("customRule", function(value, element) {
+    // validation logic
+}, "Error message");
+```
+
+## 5. Common Patterns
+
+### 5.1 Form with Role-Based Fields
+```jsp
+<form id="userForm" action="<%=actionURL%>" method="POST">
+    <div class="row">
+        <div class="col-md-6">
+            <label><alepo-core:message key="USERNAME"/></label>
+            <alepo-core:input name="username" class="required" />
+        </div>
+        <div class="col-md-6">
+            <label><alepo-core:message key="EMAIL"/></label>
+            <alepo-core:input name="email" class="required email" />
+        </div>
+    </div>
+    <alepo-core:submit languageKey="SAVE" iconClass="fa-save" />
+</form>
+```
+
+### 5.2 DataTable with Search
+```jsp
+<alepo-datatable:datatable
+    tableIdentifier="oTableUsers"
+    entityClass="<%=User.class.getName()%>"
+    languageKeyPrefix="USER"
+    datatableColumns="checkbox,userId,username,email,status,createDate"
+    searchColumns="username,email,status,[d]createDate"
+    queryId="users.list"
+    sAjaxSource="<%=resourceURL.toString()%>"
+    processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+    addVisible="true"
+    deleteVisible="true"
+    hiddenColumnsIndex="1">
+    <searchColumnValues columnName="status">
+        =All,0=Active,5=Inactive
+    </searchColumnValues>
+    <fnrender columnIndex="2">
+        return editURL(row['userId'], row['username']);
+    </fnrender>
+</alepo-datatable:datatable>
+```
+
+## 6. Troubleshooting
+
+### Common Issues
+1. **Fields not showing**: Check role permissions in database
+2. **Namespace issues**: Ensure proper portlet namespace usage
+3. **DataTable not loading**: Verify AJAX URL and query ID
+4. **Validation not working**: Check jQuery Validator initialization
+
+### Debug Tips
+1. Check browser console for JavaScript errors
+2. Verify role-based access with `console.log(portletMapClass)`
+3. Use browser network tab to debug AJAX calls
+4. Check server logs for query execution errors
+
+## 7. Migration Guide
+
+When migrating from standard HTML to Alepo tags:
+1. Replace `<input>` with `<alepo-core:input>`
+2. Replace `<select>` with `<alepo-core:select>`
+3. Replace `<button type="submit">` with `<alepo-core:submit>`
+4. Add role-based access configuration in database
+5. Test thoroughly with different user roles
+
+## 8. Security Considerations
+
+1. Always validate input on server side
+2. Use proper escaping for XSS prevention
+3. Implement CSRF protection in forms
+4. Validate role permissions on server side
+5. Sanitize data before display in datatables
+
+## 9. Performance Tips
+
+1. Use server-side processing for large datasets
+2. Implement pagination for better performance
+3. Cache role permissions in session
+4. Minimize fnrender complexity
+5. Use column visibility to reduce initial load
+
+## 10. References
+
+- Alepo taglib source: `/modules/liferay-extension/core-taglib`
+- DataTable taglib source: `/modules/liferay-extension/datatable-taglib`
+- Example implementations: `/modules/liferay-extension-web/src/main/webapp/`
+- Role configuration: Database tables `PortletFieldsTable` and `PortletFieldsPermission`
