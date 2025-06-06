@@ -257,28 +257,32 @@
 				</div>
 			</div>
 			<% } %>
-			<div class="col-md-6 pb-2 myaccount departments">
-				<%			                        
-				List<UserGroup> userGroups  = UserGroupLocalServiceUtil.getUserGroups(0, UserGroupLocalServiceUtil.getUserGroupsCount());
+			<!-- In the departments section, change the select name from userGroupsSearchContainerPrimaryKeys to department -->
+
+            <div class="col-md-6 pb-2 myaccount departments">
+            	<%
+            	List<UserGroup> userGroups = UserGroupLocalServiceUtil.getUserGroups(0, UserGroupLocalServiceUtil.getUserGroupsCount());
                 %>
-				<div class="row">
-					<label>
+            	<div class="row">
+            		<label>
                            <alepo-core:message key="SYSUSERGROUPS" />
                     </label>
-				</div>
-				<div class="row input-group" style="max-width: 97%;">
-					<select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys"  id="userGroupsSearchContainerPrimaryKeys" multiple="multiple" class="" style="max-width: 96%;" >
+            	</div>
+            	<div class="row input-group" style="max-width: 97%;">
+            		<select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys" id="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys" multiple="multiple" class="multiSelect" style="max-width: 96%;">
                            <%for (UserGroup group : userGroups) {
                               String selected = "";
                               if(userDepartementSet.contains(group.getUserGroupId())){
                               	selected = "selected=selected";
                               }
                               %>
-                           <option value="<%=group.getUserGroupId() %>" <%=selected %>><%=group.getName() %></option>
+                           <option value="<%=group.getUserGroupId() %>" optionval="<%=group.getName() %>" <%=selected %>><%=group.getName() %></option>
                            <%} %>
                     </select>
-				</div>
-			</div>
+                    <input type="hidden" name="<portlet:namespace/>department" id="<portlet:namespace/>department" />
+                    <input type="hidden" name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys_hidden" class="required" />
+            	</div>
+            </div>
 			<div class="col-md-6 pb-2 myaccount" style="display: none">
 				<%			
 				List<Group> groups  = GroupLocalServiceUtil.getGroups(0, GroupLocalServiceUtil.getGroupsCount());
@@ -694,12 +698,43 @@ jQuery(
                     selectData: Liferay.Address.getCountries,
                     selectCallback: function(list, value) {
                         if (list && list.length > 0) {
+                            // Multiple attempts to set the country selection and name
                             setTimeout(function() {
                                 var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
-                                if (countrySelect) {
-                                    updateCountryAndRegion(countrySelect);
+                                var countryId = "<%=selecteUserAddress.getCountryId() %>";
+
+                                // First, try to select the country by value
+                                if (countryId && countryId !== "0" && countryId !== "") {
+                                    $(countrySelect).val(countryId);
+
+                                    // Then update the hidden field with the display name
+                                    if (countrySelect.selectedIndex > 0) {
+                                        var selectedOption = countrySelect.options[countrySelect.selectedIndex];
+                                        $("#<portlet:namespace/>countryName").val(selectedOption.text);
+
+                                        // Trigger change to ensure state dropdown updates
+                                        $(countrySelect).trigger('change');
+                                    }
                                 }
-                            }, 100);
+                            }, 200);
+
+                            // Additional fallback attempt
+                            setTimeout(function() {
+                                var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
+                                var countryId = "<%=selecteUserAddress.getCountryId() %>";
+
+                                if (countryId && countryId !== "0" && countryId !== "" && countrySelect.selectedIndex <= 0) {
+                                    // Force selection again if it didn't work the first time
+                                    for (var i = 0; i < countrySelect.options.length; i++) {
+                                        if (countrySelect.options[i].value == countryId) {
+                                            countrySelect.selectedIndex = i;
+                                            $("#<portlet:namespace/>countryName").val(countrySelect.options[i].text);
+                                            $(countrySelect).trigger('change');
+                                            break;
+                                        }
+                                    }
+                                }
+                            }, 500);
                         }
                         return list;
                     }
@@ -712,10 +747,18 @@ jQuery(
                     selectData: Liferay.Address.getRegions,
                     selectCallback: function(list, value) {
                         if (list && list.length > 0) {
+                            // Set the state name after population
                             setTimeout(function() {
                                 var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
-                                if (stateSelect) {
-                                    updateStateName(stateSelect);
+                                var regionId = "<%=selecteUserAddress.getRegionId() %>";
+
+                                if (regionId && regionId !== "0" && regionId !== "") {
+                                    $(stateSelect).val(regionId);
+
+                                    if (stateSelect.selectedIndex > 0) {
+                                        var selectedOption = stateSelect.options[stateSelect.selectedIndex];
+                                        $("#<portlet:namespace/>stateName").val(selectedOption.text);
+                                    }
                                 }
                             }, 100);
                         }
@@ -725,35 +768,52 @@ jQuery(
             ]
         );
 
-        // Initial population of country and state names
+        // Additional initialization to ensure values are set
         setTimeout(function() {
-            var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
-            var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
-            if (countrySelect) {
-                updateCountryAndRegion(countrySelect);
-            }
-            if (stateSelect) {
-                updateStateName(stateSelect);
-            }
-        }, 500);
+            initializeCountryState();
+        }, 1000);
     }
 );
 
+function initializeCountryState() {
+    var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
+    var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
+    var countryId = "<%=selecteUserAddress.getCountryId() %>";
+    var regionId = "<%=selecteUserAddress.getRegionId() %>";
+
+    // Initialize country
+    if (countrySelect && countryId && countryId !== "0" && countryId !== "") {
+        $(countrySelect).val(countryId);
+        if (countrySelect.selectedIndex > 0) {
+            var selectedCountry = countrySelect.options[countrySelect.selectedIndex];
+            $("#<portlet:namespace/>countryName").val(selectedCountry.text);
+        }
+    }
+
+    // Initialize state
+    if (stateSelect && regionId && regionId !== "0" && regionId !== "") {
+        $(stateSelect).val(regionId);
+        if (stateSelect.selectedIndex > 0) {
+            var selectedState = stateSelect.options[stateSelect.selectedIndex];
+            $("#<portlet:namespace/>stateName").val(selectedState.text);
+        }
+    }
+}
+
 function updateCountryAndRegion(selectElement) {
     var selectedOption = selectElement.options[selectElement.selectedIndex];
-    if (selectedOption && selectedOption.text !== "-- Select --") {
-        // Set the actual country name (e.g., "United States")
+    if (selectedOption && selectedOption.value && selectedOption.value !== "" && selectedOption.text !== "-- Select --") {
+        // Set the country name in the hidden field
         $("#<portlet:namespace/>countryName").val(selectedOption.text);
-        
-        // Clear state when country changes
+
+        // Clear state selection when country changes
         $("#<portlet:namespace/>stateName").val("");
-        
-        // Trigger state dropdown update
         var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
         if (stateSelect) {
             stateSelect.selectedIndex = 0;
         }
     } else {
+        // Clear both country and state if no valid selection
         $("#<portlet:namespace/>countryName").val("");
         $("#<portlet:namespace/>stateName").val("");
     }
@@ -761,10 +821,11 @@ function updateCountryAndRegion(selectElement) {
 
 function updateStateName(selectElement) {
     var selectedOption = selectElement.options[selectElement.selectedIndex];
-    if (selectedOption && selectedOption.text !== "-- Select --") {
-        // Set the actual state name (e.g., "Alaska")
+    if (selectedOption && selectedOption.value && selectedOption.value !== "" && selectedOption.text !== "-- Select --") {
+        // Set the state name in the hidden field
         $("#<portlet:namespace/>stateName").val(selectedOption.text);
     } else {
+        // Clear state if no valid selection
         $("#<portlet:namespace/>stateName").val("");
     }
 }
@@ -843,6 +904,36 @@ function resetFormLater(){
 		});
 		
 		updatePhoneNumbers();
+		
+		// Initialize multiSelect for departments
+		$("#<portlet:namespace/>userGroupsSearchContainerPrimaryKeys").multiSelect({ 
+			oneOrMoreSelected: '*',
+			showTooltip: true,
+			noneSelected: 'Select options',
+			selectedList: true,
+			selectedText: function(numChecked, numTotal, checkedItems) {
+				return numChecked + ' departments selected';
+			},
+			onSelect: function() {
+				updateDepartmentValues();
+			},
+			onDeselect: function() {
+				updateDepartmentValues();
+			},
+			onCreate: function() {
+				// Copy optionval to the generated checkboxes
+				var select = $("#<portlet:namespace/>userGroupsSearchContainerPrimaryKeys");
+				select.find("option").each(function() {
+					var value = $(this).val();
+					var optionval = $(this).attr("optionval");
+					$(".multiSelectOptions input[value='" + value + "']").attr("optionval", optionval);
+				});
+				updateDepartmentValues();
+			}
+		});
+		
+		// Initial update of department values
+		updateDepartmentValues();
 	});
 	function updatePhoneNumbers()
 	{
@@ -898,8 +989,7 @@ function resetFormLater(){
 	}
 	
 	 function saveCustomerForm(){
-
-		//update values of multiselect	
+		//update values of multiselect
 		$(".populateIpAddress").each(function(){
 			if($(this).val()!=""){
 				$("[name="+$(this).attr("id")+"]").val("[ip]"+$(this).val());		
@@ -936,27 +1026,26 @@ function resetFormLater(){
 		}
 		
 		// Update country and state names
-		var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
-		var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
-		
-		if (countrySelect) {
-			var selectedCountry = countrySelect.options[countrySelect.selectedIndex];
-			if (selectedCountry && selectedCountry.text !== "-- Select --") {
-				$("[name=<portlet:namespace/>country]").val(selectedCountry.text);
-			} else {
-				$("[name=<portlet:namespace/>country]").val("");
-			}
-		}
-		
-		if (stateSelect) {
-			var selectedState = stateSelect.options[stateSelect.selectedIndex];
-			if (selectedState && selectedState.text !== "-- Select --") {
-				$("[name=<portlet:namespace/>state]").val(selectedState.text);
-			} else {
-				$("[name=<portlet:namespace/>state]").val("");
-			}
-		}
+       var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
+       var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
 
+       if (countrySelect && countrySelect.selectedIndex > 0) {
+           var selectedCountry = countrySelect.options[countrySelect.selectedIndex];
+           if (selectedCountry && selectedCountry.text !== "-- Select --") {
+               $("#<portlet:namespace/>countryName").val(selectedCountry.text);
+           }
+       }
+
+       if (stateSelect && stateSelect.selectedIndex > 0) {
+           var selectedState = stateSelect.options[stateSelect.selectedIndex];
+           if (selectedState && selectedState.text !== "-- Select --") {
+               $("#<portlet:namespace/>stateName").val(selectedState.text);
+           }
+       }
+
+		// Final update of department values before submit
+		updateDepartmentValues();
+		
 		return true;
 	}
 
@@ -1030,6 +1119,21 @@ function resetFormLater(){
 				}
 			});		 
 		}
+	}
+
+	function updateDepartmentValues() {
+		var selectedNames = [];
+		
+		// Get selected department names from the rendered checkboxes
+		$(".multiSelectOptions label.checked input[type='checkbox']").not('.selectAll').each(function() {
+			var optionval = $(this).attr('optionval');
+			if (optionval) {
+				selectedNames.push(optionval);
+			}
+		});
+		
+		// Set the department names
+		$("[name='<portlet:namespace/>department']").val(selectedNames.join(","));
 	}
 </script>
 <style type="text/css">

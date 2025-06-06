@@ -137,6 +137,9 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             }else if (cmd.equals("addSystemUser"))
             {
                 return super.processSpecific(req, url, entity);
+            }else if (cmd.equals("updateSystemUser"))
+            {
+                return super.processSpecific(req, url, entity);
             }
             else
             {
