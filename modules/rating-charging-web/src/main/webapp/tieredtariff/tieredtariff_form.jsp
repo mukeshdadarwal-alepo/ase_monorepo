@@ -45,9 +45,18 @@
 	var recId = <%=recordId%>
 	jQuery(document).ready(function()
 	{
-		
+		document.getElementById('tierUnit').addEventListener('change', validateTierFields);
+        document.querySelector('input[name="tier"]').addEventListener('keyup', validateTierFields);
 	 	makeAjaxSubmit('alepo-tieredtariff-fm', false,true);
 	 	resetfield();
+
+	 	$('#alepo-tieredtariff-fm').on('submit', function(e) {
+            if (!validateTierFields()) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                return false;
+            }
+        });
 	});
 	
 	function resetfield() 
@@ -59,19 +68,36 @@
 	    }
 	}
 	
-	function onSuccessExecute(data) 
+	function onSuccessExecute(data)
 	{
 		var boundary=$('#alepo-tieredtariff-list');
-		// if(data.statusCode == 0)
-		// {
-			// $(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-		// }else{
-			// $(boundary).before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
-		// }
+		if(data.statusCode == 0)
+		{
+			$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+		}else{
+			$(boundary).before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
+		}
 		$('.response').fadeOut(3000);
-		parent.oTableTieredTariff.draw(true);
-	    $("#cancel-button").click();
+
+        setTimeout(function() {
+            parent.oTableTieredTariff.draw(true);
+            $("#cancel-button").click();
+        }, 3000);
 	}
+
+	function validateTierFields() {
+        const tierUnit = document.getElementById('tierUnit').value;
+        const tierValue = document.querySelector('input[name="tier"]').value;
+        const errorDiv = document.getElementById('tier-error');
+
+        if (!tierUnit || !tierValue.trim()) {
+            errorDiv.style.display = 'block';
+            return false;
+        } else {
+            errorDiv.style.display = 'none';
+            return true;
+        }
+    }
 </script>
 <alepo-core:div class="container-fluid">
 <form id="alepo-tieredtariff-fm" name="fm" action="<%=actionURL%>" method="POST" >
@@ -101,12 +127,15 @@
 								<alepo-core:select name="tierUnit" id="tierUnit" class="w-100 mr-2 append-right" >
 									<option value="">Select</option>
 									<c:forEach items="${unitTypesMap}" var="entryunitTypes">
-									<option value="${entryunitTypes.key}" <c:out value="${tierUnit == entryunitTypes.key?'selected':''}" />>${entryunitTypes.value}</option>
+									<option value="${entryunitTypes.key}">${entryunitTypes.value}</option>
 									</c:forEach>
 								</alepo-core:select>
 						</alepo-core:div>
-							<input type="text" name="tier" value="${tier}" class="tier digits mr-3 prepend-left required" size="9"/>
+							<input type="text" name="tier" value="${tier}" class="tier digits mr-3 prepend-left" size="9"/>
 					</alepo-core:div>
+					<alepo-core:div class="error-message" id="tier-error" style="display:none; color:#da1414 !important; font-weight: bold; margin:5px;">
+                        This field is required.
+                    </alepo-core:div>
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
@@ -154,13 +183,13 @@
 						
 	<alepo-core:div class="actions alepo-card-footer mx-2">
 	<%	if(recordId == 0L){ %>
-		<alepo-core:submit id="save-button"  languageKey="SAVE" dependson="save-tieredtariff-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+		<alepo-core:submit id="save-button"  languageKey="SAVE" dependson="save-tieredtariff-button" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateTierFields();"/>
 		<button type="button" id="reset-button" onclick="resetForm('alepo-tieredtariff-fm');">
           <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
         </button>
 	<%	} 
 	else {%>
-		<alepo-core:submit id="save-button"  languageKey="UPDATE" dependson="update-tieredtariff-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+		<alepo-core:submit id="save-button"  languageKey="UPDATE" dependson="update-tieredtariff-button" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateTierFields();"/>
 	<%} %>
 		<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);">
           <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
