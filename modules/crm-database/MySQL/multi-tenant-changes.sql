@@ -45,43 +45,38 @@ UPDATE customfieldsentity SET enabled = 0 WHERE entityName = 'Subscriber' AND fi
 UPDATE customfieldsentity SET enabled = 0 WHERE entityName = 'SubscriberDetail' AND fieldname not IN ('CUSTOMINFO1','CUSTOMINFO2');
 
 CREATE TABLE webhook_config (
-	webhookConfigId BIGINT(20) NOT NULL,
-	companyId BIGINT(20) NULL DEFAULT 0,
-	createDate DATETIME NULL DEFAULT NULL COMMENT 'Users Start Date.',
-	modifiedDate DATETIME NULL DEFAULT NULL COMMENT 'Users Start Date.',
-	name VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
-	description VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
-	eventType VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
-	url VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
-	httpMethod VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
-	active TINYINT(1) NULL DEFAULT NULL,
-	executionOrder BIGINT(20) NULL DEFAULT NULL,
-	async SMALLINT(6) NULL DEFAULT NULL,
-	secret varchar(1045) DEFAULT NULL,
-	httpBody varchar(4096) DEFAULT NULL,
-	PRIMARY KEY (webhookConfigId) USING BTREE,
-	UNIQUE INDEX uk_webhook_config (companyId,eventType, httpMethod, executionOrder) USING BTREE
+  webhookConfigId bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'Primary key for webhook configuration',
+  companyId bigint(20) DEFAULT 0 COMMENT 'Company identifier',
+  createDate datetime DEFAULT NULL COMMENT 'Record creation timestamp',
+  modifiedDate datetime DEFAULT NULL COMMENT 'Record last modified timestamp',
+  name varchar(255) DEFAULT NULL COMMENT 'Webhook configuration name',
+  description varchar(255) DEFAULT NULL COMMENT 'Webhook configuration description',
+  eventType varchar(255) DEFAULT NULL COMMENT 'Type of event that triggers the webhook',
+  url varchar(255) DEFAULT NULL COMMENT 'Target URL for webhook execution',
+  httpMethod varchar(50) DEFAULT NULL COMMENT 'HTTP method for webhook request (GET, POST, PUT, DELETE)',
+  active tinyint(1) DEFAULT NULL COMMENT 'Flag indicating if webhook is active (1) or inactive (0)',
+  executionOrder bigint(20) DEFAULT NULL COMMENT 'Order of execution when multiple webhooks exist for same event',
+  async smallint(6) DEFAULT NULL COMMENT 'Flag indicating if webhook should execute asynchronously',
+  secret varchar(1045) DEFAULT NULL COMMENT 'Secret key for webhook authentication/validation',
+  httpBody varchar(4096) DEFAULT NULL COMMENT 'HTTP request body content for webhook',
+  PRIMARY KEY (webhookConfigId) USING BTREE,
+  UNIQUE KEY IDX_WEBHOOK_CONFIG_UNIQUE (companyId, eventType, httpMethod, executionOrder) USING BTREE
 );
 
 CREATE TABLE webhook_parameter (
-    webhookParameterId BIGINT PRIMARY KEY,
-    -- Audit fields
-    companyId BIGINT default 0,
-    createDate TIMESTAMP,
-    modifiedDate TIMESTAMP,
-    -- Foreign key
-    webhookConfigId BIGINT,
-    -- Other fields
-    name VARCHAR(255),
-    value VARCHAR(255),
-    type VARCHAR(50), -- header, query, body
-    -- Unique constraint
-    CONSTRAINT uk_webhook_parameter UNIQUE (companyId, webhookConfigId, name)
+  webhookParameterId bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'Primary key for webhook parameter',
+  companyId bigint(20) DEFAULT 0 COMMENT 'Company identifier',
+  createDate timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT 'Record creation timestamp with auto-update',
+  modifiedDate timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' COMMENT 'Record last modified timestamp',
+  webhookConfigId bigint(20) DEFAULT NULL COMMENT 'Foreign key reference to webhook_config table',
+  name varchar(255) DEFAULT NULL COMMENT 'Parameter name',
+  value varchar(255) DEFAULT NULL COMMENT 'Parameter value',
+  type varchar(50) DEFAULT NULL COMMENT 'Parameter type (header, query, body, etc.)',
+  PRIMARY KEY (webhookParameterId),
+  UNIQUE KEY IDX_WEBHOOK_PARAMETER_UNIQUE (companyId, webhookConfigId, name),
+  KEY IDX_WEBHOOK_PARAMETER_CONFIG_ID (webhookConfigId),
+  KEY IDX_WEBHOOK_PARAMETER_CONFIG_TYPE (webhookConfigId, type)
 );
-
--- Index for finder methods (optional but recommended)
-CREATE INDEX idx_webhook_parameter_config_id ON webhook_parameter(webhookConfigId);
-CREATE INDEX idx_webhook_parameter_w_t ON webhook_parameter(webhookConfigId, type);
 
 INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'WEBHOOKS.LIST', 'SELECT 1 FROM webhook_config P WHERE P.companyId = ${CompanyId} AND 1=1', 'ALL', NULL, 0);
 
