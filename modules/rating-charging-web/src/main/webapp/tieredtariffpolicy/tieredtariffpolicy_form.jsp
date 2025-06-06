@@ -57,8 +57,8 @@
 	 	makeAjaxSubmit('alepo-tieredtariffpolicy-fm', false,true);
 	});
 
-	function onSuccessExecute(data) 
-	{	
+	function onSuccessExecute(data)
+	{
 		var tieredTariffPolicyIndex = data.entity.TieredTariffPolicyIndex;
 	    $("#tieredTariffPolicyIndex").val(tieredTariffPolicyIndex);
 		jQuery("label[for='tieredTariffPolicy']").html($("#tieredTariffPolicyName").val());
@@ -236,10 +236,10 @@
 	<alepo-core:div class="row">
 		<alepo-core:div class="col-md-6 pb-2">
 			<% if(recordId != 0L) { %>
-				&nbsp;&nbsp;<b><alepo-core:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" /></b>:&nbsp;<label><%=tieredTariffPolicy.getName()%></label>
-			<% } else { %>
-				&nbsp;&nbsp;<b><alepo-core:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" /></b>:&nbsp;<label for="tieredTariffPolicy"></label>
-			<% } %>
+                &nbsp;&nbsp;<label style="font-size:14px !important;"><alepo-core:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" />:&nbsp;<%=tieredTariffPolicy.getName()%></label>
+            <% } else { %>
+                &nbsp;&nbsp;<label style="font-size:14px !important;"><alepo-core:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" />:&nbsp;</label><label for="tieredTariffPolicy"></label>
+            <% } %>
 		</alepo-core:div>
 	</alepo-core:div>
 </alepo-core:div>
