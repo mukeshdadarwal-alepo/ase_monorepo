@@ -215,6 +215,7 @@ public class InventoryRepoHistoryAdvice
     {
         String username = getUsername();
         InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
+        long companyId = CompanyThreadLocal.getCompanyId();
         final InventoryRepository refreshInventoryRepository = refreshInventoryRepo(inventoryRepository.getInventoryItem());
         if (refreshInventoryRepository != null)
         {
@@ -233,6 +234,7 @@ public class InventoryRepoHistoryAdvice
                 {
                     try
                     {
+                        CompanyThreadLocal.setCompanyId(companyId);
                         writeInventoryRepoHistory(refreshInventoryRepository, null, username, null);
                     }
                     catch (Exception e)
@@ -558,6 +560,7 @@ public class InventoryRepoHistoryAdvice
             pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.deleteInventoryRepository(..))")
     public void deleteInventoryRepoHistory(JoinPoint jp)
     {
+        long companyId = CompanyThreadLocal.getCompanyId();
         (new Thread(Thread.currentThread().getName() + " -InventoryRepoHistoryAdvice-ExecutorThread")
         {
 
@@ -572,6 +575,7 @@ public class InventoryRepoHistoryAdvice
             {
                 try
                 {
+                    CompanyThreadLocal.setCompanyId(companyId);
                     InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
                     DynamicQuery query = InventoryRepositoryHistoryLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("inventoryRepositoryIndex").eq(inventoryRepository.getInventoryRepositoryIndex()));
