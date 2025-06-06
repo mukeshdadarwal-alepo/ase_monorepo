@@ -1,7 +1,10 @@
+# IMPORTANT: Do NOT ignore the source code
+!/modules
+!/modules/**
+
 bin
 dist
 node_modules
-.gitignore
 *.log
 .git
 .blade.properties
@@ -9,15 +12,18 @@ node_modules
 .eclipse-pmd
 .gitignore
 .gradle
+gradle
 .project
 .settings
 .specstory
 build
 bundles
 configs
+codequality
 *.sh
 *.txt
 libs
 platform.bndrun
 release.properties
 **/*.csv
+.jar
