@@ -298,7 +298,7 @@
                                     </alepo-core:span>
                                 </div>
                                 <div class="row">
-                                    <alepo-core:input id="webId" name="webId" maxchars="75" class="form-control required" />
+                                    <alepo-core:input id="webId" name="webId" maxchars="75" class="form-control required" pattern="[a-zA-Z0-9]+" title="Invalid format: Only alphanumeric values are allowed." />
                                 </div>
                             </c:otherwise>
                         </c:choose>
