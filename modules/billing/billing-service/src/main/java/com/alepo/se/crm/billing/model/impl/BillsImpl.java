@@ -43,7 +43,7 @@ public class BillsImpl extends BillsBaseImpl
     {
         if (super.getCreateDate() != null)
         {
-            return DateParserHelper.getInstance().getFormattedDateTime(super.getCreateDate());
+        	return AjaxHelper.getTenantDateTime(super.getCreateDate());
         }
         return "";
     }
