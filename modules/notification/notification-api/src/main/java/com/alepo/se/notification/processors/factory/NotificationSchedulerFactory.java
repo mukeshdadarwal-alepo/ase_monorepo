@@ -189,7 +189,7 @@ public final class NotificationSchedulerFactory
      */
     public void scheduleEvent(String eventIdentifier, String cronText, String eventProcessingClass) throws SchedulerException
     {
-        scheduleEvent(eventIdentifier, cronText, new Date(), DateUtils.addYears(AjaxHelper.getCurrentDateTime()/*new Date()*/, 40), eventProcessingClass);
+        scheduleEvent(eventIdentifier, cronText, AjaxHelper.getCurrentDateTime(), DateUtils.addYears(AjaxHelper.getCurrentDateTime(), 40), eventProcessingClass);
     }
 
 

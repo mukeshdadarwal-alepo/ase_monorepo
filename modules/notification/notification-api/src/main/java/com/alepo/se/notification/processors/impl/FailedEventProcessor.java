@@ -12,6 +12,7 @@ import com.alepo.se.notification.processors.intf.DBProcessor;
 import com.alepo.se.notification.processors.intf.EventProducerIntf;
 import com.alepo.se.notification.service.NotificationObjLocalServiceUtil;
 import com.alepo.se.notification.utils.PropertiesUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -179,7 +180,7 @@ public final class FailedEventProcessor extends Thread
      */
     private static void processFailEvent(EventProducerIntf producer)
     {
-        Date currentDate = new Date();
+        Date currentDate = AjaxHelper.getCurrentDateTime();
         /**
          * Initializes a new StringBuilder instance with default capacity. This instance
          * is used to construct strings through append operations.
