@@ -13,6 +13,8 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.AjaxHelper;
+
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -122,7 +124,7 @@ public class UnFreezeServicesProcessor extends RequestProcessorAbstract
                 subscriber = SubscriberLocalServiceUtil.getSubscriber(freezeRequests.getSubscriberIndex());
                 if (subscriber.isPrepaid())
                 {
-                    long freezePeriod = DateUtil.daysBetween(new Date(), freezeRequests.getEndFreezeDate());
+                    long freezePeriod = DateUtil.daysBetween(AjaxHelper.getCurrentDateTime(), freezeRequests.getEndFreezeDate());
                     serviceFacade.unFreezeServices(subscriber, freezeRequests, true);
                     ctx.setValue("freezePeriod", freezePeriod);
                 }

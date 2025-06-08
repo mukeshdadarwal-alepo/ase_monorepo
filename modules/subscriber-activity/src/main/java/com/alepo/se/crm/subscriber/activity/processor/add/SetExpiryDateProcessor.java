@@ -10,6 +10,8 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.AjaxHelper;
+
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -60,7 +62,7 @@ public class SetExpiryDateProcessor extends RequestProcessorAbstract
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        Date currentDate = new Date();
+        Date currentDate = AjaxHelper.getCurrentDateTime();
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         logger_.debug("subscriber startDate is:: " + subscriber.getStartDate());
         logger_.debug("subscriber billing index is:: " + subscriber.getBillingPolicyIndex());

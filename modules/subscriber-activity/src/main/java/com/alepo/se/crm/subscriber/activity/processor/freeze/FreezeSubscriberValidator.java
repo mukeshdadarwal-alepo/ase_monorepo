@@ -13,6 +13,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -132,11 +133,11 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
         {
             throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_FROMDATE);
         }
-        if (startFreezeDate.before(DateUtils.truncate(new Date(), Calendar.DATE)))
+        if (startFreezeDate.before(DateUtils.truncate(AjaxHelper.getCurrentDateTime(), Calendar.DATE)))
         {
             throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_FROMDATE);
         }
-        if (endFreezeDate.before(DateUtils.truncate(new Date(), Calendar.DATE)))
+        if (endFreezeDate.before(DateUtils.truncate(AjaxHelper.getCurrentDateTime(), Calendar.DATE)))
         {
             throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_TODATE);
         }
