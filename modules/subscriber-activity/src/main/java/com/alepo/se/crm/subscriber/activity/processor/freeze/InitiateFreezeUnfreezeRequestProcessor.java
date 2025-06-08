@@ -253,8 +253,8 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
     @SuppressWarnings("deprecation")
     private boolean checkSameDayRequest(DelegateContext ctx, Subscriber subscriber) throws PortalException, SystemException
     {
-        Date startFreezeDate = AjaxHelper.getTenantDateTimeAsDate(ctx.getStringValue("startFreezeDate"));
-        boolean samedate = DateUtils.isSameDay(startFreezeDate, AjaxHelper.getCurrentDateTime());
+        Date startFreezeDate = new Date(ctx.getStringValue("startFreezeDate"));
+        boolean samedate = DateUtils.isSameDay(startFreezeDate, new Date());
         return samedate;
     }
 }

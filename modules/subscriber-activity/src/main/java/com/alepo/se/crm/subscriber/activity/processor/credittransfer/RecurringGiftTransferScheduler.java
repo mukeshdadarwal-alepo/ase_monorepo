@@ -91,7 +91,7 @@ public class RecurringGiftTransferScheduler
      */
     private String getGiftingDate(int numberOFDayInAdvance)
     {
-        Date giftingDate = BillingHelper.getStartOfDay(AjaxHelper.getCurrentDateTime(), numberOFDayInAdvance);
+        Date giftingDate = BillingHelper.getStartOfDay(new Date(), numberOFDayInAdvance);
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
         return dateFormat.format(giftingDate);
     }

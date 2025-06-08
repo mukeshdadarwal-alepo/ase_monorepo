@@ -305,7 +305,7 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
             try
             {
                 creditLineStatement = CreditLineStatementLocalServiceUtil
-                        .getNotExpiredRecoveredCreditLine(GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex"))), true, AjaxHelper.getCurrentDateTime());
+                        .getNotExpiredRecoveredCreditLine(GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex"))), true, new Date());
                 if (creditLineStatement != null)
                 {
                     logger_.info("You already have active credit line. You cannot purchase another credit line");
