@@ -475,11 +475,11 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
         {
             logger.debug("totalDuration " + totalDuration);
             // Retrieves the current day of the month to initialize the service start day.
-            int serviceStartDay = AjaxHelper.getCurrentDateTime().getDate();
+            int serviceStartDay = new Date().getDate();
             logger.debug("service start date " + serviceStartDay);
             int serviceEndDay = servicEndDate.getDate();
             logger.debug("service end date " + serviceEndDay);
-            double differOfDays = DateUtil.daysBetween(AjaxHelper.getCurrentDateTime(), servicEndDate);
+            double differOfDays = DateUtil.daysBetween(new Date(), servicEndDate);
             logger.debug("differ Of Days " + differOfDays);
             if (differOfDays == 0)
             {

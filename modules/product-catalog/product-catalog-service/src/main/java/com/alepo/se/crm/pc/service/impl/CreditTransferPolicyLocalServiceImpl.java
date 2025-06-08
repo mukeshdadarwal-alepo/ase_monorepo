@@ -182,7 +182,7 @@ public class CreditTransferPolicyLocalServiceImpl extends CreditTransferPolicyLo
      */
     public boolean isActiveCreditTransfer(CreditTransferPolicy creditTransferPolicy) throws SystemException
     {
-        Date currentDate = AjaxHelper.getCurrentDateTime();
+        Date currentDate = new Date();
         if ((creditTransferPolicy.getEndDate() != null && currentDate.after(creditTransferPolicy.getEndDate()))
                 || (creditTransferPolicy.getStartDate() != null && currentDate.before(creditTransferPolicy.getStartDate())))
         {

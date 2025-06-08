@@ -111,7 +111,7 @@ public class PlanImpl extends PlanBaseImpl
      */
     public void checkPlanIsAvailableToPurchaseByDate() throws AlepoRollBackException
     {
-        Date currentDate = AjaxHelper.getCurrentDateTime();
+        Date currentDate = new Date();
         Date startDate = getStartDate();
         Date endDate = getEndDate();
         if (startDate != null)
@@ -138,15 +138,7 @@ public class PlanImpl extends PlanBaseImpl
         }
     }
 
-    @Override
-    public Date getStartDate() {
-    	return AjaxHelper.getTenantDateTimeAsDate(super.getStartDate());
-    }
 
-    @Override
-    public Date getEndDate() {
-    	return AjaxHelper.getTenantDateTimeAsDate(super.getEndDate());
-    }
     /**
      * Checks if the current billing policy has been withdrawn.
      *

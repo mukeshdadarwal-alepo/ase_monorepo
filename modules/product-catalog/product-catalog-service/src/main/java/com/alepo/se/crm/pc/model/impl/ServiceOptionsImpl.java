@@ -137,7 +137,7 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
     {
         if (isActive())
         {
-            Date currentDate = AjaxHelper.getCurrentDateTime();
+            Date currentDate = new Date();
             Date startDate = getStartDate();
             Date endDate = getEndDate();
             if (startDate != null)
@@ -168,14 +168,6 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
             throw new AlepoRollBackException(ProductCatalogErrorKeys.KEY_INACTIVE_SERVICEOPTION);
         }
     }
-
-	/*
-	 * @Override public Date getStartDate() { return
-	 * AjaxHelper.getTenantDateTimeAsDate(super.getStartDate()); }
-	 * 
-	 * @Override public Date getEndDate() { return
-	 * AjaxHelper.getTenantDateTimeAsDate(super.getEndDate()); }
-	 */
     
     /**
      * Fetches the credit limit token from the system.
