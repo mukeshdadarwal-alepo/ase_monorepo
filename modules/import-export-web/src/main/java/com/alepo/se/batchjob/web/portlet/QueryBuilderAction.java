@@ -6,6 +6,7 @@ import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.batchjob.importutil.TemplateContentGenerator;
 import com.alepo.se.batchjob.importutil.TemplateHelper;
 import com.alepo.se.utils.io.FileUtils;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -166,7 +167,7 @@ public class QueryBuilderAction extends GenericCRUDPortlet
 
 		StringBuilder fileNameBuilder = new StringBuilder();
 		fileNameBuilder.append(ASE_HOME).append(File.separator).append("Exportdata").append(File.separator)
-			.append(fileName.replaceAll(",", "_")).append("_").append(format.format(new Date())).append(extension);
+			.append(fileName.replaceAll(",", "_")).append("_").append(AjaxHelper.getCurrentDateTimeAsString("ddMMyyyy_HHmmssSSS")).append(extension);
 		File f = new File(fileNameBuilder.toString());
 		logger.info("Exported File Location  : " + f.getAbsoluteFile());
 		boolean skipWrittingHeaders = GetterUtil.getBoolean(ConfUtil.get("tpl.file.skipheaders"));
