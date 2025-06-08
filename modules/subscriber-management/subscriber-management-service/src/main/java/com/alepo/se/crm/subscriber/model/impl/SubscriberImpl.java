@@ -1608,7 +1608,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getLockoutTime() != null)
         {
-        	return AjaxHelper.getTenantDateTime(getLockoutTime());
+        	return AjaxHelper.getTenantDateTime(super.getLockoutTime());
 //            return DateParserHelper.getInstance().getFormattedDateTime(getLockoutTime());
         }
         return "";
@@ -1723,7 +1723,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getGracePeriodExpiration() != null)
         {
-        	return AjaxHelper.getTenantDateTime(getGracePeriodExpiration());
+        	return AjaxHelper.getTenantDateTime(super.getGracePeriodExpiration());
 //            return DateParserHelper.getInstance().getFormattedDateTime(getGracePeriodExpiration());
         }
         return "";
@@ -1743,7 +1743,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getAccountStatusDate() != null)
         {
-        	return AjaxHelper.getTenantDateTime(getAccountStatusDate());
+        	return AjaxHelper.getTenantDateTime(super.getAccountStatusDate());
  //           return DateParserHelper.getInstance().getFormattedDateTime(getAccountStatusDate());
         }
         return "";
@@ -1763,7 +1763,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getSuspendDate() != null)
         {
-        	return AjaxHelper.getTenantDateTime(getSuspendDate());
+        	return AjaxHelper.getTenantDateTime(super.getSuspendDate());
 //            return DateParserHelper.getInstance().getFormattedDateTime(getSuspendDate());
         }
         return "";
@@ -1859,6 +1859,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
         if (getStartDate() != null)
         {
 			
+        	AjaxHelper.getTenantDateTime(super.getStartDate());
         	/*
 			 * DateParserHelper dateParserHelper = DateParserHelper.getInstance(); return
 			 * dateParserHelper.getFormattedDateOnly(getStartDate());
@@ -1884,7 +1885,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
         return isPrepaid();
     }
 
-
+    
     /**
      * Checks if the subscriber is set to be billed on the anniversary of their account
      * activation. This method is used to ensure billing cycles align with the
@@ -2390,7 +2391,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
      */
     public String getPinExpiry()
     {
-        String expiryDate = PinHistoryImpl.getPinExpiry(getSubscriberIndex());
+        String expiryDate = AjaxHelper.getTenantDateTime(PinHistoryImpl.getPinExpiry(getSubscriberIndex()));
         return expiryDate;
     }
 
@@ -2406,5 +2407,24 @@ public class SubscriberImpl extends SubscriberBaseImpl
         {
             return false;
         }
+    }
+    
+    @Override
+    public Date getLastModify() {
+        return AjaxHelper.getTenantDateTimeAsDate(super.getLastModify());
+    }
+    
+	@Override
+    public Date getExpiryDate() {
+        return AjaxHelper.getTenantDateTimeAsDate(super.getExpiryDate());
+    }
+	
+    @Override
+    public Date getFirstActivationDate() {
+        return AjaxHelper.getTenantDateTimeAsDate(super.getFirstActivationDate());
+    }
+    @Override
+    public Date getStartDate() {
+    	return AjaxHelper.getTenantDateTimeAsDate(super.getStartDate());
     }
 }

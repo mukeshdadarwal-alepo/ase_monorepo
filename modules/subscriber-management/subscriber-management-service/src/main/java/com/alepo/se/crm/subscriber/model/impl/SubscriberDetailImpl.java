@@ -378,8 +378,7 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
     {
         if (super.getDateOfBirth() != null)
         {
-            DateParserHelper dateParserHelper = DateParserHelper.getInstance();
-            return dateParserHelper.getFormattedDateOnly(super.getDateOfBirth()).split(" ")[0];
+        	return AjaxHelper.getTenantDateTime(super.getDateOfBirth()).split(" ")[0];            
         }
         return "";
     }
@@ -438,6 +437,7 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         return "";
     }
 
+    
 
     /**
      * Returns a string representation of the object which includes all the relevant
