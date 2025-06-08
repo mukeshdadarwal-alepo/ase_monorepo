@@ -1855,12 +1855,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getStartDate() != null)
         {
-			
         	AjaxHelper.getTenantDateTime(super.getStartDate());
-        	/*
-			 * DateParserHelper dateParserHelper = DateParserHelper.getInstance(); return
-			 * dateParserHelper.getFormattedDateOnly(getStartDate());
-			 */
         }
         return "";
     }
