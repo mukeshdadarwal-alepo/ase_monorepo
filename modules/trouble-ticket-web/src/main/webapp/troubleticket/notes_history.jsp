@@ -17,10 +17,9 @@ List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(quer
 	<% 
 	boolean available = false;
 	String comments = StringPool.BLANK;
-	SimpleDateFormat dateFormat = new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT);
 	for(Object ticketHistory : ticketHistoryList){
 	    Object[] ticketHistoryObj=(Object[])ticketHistory;
-				Date lastModifyDate = dateFormat.parse(String.valueOf(ticketHistoryObj[3]));
+				String lastModifyDate = AjaxHelper.getTenantDateTime(String.valueOf(ticketHistoryObj[3]), AjaxHelper.DATABASE_DATE_FORMAT);
 				if (noteType.equalsIgnoreCase("internalComments")){
 					comments = String.valueOf(ticketHistoryObj[0]);
 				}
@@ -32,7 +31,7 @@ List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(quer
 %>
 				<div class="col-md-12 pb-2" >
 					<div class="row">
-						<label><%=String.valueOf(ticketHistoryObj[2]) %>&nbsp;-&nbsp;<%=AjaxHelper.formatDate(lastModifyDate)%></label>
+						<label><%=String.valueOf(ticketHistoryObj[2]) %>&nbsp;-&nbsp;<%=lastModifyDate%></label>
 					</div>
 					<div class="row">
 						<hr class="line-seperator">
