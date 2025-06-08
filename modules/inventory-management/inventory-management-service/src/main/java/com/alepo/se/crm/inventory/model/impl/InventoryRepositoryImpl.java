@@ -11,10 +11,6 @@
  */
 package com.alepo.se.crm.inventory.model.impl;
 
-import com.alepo.se.workflow.utils.AjaxHelper;
-
-import java.util.Date;
-
 /**
  * The extended model implementation for the InventoryRepository service. Represents a row
  * in the &quot;inventoryrepository&quot; database table, with each column mapped to a
@@ -41,9 +37,5 @@ public class InventoryRepositoryImpl extends InventoryRepositoryBaseImpl
     public InventoryRepositoryImpl()
     {
     }
-    
-    @Override
-    public Date getReleaseDate() {
-    	return AjaxHelper.getTenantDateTimeAsDate(super.getReleaseDate());
-    }
+
 }

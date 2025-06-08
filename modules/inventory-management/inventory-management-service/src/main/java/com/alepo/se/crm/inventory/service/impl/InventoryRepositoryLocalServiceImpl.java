@@ -454,7 +454,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
             {
                 tempReleaseDate.add(Calendar.DAY_OF_MONTH, inventoryRepository.getQuarantinePeriod());
                 logger.info("tempReleaseDate by adding inventory repository quarnatine period:: " + tempReleaseDate.getTime());
-                if (!AjaxHelper.getCurrentDateTime().after(tempReleaseDate.getTime()))
+                if (!new Date().after(tempReleaseDate.getTime()))
                 {
                     return "Held";
                 }
@@ -463,7 +463,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
             {
                 tempReleaseDate.add(Calendar.DAY_OF_MONTH, invType.getQuarantinePeriod());
                 logger.info("tempReleaseDate by adding inventory type quarnatine period:: " + tempReleaseDate.getTime());
-                if (!AjaxHelper.getCurrentDateTime().after(tempReleaseDate.getTime()))
+                if (!new Date().after(tempReleaseDate.getTime()))
                 {
                     return "Held";
                 }
