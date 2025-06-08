@@ -27,7 +27,7 @@
 	}
 	
 	if(publicHolidaysObj.getHolidayDate()!= null){
-	    date = DateUtil.getDate(publicHolidaysObj.getHolidayDate(), AjaxHelper.getAlepoDateFormat(), Locale.getDefault());
+	    date = AjaxHelper.getTenantDateTime(publicHolidaysObj.getHolidayDate());
 	}
 	request.setAttribute("holidayPolicy", holidayPolicy);
 	request.setAttribute("publicHolidaysObj", publicHolidaysObj);
