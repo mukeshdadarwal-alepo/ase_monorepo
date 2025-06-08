@@ -1704,7 +1704,6 @@ public class SubscriberImpl extends SubscriberBaseImpl
         if (getExpiryDate() != null)
         {
         	return AjaxHelper.getTenantDateTime(super.getExpiryDate());
-//            return DateParserHelper.getInstance().getFormattedDateTime(super.getExpiryDate());
         }
         return "";
     }
@@ -1744,7 +1743,6 @@ public class SubscriberImpl extends SubscriberBaseImpl
         if (getAccountStatusDate() != null)
         {
         	return AjaxHelper.getTenantDateTime(super.getAccountStatusDate());
- //           return DateParserHelper.getInstance().getFormattedDateTime(getAccountStatusDate());
         }
         return "";
     }
@@ -1764,7 +1762,6 @@ public class SubscriberImpl extends SubscriberBaseImpl
         if (getSuspendDate() != null)
         {
         	return AjaxHelper.getTenantDateTime(super.getSuspendDate());
-//            return DateParserHelper.getInstance().getFormattedDateTime(getSuspendDate());
         }
         return "";
     }
