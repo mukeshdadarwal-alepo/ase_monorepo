@@ -32,7 +32,7 @@ public class DirectDebitService
 
     private DirectDebitService()
     {
-        date = new Date();
+        date = AjaxHelper.getCurrentDateTime();
         threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     }
 
