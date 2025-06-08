@@ -11,6 +11,10 @@
  */
 package com.alepo.se.crm.pc.model.impl;
 
+import com.alepo.se.workflow.utils.AjaxHelper;
+
+import java.util.Date;
+
 /**
  * The extended model implementation for the DiscountPolicies service. Represents a row in
  * the &quot;discountpolicies&quot; database table, with each column mapped to a property
@@ -36,5 +40,15 @@ public class DiscountPoliciesImpl extends DiscountPoliciesBaseImpl
      */
     public DiscountPoliciesImpl()
     {
+    }
+    
+    @Override
+    public Date getStartDate() {
+    	return AjaxHelper.getTenantDateTimeAsDate(super.getStartDate());
+    }
+    
+    @Override
+    public Date getEndDate() {
+    	return AjaxHelper.getTenantDateTimeAsDate(super.getEndDate());
     }
 }

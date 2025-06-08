@@ -16,6 +16,7 @@ import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.base.BillingPolicyLocalServiceBaseImpl;
 import com.alepo.se.utils.billing.BillingHelper;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
@@ -474,11 +475,11 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
         {
             logger.debug("totalDuration " + totalDuration);
             // Retrieves the current day of the month to initialize the service start day.
-            int serviceStartDay = new Date().getDate();
+            int serviceStartDay = AjaxHelper.getCurrentDateTime().getDate();
             logger.debug("service start date " + serviceStartDay);
             int serviceEndDay = servicEndDate.getDate();
             logger.debug("service end date " + serviceEndDay);
-            double differOfDays = DateUtil.daysBetween(new Date(), servicEndDate);
+            double differOfDays = DateUtil.daysBetween(AjaxHelper.getCurrentDateTime(), servicEndDate);
             logger.debug("differ Of Days " + differOfDays);
             if (differOfDays == 0)
             {

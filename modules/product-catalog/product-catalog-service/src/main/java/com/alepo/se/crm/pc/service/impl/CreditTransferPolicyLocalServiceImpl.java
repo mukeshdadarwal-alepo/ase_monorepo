@@ -5,6 +5,7 @@ import com.alepo.se.crm.pc.model.CreditTransferLimits;
 import com.alepo.se.crm.pc.model.CreditTransferPolicy;
 import com.alepo.se.crm.pc.service.CreditTransferLimitsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.base.CreditTransferPolicyLocalServiceBaseImpl;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -181,7 +182,7 @@ public class CreditTransferPolicyLocalServiceImpl extends CreditTransferPolicyLo
      */
     public boolean isActiveCreditTransfer(CreditTransferPolicy creditTransferPolicy) throws SystemException
     {
-        Date currentDate = new Date();
+        Date currentDate = AjaxHelper.getCurrentDateTime();
         if ((creditTransferPolicy.getEndDate() != null && currentDate.after(creditTransferPolicy.getEndDate()))
                 || (creditTransferPolicy.getStartDate() != null && currentDate.before(creditTransferPolicy.getStartDate())))
         {

@@ -4,6 +4,7 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.crm.pc.model.BillingPolicy;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -110,7 +111,7 @@ public class PlanImpl extends PlanBaseImpl
      */
     public void checkPlanIsAvailableToPurchaseByDate() throws AlepoRollBackException
     {
-        Date currentDate = new Date();
+        Date currentDate = AjaxHelper.getCurrentDateTime();
         Date startDate = getStartDate();
         Date endDate = getEndDate();
         if (startDate != null)
@@ -137,7 +138,15 @@ public class PlanImpl extends PlanBaseImpl
         }
     }
 
+    @Override
+    public Date getStartDate() {
+    	return AjaxHelper.getTenantDateTimeAsDate(super.getStartDate());
+    }
 
+    @Override
+    public Date getEndDate() {
+    	return AjaxHelper.getTenantDateTimeAsDate(super.getEndDate());
+    }
     /**
      * Checks if the current billing policy has been withdrawn.
      *

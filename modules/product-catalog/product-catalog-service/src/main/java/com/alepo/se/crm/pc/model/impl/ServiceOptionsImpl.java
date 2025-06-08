@@ -13,6 +13,7 @@ import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.rc.model.BankTypes;
 import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -136,7 +137,7 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
     {
         if (isActive())
         {
-            Date currentDate = new Date();
+            Date currentDate = AjaxHelper.getCurrentDateTime();
             Date startDate = getStartDate();
             Date endDate = getEndDate();
             if (startDate != null)
@@ -168,7 +169,14 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
         }
     }
 
-
+	/*
+	 * @Override public Date getStartDate() { return
+	 * AjaxHelper.getTenantDateTimeAsDate(super.getStartDate()); }
+	 * 
+	 * @Override public Date getEndDate() { return
+	 * AjaxHelper.getTenantDateTimeAsDate(super.getEndDate()); }
+	 */
+    
     /**
      * Fetches the credit limit token from the system.
      *
