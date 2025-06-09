@@ -14,6 +14,7 @@ buildscript {
         classpath "com.gorylenko.gradle-git-properties:gradle-git-properties:2.4.1"
         classpath "nu.studer:gradle-credentials-plugin:3.0"
         classpath "org.ajoberstar.grgit:grgit-gradle:5.3.0"
+        classpath "com.diffplug.spotless:spotless-plugin-gradle:6.22.0"
     }
 }
 apply from: "gradle/nexus.gradle"
@@ -31,6 +32,13 @@ def commonTestExecFile = "${rootDir}/test.exec"
 
 allprojects {
     apply plugin: 'java'
+    apply plugin: "com.diffplug.spotless"
+
+    spotless {
+        java {
+            eclipse().configFile(file("${rootDir}/alepocodeFormatter_latest.xml"))
+        }
+    }
 
     task checkPublicClasses {
         doLast {
@@ -91,6 +99,29 @@ subprojects {
 
             // Add the subproject's jacocoTestReport task as a dependency of the root jacocoTestReportAll task
             jacocoTestReportAll.dependsOn project.tasks.jacocoTestReport
+        }
+        
+        def buildServiceTask = project.tasks.findByName('buildService')
+        if (buildServiceTask) {
+            // Apply formatting to the current (-service) project
+            def spotlessService = project.tasks.findByName('spotlessApply')
+            if (spotlessService) {
+                buildServiceTask.finalizedBy spotlessService
+            }
+
+            // Also apply formatting to the corresponding -api project, where interfaces are generated.
+            if (project.name.endsWith('-service')) {
+                def apiProjectName = project.name.replace('-service', '-api')
+                // Assumes -api and -service projects are siblings under a parent directory
+                def apiProject = project.parent.findProject(apiProjectName)
+
+                if (apiProject) {
+                    def spotlessApi = apiProject.tasks.findByName('spotlessApply')
+                    if (spotlessApi) {
+                        buildServiceTask.finalizedBy spotlessApi
+                    }
+                }
+            }
         }
     }
 }
