@@ -251,7 +251,7 @@
 					<alepo-core:div class="taglib-search-iterator row px-4">
 						<alepo-core:div dependson="planName" class="col-sm-12 pb-2">
 							<alepo-core:div class="row">
-								<label><alepo-core:message key="PRODUCTS_PRODUCT_NAME"  dependson="planName"/><font color="red">*</font></label>
+								<label><alepo-core:message key="PRODUCTS_PRODUCT_NAME"  dependson="planName"/></label>
 							</alepo-core:div>
 							<alepo-core:div  class="row">
 								<alepo-core:input type="text"  maxchars="240" id='planName_to_display_on_tab' name="planName" class="required" value="${autoregAccounts.planName}"> </alepo-core:input>
@@ -267,7 +267,7 @@
 						</alepo-core:div>
 						<alepo-core:div dependson="billingPolicyIndex" class="col-sm-12 pb-2">
 							<alepo-core:div class="row">
-								<label><alepo-core:message key="PRODUCTS_ACCOUNTINDEX" dependson="billingPolicyIndex"/><font color="red">*</font></label>
+								<label><alepo-core:message key="PRODUCTS_ACCOUNTINDEX" dependson="billingPolicyIndex"/></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
 								<alepo-core:select name="billingPolicyIndex" id="billingPolicyIndex" onchange="accountDetails();" class="required">
