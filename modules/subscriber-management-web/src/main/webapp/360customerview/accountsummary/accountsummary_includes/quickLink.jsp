@@ -47,6 +47,13 @@ hr{
   <div class="quicklink-header">
         <h4><liferay-ui:message key="QUICK_ACTIONS" /></h4>
   </div>
+  	<alepo-core:div class="row qk-row" dependson="resetPassword">
+		<div class="col-lg-12">
+			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/resetPassword.jsp&CMD=requestPassword&recId=<%=recId%>&subscriberId=<%=recId%>&email=<%=com.liferay.portal.kernel.util.HtmlUtil.escapeURL(email)%>', 500, 300); return false;">
+				<liferay-ui:message key="RESET_PASSWORD"/>
+			</a>
+		</div>
+	</alepo-core:div>
    	<alepo-core:div class="row qk-row" dependson="changeProduct" >
 		<div class="col-lg-12">
 			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=changePlanURL%>',600,440);  return false;	">
@@ -173,10 +180,4 @@ hr{
         </div>
     </alepo-core:div>
 
-    <alepo-core:div class="row qk-row" dependson="resetPassword">
-        <div class="col-lg-12">
-            <a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/resetPassword.jsp&CMD=requestPassword&recId=<%=recId%>&subscriberId=<%=recId%>&email=<%=com.liferay.portal.kernel.util.HtmlUtil.escapeURL(email)%>', 500, 300); return false;">
-                <liferay-ui:message key="RESET_PASSWORD"/>
-            </a>
-        </div>
-    </alepo-core:div>
+   
