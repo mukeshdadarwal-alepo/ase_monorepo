@@ -67,6 +67,7 @@ public class CompanyAction extends GenericCRUDPortlet
     private static final String ADMIN_SUBSYSTEM_ID = "admin";
     private static final String DATE_FORMAT_KEY = "admin.date.format";
     private static final String TIME_FORMAT_KEY = "admin.time.format";
+    private static final String JAVASCRIPT_DATE_FORMAT_KEY = "admin.javascript.dateformat";
     private static final String CURRENCY_FORMAT_KEY = "currencyFormat";
     private static final String CURRENCY_NAME = "CurrencyName";
     private static final String CURRENCY_SYMBOL = "CurrencySymbol";
@@ -370,6 +371,14 @@ public class CompanyAction extends GenericCRUDPortlet
             if (!newTimeFormat.equals(currentTimeFormat))
             {
                 updateSystemConfiguration(MISC_GROUP, TIME_FORMAT_KEY, newTimeFormat);
+            }
+            if (newDateFormat.equalsIgnoreCase("dd-MMM-yyyy"))
+            {
+                updateSystemConfiguration(MISC_GROUP, JAVASCRIPT_DATE_FORMAT_KEY, "dd-M-yy");
+            }
+            else if (newDateFormat.equalsIgnoreCase("dd-MM-yyyy"))
+            {
+                updateSystemConfiguration(MISC_GROUP, JAVASCRIPT_DATE_FORMAT_KEY, "dd-mm-yy");
             }
             String currentCurrencyFormat = currentFormats.getOrDefault("currencyFormat", "");
             if (!newCurrencyFormat.equals(currentCurrencyFormat))
