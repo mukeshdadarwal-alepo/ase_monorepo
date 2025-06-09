@@ -114,8 +114,6 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 
 INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'WEBHOOKLOGS.LIST', 'select 1 FROM webhookexecutionlog P WHERE P.companyId = ${CompanyId} AND 1=1', 'ALL', NULL, 0);
 
-UPDATE systemconfigurations SET CONFIGVALUE = '' WHERE CONFIGKEY = 'admin.time.format' and CONFIGGROUP = 'Misc' ;
-
 UPDATE systemconfigurations SET CONFIGVALUE = 'false' WHERE (CONFIGKEY = 'IsServiceOrderShowable') and (CONFIGGROUP = 'ExternalSystems') ;
 
 INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('users', 'subscriber', 'text', 1, 'schema', NULL, NULL, '0', '0');
