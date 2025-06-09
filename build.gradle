@@ -36,7 +36,7 @@ allprojects {
 
     spotless {
         java {
-            eclipse().configFile(file("${rootDir}/alepocodeFormatter_latest.xml"))
+            eclipse().configFile(file("${rootDir}/alepocodeFormatter.xml"))
         }
     }
 
