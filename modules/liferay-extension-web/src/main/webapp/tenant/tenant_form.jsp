@@ -183,6 +183,10 @@
         if (dbFormatSettings != null && !dbFormatSettings.isEmpty()) {
             formatSettings.put("dateFormat", (String)dbFormatSettings.get(0));
             formatSettings.put("timeFormat", (String)dbFormatSettings.get(1));
+            if (recId == 0 && ! Boolean.parseBoolean(PropsUtil.get("legacy.application"))) {
+                formatSettings.put("dateFormat", "dd-MM-yyyy");
+                formatSettings.put("timeFormat", "");
+            }
             formatSettings.put("currencyFormat", (String)dbFormatSettings.get(2));
             formatSettings.put("selectedCurrency", (String)dbFormatSettings.get(3));
         }
