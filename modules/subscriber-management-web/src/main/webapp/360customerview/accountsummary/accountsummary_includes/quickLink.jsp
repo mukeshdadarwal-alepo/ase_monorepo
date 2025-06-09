@@ -1,4 +1,9 @@
+<%@page import="com.liferay.portal.kernel.model.Layout"%>
+<%@page import="com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.subscriber.model.SubscriberDetail"%>
+
 <%
+
 	boolean isActive = false;
 	Subscriber quickSubscriberObj = SubscriberLocalServiceUtil.getSubscriber(new Long(recId));
 	isActive = quickSubscriberObj.hasFreezePolicy();
@@ -14,6 +19,19 @@
 	provisioninglogsURL.setParameter("userIndex", recId);
 	provisioninglogsURL.setParameter("userId", subscriber.getSubscriberId());
 	provisioninglogsURL.setWindowState(LiferayWindowState.POP_UP);
+
+	Layout layout2=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/webhook-execution-logs" );
+	PortletURL webhooklogsURL = PortletURLFactoryUtil.create(request, "webhooklogs_WAR_provisioning", layout2.getPlid(), PortletRequest.RENDER_PHASE);
+	webhooklogsURL.setParameter("mvcPath","/webhooklogs/webhooklogs_list.jsp");
+	webhooklogsURL.setParameter("CMD","list");
+	String email = "";
+	try {
+		if (subscriberDetail != null) {
+			email = subscriberDetail.getEmail();
+		}
+	} catch (Exception e) {
+		// Handle exception if needed
+	}
 %>
 <style>
 hr{
@@ -140,9 +158,25 @@ hr{
 	</c:if>
 	
 	<alepo-core:div class="row qk-row"  dependson="provisioningStatus">
-		<div class="col-lg-12 pb-2">
+		<div class="col-lg-12">
 			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',1100,590);  return false;	">
 				<liferay-ui:message key="PROVISIONING_STATUS"/>
 			</a>
 		</div>
 	</alepo-core:div>
+
+	<alepo-core:div class="row qk-row"  dependson="webhookStatus">
+        <div class="col-lg-12">
+            <a href="<%=webhooklogsURL.toString()%>" class="onclick-Menu" target="_blank">
+                <liferay-ui:message key="WEBHOOK_STATUS"/>
+            </a>
+        </div>
+    </alepo-core:div>
+
+    <alepo-core:div class="row qk-row" dependson="resetPassword">
+        <div class="col-lg-12">
+            <a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/resetPassword.jsp&CMD=requestPassword&recId=<%=recId%>&subscriberId=<%=recId%>&email=<%=com.liferay.portal.kernel.util.HtmlUtil.escapeURL(email)%>', 500, 300); return false;">
+                <liferay-ui:message key="RESET_PASSWORD"/>
+            </a>
+        </div>
+    </alepo-core:div>
