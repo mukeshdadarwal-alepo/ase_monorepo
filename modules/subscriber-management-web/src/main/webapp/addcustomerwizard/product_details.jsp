@@ -13,8 +13,14 @@
     Map<String, String> purchaseOptions = ConfUtil.getInstance().getKeyValues("[PurchaseOption]", "Message.properties");
 	String purchaseOptionsKeys  =  purchaseOptions.keySet().toString().replaceAll("\\[|\\]","");
 	String msisdnAsCustomerId= ConfUtil.getInstance().getKeyValue("Misc", "msisdnAsCustomerId", "Message.properties");
-    
+    Map<String ,String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations","");
 %>
+<script>
+var allowedLocations = {};
+<% for(Map.Entry<String,String> entry : allowedLocations.entrySet()) { %>
+	allowedLocations["<%=entry.getKey()%>"] = "<%=entry.getValue()%>";
+<% } %>
+</script>
 <input id="purchaseOptionsKeys" type="hidden" value="<%=purchaseOptionsKeys%>"/>
 <input id="renderServices" type="hidden" value="<%=renderServices%>"/>
 <div class="taglib-search-iterator row px-4">
@@ -47,20 +53,6 @@
               </alepo-core:div>
         </alepo-core:div>
      <alepo-core:div class="col-md-6 pb-2">
-        <alepo-core:div class="row">
-            <label><alepo-core:message key="PRODUCT_LOCATION"/></label>
-          </alepo-core:div>
-          <alepo-core:div class="row pb-2">
-              <alepo-core:select id="location"  name="location" onchange="loadProducts();">
-                    <option selected value="All"> All</option>
-                 <% Map<String ,String> allowedLocations =ConfUtil.getInstance().getKeyValues("allowedplanlocations",""); 
-                       allowedLocations.remove("All", "All");
-                 for(Map.Entry<String,String> entry : allowedLocations.entrySet()){
-                %>
-                 <option value="<%=entry.getValue()%>"> <%=entry.getKey() %> </option>
-           <% } %>
-              </alepo-core:select>
-          </alepo-core:div>
        <alepo-core:div class="row">
            <label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/></label>
        </alepo-core:div>
