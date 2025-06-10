@@ -104,6 +104,8 @@ public class SystemUserProcessor extends RequestProcessorAbstract
         {
             switch (cmd)
             {
+                case "ADD" :
+                    return createSystemUser(ctx);
                 case "UPDATE" :
                     return updateSystemUser(ctx);
                 case "SETPIN" :
@@ -121,7 +123,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
         catch (RuntimeException e)
         {
             String errorMessageKey = e.getMessage();
-            if (e.getCause().getMessage().contains("UQ_systemuserextended_mobile"))
+            if (e.getCause() != null && e.getCause().getMessage().contains("UQ_systemuserextended_mobile"))
             {
                 errorMessageKey = LiferayExtensionErrorKeys.KEY_MOBILE_NUMBER_ALREADY_EXISTS_ERROR;
             }
@@ -249,6 +251,33 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     }
 
     /**
+     * Creates a new system user based on the information provided in the DelegateContext.
+     * This method is used for direct calls to SystemUserProcessor.
+     *
+     * @param ctx The DelegateContext containing the new system user's details.
+     * @return A DelegateResponse indicating the success or failure of the operation.
+     * @throws AlepoCustomException If a custom exception occurs during user creation.
+     * @throws PortalException If there is an issue with the portal's operation.
+     */
+    private DelegateResponse createSystemUser(DelegateContext ctx) throws AlepoCustomException, PortalException {
+        DelegateResponse response = new DelegateResponse();
+        
+        // Get the current user and company ID
+        long userId = UserObjectThreadLocal.getObject().getUser().getUserId();
+        long companyId = CompanyThreadLocal.getCompanyId();
+        
+        // Default to active status for direct calls
+        boolean status = true;
+        
+        // Create the system user
+        createSystemUser(ctx, userId, companyId, status);
+        
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        response.setValue("status", BasicErrorCodes.KEY_SUCCESS);
+        return response;
+    }
+
+    /**
      * Creates a system user based on the information provided in the keyparamMap.
      * This method is exposed for use by other processors.
      *
@@ -257,6 +286,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
      * @param companyId The company ID
      * @param status The status of the user (active/inactive)
      * @throws PortalException If there is an issue with the portal's operation
+     * @throws AlepoCustomException If there is a custom exception
      */
     public void createSystemUser(DelegateContext ctx, long userId, long companyId, boolean status)
             throws PortalException, AlepoCustomException {
