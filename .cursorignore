@@ -21,7 +21,6 @@ bundles
 configs
 codequality
 *.sh
-*.txt
 libs
 platform.bndrun
 release.properties
