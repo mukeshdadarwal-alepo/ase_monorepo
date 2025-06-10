@@ -140,6 +140,7 @@
     defaultDate="0"
     dataColumnToAddDefaultDateSearch="table.p.createDate"
     addVisible="false"
+    sAjaxSource="<%=cleanResourceURL.toString() %>"
     deleteVisible="false"
     aaSorting="[[ 10, 'desc' ]]"
     hiddenColumnsIndex="1,4,5,11,12">
