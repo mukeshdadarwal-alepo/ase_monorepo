@@ -14,21 +14,7 @@
     List<InventoryType> inventoryTypeList = InventoryTypeLocalServiceUtil.getInventoryTypes(0, InventoryTypeLocalServiceUtil.getInventoryTypesCount());
     request.setAttribute("inventoryTypeList",inventoryTypeList);
     request.setAttribute("states",SystemConfigurationsLocalServiceUtil.getConfiguration("admin","InventoryStatus"));
-    String locationName;
-	String webId = company.getWebId();
-	if (webId != null) {
-	    StringBuilder builder = new StringBuilder();
-	    int dotIndex = webId.indexOf('.');
-	    if (dotIndex > 0) {
-	        builder.append(webId, 0, dotIndex);
-	    } else {
-	        builder.append(webId);
-	    }
-	    builder.append("ISP");
-	    locationName = builder.toString();
-	} else {
-		locationName = "rootISP";
-	}
+	String locationName = (company.getWebId() != null ? company.getWebId() : "root") + "ISP";
     if(LiferayExtensionHelper.getLoggedInAffiliateIndex()>0){
 	    Affiliates affiliate=AffiliatesLocalServiceUtil.getAffiliates(LiferayExtensionHelper.getLoggedInAffiliateIndex());
 	    locationName=affiliate.getAffiliateName();		
@@ -596,6 +582,6 @@
 
   function resetInventoryForm() {
     resetForm('alepo-inventory-fm');
-    $("[name=_inventoryrepository_WAR_inventorymanagement_location]").val('<%=PropsUtil.get("ServiceProviderName")%>');
+    $("[name=_inventoryrepository_WAR_inventorymanagement_location]").val('<%=locationName%>');
   }
 </script>
