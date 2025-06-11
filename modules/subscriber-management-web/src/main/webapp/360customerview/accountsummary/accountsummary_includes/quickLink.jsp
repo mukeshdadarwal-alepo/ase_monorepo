@@ -1,6 +1,7 @@
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
 <%@page import="com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil"%>
 <%@page import="com.alepo.se.crm.subscriber.model.SubscriberDetail"%>
+<%@page import="com.liferay.portal.kernel.util.PropsUtil"%>
 
 <%
 
@@ -46,7 +47,7 @@ hr{
 </style>
   <div class="quicklink-header">
         <h4><liferay-ui:message key="QUICK_ACTIONS" /></h4>
-  </div>
+  </div>	
   	<alepo-core:div class="row qk-row" dependson="resetPassword">
 		<div class="col-lg-12">
 			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/resetPassword.jsp&CMD=requestPassword&recId=<%=recId%>&subscriberId=<%=recId%>&email=<%=com.liferay.portal.kernel.util.HtmlUtil.escapeURL(email)%>', 500, 300); return false;">
@@ -171,7 +172,7 @@ hr{
 			</a>
 		</div>
 	</alepo-core:div>
-
+	<% if (!Boolean.parseBoolean(PropsUtil.get("legacy.application"))) { %>
 	<alepo-core:div class="row qk-row"  dependson="webhookStatus">
         <div class="col-lg-12">
             <a href="<%=webhooklogsURL.toString()%>" class="onclick-Menu" target="_blank">
@@ -179,5 +180,5 @@ hr{
             </a>
         </div>
     </alepo-core:div>
-
+	<% } %>
    
