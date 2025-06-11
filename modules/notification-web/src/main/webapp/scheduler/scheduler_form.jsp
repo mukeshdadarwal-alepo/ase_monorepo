@@ -184,7 +184,7 @@
 					<label><liferay-ui:message key="START_DATE"/><font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
+					<input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -192,7 +192,7 @@
 					<label><liferay-ui:message key="END_DATE"/><font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
+					<input type="text" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
 				</div>
 			</div>
 		</div>
