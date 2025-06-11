@@ -593,24 +593,42 @@ function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestri
 	output['RESTRICT'] = !restrictionResult;
 	return output;
 }
-function setDefaultSearchDate(searchFordId, fromField, toField,days){
-	if(typeof days=='undefined'){
-	     days=0;
-	 }
-	var dates = new Object();
-	var toDate = new Date();
-	toDate.setHours(23, 59, 59, 0);
-	var toFiledDate = $('[searchCondition=' + toField + ']', '#' + searchFordId).val();
-	if (toFiledDate.length < 1){
-		$('[searchCondition=' + toField + ']', '#' + searchFordId).val(getSearchDateFormat().format(toDate));
-	}
-	var fromDate = new Date();
-	fromDate.setDate((fromDate.getDate() - days));
-	fromDate.setHours(0,0,0,0);
-	var toFiledDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
-	if (toFiledDate.length < 1){
-		$('[searchCondition=' + fromField + ']', '#' + searchFordId).val(getSearchDateFormat().format(fromDate));
-	}
+function setDefaultSearchDate(searchFordId, fromField, toField, days){
+    if(typeof days=='undefined'){
+        days=0;
+    }
+    var dates = new Object();
+    var toDate = new Date();
+    var globalTimeFormatNotPresent = typeof globalTimeFormat === 'undefined' || globalTimeFormat === null || globalTimeFormat === '';
+    if (globalTimeFormatNotPresent) {
+        toDate.setDate(toDate.getDate() + 1);
+        toDate.setHours(0, 0, 0, 0);
+    } else {
+        toDate.setHours(23, 59, 59, 0);
+    }
+
+    var $toFieldElement = $('[searchCondition=' + toField + ']', '#' + searchFordId);
+    var toFiledDate = $toFieldElement.val();
+    if (toFiledDate.length < 1){
+        var formattedToDate = getSearchDateFormat().format(toDate);
+        $toFieldElement.val(formattedToDate);
+
+        if ($toFieldElement.hasClass('hasDatepicker')) {
+            $toFieldElement.datepicker('setDate', toDate);
+        }
+    }
+    var fromDate = new Date();
+    fromDate.setDate((fromDate.getDate() - days));
+    fromDate.setHours(0,0,0,0);
+    var $fromFieldElement = $('[searchCondition=' + fromField + ']', '#' + searchFordId);
+    var fromFieldDate = $fromFieldElement.val();
+    if (fromFieldDate.length < 1){
+        var formattedFromDate = getSearchDateFormat().format(fromDate);
+        $fromFieldElement.val(formattedFromDate);
+        if ($fromFieldElement.hasClass('hasDatepicker')) {
+            $fromFieldElement.datepicker('setDate', fromDate);
+        }
+    }
 }
 function setRestrictionOnDateSerach(searchFordId, fromField, toField, days) {
     if(typeof days == 'undefined'){
