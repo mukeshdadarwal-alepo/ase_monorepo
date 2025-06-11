@@ -20,11 +20,14 @@
 	provisioninglogsURL.setParameter("userIndex", recId);
 	provisioninglogsURL.setParameter("userId", subscriber.getSubscriberId());
 	provisioninglogsURL.setWindowState(LiferayWindowState.POP_UP);
-
-	Layout layout2=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/webhook-execution-logs" );
-	PortletURL webhooklogsURL = PortletURLFactoryUtil.create(request, "webhooklogs_WAR_provisioning", layout2.getPlid(), PortletRequest.RENDER_PHASE);
-	webhooklogsURL.setParameter("mvcPath","/webhooklogs/webhooklogs_list.jsp");
-	webhooklogsURL.setParameter("CMD","list");
+	PortletURL webhooklogsURL = null;
+	
+	if (!Boolean.parseBoolean(PropsUtil.get("legacy.application"))) {
+		Layout layout2=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/webhook-execution-logs" );
+		webhooklogsURL = PortletURLFactoryUtil.create(request, "webhooklogs_WAR_provisioning", layout2.getPlid(), PortletRequest.RENDER_PHASE);
+		webhooklogsURL.setParameter("mvcPath","/webhooklogs/webhooklogs_list.jsp");
+		webhooklogsURL.setParameter("CMD","list");
+	}
 	String email = "";
 	try {
 		if (subscriberDetail != null) {
