@@ -39,7 +39,72 @@
 	// Ajax function for duplicacy check
 	jQuery(document).ready(function() {		
 		makeAjaxSubmit('scheduler-fm',true,true);
+		
+		// Force datetime picker initialization for scheduler form
+		initializeDateTimePickers();
 	});
+	
+	function initializeDateTimePickers() {
+		// Ensure scheduler form always uses datetime picker with time support
+		jQuery('#scheduler-fm .dateTime').each(function() {
+			var $this = jQuery(this);
+			
+			// Remove any existing datepicker/datetimepicker
+			if ($this.hasClass('hasDatepicker')) {
+				$this.datepicker('destroy');
+			}
+			
+			// Initialize as datetime picker with time support
+			$this.datetimepicker({
+				showButtonPanel: true,
+				dateFormat: calendarDateFormat,
+				buttonImageOnly: false,
+				yearRange: "1900:2100",
+				onSelect: function(selectedDate) {
+					if (selectedDate != "") {
+						const currentDate = new Date();
+						const $this = jQuery(this);
+						var hour = jQuery('.ui-datepicker .dateimepicker-hour :selected').val() || currentDate.getHours();
+						var minutes = jQuery('.ui-datepicker .dateimepicker-minuts :selected').val() || currentDate.getMinutes();
+						var seconds = jQuery('.ui-datepicker .dateimepicker-second :selected').val() || currentDate.getSeconds();
+
+						var clickedElement = event.target;
+						var dataHandlerValue = clickedElement.getAttribute('data-handler');
+
+						if (dataHandlerValue && dataHandlerValue === 'today') {
+							hour = currentDate.getHours();
+							minutes = currentDate.getMinutes();
+							seconds = currentDate.getSeconds();
+						}
+
+						var hourString = hour.toString().padStart(2, '0');
+						var minString = minutes.toString().padStart(2, '0');
+						var secondString = seconds.toString().padStart(2, '0');
+
+						jQuery('.ui-datepicker .dateimepicker-hour').val(hourString);
+						jQuery('.ui-datepicker .dateimepicker-minuts').val(minString);
+						jQuery('.ui-datepicker .dateimepicker-second').val(secondString);
+						var time = hourString + ":" + minString + ":" + secondString;
+						var fullDateTime = selectedDate + " " + time;
+
+						// Update input value
+						$this.val(fullDateTime);
+						$this.attr('value', fullDateTime);
+						$this.trigger('change');
+					} else {
+						jQuery(this).val("").attr('value', '');
+					}
+				},
+				onClose: function(selectedDate, inst) {
+					const $this = jQuery(this);
+					setTimeout(() => {
+						$this.datetimepicker('hide');
+						$this.blur();
+					}, 10);
+				}
+			});
+		});
+	}
 	
 	function onSuccessExecute(data){		
 		oTableScheduler.draw(true);
@@ -47,18 +112,19 @@
 	
 	function validateDate(formId){
 		if($('#' + formId).valid()){
+			var startDateStr = $('[name="<portlet:namespace/>startDate"]', '#'+formId).val();
+			var endDateStr = $('[name="<portlet:namespace/>endDate"]', '#'+formId).val();
 			
-			var startDateVal = Math.floor(new Date($('[name="<portlet:namespace/>startDate"]', '#'+formId).val()).getTime()/1000);
-			var endDateVal = Math.floor(new Date($('[name="<portlet:namespace/>endDate"]', '#'+formId).val()).getTime()/1000);
-			if(endDateVal <= startDateVal)
-			{
-				alert("Expiration Date should be greater than Start Date");
-				return false;
+			if(startDateStr && endDateStr) {
+				var startDateVal = Math.floor(new Date(startDateStr).getTime()/1000);
+				var endDateVal = Math.floor(new Date(endDateStr).getTime()/1000);
+				if(endDateVal <= startDateVal)
+				{
+					alert("Expiration Date should be greater than Start Date");
+					return false;
+				}
 			}
-			else
-			{
-				return true;
-			}
+			return true;
 		}
 		return false;
 	}
@@ -126,7 +192,7 @@
 					<label><liferay-ui:message key="END_DATE"/><font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" class="pt-2" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
+					<input type="text" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
 				</div>
 			</div>
 		</div>
