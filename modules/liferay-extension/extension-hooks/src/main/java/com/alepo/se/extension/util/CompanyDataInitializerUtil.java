@@ -4,6 +4,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.jdbc.DataAccess;
 import com.liferay.portal.kernel.dao.orm.ORMException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
@@ -66,7 +67,7 @@ public class CompanyDataInitializerUtil
         catch (SQLException e)
         {
             LOGGER.error("Error getting database name", e);
-            return StringPool.BLANK;
+            return "CRM_DB";
         }
         finally
         {
@@ -169,7 +170,7 @@ public class CompanyDataInitializerUtil
             CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
             LOGGER.info("Successfully activated customer view tabs");
         }
-        catch (Exception e)
+        catch (SystemException e)
         {
             LOGGER.error("Error activating customer view tabs: ", e);
         }
@@ -193,7 +194,7 @@ public class CompanyDataInitializerUtil
             CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
             LOGGER.info("Successfully updated SUBSYSTEMINDEX in systemconfigurations table");
         }
-        catch (Exception e)
+        catch (SystemException e)
         {
             LOGGER.error("Error updating SUBSYSTEMINDEX in systemconfigurations table: ", e);
         }
@@ -216,7 +217,7 @@ public class CompanyDataInitializerUtil
             CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
             LOGGER.info("Successfully updated PROVISIONINGTARGETINDEX in provisioningtargetparameters table");
         }
-        catch (Exception e)
+        catch (SystemException e)
         {
             LOGGER.error("Error updating PROVISIONINGTARGETINDEX in provisioningtargetparameters table: ", e);
         }
@@ -244,7 +245,7 @@ public class CompanyDataInitializerUtil
             CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
             LOGGER.info("Successfully updated EVENTTYPE references in event table");
         }
-        catch (Exception e)
+        catch (SystemException e)
         {
             LOGGER.error("Error updating EVENTTYPE references in event table: ", e);
         }
@@ -258,11 +259,10 @@ public class CompanyDataInitializerUtil
             StringBuilder queryBuilder = new StringBuilder();
             queryBuilder.append("UPDATE PORTLETFIELDSTABLE SET HIDDEN=0 ");
             queryBuilder.append("WHERE HIDDEN=1 AND COMPANYID = ").append(DEFAULT_COMPANY_ID);
-            String updateQuery = queryBuilder.toString();
-            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
             LOGGER.info("Successfully updated Legacy Field Permissions");
         }
-        catch (Exception e)
+        catch (SystemException e)
         {
             LOGGER.error("Error updating Legacy Field Permissions: ", e);
         }
