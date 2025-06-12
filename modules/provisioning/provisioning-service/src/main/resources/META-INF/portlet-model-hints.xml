@@ -108,6 +108,7 @@
 		<field name="responseBody" type="String" />
 		<field name="status" type="boolean" />
 		<field name="errorMessage" type="String" />
+		<field name="userIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.WebhookParameter">
 		<field name="webhookParameterId" type="long" />

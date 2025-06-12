@@ -76,6 +76,9 @@ public class WebhookExecutionLogTable
 	public final Column<WebhookExecutionLogTable, String> errorMessage =
 		createColumn(
 			"errorMessage", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<WebhookExecutionLogTable, Long> userIndex =
+		createColumn(
+			"userIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
 
 	private WebhookExecutionLogTable() {
 		super("WebhookExecutionLog", WebhookExecutionLogTable::new);

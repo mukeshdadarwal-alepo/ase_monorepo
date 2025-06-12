@@ -247,6 +247,7 @@
 		<column name="responseBody" type="String" db-name="responseBody" />
 		<column name="status" type="boolean" db-name="status" />
 		<column name="errorMessage" type="String" db-name="errorMessage" />
+		<column name="userIndex" type="long" db-name="userIndex" />
 		<finder name="CompanyId" return-type="Collection">
 			<finder-column name="companyId" />
 		</finder>

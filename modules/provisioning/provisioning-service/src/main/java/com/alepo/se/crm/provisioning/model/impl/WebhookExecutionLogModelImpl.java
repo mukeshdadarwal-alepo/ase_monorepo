@@ -72,7 +72,8 @@ public class WebhookExecutionLogModelImpl
 		{"modelId", Types.VARCHAR}, {"requestUrl", Types.VARCHAR},
 		{"requestMethod", Types.VARCHAR}, {"requestBody", Types.VARCHAR},
 		{"responseCode", Types.INTEGER}, {"responseBody", Types.VARCHAR},
-		{"status", Types.BOOLEAN}, {"errorMessage", Types.VARCHAR}
+		{"status", Types.BOOLEAN}, {"errorMessage", Types.VARCHAR},
+		{"userIndex", Types.BIGINT}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -93,10 +94,11 @@ public class WebhookExecutionLogModelImpl
 		TABLE_COLUMNS_MAP.put("responseBody", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("errorMessage", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("userIndex", Types.BIGINT);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table WebhookExecutionLog (executionLogId LONG not null primary key,companyId LONG,createDate DATE null,webhookConfigId LONG,eventType VARCHAR(75) null,modelName VARCHAR(75) null,modelId VARCHAR(75) null,requestUrl VARCHAR(75) null,requestMethod VARCHAR(75) null,requestBody VARCHAR(75) null,responseCode INTEGER,responseBody VARCHAR(75) null,status BOOLEAN,errorMessage VARCHAR(75) null)";
+		"create table WebhookExecutionLog (executionLogId LONG not null primary key,companyId LONG,createDate DATE null,webhookConfigId LONG,eventType VARCHAR(75) null,modelName VARCHAR(75) null,modelId VARCHAR(75) null,requestUrl VARCHAR(75) null,requestMethod VARCHAR(75) null,requestBody VARCHAR(75) null,responseCode INTEGER,responseBody VARCHAR(75) null,status BOOLEAN,errorMessage VARCHAR(75) null,userIndex LONG)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table WebhookExecutionLog";
@@ -380,6 +382,12 @@ public class WebhookExecutionLogModelImpl
 			"errorMessage",
 			(BiConsumer<WebhookExecutionLog, String>)
 				WebhookExecutionLog::setErrorMessage);
+		attributeGetterFunctions.put(
+			"userIndex", WebhookExecutionLog::getUserIndex);
+		attributeSetterBiConsumers.put(
+			"userIndex",
+			(BiConsumer<WebhookExecutionLog, Long>)
+				WebhookExecutionLog::setUserIndex);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -685,6 +693,20 @@ public class WebhookExecutionLogModelImpl
 		_errorMessage = errorMessage;
 	}
 
+	@Override
+	public long getUserIndex() {
+		return _userIndex;
+	}
+
+	@Override
+	public void setUserIndex(long userIndex) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_userIndex = userIndex;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -755,6 +777,7 @@ public class WebhookExecutionLogModelImpl
 		webhookExecutionLogImpl.setResponseBody(getResponseBody());
 		webhookExecutionLogImpl.setStatus(isStatus());
 		webhookExecutionLogImpl.setErrorMessage(getErrorMessage());
+		webhookExecutionLogImpl.setUserIndex(getUserIndex());
 
 		webhookExecutionLogImpl.resetOriginalValues();
 
@@ -916,6 +939,8 @@ public class WebhookExecutionLogModelImpl
 			webhookExecutionLogCacheModel.errorMessage = null;
 		}
 
+		webhookExecutionLogCacheModel.userIndex = getUserIndex();
+
 		return webhookExecutionLogCacheModel;
 	}
 
@@ -1003,6 +1028,7 @@ public class WebhookExecutionLogModelImpl
 	private String _responseBody;
 	private boolean _status;
 	private String _errorMessage;
+	private long _userIndex;
 
 	public <T> T getColumnValue(String columnName) {
 		Function<WebhookExecutionLog, Object> function =
@@ -1045,6 +1071,7 @@ public class WebhookExecutionLogModelImpl
 		_columnOriginalValues.put("responseBody", _responseBody);
 		_columnOriginalValues.put("status", _status);
 		_columnOriginalValues.put("errorMessage", _errorMessage);
+		_columnOriginalValues.put("userIndex", _userIndex);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -1085,6 +1112,8 @@ public class WebhookExecutionLogModelImpl
 		columnBitmasks.put("status", 4096L);
 
 		columnBitmasks.put("errorMessage", 8192L);
+
+		columnBitmasks.put("userIndex", 16384L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

@@ -49,6 +49,7 @@ public class WebhookExecutionLogSoap implements Serializable {
 		soapModel.setResponseBody(model.getResponseBody());
 		soapModel.setStatus(model.isStatus());
 		soapModel.setErrorMessage(model.getErrorMessage());
+		soapModel.setUserIndex(model.getUserIndex());
 
 		return soapModel;
 	}
@@ -227,6 +228,14 @@ public class WebhookExecutionLogSoap implements Serializable {
 		_errorMessage = errorMessage;
 	}
 
+	public long getUserIndex() {
+		return _userIndex;
+	}
+
+	public void setUserIndex(long userIndex) {
+		_userIndex = userIndex;
+	}
+
 	private long _executionLogId;
 	private long _companyId;
 	private Date _createDate;
@@ -241,5 +250,6 @@ public class WebhookExecutionLogSoap implements Serializable {
 	private String _responseBody;
 	private boolean _status;
 	private String _errorMessage;
+	private long _userIndex;
 
 }
