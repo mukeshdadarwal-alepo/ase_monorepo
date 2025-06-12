@@ -167,21 +167,29 @@ public class WebhookUtil
         {
             // Get model ID if available in the model data
             String modelId = "";
+            long userIndex = 0;
             if (eventMessage.getModelData().containsKey("subscriberIndex"))
             {
                 modelId = String.valueOf(eventMessage.getModelData().get("subscriberIndex"));
+                userIndex = GetterUtil.getLong(eventMessage.getModelData().get("subscriberIndex"));
             }
             else if (eventMessage.getModelData().containsKey("id"))
             {
                 modelId = String.valueOf(eventMessage.getModelData().get("id"));
+                userIndex = GetterUtil.getLong(eventMessage.getModelData().get("id"));
             }
             // Create log entry in database
             WebhookExecutionLog executionlog = WebhookExecutionLogLocalServiceUtil.addWebhookExecutionLog(webhook.getWebhookConfigId(),
                     eventMessage.getCompanyId(), eventMessage.getEventType(), eventMessage.getModelName(), modelId, processedUrl,
-                    webhook.getHttpMethod(), processedBody, result.getResponseCode(), StringUtil.shorten(result.getResponse(), 4000), // Limit
-                                                                                                                                      // response
-                                                                                                                                      // size
+                    webhook.getHttpMethod(), processedBody, result.getResponseCode(), StringUtil.shorten(result.getResponse(), 4000),
                     result.isSuccess(), result.isSuccess() ? "" : "Error: Response code " + result.getResponseCode());
+            
+            // Set the userIndex
+            if (userIndex > 0) {
+                executionlog.setUserIndex(userIndex);
+                WebhookExecutionLogLocalServiceUtil.updateWebhookExecutionLog(executionlog);
+            }
+            
             // Also log to application log
             if (result.isSuccess())
             {
@@ -228,6 +236,21 @@ public class WebhookUtil
             webhookExecutionLog.setResponseBody(StringUtil.shorten(result.getResponse(), 4000));
             webhookExecutionLog.setStatus(result.isSuccess());
             webhookExecutionLog.setErrorMessage(result.isSuccess() ? "" : "Error: Response code " + result.getResponseCode());
+
+            // Preserve existing userIndex if it exists, or try to extract from request body
+            if (webhookExecutionLog.getUserIndex() == 0 && StringUtils.isNotBlank(processedBody)) {
+                try {
+                    JSONObject jsonBody = JSONFactoryUtil.createJSONObject(processedBody);
+                    if (jsonBody.has("subscriberIndex")) {
+                        webhookExecutionLog.setUserIndex(jsonBody.getLong("subscriberIndex"));
+                    } else if (jsonBody.has("id")) {
+                        webhookExecutionLog.setUserIndex(jsonBody.getLong("id"));
+                    }
+                } catch (JSONException e) {
+                    _log.debug("Could not parse request body as JSON to extract userIndex", e);
+                }
+            }
+
             // Update log entry in database
             WebhookExecutionLogLocalServiceUtil.updateWebhookExecutionLog(webhookExecutionLog);
             // Also log to application log
