@@ -117,7 +117,7 @@ $(document).ready(function()
 		table.DeletedOperationsHistory.OperatorId,
 		table.DeletedOperationsHistory.OperationsEventIndex,
 		table.UsersHistory.UserId,
-		table.DeletedOperationsHistory.EventDate"
+		[d]table.DeletedOperationsHistory.EventDate"
 	queryId="accounthistory_deleted.list" 	
 	languageKeyPrefix="DELETED_ACCOUNT_HISTORY"
 	hiddenColumnsIndex="2,4,7,8,10,11"
