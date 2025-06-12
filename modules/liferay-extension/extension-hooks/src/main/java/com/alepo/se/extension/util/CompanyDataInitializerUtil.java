@@ -8,10 +8,12 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -24,28 +26,25 @@ public class CompanyDataInitializerUtil
 
     private static final Log LOGGER = LogFactoryUtil.getLog(CompanyDataInitializerUtil.class);
     private static final String DB_NAME = getDatabaseName();
+    private static final String PROP_SEED_TABLES = "company.seed.tables";
     private static final long DEFAULT_COMPANY_ID = 0;
     private static final String LEGACY_APPLICATION = "legacy.application";
 
 
-    private static List<String> getSeedTables()
-    {
-        String tablesProperty = PropsUtil.get("company.seed.tables");
-        if (tablesProperty != null && !tablesProperty.isEmpty())
-        {
-            return Arrays.asList(StringUtil.split(tablesProperty.trim(), StringPool.COMMA));
-        }
-        return Arrays.asList("event", "eventtype");
-    }
-
-
     public static void initializeCompanyData(Company company) throws Exception
     {
-        List<String> seedTables = getSeedTables();
-        LOGGER.info("seed tables : " + seedTables);
-        for (String tableName : seedTables)
+        if (company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID))
+                && Boolean.parseBoolean(PropsUtil.get(LEGACY_APPLICATION)))
         {
-            copySeedDataForTable(tableName, company.getCompanyId());
+            updateLegacyFieldPermissions();
+            activateCustomerViewTabs();
+        }
+        List<String> tableNamesList = Arrays.asList(StringUtil.split(PropsUtil.get(PROP_SEED_TABLES).trim(), StringPool.COMMA));
+        LOGGER.info("Initializing seed data import for tables :" + tableNamesList);
+        for (String tableName : tableNamesList)
+        {
+            importSeedData(tableName, company.getCompanyId());
+            LOGGER.info("Data Import successfull for the Table : " + tableName);
         }
     }
 
@@ -64,10 +63,10 @@ public class CompanyDataInitializerUtil
             }
             return dbName;
         }
-        catch (Exception e)
+        catch (SQLException e)
         {
             LOGGER.error("Error getting database name", e);
-            return "crm_db";
+            return StringPool.BLANK;
         }
         finally
         {
@@ -90,9 +89,8 @@ public class CompanyDataInitializerUtil
     }
 
 
-    private static void copySeedDataForTable(String tableName, long newCompanyId) throws Exception
+    private static void importSeedData(String tableName, long newCompanyId) throws Exception
     {
-        LOGGER.info("Starting data initialization for table: " + tableName);
         try
         {
             String checkColumnQuery = "SELECT COUNT(*) FROM information_schema.columns " + "WHERE table_name = '" + tableName + "' "
@@ -103,9 +101,8 @@ public class CompanyDataInitializerUtil
                 LOGGER.warn("Table " + tableName + " does not have companyId column. Skipping.");
                 return;
             }
-            // Get auto-increment columns
             Set<String> autoIncrementColumns = getAutoIncrementColumns(tableName);
-            LOGGER.info("Auto-increment columns for table " + tableName + ": " + autoIncrementColumns);
+            LOGGER.debug("Auto-increment columns for table " + tableName + ": " + autoIncrementColumns);
             StringBuilder insertQuery = new StringBuilder();
             insertQuery.append("INSERT INTO ").append(tableName).append(" (");
             String columnQuery = "SELECT COLUMN_NAME FROM information_schema.columns " + "WHERE table_name = '" + tableName + "' "
@@ -133,9 +130,7 @@ public class CompanyDataInitializerUtil
             }
             insertQuery.append(String.join(", ", insertColumns)).append(") SELECT ").append(String.join(", ", selectColumns)).append(" FROM ")
                     .append(tableName).append(" WHERE companyId = " + DEFAULT_COMPANY_ID);
-            LOGGER.info("Seed data creating Query : " + insertQuery.toString());
             CustomQueryLocalServiceUtil.queryExecute(insertQuery.toString(), null);
-            LOGGER.info("Completed data initialization for table: " + tableName);
             if (tableName.equalsIgnoreCase("systemconfigurations"))
             {
                 processUpdateSubsystemIndex();
@@ -147,10 +142,6 @@ public class CompanyDataInitializerUtil
             else if (tableName.equalsIgnoreCase("event"))
             {
                 updateEventTypeReferences();
-            }
-            else if (Boolean.parseBoolean(PropsUtil.get(LEGACY_APPLICATION)) && tableName.equalsIgnoreCase("customerviewtabs"))
-            {
-                activateCustomerViewTabs();
             }
         }
         catch (Exception e)
@@ -174,9 +165,8 @@ public class CompanyDataInitializerUtil
         {
             StringBuilder queryBuilder = new StringBuilder();
             queryBuilder.append("UPDATE customerviewtabs SET ACTIVE = 1 ");
-            queryBuilder.append("WHERE companyId = ").append(CompanyThreadLocal.getCompanyId());
-            String updateQuery = queryBuilder.toString();
-            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            queryBuilder.append("WHERE companyId = ").append(DEFAULT_COMPANY_ID);
+            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
             LOGGER.info("Successfully activated customer view tabs");
         }
         catch (Exception e)
@@ -200,9 +190,7 @@ public class CompanyDataInitializerUtil
             queryBuilder.append("AND seedSubSys.SUBSYSTEMID = newSubSys.SUBSYSTEMID LIMIT 1) ");
             queryBuilder.append("SET sysConfig.SUBSYSTEMINDEX = newSubSys.SUBSYSTEMINDEX ");
             queryBuilder.append("WHERE sysConfig.companyId = ").append(CompanyThreadLocal.getCompanyId());
-            String updateQuery = queryBuilder.toString();
-            LOGGER.info("Executing subsystem index update query : " + updateQuery);
-            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
             LOGGER.info("Successfully updated SUBSYSTEMINDEX in systemconfigurations table");
         }
         catch (Exception e)
@@ -225,9 +213,7 @@ public class CompanyDataInitializerUtil
             queryBuilder.append("    AND newTarget.companyId = ").append(CompanyThreadLocal.getCompanyId()).append(" ");
             queryBuilder.append("SET p.PROVISIONINGTARGETINDEX = newTarget.PROVISIONINGTARGETINDEX ");
             queryBuilder.append("WHERE p.companyId = ").append(CompanyThreadLocal.getCompanyId());
-            String updateQuery = queryBuilder.toString();
-            LOGGER.info("Executing provisioning target index update query : " + updateQuery);
-            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
             LOGGER.info("Successfully updated PROVISIONINGTARGETINDEX in provisioningtargetparameters table");
         }
         catch (Exception e)
@@ -255,14 +241,30 @@ public class CompanyDataInitializerUtil
             queryBuilder.append(") ");
             queryBuilder.append("SET e.EVENTTYPE = newEventType.EVENTTYPEID ");
             queryBuilder.append("WHERE e.companyId = ").append(CompanyThreadLocal.getCompanyId());
-            String updateQuery = queryBuilder.toString();
-            LOGGER.info("Executing event type reference update query: " + updateQuery);
-            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
             LOGGER.info("Successfully updated EVENTTYPE references in event table");
         }
         catch (Exception e)
         {
             LOGGER.error("Error updating EVENTTYPE references in event table: ", e);
+        }
+    }
+
+
+    private static void updateLegacyFieldPermissions()
+    {
+        try
+        {
+            StringBuilder queryBuilder = new StringBuilder();
+            queryBuilder.append("UPDATE PORTLETFIELDSTABLE SET HIDDEN=0 ");
+            queryBuilder.append("WHERE HIDDEN=1 AND COMPANYID = ").append(DEFAULT_COMPANY_ID);
+            String updateQuery = queryBuilder.toString();
+            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            LOGGER.info("Successfully updated Legacy Field Permissions");
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error updating Legacy Field Permissions: ", e);
         }
     }
 }
