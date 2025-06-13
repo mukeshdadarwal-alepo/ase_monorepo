@@ -137,6 +137,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="responseBody" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="status" type="com.liferay.portal.dao.orm.hibernate.BooleanType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="errorMessage" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="userIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 	</class>
 	<class name="com.alepo.se.crm.provisioning.model.impl.WebhookParameterImpl" table="webhook_parameter">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="webhookParameterId" type="long">

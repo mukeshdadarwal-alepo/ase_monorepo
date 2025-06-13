@@ -63,7 +63,7 @@ public class WebhookExecutionLogCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(29);
+		StringBundler sb = new StringBundler(31);
 
 		sb.append("{executionLogId=");
 		sb.append(executionLogId);
@@ -93,6 +93,8 @@ public class WebhookExecutionLogCacheModel
 		sb.append(status);
 		sb.append(", errorMessage=");
 		sb.append(errorMessage);
+		sb.append(", userIndex=");
+		sb.append(userIndex);
 		sb.append("}");
 
 		return sb.toString();
@@ -175,6 +177,8 @@ public class WebhookExecutionLogCacheModel
 			webhookExecutionLogImpl.setErrorMessage(errorMessage);
 		}
 
+		webhookExecutionLogImpl.setUserIndex(userIndex);
+
 		webhookExecutionLogImpl.resetOriginalValues();
 
 		return webhookExecutionLogImpl;
@@ -200,6 +204,8 @@ public class WebhookExecutionLogCacheModel
 
 		status = objectInput.readBoolean();
 		errorMessage = objectInput.readUTF();
+
+		userIndex = objectInput.readLong();
 	}
 
 	@Override
@@ -270,6 +276,8 @@ public class WebhookExecutionLogCacheModel
 		else {
 			objectOutput.writeUTF(errorMessage);
 		}
+
+		objectOutput.writeLong(userIndex);
 	}
 
 	public long executionLogId;
@@ -286,5 +294,6 @@ public class WebhookExecutionLogCacheModel
 	public String responseBody;
 	public boolean status;
 	public String errorMessage;
+	public long userIndex;
 
 }

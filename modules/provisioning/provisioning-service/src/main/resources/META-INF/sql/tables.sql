@@ -77,7 +77,8 @@ create table WebhookExecutionLog (
 	responseCode INTEGER,
 	responseBody VARCHAR(75) null,
 	status BOOLEAN,
-	errorMessage VARCHAR(75) null
+	errorMessage VARCHAR(75) null,
+	userIndex LONG
 );
 
 create table correlationids (

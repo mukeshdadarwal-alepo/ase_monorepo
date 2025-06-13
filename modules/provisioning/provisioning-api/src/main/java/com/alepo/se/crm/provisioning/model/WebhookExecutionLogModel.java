@@ -270,4 +270,18 @@ public interface WebhookExecutionLogModel
 	 */
 	public void setErrorMessage(String errorMessage);
 
+	/**
+	 * Returns the user index of this webhook execution log.
+	 *
+	 * @return the user index of this webhook execution log
+	 */
+	public long getUserIndex();
+
+	/**
+	 * Sets the user index of this webhook execution log.
+	 *
+	 * @param userIndex the user index of this webhook execution log
+	 */
+	public void setUserIndex(long userIndex);
+
 }

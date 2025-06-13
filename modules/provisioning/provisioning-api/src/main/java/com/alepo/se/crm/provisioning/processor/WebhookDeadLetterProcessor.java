@@ -220,9 +220,20 @@ public class WebhookDeadLetterProcessor extends RequestProcessorAbstract
             {
                 httpBody = webhookExecutionLog.getRequestBody();
             }
+
+            // Preserve the userIndex from the original execution log
+            long userIndex = webhookExecutionLog.getUserIndex();
+            
             WebhookResult result = WebhookHttpExecutor.executeHttpRequest(webhookExecutionLog.getRequestUrl(), webhook.getHttpMethod(), httpBody,
                     headerParams, webhook, null);
+                    
+            // Update the log while preserving the userIndex
             WebhookUtil.updateLogWebhookExecution(webhooklogId, webhook, result, httpBody);
+            if (userIndex > 0) {
+                webhookExecutionLog = WebhookExecutionLogLocalServiceUtil.getWebhookExecutionLog(webhooklogId);
+                webhookExecutionLog.setUserIndex(userIndex);
+                WebhookExecutionLogLocalServiceUtil.updateWebhookExecutionLog(webhookExecutionLog);
+            }
         }
         catch (Exception e)
         {

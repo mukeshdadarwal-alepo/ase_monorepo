@@ -56,6 +56,7 @@ public class WebhookExecutionLogWrapper
 		attributes.put("responseBody", getResponseBody());
 		attributes.put("status", isStatus());
 		attributes.put("errorMessage", getErrorMessage());
+		attributes.put("userIndex", getUserIndex());
 
 		return attributes;
 	}
@@ -144,6 +145,12 @@ public class WebhookExecutionLogWrapper
 
 		if (errorMessage != null) {
 			setErrorMessage(errorMessage);
+		}
+
+		Long userIndex = (Long)attributes.get("userIndex");
+
+		if (userIndex != null) {
+			setUserIndex(userIndex);
 		}
 	}
 
@@ -285,6 +292,16 @@ public class WebhookExecutionLogWrapper
 	@Override
 	public boolean getStatus() {
 		return model.getStatus();
+	}
+
+	/**
+	 * Returns the user index of this webhook execution log.
+	 *
+	 * @return the user index of this webhook execution log
+	 */
+	@Override
+	public long getUserIndex() {
+		return model.getUserIndex();
 	}
 
 	/**
@@ -450,6 +467,16 @@ public class WebhookExecutionLogWrapper
 	@Override
 	public void setStatus(boolean status) {
 		model.setStatus(status);
+	}
+
+	/**
+	 * Sets the user index of this webhook execution log.
+	 *
+	 * @param userIndex the user index of this webhook execution log
+	 */
+	@Override
+	public void setUserIndex(long userIndex) {
+		model.setUserIndex(userIndex);
 	}
 
 	/**
