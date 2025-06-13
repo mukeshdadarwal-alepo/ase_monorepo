@@ -16,6 +16,8 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.liferay.portal.kernel.exception.ModelListenerException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
 import java.util.List;
@@ -38,10 +40,22 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
     @Reference
     private DelegateHandlerService _delegateHandlerService;
 
-
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {
+        // Check provisioning and legacy mode flags
+        boolean provisioningLegacyEnabled = GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), false);
+        boolean legacyEnabled = GetterUtil.getBoolean(PropsUtil.get("legacy.application"), true);
+        if (provisioningLegacyEnabled)
+        {
+            logger.info("Provisioning is enabled (provisioning.legacy.application=true), skipping webhook workflow.");
+            return;
+        }
+        if (legacyEnabled)
+        {
+            logger.info("Legacy mode is not enabled (legacy.application=false), skipping webhook workflow.");
+            return;
+        }
         try
         {
             logger.info("Subscriber created: ");
