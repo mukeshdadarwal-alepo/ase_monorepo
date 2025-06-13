@@ -692,64 +692,66 @@ function setDefaultValue(defaultValue,eleID){
             </alepo-core:div>
          </alepo-core:div>
       </alepo-core:div>
-      <alepo-core:div class="card" dependson="provisioningMapping">
-         <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false">
-            <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" href="#collapseTwo">
-               <liferay-ui:message key="SERVICE_PARAMETER_ADVANCEDOPTIONS"/>
-            </a>
-         </alepo-core:div>
-         <alepo-core:div id="collapseTwo" class="collapse" data-parent="#alepo-serviceparameters-accordion">
-            <alepo-core:div class="card-body">
-			<%if(provisioningTargetsList.size()>0){ %>
-				<alepo-core:div class="taglib-search-iterator">
-				    <% for (ProvisioningTargets provTargets : provisioningTargetsList) {
-				        Map<Long, String> finalTargetParamMap = targetMap.get(provTargets.getProvisioningTargetIndex());
-				    %>
-				    <alepo-core:div class="row px-4" dependson="provisioningTargetIndex">
-				        <alepo-core:div class="col-md-3 pb-2">
-				            <label><%= provTargets.getProvisioningTargetName() %></label>
-				        </alepo-core:div>
-				        <alepo-core:div class="col-md-9 pb-2">
-				            <input type="hidden" name="provisioningTargetName" value="<%= provTargets.getProvisioningTargetName() %>" />
-				            <select id="<%= provTargets.getProvisioningTargetName() %>"
-				                name="<portlet:namespace/>targetParameterIndex" >
-				                <option value="">None</option>
-				                <% ParameterMapping parameterMapping = ParameterMappingLocalServiceUtil.createParameterMapping(0L);
-				                    try {
-				                        parameterMapping = ParameterMappingLocalServiceUtil.findByProvisioningTargetAndServiceParameter(
-				                                provTargets.getProvisioningTargetIndex(), serviceParametersEntity.getServiceParameterIndex());
-				                    } catch (Exception e) {}
-				                    List<ProvisioningTargetParameters> targetParamList = ProvisioningTargetParametersLocalServiceUtil
-				                            .findByProvisioningTargetIndex(provTargets.getProvisioningTargetIndex());
-				                    for (ProvisioningTargetParameters targetParam : targetParamList) {
-				                        if (!finalTargetParamMap.containsKey(targetParam.getTargetParameterIndex())
-				                                || targetParam.getTargetParameterIndex() == parameterMapping.getTargetParameterIndex()) {
-				                %>
-				                <option value="<%= targetParam.getTargetParameterIndex() %>"
-				                    <%= (targetParam.getTargetParameterIndex() == parameterMapping.getTargetParameterIndex() ? "selected" : "") %>>
-				                    <%= targetParam.getTargetParameterName() %>
-				                </option>
-				                <%
-				                            }
-				                        }
-				                %>
-				            </select>
-				        </alepo-core:div>
-				        <alepo-core:div class="col-md-6 pb-2">
-				            <input type="hidden" name="provisioningTargetIndex" value="<%= provTargets.getProvisioningTargetIndex() %>" />
-				        </alepo-core:div>
-				    </alepo-core:div>
-				    <%
-				        } %>
-				</alepo-core:div>
-				
-			<%}else{%>
-		    	<div><br><label><alepo-core:message key="NO_PROVISIONING_TARGET_DEFINED"/></label><br></div>
-		    <%} %>
-            </alepo-core:div>
-         </alepo-core:div>
-      </alepo-core:div>
-      
+      <%if(!GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) && GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true))
+		{  %>
+	      <alepo-core:div class="card" dependson="provisioningMapping">
+	         <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false">
+	            <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" href="#collapseTwo">
+	               <liferay-ui:message key="SERVICE_PARAMETER_ADVANCEDOPTIONS"/>
+	            </a>
+	         </alepo-core:div>
+	         <alepo-core:div id="collapseTwo" class="collapse" data-parent="#alepo-serviceparameters-accordion">
+	            <alepo-core:div class="card-body">
+				<%if(provisioningTargetsList.size()>0){ %>
+					<alepo-core:div class="taglib-search-iterator">
+					    <% for (ProvisioningTargets provTargets : provisioningTargetsList) {
+					        Map<Long, String> finalTargetParamMap = targetMap.get(provTargets.getProvisioningTargetIndex());
+					    %>
+					    <alepo-core:div class="row px-4" dependson="provisioningTargetIndex">
+					        <alepo-core:div class="col-md-3 pb-2">
+					            <label><%= provTargets.getProvisioningTargetName() %></label>
+					        </alepo-core:div>
+					        <alepo-core:div class="col-md-9 pb-2">
+					            <input type="hidden" name="provisioningTargetName" value="<%= provTargets.getProvisioningTargetName() %>" />
+					            <select id="<%= provTargets.getProvisioningTargetName() %>"
+					                name="<portlet:namespace/>targetParameterIndex" >
+					                <option value="">None</option>
+					                <% ParameterMapping parameterMapping = ParameterMappingLocalServiceUtil.createParameterMapping(0L);
+					                    try {
+					                        parameterMapping = ParameterMappingLocalServiceUtil.findByProvisioningTargetAndServiceParameter(
+					                                provTargets.getProvisioningTargetIndex(), serviceParametersEntity.getServiceParameterIndex());
+					                    } catch (Exception e) {}
+					                    List<ProvisioningTargetParameters> targetParamList = ProvisioningTargetParametersLocalServiceUtil
+					                            .findByProvisioningTargetIndex(provTargets.getProvisioningTargetIndex());
+					                    for (ProvisioningTargetParameters targetParam : targetParamList) {
+					                        if (!finalTargetParamMap.containsKey(targetParam.getTargetParameterIndex())
+					                                || targetParam.getTargetParameterIndex() == parameterMapping.getTargetParameterIndex()) {
+					                %>
+					                <option value="<%= targetParam.getTargetParameterIndex() %>"
+					                    <%= (targetParam.getTargetParameterIndex() == parameterMapping.getTargetParameterIndex() ? "selected" : "") %>>
+					                    <%= targetParam.getTargetParameterName() %>
+					                </option>
+					                <%
+					                            }
+					                        }
+					                %>
+					            </select>
+					        </alepo-core:div>
+					        <alepo-core:div class="col-md-6 pb-2">
+					            <input type="hidden" name="provisioningTargetIndex" value="<%= provTargets.getProvisioningTargetIndex() %>" />
+					        </alepo-core:div>
+					    </alepo-core:div>
+					    <%
+					        } %>
+					</alepo-core:div>
+					
+				<%}else{%>
+			    	<div><br><label><alepo-core:message key="NO_PROVISIONING_TARGET_DEFINED"/></label><br></div>
+			    <%} %>
+	            </alepo-core:div>
+	         </alepo-core:div>
+	      </alepo-core:div>
+      <%} %>
       <alepo-core:div class="actions alepo-card-footer mx-2">
 	<%if(serviceParameterIndex==0){ %>
 		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="setActionLinkAndValdiationText();" dependson="saveServiceParameter"/>
