@@ -13,10 +13,12 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.File;
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.Base64;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -637,13 +639,21 @@ public class SubscriberResource extends RestResource
         {
             _log.debug("getKeyParam : " + restResponse.getKeyParam());
             String pdfFiles = restResponse.getKeyParam().getString("pdfFile");
-            File fileDownload = new File(pdfFiles);
             String invoiceName = "invoice-" + invoiceNumber + ".pdf";
-            File downLoadFile = new File(invoiceName);
-            fileDownload.renameTo(downLoadFile);
-            ResponseBuilder responseObj = Response.ok((Object) downLoadFile);
-            responseObj.header("Content-Disposition", "attachment;filename=" + downLoadFile);
-            return responseObj.build();
+            java.nio.file.Path path = Paths.get(pdfFiles);
+            byte[] fileBytes;
+            try
+            {
+                fileBytes = Files.readAllBytes(path);
+                ResponseBuilder responseObj = Response.ok(Base64.getEncoder().encodeToString(fileBytes));
+                responseObj.header("Content-Type", "application/pdf");
+                responseObj.header("Content-Disposition", "attachment; filename=\"" + invoiceName + "\"");
+                return responseObj.build();
+            }
+            catch (IOException e)
+            {
+                _log.error("unable to parse pdf in base64" + e.getMessage());
+            }
         }
         return restResponse.createResponse(false);
     }
@@ -666,13 +676,21 @@ public class SubscriberResource extends RestResource
         {
             _log.debug("getKeyParam : " + restResponse.getKeyParam());
             String pdfFiles = restResponse.getKeyParam().getString("pdfFile");
-            File fileDownload = new File(pdfFiles);
             String paymentReciept = "paymentReceipt" + paymentnumber + ".pdf";
-            File downLoadFile = new File(paymentReciept);
-            fileDownload.renameTo(downLoadFile);
-            ResponseBuilder responseObj = Response.ok((Object) downLoadFile);
-            responseObj.header("Content-Disposition", "attachment;filename=" + downLoadFile);
-            return responseObj.build();
+            java.nio.file.Path path = Paths.get(pdfFiles);
+            byte[] fileBytes;
+            try
+            {
+                fileBytes = Files.readAllBytes(path);
+                ResponseBuilder responseObj = Response.ok(Base64.getEncoder().encodeToString(fileBytes));
+                responseObj.header("Content-Type", "application/pdf");
+                responseObj.header("Content-Disposition", "attachment; filename=\"" + paymentReciept + "\"");
+                return responseObj.build();
+            }
+            catch (IOException e)
+            {
+                _log.error("unable to parse pdf in base64" + e.getMessage());
+            }
         }
         return restResponse.createResponse(false);
     }
