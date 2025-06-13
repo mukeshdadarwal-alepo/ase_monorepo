@@ -23,10 +23,14 @@
 	PortletURL webhooklogsURL = null;
 	
 	if (!Boolean.parseBoolean(PropsUtil.get("legacy.application"))) {
-		Layout layout2=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/webhook-execution-logs" );
-		webhooklogsURL = PortletURLFactoryUtil.create(request, "webhooklogs_WAR_provisioning", layout2.getPlid(), PortletRequest.RENDER_PHASE);
+		String webhooklogspName = "webhooklogs_WAR_provisioning";
+		long webhooklogsplidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, webhooklogspName);
+		webhooklogsURL = PortletURLFactoryUtil.create(request, webhooklogspName, webhooklogsplidVal, PortletRequest.RENDER_PHASE);
 		webhooklogsURL.setParameter("mvcPath","/webhooklogs/webhooklogs_list.jsp");
 		webhooklogsURL.setParameter("CMD","list");
+		webhooklogsURL.setParameter("isFromCust360", "true");
+		webhooklogsURL.setParameter("userIndex", recId);
+		webhooklogsURL.setWindowState(LiferayWindowState.POP_UP);
 	}
 	String email = "";
 	try {
@@ -168,17 +172,18 @@ hr{
 		</c:if>
 	</c:if>
 	
+	<% if (Boolean.parseBoolean(PropsUtil.get("legacy.application"))) { %>
 	<alepo-core:div class="row qk-row"  dependson="provisioningStatus">
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',1100,590);  return false;	">
+			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',1100,590);  return false;">
 				<liferay-ui:message key="PROVISIONING_STATUS"/>
 			</a>
 		</div>
 	</alepo-core:div>
-	<% if (!Boolean.parseBoolean(PropsUtil.get("legacy.application"))) { %>
+	<% } else { %>
 	<alepo-core:div class="row qk-row"  dependson="webhookStatus">
         <div class="col-lg-12">
-            <a href="<%=webhooklogsURL.toString()%>" class="onclick-Menu" target="_blank">
+            <a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="WEBHOOK_STATUS" />', '<%=webhooklogsURL.toString()%>',1100,590);  return false;">
                 <liferay-ui:message key="WEBHOOK_STATUS"/>
             </a>
         </div>
