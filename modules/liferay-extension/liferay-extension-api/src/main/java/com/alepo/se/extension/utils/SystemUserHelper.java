@@ -284,7 +284,9 @@ public class SystemUserHelper
     {
         try
         {
-            Country country = CountryServiceUtil.getCountryByName(CompanyThreadLocal.getCompanyId(), countryName);
+            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+            long companyId = serviceContext != null ? serviceContext.getCompanyId() : CompanyThreadLocal.getCompanyId();
+            Country country = CountryServiceUtil.getCountryByName(companyId, countryName);
             return country.getCountryId();
         }
         catch (PortalException | SystemException e)
@@ -919,12 +921,18 @@ public class SystemUserHelper
             {
                 roleIds = user.getRoleIds();
             }
+            // Get new userGroupIds from department parameter
+            long[] userGroupIds = getUserGroupIds(dataMap, "department");
+            // If no new department specified, keep existing ones
+            if (userGroupIds.length == 0) {
+                userGroupIds = user.getUserGroupIds();
+            }
             user = SystemUserExtendedLocalServiceUtil.updateUser(user.getUserId(), user.getPassword(), StringPool.BLANK, StringPool.BLANK, false,
                     reminderQueryQuestion, reminderQueryAnswer, user.getScreenName(), user.getEmailAddress(), user.getOpenId(), user.getLanguageId(),
                     user.getTimeZoneId(), user.getGreeting(), user.getComments(), user.getFirstName(), user.getMiddleName(), user.getLastName(),
                     prefixId, suffixId, user.getMale(), birthdayMonth, birthdayDay, birthdayYear, smsSn, aimSn, facebookSn, icqSn, jabberSn, msnSn,
                     mySpaceSn, skypeSn, twitterSn, ymSn, user.getJobTitle(), user.getGroupIds(), user.getOrganizationIds(), roleIds, userGroupRoles,
-                    user.getUserGroupIds(), addresses, emailAddresses, phones, websites, announcementsDeliveries, serviceContext,
+                    userGroupIds, addresses, emailAddresses, phones, websites, announcementsDeliveries, serviceContext,
                     user.getPasswordPolicy().getPrimaryKey(), extendedUserActual);
             logger.info("Updated System User: " + user);
             boolean userLockoutFlag = GetterUtil.getBoolean((String) dataMap.get("userLockout"), user.getLockout());
