@@ -126,7 +126,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@subs
 
 [SystemUserAuthenticatePIN][This operation is used Authenticate PIN linked to deviceToken]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@PIN
-JavaProcessor@|@com.alepo.se.crm.reseller.processor.SystemUserProcessor@|@AUTHPIN
+JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateSystemUserProcessor@|@AUTHPIN
 
 [TroubleTicketOperation][This will used to create trouble ticket from self-care]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
@@ -195,7 +195,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GetSubscriberColu
 
 [SystemUserSetPINandDeviceToken]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@PIN
-JavaProcessor@|@com.alepo.se.crm.reseller.processor.SystemUserProcessor@|@SETPIN
+JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateSystemUserProcessor@|@SETPIN
 
 [loginCrmLite]
 BeanShell@|@BeanShellProcessor
