@@ -45,15 +45,15 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.list.GetProductSw
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@SubscriberDetail:mobile|Subscriber:subscriberId|Subscriber:deviceToken
 JavaProcessor@|@com.alepo.se.crm.subscriber.wsrc.processor.GetSubscriberInfoProcessor@|@
 
-[addSystemUser]
+[addSystemUser][This operation is used to create both System User or an Affiliate]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@screenName,emailAddress,rolename,firstName,lastName,mobile
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAllowedStateProcessor@|@Active
-JavaProcessor@|@com.alepo.se.crm.reseller.processor.SystemUserProcessor@|@ADD
+JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateSystemUserProcessor@|@ADD
 
-[updateSystemUser][This operation is skipping provisioning call]
+[updateSystemUser][This operation is used to update both System user or an Affiliate]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@screenName
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAllowedStateProcessor@|@Active
-JavaProcessor@|@com.alepo.se.crm.reseller.processor.SystemUserProcessor@|@UPDATE
+JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateSystemUserProcessor@|@UPDATE
 
 [convertCurrency]
 JavaProcessor@|@com.alepo.se.crm.billing.processor.CurrencyConverterProcessor@|@
