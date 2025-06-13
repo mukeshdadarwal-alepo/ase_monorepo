@@ -208,88 +208,91 @@ function convertCommand(){
 						</alepo-core:div>
 						
 				</alepo-core:div>
-				<alepo-core:div dependson="provisioningHooks">
-				<fieldset>
-					<legend><label><alepo-core:message key="SERVICES_PROVISIONING" /></label></legend>
-					<div class="colapse-section">
-					<%if(provisioningTargetsList.size()>0){ %>
-						<alepo-core:div class="taglib-search-iterator">
-							 <alepo-core:div dependson="onAddCommand" class="row px-4">
-									<alepo-core:div class="col-md-2 pb-2">
-											<label><alepo-core:message key="SERVICES_ON_ADD_COMMAND" dependson="onAddCommand" /></label>
-									</alepo-core:div>
-									 <alepo-core:div class="col-md-10 pb-2">
-									<%for(Object object:provisioningTargetsList){
-											ProvisioningTargets provisioningTargets=(ProvisioningTargets)object;
-									%>			
-												 <alepo-core:div class="row">
-													 <alepo-core:div class="col-md-2"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
-													 <alepo-core:div class="col-md-10 <%=provisioningTargets.getProvisioningTargetName() %>">
-														<input type="hidden" name="<portlet:namespace/>onAddCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/> 
-														<alepo-core:textarea name="onAddCommandText" size="100"  maxchars="1000"><%=services.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName()) %> </alepo-core:textarea>
-													  </alepo-core:div>
-												</alepo-core:div>
-									<%}%>
-									<textarea style="display:none" maxchars="1000" name="<portlet:namespace/>onAddCommand"><%=services.getOnAddCommand()%></textarea>
-									</alepo-core:div>
-							 </alepo-core:div>
-						    <alepo-core:div class="row px-4">
-						        <alepo-core:div class="col-md-12 pb-2">
-						            <hr><br/>
-						        </alepo-core:div>
-						    </alepo-core:div>
-						    <alepo-core:div dependson="onRemoveCommand" class="row px-4">
-						        <alepo-core:div class="col-md-2 pb-2">
-						            <label><alepo-core:message key="SERVICES_ON_REMOVE_COMMAND" dependson="onRemoveCommand"/></label>
-						        </alepo-core:div>
-						        <alepo-core:div class="col-md-10 pb-2">
-						            <%for(Object object:provisioningTargetsList){
-						                ProvisioningTargets provisioningTargets=(ProvisioningTargets)object;
-						            %>
-						            <alepo-core:div class="row">
-						                <alepo-core:div class="col-md-2"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
-						                <alepo-core:div class="col-md-10 <%=provisioningTargets.getProvisioningTargetName() %>">
-						                    <input type="hidden" name="<portlet:namespace/>onRemoveCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/>
-						                    <alepo-core:textarea name="onRemoveCommandText" size="100" maxchars="1000"><%=services.getRemoveCommmandByTarget(provisioningTargets.getProvisioningTargetName()) %></alepo-core:textarea>
-						                </alepo-core:div>
-						            </alepo-core:div>
-						            <%}%>
-						            <alepo-core:textarea style="display:none" maxchars="1000" name="onRemoveCommand"><%=services.getOnRemoveCommand()%></alepo-core:textarea>
-						        </alepo-core:div>
-						    </alepo-core:div>
-						    <alepo-core:div class="row px-4">
-						        <alepo-core:div class="col-md-12 pb-2">
-						            <hr><br/>
-						        </alepo-core:div>
-						    </alepo-core:div>
-						    <alepo-core:div dependson="onUpdateCommand" class="row px-4">
-						        <alepo-core:div class="col-md-2 pb-2">
-						            <label><alepo-core:message key="SERVICES_ON_UPDATE_COMMAND" dependson="onUpdateCommand"/></label>
-						        </alepo-core:div>
-						        <alepo-core:div class="col-md-10 pb-2">
-						            <%for(Object object:provisioningTargetsList){
-						                ProvisioningTargets provisioningTargets=(ProvisioningTargets)object;
-						            %>
-						            <alepo-core:div class="row">
-						                <alepo-core:div class="col-md-2"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
-						                <alepo-core:div class="col-md-10 <%=provisioningTargets.getProvisioningTargetName() %>">
-						                    <input type="hidden" name="<portlet:namespace/>onUpdateCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/>
-						                    <alepo-core:textarea name="onUpdateCommandText" size="100" maxchars="1000"><%=services.getUpdateCommmandByTarget(provisioningTargets.getProvisioningTargetName()) %></alepo-core:textarea>
-						                </alepo-core:div>
-						            </alepo-core:div>
-						            <%}%>
-						            <alepo-core:textarea style="display:none" maxchars="1000" name="onUpdateCommand"><%=services.getOnUpdateCommand()%></alepo-core:textarea>
-						        </alepo-core:div>
-						    </alepo-core:div>
+				<%if(!GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) && GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true))
+						{  %>
+						<alepo-core:div dependson="provisioningHooks">
+						<fieldset>
+							<legend><label><alepo-core:message key="SERVICES_PROVISIONING" /></label></legend>
+							<div class="colapse-section">
+							<%if(provisioningTargetsList.size()>0){ %>
+								<alepo-core:div class="taglib-search-iterator">
+									 <alepo-core:div dependson="onAddCommand" class="row px-4">
+											<alepo-core:div class="col-md-2 pb-2">
+													<label><alepo-core:message key="SERVICES_ON_ADD_COMMAND" dependson="onAddCommand" /></label>
+											</alepo-core:div>
+											 <alepo-core:div class="col-md-10 pb-2">
+											<%for(Object object:provisioningTargetsList){
+													ProvisioningTargets provisioningTargets=(ProvisioningTargets)object;
+											%>			
+														 <alepo-core:div class="row">
+															 <alepo-core:div class="col-md-2"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
+															 <alepo-core:div class="col-md-10 <%=provisioningTargets.getProvisioningTargetName() %>">
+																<input type="hidden" name="<portlet:namespace/>onAddCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/> 
+																<alepo-core:textarea name="onAddCommandText" size="100"  maxchars="1000"><%=services.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName()) %> </alepo-core:textarea>
+															  </alepo-core:div>
+														</alepo-core:div>
+											<%}%>
+											<textarea style="display:none" maxchars="1000" name="<portlet:namespace/>onAddCommand"><%=services.getOnAddCommand()%></textarea>
+											</alepo-core:div>
+									 </alepo-core:div>
+								    <alepo-core:div class="row px-4">
+								        <alepo-core:div class="col-md-12 pb-2">
+								            <hr><br/>
+								        </alepo-core:div>
+								    </alepo-core:div>
+								    <alepo-core:div dependson="onRemoveCommand" class="row px-4">
+								        <alepo-core:div class="col-md-2 pb-2">
+								            <label><alepo-core:message key="SERVICES_ON_REMOVE_COMMAND" dependson="onRemoveCommand"/></label>
+								        </alepo-core:div>
+								        <alepo-core:div class="col-md-10 pb-2">
+								            <%for(Object object:provisioningTargetsList){
+								                ProvisioningTargets provisioningTargets=(ProvisioningTargets)object;
+								            %>
+								            <alepo-core:div class="row">
+								                <alepo-core:div class="col-md-2"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
+								                <alepo-core:div class="col-md-10 <%=provisioningTargets.getProvisioningTargetName() %>">
+								                    <input type="hidden" name="<portlet:namespace/>onRemoveCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/>
+								                    <alepo-core:textarea name="onRemoveCommandText" size="100" maxchars="1000"><%=services.getRemoveCommmandByTarget(provisioningTargets.getProvisioningTargetName()) %></alepo-core:textarea>
+								                </alepo-core:div>
+								            </alepo-core:div>
+								            <%}%>
+								            <alepo-core:textarea style="display:none" maxchars="1000" name="onRemoveCommand"><%=services.getOnRemoveCommand()%></alepo-core:textarea>
+								        </alepo-core:div>
+								    </alepo-core:div>
+								    <alepo-core:div class="row px-4">
+								        <alepo-core:div class="col-md-12 pb-2">
+								            <hr><br/>
+								        </alepo-core:div>
+								    </alepo-core:div>
+								    <alepo-core:div dependson="onUpdateCommand" class="row px-4">
+								        <alepo-core:div class="col-md-2 pb-2">
+								            <label><alepo-core:message key="SERVICES_ON_UPDATE_COMMAND" dependson="onUpdateCommand"/></label>
+								        </alepo-core:div>
+								        <alepo-core:div class="col-md-10 pb-2">
+								            <%for(Object object:provisioningTargetsList){
+								                ProvisioningTargets provisioningTargets=(ProvisioningTargets)object;
+								            %>
+								            <alepo-core:div class="row">
+								                <alepo-core:div class="col-md-2"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
+								                <alepo-core:div class="col-md-10 <%=provisioningTargets.getProvisioningTargetName() %>">
+								                    <input type="hidden" name="<portlet:namespace/>onUpdateCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/>
+								                    <alepo-core:textarea name="onUpdateCommandText" size="100" maxchars="1000"><%=services.getUpdateCommmandByTarget(provisioningTargets.getProvisioningTargetName()) %></alepo-core:textarea>
+								                </alepo-core:div>
+								            </alepo-core:div>
+								            <%}%>
+								            <alepo-core:textarea style="display:none" maxchars="1000" name="onUpdateCommand"><%=services.getOnUpdateCommand()%></alepo-core:textarea>
+								        </alepo-core:div>
+								    </alepo-core:div>
+								</alepo-core:div>
+								
+									
+							<%}else{%>
+						    	<div><br><label><alepo-core:message key="NO_PROVISIONING_TARGET_DEFINED"/></label><br></div>
+						    <%} %>
+							</div>
+						</fieldset>
 						</alepo-core:div>
-						
-							
-					<%}else{%>
-				    	<div><br><label><alepo-core:message key="NO_PROVISIONING_TARGET_DEFINED"/></label><br></div>
-				    <%} %>
-					</div>
-				</fieldset>
-				</alepo-core:div>
+					<%} %>
 				<alepo-core:div class="actions alepo-card-footer mx-2">
 				 <%if(request.getParameter("clone")!=null){%>
 				  <alepo-core:submit  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return clone();"/>
