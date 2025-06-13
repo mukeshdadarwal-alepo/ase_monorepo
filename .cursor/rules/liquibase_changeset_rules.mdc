@@ -1,7 +1,7 @@
 ---
 description: Generates Liquibase changeset
 globs: 
-alwaysApply: false
+alwaysApply: true
 ---
 # Liquibase Changeset Creation Rules
 
@@ -10,9 +10,9 @@ These rules guide the creation of properly formatted Liquibase changesets follow
 
 ## Required Information
 Before creating any changeset, ensure you have:
-1. **Author name** (e.g., 'john.doe', 'jane.smith')
+1. **Author name** please use get_bitbucket_current_user for username.
 2. **Jira ID** (e.g., 'SER-12345', 'CRMUP-1234')
-3. **Release version** (e.g., '12.3.3', '13.0.0')
+3. **Release version** (e.g., '12.3.3', '13.0.0') and default is 14.0.0
 4. **SQL query/queries** to be executed
 
 ## Changeset Structure Template
