@@ -139,13 +139,16 @@ API Request → Security Layer → Service Layer → Business Logic → Persiste
 ## 4. Development Workflow
 
 ### 4.1 Service Development Cycle
-1. **Modify service.xml** - Define new entities or modify existing ones
-2. **Run buildService** - Generate updated service layer code
+1. **Modify service.xml** - Define new entities or modify existing ones, take checkout first if not taken
+2. **Run buildService** - Generate updated service layer code ex: cd ase/
+./gradlew modules:[module-name]:[module-name]-service:buildService
 3. **Customize \*Impl.java files** - Add business logic to service implementations
 4. **Create pipeline workflow** - Implement sequential business workflow of the pipeline
 5. **Write processor classes** - Implement business workflow processors
 6. **Run quality checks** - Execute PMD, Checkstyle, and tests
-7. **Deploy to development** - Test functionality in Liferay environment
+7. **Deploy to development** - Test functionality in Liferay environment default commands
+	./gradlew modules:[module-name]:[module-name]-api:deploy
+	./gradlew modules:[module-name]:[module-name]-service:deploy
 
 ## 5. Model Entities
 
