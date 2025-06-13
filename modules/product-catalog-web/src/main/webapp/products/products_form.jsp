@@ -254,7 +254,7 @@
 								<label><alepo-core:message key="PRODUCTS_PRODUCT_NAME"  dependson="planName"/></label>
 							</alepo-core:div>
 							<alepo-core:div  class="row">
-								<alepo-core:input type="text"  maxchars="240" id='planName_to_display_on_tab' name="planName" class="required" value="${autoregAccounts.planName}"> </alepo-core:input>
+								<alepo-core:input type="text"  maxchars="240" id='planName_to_display_on_tab' name="planName" dependson="planName" value="${autoregAccounts.planName}"> </alepo-core:input>
 							</alepo-core:div>
 						</alepo-core:div>
 						<alepo-core:div dependson="description" class="col-sm-12 pb-2">
@@ -269,8 +269,8 @@
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="PRODUCTS_ACCOUNTINDEX" dependson="billingPolicyIndex"/></label>
 							</alepo-core:div>
-							<alepo-core:div class="row">
-								<alepo-core:select name="billingPolicyIndex" id="billingPolicyIndex" onchange="accountDetails();" class="required">
+							<alepo-core:div class="row" dependson="billingPolicyIndex">
+								<alepo-core:select name="billingPolicyIndex" id="billingPolicyIndex" onchange="accountDetails();" dependson="billingPolicyIndex">
 									<option value="">None</option>
 									<c:forEach items="${activeBillinPolicies}" var="billingPolicy">
 										<option value="${billingPolicy.billingPolicyIndex}" <c:out value="${billingPolicy.billingPolicyIndex == autoregAccounts.billingPolicyIndex?
@@ -333,6 +333,54 @@
 							</alepo-core:div>
 						<%	}	%>
 						</alepo-core:div>
+						<alepo-core:div dependson="productAffiliates" class="col-md-12 pb-4">
+							<alepo-core:div dependson="productAffiliates" class="row">
+								<label><alepo-core:message key="ALLOWED_AFFILIATES"/></label>
+							</alepo-core:div>
+						<% 	if (mode.equals("form") || mode.equals("360")) { %>
+								<alepo-core:div dependson="productAffiliates" class="row">
+								    <div class="search-input-container">
+									<input readonly id="checkAffiliateNames" type="text" value="All" class="col-md-12 pb-4">
+										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="search-icon-button searchBtn" ><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
+										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>
+										</div>
+								</alepo-core:div>
+						<%	} else { %>
+								<alepo-core:div dependson="productAffiliates" class="row">
+								<div class="search-input-container">
+								<%	if(affiliateList.size() == 1 && affiliateList.get(0) == 0) { %>
+										<input readonly id="checkAffiliateNames" type="text" value="All" class="col-md-12 pb-4">
+										    <button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class=" search-icon-button  searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>														
+								<%}
+								 else { %>
+								 <input readonly id="checkAffiliateNames" type="text" value="<%=affiliateNames%>" class="col-md-12 pb-4">
+										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="search-icon-button  searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="<%=affiliateIndexes%>"/>					
+								<% }
+							    %>
+								</div>
+								</alepo-core:div>
+						<%	} %>			
+						</alepo-core:div>
+						<alepo-core:div dependson="allowedRoles" class="col-md-12 pb-4">
+							<alepo-core:div dependson="allowedRoles" class="row">
+								<label><liferay-ui:message key="ALLOWED_ROLES" /></label>
+							</alepo-core:div>
+							<alepo-core:div dependson="allowedRoles" class="row">
+							<alepo-core:select name="allowedRoles"  multiple="multiple" class="">
+							<%	Set<String> preSelectedRoles = new HashSet();
+								for(Map.Entry<String,Long> entry : applicationRoleMap.entrySet()) 
+								{
+									if(autoregAccounts.getAllowedRoles()!=null){
+										preSelectedRoles = new HashSet<String>(Arrays.asList(autoregAccounts.getAllowedRoles().split(",")));
+									}
+							%>
+									<option value="<%=entry.getKey() %>" <%=preSelectedRoles.contains(entry.getKey())?"selected='selected'":"" %>> <%=entry.getKey() %> </option>
+							<% 	} %>
+								</alepo-core:select>
+							</alepo-core:div>
+						</alepo-core:div>
 					</alepo-core:div>
 				</fieldset>
 			</alepo-core:div>	
@@ -369,7 +417,7 @@
 						</alepo-core:div>
 					</alepo-core:div>
 					<br/>
-					<alepo-core:div class="taglib-search-iterator row px-4" style="display: none;">
+					<alepo-core:div dependson="availableOnDay" class="taglib-search-iterator row px-4">
 						<alepo-core:div class="col-md-12 pb-2">
 							<alepo-core:div dependson="availableOnDay" class="row">
 								<label><alepo-core:message key="RESTRICT_AVAIBILITY_TO"/></label>
@@ -386,54 +434,6 @@
 					</alepo-core:div>
 					<alepo-core:div id="alepo-products-fm-lowerpart" >
 					<alepo-core:div class="taglib-search-iterator row px-4 pb-2"  >
-						<alepo-core:div class="col-md-12 pb-4" style="display: none;">
-							<alepo-core:div dependson="productAffiliates" class="row">
-								<label><alepo-core:message key="ALLOWED_AFFILIATES"/></label>
-							</alepo-core:div>
-						<% 	if (mode.equals("form") || mode.equals("360")) { %>
-								<alepo-core:div dependson="productAffiliates" class="row">
-								    <div class="search-input-container">
-									<input readonly id="checkAffiliateNames" type="text" value="All">
-										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="search-icon-button searchBtn" ><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
-										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>
-										</div>
-								</alepo-core:div>
-						<%	} else { %>
-								<alepo-core:div dependson="productAffiliates" class="row">
-								<div class="search-input-container">
-								<%	if(affiliateList.size() == 1 && affiliateList.get(0) == 0) { %>
-										<input readonly id="checkAffiliateNames" type="text" value="All">
-										    <button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class=" search-icon-button  searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
-										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>														
-								<%}
-								 else { %>
-								 <input readonly id="checkAffiliateNames" type="text" value="<%=affiliateNames%>">
-										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="search-icon-button  searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
-										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="<%=affiliateIndexes%>"/>					
-								<% }
-							    %>
-								</div>
-								</alepo-core:div>
-						<%	} %>			
-						</alepo-core:div>
-						<alepo-core:div dependson="allowedRoles" class="col-md-12 pb-4" style="display: none;">
-							<alepo-core:div class="row">
-								<label><liferay-ui:message key="ALLOWED_ROLES" /></label>
-							</alepo-core:div>
-							<alepo-core:div class="row">
-							<alepo-core:select name="allowedRoles"  multiple="multiple" class="">
-							<%	Set<String> preSelectedRoles = new HashSet();
-								for(Map.Entry<String,Long> entry : applicationRoleMap.entrySet()) 
-								{
-									if(autoregAccounts.getAllowedRoles()!=null){
-										preSelectedRoles = new HashSet<String>(Arrays.asList(autoregAccounts.getAllowedRoles().split(",")));
-									}
-							%>
-									<option value="<%=entry.getKey() %>" <%=preSelectedRoles.contains(entry.getKey())?"selected='selected'":"" %>> <%=entry.getKey() %> </option>
-							<% 	} %>
-								</alepo-core:select>
-							</alepo-core:div>
-						</alepo-core:div>
 						<alepo-core:div class="col-md-12 pb-4">
 							<alepo-core:div id="alepo-products-fm-customfields">								
 								<customfields:customfields entity="Plan" recordId="<%=String.valueOf(autoregAccounts.getPlanIndex())%>" />
