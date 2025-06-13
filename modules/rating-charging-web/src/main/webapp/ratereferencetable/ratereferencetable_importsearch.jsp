@@ -67,7 +67,7 @@
 								<br/>
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<alepo-core:select id="category" name="category" >
+										<alepo-core:select id="category" name="category" style="margin-right:5px;">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
@@ -85,7 +85,7 @@
 								<br/>
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<alepo-core:select id="contentlabel" name="contentlabel">
+										<alepo-core:select id="contentlabel" name="contentlabel" style="margin-right:5px;">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
@@ -104,7 +104,7 @@
 								<br/>
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<alepo-core:select id="rate1" name="rate1">
+										<alepo-core:select id="rate1" name="rate1" style="margin-right:5px;">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
