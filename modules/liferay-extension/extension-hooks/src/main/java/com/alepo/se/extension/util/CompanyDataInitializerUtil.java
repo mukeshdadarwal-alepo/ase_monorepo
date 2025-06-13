@@ -34,11 +34,17 @@ public class CompanyDataInitializerUtil
 
     public static void initializeCompanyData(Company company) throws Exception
     {
-        if (company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID))
-                && Boolean.parseBoolean(PropsUtil.get(LEGACY_APPLICATION)))
+        if (company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID)))
         {
-            updateLegacyFieldPermissions();
-            activateCustomerViewTabs();
+            if (Boolean.parseBoolean(PropsUtil.get(LEGACY_APPLICATION)))
+            {
+                updateLegacyFieldPermissions();
+                activateCustomerViewTabs();
+            }
+            else
+            {
+                updateTenantFieldPermissions();
+            }
         }
         List<String> tableNamesList = Arrays.asList(StringUtil.split(PropsUtil.get(PROP_SEED_TABLES).trim(), StringPool.COMMA));
         LOGGER.info("Initializing seed data import for tables :" + tableNamesList);
@@ -265,6 +271,23 @@ public class CompanyDataInitializerUtil
         catch (SystemException e)
         {
             LOGGER.error("Error updating Legacy Field Permissions: ", e);
+        }
+    }
+
+
+    private static void updateTenantFieldPermissions()
+    {
+        try
+        {
+            StringBuilder queryBuilder = new StringBuilder();
+            queryBuilder.append("UPDATE PORTLETFIELDSTABLE SET MANDATORY = 0 , SYSTEMMANDATORY=0 ");
+            queryBuilder.append("WHERE HIDDEN=1 AND COMPANYID = ").append(DEFAULT_COMPANY_ID);
+            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
+            LOGGER.info("Successfully updated Tenant Field Permissions");
+        }
+        catch (SystemException e)
+        {
+            LOGGER.error("Error updating Tenant Field Permissions: ", e);
         }
     }
 }
