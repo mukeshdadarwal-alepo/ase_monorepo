@@ -12,6 +12,10 @@
 <%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
 <%@page import="org.apache.commons.lang3.StringUtils"%>
 <%
+    // Get userIndex parameter similar to provisioninglogs_view.jsp
+    String userIndex = ParamUtil.getString(request, "userIndex");
+    boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"), false);
+    
     DynamicQuery webhookConfigQuery = WebhookConfigLocalServiceUtil.dynamicQuery();
     webhookConfigQuery.add(RestrictionsFactoryUtil.isNotNull("eventType"));
     List<WebhookConfig> webhookConfigs = WebhookConfigLocalServiceUtil.dynamicQuery(webhookConfigQuery);
@@ -80,6 +84,13 @@
     List<KeyValuePair> eventTypes = WebhookUtil.getEventTypes();
     String currentTime = String.valueOf(System.currentTimeMillis());
 
+    // Define search columns based on isFromCust360 flag
+    String searchColumns = "table.p.eventType,table.p.status,[d]table.p.createDate";
+    if(!isFromCust360){
+        // Only include userIndex in search columns when NOT from Cust360
+        searchColumns = "table.p.eventType,table.p.status,[d]table.p.createDate,table.p.userIndex";
+    }
+    
     actionURL.setParameter("ENTITY",WebhookExecutionLog.class.getName());
     actionURL.setParameter("CMD", "RetryWebhook");
 %>
@@ -113,6 +124,31 @@
     </div>
 </div>
 
+<script type="text/javascript">
+    $(document).ready(function() {
+        // Set userIndex field readonly based on isFromCust360 flag
+        if(document.getElementsByName("table.p.userIndex")[0] != undefined){
+            if(<%=isFromCust360%> == true)
+            {
+                document.getElementsByName("table.p.userIndex")[0].setAttribute('readonly', true);
+                <%if(userIndex != null && !userIndex.trim().isEmpty()){%>
+                    document.getElementsByName("table.p.userIndex")[0].value = '<%=userIndex%>';
+                <%}%>
+            }
+            else
+            {
+                document.getElementsByName("table.p.userIndex")[0].setAttribute('readonly', false);
+            }
+        }
+    });
+
+    function pushFunctionWebhookLogs(formId, data){
+        <%if(isFromCust360 && userIndex != null && !userIndex.trim().isEmpty()){%>
+            data['appFilter']= "table.p.userIndex:<%=userIndex%>";
+        <%}%>
+    }
+</script>
+
 <alepo-datatable:datatable tableIdentifier="oTableWebhookLogs"
     datatableColumns="
         checkBox,
@@ -128,11 +164,9 @@
         [d]table.p.createDate,
         table.p.requestBody,
         table.p.responseBody,
-        table.p.errorMessage"
-    searchColumns="
-    table.p.eventType,
-    table.p.status,
-    [d]table.p.createDate"
+        table.p.errorMessage,
+        table.p.userIndex"
+    searchColumns="<%=searchColumns %>"
     queryId="WEBHOOKLOGS.LIST"
     languageKeyPrefix="WEBHOOKLOG"
     processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
@@ -140,14 +174,20 @@
     defaultDate="0"
     dataColumnToAddDefaultDateSearch="table.p.createDate"
     addVisible="false"
+    usePostMethod="true"
     sAjaxSource="<%=cleanResourceURL.toString() %>"
     deleteVisible="false"
     aaSorting="[[ 10, 'desc' ]]"
-    hiddenColumnsIndex="1,4,5,11,12">
+    hiddenColumnsIndex="1,4,5,11,12,14"
+    beforecallbackfunction="pushFunctionWebhookLogs">
     <searchColumnCriterias columnName="table.p.eventType">
     </searchColumnCriterias>
     <searchColumnCriterias columnName="table.p.status">
     </searchColumnCriterias>
+    <%if(!isFromCust360){%>
+    <searchColumnCriterias columnName="table.p.userIndex">
+    </searchColumnCriterias>
+    <%}%>
     <searchColumnValues columnName="table.p.eventType">
         <%=eventTypeOptions.toString()%>
     </searchColumnValues>
