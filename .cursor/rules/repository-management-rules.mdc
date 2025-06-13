@@ -1,7 +1,7 @@
 ---
-description: Alepo Service Enabler (ASE) Repository Management Rules
-globs:
-alwaysApply: false
+description: Repository Management Rules - When there is a change in code in root module or sub modules this rule should be executed
+globs: 
+alwaysApply: true
 ---
 
 
@@ -40,6 +40,7 @@ alwaysApply: false
 ### 2.1 Feature Type Jira (Example: SBN-100)
 
 #### **Step 1: Create Feature Branch**
+Always create a new branch according to branch naming convention before starting any work
 ```bash
 # Navigate to specific module repository
 cd modules/subscriber-management
@@ -56,12 +57,15 @@ git checkout -b feature/SBN-100
 
 #### **Step 2: Development Work**
 ```bash
+# create a new branch before start the work else ask if you want to create a new branch.
 # Make required changes to code
+# Run test cases or other instructions as per requirements 
+# After testing , ask whether to push the changes to the new branch
 # Example: Add new field in subscriber entity
 # - Modify service.xml
-# - Run buildService
+# - Run buildService from specefic module **Pattern**: `./gradlew :modules:[module-name]:[module-name]-service:buildService`
 # - Update implementation files
-# - Write tests
+
 ```
 
 #### **Step 3: Commit and Push Changes**
@@ -327,8 +331,10 @@ git rebase origin/develop
 # 2. Run code quality checks
 ./gradlew check
 
-# 3. Verify buildService if service.xml changed
-./gradlew buildService
+# 3. Verify buildService from specific module if service.xml changed
+cd ase/
+./gradlew :modules:[module-name]:[module-name]-service:buildService
+```
 
 # 4. Check for code formatting
 # - Use IDE formatter
@@ -383,190 +389,8 @@ git push origin --delete feature/SBN-100
 git remote prune origin
 ```
 
----
 
-## 9. Special Scenarios
 
-### 9.1 Service Builder Changes
 
-#### **When Modifying service.xml**
-```bash
-# Create feature branch
-git checkout -b feature/SBN-120
-
-# Modify service.xml
-# Run buildService
-./gradlew buildService
-
-# Add all generated files
-git add .
-
-# Commit with specific message
-git commit -m "SBN-120: Added new entity for customer preferences"
-
-# Push changes
-git push origin feature/SBN-120
-```
-
-### 9.2 Configuration Changes
-
-#### **When Updating Configuration Files**
-```bash
-# Create feature branch
-git checkout -b feature/SBN-121
-
-# Update configuration files
-# Test configuration changes
-# Verify environment-specific configs
-
-# Commit configuration changes
-git commit -m "SBN-121: Updated database connection pool configuration"
-
-# Push changes
-git push origin feature/SBN-121
-```
-
-### 9.3 Database Schema Changes
-
-#### **When Database Changes Required**
-```bash
-# Create feature branch
-git checkout -b feature/SBN-122
-
-# Update service.xml with new columns/entities
-# Run buildService to generate schema scripts
-./gradlew buildService
-
-# Update Liquibase changesets if needed
-# Test database migration
-
-# Commit all changes
-git add .
-git commit -m "SBN-122: Added new table for audit logging"
-
-# Push changes
-git push origin feature/SBN-122
-```
-
----
-
-## 10. Emergency Procedures
-
-### 10.1 Reverting Changes
-
-#### **If Changes Need to be Reverted**
-```bash
-# Revert specific commit
-git revert [commit-hash]
-
-# Revert multiple commits
-git revert [commit-range]
-
-# Create emergency revert branch
-git checkout -b emergency/revert-SBN-100
-
-# Push revert branch
-git push origin emergency/revert-SBN-100
-```
-
-### 10.2 Emergency Hotfix
-
-#### **For Critical Production Issues**
-```bash
-# Create hotfix from main
-git checkout main
-git pull origin main
-git checkout -b hotfix/CRITICAL-001
-
-# Make minimal fix
-# Test thoroughly
-# Commit and push
-git commit -m "CRITICAL-001: Emergency fix for payment processing"
-git push origin hotfix/CRITICAL-001
-
-# Create PR to main for immediate deployment
-# Create PR to develop to sync changes
-```
-
----
-
-## 11. Quality Gates
-
-### 11.1 Pre-Commit Checks
-
-#### **Required Checks Before Commit**
-```bash
-# 1. Code compilation
-./gradlew compileJava
-
-# 2. Unit tests
-./gradlew test
-
-# 3. Code quality
-./gradlew check
-
-# 4. Service builder (if service.xml changed)
-./gradlew buildService
-```
-
-### 11.2 Pre-Push Checks
-
-#### **Required Checks Before Push**
-```bash
-# 1. Full build
-./gradlew build
-
-# 2. Integration tests
-./gradlew integrationTest
-
-# 3. Code coverage check
-./gradlew jacocoTestReport
-
-# 4. Documentation update
-# - Check if README needs updates
-# - Verify JavaDoc completeness
-```
-
----
-
-## 12. Collaboration Guidelines
-
-### 12.1 Working with Team Members
-
-#### **When Multiple Developers Work on Same Module**
-- Communicate changes through JIRA comments
-- Coordinate branch merging order
-- Share branch names and progress
-- Resolve conflicts collaboratively
-
-#### **Branch Sharing for Collaboration**
-```bash
-# Share feature branch with team member
-git push origin feature/SBN-100
-
-# Team member pulls the branch
-git fetch origin
-git checkout feature/SBN-100
-
-# Both developers work on different files
-# Regular communication about changes
-# Coordinate commits and pushes
-```
-
-### 12.2 Code Review Process
-
-#### **Pull Request Requirements**
-- Link to JIRA ticket
-- Detailed description of changes
-- Test results and coverage
-- Screenshots for UI changes
-- Database migration details (if applicable)
-
-#### **Review Checklist**
-- Code follows ASE coding guidelines
-- Unit tests cover new functionality
-- No PMD/Checkstyle violations
-- Performance impact assessed
-- Security implications reviewed
 
 ---

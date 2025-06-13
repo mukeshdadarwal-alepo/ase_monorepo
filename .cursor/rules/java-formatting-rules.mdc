@@ -1,6 +1,6 @@
 ---
 description: Alepo Java Code Formatting Rules
-globs: **/src/main/java/com/alepo/**/*.java
+globs: "**/src/main/java/com/alepo/**/*.java"
 alwaysApply: false
 ---
 
