@@ -107,6 +107,7 @@ CREATE TABLE webhookexecutionlog (
   responseBody mediumtext DEFAULT NULL,
   status tinyint(1) DEFAULT NULL,
   errorMessage text DEFAULT NULL,
+  userIndex bigint(20) DEFAULT NULL,
   PRIMARY KEY (executionLogId)
 );
 
