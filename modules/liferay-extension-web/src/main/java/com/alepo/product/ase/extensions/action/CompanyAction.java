@@ -145,6 +145,11 @@ public class CompanyAction extends GenericCRUDPortlet
                     ParamUtil.getString(req, "timeZone", "IST"));
             sendTenantCreationNotification(company, req);
             logger.info("Successfully created new company: " + webId);
+         
+            //
+            SelfcareService selfcareService = new SelfcareService();
+            selfcareService.createCompany(company.getName(), company.getVirtualHostname(), company.getMx(), dateFormat, timeFormat, ParamUtil.getString(req, "timeZone", "UTC"));
+            //
             return new ActionResponseClass(0, "Tenant Added Successfully", company);
         }
         catch (Exception ex)
