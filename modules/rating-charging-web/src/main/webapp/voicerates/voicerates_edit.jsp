@@ -65,7 +65,6 @@
 	function onSuccessExecute(data) 
 	{
 		parent.oTableZoneRates.draw(true);
-	    showSuccessAlert('', data.statusText);
 	}
 </script>
 <div class="container-fluid">
@@ -197,7 +196,7 @@
 						    </label>
                         </div>
                         <div class="row">
-                            <alepo-core:select id="fieldList" name="fieldList" size="8" class="mulsel-ht"  multiple="multiple">
+                            <alepo-core:select id="fieldList" name="fieldList" size="8" class="mulsel-ht h100"  multiple="multiple">
 						<%
 						    for (BankTypes obBankTypes : activeBankList)
 						        {
@@ -237,7 +236,7 @@
 					        </label>
                         </div>
                         <div class="row">
-                             <alepo-core:select id="destinationBanks" name="destinationBanks" class="banksToDeductEdit1 mulsel-ht" size="8"  multiple="multiple">
+                             <alepo-core:select id="destinationBanks" name="destinationBanks" class="banksToDeductEdit1 mulsel-ht h100" size="8"  multiple="multiple">
 						<%
 						   
 						        for (String bankIndex : destinationBanksArray)
@@ -255,14 +254,12 @@
 						</alepo-core:select>
                         </div>
                     </alepo-core:div>
-                    <alepo-core:div class="col-sm-2 pb-2">
+                    <alepo-core:div class="col-sm-2 pb-2 pt-4">
                         <div class="row pt-3">
-                            <img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks"/> --%>
-                            <i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>destinationBanks"></i>
+                            <img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks"/>
                         </div>
                         <div class="row pt-3">
-                            <img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks"/>			 --%>
-                            <i class="btn-down fa-regular fa-circle-down iconssize" to="<portlet:namespace/>destinationBanks"></i>
+                            <img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks"/>
                         </div>
                     </alepo-core:div>
             </alepo-core:div>
