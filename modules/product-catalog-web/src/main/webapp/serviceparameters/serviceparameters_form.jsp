@@ -692,7 +692,7 @@ function setDefaultValue(defaultValue,eleID){
             </alepo-core:div>
          </alepo-core:div>
       </alepo-core:div>
-      <%if(!GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) && GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true))
+      <% if(GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) || GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true))
 		{  %>
 	      <alepo-core:div class="card" dependson="provisioningMapping">
 	         <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false">

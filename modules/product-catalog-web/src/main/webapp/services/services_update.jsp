@@ -208,7 +208,7 @@ function convertCommand(){
 						</alepo-core:div>
 						
 				</alepo-core:div>
-				<%if(!GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) && GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true))
+				<% if(GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) || GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true))
 						{  %>
 						<alepo-core:div dependson="provisioningHooks">
 						<fieldset>
