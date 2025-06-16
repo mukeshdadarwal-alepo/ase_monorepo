@@ -129,15 +129,28 @@ public class PlanProcessor extends GenericEntityProcessor
         {
             DelegateResponse delegateResponse = updateData(ctx, entityClass);
             Plan planObj = PlanLocalServiceUtil.getPlan(ctx.getValue("planName").toString());
-            // deleteing existing tags and tokens for plan
-            TagsAndTokensLocalServiceUtil.deleteTags(Plan.class, planObj.getPlanIndex());
-            logger_.debug("Tags and tokens entry deleted successfully for plan::" + planObj.getPlanName());
-            TagsAndTokensLocalServiceUtil.addTagsAndTokens(planObj.getPlanIndex(), Plan.class, ctx.getValue("tagToken").toString());
-            logger_.debug("Tags and tokens entry updated successfully for plan::" + planObj.getPlanName());
-            LocationPlanMappingLocalServiceUtil.removePlanLocationMapping(planObj.getPlanIndex());
-            LocationPlanMappingLocalServiceUtil.createPlanLocationMapping(planObj.getPlanIndex(), String.valueOf(ctx.getValue("productLocations")));
-            AffiliatePlanLocalServiceUtil.removeAffiliatePlanMapping(planObj.getPlanIndex());
-            AffiliatePlanLocalServiceUtil.createAffiliatePlanMaping(planObj.getPlanIndex(), (String) ctx.getValue("productAffiliates"));
+            // Only add tags and tokens if tagToken parameter exists
+            if (ctx.containsKey("tagToken") && ctx.getValue("tagToken") != null)
+            {
+                // deleteing existing tags and tokens for plan
+                TagsAndTokensLocalServiceUtil.deleteTags(Plan.class, planObj.getPlanIndex());
+                logger_.debug("Tags and tokens entry deleted successfully for plan::" + planObj.getPlanName());
+                TagsAndTokensLocalServiceUtil.addTagsAndTokens(planObj.getPlanIndex(), Plan.class, ctx.getValue("tagToken").toString());
+                logger_.debug("Tags and tokens entry updated successfully for plan::" + planObj.getPlanName());
+            }
+            // Handle location mappings if productLocations parameter exists
+            if (ctx.containsKey("productLocations") && ctx.getValue("productLocations") != null)
+            {
+                LocationPlanMappingLocalServiceUtil.removePlanLocationMapping(planObj.getPlanIndex());
+                LocationPlanMappingLocalServiceUtil.createPlanLocationMapping(planObj.getPlanIndex(),
+                        String.valueOf(ctx.getValue("productLocations")));
+            }
+            // Handle affiliate mappings if productAffiliates parameter exists
+            if (ctx.containsKey("productAffiliates") && ctx.getValue("productAffiliates") != null)
+            {
+                AffiliatePlanLocalServiceUtil.removeAffiliatePlanMapping(planObj.getPlanIndex());
+                AffiliatePlanLocalServiceUtil.createAffiliatePlanMaping(planObj.getPlanIndex(), String.valueOf(ctx.getValue("productAffiliates")));
+            }
             return delegateResponse;
         }
         catch (SystemException systemException)
