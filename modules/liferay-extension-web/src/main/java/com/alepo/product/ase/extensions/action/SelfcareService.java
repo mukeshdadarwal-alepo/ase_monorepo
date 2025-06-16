@@ -16,12 +16,14 @@ import com.liferay.portal.util.PropsUtil;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.http.HttpClient;
+import java.net.http.HttpHeaders;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -46,6 +48,7 @@ public class SelfcareService {
 	private String token = null;
 	private String csrf = null;
 	
+	private Map<String, String> cookies = null;
 	
 	public SelfcareService() {
 
@@ -57,7 +60,6 @@ public class SelfcareService {
 			LOGGER.error("WSRC SubSystem not configured " + e.getMessage());
 			return;
 		}
-		 
 		
 		url = entries.get("URL");
 		client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
@@ -88,8 +90,15 @@ public class SelfcareService {
 		JsonNode jsonResponse = null;
 		try {
 			HttpRequest.Builder reqBuilder = HttpRequest.newBuilder(new URI(url))
-					.header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
+					.header("Content-Type", MediaType.APPLICATION_JSON)
 					.header("Accept", MediaType.APPLICATION_JSON);
+			
+			if(cookies != null) {
+				for(Map.Entry<String, String> entry: cookies.entrySet()) {
+					reqBuilder.header("Cookie", entry.getKey()+"="+entry.getValue());
+				}
+			}
+			
 			if(headers != null) {
 				for(Map.Entry<String, String> entry: headers.entrySet()) {
 					reqBuilder = reqBuilder.header(entry.getKey(), entry.getValue());	
@@ -116,6 +125,9 @@ public class SelfcareService {
 
 			CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
 			HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
+			if(cookies == null) {
+				extractCookies(response.headers());
+			}
 			
 			jsonResponse = objectMapper.readTree(response.body());
 			LOGGER.info("Rest API Response "+ jsonResponse.toPrettyString());
@@ -128,6 +140,21 @@ public class SelfcareService {
 	}
 	
 	
+	private void extractCookies(HttpHeaders headers) {
+		cookies = new HashMap<>();
+        List<String> setCookieHeaders = headers.allValues("Set-Cookie");
+
+        for (String setCookieHeader : setCookieHeaders) {
+            String[] cookieParts = setCookieHeader.split(";");
+            String[] nameValue = cookieParts[0].split("=", 2); // Split only once
+            if (nameValue.length == 2) {
+                String name = nameValue[0].trim();
+                String value = nameValue[1].trim();
+                cookies.put(name, value);
+            }
+        }
+    }
+
 	/**
 	 * @param companyId, Date Format, Time format, currency, Timezone, Language
 	 */
@@ -148,6 +175,7 @@ public class SelfcareService {
 
 		// 2. Post /portal-api/organization
 		Map<String, Object> requestBody = transformJson(jsonResponse, companyId, virtualHost, mailDomain, timeZone);
+		LOGGER.info("Tenant to be created "+ requestBody);
 		String cloneOrgUrl = url + "/portal-api/organization?clone=true";
 		Map<String, String> headers = new HashMap<>();
 		headers.put("Authorization", "Bearer " + token);
