@@ -60,6 +60,28 @@
 		parent.oTableZoneRates.draw(true);
 	}
 
+    function resetBanks() {
+        var destinationBanks = document.querySelector('select[name="<portlet:namespace/>destinationBanks"]');
+        var fieldList = document.querySelector('select[name="<portlet:namespace/>fieldList"]');
+        if (destinationBanks && fieldList) {
+            while (destinationBanks.options.length > 0) {
+                var option = destinationBanks.options[0];
+                fieldList.appendChild(option);
+            }
+            sortSelectOptions(fieldList);
+        }
+    }
+
+    function sortSelectOptions(selectElement) {
+        var options = Array.from(selectElement.options);
+        options.sort(function(a, b) {
+            return a.text.localeCompare(b.text);
+        });
+        selectElement.innerHTML = '';
+        options.forEach(function(option) {
+            selectElement.appendChild(option);
+        });
+    }
 </script>
 <style>
     .h100{
@@ -242,7 +264,7 @@
             </div>
             <div class="actions alepo-card-footer mx-2">
                 <alepo-core:submit  id="save-button" languageKey="SAVE" onclick="chkSelectedBanksAdd();" dependson="save-voicerates-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
-                <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" onClick="resetForm(\"alepo-zonerate-fm\")"/>
+                <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" onClick="resetForm(\"alepo-zonerate-fm\"); resetBanks();"/>
                 <alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="goToAddVoiceRatesPage()"/>
             </div>
         </form>
