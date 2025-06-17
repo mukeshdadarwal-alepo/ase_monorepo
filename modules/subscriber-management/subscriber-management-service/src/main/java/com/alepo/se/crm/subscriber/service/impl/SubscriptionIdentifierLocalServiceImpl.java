@@ -168,8 +168,6 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
                 {
                     logger.warn("Cannot create SubscriptionIdentifier with null or empty identifierValue for identifierKey: " + identifierKey
                             + ", subscriberIndex: " + switchTransaction.getUserIndex());
-                    // Return null or throw exception based on business requirement
-                    // For now, we'll skip creating the subscription identifier
                     return null;
                 }
                 subscriptionId = SubscriptionIdentifierLocalServiceUtil
@@ -271,8 +269,6 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
                 {
                     logger.warn("Cannot create SubscriptionIdentifier with null or empty identifierValue for identifierKey: " + identifierKey
                             + ", subscriberIndex: " + servicesTransaction.getUserIndex());
-                    // Return null or throw exception based on business requirement
-                    // For now, we'll skip creating the subscription identifier
                     return null;
                 }
                 subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil
