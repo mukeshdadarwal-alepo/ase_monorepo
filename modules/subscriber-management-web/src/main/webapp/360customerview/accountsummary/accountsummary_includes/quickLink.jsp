@@ -1,3 +1,4 @@
+<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
 <%@page import="com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil"%>
 <%@page import="com.alepo.se.crm.subscriber.model.SubscriberDetail"%>
@@ -22,7 +23,7 @@
 	provisioninglogsURL.setWindowState(LiferayWindowState.POP_UP);
 	PortletURL webhooklogsURL = null;
 	
-	if (!Boolean.parseBoolean(PropsUtil.get("legacy.application"))) {
+	if (GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) || GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true)) {
 		String webhooklogspName = "webhooklogs_WAR_provisioning";
 		long webhooklogsplidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, webhooklogspName);
 		webhooklogsURL = PortletURLFactoryUtil.create(request, webhooklogspName, webhooklogsplidVal, PortletRequest.RENDER_PHASE);
@@ -54,8 +55,31 @@ hr{
 </style>
   <div class="quicklink-header">
         <h4><liferay-ui:message key="QUICK_ACTIONS" /></h4>
-  </div>	
-  	<alepo-core:div class="row qk-row" dependson="resetPassword">
+  </div>
+	<alepo-core:div class="row qk-row" dependson="block">
+		<div class="col-lg-12">
+			<c:choose>
+				<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
+					<c:choose>
+						<c:when
+							test="${not empty cusPojo.subscriber.accountStatusDate && cusPojo.subscriber.accountStatus eq 6}">
+							<a href="javascript:;;" id="quickLinkUnBlockURL"
+								onclick='confirmUnBlockDialog("UnBlock",400,270);'> <liferay-ui:message
+									key="UNBLOCK" />
+							</a>
+						</c:when>
+						<c:otherwise>
+							<a href="javascript:;;" id="quickLinkBlockURL"
+								onclick='confirmBlockDialog("Block",400,270);'> <liferay-ui:message
+									key="BLOCK" />
+							</a>
+						</c:otherwise>
+					</c:choose>
+				</c:when>
+			</c:choose>
+		</div>
+	</alepo-core:div>
+	<alepo-core:div class="row qk-row" dependson="resetPassword">
 		<div class="col-lg-12">
 			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/resetPassword.jsp&CMD=requestPassword&recId=<%=recId%>&subscriberId=<%=recId%>&email=<%=com.liferay.portal.kernel.util.HtmlUtil.escapeURL(email)%>', 500, 300); return false;">
 				<liferay-ui:message key="RESET_PASSWORD"/>
@@ -129,13 +153,13 @@ hr{
 	</alepo-core:div>
 
 	<c:if test="${ cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
-		<!-- <alepo-core:div class="row qk-row " dependson="manualBillingInfo">
+		<alepo-core:div class="row qk-row " dependson="manualBillingInfo">
 			<div class="col-lg-12">
 				<a href="javascript:;;" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />', '<%=balanceAdjustment%>',550,480);  return false;	">
 					<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
 				</a>
 			</div>
-		</alepo-core:div>-->
+		</alepo-core:div>
 	</c:if>
 	<div class="qk-line"></div>
 
@@ -172,7 +196,7 @@ hr{
 		</c:if>
 	</c:if>
 	
-	<% if (Boolean.parseBoolean(PropsUtil.get("legacy.application"))) { %>
+	<% if (GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) || GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true)) { %>
 	<alepo-core:div class="row qk-row"  dependson="provisioningStatus">
 		<div class="col-lg-12">
 			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',1100,590);  return false;">
