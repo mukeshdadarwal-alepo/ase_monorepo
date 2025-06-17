@@ -164,7 +164,7 @@ public class SelfcareService {
 		// 1. Get /portal-api/organization/find
 		String getCompanyUrl = url + "/portal-api/organization/find?companyId=" + companyId;
 		JsonNode jsonResponse = invokeRestService(client, getCompanyUrl, null, null, "GET");
-		if (jsonResponse != null) {
+		if (!jsonResponse.isEmpty()) {
 			LOGGER.error("Company " + companyId + " already exist !");
 			return;
 		}

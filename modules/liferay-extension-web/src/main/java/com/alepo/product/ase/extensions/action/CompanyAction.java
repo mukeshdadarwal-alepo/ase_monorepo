@@ -148,7 +148,7 @@ public class CompanyAction extends GenericCRUDPortlet
          
             //
             SelfcareService selfcareService = new SelfcareService();
-            selfcareService.createCompany(company.getName(), company.getVirtualHostname(), company.getMx(), dateFormat, timeFormat, ParamUtil.getString(req, "timeZone", "UTC"));
+            selfcareService.createCompany(company.getWebId(), company.getVirtualHostname(), company.getMx(), dateFormat, timeFormat, ParamUtil.getString(req, "timeZone", "UTC"));
             //
             return new ActionResponseClass(0, "Tenant Added Successfully", company);
         }
