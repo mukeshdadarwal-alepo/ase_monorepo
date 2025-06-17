@@ -151,4 +151,6 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 	('South African Rand - ZAR', 'R', 'text', '1', 'AvailableCurrencies', 'Currency configuration for South African Rand', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
 	('Danish Krone - DKK', 'kr', 'text', '1', 'AvailableCurrencies', 'Currency configuration for Danish Krone', NULL, NULL, 'Authorized System User,SI', NULL, '0');
 
+INSERT INTO portletfieldstable (PORTLETNAME,CONTROLLNAME,CONTROLLTYPE,CONTROLLKEY,MANDATORY,SYSTEMMANDATORY) VALUES ('addcustomerwizard_WAR_subscribermanagement5231','UserDetails_email','text','email',1,1);
+
 set FOREIGN_KEY_CHECKS = 1;
