@@ -70,7 +70,6 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
 
     private static final Log logger = LogFactoryUtil.getLog(SubscriptionIdentifierLocalServiceImpl.class);
 
-
     /**
      * Adds a new subscription identifier to the system.
      *
@@ -86,6 +85,14 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
      */
     public SubscriptionIdentifier addSubscriptionIdentifier(SubscriptionIdentifier subscriptionIdentifier)
     {
+        // SBN-434: Add validation to prevent database constraint violation for NULL
+        // identifierValue
+        if (StringUtils.isEmpty(subscriptionIdentifier.getIdentifierValue()))
+        {
+            logger.warn("Cannot add SubscriptionIdentifier with null or empty identifierValue for identifierKey: "
+                    + subscriptionIdentifier.getIdentifierKey() + ", subscriberIndex: " + subscriptionIdentifier.getSubscriberIndex());
+            throw new IllegalArgumentException("IdentifierValue cannot be null or empty when creating SubscriptionIdentifier");
+        }
         subscriptionIdentifier.setSubscriptionType(Optional.ofNullable(subscriptionIdentifier.getSubscriptionType())
                 .filter(identifier -> !identifier.isBlank()).orElse(StringPool.SPACE));
         return subscriptionIdentifierPersistence.update(subscriptionIdentifier);
@@ -154,6 +161,17 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
             }
             else
             {
+                // SBN-434: Validate identifierValue before creating new
+                // SubscriptionIdentifier
+                // to prevent database constraint violation for NULL identifierValue
+                if (StringUtils.isEmpty(identifierValue))
+                {
+                    logger.warn("Cannot create SubscriptionIdentifier with null or empty identifierValue for identifierKey: " + identifierKey
+                            + ", subscriberIndex: " + switchTransaction.getUserIndex());
+                    // Return null or throw exception based on business requirement
+                    // For now, we'll skip creating the subscription identifier
+                    return null;
+                }
                 subscriptionId = SubscriptionIdentifierLocalServiceUtil
                         .createSubscriptionIdentifier(CounterLocalServiceUtil.increment(SubscriptionIdentifier.class.getName()));
                 subscriptionId.setSubscriberIndex(switchTransaction.getUserIndex());
@@ -246,6 +264,17 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
             }
             else
             {
+                // SBN-434: Validate identifierValue before creating new
+                // SubscriptionIdentifier
+                // to prevent database constraint violation for NULL identifierValue
+                if (StringUtils.isEmpty(identifierValue))
+                {
+                    logger.warn("Cannot create SubscriptionIdentifier with null or empty identifierValue for identifierKey: " + identifierKey
+                            + ", subscriberIndex: " + servicesTransaction.getUserIndex());
+                    // Return null or throw exception based on business requirement
+                    // For now, we'll skip creating the subscription identifier
+                    return null;
+                }
                 subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil
                         .createSubscriptionIdentifier(CounterLocalServiceUtil.increment(SubscriptionIdentifier.class.getName()));
                 subscriptionIdentifier.setSubscriberIndex(servicesTransaction.getUserIndex());
