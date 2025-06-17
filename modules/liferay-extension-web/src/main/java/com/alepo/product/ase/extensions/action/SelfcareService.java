@@ -1,18 +1,16 @@
 package com.alepo.product.ase.extensions.action;
 
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.util.PropsUtil;
 
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.http.HttpClient;
@@ -29,10 +27,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.Spliterator;
 import java.util.Spliterators;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 import java.util.stream.IntStream;
 import java.util.stream.StreamSupport;
 
@@ -50,32 +44,24 @@ public class SelfcareService {
 	
 	private Map<String, String> cookies = null;
 	
-	public SelfcareService() {
+	public SelfcareService(String url, String username, String password, String systemName) {
 
-		Map<String, String> entries = new HashMap<>();
-
-		try {
-			entries = SystemConfigurationsLocalServiceUtil.getConfiguration("WSRC", "WSRCSubSystem");
-		} catch (SystemException e) {
-			LOGGER.error("WSRC SubSystem not configured " + e.getMessage());
-			return;
-		}
-		
-		url = entries.get("URL");
+		LOGGER.info("SelfcareService: " + url);
+		this.url = url;
 		client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
 				.connectTimeout(Duration.ofMillis(GetterUtil.getInteger(PropsUtil.get("com.liferay.portal.util.HttpImpl.timeout"), 10000)))
 				.build();
 
 		// 1. Call auth and get bearer token
 		Map<String, Object> authRequestBody = new HashMap<>();
-		authRequestBody.put("username", entries.get("AuthUserName"));
-		authRequestBody.put("password", entries.get("AuthPassword"));
-		authRequestBody.put("systemName", "Alepo Technologies");
+		authRequestBody.put("username", username);
+		authRequestBody.put("password", password);
+		authRequestBody.put("systemName", systemName);
 
 		String authURL = url + "/urm/api/v1.0/user/login";
 		JsonNode jsonResponse = invokeRestService(client, authURL, authRequestBody, null, "POST");
 		token = jsonResponse.get("data").get("token").asText();
-
+		
 		// 2 Call csrf and get csrf token
 		String csrfurl = url + "/portal-api/csrfToken";
 		Map<String, String> authHeader = new HashMap<>();
@@ -83,9 +69,12 @@ public class SelfcareService {
 
 		jsonResponse = invokeRestService(client, csrfurl, null, authHeader, "GET");
 		csrf = jsonResponse.get("_csrf").asText();
+		
 	}
 
 	private JsonNode invokeRestService(HttpClient client, String url, Map<String, Object> body, Map<String, String> headers,String httpMethod) {
+		LOGGER.info("Rest API URL: " + url);
+		
 		ObjectMapper objectMapper = new ObjectMapper();
 		JsonNode jsonResponse = null;
 		try {
@@ -123,16 +112,17 @@ public class SelfcareService {
 				break;
 			}
 
-			CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
-			HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
+			HttpResponse<String> response  = client.send(request, HttpResponse.BodyHandlers.ofString());
+			LOGGER.info("HttpResponse: "+ response );
 			if(cookies == null) {
 				extractCookies(response.headers());
 			}
 			
+			
 			jsonResponse = objectMapper.readTree(response.body());
 			LOGGER.info("Rest API Response "+ jsonResponse.toPrettyString());
 			
-		} catch (InterruptedException | ExecutionException | TimeoutException | JsonProcessingException | URISyntaxException e) {
+		} catch (InterruptedException | URISyntaxException | IOException e) {
 			LOGGER.error("Something went wrong..."+ e.getMessage());
 		}
 		
@@ -207,19 +197,16 @@ public class SelfcareService {
 	}
 
 	private Map<String, Object> transformJson(JsonNode jsonResponse, String companyId, String virtualHost, String mailDomain, String timeZone) {
+		
 		ObjectMapper mapper = new ObjectMapper();
 		final SelfcareService thisTransformer = this;
 
-		JsonNode inputObj = jsonResponse.get(0);
+		JsonNode inputObj = jsonResponse;
 		ObjectNode outputObj = mapper.createObjectNode();
 		Set<String> fieldsToExclude = new HashSet<>(Arrays.asList("createdAt", "updatedAt", "id"));
         
         // Copy all fields from input to output using streams, excluding specified fields
-        StreamSupport.stream(
-                Spliterators.spliteratorUnknownSize(
-                        inputObj.fieldNames(), 
-                        Spliterator.ORDERED), 
-                false)
+        StreamSupport.stream(Spliterators.spliteratorUnknownSize(inputObj.fieldNames(), Spliterator.ORDERED), false)
             .filter(fieldName -> !fieldsToExclude.contains(fieldName))
             .forEach(fieldName -> outputObj.set(fieldName, inputObj.get(fieldName)));
         
@@ -279,8 +266,6 @@ public class SelfcareService {
                     });
             });
         
-        // Write transformed JSON to output file with pretty printing
-        //mapper.writerWithDefaultPrettyPrinter().writeValue(System.out, outputObj);
         outputObj.put("timeZone", timeZone);
 		return mapper.convertValue(outputObj, new TypeReference<Map<String, Object>>() {});
 
