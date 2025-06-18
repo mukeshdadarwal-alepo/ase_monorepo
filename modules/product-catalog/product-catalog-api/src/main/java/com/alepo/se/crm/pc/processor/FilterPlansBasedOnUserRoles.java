@@ -6,7 +6,6 @@ import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
@@ -133,6 +132,10 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
                         parameterMap.put("planName", tempMap.get("planName"));
                         parameterMap.put("description", tempMap.get("description"));
                         parameterMap.put("affiliateIndex", tempMap.get("affiliateIndex"));
+                        parameterMap.put("customInfo1", tempMap.get("customInfo1"));
+                        parameterMap.put("customInfo2", tempMap.get("customInfo2"));
+                        parameterMap.put("customInfo3", tempMap.get("customInfo3"));
+                        parameterMap.put("customInfo4", tempMap.get("customInfo4"));
                         if (!planTags.isEmpty())
                         {
                             parameterMap.put("tags", planTags);
