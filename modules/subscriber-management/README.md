@@ -1,585 +1,390 @@
 # Subscriber Management Module
 
 ![Java](https://img.shields.io/badge/Java-11-orange.svg)
-![Liferay](https://img.shields.io/badge/Liferay-7.4.2-blue.svg)
+![Liferay](https://img.shields.io/badge/Liferay-7.4-blue.svg)
 ![Module Type](https://img.shields.io/badge/Module-Service%20Layer-green.svg)
-![Version](https://img.shields.io/badge/Version-12.3.3-red.svg)
-[![OSGi](https://img.shields.io/badge/OSGi-Bundle-green.svg)](https://osgi.org/)
 
-## 1. Module Overview
+## Module Overview
 
-The Subscriber Management Module is a core service layer component of the Alepo Service Enabler (ASE) platform, providing comprehensive subscriber lifecycle management, financial operations, service provisioning, and business workflow capabilities for telecommunications service providers. This service module implements a complete telecommunications CRM system that handles the full subscriber lifecycle from registration to termination. It manages subscriber profiles, service subscriptions, financial accounts, billing operations, and complex business workflows through a robust, multi-tenant architecture.
+The Subscriber Management Module is a core service layer component of the Alepo Service Enabler (ASE) platform that provides comprehensive subscriber lifecycle management capabilities for telecommunications service providers. This module handles everything from customer registration and KYC compliance to service provisioning, financial transactions, and customer support operations.
 
-### 1.1 Problem Solved
-The module addresses the complex requirements of telecommunications operators who need to:
-- Manage diverse subscriber types and hierarchical relationships
-- Handle multi-wallet allowances systems
-- Track service subscriptions and provisioning across multiple products
-- Support complex billing scenarios including prepaid, postpaid, and hybrid models
-- Maintain comprehensive audit trails and compliance requirements
-- Integrate with external systems through standardized APIs
-- Multiple service subscriptions per customer
-- Wallet-based prepaid balance management
-- Service state transitions and provisioning
-- Number portability between carriers
-- Customer self-care and support operations
+### Problem It Solves
 
-### 1.2 Business Domain
-**Telecommunications Customer Relationship Management** with specialized focus on:
-- **Subscriber Lifecycle Management**: Complete customer journey from acquisition to retention
-- **Service & Product Management**: Telecommunications service provisioning and lifecycle
-- **Financial & Billing Operations**: Multi-currency, multi-wallet billing systems
-- **Audit & Compliance**: Comprehensive tracking for regulatory compliance
-- **Operational Support**: Tools for customer service and support operations
-- **Number Portability Operations**: Mobile number porting between carriers
-- **Customer Support Operations**: Self-care, notifications, and document management
+Telecommunications operators face complex challenges in managing millions of subscribers with diverse needs:
+- **Multi-service Management**: Subscribers often have multiple services (voice, data, SMS packages) that need coordinated lifecycle management
+- **Financial Complexity**: Supporting prepaid, postpaid, and hybrid billing models with multi-wallet systems
+- **Regulatory Compliance**: Managing KYC documentation, audit trails, and number portability requirements
+- **Operational Efficiency**: Automating subscriber lifecycle processes while maintaining flexibility for custom business rules
+- **Customer Experience**: Providing self-service capabilities and real-time service management
 
-## 2. Module Features
+### Business Domain
 
-### 2.1 Core Capabilities
-- **Comprehensive Subscriber Management**: Complete profile management with hierarchical relationships
-- **Multi-Wallet Financial System**: Support for multiple payment methods and balance types
-- **Service Transaction Management**: Complex service provisioning and lifecycle management
-- **Audit Trail System**: Complete transaction and change history tracking
-- **Document Management**: KYC compliance and document verification workflows
-- **Notification Framework**: Multi-channel communication capabilities
-- **Reward Points System**: Customer loyalty and rewards management
-- **Security Management**: Password policies, PIN management, and OTP support
+This service module operates in the **Telecommunications Customer Relationship Management (CRM)** domain, specifically handling:
+- Subscriber profile and identity management
+- Service subscription lifecycle (activation, suspension, cancellation)
+- Financial account and wallet management
+- Mobile number portability operations
+- Customer document verification and KYC compliance
+- Reward points and loyalty programs
+- Security credential management (passwords, PINs, OTP)
 
-### 2.2 Core Subscriber Management
-- **Customer Registration & KYC**: Complete subscriber onboarding with document verification
-- **Account State Management**: Active, suspended, blocked, expired state transitions
-- **Hierarchical Relationships**: Parent-child account structures for family plans
-- **Multi-tenant Support**: Company-isolated subscriber management
+## Module Features
 
-### 2.3 Service Provisioning & Billing
-- **Service Lifecycle Management**: Service activation, modification, cancellation
-- **Token-Based Access Control**: Dynamic service access validation
-- **Multiple Billing Models**: Prepaid, postpaid, and hybrid billing support
-- **Service End Date Calculations**: Complex validity and renewal logic
+### Core Capabilities
 
-### 2.4 Financial Operations
-- **Multi-Wallet Management**: Main wallet, allowance wallets, and promotional balances
-- **Real-time Balance Validation**: Service usage authorization and overage handling
-- **Credit Transfer Operations**: Balance sharing between subscribers
-- **Financial Transaction Audit**: Comprehensive transaction history and audit trails
+1. **Subscriber Lifecycle Management**
+   - Registration with KYC document verification
+   - State transitions (Active, Suspended, Blocked, Expired)
+   - Hierarchical account structures for family/corporate plans
+   - Profile management with 30+ custom fields
 
-### 2.5 Advanced Features
-- **Number Portability**: Port request management for mobile number transfers
-- **Credit/Airtime Transfers**: Subscriber-to-subscriber transfer capabilities
-- **Dunning Management**: Automated debt collection and payment reminders
-- **QR Code Integration**: QR code generation for services and payments
-- **eSIM Support**: SMDP integration for eSIM profile management
-- **Bulk Operations**: Mass processing capabilities for notifications and operations
-- **Testing Framework**: Built-in billing test target management
+2. **Service Provisioning**
+   - Multi-service subscription management
+   - Token-based service access control
+   - Service validity and renewal management
+   - Bulk service operations
 
-### 2.6 Telecommunications Features
-- **Airtime Transfer**: Credit sharing between subscribers
-- **SIM & Device Management**: Inventory association and lifecycle tracking
+3. **Financial Operations**
+   - Multi-wallet balance management
+   - Real-time balance validation
+   - Credit/airtime transfers between subscribers
+   - Financial transaction audit trails
 
-### 2.7 Customer Support & Security
-- **OTP Management**: One-time password generation and validation
-- **Password & PIN Security**: Credential history and policy enforcement
+4. **Advanced Features**
+   - Mobile number portability (MNP) support
+   - eSIM profile management (SMDP integration)
+   - QR code generation for payments and services
+   - Automated dunning for debt collection
+   - Chatbot integration logging
 
-## 3. Architecture & Components
+## Architecture & Components
 
-### 3.1 Module-Level Architecture
+### Module Structure
 
 ```
 subscriber-management/
-├── subscriber-management-api/           # Public API & Models
-│   ├── service/                        # Service interfaces (44 LocalService, 41 RemoteService)
-│   ├── model/                          # Entity models and table mappings
-│   ├── exception/                      # Custom exceptions and error handling
+├── subscriber-management-api/           # Public APIs and interfaces
+│   ├── model/                          # 44 entity models
+│   ├── service/                        # 44 LocalService, 41 RemoteService interfaces
+│   ├── exception/                      # Domain-specific exceptions
+│   ├── enums/                          # State and type enumerations
+│   ├── constants/                      # Error keys and constants
 │   ├── processor/                      # Pipeline workflow processors
-│   ├── helper/                         # Business logic helpers
-│   ├── enums/                          # State and status enumerations
-│   ├── constants/                      # Business constants
-│   └── pojo/                          # Data transfer objects
-└── subscriber-management-service/       # Service Implementation
-    ├── service/impl/                   # Business logic implementations
+│   └── helper/                         # Utility and helper classes
+└── subscriber-management-service/       # Service implementation
     ├── model/impl/                     # Entity implementations
+    ├── service/impl/                   # Business logic implementation
     ├── service/persistence/impl/       # Data access layer
     ├── aspect/                         # Cross-cutting concerns (AOP)
     └── service.xml                     # Service Builder configuration
 ```
 
-### 3.2 Key Components
+### Key Components
 
-#### Service Layer Components
-- **LocalService Implementations**: Core business logic with transaction management
-- **Remote Services**: Secure API endpoints with authentication
-- **Persistence Layer**: Generated and custom persistence implementations
-- **Model Implementations**: Entity business logic and validation
+- **Service Layer**: 44 LocalService implementations with transactional business logic
+- **Model Layer**: 44 entity models mapping to database tables
+- **Persistence Layer**: Generated and custom finders for data access
+- **Aspect Layer**: Cross-cutting concerns for auditing and provisioning
+- **Processor Layer**: Pipeline workflow integration components
 
-#### Business Logic Processors
-- **Pipeline Integration**: Workflow-based business process execution
-- **Request Processors**: Standardized request/response handling
-- **Validation Processors**: Input validation and business rule enforcement
-- **Notification Processors**: Multi-channel communication handling
+### Data Flow
 
-#### Cross-Cutting Components
-- **Aspects**: Audit trail, provisioning advice, and financial transaction monitoring
-- **Processors**: Pipeline workflow integration for complex business operations
-- **Helpers**: Utility classes for execution order and business logic support
-- **Custom SQL**: Optimized queries for complex business scenarios
-
-#### AOP Aspects
-- **ServiceStatusUpdateAdvice**: Automatic service state change auditing
-- **Financial Transaction Advice**: Transaction logging and audit trails
-- **Cross-cutting Concerns**: Logging, security, and monitoring
-
-#### Data Flow Architecture
 ```
-API Request → Security Layer → Service Layer → Business Logic → Persistence Layer → Database
-     ↑              ↓              ↓               ↓              ↓
-  Response ← Aspects ← Processors ← Validation ← Transaction ← Entity Management
+External Request → API Layer → Service Layer → Business Logic → Persistence → Database
+                      ↓             ↓              ↓              ↓
+                   Security    Validation     Transaction    Audit Trail
 ```
 
-## 4. Development Workflow
+## Model Entities
 
-### 4.1 Service Development Cycle
-1. **Modify service.xml** - Define new entities or modify existing ones, take checkout first if not taken
-2. **Run buildService** - Generate updated service layer code ex: cd ase/
-./gradlew modules:[module-name]:[module-name]-service:buildService
-3. **Customize \*Impl.java files** - Add business logic to service implementations
-4. **Create pipeline workflow** - Implement sequential business workflow of the pipeline
-5. **Write processor classes** - Implement business workflow processors
-6. **Run quality checks** - Execute PMD, Checkstyle, and tests
-7. **Deploy to development** - Test functionality in Liferay environment default commands
-	./gradlew modules:[module-name]:[module-name]-api:deploy
-	./gradlew modules:[module-name]:[module-name]-service:deploy
+The module defines 44 comprehensive entities organized into functional domains:
 
-## 5. Model Entities
+### Core Subscriber Entities
 
-The module defines **44 comprehensive entities** organized into logical business domains:
+- **Subscriber** (table: `users`): Primary subscriber account with state management
+- **SubscriberDetail** (table: `userdetails`): Extended profile information
+- **SubscriberAccount**: Encrypted payment information
+- **SubscriberHierarchy**: Parent-child relationships
 
-### 5.1 Core Subscriber Entities
-- **Subscriber**: Primary subscriber entity with account status, billing info, and service associations
-- **SubscriberDetail**: Complete profile information including personal, contact, and financial details
-- **SubscriberAccount**: Encrypted financial account information and payment methods
-- **SubscriberHierarchy**: Parent-child subscriber relationships for family plans and corporate accounts
+### Service Management
 
-### 5.2 Core Entities
+- **ServicesTransactions** (table: `servicestransactions`): Service subscriptions
+- **ServiceStatusHistory**: Service state change audit
+- **ServiceTransactionsBankMapping**: Service-wallet associations
+- **SubscriptionIdentifier**: Phone numbers, SIM cards, device IDs
 
-#### **Subscriber Management**
-```java
-// Primary subscriber entity
-Subscriber (table: users)
-├── Basic Info: subscriberId, msisdn, email, firstName, lastName
-├── State Management: subscriberState, lockoutFlag, barringStatus
-├── Billing: paymentBalance, currentBalance, creditLimit
-├── Dates: activationDate, expirationDate, graceEndDate
-└── Relationships: parentId, affiliateId, referredBy
+### Financial Management
 
-// Extended subscriber details
-SubscriberDetail (table: userdetails)
-├── Contact Info: addresses, phone numbers, emergency contacts
-├── Personal Info: dateOfBirth, gender, nationality, occupation
-├── Financial: preferredPaymentMethod, taxDetails, depositAmount
-└── Custom Fields: customInfo1-30, customField1-10
-```
+- **BankInstances** (table: `bankinstances`): Multi-wallet system
+- **FinancialTransactions**: Transaction history
+- **CreditTransferHistory**: P2P transfer records
+- **AirtimeTransferHistory**: Airtime sharing logs
 
-### 5.3 Service & Transaction Management
-- **ServicesTransactions**: Service subscription lifecycle with 30 customizable input fields
-- **ServicesTransactionsUpdateHistory**: Historical tracking of service changes
-- **ServiceStatusHistory**: Service state change audit trail
-- **ServiceTransactionsBankMapping**: Links between services and financial accounts
+### Operational Support
 
-#### **Service Management**
-```java
-// Service subscriptions and transactions
-ServicesTransactions (table: servicestransactions)
-├── Service Info: serviceId, planId, serviceOption
-├── State: serviceState, billingState, provisioningFlag
-├── Billing: setupFee, monthlyFee, proratedAmount
-├── Validity: startDate, endDate, suspensionDate
-└── Usage: accumulatedUsage, allowanceBalance
+- **UserDocuments**: KYC document management
+- **PasswordHistory** & **PinHistory**: Security credential tracking
+- **SubscriberOTPLog**: One-time password logs
+- **PortRequests**: Number portability requests
 
-// Service identifiers (phone numbers, SIM cards)
-SubscriptionIdentifier (table: subscriptionIdentifier)
-├── Identifier Info: identifier, identifierType
-├── Associations: subscriberId, serviceTransactionId
-└── State: status, activationDate, portingInfo
-```
-
-### 5.4 Financial Management
-- **BankInstances**: Multi-wallet system with balance types, validity, and credit limits
-- **FinancialTransactions**: Comprehensive financial transaction logging
-- **CreditTransferHistory**: Credit transfer transactions between subscribers
-- **AirtimeTransferHistory**: Airtime/credit sharing transaction history
-
-#### **Financial Management**
-```java
-// Wallet and balance management
-BankInstances (table: bankinstances)
-├── Balance Info: balance, originalBalance, creditLimit
-├── State: state, isAutomaticallyRecharge, isDormant
-├── Validity: validityDate, warningDate, graceEndDate
-└── Usage: accumulatedUsage, daysLeft, overage
-
-// Financial transaction history
-FinancialTransactions
-├── Transaction Info: amount, transactionType, description
-├── References: subscriberId, serviceTransactionId
-├── Audit: transactionDate, userId, sourceSystem
-└── Balance: balanceBefore, balanceAfter
-```
-
-### 5.5 Billing & Revenue
-- **CreditLineStatement**: Credit line management and statements
-- **RewardPointsStatement**: Loyalty points transaction history
-- **DunningNotificationLogs**: Debt collection and payment reminder tracking
-- **BillingAllowancePromotion**: Promotional billing allowances
-
-### 5.6 Operational Support
-- **UserDocuments**: KYC compliance and document verification
-- **PasswordHistory** & **PinHistory**: Security credential change tracking
-- **SubscriberOTPLog**: One-time password logging for authentication
-- **QrCode** & **QrCodeHistory**: QR code generation and usage tracking
-
-### 5.7 Advanced Features
-- **PortRequests**: Number portability request management
-- **SMDPRequestLogs**: eSIM profile management integration
-- **ChatbotLogs**: Customer service chatbot interaction tracking
-- **CustomQuery**: Dynamic query management for reporting
-
-### 5.8 Configuration & Testing
-- **CustomerViewTab** & **CustomerViewHistoryTab**: UI configuration management
-- **BillTestTarget** & **BillTestUsers**: Billing system testing framework
-- **CustomerPasswordPolicy**: Password policy configuration
-
-### 5.9 Finder Methods Defined in service.xml
-
-#### **Subscriber Lookups**
-- `findByMsisdn`: Find subscriber by mobile number
-- `findByEmail`: Find subscriber by email address
-- `findBySubscriberId`: Direct subscriber lookup
-- `findByParentId`: Find child subscribers for family plans
-- `findByAffiliateId`: Find subscribers under affiliate
-
-#### **Service Management**
-- `findActiveServicesBySubscriber`: Get active services for billing
-- `findServicesByPlanAndState`: Service filtering by plan and state
-- `findExpiredServices`: Identify services requiring renewal
-- `findServicesByEndDate`: Services expiring in date range
-
-#### **Financial Operations**
-- `findActiveBanksBySubscriber`: Get active wallets for charging
-- `findNegativeBalanceAccounts`: Identify accounts requiring collection
-- `findTransactionsByDateRange`: Financial reporting queries
-
-**Note**: Complete database schema documentation is maintained in the `modules/database/MySQL` directory.
-
-## 6. Service Layer Implementation
-
-### 6.1 LocalService Architecture
-
-The module follows Liferay's dual-service pattern with comprehensive business logic implementation:
-
-#### Core Service Methods
+### Key Finder Methods
 
 ```java
-// Subscriber Lifecycle Management
-public Subscriber addSubscriber(Subscriber subscriber) throws SystemException;
-public Subscriber blockSubscriber(Subscriber subscriber, Date blockDate) throws AlepoRollBackException;
-public Subscriber suspendSubscriber(Subscriber subscriber, Date suspendDate) throws SystemException;
-public void freezeSubscriber(String subscriberID) throws AlepoRollBackException;
+// Subscriber lookups
+findByMsisdn(String msisdn)
+findByEmail(String email)
+findBySubscriberId(String subscriberId)
+findByParentId(Long parentId)
 
-// Financial Operations
-public Subscriber debitAccount(Subscriber subscriber, double amount, String reason) throws AlepoRollBackException;
-public void giftPaymentBalance(String fromSubscriberID, String toSubscriberID, double amount) throws AlepoRollBackException;
-public Subscriber adjustValidity(Subscriber subscriber, Date expireDate) throws AlepoRollBackException;
+// Service queries
+findActiveServicesBySubscriber(Long subscriberId)
+findServicesByPlanAndState(Long planId, int state)
+findExpiredServices()
 
-// Service Management
-public List<ServicesTransactions> getActiveServicesOfSubscriber(String subscriberID) throws SystemException;
-public void expireSubscriber(Subscriber subscriber) throws AlepoRollBackException;
+// Financial queries
+findActiveBanksBySubscriber(Long subscriberId)
+findNegativeBalanceAccounts()
 ```
 
-### 6.2 LocalService Methods
+## Service Layer Implementation
 
-#### **SubscriberLocalService Core Methods**
+### LocalService Methods
+
+#### SubscriberLocalService Core Methods
 
 ```java
 // Lifecycle Management
-public Subscriber addSubscriber(DelegateContext context) throws Exception
-public DelegateResponse blockSubscriber(DelegateContext context) throws Exception
-public DelegateResponse unblockSubscriber(DelegateContext context) throws Exception
-public DelegateResponse suspendSubscriber(DelegateContext context) throws Exception
-public DelegateResponse freezeSubscriber(DelegateContext context) throws Exception
+public Subscriber addSubscriber(Subscriber subscriber) throws SystemException {
+    // Pre-processing business logic
+    subscriber.enableSelfCareByDefault();
+    subscriber.contractPurchaseDate();
+    subscriber.setLastModify(new Date());
+    
+    return super.addSubscriber(subscriber);
+}
+
+// State Management
+public Subscriber blockSubscriber(Subscriber subscriber, Date blockDate) 
+        throws AlepoRollBackException, PortalException, SystemException {
+    
+    // Validate state transition
+    if (!subscriber.isActive()) {
+        throw new AlepoRollBackException(
+            SubscriberManagementErrorKeys.KEY_SUBSCRIBER_NOT_ACTIVE);
+    }
+    
+    subscriber.setSubscriberState(SubscriberState.BLOCKED.getIntValue());
+    subscriber.setBarringDate(blockDate);
+    
+    return updateSubscriber(subscriber);
+}
 
 // Financial Operations
-public DelegateResponse updateSubscriberPaymentBalance(DelegateContext context)
-public DelegateResponse debitAccount(DelegateContext context) throws Exception
-public DelegateResponse giftPaymentBalance(DelegateContext context) throws Exception
-
-// Service Management
-public List<ServicesTransactions> getActiveServicesOfSubscriber(long subscriberId)
-public DelegateResponse setTokens(DelegateContext context) throws Exception
-public DelegateResponse removeSubscriberTokens(DelegateContext context)
+public void giftPaymentBalance(String fromSubscriberID, String toSubscriberID, 
+        double amount) throws AlepoRollBackException {
+    
+    Subscriber fromSubscriber = getSubscriber(fromSubscriberID);
+    Subscriber toSubscriber = getSubscriber(toSubscriberID);
+    
+    // Validate business rules
+    if (fromSubscriber.getPaymentBalance().compareTo(BigDecimal.valueOf(amount)) < 0) {
+        throw new AlepoRollBackException(
+            SubscriberManagementErrorKeys.KEY_INSUFFICIENT_BALANCE);
+    }
+    
+    // Process transfer
+    fromSubscriber.debitAccount(amount);
+    toSubscriber.creditAccount(amount);
+    
+    // Create audit trail
+    CreditTransferHistoryLocalServiceUtil.createTransferRecord(
+        fromSubscriberID, toSubscriberID, amount);
+}
 ```
 
-#### **ServicesTransactionsLocalService Methods**
+#### ServicesTransactionsLocalService Methods
 
 ```java
-// Service Lifecycle
-public ServicesTransactions addServicesTransactions(DelegateContext context)
-public DelegateResponse calculateEndDate(DelegateContext context) throws Exception
-public DelegateResponse setEndDate(DelegateContext context) throws Exception
-
-// Token Management
-public DelegateResponse validateRequiredTokens(DelegateContext context)
-public DelegateResponse removeSubscriptionToken(DelegateContext context)
+// Service Activation
+public ServicesTransactions addServicesTransactions(DelegateContext context) {
+    String subscriberId = context.getStringValue("subscriberId");
+    String planId = context.getStringValue("planId");
+    
+    // Create service transaction
+    ServicesTransactions service = createServicesTransactions(0L);
+    service.setSubscriberId(subscriberId);
+    service.setPlanId(planId);
+    service.setServiceState(ServiceState.ACTIVE.getValue());
+    service.setStartDate(new Date());
+    
+    // Calculate end date based on billing policy
+    Plan plan = PlanLocalServiceUtil.getPlan(planId);
+    service.setEndDate(calculateEndDate(plan.getBillingPolicy()));
+    
+    return super.addServicesTransactions(service);
+}
 ```
 
-#### **BankInstancesLocalService Methods**
+### Transaction Management
+
+All service methods are transactional with proper rollback support:
 
 ```java
-// Wallet Operations
-public List<BankInstances> getActiveBanksOfSubscriber(long subscriberId)
-public DelegateResponse debitWalletBalance(DelegateContext context) throws Exception
-public DelegateResponse adjustBank(DelegateContext context) throws Exception
-public BigDecimal getOverageCharge(long subscriberId, long serviceTransactionId)
+@Transactional(
+    isolation = Isolation.PORTAL,
+    rollbackFor = {PortalException.class, SystemException.class, 
+                   AlepoRollBackException.class}
+)
 ```
 
-### 6.3 Service Integration Patterns
+### Error Handling
 
-#### Cross-Module Dependencies
+The module uses domain-specific error keys for consistent error handling:
+
 ```java
-// Product catalog integration
-PlanLocalServiceUtil.getPlanName(productIndex);
-BillingPolicyLocalServiceUtil.getBillingPolicyName(billingPolicyIndex);
-
-// Inventory management
-InventoryRepositoryLocalServiceUtil.getAllSubscriberInventories(subscriberIndex);
-
-// Rating and charging
-RatingChargingLocalServiceUtil.processCharging(subscriber, serviceTransaction);
+public static final String KEY_DUPLICATE_SUBSCRIBER_ID = "DUPLICATE_SUBSCRIBER_ID";
+public static final String KEY_INSUFFICIENT_BALANCE = "INSUFFICIENT_BALANCE";
+public static final String KEY_SUBSCRIBER_NOT_ACTIVE = "SUBSCRIBER_NOT_ACTIVE";
+public static final String KEY_SERVICE_NOT_ALLOWED_TO_CANCEL = "SERVICE_NOT_ALLOWED_TO_CANCEL";
 ```
 
-## 7. Customizing Service Implementation
+## Customizing Service Implementation
 
-### 7.1 Writing/Modifying service.xml
-
-The `service.xml` file defines the core data model and service generation:
+### Writing/Modifying service.xml
 
 ```xml
 <service-builder dependency-injector="ds" package-path="com.alepo.se.crm.subscriber">
     <namespace>subscriber</namespace>
-
-    <!-- Example Entity Definition -->
+    
     <entity name="Subscriber" table="users" local-service="true" cache-enabled="false">
         <column name="subscriberIndex" type="long" primary="true" db-name="SubscriberIndex"/>
         <column name="subscriberID" type="String" db-name="SubscriberID"/>
-        <column name="state" type="int" db-name="State"/>
-
-        <!-- Custom Finder Methods -->
+        <column name="subscriberState" type="int" db-name="State"/>
+        <column name="paymentBalance" type="BigDecimal" db-name="PaymentBalance"/>
+        
+        <!-- Custom finder methods -->
         <finder name="SubscriberId" return-type="Subscriber" unique="true">
             <finder-column name="subscriberID"/>
             <finder-column name="companyId"/>
         </finder>
-
+        
         <finder name="ActiveSubscriber" return-type="Collection">
-            <finder-column name="state" comparator="!=" value="6"/>
+            <finder-column name="subscriberState" comparator="!=" value="6"/>
             <finder-column name="companyId"/>
         </finder>
     </entity>
 </service-builder>
 ```
 
-#### **Adding New Entities**
-```xml
-<entity name="NewEntity" table="new_entity" local-service="true" remote-service="true">
-    <column name="entityId" type="long" primary="true" />
-    <column name="subscriberId" type="long" />
-    <column name="status" type="String" />
-    <column name="createDate" type="Date" />
+### Customizing *Impl.java Files
 
-    <!-- Finder methods -->
-    <finder name="SubscriberId" return-type="Collection">
-        <finder-column name="subscriberId" />
-    </finder>
+#### Model Implementation (SubscriberImpl.java)
 
-    <finder name="Status" return-type="Collection">
-        <finder-column name="status" />
-    </finder>
-</entity>
-```
-
-#### **Defining Custom Finders**
-```xml
-<finder name="SubscriberAndStatus" return-type="Collection">
-    <finder-column name="subscriberId" />
-    <finder-column name="status" />
-</finder>
-
-<finder name="ActiveSubscribers" return-type="Collection" where="status = 'ACTIVE'" />
-```
-
-#### **Entity Relationships**
-```xml
-<!-- Reference relationship -->
-<reference entity="Subscriber" package-path="com.alepo.se.crm.subscriber" />
-
-<!-- Column relationships -->
-<column name="subscriberId" type="long" entity="Subscriber" mapping-key="subscriberId" />
-```
-
-#### Key Configuration Options:
-- **cache-enabled**: Controls entity-level caching for performance
-- **local-service**: Enables LocalService generation for business logic
-- **remote-service**: Enables RemoteService for API access
-- **finder methods**: Custom query methods for business logic
-
-### 7.2 Customizing *Impl.java Files
-
-#### Customizing LocalServiceImpl Classes
-This is where most of your core business logic, validation, and service integrations will go.
-```java
-@Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.Subscriber",
-           service = AopService.class)
-public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl {
-
-    @Override
-    public Subscriber addSubscriber(Subscriber subscriber) throws SystemException {
-        // Pre-processing business logic
-        subscriber.enableSelfCareByDefault();
-        subscriber.contractPurchaseDate();
-        subscriber.setLastModify(new Date());
-
-        try {
-            return super.addSubscriber(subscriber);
-        } catch (Exception e) {
-            // Custom error handling
-            if (e instanceof SystemException && e.getMessage().contains("Duplicate entry")) {
-                throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_DUPLICATE_SUBSCRIBER_ID);
-            }
-            throw e;
-        }
-    }
-
-    // Custom business method
-    public Subscriber giftPaymentBalance(String fromSubscriberID, String toSubscriberID, double amount)
-            throws AlepoRollBackException, PortalException, SystemException {
-
-        // Complex business logic with validation
-        Subscriber fromSubscriber = getSubscriber(fromSubscriberID);
-        Subscriber toSubscriber = getSubscriber(toSubscriberID);
-
-        // Validate business rules
-        if (!fromSubscriber.isActive()) {
-            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_SUBSCRIBER_NOT_ACTIVE);
-        }
-
-        // Process transfer with bank instances
-        List<BankInstances> fromBanks = BankInstancesLocalServiceUtil.getActiveBankOfSubscriber(fromSubscriberID);
-        // Implementation continues...
-
-        return fromSubscriber;
-    }
-}
-```
-
-#### **Customizing Model Implementation**
-You can add custom behavior of the entity within the model implementation files.
 ```java
 public class SubscriberImpl extends SubscriberBaseImpl {
-
-    // Custom getters with business logic
+    
+    // Custom business logic in getter
     public boolean isActiveSubscriber() {
-        return getSubscriberState() == SubscriberState.ACTIVE.getValue() &&
+        return getSubscriberState() == SubscriberState.ACTIVE.getValue() && 
                !isLockoutFlag();
     }
-
-    public BigDecimal getAvailableBalance() {
-        BigDecimal balance = getPaymentBalance();
-        BigDecimal creditLimit = getCreditLimit();
-        return balance.add(creditLimit);
-    }
-
-    // Custom validation
+    
+    // Validation in setter
     @Override
     public void setSubscriberState(int subscriberState) {
-        // Custom validation before setting state
         if (isValidStateTransition(getSubscriberState(), subscriberState)) {
             super.setSubscriberState(subscriberState);
         } else {
             throw new IllegalArgumentException("Invalid state transition");
         }
     }
+    
+    // Business method
+    public BigDecimal getAvailableBalance() {
+        BigDecimal balance = getPaymentBalance();
+        BigDecimal creditLimit = getCreditLimit();
+        return balance.add(creditLimit);
+    }
 }
 ```
 
-#### Best Practices for Service Customization:
-1. **Override generated methods** for business rule enforcement
-2. **Add custom business methods** with descriptive names
-3. **Use proper exception handling** with domain-specific error keys
-4. **Leverage LocalServiceUtil** for cross-service integration
-5. **Implement proper validation** before persistence operations
-6. **Consider transaction boundaries** for complex operations
+#### LocalService Implementation (SubscriberLocalServiceImpl.java)
 
-## 8. Pipeline Workflow Documentation
-
-The module integrates with the Alepo Service Enabler pipeline workflow system for complex business process automation.
-
-#### **How Pipeline Workflow Operates**
 ```java
+@Component(
+    property = "model.class.name=com.alepo.se.crm.subscriber.model.Subscriber",
+    service = AopService.class
+)
+public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl {
+    
+    @Override
+    public Subscriber addSubscriber(Subscriber subscriber) throws SystemException {
+        // Pre-processing validation
+        validateSubscriberData(subscriber);
+        
+        // Set defaults
+        subscriber.setCreateDate(new Date());
+        subscriber.setSubscriberState(SubscriberState.ACTIVE.getValue());
+        
+        try {
+            return super.addSubscriber(subscriber);
+        } catch (Exception e) {
+            if (e.getMessage().contains("Duplicate entry")) {
+                throw new AlepoRollBackException(
+                    SubscriberManagementErrorKeys.KEY_DUPLICATE_SUBSCRIBER_ID);
+            }
+            throw e;
+        }
+    }
+}
+```
+
+## Pipeline Workflow Documentation
+
+### Delegate Handler Implementation
+
+The module integrates with ASE's pipeline workflow system for complex business processes:
+
+```java
+// Execute pipeline operation
 DelegateContext context = new DelegateContext();
 context.setValue("subscriberId", subscriberId);
+context.setValue("productName", "Basic Plan");
 context.setOperationCode("addSubscriber");
 
 DelegateResponse response = DelegateHandler.getInstance().process(context);
 ```
 
-### 8.1 Pipeline Components
+### Pipeline Components
 
-#### 1. **Processor** - Java Business Logic Execution
-**Purpose**: Execute business logic within pipeline workflows
-**Implementation**: Extend `RequestProcessorAbstract`
+#### 1. Processor - Java Business Logic
 
-```java
-@Component(service = RequestProcessorAbstract.class)
-public class AddSubscriberProcessor extends RequestProcessorAbstract {
-
-    @Override
-    protected DelegateResponse processRequest(DelegateContext ctx) throws Exception {
-        String subscriberID = ctx.getString("subscriberID");
-
-        // Business logic implementation
-        Subscriber subscriber = SubscriberLocalServiceUtil.createSubscriber(0L);
-        subscriber.setSubscriberID(subscriberID);
-        subscriber = SubscriberLocalServiceUtil.addSubscriber(subscriber);
-
-        // Set response context
-        ctx.setValue("subscriber", subscriber);
-        return new DelegateResponse(true, "Subscriber added successfully");
-    }
-}
+```
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.add.AddSubscriberProcessor@|@
 ```
 
-#### 2. **Bean Shell** - Script-Based Processing
-**Purpose**: Dynamic script execution for flexible business rules
-**Usage**: Inline JavaScript or Groovy scripts within pipeline definitions
+#### 2. Bean Shell - Dynamic Scripts
 
-#### **Bean Shell** - Script-based processing capabilities
-```bash
-# Example BeanShell processor for dynamic calculations
-if (subscriberState == 1) {
-    context.setValue("allowSelfcare", true);
-} else {
-    context.setValue("allowSelfcare", false);
-}
+```
+BeanShell@|@if (subscriberState == 1) { context.setValue("allowSelfcare", true); }
 ```
 
-#### 3. **Error Code** - Conditional Error Handling
-**Purpose**: Business rule validation and error condition checking
-**Pattern**: `ErrorCondition@|@<errorCode>@|@<condition>`
+#### 3. Error Code - Conditional Handling
 
-#### 4. **Operation** - High-Level Business Operations
-**Purpose**: Orchestrate complex multi-step business processes
-**Integration**: Combines multiple processors and conditions
+```
+ErrorCondition@|@900100100@|@true
+<errorCodeProcessors>
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.DeleteSubscriberProcessor@|@
+</errorCodeProcessors>
+```
 
-### 8.2 Pipeline Example Analysis
+#### 4. Operation - Business Process
+
+```
+[addSubscriber][This operation add subscriber in crm]
+```
+
+### Pipeline Example Analysis
 
 ```
 [addSubscriber][This operation add subscriber in crm]
@@ -594,257 +399,244 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.DeleteSubscriberP
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@subscriberId|subscriberIndex|password|Message
 ```
 
-**Pipeline Flow Explanation:**
-1. **MandatoryCheckProcessor**: Validates required parameters (productName)
-2. **CheckAndValidateValuesProcessor**: Validates waiver amounts
+**Flow Explanation:**
+1. **MandatoryCheckProcessor**: Validates required parameter (productName)
+2. **CheckAndValidateValuesProcessor**: Validates waiver amounts with type checking
 3. **AddSubscriberProcessor**: Core subscriber creation logic
 4. **TransactionCommitProcessor**: Commits database transaction
-5. **ErrorCondition**: Checks for specific error condition (900100100)
-6. **Error Processors**: Cleanup operations if error occurs (DeleteSubscriberProcessor)
-7. **SetResponseProcessor**: Formats final response with subscriber details
+5. **ErrorCondition**: Checks for error (900100100)
+6. **DeleteSubscriberProcessor**: Cleanup on error
+7. **SetResponseProcessor**: Formats response
 
+## Processor Classes
 
-## 9. Processor Classes
+### Writing Custom Processors
 
-### 9.1 Writing Custom Processors
-
-#### **Base Processor Structure**
 ```java
 @Component(service = RequestProcessorAbstract.class)
-public class CustomSubscriberProcessor extends RequestProcessorAbstract {
-
-    private static final Log _log = LogFactoryUtil.getLog(CustomSubscriberProcessor.class);
-
-    public CustomSubscriberProcessor() throws AlepoCustomException {
+public class AddSubscriberProcessor extends RequestProcessorAbstract {
+    
+    public AddSubscriberProcessor() throws Exception {
         super(null, false);
     }
-
+    
     @Override
-    protected DelegateResponse processRequest(DelegateContext ctx) {
-        String operation = "CustomSubscriberProcessor";
-        DelegateResponse response = DelegateResponse.createResponse();
-
+    public DelegateResponse processRequest(DelegateContext ctx) {
+        DelegateResponse response = getNewResponseObject();
+        
         try {
-            // Extract data from context
-            Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            String customParam = (String) ctx.getValue("customParam");
-
-            // Validation
-            if (subscriber == null) {
-                response.setStatusKey(operation, "SUBSCRIBER_REQUIRED");
-                return response;
+            // Extract parameters
+            Plan plan = PlanLocalServiceUtil.getPlan(
+                (String) ctx.getKeyparamMap().get("productName"));
+            
+            if (plan == null) {
+                throw new NoSuchPlanException();
             }
-
-            // Business logic
-            processCustomLogic(subscriber, customParam, ctx);
-
-            // Set success response
-            response.setStatusKey(operation, "SUCCESS");
-            response.setValue("processedDate", new Date());
-
+            
+            // Validate plan
+            plan.validatePlanForPurchase();
+            plan.checkIfBillingPolicyIsWithdrawn();
+            
+            // Create subscriber
+            Subscriber subscriber = (Subscriber) UIHelper.getObject(
+                ctx.getKeyparamMap(), SubscriberImpl.class);
+            
+            // Set primary key
+            subscriber.setSubscriberIndex(
+                CounterLocalServiceUtil.increment(Subscriber.class.getName(), 1));
+            
+            // Process creation
+            subscriber = SubscriberLocalServiceUtil.addSubscriber(subscriber);
+            
+            // Set response
+            ctx.setValue("subscriberId", subscriber.getSubscriberId());
+            response.setStatusKey("addSubscriber", BasicErrorCodes.KEY_SUCCESS);
+            
+        } catch (NoSuchPlanException e) {
+            response.setStatusKey("addSubscriber", 
+                SubscriberActivityErrorKeys.KEY_PRODUCT_NOT_FOUND);
         } catch (Exception e) {
-            _log.error("Error in CustomSubscriberProcessor", e);
-            response.setStatusKey(operation, "ERROR", e.getMessage());
+            response.setStatusKey("addSubscriber", BasicErrorCodes.KEY_UNKNOWN_ERROR);
         }
-
+        
         return response;
     }
-
-    private void processCustomLogic(Subscriber subscriber, String param, DelegateContext ctx) {
-        // Implementation specific logic
-    }
 }
 ```
 
-#### Error Handling in Processors
-```java
-// Business rule validation
-if (subscriber.getState() != SubscriberState.ACTIVE.getIntValue()) {
-    throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_SUBSCRIBER_NOT_ACTIVE);
-}
+### Context Usage Examples
 
-// Financial validation
-if (bankInstance.getBalance() < requiredAmount) {
-    throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INSUFFICIENT_BALANCE,
-                                   String.valueOf(requiredAmount));
-}
-```
-
-#### **Error Handling Patterns**
-```java
-// Standard error handling
-try {
-    // Business logic
-} catch (NoSuchSubscriberException e) {
-    response.setStatusKey(operation, "SUBSCRIBER_NOT_FOUND");
-} catch (AlepoRollBackException e) {
-    response.setStatusKey(operation, "BUSINESS_RULE_VIOLATION", e.getMessage());
-} catch (Exception e) {
-    response.setStatusKey(operation, "SYSTEM_ERROR", e.getMessage());
-}
-
-// Using error keys from constants
-response.setStatusKey(operation, SubscriberManagementErrorKeys.INVALID_SUBSCRIBER_STATE);
-```
-
-#### Context Usage Patterns
 ```java
 // Input extraction
-String subscriberID = ctx.getString("subscriberID");
-Long amount = ctx.getLong("amount");
+String subscriberId = ctx.getString("subscriberId");
+String amount = ctx.getStringValue("amount");
 Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
 
 // Output setting
-ctx.setValue("transactionID", transactionId);
-ctx.setValue("updatedBalance", newBalance);
-ctx.setValue(ServicesTransactions.class.getName(), updatedService);
+ctx.setValue("transactionId", transactionId);
+ctx.setValue("newBalance", newBalance);
+ctx.setValue(Subscriber.class.getName(), updatedSubscriber);
 ```
 
-## 9. API Documentation
+### Integration with Pipeline Workflow
 
-### 9.1 Service Interface Architecture
-
-The module provides comprehensive APIs through **44 LocalService** and **41 RemoteService** interfaces:
-
-#### LocalService Interface Pattern
 ```java
-@ProviderType
-@Transactional(isolation = Isolation.PORTAL,
-               rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
-public interface SubscriberLocalService extends BaseLocalService, PersistedModelLocalService {
-
-    // Standard CRUD operations
-    public Subscriber addSubscriber(Subscriber subscriber) throws SystemException;
-    public Subscriber updateSubscriber(Subscriber subscriber) throws SystemException;
-    public Subscriber deleteSubscriber(long subscriberIndex) throws PortalException;
-    public Subscriber getSubscriber(long subscriberIndex) throws PortalException;
-
-    // Finder methods
-    public Subscriber getSubscriber(String subscriberID) throws NoSuchSubscriberException, SystemException;
-    public List<Subscriber> getActiveSubscribers() throws SystemException;
-
-    // Custom business methods
-    public Subscriber blockSubscriber(Subscriber subscriber, Date blockDate)
-        throws AlepoRollBackException, PortalException, SystemException;
-    public void giftPaymentBalance(String fromSubscriberID, String toSubscriberID, double amount)
-        throws AlepoRollBackException, PortalException, SystemException;
+@Component(service = Notification.class)
+public class InAppNotificationProcessor extends Notification {
+    
+    @Override
+    protected TriggerResponse process() throws TriggerProcessException {
+        TriggerResponse response = new TriggerResponse();
+        
+        try {
+            // Extract notification data
+            Map<String, Object> dataMap = getDataItemsMap();
+            String subscriberId = (String) dataMap.get("SUBSCRIBERID");
+            
+            // Get subscriber
+            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
+            
+            // Prepare notification
+            Map<String, String> notificationData = new HashMap<>();
+            notificationData.put("subscriberId", subscriberId);
+            notificationData.put("subscriberIndex", String.valueOf(subscriber.getSubscriberIndex()));
+            notificationData.put("title", parseContents(event.getSentfrom()));
+            notificationData.put("body", parseContents(event.getContents()));
+            
+            // Send notification
+            postNotification(event.getCustom1(), notificationData);
+            
+        } catch (Exception e) {
+            throw new TriggerProcessException(e.getMessage(), e);
+        }
+        
+        return response;
+    }
 }
 ```
 
-### 9.2 Service Interfaces
+## API Documentation
 
-#### **SubscriberLocalService Interface**
-Primary interface for subscriber management operations.
+### Service Interfaces
 
-**Core CRUD Operations:**
+The module provides 44 LocalService and 41 RemoteService interfaces:
+
+#### SubscriberLocalService
+
 ```java
-// Create
-public Subscriber addSubscriber(DelegateContext context) throws Exception
+// CRUD Operations
+public Subscriber addSubscriber(Subscriber subscriber) throws SystemException;
+public Subscriber updateSubscriber(Subscriber subscriber) throws SystemException;
+public Subscriber deleteSubscriber(long subscriberIndex) throws PortalException;
+public Subscriber getSubscriber(long subscriberIndex) throws PortalException;
 
-// Read
-public Subscriber getSubscriber(long subscriberId)
-public List<Subscriber> getSubscribersByMsisdn(String msisdn)
-public List<Subscriber> getSubscribersByEmail(String email)
+// Finder Methods
+public Subscriber getSubscriber(String subscriberId) throws NoSuchSubscriberException;
+public List<Subscriber> getSubscribersByMsisdn(String msisdn);
+public List<Subscriber> getActiveSubscribers();
 
-// Update
-public Subscriber updateSubscriber(Subscriber subscriber)
-public DelegateResponse updateSubscriberPaymentBalance(DelegateContext context)
-
-// Delete
-public DelegateResponse deleteAlepoUsers(DelegateContext context)
+// Business Operations
+public Subscriber blockSubscriber(Subscriber subscriber, Date blockDate);
+public void giftPaymentBalance(String fromId, String toId, double amount);
+public Subscriber adjustValidity(Subscriber subscriber, Date expireDate);
 ```
 
-**State Management:**
+#### ServicesTransactionsLocalService
+
 ```java
-public DelegateResponse blockSubscriber(DelegateContext context) throws Exception
-public DelegateResponse unblockSubscriber(DelegateContext context) throws Exception
-public DelegateResponse suspendSubscriber(DelegateContext context) throws Exception
-public DelegateResponse unSuspendSubscriber(DelegateContext context) throws Exception
-public DelegateResponse freezeSubscriber(DelegateContext context) throws Exception
-public DelegateResponse unfreezeSubscriber(DelegateContext context) throws Exception
+// Service Management
+public ServicesTransactions activateService(long subscriberId, long planId);
+public ServicesTransactions suspendService(long serviceTransactionId);
+public ServicesTransactions cancelService(long serviceTransactionId);
+
+// Queries
+public List<ServicesTransactions> getActiveServicesOfSubscriber(long subscriberId);
+public List<ServicesTransactions> getServicesByEndDate(Date startDate, Date endDate);
 ```
 
-**Financial Operations:**
+### LocalServiceUtil Usage
+
 ```java
-public DelegateResponse debitAccount(DelegateContext context) throws Exception
-public DelegateResponse giftPaymentBalance(DelegateContext context) throws Exception
-public BigDecimal getSubscriberBalance(long subscriberId)
+// Direct service access
+Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber("SUB123456");
+
+// State management
+SubscriberLocalServiceUtil.blockSubscriber(subscriber, new Date());
+
+// Financial operations
+SubscriberLocalServiceUtil.giftPaymentBalance("SUB123456", "SUB789012", 100.00);
+
+// Service queries
+List<ServicesTransactions> services = 
+    ServicesTransactionsLocalServiceUtil.getActiveServicesOfSubscriber(
+        subscriber.getSubscriberIndex());
 ```
 
-#### **ServicesTransactionsLocalService Interface**
-Service subscription and transaction management.
+## Implementation Details
 
-**Service Lifecycle:**
+### Key Implementation Files
+
+#### Model Implementation
+- `SubscriberImpl.java`: Core subscriber entity with state validation
+- `ServicesTransactionsImpl.java`: Service subscription logic
+- `BankInstancesImpl.java`: Wallet management implementation
+
+#### Service Implementation
+- `SubscriberLocalServiceImpl.java`: Subscriber business logic
+- `ServicesTransactionsLocalServiceImpl.java`: Service lifecycle management
+- `BankInstancesLocalServiceImpl.java`: Financial operations
+
+#### Aspects (AOP)
+- `SubscriberProvisioningAspect.java`: Automatic provisioning triggers
+- `FinancialTransactionsAdvice.java`: Transaction audit logging
+- `ServiceStatusUpdateAdvice.java`: Service state change tracking
+
+### Database Interaction Patterns
+
 ```java
-public ServicesTransactions addServicesTransactions(DelegateContext context)
-public DelegateResponse activateService(DelegateContext context) throws Exception
-public DelegateResponse suspendService(DelegateContext context) throws Exception
-public DelegateResponse cancelService(DelegateContext context) throws Exception
-```
-
-**Service Information:**
-```java
-public List<ServicesTransactions> getActiveServicesOfSubscriber(long subscriberId)
-public List<ServicesTransactions> getServicesByPlan(long subscriberId, long planId)
-public ServicesTransactions getServiceByIdentifier(String identifier)
-```
-
-### 9.3 Service Utility Classes
-
-#### LocalServiceUtil Access Pattern
-```java
-public class SubscriberLocalServiceUtil {
-
-    // Static method delegation
-    public static Subscriber addSubscriber(Subscriber subscriber) throws SystemException {
-        return getService().addSubscriber(subscriber);
+// Dynamic query example
+public List<Subscriber> findExpiredSubscribers(Date expirationDate) {
+    Session session = null;
+    try {
+        session = subscriberPersistence.openSession();
+        
+        String sql = CustomSQLUtil.get(getClass(), "findExpiredSubscribers");
+        SQLQuery query = session.createSQLQuery(sql);
+        query.addEntity("Subscriber", SubscriberImpl.class);
+        
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(expirationDate);
+        
+        return query.list();
+    } finally {
+        subscriberPersistence.closeSession(session);
     }
-
-    public static Subscriber getSubscriber(String subscriberID)
-        throws NoSuchSubscriberException, SystemException {
-        return getService().getSubscriber(subscriberID);
-    }
-
-    // Service instance management
-    public static SubscriberLocalService getService() {
-        return _service;
-    }
-
-    @Reference(unbind = "-")
-    protected void setService(SubscriberLocalService service) {
-        _service = service;
-    }
-
-    private static volatile SubscriberLocalService _service;
 }
 ```
 
-#### Standard Service Method Signatures
-```java
-// Entity management
-public EntityType createEntityType(long primaryKey);
-public EntityType addEntityType(EntityType entity) throws SystemException;
-public EntityType updateEntityType(EntityType entity) throws SystemException;
-public EntityType deleteEntityType(long primaryKey) throws PortalException;
+### Caching Strategies
 
-// Finder methods
-public EntityType getEntityType(long primaryKey) throws PortalException;
-public EntityType fetchEntityType(long primaryKey); // Returns null if not found
-public List<EntityType> getEntityTypes(int start, int end);
-
-// Business operations
-public ResultType businessOperation(InputType input, AdditionalParams params)
-    throws AlepoRollBackException, PortalException, SystemException;
+Most entities have caching disabled due to frequent updates:
+```xml
+<entity name="Subscriber" cache-enabled="false">
 ```
 
-### 9.4 DelegateHandler Usage Examples
+Static configuration entities use caching:
+```xml
+<entity name="CustomerViewTab" cache-enabled="true">
+```
 
-#### **Pipeline Operation Execution**
+## Usage Examples
+
+### DelegateHandler Usage Examples
+
+#### Add Subscriber Operation
+
 ```java
-// Example: Add new subscriber operation
+// Create new subscriber
 DelegateContext context = new DelegateContext();
 context.setValue("msisdn", "1234567890");
-context.setValue("email", "subscriber@example.com");
+context.setValue("email", "john.doe@example.com");
 context.setValue("firstName", "John");
 context.setValue("lastName", "Doe");
 context.setValue("productName", "Basic Plan");
@@ -852,393 +644,226 @@ context.setOperationCode("addSubscriber");
 
 DelegateResponse response = DelegateHandler.getInstance().process(context);
 
-if (response.isSuccess()) {
+if (response.isSucceeded()) {
     Long subscriberId = (Long) response.getValue("subscriberId");
-    String generatedPassword = (String) response.getValue("password");
-} else {
-    String errorMessage = response.getStatusMessage();
+    String password = (String) response.getValue("password");
+    System.out.println("Subscriber created: " + subscriberId);
 }
 ```
 
-#### **Service Activation Example**
+#### Service Activation
+
 ```java
-// Example: Activate service for existing subscriber
+// Activate service for subscriber
 DelegateContext serviceContext = new DelegateContext();
 serviceContext.setValue("subscriberId", subscriberId);
 serviceContext.setValue("planId", planId);
 serviceContext.setValue("serviceOptionId", serviceOptionId);
-serviceContext.setValue("activationType", "IMMEDIATE");
 serviceContext.setOperationCode("activateSubscriberService");
 
 DelegateResponse serviceResponse = DelegateHandler.getInstance().process(serviceContext);
 
-if (serviceResponse.isSuccess()) {
+if (serviceresponse.isSucceeded()) {
     Long serviceTransactionId = (Long) serviceResponse.getValue("serviceTransactionId");
     Date endDate = (Date) serviceResponse.getValue("endDate");
-} else {
-    // Handle activation failure
-    handleServiceActivationError(serviceResponse);
 }
 ```
 
-#### **Balance Transfer Example**
+#### Balance Transfer
+
 ```java
-// Example: Transfer balance between subscribers
+// Transfer balance between subscribers
 DelegateContext transferContext = new DelegateContext();
-transferContext.setValue("fromSubscriberId", fromSubscriberId);
-transferContext.setValue("toSubscriberId", toSubscriberId);
-transferContext.setValue("amount", transferAmount);
+transferContext.setValue("fromSubscriberId", "SUB123456");
+transferContext.setValue("toSubscriberId", "SUB789012");
+transferContext.setValue("amount", 50.00);
 transferContext.setValue("transferType", "AIRTIME_TRANSFER");
 transferContext.setOperationCode("transferBalance");
 
 DelegateResponse transferResponse = DelegateHandler.getInstance().process(transferContext);
 
-if (transferResponse.isSuccess()) {
+if (transferresponse.isSucceeded()) {
     String transferId = (String) transferResponse.getValue("transferId");
     BigDecimal newBalance = (BigDecimal) transferResponse.getValue("fromSubscriberBalance");
 }
 ```
 
-### 9.5 Direct Service Layer Usage
+### Direct Service Layer Usage
 
-#### **Subscriber Information Retrieval**
 ```java
-// Comprehensive subscriber information example
-public class SubscriberInfoExample {
-
-    public void displaySubscriberDashboard(String msisdn) {
-        try {
-            // Find subscriber by mobile number
-            List<Subscriber> subscribers = SubscriberLocalServiceUtil.getSubscribersByMsisdn(msisdn);
-
-            if (subscribers.isEmpty()) {
-                return;
-            }
-
-            Subscriber subscriber = subscribers.get(0);
-
-            // Display basic information
-
-            // Display active services
-            displayActiveServices(subscriber.getSubscriberId());
-
-            // Display wallet information
-            displayWalletInformation(subscriber.getSubscriberId());
-
-            // Display recent transactions
-            displayRecentTransactions(subscriber.getSubscriberId());
-
-        } catch (Exception e) {
-        }
+// Comprehensive subscriber operations
+public void manageSubscriber(String msisdn) throws Exception {
+    // Find subscriber
+    List<Subscriber> subscribers = SubscriberLocalServiceUtil.getSubscribersByMsisdn(msisdn);
+    if (subscribers.isEmpty()) {
+        return;
     }
-
-    private void displayActiveServices(Long subscriberId) {
-        List<ServicesTransactions> activeServices =
-            ServicesTransactionsLocalServiceUtil.getActiveServicesOfSubscriber(subscriberId);
-
-        if (activeServices.isEmpty()) {
-            return;
-        }
-
-        for (ServicesTransactions service : activeServices) {
-        }
+    
+    Subscriber subscriber = subscribers.get(0);
+    
+    // Check state
+    if (!subscriber.isActiveSubscriber()) {
+        throw new AlepoRollBackException(
+            SubscriberManagementErrorKeys.KEY_SUBSCRIBER_NOT_ACTIVE);
     }
-
-    private void displayWalletInformation(Long subscriberId) {
-        List<BankInstances> activeBanks =
-            BankInstancesLocalServiceUtil.getActiveBanksOfSubscriber(subscriberId);
-
-        BigDecimal totalWalletBalance = BigDecimal.ZERO;
-
-        for (BankInstances bank : activeBanks) {
-
-            totalWalletBalance = totalWalletBalance.add(bank.getBalance());
-        }
-
-    }
-
-    private void displayRecentTransactions(Long subscriberId) {
-        // Get recent financial transactions
-        List<FinancialTransactions> recentTransactions =
-            FinancialTransactionsLocalServiceUtil.getRecentTransactionsBySubscriber(
-                subscriberId, 10); // Last 10 transactions
-
-        for (FinancialTransactions transaction : recentTransactions) {
+    
+    // Get active services
+    List<ServicesTransactions> services = 
+        ServicesTransactionsLocalServiceUtil.getActiveServicesOfSubscriber(
+            subscriber.getSubscriberIndex());
+    
+    // Get wallets
+    List<BankInstances> wallets = 
+        BankInstancesLocalServiceUtil.getActiveBanksOfSubscriber(
+            subscriber.getSubscriberIndex());
+    
+    // Calculate total balance
+    BigDecimal totalBalance = wallets.stream()
+        .map(BankInstances::getBalance)
+        .reduce(BigDecimal.ZERO, BigDecimal::add);
+    
+    // Process services
+    for (ServicesTransactions service : services) {
+        if (isExpiringSoon(service.getEndDate())) {
+            // Offer renewal
+            renewService(service, subscriber);
         }
     }
 }
 ```
 
-#### **Service Management Operations**
-```java
-// Service management example
-public class ServiceManagementExample {
+## Dependencies
 
-    public void manageSubscriberServices(Long subscriberId) {
-        try {
-            // Get current subscriber state
-            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
+### Module-Specific Dependencies
 
-            if (subscriber.getSubscriberState() != SubscriberState.ACTIVE.getValue()) {
-                return;
-            }
-
-            // List all services
-            List<ServicesTransactions> allServices =
-                ServicesTransactionsLocalServiceUtil.getServicesBySubscriber(subscriberId);
-
-
-            for (ServicesTransactions service : allServices) {
-
-                // Check if service is expiring soon
-                if (isServiceExpiringSoon(service)) {
-                    offerRenewal(subscriberId, service);
-                }
-
-                // Check for suspended services
-                if (service.getServiceState() == ServiceState.SUSPENDED.getValue()) {
-                    checkReactivationEligibility(subscriberId, service);
-                }
-            }
-
-            // Calculate total monthly commitment
-            BigDecimal totalMonthlyFee = allServices.stream()
-                .filter(s -> s.getServiceState() == ServiceState.ACTIVE.getValue())
-                .map(ServicesTransactions::getMonthlyFee)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-
-
-        } catch (Exception e) {
-        }
-    }
-
-    private boolean isServiceExpiringSoon(ServicesTransactions service) {
-        if (service.getEndDate() == null) return false;
-
-        Calendar cal = Calendar.getInstance();
-        cal.add(Calendar.DAY_OF_MONTH, 7); // Check if expiring within 7 days
-
-        return service.getEndDate().before(cal.getTime());
-    }
-
-    private void offerRenewal(Long subscriberId, ServicesTransactions service) {
-
-        // Check subscriber balance for renewal
-        Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-        BigDecimal availableBalance = subscriber.getPaymentBalance().add(subscriber.getCreditLimit());
-
-        if (availableBalance.compareTo(service.getMonthlyFee()) >= 0) {
-            // Automatic renewal can be offered
-        } else {
-                             ", Available: $" + availableBalance);
-            // Offer payment options
-        }
-    }
-
-    private void checkReactivationEligibility(Long subscriberId, ServicesTransactions service) {
-        // Check if suspension is due to insufficient balance
-        if (service.getSuspensionReason().equals("INSUFFICIENT_BALANCE")) {
-            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-
-            if (subscriber.getPaymentBalance().compareTo(BigDecimal.ZERO) > 0) {
-                // Offer reactivation
-            } else {
-            }
-        }
-    }
+```gradle
+dependencies {
+    // Core ASE modules
+    compileOnly project(":modules:utils")
+    compileOnly project(":modules:administrator:administrator-api")
+    compileOnly project(":modules:rating-charging:rating-charging-api")
+    compileOnly project(":modules:product-catalog:product-catalog-api")
+    compileOnly project(":modules:billing:billing-api")
+    compileOnly project(":modules:inventory-management:inventory-management-api")
+    compileOnly project(":modules:reseller-management:reseller-management-api")
+    compileOnly project(":modules:liferay-extension:liferay-extension-api")
+    compileOnly project(":modules:provisioning:provisioning-api")
+    
+    // Service API
+    compile project(":modules:subscriber-management:subscriber-management-api")
+    
+    // Liferay Portal
+    compileOnly group: "com.liferay.portal", name: "release.portal.api"
+    
+    // Third-party libraries
+    compileOnly 'commons-lang:commons-lang:2.6'
+    compileOnly 'commons-collections:commons-collections:3.2.2'
+    compileOnly group: 'org.json', name: 'json', version: '20210307'
+    compileOnly group: 'com.google.code.gson', name: 'gson', version: '2.8.5'
+    
+    // AspectJ for AOP
+    ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
+    compileInclude group: "org.aspectj", name: "aspectjrt", version: "1.9.5"
 }
 ```
 
+### Inter-Module Dependencies
 
-## 10. Dependencies
+- **administrator-api**: Pipeline workflow and system configuration
+- **product-catalog-api**: Plans and service options
+- **billing-api**: Billing policies and payment processing
+- **rating-charging-api**: Real-time charging and rating
+- **inventory-management-api**: Device and SIM management
+- **provisioning-api**: External system provisioning
 
-### 10.1 Module-Specific Dependencies
+## Configuration
 
-#### Core ASE Module Dependencies
-```gradle
-// Inter-module dependencies within ASE
-compileOnly project(":modules:utils")
-compileOnly project(":modules:administrator:administrator-api")
-compileOnly project(":modules:product-catalog:product-catalog-api")
-compileOnly project(":modules:rating-charging:rating-charging-api")
-compileOnly project(":modules:inventory-management:inventory-management-api")
-compileOnly project(":modules:billing:billing-api")
-compileOnly project(":modules:reseller-management:reseller-management-api")
-compileOnly project(":modules:notification:notification-api")
-compileOnly project(":modules:liferay-extension:liferay-extension-api")
-compileOnly project(":modules:import-export:import-export-api")
-```
+### OSGi Bundle Configuration
 
-#### **Core Liferay Dependencies**
-- `com.liferay.portal.kernel` - Core Liferay platform APIs
-- `com.liferay.petra.string` - String utilities and manipulation
-- `com.liferay.osgi.util` - OSGi framework utilities
-- `javax.servlet.api` - Servlet API for web components
-
-#### **Internal ASE Module Dependencies**
-- `administrator-api` - Core ASE workflow and configuration management
-- `utils-api` - Common utilities and helper functions
-- `product-catalog-api` - Product and plan management integration
-- `billing-api` - Billing and rating service integration
-- `inventory-management-api` - Device and SIM card management
-- `notification-api` - Multi-channel notification services
-
-#### Framework Dependencies
-```gradle
-// Liferay Portal Framework
-compileOnly group: "com.liferay.portal", name: "release.portal.api"
-
-// OSGi Component Annotations
-compileOnly group: "org.osgi", name: "org.osgi.service.component.annotations", version: "1.3.0"
-
-// Apache Commons Libraries
-compileOnly 'commons-lang:commons-lang:2.6'
-compileOnly 'commons-collections:commons-collections:3.2.2'
-compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
-
-// JSON Processing
-compileOnly group: 'org.json', name: 'json', version: '20210307'
-compileOnly group: 'com.google.code.gson', name: 'gson', version: '2.8.5'
-
-// Utility Libraries
-compileOnly group: 'com.google.guava', name: 'guava', version: '31.1-jre'
-```
-
-#### **Third-Party Libraries**
-- `commons-lang3` - Apache Commons language utilities
-- `commons-beanutils` - Bean manipulation and introspection
-- `json-lib` - JSON processing and serialization
-- `aspectj-runtime` - AspectJ runtime for AOP functionality
-
-#### AspectJ Integration (Service Module)
-```gradle
-// AspectJ for cross-cutting concerns
-ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
-compileInclude group: "org.aspectj", name: "aspectjrt", version: "1.9.5"
-compileInclude group: "org.aspectj", name: "aspectjweaver", version: "1.9.5"
-```
-
-### 10.2 Integration Purpose
-
-#### Business Logic Integration
-- **product-catalog-api**: Product and plan management integration
-- **billing-api**: Billing policy and payment processing
-- **rating-charging-api**: Service charging and rating calculations
-- **inventory-management-api**: Resource allocation and inventory tracking
-
-#### Operational Integration
-- **administrator-api**: Workflow and pipeline processing
-- **notification-api**: Multi-channel communication capabilities
-- **reseller-management-api**: Partner and reseller operations
-- **import-export-api**: Data migration and bulk operations
-
-#### Platform Integration
-- **utils**: Common utilities and helper functions
-- **liferay-extension-api**: Platform-specific extensions and customizations
-
-## 11. Configuration
-
-### 11.1 OSGi Bundle Configuration
-
-#### **API Module Configuration** (`subscriber-management-api/bnd.bnd`)
+#### API Module (bnd.bnd)
 ```properties
 Bundle-Name: Subscriber Management API
 Bundle-SymbolicName: com.alepo.se.crm.subscriber.api
-Bundle-Version: 12.3.3
+Bundle-Version: 1.0.0
 Export-Package: \
     com.alepo.se.crm.subscriber.constants,\
     com.alepo.se.crm.subscriber.enums,\
     com.alepo.se.crm.subscriber.exception,\
     com.alepo.se.crm.subscriber.model,\
-    com.alepo.se.crm.subscriber.processor,\
     com.alepo.se.crm.subscriber.service
 ```
 
-#### **Service Module Configuration** (`subscriber-management-service/bnd.bnd`)
+#### Service Module (bnd.bnd)
 ```properties
 Bundle-Name: Subscriber Management Service
 Bundle-SymbolicName: com.alepo.se.crm.subscriber.service
-Bundle-Version: 12.3.3
+Bundle-Version: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
 ```
 
-### 11.2 Liferay Configuration Files
+### Build Configuration
 
-#### **Service Builder Configuration** (`service.xml`)
-Key configuration elements:
-```xml
-<service-builder package-path="com.alepo.se.crm.subscriber">
-    <!-- Core subscriber entity with complex relationships -->
-    <entity name="Subscriber" table="users" local-service="true" remote-service="true" cache-enabled="false">
-        <!-- Primary key and core fields -->
-        <column name="subscriberId" type="long" primary="true" />
-        <column name="msisdn" type="String" />
-        <column name="email" type="String" />
+```gradle
+buildService {
+    apiDir = "../subscriber-management-api/src/main/java"
+    buildNumberIncrement = false
+}
 
-        <!-- Business state fields -->
-        <column name="subscriberState" type="int" />
-        <column name="paymentBalance" type="BigDecimal" />
-        <column name="creditLimit" type="BigDecimal" />
-
-        <!-- Audit fields -->
-        <column name="createDate" type="Date" />
-        <column name="modifiedDate" type="Date" />
-        <column name="companyId" type="long" />
-
-        <!-- Key finder methods -->
-        <finder name="Msisdn" return-type="Collection">
-            <finder-column name="msisdn" />
-        </finder>
-
-        <finder name="Email" return-type="Collection">
-            <finder-column name="email" />
-        </finder>
-    </entity>
-</service-builder>
+compileJava {
+    // AspectJ compilation for AOP
+    ant.iajc(
+        classpath: compileJava.classpath.asPath,
+        destDir: compileJava.destinationDir,
+        source: compileJava.sourceCompatibility,
+        target: compileJava.targetCompatibility
+    )
+}
 ```
 
-## 12. Build & Deployment
+## Development & Deployment
 
-### 12.1 Module Build Process
+### Build Commands
 
-#### **Building Individual Modules**
 ```bash
-# Build API module only
+# Navigate to ASE root
 cd ase/
+
+# Build service after modifying service.xml
+./gradlew modules:subscriber-management:subscriber-management-service:buildService
+
+# Build API module
 ./gradlew modules:subscriber-management:subscriber-management-api:build
 
-# Build Service module only
+# Build service module
 ./gradlew modules:subscriber-management:subscriber-management-service:build
 
-# Build both modules
+# Build entire module
 ./gradlew modules:subscriber-management:build
 ```
 
-#### **Running Service Builder**
-```bash
-# Generate service layer code from service.xml
-cd ase/
-./gradlew modules:subscriber-management:subscriber-management-service:buildService
-```
+### Deployment
 
-### 12.2 Build Commands
-
-#### Development Environment
 ```bash
-# Hot deployment for development
+# Deploy API module
 ./gradlew modules:subscriber-management:subscriber-management-api:deploy
-./gradlew modules:subscriber-management:subscriber-management-service:deploy
 
-# Monitor deployment logs
-tail -f $ASE_HOME/logs/ase.log
+# Deploy service module
+./gradlew modules:subscriber-management:subscriber-management-service:deploy
 ```
 
-The Subscriber Management Module provides a comprehensive, enterprise-grade telecommunications CRM solution with robust build and deployment capabilities. Its modular architecture, extensive API surface, and sophisticated business logic implementation make it suitable for complex telecom operations while maintaining high performance and reliability standards.
+### Asset Compilation
 
----
+The module includes AspectJ compilation for cross-cutting concerns:
+- Automatic provisioning triggers
+- Transaction audit logging
+- State change tracking
 
-**Documentation Version**: 12.3.3
-**Last Updated**: May 2025
-**Module Type**: Liferay OSGi Service Layer
-**License**: Proprietary - Alepo Technologies Inc.
+### Development Workflow
+
+1. Modify `service.xml` for entity changes
+2. Run `buildService` to generate code
+3. Customize `*Impl.java` files for business logic
+4. Create/modify processors for pipeline integration
+5. Run quality checks (PMD, Checkstyle)
+6. Deploy and test in development environment
