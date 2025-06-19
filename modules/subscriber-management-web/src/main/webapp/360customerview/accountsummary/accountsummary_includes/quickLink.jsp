@@ -23,7 +23,7 @@
 	provisioninglogsURL.setWindowState(LiferayWindowState.POP_UP);
 	PortletURL webhooklogsURL = null;
 	
-	if (GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) || GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true)) {
+	if (!(GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) || GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true))){
 		String webhooklogspName = "webhooklogs_WAR_provisioning";
 		long webhooklogsplidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, webhooklogspName);
 		webhooklogsURL = PortletURLFactoryUtil.create(request, webhooklogspName, webhooklogsplidVal, PortletRequest.RENDER_PHASE);
