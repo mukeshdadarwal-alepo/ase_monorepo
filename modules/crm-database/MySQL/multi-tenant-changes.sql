@@ -151,6 +151,30 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 	('South African Rand - ZAR', 'R', 'text', '1', 'AvailableCurrencies', 'Currency configuration for South African Rand', NULL, NULL, 'Authorized System User,SI', NULL, '0'),
 	('Danish Krone - DKK', 'kr', 'text', '1', 'AvailableCurrencies', 'Currency configuration for Danish Krone', NULL, NULL, 'Authorized System User,SI', NULL, '0');
 
-INSERT INTO portletfieldstable (PORTLETNAME,CONTROLLNAME,CONTROLLTYPE,CONTROLLKEY,MANDATORY,SYSTEMMANDATORY) VALUES ('addcustomerwizard_WAR_subscribermanagement5231','UserDetails_email','text','email',1,1);
+	INSERT INTO portletfieldstable (PORTLETNAME,CONTROLLNAME,CONTROLLTYPE,CONTROLLKEY,MANDATORY,SYSTEMMANDATORY) VALUES ('addcustomerwizard_WAR_subscribermanagement5231','UserDetails_email','text','email',1,1);
+	INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, HIDDEN, DEPLOYEDON, MANDATORY, SYSTEMMANDATORY) VALUES ('Products_WAR_productcatalog5231', 'Plan_productAffiliates', 'select', 'productAffiliates', 1, '/account-types, /products', 0, 0);
+	INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, HIDDEN, DEPLOYEDON, MANDATORY, SYSTEMMANDATORY) VALUES ('Products_WAR_productcatalog5231', 'Plan_allowedRoles', 'select', 'allowedRoles', 1, '/account-types, /products', 0, 0);
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="availableOnDay" AND CONTROLLNAME="Plan_availableOnDay" AND PORTLETNAME="Products_WAR_productcatalog5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="block" AND CONTROLLNAME="userDetails_block" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="manualBillingInfo" AND CONTROLLNAME="userDetails_manualBillingInfo" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="sendSMS" AND CONTROLLNAME="Span_sendSMS" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="viewPassword" AND CONTROLLNAME="userDetails_viewPassword" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="paymentResponsible" AND CONTROLLNAME="userDetails_paymentResponsible" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="customerType" AND CONTROLLNAME="userDetails_customerType" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="firstLogon" AND CONTROLLNAME="userDetails_firstLogon" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="updateAffiliateBlock" AND CONTROLLNAME="userDetails_updateAffiliateBlock" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="comments" AND CONTROLLNAME="userDetails_comments" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET CONTROLLNAME = "userDetails_userAccountTypeEdit", CONTROLLKEY = "userAccountType" WHERE CONTROLLNAME = "userDetails_userAccountType_edit" AND CONTROLLKEY = "userAccountType_edit";
+	UPDATE portletfieldstable SET CONTROLLNAME = "userDetails_enableSelfCareAccessEdit", CONTROLLKEY = "enableSelfCareAccessEdit" WHERE CONTROLLNAME = "userDetails_enableSelfCareAccess_edit" AND CONTROLLKEY = "enableSelfCareAccess_edit";
+	UPDATE portletfieldstable SET CONTROLLNAME = "userDetails_hotlinestatusEdit", CONTROLLKEY = "hotlinestatusEdit" WHERE CONTROLLNAME = "userDetails_hotlinestatus_edit" AND CONTROLLKEY = "hotlinestatus_edit";
+	UPDATE portletfieldstable SET CONTROLLNAME = "userDetails_addDataPassEdit", CONTROLLKEY = "addDataPassEdit" WHERE CONTROLLNAME = "userDetails_addDataPass_edit" AND CONTROLLKEY = "addDataPass_edit";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="enableSelfCareAccess" AND CONTROLLNAME="userDetails_enableSelfCareAccess" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="hotlinestatus" AND CONTROLLNAME="userDetails_hotlinestatus" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="lockoutTime" AND CONTROLLNAME="userDetails_lockoutTime" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="lockoutCount" AND CONTROLLNAME="userDetails_lockoutCount" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="lockoutReason" AND CONTROLLNAME="userDetails_lockoutReason" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="lockoutCount" AND CONTROLLNAME="userDetails_lockoutCount" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="addDataPass" AND CONTROLLNAME="userDetails_addDataPass" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="rewardpoints" AND CONTROLLNAME="userDetails_rewardpoints" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 
 set FOREIGN_KEY_CHECKS = 1;
