@@ -1,6 +1,6 @@
 ---
-description: 
-globs: 
+description: Comprehensive coding standards and best practices for Liferay Java development with OSGi patterns and portal-specific guidelines.
+globs: **/src/main/java/com/alepo/**/*.java
 alwaysApply: true
 ---
 
