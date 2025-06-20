@@ -136,6 +136,10 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
                         parameterMap.put("customInfo2", tempMap.get("customInfo2"));
                         parameterMap.put("customInfo3", tempMap.get("customInfo3"));
                         parameterMap.put("customInfo4", tempMap.get("customInfo4"));
+                        parameterMap.put("flatDiscount", tempMap.get("fixedDiscount"));
+                        parameterMap.put("percentDiscount", tempMap.get("percentDiscount"));
+                        parameterMap.put("discountPolicyName", tempMap.get("discountPolicyName"));
+                        parameterMap.put("discountPolicyDescription", tempMap.get("description"));
                         if (!planTags.isEmpty())
                         {
                             parameterMap.put("tags", planTags);
