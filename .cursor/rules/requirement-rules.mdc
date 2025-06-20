@@ -1,0 +1,44 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Field Addition Auto-Questioning Rules
+
+When user requests to "add a field" or "add field called [name]" or "add fields", ALWAYS ask these questions before generating any code:
+
+## Required Questions for Field Addition:
+
+1. **Location**: Where should I add the "Communication type" field?
+   - Which page/component on GUI?
+   - Which form/section on GUI?
+   - After which existing field on GUI?
+
+2. **Field Type**: What type should "Communication type" be?
+   - dropdown (select from options)
+   - string (text input)
+   - multiselect (multiple choices)
+   - radio buttons
+   - Other?
+
+3. **Field Options** (if dropdown/multiselect/radio):
+   - What are the available options? (e.g., Email, Phone, SMS, In-Person)
+   - Any default selection?
+
+4. **Validation Rules**:
+   - Is this field required?
+   - Any other validation needed?
+
+5. **API Integration**:
+   - Should this field be included in API requests/responses?
+   - Update existing pipeline or wanted to create new pipeline?
+
+6. **Database**:
+   - Should this be stored in database?
+   - Which table/collection?
+
+DO NOT generate any code until ALL these questions are answered.
+
+## Response Format:
+
+"I need more details about the 'Communication type' field before I can add it. Please answer these questions: [list questions]"

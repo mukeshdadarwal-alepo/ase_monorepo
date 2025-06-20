@@ -7,6 +7,7 @@ alwaysApply: true
 
 ## Overview
 These rules guide the creation of properly formatted Liquibase changesets following the established patterns in the Alepo Service Enabler (ASE) project.
+file is present here `/modules/database/MySQL/UPGRADE_PATCH_FOR_12.0.0.xml`
 
 ## Required Information
 Before creating any changeset, ensure you have:

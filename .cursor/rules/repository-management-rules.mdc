@@ -57,7 +57,7 @@ git checkout -b feature/SBN-100
 
 #### **Step 2: Development Work**
 ```bash
-# create a new branch before start the work else ask if you want to create a new branch.
+# create a new branch form specific modules ex: "cd modules/subscriber-management" before start the work else ask if you want to create a new branch.
 # Make required changes to code
 # Run test cases or other instructions as per requirements 
 # After testing , ask whether to push the changes to the new branch
