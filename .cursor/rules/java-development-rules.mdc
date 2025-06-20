@@ -1,7 +1,7 @@
 ---
-description: Comprehensive coding standards and best practices for Liferay Java development with OSGi patterns and portal-specific guidelines.
-globs: **/src/main/java/com/alepo/**/*.java
-alwaysApply: false
+description: 
+globs: 
+alwaysApply: true
 ---
 
 
@@ -323,7 +323,7 @@ public class SwitchProductProcessor {
  * @return [description of the return value]
  * @throws [exception_name] [circumstances under which the exception is thrown]
  */
-public [return_type] [method_name]([parameters]) [throws exceptions] {
+public [return_type] [method_name](mdc:[parameters]) [throws exceptions] {
     // method body
 }
 ```

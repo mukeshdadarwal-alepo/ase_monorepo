@@ -65,6 +65,7 @@ INSERT INTO `portletfieldstable` (
 ### 1.4 Creating Liquibase Changeset for RBAC SQL Statements
 
 After creating the SQL statement in step 1.2, it should adhere to liquibase_changeset_rules
+refer file path `/modules/database/MySQL/UPGRADE_PATCH_FOR_12.0.0.xml`
 
 
 ## 2. References
