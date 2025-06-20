@@ -3806,4 +3806,22 @@
     <changeSet author='shubham.mahajan' id='28May2025_12:45:30_tag'>
         <tagDatabase tag='12.3.4_28May2025_12:45:30' />
     </changeSet>
+	<changeSet author='ratnesh.sachan' id='20Jun2025_15:29:34'>
+        <comment>SBN-641 : Add discount policy parameters in getProductList API</comment>
+        <sql>
+            <![CDATA[
+                UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans JOIN billingpolicies ON plans.companyId = billingpolicies.companyId AND plans.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX JOIN locationplanmappings ON plans.companyId = locationplanmappings.companyId AND plans.planIndex = locationplanmappings.planIndex JOIN affiliatePlans ON plans.companyId = affiliatePlans.companyId AND plans.planIndex = affiliatePlans.planIndex LEFT JOIN discountpolicies dp ON billingpolicies.companyId = dp.companyId AND FIND_IN_SET(dp.DiscountPolicyIndex, billingpolicies.discountPolicyIndexes) > 0 WHERE 1=1 AND plans.active = 1 AND (plans.startDate IS NULL OR plans.endDate IS NULL OR NOW() BETWEEN plans.startDate AND plans.endDate) AND plans.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE (QUERYID = 'products.list');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans join billingpolicies on plans.BILLINGPOLICYINDEX=billingpolicies.BILLINGPOLICYINDEX join locationplanmappings on plans.planIndex= locationplanmappings.planIndex join affiliatePlans on plans.planIndex=affiliatePlans.planIndex  WHERE 1=1 and plans.active=1  and (plans.startDate is null or plans.endDate is null or  now() between plans.startDate AND plans.endDate) [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE (QUERYID = 'products.list');
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='20Jun2025_15:29:34_tag'>
+        <tagDatabase tag='14.0.0_20Jun2025_15:29:34' />
+    </changeSet>
 </databaseChangeLog>
