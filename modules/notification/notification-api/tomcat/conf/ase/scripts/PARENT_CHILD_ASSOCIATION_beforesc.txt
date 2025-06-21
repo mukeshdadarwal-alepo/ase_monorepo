@@ -22,7 +22,7 @@ import com.liferay.portal.kernel.util.*;
 	List<DataItem> dataItemsList = new ArrayList<DataItem>();
 	try {
     	DataItem item = request.containsItem("mbrUserIndex");
-        if (item != null) {
+        if (item != null && StringUtils.isNotBlank(item.getValue())) {
             String subIndex = item.getValue();
             subscriberIndex = Long.parseLong(subIndex);
         }
@@ -80,19 +80,83 @@ import com.liferay.portal.kernel.util.*;
             dataItemsList.add(new DataItem("PARENTSUBSCRIBERID", user.getSubscriberId()));
 			resultMap.put("PARENTSUBSCRIBERID", user.getSubscriberId());
               
-            for (String eventName : eventList) {
-              logger.info("Triggering event : " + eventName);
-              request.setEventName(eventName);
-              request.setSync(true);
-              request.setDataItems(dataItemsList.toArray(new DataItem[dataItemsList.size()]));
-              TriggerRequest[] requestArr = new TriggerRequest[1];
-              requestArr[0] = request;
-              TriggerResponse[] respArray = NotificationServiceUtil.trigger(requestArr);
-              if (respArray != null && respArray.length > 0)
-			  {
-                  resultMap.put(eventName, "" + respArray[0].getStatusCode());
-              }
-            }
+			// Apply working pattern - extend original request DataItems and trigger events sequentially
+			if(!eventList.isEmpty()){
+				try{
+					// Create response tracking map
+					if (!resultMap.containsKey("RESPONSEDATAITEMS")) {
+						resultMap.put("RESPONSEDATAITEMS", new HashMap<String, Object>());
+					}
+					
+					// Extend original DataItems with script data (proven working pattern)
+					DataItem[] scriptDataItems = dataItemsList.toArray(new DataItem[dataItemsList.size()]);
+					DataItem[] originalDataItems = request.getDataItems();
+					
+					// Validate original data items
+					if (originalDataItems == null) {
+						logger.warn("Original DataItems is null, using only script data items");
+						originalDataItems = new DataItem[0];
+					}
+					
+					// Create extended array and preserve original context
+					DataItem[] extendedDataItems = new DataItem[originalDataItems.length + scriptDataItems.length];
+					System.arraycopy(originalDataItems, 0, extendedDataItems, 0, originalDataItems.length);
+					System.arraycopy(scriptDataItems, 0, extendedDataItems, originalDataItems.length, scriptDataItems.length);
+					
+					// Update original request with extended data items (working pattern)
+					request.setDataItems(extendedDataItems);
+					
+					// Trigger events sequentially using proven pattern
+					for (String eventName : eventList) {
+						logger.info("Triggering event : " + eventName);
+						
+						// Validate event name
+						if (StringUtils.isBlank(eventName)) {
+							logger.error("Event name is null or empty, skipping");
+							continue;
+						}
+						
+						try {
+							// Use proven working pattern - modify original request object
+							request.setEventName(eventName);
+							request.setSync(true);
+							
+							TriggerRequest[] requestArr = new TriggerRequest[1];
+							requestArr[0] = request;
+							
+							TriggerResponse[] respArray = NotificationServiceUtil.trigger(requestArr);
+							
+							if (respArray != null && respArray.length > 0) {
+								if (respArray[0].getStatusCode() == 102) {
+									logger.info("Event [" + eventName + "] successfully triggered");
+									resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "success");
+									resultMap.put(eventName, "102");
+								} else {
+									logger.error("Event [" + eventName + "] failed with status code: " + respArray[0].getStatusCode() + 
+											   ", message: " + respArray[0].getStatusMessage());
+									resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "failed");
+									resultMap.get("RESPONSEDATAITEMS").put(eventName + "_error", respArray[0].getStatusMessage());
+									resultMap.put(eventName, "" + respArray[0].getStatusCode());
+								}
+							} else {
+								logger.error("Event [" + eventName + "] failed - no response received");
+								resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "failed");
+								resultMap.get("RESPONSEDATAITEMS").put(eventName + "_error", "No response received");
+								resultMap.put(eventName, "500");
+							}
+						} catch (Exception triggerEx) {
+							logger.error("Exception while triggering event: " + eventName, triggerEx);
+							resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "failed");
+							resultMap.get("RESPONSEDATAITEMS").put(eventName + "_error", "Trigger exception: " + triggerEx.getMessage());
+							resultMap.put(eventName, "500");
+						}
+					}
+				}catch (Exception exception) {
+					logger.error("Error while sending notifications with proven pattern", exception);
+				}
+			} else {
+				logger.info("No events to trigger for subscriber: " + subscriberIndex);
+			}
         }
       } catch (Exception e) {
         logger.error(e);
