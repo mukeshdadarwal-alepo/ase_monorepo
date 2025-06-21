@@ -206,12 +206,15 @@ function loadProducts(){
 	
 	// If no location or location is '0', show all plans
 	if(selectedContractType=="" && (!selectedLocation || selectedLocation === '0')){
+		fetchProductsAndUpdateList();
 	}else if(selectedLocation && selectedLocation !== '0' && selectedContractType==''){
 		fetchProductsAndUpdateList(selectedLocation);
-	}else if(selectedLocation && selectedLocation !== '0'){ 
-		fetchProductsAndUpdateList(selectedLocation,selectedContractType);	
-	} else {
+	}else if(selectedLocation && selectedLocation !== '0'){
+		fetchProductsAndUpdateList(selectedLocation,selectedContractType);
+	} else if(selectedContractType=='') {
 		fetchProductsAndUpdateList();
+	} else {
+		fetchProductsAndUpdateList(undefined, selectedContractType);
 	}
 }
 
@@ -219,7 +222,7 @@ function findLocationFromCity(cityValue) {
 	if(!cityValue) {
 		return null;
 	}
-	
+
 	for(var key in allowedLocations) {
 		if(key.toLowerCase() === cityValue.toLowerCase()) {
 			if(allowedLocations[key] === '0') {
@@ -234,16 +237,16 @@ function findLocationFromCity(cityValue) {
 function getAutoUserId(){
 	if($('[name=userGenerateModeAdmin]').is(':checked')){
 		var postData = {
-				"CMD": "generateSubscriberId"				
-		};	
+				"CMD": "generateSubscriberId"
+		};
 		processAjaxPostRequest(postRequest, postData, function(err,data){
 			if(err){
 				alert('Failed to generated subscriber id, please try again');
 				return;
-			}				
+			}
 			if(data.additional){
 				$('#subscriberId').val(data.additional.AUTO_SUBSCRIBER_ID);
-				$('#subscriberId').attr('readonly','readonly');	
+				$('#subscriberId').attr('readonly','readonly');
 			}
 		});
 	}
@@ -255,7 +258,7 @@ function getAutoUserId(){
 }
 
 function fetchProductsAndUpdateList(locationIndex,contractType,data){
-	var affIndex = $("#affiliateIndex").val();	
+	var affIndex = $("#affiliateIndex").val();
     var postData = {};
 	var locationBasedPlans = new Set(); // To track location-specific plans
 
@@ -276,23 +279,23 @@ function fetchProductsAndUpdateList(locationIndex,contractType,data){
 			if(data.additional && data.additional.rowMap){
 				// Add location-based plans group header
 				$('#productName').append('<option disabled>--Location based Plans--</option>');
-				
-				var productMap = data.additional.rowMap;				
-				$.each(productMap, function(index,value){					
+
+				var productMap = data.additional.rowMap;
+				$.each(productMap, function(index,value){
 					var planName = value.planName;
 					locationBasedPlans.add(planName); // Track these plans
 					planMap[planName] = value.description;
 					if(typeof affIndex == "undefined"){
 						var option = $('<option />');
 						option.attr('value', planName).text(planName);
-						$('#productName').append(option);	
+						$('#productName').append(option);
 					} else if(value.affiliateIndex == affIndex || value.affiliateIndex == 0){
 						var option = $('<option />');
 						option.attr('value', planName).text(planName);
-						$('#productName').append(option);	
+						$('#productName').append(option);
 					}
 				});
-				
+
 				// Now fetch plans for Location 0
 				var allPlansPostData = {
 					"CMD": "getProductList",
@@ -301,18 +304,18 @@ function fetchProductsAndUpdateList(locationIndex,contractType,data){
 				if (contractType) {
 					allPlansPostData.contractType = contractType;
 				}
-				
+
 				// Add separator for all plans
 				$('#productName').append('<option disabled>--All Available Plans--</option>');
-				
+
 				processAjaxPostRequest(postRequest, allPlansPostData, function(err,data){
 					if(err){
 						console.log("Debug - Error fetching all plans:", err);
 						return;
 					}
 					if(data.additional && data.additional.rowMap){
-						var productMap = data.additional.rowMap;				
-						$.each(productMap, function(index,value){					
+						var productMap = data.additional.rowMap;
+						$.each(productMap, function(index,value){
 							var planName = value.planName;
 							// Only add if not already in location-based plans
 							if(!locationBasedPlans.has(planName)) {
@@ -320,11 +323,11 @@ function fetchProductsAndUpdateList(locationIndex,contractType,data){
 								if(typeof affIndex == "undefined"){
 									var option = $('<option />');
 									option.attr('value', planName).text(planName);
-									$('#productName').append(option);	
+									$('#productName').append(option);
 								} else if(value.affiliateIndex == affIndex || value.affiliateIndex == 0){
 									var option = $('<option />');
 									option.attr('value', planName).text(planName);
-									$('#productName').append(option);	
+									$('#productName').append(option);
 								}
 							}
 						});
@@ -333,7 +336,7 @@ function fetchProductsAndUpdateList(locationIndex,contractType,data){
 			}
 		});
 	} else {
-		// If no location specified, just show Location 0 plans
+		// If no location specified, show all plans from locationIndex 0
 		var postData = {
 			"CMD": "getProductList",
 			"locationIndex": "0"
