@@ -4,6 +4,7 @@ import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.messaging.Message;
 import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -65,8 +66,15 @@ public class NotificationMDCHelper
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
         MDCHelper.put("companyId", companyId);
-        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
-                .ifPresent(webId -> MDCHelper.put("webId", webId));
+
+        // Set CompanyThreadLocal to ensure correct tenant context during notification processing
+        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).ifPresent(id -> {
+            CompanyThreadLocal.setCompanyId(id);
+            Company company = CompanyLocalServiceUtil.fetchCompany(id);
+            if (company != null) {
+                MDCHelper.put("webId", company.getWebId());
+            }
+        });
     }
 
 
@@ -112,7 +120,14 @@ public class NotificationMDCHelper
         MDCHelper.put("subscriberId", subscriberId);
         MDCHelper.put("RequestId", RequestId);
         MDCHelper.put("companyId", companyId);
-        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).map(CompanyLocalServiceUtil::fetchCompany).map(Company::getWebId)
-                .ifPresent(webId -> MDCHelper.put("webId", webId));
+
+        // Set CompanyThreadLocal to ensure correct tenant context during notification processing
+        Optional.ofNullable(NumberUtils.toLong(companyId)).filter(id -> id > 0).ifPresent(id -> {
+            CompanyThreadLocal.setCompanyId(id);
+            Company company = CompanyLocalServiceUtil.fetchCompany(id);
+            if (company != null) {
+                MDCHelper.put("webId", company.getWebId());
+            }
+        });
     }
 }
