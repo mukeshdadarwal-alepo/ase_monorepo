@@ -1958,14 +1958,18 @@ LIMIT 1]]></xml-property>
                             <structure>
                                 <property name="name">Column Binding_1</property>
                                 <text-property name="displayName">Phone</text-property>
-                                <expression name="expression" type="javascript">"Ph. : "+dataSetRow["phone"]</expression>
+                                <expression name="expression" type="javascript">["Ph. :", dataSetRow["phone"]]&#13;
+.filter(function(item) { return item != null &amp;&amp; item != ""; })&#13;
+.join(" ");</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
                             <structure>
                                 <property name="name">Column Binding_2</property>
                                 <text-property name="displayName">email</text-property>
-                                <expression name="expression" type="javascript">"Email : "+dataSetRow["primaryEmail"]</expression>
+                                <expression name="expression" type="javascript">["Email :", dataSetRow["primaryEmail"]]&#13;
+.filter(function(item) { return item != null &amp;&amp; item != ""; })&#13;
+.join(" ");</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
@@ -3871,7 +3875,7 @@ LIMIT 1]]></xml-property>
                             <property name="paddingRight">1pt</property>
                             <structure name="dateTimeFormat">
                                 <property name="category">Custom</property>
-                                <property name="pattern">dd-MM-yyy HH:mm:ss</property>
+                                <property name="pattern">MM/dd/yyy HH:mm:ss</property>
                             </structure>
                             <property name="textAlign">left</property>
                             <property name="letterSpacing">normal</property>
