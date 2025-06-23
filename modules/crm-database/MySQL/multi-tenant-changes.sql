@@ -177,5 +177,6 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="lockoutCount" AND CONTROLLNAME="userDetails_lockoutCount" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="addDataPass" AND CONTROLLNAME="userDetails_addDataPass" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="rewardpoints" AND CONTROLLNAME="userDetails_rewardpoints" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1,CONTROLLNAME="userDetails_rewardpoints"  WHERE CONTROLLKEY="rewardpoints" AND CONTROLLNAME="userDetails_rewardPointStatement" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 
 set FOREIGN_KEY_CHECKS = 1;
