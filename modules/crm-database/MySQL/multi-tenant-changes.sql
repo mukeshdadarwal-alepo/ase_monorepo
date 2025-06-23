@@ -158,6 +158,7 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="block" AND CONTROLLNAME="userDetails_block" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="manualBillingInfo" AND CONTROLLNAME="userDetails_manualBillingInfo" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="sendSMS" AND CONTROLLNAME="Span_sendSMS" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
+	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="changePassword" AND CONTROLLNAME="userDetails_changePassword" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="viewPassword" AND CONTROLLNAME="userDetails_viewPassword" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="paymentResponsible" AND CONTROLLNAME="userDetails_paymentResponsible" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="customerType" AND CONTROLLNAME="userDetails_customerType" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
