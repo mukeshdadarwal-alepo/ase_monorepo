@@ -250,7 +250,7 @@
                         <c:if test="${cusPojo.subscriber.userPaymentBalance gt 0}">
                             <span style="color:#31B404;font-weight:bold">
                                 <label for="outstandingBalance" class="font-big">
-                                    ${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${cusPojo.subscriber.userPaymentBalance}</alepo-core:span>
+                                    -${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${cusPojo.subscriber.userPaymentBalance}</alepo-core:span>
                                 </label>
                             </span>
                         </c:if>
