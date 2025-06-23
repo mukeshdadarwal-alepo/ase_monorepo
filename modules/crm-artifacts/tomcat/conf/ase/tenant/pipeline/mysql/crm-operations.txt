@@ -1885,7 +1885,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.wsrc.processor.ResetPasswor
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendPasswordParams|SEND_PASSWORD|false|true
 
 [requestPassword][
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|Subscriber:subscriberId|@SubscriberDetail:email
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@Subscriber:subscriberId|SubscriberDetail:email
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.wsrc.processor.RequestPasswordProcessor@|@
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@requestPasswordParams|RESET_PASSWORD_EMAIL|false|true
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@reset_password_token
