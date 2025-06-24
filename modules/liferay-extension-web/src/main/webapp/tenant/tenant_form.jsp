@@ -389,7 +389,10 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="dateFormat" maxchars="20" class="form-control required" value="${dateFormat}" />
+                            <select name="dateFormat" class="form-control required">
+                                <option value="dd-MM-yyyy" <c:if test="${dateFormat eq 'dd-MM-yyyy'}">selected</c:if>>dd-MM-yyyy</option>
+                                <option value="dd-MMM-yyyy" <c:if test="${dateFormat eq 'dd-MMM-yyyy'}">selected</c:if>>dd-MMM-yyyy</option>
+                            </select>
                         </div>
                     </alepo-core:div>
                     
@@ -400,7 +403,10 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="timeFormat" maxchars="20" class="form-control" value="${timeFormat}" />
+                            <select name="timeFormat" class="form-control">
+                                <option value="" <c:if test="${timeFormat eq ''}">selected</c:if>></option>
+                                <option value="HH:mm:ss" <c:if test="${timeFormat eq 'HH:mm:ss'}">selected</c:if>>HH:mm:ss</option>
+                            </select>
                         </div>
                     </alepo-core:div>
                     
@@ -456,7 +462,10 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="currencyFormat" maxchars="20" class="form-control required" value="${currencyFormat}" />
+                            <select name="currencyFormat" class="form-control required">
+                                <option value="#0.00" <c:if test="${currencyFormat eq '#0.00'}">selected</c:if>>#0.00</option>
+                                <option value="#0.0000" <c:if test="${currencyFormat eq '#0.0000'}">selected</c:if>>#0.0000</option>
+                            </select>
                         </div>
                     </alepo-core:div>
                     
