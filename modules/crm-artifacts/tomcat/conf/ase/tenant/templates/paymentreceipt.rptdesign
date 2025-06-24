@@ -3875,7 +3875,7 @@ LIMIT 1]]></xml-property>
                             <property name="paddingRight">1pt</property>
                             <structure name="dateTimeFormat">
                                 <property name="category">Custom</property>
-                                <property name="pattern">MM/dd/yyy HH:mm:ss</property>
+                                <property name="pattern">MM/dd/yyy HH:mm</property>
                             </structure>
                             <property name="textAlign">left</property>
                             <property name="letterSpacing">normal</property>
