@@ -484,7 +484,7 @@
 					</alepo-core:div>
 				</c:if>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1 d-none" id="block2_itemizedBill" dependson="itemizedBill">
+				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_itemizedBill" dependson="itemizedBill">
 					<div class="col-4 pb-2">
 						<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
 					</div>
