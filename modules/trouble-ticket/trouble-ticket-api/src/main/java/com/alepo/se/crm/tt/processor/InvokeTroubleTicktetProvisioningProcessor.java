@@ -135,8 +135,7 @@ public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorA
                 {
                     // Default service transaction index for TT service order workflow
                     Long serviceTransactionIndex = 0L;
-                    String scriptFilePath = AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator
-                            + "templates" + File.separator + "provisioning_script" + File.separator + configurationJson.getString("file");
+                    String scriptFilePath = AdminConstants.getProvisioningScriptFolderPath() + File.separator + configurationJson.getString("file");
                     provisioningParameterMap.put("OPERATIONNAME", ctx.getOperationCode());
                     provisioningParameterMap.put("TROUBLETICKETINDEX", String.valueOf(troubleTicketIndex));
                     provisioningParameterMap.put("TTCATEGORYINDEX", ctx.getStringValue("ttCategoryIndex"));
