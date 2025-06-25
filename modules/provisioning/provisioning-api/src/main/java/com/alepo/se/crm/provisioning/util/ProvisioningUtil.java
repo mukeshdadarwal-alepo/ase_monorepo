@@ -26,6 +26,7 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsUpdateHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.SQLQueryPlaceHolderUtil;
@@ -41,6 +42,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
@@ -728,7 +730,10 @@ public class ProvisioningUtil
     public String getScriptFilePath()
     {
         String fileName = getCommandFileName();
-        return fileName.isEmpty() ? StringPool.BLANK : provisionConfMap.get("ProvisionExecPath") + File.separator + fileName;
+        return fileName.isEmpty()
+                ? StringPool.BLANK
+                : AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator + "templates" + File.separator
+                        + "provisioning_script" + File.separator + fileName;
     }
 
 
