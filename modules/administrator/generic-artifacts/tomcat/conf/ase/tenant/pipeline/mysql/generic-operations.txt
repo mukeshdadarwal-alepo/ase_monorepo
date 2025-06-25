@@ -45,7 +45,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.notification.model.Event","command":"update"}
 
 [deleteNotificationEvent][This operation is used to update the SMPP configurations]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.notification.model.Event","command":"delete"}
+JavaProcessor@|@com.alepo.se.notification.processors.EventProcessor@|@{"entityClass":"com.alepo.se.notification.model.Event","command":"delete"}
 
 [GetCountryList][This processor deletes the sub category attached to a category in trouble ticket.]
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"true","request":"","response":"country.countryId:countryId;country.name:name;country.a3:a3;country.a2:a2;country.idd_:idd;country.number_:number","query":"GetCountryList","maxresultset":"250","orderby":"ASC"}
