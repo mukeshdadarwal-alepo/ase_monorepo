@@ -14,6 +14,7 @@ import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -25,6 +26,7 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
@@ -133,8 +135,8 @@ public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorA
                 {
                     // Default service transaction index for TT service order workflow
                     Long serviceTransactionIndex = 0L;
-                    String scriptFilePath = ConfUtil.getInstance().getKeyValues("Provision", "").get("ProvisionExecPath") + File.separator
-                            + configurationJson.getString("file");
+                    String scriptFilePath = AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator
+                            + "templates" + File.separator + "provisioning_script" + File.separator + configurationJson.getString("file");
                     provisioningParameterMap.put("OPERATIONNAME", ctx.getOperationCode());
                     provisioningParameterMap.put("TROUBLETICKETINDEX", String.valueOf(troubleTicketIndex));
                     provisioningParameterMap.put("TTCATEGORYINDEX", ctx.getStringValue("ttCategoryIndex"));
