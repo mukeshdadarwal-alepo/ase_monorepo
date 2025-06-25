@@ -39,7 +39,6 @@ public class OpenIdConfigHelper
     @Reference
     private ConfigurationAdmin _configurationAdmin;
 
-
     public void createOpenIDConnectConfiguration(Company company, String secret)
     {
         try
@@ -157,9 +156,9 @@ public class OpenIdConfigHelper
         {
             String realm = company.getWebId().toLowerCase();
             _logger.info(" creating configuration for Realm :  " + realm);
-            String issuerURL = (realm.equalsIgnoreCase("localhost"))
-                    ? (GetterUtil.getString(PropsUtil.get("alepo.sso.issuerURL"), StringPool.BLANK))
-                    : GetterUtil.getString(PropsUtil.get("alepo.sso.issuerURL"), StringPool.BLANK).replace("alepo", realm);
+            String rawIssuerURL = GetterUtil.getString(PropsUtil.get("alepo.sso.issuerURL"), StringPool.BLANK);
+            // Only replace 'alepo' in the '/realms/alepo' path segment, not in the domain
+            String issuerURL = rawIssuerURL.replaceAll("/realms/alepo", "/realms/" + realm);
             _logger.info("Keycloak redirection URL " + issuerURL);
             String openIdConnectClientId = GetterUtil.getString(PropsUtil.get("alepo.sso.openIdConnectClientId"), StringPool.BLANK);
             String openIdConnectClientSecret = secret;
