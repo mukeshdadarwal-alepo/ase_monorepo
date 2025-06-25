@@ -259,6 +259,7 @@ var titleLength = '';
 	table.event.eventname,
 	table.event.sentfrom,
 	table.eventtype.typeName,
+	table.event.eventindex,
 	"
 	searchColumns="
 		table.event.eventname,
@@ -270,6 +271,7 @@ var titleLength = '';
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="false"
 	addVisible="false"
+	hiddenColumnsIndex="4"
 	entityClass="<%=Event.class.getName()%>">
 
 	<searchColumnValues columnName="table.eventtype.EVENTTYPEID">
@@ -283,7 +285,7 @@ var titleLength = '';
  	<fnrender columnIndex="0">
  			var checkboxHtml ='-';
 			if(!($.inArray(row['eventname'],scheduledEvents) > -1)){						
-			 checkboxHtml ='<input type="checkbox" name="deleteItem" value="'+ row['eventname'] + '" onClick="checkAllRev(\'deleteItem\',\'check\',\'oTableEvent_delete-button\',\'oTableEvent-table\');" />';
+			 checkboxHtml ='<input type="checkbox" name="deleteItem" value="'+ row['eventindex'] + '" onClick="checkAllRev(\'deleteItem\',\'check\',\'oTableEvent_delete-button\',\'oTableEvent-table\');" />';
            	}
 
            	return checkboxHtml;
