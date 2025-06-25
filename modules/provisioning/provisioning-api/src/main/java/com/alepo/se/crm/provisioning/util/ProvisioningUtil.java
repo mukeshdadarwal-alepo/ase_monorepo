@@ -730,10 +730,7 @@ public class ProvisioningUtil
     public String getScriptFilePath()
     {
         String fileName = getCommandFileName();
-        return fileName.isEmpty()
-                ? StringPool.BLANK
-                : AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator + "templates" + File.separator
-                        + "provisioning_script" + File.separator + fileName;
+        return fileName.isEmpty() ? StringPool.BLANK : AdminConstants.getProvisioningScriptFolderPath() + File.separator + fileName;
     }
 
 
