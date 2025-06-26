@@ -226,11 +226,12 @@ ErrorCondition@|@900100100@|@true
 <errorCodeProcessors>
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.DeleteSubscriberProcessor@|@
 </errorCodeProcessors>
-Operation@|@requestPassword
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@Subscriber:subscriberId|SubscriberDetail:email
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.wsrc.processor.RequestPasswordProcessor@|@
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@parentChildAssociation|PARENT_CHILD_ASSOCIATION|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@userOnboardedNotificationParam|NOTIFICATION_ON_ONBOARDING_CUSTOMER|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@systemUserNotificationParam|SYSTEMUSER_NOTIFICATION_ONBOARD_USER|true|false
-JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@subscriberId|subscriberIndex|password|Message
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@subscriberId|subscriberIndex|password|Message|reset_password_token
 
 [adjustBank][This will provide the list of user who have recharged N time in last X days]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,BankName,TransactionType,TransactionValue,operationComment
