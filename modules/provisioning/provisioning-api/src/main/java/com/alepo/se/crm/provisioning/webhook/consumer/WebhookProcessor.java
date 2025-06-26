@@ -126,10 +126,7 @@ public class WebhookProcessor
                     long userIndex = GetterUtil.getLong(eventMessage.getModelData().get("subscriberIndex"));
                     try
                     {
-                        if (CompanyThreadLocal.getCompanyId() == 0)
-                        {
-                            CompanyThreadLocal.setCompanyId(eventMessage.getCompanyId());
-                        }
+                        CompanyThreadLocal.setCompanyId(eventMessage.getCompanyId());
                         SubscriberDetail details = SubscriberDetailLocalServiceUtil.getSubscriberDetail(userIndex);
                         if (context.containsKey("service"))
                         {

@@ -16,9 +16,10 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.liferay.portal.kernel.exception.ModelListenerException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,6 +40,7 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
     private EventMessageProducer eventMessageProducer;
     @Reference
     private DelegateHandlerService _delegateHandlerService;
+
 
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
@@ -115,15 +117,38 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             }
             if (ctx.containsKey(ServicesTransactions.class.getName()))
             {
-                @SuppressWarnings("unchecked")
-                List<ServicesTransactions> servicesTransactionsList = (List<ServicesTransactions>) ctx.getValue(ServicesTransactions.class.getName());
-                int idx = 1;
-                for (ServicesTransactions servicesTransactions : servicesTransactionsList)
+                Object servicesTransactionsValue = ctx.getValue(ServicesTransactions.class.getName());
+                List<ServicesTransactions> servicesTransactionsList = new ArrayList<>();
+                if (servicesTransactionsValue instanceof List)
                 {
-                    modelData.put("service" + idx, servicesTransactions.getServiceTransactionIndex());
-                    idx++;
+                    List<ServicesTransactions> tempList = (List<ServicesTransactions>) servicesTransactionsValue;
+                    servicesTransactionsList.addAll(tempList);
                 }
-                subscriber = SubscriberLocalServiceUtil.getSubscriber(servicesTransactionsList.get(0).getUserIndex());
+                else if (servicesTransactionsValue instanceof ServicesTransactions)
+                {
+                    servicesTransactionsList.add((ServicesTransactions) servicesTransactionsValue);
+                }
+                else
+                {
+                    logger.warn("Unexpected type for ServicesTransactions: " + servicesTransactionsValue.getClass().getName());
+                }
+                if (!servicesTransactionsList.isEmpty())
+                {
+                    int idx = 1;
+                    for (ServicesTransactions servicesTransactions : servicesTransactionsList)
+                    {
+                        modelData.put("service" + idx, Long.valueOf(servicesTransactions.getServiceTransactionIndex()));
+                        idx++;
+                    }
+                    try
+                    {
+                        subscriber = SubscriberLocalServiceUtil
+                                .getSubscriber(((ServicesTransactions) servicesTransactionsList.get(0)).getUserIndex());
+                    }
+                    catch (Exception e)
+                    {
+                    }
+                }
             }
             logger.info("Subscriber created: " + subscriber.getSubscriberId());
             Map<String, Object> subscriberAttributes = extractModelData(subscriber);
@@ -177,6 +202,7 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
     {
         Map<String, Object> subscriberObject = subscriber.getModelAttributes();
         subscriberObject.put("password", subscriber.getPassword());
+        subscriberObject.put("productName", subscriber.getProductName());
         return subscriberObject;
     }
 
