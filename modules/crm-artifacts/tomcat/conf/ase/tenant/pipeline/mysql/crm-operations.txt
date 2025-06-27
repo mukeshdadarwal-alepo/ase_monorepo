@@ -214,6 +214,7 @@ JavaProcessor@|@com.alepo.se.crm.tt.processor.TroubleTicketSubCategoryDetailProc
 
 [addSubscriber][This operation add subscriber in crm]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@productName,email
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateUniqueEmailProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.CheckAndValidateValuesProcessor@|@SetupFeeWaiverAmount:long,DepositWaiverAmount:long
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAllowedStateProcessor@|@Active
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.add.AddSubscriberProcessor@|@
@@ -304,6 +305,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateSubscriberP
 [updateContactDetails][This operation is used to update Subscriber's Contact details]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.wsrc.processor.TokenValidatorProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateUniqueEmailProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendEmailUpdateParams|SUBSCRIBER_EMAIL_UPDATE|true|false
 
