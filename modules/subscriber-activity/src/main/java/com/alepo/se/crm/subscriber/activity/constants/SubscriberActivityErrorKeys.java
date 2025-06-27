@@ -303,4 +303,6 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_PASSWORD_LENGTH_EXCEEDED = "PASSWORD_LENGTH_EXCEEDED";
     public static final String KEY_MANDATORY_PROFILE_TYPE_MISSING = "MANDATORY_PROFILE_TYPE_MISSING";
     public static final String KEY_PAYMENT_METHOD_DOES_NOT_EXIST = "PAYMENT_METHOD_DOES_NOT_EXIST";
+    public static final String KEY_DUPLICATE_EMAIL_ADDRESS = "DUPLICATE_EMAIL_ADDRESS";
+    public static final String KEY_FAILED_TO_VALIDATE_EMAIL = "FAILED_TO_VALIDATE_EMAIL";
 }
