@@ -4,12 +4,10 @@ import com.alepo.se.administrator.query.DynamicQueryUtil;
 import com.alepo.se.crm.pc.model.AccountsSwitchFees;
 import com.alepo.se.crm.pc.service.AccountsSwitchFeesLocalService;
 import com.alepo.se.crm.pc.service.AccountsSwitchFeesLocalServiceWrapper;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
-import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
-import com.liferay.portal.kernel.dao.orm.Projection;
-import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.*;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -129,13 +127,43 @@ public class AccountsSwitchFeesServiceWrapper extends AccountsSwitchFeesLocalSer
             throws SystemException
     {
         DynamicQuery query = super.dynamicQuery();
-        // Add existing logic from implementation
+
         if (ctxMap.containsKey("adminImmediate"))
         {
-            query.add(PropertyFactoryUtil.forName("adminImmediate").eq(true));
+            query.add(RestrictionsFactoryUtil.eq("adminImmediate", true));
         }
-        // ... (rest of the implementation logic)
-        // Add company ID restriction
+        else if (operationCode.equalsIgnoreCase("switchProductEOP") && StringPoolExt.SOURCE_WSRC.equalsIgnoreCase(ContextHelperUtil.getSubsystem()))
+        {
+            query.add(RestrictionsFactoryUtil.eq("userPeriodEnd", true));
+        }
+        else if (operationCode.equalsIgnoreCase("switchProductEOP"))
+        {
+            query.add(RestrictionsFactoryUtil.eq("adminPeriodEnd", true));
+        }
+        else if (operationCode.equalsIgnoreCase("SwitchProduct") && StringPoolExt.SOURCE_WSRC.equalsIgnoreCase(ContextHelperUtil.getSubsystem()))
+        {
+            query.add(RestrictionsFactoryUtil.eq("userImmediate", true));
+        }
+        else if (operationCode.equalsIgnoreCase("SwitchProduct"))
+        {
+            query.add(RestrictionsFactoryUtil.eq("adminImmediate", true));
+        }
+        else if (ctxMap.containsKey("switchType") && "now".equalsIgnoreCase(String.valueOf(ctxMap.get("switchType"))))
+        {
+            query.add(RestrictionsFactoryUtil.eq("userImmediate", true));
+        }
+        else if (ctxMap.containsKey("switchType") && "eop".equalsIgnoreCase(String.valueOf(ctxMap.get("switchType"))))
+        {
+            query.add(RestrictionsFactoryUtil.eq("userPeriodEnd", true));
+        }
+
+        query.add(RestrictionsFactoryUtil.or(
+                PropertyFactoryUtil.forName("origAccountIndex").eq(0),
+                PropertyFactoryUtil.forName("origAccountIndex").eq(productIndex)));
+        query.add(RestrictionsFactoryUtil.or(
+                PropertyFactoryUtil.forName("destAccountIndex").eq(0),
+                PropertyFactoryUtil.forName("destAccountIndex").eq(destProductIndex)));
+
         return super.dynamicQuery(DynamicQueryUtil.addCompanyIdRestriction(query));
     }
 
@@ -144,15 +172,39 @@ public class AccountsSwitchFeesServiceWrapper extends AccountsSwitchFeesLocalSer
     public AccountsSwitchFees getAccountSwithingFee(Map<String, Object> ctxMap, int productIndex, int destProductIndex, String operationCode)
             throws PortalException, SystemException
     {
-        // Use company-restricted version of getAccountsSwitchFeess
         List<AccountsSwitchFees> listAccountsSwitchFees = getAccountsSwitchFeess(ctxMap, productIndex, destProductIndex, operationCode);
-        // Rest of the implementation logic remains the same
         AccountsSwitchFees accountsSwitchFee = null;
+
         if (listAccountsSwitchFees.size() == 1)
         {
             accountsSwitchFee = listAccountsSwitchFees.get(0);
         }
-        // ... (rest of the implementation logic)
+        else
+        {
+            for (AccountsSwitchFees accountsSwitchingFee : listAccountsSwitchFees)
+            {
+                if (accountsSwitchingFee.getOrigAccountIndex() != 0 && accountsSwitchingFee.getDestAccountIndex() != 0)
+                {
+                    accountsSwitchFee = accountsSwitchingFee;
+                    break;
+                }
+                else if (accountsSwitchingFee.getOrigAccountIndex() != 0 && accountsSwitchingFee.getDestAccountIndex() == 0)
+                {
+                    accountsSwitchFee = accountsSwitchingFee;
+                    break;
+                }
+                else if (accountsSwitchingFee.getOrigAccountIndex() == 0 && accountsSwitchingFee.getDestAccountIndex() != 0)
+                {
+                    accountsSwitchFee = accountsSwitchingFee;
+                    break;
+                }
+                else if (accountsSwitchingFee.getOrigAccountIndex() == 0 && accountsSwitchingFee.getDestAccountIndex() == 0)
+                {
+                    accountsSwitchFee = accountsSwitchingFee;
+                    break;
+                }
+            }
+        }
         return accountsSwitchFee;
     }
 
