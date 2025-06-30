@@ -918,6 +918,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscribe
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Plan","sourceColumn":"planName","destinationColumn":"planIndex","sourceKey":"nextPlanName","destinationKey":"productIndex"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@productIndex,switchType
 JavaProcessor@|@com.alepo.se.workflow.processor.base.CheckDBCountProcessor@|@query=productValidation;failure.count=0;sucessMessage=success!!;failureMessage=No such product exists with given parameters;contextKeys=productIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidatePlanLocationProcessor@|@plan,subscriber,PLAN_NOT_AVAILABLE_FOR_LOCATION
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.CheckProvisioningStatusProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.CheckSwitchingPolicyProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductProcessor@|@
@@ -3001,6 +3002,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@productIndex
 JavaProcessor@|@com.alepo.se.workflow.processor.base.CheckDBCountProcessor@|@query=productValidation;failure.count=0;sucessMessage=success!!;failureMessage=No such product exists with given parameters;contextKeys=productIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.CheckSwitchingPolicyProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidatePlanLocationProcessor@|@,subscriber,PLAN_NOT_AVAILABLE_FOR_LOCATION
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductConfigEOPProcessor@|@
 
 [SwitchProductConfigEndOfPeriod][This operation is used to execute the switch product config eop requests]
