@@ -303,4 +303,7 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_PASSWORD_LENGTH_EXCEEDED = "PASSWORD_LENGTH_EXCEEDED";
     public static final String KEY_MANDATORY_PROFILE_TYPE_MISSING = "MANDATORY_PROFILE_TYPE_MISSING";
     public static final String KEY_PAYMENT_METHOD_DOES_NOT_EXIST = "PAYMENT_METHOD_DOES_NOT_EXIST";
+    public static final String KEY_PLAN_NOT_AVAILABLE_FOR_LOCATION = "PLAN_NOT_AVAILABLE_FOR_LOCATION";
+    public static final String KEY_PLAN_NOT_FOUND = "PLAN_NOT_FOUND";
+    public static final String KEY_SUBSCRIBER_NOT_FOUND = "SUBSCRIBER_NOT_FOUND";
 }
