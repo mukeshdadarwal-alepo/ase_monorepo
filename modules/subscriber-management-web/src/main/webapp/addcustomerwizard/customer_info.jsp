@@ -143,8 +143,8 @@
                             <alepo-core:input  placeholder="Middle Name" name="middleName"  maxchars="120" class=""  />
                          </alepo-core:div>
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-6 pb-2">
-                        <div class="row"><label><alepo-core:message key="LAST_NAME"/> </label></div>
+                    <alepo-core:div class="col-md-6 pb-2" dependson="lastName">
+                        <div class="row"><label><alepo-core:message key="LAST_NAME" dependson="lastName"/> </label></div>
                         <alepo-core:div class="row">
                             <alepo-core:input type="text"  placeholder="Last Name" name="lastName" maxchars="120" class="" />
                          </alepo-core:div>
@@ -174,19 +174,19 @@
                               </alepo-core:select>
                          </alepo-core:div>
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="col-md-6 pb-2" dependson="mobile">
                         <alepo-core:div class="row" >
                             <label>
-                                <alepo-core:message key="CUSTOMER_DETAILS_MOBILE" /></label>
+                                <alepo-core:message key="CUSTOMER_DETAILS_MOBILE" dependson="mobile"/></label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
                             <alepo-core:input  type="text" name="mobile"  id="mobile" maxchars="20" class="mobileUS " />
                         </alepo-core:div>
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="col-md-6 pb-2" dependson="email">
                         <alepo-core:div class="row">
                             <label>
-								<alepo-core:message key="EMAIL" /></label>
+								<alepo-core:message key="EMAIL" dependson="email"/></label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
                             <alepo-core:input type="text" name="email"
@@ -278,57 +278,57 @@
 							<alepo-core:input  type="text" name="phoneWork"  maxchars="20" id="phoneWork" class="mobileUS " />
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="col-md-6 pb-2" dependson="address1">
 						<alepo-core:div class="row">
-							<label>	<alepo-core:message key="ADDRESS1" /></label>
+							<label>	<alepo-core:message key="ADDRESS1" dependson="address1"/></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
 							<alepo-core:input type="text" name="address1"  maxchars="255" class="" />
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
-						<div class="row"><label> <alepo-core:message key="ADDRESS2" /></label></div>
+					<alepo-core:div class="col-md-6 pb-2" dependson="address2">
+						<div class="row"><label> <alepo-core:message key="ADDRESS2" dependson="address2"/></label></div>
 						<alepo-core:div class="row">
 							<alepo-core:input type="text" name="address2"  maxchars="255" class="" />
 					</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="col-md-6 pb-2" dependson="city">
 						<alepo-core:div class="row">
 							<label>
-								<alepo-core:message key="City" /></label>
+								<alepo-core:message key="City" dependson="city"/></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
 							<alepo-core:input type="text" name="city" id="cityLocation" maxchars="180" onchange="loadProducts();" />									
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="col-md-6 pb-2" dependson="zip">
 						<alepo-core:div class="row">
 							<label>
-								<alepo-core:message key="Zip" /></label>
+								<alepo-core:message key="Zip" dependson="zip"/></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">									
 							<alepo-core:input type="text" name="zip"  maxchars="30" class="RegularExpression" expression="^[a-z A-Z 0-9]*$" />	
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="col-md-6 pb-2" dependson="country">
 						<alepo-core:div class="row">
 							<label>
-								<alepo-core:message key="COUNTRY" />
+								<alepo-core:message key="COUNTRY" dependson="country"/>
 								</label>
 						</alepo-core:div>
-						<alepo-core:div class="row">
+						<alepo-core:div class="row" >
 							<alepo-core:select name="country" id="country" >
 								<option value="">-- Select --</option>       
 							</alepo-core:select>
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="col-md-6 pb-2" dependson="state">
 						<alepo-core:div class="row">
 							<label>
-								<alepo-core:message key="STATE" /></label>
+								<alepo-core:message key="STATE" dependson="state"/></label>
 						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:select id="state" name="state" >
+						<alepo-core:div class="row" dependson="state">
+							<alepo-core:select id="state" name="state" dependson="state" >
 							</alepo-core:select>
 						</alepo-core:div>
 					</alepo-core:div>
