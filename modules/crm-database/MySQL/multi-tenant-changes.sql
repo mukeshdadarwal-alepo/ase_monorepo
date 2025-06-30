@@ -180,5 +180,13 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="referredByUserIndex" AND CONTROLLNAME="userDetails_referredByUserIndex" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="referralCount" AND CONTROLLNAME="userDetails_referralCount" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="itemizedBill" AND CONTROLLNAME="userDetails_itemizedBill" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
-
+	UPDATE portletfieldstable SET MANDATORY = 1,SYSTEMMANDATORY=1 WHERE CONTROLLKEY="lastName" AND CONTROLLNAME="userDetails_lastName" AND PORTLETNAME="addcustomerwizard_WAR_SubscriberManagement5231";
+	UPDATE portletfieldstable SET MANDATORY = 1,SYSTEMMANDATORY=1 WHERE CONTROLLKEY="MOBILE" AND CONTROLLNAME="UserDetails_mobile" AND PORTLETNAME="addcustomerwizard_WAR_SubscriberManagement5231";
+	UPDATE portletfieldstable SET MANDATORY = 1,SYSTEMMANDATORY=1 WHERE CONTROLLKEY="EMAIL" AND CONTROLLNAME="UserDetails_email" AND PORTLETNAME="addcustomerwizard_WAR_SubscriberManagement5231";
+	UPDATE portletfieldstable SET MANDATORY = 1,SYSTEMMANDATORY=1 WHERE CONTROLLKEY="ADDRESS1" AND CONTROLLNAME="UserDetails_address1" AND PORTLETNAME="addcustomerwizard_WAR_SubscriberManagement5231";
+	UPDATE portletfieldstable SET MANDATORY = 1,SYSTEMMANDATORY=1 WHERE CONTROLLKEY="ZIP" AND CONTROLLNAME="UserDetails_zip" AND PORTLETNAME="addcustomerwizard_WAR_SubscriberManagement5231";
+	UPDATE portletfieldstable SET MANDATORY = 1,SYSTEMMANDATORY=1 WHERE CONTROLLKEY="City" AND CONTROLLNAME="UserDetails_city" AND PORTLETNAME="addcustomerwizard_WAR_SubscriberManagement5231";
+	UPDATE portletfieldstable SET MANDATORY = 1,SYSTEMMANDATORY=1 WHERE CONTROLLKEY="COUNTRY" AND CONTROLLNAME="UserDetails_country" AND PORTLETNAME="addcustomerwizard_WAR_SubscriberManagement5231";
+	INSERT INTO portletfieldstable (PORTLETNAME,CONTROLLNAME,CONTROLLTYPE,CONTROLLKEY,MANDATORY,SYSTEMMANDATORY) VALUES ("addcustomerwizard_WAR_SubscriberManagement5231","UserDetails_state","text","state",1,1);
+	
 set FOREIGN_KEY_CHECKS = 1;
