@@ -92,6 +92,7 @@
 		<field name="active" type="boolean" />
 		<field name="secret" type="String" />
 		<field name="httpBody" type="String" />
+		<field name="serviceTags" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.WebhookExecutionLog">
 		<field name="executionLogId" type="long" />

@@ -1,5 +1,6 @@
 package com.alepo.se.crm.provisioning.webhook.producer;
 
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.model.WebhookConfig;
@@ -12,15 +13,25 @@ import com.alepo.se.crm.provisioning.webhook.consumer.WebhookResult;
 import com.alepo.se.crm.provisioning.webhook.model.DeadLetterMessage;
 import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.alepo.se.crm.provisioning.webhook.util.WebhookCommonUtil;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.StringUtil;
+import com.liferay.portal.kernel.util.Validator;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import javax.jms.Connection;
 import javax.jms.ConnectionFactory;
@@ -73,7 +84,6 @@ public class EventMessageProducer
             service = SystemConfigurationsLocalService.class, cardinality = ReferenceCardinality.MANDATORY, policy = ReferencePolicy.STATIC,
             policyOption = ReferencePolicyOption.GREEDY, bind = "setSystemConfigurationsLocalService")
     private volatile SystemConfigurationsLocalService systemConfigurationsLocalService;
-
 
     protected void setSystemConfigurationsLocalService(SystemConfigurationsLocalService systemConfigurationsLocalService)
     {
@@ -364,6 +374,231 @@ public class EventMessageProducer
 
 
     /**
+     * Filter webhooks based on service tags configured in webhook filter. If no service
+     * tags filter is configured, webhook triggers for all services. If service tags
+     * filter is configured, webhook only triggers if any of the service's tags match.
+     *
+     * @param webhooks List of webhooks to filter
+     * @param eventMessage Event message containing service information
+     * @return Filtered list of webhooks
+     */
+    private List<WebhookConfig> filterWebhooksByServiceTags(List<WebhookConfig> webhooks, EventMessage eventMessage)
+    {
+        List<WebhookConfig> filteredWebhooks = new ArrayList<>();
+        for (WebhookConfig webhook : webhooks)
+        {
+            try
+            {
+                // If no service tags filter configured, include webhook
+                if (Validator.isNull(webhook.getServiceTags()) || webhook.getServiceTags().trim().isEmpty())
+                {
+                    filteredWebhooks.add(webhook);
+                    continue;
+                }
+                // Parse webhook service tags filter (comma-separated)
+                Set<String> webhookTags = parseServiceTags(webhook.getServiceTags());
+                if (webhookTags.isEmpty())
+                {
+                    filteredWebhooks.add(webhook);
+                    continue;
+                }
+                // Get service tags from event message
+                Set<String> eventServiceTags = getEventServiceTags(eventMessage);
+                // Check if any webhook tag matches any service tag
+                if (eventServiceTags.stream().anyMatch(webhookTags::contains))
+                {
+                    filteredWebhooks.add(webhook);
+                    _log.debug("Webhook " + webhook.getName() + " matches service tags: " + eventServiceTags);
+                }
+                else
+                {
+                    _log.debug("Webhook " + webhook.getName() + " does not match service tags. Webhook tags: " + webhookTags + ", Service tags: "
+                            + eventServiceTags);
+                }
+            }
+            catch (Exception e)
+            {
+                // If error in filtering, include webhook to avoid missing notifications
+                _log.error("Error filtering webhook " + webhook.getName() + " by service tags: " + e.getMessage(), e);
+                filteredWebhooks.add(webhook);
+            }
+        }
+        return filteredWebhooks;
+    }
+
+    /**
+     * Parse comma-separated service tags from webhook configuration.
+     *
+     * @param serviceTagsStr Comma-separated service tags string
+     * @return Set of trimmed service tags
+     */
+    private Set<String> parseServiceTags(String serviceTagsStr)
+    {
+        if (Validator.isNull(serviceTagsStr))
+        {
+            return new HashSet<>();
+        }
+        return Arrays.stream(StringUtil.split(serviceTagsStr.trim(), ','))
+                .map(String::trim)
+                .filter(tag -> !tag.isEmpty())
+                .collect(Collectors.toSet());
+    }
+
+    /**
+     * Extract service tags from event message for service-related events.
+     *
+     * @param eventMessage Event message
+     * @return Set of service tags associated with the event
+     */
+    private Set<String> getEventServiceTags(EventMessage eventMessage)
+    {
+        Set<String> serviceTags = new HashSet<>();
+        try
+        {
+            // Check if this is a service-related event
+            if (!isServiceRelatedEvent(eventMessage.getEventType()))
+            {
+                return serviceTags;
+            }
+            // Extract service indexes from event data
+            Set<Long> serviceIndexes = extractServiceIndexes(eventMessage);
+            // Get tags for each service
+            for (Long serviceIndex : serviceIndexes)
+            {
+                List<String> tags = getServiceTags(serviceIndex);
+                serviceTags.addAll(tags);
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error extracting service tags from event: " + e.getMessage(), e);
+        }
+        return serviceTags;
+    }
+
+    /**
+     * Check if the event type is service-related.
+     *
+     * @param eventType Event type string
+     * @return true if service-related event
+     */
+    private boolean isServiceRelatedEvent(String eventType)
+    {
+        return eventType != null && eventType.startsWith("servicetransaction.");
+    }
+
+    /**
+     * Extract service indexes from event message model data.
+     *
+     * @param eventMessage Event message
+     * @return Set of service indexes
+     */
+    private Set<Long> extractServiceIndexes(EventMessage eventMessage)
+    {
+        Set<Long> serviceIndexes = new HashSet<>();
+        Map<String, Object> modelData = eventMessage.getModelData();
+        if (modelData == null)
+        {
+            return serviceIndexes;
+        }
+        // Check for direct serviceIndex in model data
+        if (modelData.containsKey("serviceIndex"))
+        {
+            long serviceIndex = GetterUtil.getLong(modelData.get("serviceIndex"));
+            if (serviceIndex > 0)
+            {
+                serviceIndexes.add(serviceIndex);
+            }
+        }
+        // Check for serviceTransactionIndex and get serviceIndex from it
+        if (modelData.containsKey("serviceTransactionIndex"))
+        {
+            try
+            {
+                long serviceTransactionIndex = GetterUtil.getLong(modelData.get("serviceTransactionIndex"));
+                ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+                if (serviceTransaction != null && serviceTransaction.getServiceIndex() > 0)
+                {
+                    serviceIndexes.add((long) serviceTransaction.getServiceIndex());
+                }
+            }
+            catch (Exception e)
+            {
+                _log.error("Error getting service index from service transaction: " + e.getMessage(), e);
+            }
+        }
+        
+        // Check for service1, service2, etc. (format used by WebhookExecutorListener)
+        for (String key : modelData.keySet())
+        {
+            if (key.startsWith("service") && key.length() > 7)
+            {
+                String suffix = key.substring(7);
+                if (suffix.matches("\\d+"))
+                {
+                    try
+                    {
+                        long serviceTransactionIndex = GetterUtil.getLong(modelData.get(key));
+                        if (serviceTransactionIndex > 0)
+                        {
+                            ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+                            if (serviceTransaction != null && serviceTransaction.getServiceIndex() > 0)
+                            {
+                                serviceIndexes.add((long) serviceTransaction.getServiceIndex());
+                            }
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        _log.error("Error getting service index from " + key + ": " + e.getMessage(), e);
+                    }
+                }
+            }
+        }
+        
+        return serviceIndexes;
+    }
+
+    /**
+     * Get service tags from tagsandtokens table for a given service index.
+     *
+     * @param serviceIndex Service index
+     * @return List of service tags
+     */
+    private List<String> getServiceTags(Long serviceIndex)
+    {
+        List<String> tags = new ArrayList<>();
+        try
+        {
+            String query = "SELECT TAG_TOKEN FROM tagsandtokens " +
+                    "WHERE ENTITY = 'com.alepo.se.crm.pc.model.Services' " +
+                    "AND ENTITYINDEX = ? AND TYPE = 0";
+            String[] filters = new String[]{String.valueOf(serviceIndex)};
+            List<Object> results = CustomQueryLocalServiceUtil.queryResultSet(query, filters, null, null, 0, Integer.MAX_VALUE);
+            for (Object result : results)
+            {
+                if (result instanceof Object[])
+                {
+                    Object[] row = (Object[]) result;
+                    if (row.length > 0 && row[0] != null)
+                    {
+                        tags.add(row[0].toString());
+                    }
+                }
+                else if (result != null)
+                {
+                    tags.add(result.toString());
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error retrieving service tags for serviceIndex " + serviceIndex + ": " + e.getMessage(), e);
+        }
+        return tags;
+    }
+
+    /**
      * Publishes an event message to the ActiveMQ topic.
      *
      * @param eventMessage The event message to publish
@@ -380,6 +615,14 @@ public class EventMessageProducer
             {
                 _log.debug("No active webhooks found for event type: " + eventMessage.getEventType());
                 return true; // No webhooks to process, consider it successful
+            }
+            
+            // Filter webhooks based on service tags
+            webhooks = filterWebhooksByServiceTags(webhooks, eventMessage);
+            if (webhooks.isEmpty())
+            {
+                _log.debug("No webhooks match the service tags for event type: " + eventMessage.getEventType());
+                return true; // No matching webhooks, consider it successful
             }
             // Create context and pending result
             Map<String, Object> context = WebhookCommonUtil.createTemplateContext(eventMessage);

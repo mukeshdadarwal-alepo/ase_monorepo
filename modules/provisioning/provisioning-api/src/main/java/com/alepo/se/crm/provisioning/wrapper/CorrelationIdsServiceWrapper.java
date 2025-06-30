@@ -33,7 +33,6 @@ public class CorrelationIdsServiceWrapper extends CorrelationIdsLocalServiceWrap
     private static final Log _logger = LogFactoryUtil.getLog(CorrelationIdsServiceWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "CorrelationIds entity does not belong to the current company";
 
-
     public CorrelationIdsServiceWrapper()
     {
         super(null);

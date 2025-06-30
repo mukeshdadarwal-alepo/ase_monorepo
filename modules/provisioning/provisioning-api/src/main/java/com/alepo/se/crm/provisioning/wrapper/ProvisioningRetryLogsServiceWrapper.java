@@ -34,7 +34,6 @@ public class ProvisioningRetryLogsServiceWrapper extends ProvisioningRetryLogsLo
     private static final Log _logger = LogFactoryUtil.getLog(ProvisioningRetryLogsServiceWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "ProvisioningRetryLogs entity does not belong to the current company";
 
-
     public ProvisioningRetryLogsServiceWrapper()
     {
         super(null);

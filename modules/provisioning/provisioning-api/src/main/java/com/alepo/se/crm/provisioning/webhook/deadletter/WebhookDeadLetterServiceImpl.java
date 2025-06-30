@@ -46,7 +46,6 @@ public class WebhookDeadLetterServiceImpl implements WebhookDeadLetterService
     private Session session;
     private MessageProducer producer;
 
-
     @Activate
     protected void activate()
     {

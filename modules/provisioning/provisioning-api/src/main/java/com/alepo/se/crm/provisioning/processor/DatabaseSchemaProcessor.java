@@ -35,7 +35,6 @@ public class DatabaseSchemaProcessor extends RequestProcessorAbstract
 
     private final Log _log = LogFactoryUtil.getLog(DatabaseSchemaProcessor.class);
 
-
     public DatabaseSchemaProcessor() throws Exception
     {
         super(null, false);

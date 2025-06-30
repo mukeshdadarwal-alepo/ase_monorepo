@@ -51,7 +51,6 @@ public class ProvisioningCommandProducer
     ProvisioningCommandThreadObject provisioningItemThreadObject;
     private static Log logger = LogFactoryUtil.getLog(ProvisioningCommandProducer.class);
 
-
     /**
      * Constructs a new ProvisioningCommandProducer with the specified configuration. This
      * constructor initializes a new instance of ProvisioningCommandProducer with the

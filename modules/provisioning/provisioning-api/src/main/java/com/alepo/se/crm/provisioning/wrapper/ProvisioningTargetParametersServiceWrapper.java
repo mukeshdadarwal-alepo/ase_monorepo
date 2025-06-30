@@ -32,7 +32,6 @@ public class ProvisioningTargetParametersServiceWrapper extends ProvisioningTarg
 
     private static final String COMPANY_MISMATCH_MESSAGE = "ProvisioningTargetParameters does not exist for current company";
 
-
     public ProvisioningTargetParametersServiceWrapper()
     {
         super(null);

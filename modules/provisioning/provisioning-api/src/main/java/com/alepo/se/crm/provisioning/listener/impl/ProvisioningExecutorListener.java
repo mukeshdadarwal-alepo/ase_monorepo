@@ -37,7 +37,6 @@ public class ProvisioningExecutorListener implements DelegatePostOperationListen
     @Reference
     private DelegateHandlerService _delegateHandlerService;
 
-
     /**
      * Activates the provisioning executor listener within the OSGi bundle context.
      *

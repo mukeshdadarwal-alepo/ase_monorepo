@@ -41,7 +41,6 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
     @Reference
     private DelegateHandlerService _delegateHandlerService;
 
-
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {

@@ -70,7 +70,6 @@ public class DeadLetterQueueProcessor extends BaseMessageListener
     private Session session;
     private boolean processing = false;
 
-
     /**
      * Activates the component and schedules the job.
      */

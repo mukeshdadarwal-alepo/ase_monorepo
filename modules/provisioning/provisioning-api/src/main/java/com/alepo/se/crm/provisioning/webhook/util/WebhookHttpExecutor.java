@@ -35,7 +35,6 @@ public class WebhookHttpExecutor
     private static final int MAX_RETRIES = 3;
     private static final long RETRY_DELAY = 2000; // 2 seconds
 
-
     /**
      * Execute an HTTP request for a webhook.
      *

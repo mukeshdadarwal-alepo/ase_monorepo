@@ -62,7 +62,6 @@ public class ProvisioningAdviceUtil
      */
     private static Set<String> PROVISIONING_PARAMETERS_KEY_SET = new HashSet<>(Arrays.asList("MSISDN", "IMSI", "SIP_URI", "USER_NAI", "PACKAGENAME"));
 
-
     /**
      * Checks the provisioning requirements for an update operation on a subscriber. This
      * method is responsible for ensuring that the update operation adheres to the

@@ -37,7 +37,6 @@ public class ProvisioningCommandThreadObject
     //
     private ProvisioningList commandList = new ProvisioningList();
 
-
     /**
      * Constructs a new ProvisioningCommandThreadObject with the specified context
      * identifier. This constructor initializes a new instance of the provisioning command

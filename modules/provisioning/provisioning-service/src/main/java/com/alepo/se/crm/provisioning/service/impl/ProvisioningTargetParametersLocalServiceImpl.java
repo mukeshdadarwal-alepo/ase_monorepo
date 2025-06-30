@@ -57,7 +57,6 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
-
     /**
      * Retrieves a list of ProvisioningTargetParameters based on a provisioning target
      * index. This method is used to gather all parameters related to a specific

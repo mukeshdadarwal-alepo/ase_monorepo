@@ -39,7 +39,6 @@ public class RestClientCache
     private static RestClientCache INSTANCE;
     private static final Log logger = LogFactoryUtil.getLog(RestClientCache.class.getName());
 
-
     /**
      * Private constructor for the RestClientCache class. This constructor is private to
      * prevent instantiation of the class from outside, enforcing the singleton pattern.

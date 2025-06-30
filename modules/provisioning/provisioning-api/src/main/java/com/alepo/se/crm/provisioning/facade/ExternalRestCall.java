@@ -63,7 +63,6 @@ public class ExternalRestCall
     Map<String, String> configMap = ConfUtil.getConfiguration("admin", "", "convertDateFormatAAACRM");
     String authType;
 
-
     /**
      * Constructs a new ExternalRestCall instance with the specified authentication type.
      * The authentication type is used to configure the REST client for secure

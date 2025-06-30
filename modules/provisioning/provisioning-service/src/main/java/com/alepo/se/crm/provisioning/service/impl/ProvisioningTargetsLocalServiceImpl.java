@@ -59,7 +59,6 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
     private static Map<String, ProvisioningTargets> PROVISIONING_TARGETS_CACHE = new ConcurrentHashMap<String, ProvisioningTargets>();
     private static final Log logger = LogFactoryUtil.getLog(ProvisioningTargetsLocalServiceImpl.class);
 
-
     /**
      * Retrieves a list of active provisioning targets. These are targets that are
      * currently operational and in use. The method checks the cache first and then the

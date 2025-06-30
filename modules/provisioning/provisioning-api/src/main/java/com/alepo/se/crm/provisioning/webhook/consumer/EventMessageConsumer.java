@@ -68,7 +68,6 @@ public class EventMessageConsumer implements MessageListener, ExceptionListener
             policyOption = ReferencePolicyOption.GREEDY, bind = "setSystemConfigurationsLocalService")
     private volatile SystemConfigurationsLocalService systemConfigurationsLocalService;
 
-
     protected void setSystemConfigurationsLocalService(SystemConfigurationsLocalService systemConfigurationsLocalService)
     {
         this.systemConfigurationsLocalService = systemConfigurationsLocalService;

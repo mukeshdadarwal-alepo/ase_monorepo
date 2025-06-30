@@ -66,7 +66,6 @@ public class PCRFDataRolloverFacade
     private final static String NONE = "None";
     ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
 
-
     /**
      * Constructor for PCRFDataRolloverFacade, initializes the facade with a specific
      * external system. This constructor throws an exception if the connection to the

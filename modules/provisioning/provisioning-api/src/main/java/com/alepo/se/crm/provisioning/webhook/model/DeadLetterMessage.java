@@ -17,7 +17,6 @@ public class DeadLetterMessage
     private int retryCount;
     private String messageId;
 
-
     public DeadLetterMessage()
     {
         this.createdTime = new Date();

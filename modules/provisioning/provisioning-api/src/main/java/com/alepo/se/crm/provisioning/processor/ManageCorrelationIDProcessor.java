@@ -38,7 +38,6 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
 
     private static Log logger = LogFactoryUtil.getLog(ManageCorrelationIDProcessor.class);
 
-
     /**
      * Constructor for ManageCorrelationIDProcessor. Initializes a new instance of the
      * processor which is responsible for managing correlation IDs. It may throw an

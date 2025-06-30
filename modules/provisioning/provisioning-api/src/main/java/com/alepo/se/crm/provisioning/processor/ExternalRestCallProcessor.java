@@ -39,7 +39,6 @@ public class ExternalRestCallProcessor extends RequestProcessorAbstract
     private String methodType;
     private String authType;
 
-
     /**
      * Constructs a new ExternalRestCallProcessor with the given configuration parameter.
      * This constructor initializes the processor with the necessary setup that is derived

@@ -33,7 +33,6 @@ public class ProvisioningTargetsServiceWrapper extends ProvisioningTargetsLocalS
     private static final Log _logger = LogFactoryUtil.getLog(ProvisioningTargetsServiceWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "ProvisioningTargets entity does not belong to the current company";
 
-
     public ProvisioningTargetsServiceWrapper()
     {
         super(null);

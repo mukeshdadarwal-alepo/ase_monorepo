@@ -97,7 +97,6 @@ public class ProvisioningUtil
     private static Set<String> SERVICE_TOKEN_KEY_SET = new HashSet<>(Arrays.asList("SUBSCRIPTIONTOKENS", "RATINGTOKENS", "PRIORITYTOKENS"));
     private Services service = null;
 
-
     /**
      * Constructs a ProvisioningUtil object with specified targets, hook, and service
      * index. This constructor initializes the utility with the necessary context for

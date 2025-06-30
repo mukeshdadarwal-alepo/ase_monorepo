@@ -27,7 +27,6 @@ public class ProvisioningTargetsImpl extends ProvisioningTargetsBaseImpl
 
     private static final long serialVersionUID = 1L;
 
-
     /**
      * Constructor for the ProvisioningTargetsImpl class. This constructor initializes the
      * instance with default settings or performs any necessary setup required. It might
