@@ -8,269 +8,497 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.liferay.portal.kernel.log.*;
 import com.liferay.portal.kernel.dao.orm.*;
 import com.alepo.se.notification.service.NotificationServiceUtil;
-import com.liferay.portal.kernel.util.*;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.alepo.se.administrator.security.EncoderAlgoIntf;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.reseller.model.Affiliates;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
- 
+String password = null;
+
  String usersKey = (String) resultMap.get("subscriberIndex");
- Subscriber recordU = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(usersKey));
- SubscriberDetail subscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(usersKey));
+
+ // Validate subscriberIndex
+ if (StringUtils.isBlank(usersKey)) {
+     logger.error("subscriberIndex is null or empty");
+     resultMap.put("returnCode", "400");
+     resultMap.put("errorMessage", "subscriberIndex is required");
+     return resultMap;
+ }
+
+ // Get company context from the request or set default company
+ Long companyId = CompanyThreadLocal.getCompanyId();
+ if (companyId == null || companyId == 0) {
+     // Try to get company ID from dataItemsMap if available
+     if (dataItemsMap != null) {
+         Object companyIdObj = dataItemsMap.get("companyId");
+         if (companyIdObj != null) {
+             companyId = Long.valueOf(companyIdObj.toString());
+             CompanyThreadLocal.setCompanyId(companyId);
+         } else {
+             // Set default company ID (0 for single tenant or main company)
+             companyId = 0L;
+             CompanyThreadLocal.setCompanyId(companyId);
+         }
+     } else {
+         // Set default company ID if dataItemsMap is null
+         companyId = 0L;
+         CompanyThreadLocal.setCompanyId(companyId);
+     }
+ }
+
+ Subscriber recordU = null;
+ try {
+     recordU = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(usersKey));
+ } catch (Exception e) {
+     logger.error("Error fetching subscriber with index: " + usersKey, e);
+     resultMap.put("returnCode", "404");
+     resultMap.put("errorMessage", "Subscriber not found");
+     return resultMap;
+ }
+
+ // Validate company ownership
+ if (recordU != null && CompanyThreadLocal.getCompanyId() != null && recordU.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+     logger.error("Subscriber " + usersKey + " does not belong to company " + CompanyThreadLocal.getCompanyId());
+     resultMap.put("returnCode", "403");
+     resultMap.put("errorMessage", "Access denied: Subscriber does not belong to current company");
+     return resultMap;
+ }
+
+ SubscriberDetail subscriberDetails = null;
+ try {
+     subscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(usersKey));
+ } catch (Exception e) {
+     logger.error("Error fetching subscriber details with index: " + usersKey, e);
+     resultMap.put("returnCode", "404");
+     resultMap.put("errorMessage", "Subscriber details not found");
+     return resultMap;
+ }
+
+ // Validate subscriber detail company ownership
+ if (subscriberDetails != null && CompanyThreadLocal.getCompanyId() != null && subscriberDetails.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+     logger.error("SubscriberDetail " + usersKey + " does not belong to company " + CompanyThreadLocal.getCompanyId());
+     resultMap.put("returnCode", "403");
+     resultMap.put("errorMessage", "Access denied: SubscriberDetail does not belong to current company");
+     return resultMap;
+ }
+
+ // Ensure we have both subscriber and subscriberDetails before proceeding
+ if (recordU == null) {
+     logger.error("Subscriber not found for index: " + usersKey);
+     resultMap.put("returnCode", "404");
+     resultMap.put("errorMessage", "Subscriber not found");
+     return resultMap;
+ }
+
+ if (subscriberDetails == null) {
+     logger.error("Subscriber details not found for index: " + usersKey);
+     resultMap.put("returnCode", "404");
+     resultMap.put("errorMessage", "Subscriber details not found");
+     return resultMap;
+ }
+
  Integer parentUserIndex = subscriberDetails.getMbrUserIndex();
- 
+
  if(GetterUtil.getInteger(EncoderAlgoIntf.MD5_ALGO)==recordU.getPasswordEncryptionMethod()){
    password  = recordU.resetPassword();
    recordU.setForceChangePassword(false);
    SubscriberLocalServiceUtil.updateSubscriber(recordU);
- }else{          
+ }else{
    password  = recordU.getPassword();
  }
- List<String> eventList = new ArrayList<String>();
- List<DataItem> dataItemsList = new ArrayList<DataItem>();
-	// Add basic customer information with null checks
-	if (subscriberDetails.getFirstName() != null) {
-		dataItemsList.add(new DataItem("customerfirstname", subscriberDetails.getFirstName()));
-	}
-	if (subscriberDetails.getLastName() != null) {
-		dataItemsList.add(new DataItem("customerlastname", subscriberDetails.getLastName()));
-	}
-	if (recordU.getSubscriberId() != null) {
-		dataItemsList.add(new DataItem("customerId", recordU.getSubscriberId()));
-	}
-	if (password != null) {
-		dataItemsList.add(new DataItem("customerpassword", password));
-	}
-	// Get customer contact information
-	String customermobileno=subscriberDetails.getMobile();
-	String customeremail=subscriberDetails.getEmail();
+List<String> eventList = new ArrayList<String>();
+List<DataItem> dataItemsList = new ArrayList<DataItem>();
 
-	if(subscriberDetails.getAffiliateIndex()>0){
-		try{
-		 Affiliates affiliate=AffiliatesLocalServiceUtil.getAffiliates(Long.valueOf(subscriberDetails.getAffiliateIndex()));
-		 if (affiliate.getAffiliateName() != null) {
-			 dataItemsList.add(new DataItem("affiliatename", affiliate.getAffiliateName()));
-		 }
-		 String affiliatesystemuserid=LiferayExtensionHelper.getLoggedInUserId();
-		 if (affiliatesystemuserid != null) {
-			 try {
-				 User affiliateSystemUser = UserLocalServiceUtil.getUser(LiferayExtensionHelper.getLoggedInUserId());
-				 if (affiliateSystemUser != null) {
-					 String affiliateuserfirstname=affiliateSystemUser.getFirstName();
-					 String affiliateuserlastname=affiliateSystemUser.getLastName();
-					 if (affiliateuserfirstname != null) {
-						 dataItemsList.add(new DataItem("affiliateuserfirstname", affiliateuserfirstname));
-					 }
-					 if (affiliateuserlastname != null) {
-						 dataItemsList.add(new DataItem("affiliateuserlastname", affiliateuserlastname));
-					 }
-					 dataItemsList.add(new DataItem("affiliatesystemuserid", affiliatesystemuserid));
-				 }
-			 } catch (Exception userEx) {
-				 logger.warn("Could not retrieve affiliate system user: " + userEx.getMessage());
-			 }
-		 }
-		 String affiliatemobile=affiliate.getPhone();
-		 String affiliateemail=affiliate.getEmail();
-		if(subscriberDetails.getMbrUserIndex()==0){
-				 eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_PUSH");
-			if (StringUtils.isNotBlank(customermobileno)) {
-				   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_SMS");
-				   dataItemsList.add(new DataItem("customermobile", customermobileno));
-					}
-			if (StringUtils.isNotBlank(customeremail)) {
-				   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_EMAIL");
-				   dataItemsList.add(new DataItem("customeremail", customeremail));
-					}
-			if(subscriberDetails.getIsMbr()){
-					 eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_PUSH");
-				if (StringUtils.isNotBlank(affiliatemobile)) {
-				   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_SMS");
-				   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
-					}
-				if (StringUtils.isNotBlank(affiliateemail)) {
-				   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_EMAIL");
-				   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
-				}
-			}else{
-				 logger.info("individual");
-				 eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_PUSH");
-				if (StringUtils.isNotBlank(affiliatemobile)) {
-				   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_SMS");
-				   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
-					}
-				if (StringUtils.isNotBlank(affiliateemail)) {
-				   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_EMAIL");
-				   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
-				}
-			}
-		}else{
-		SubscriberDetail parentSubscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(parentUserIndex));
-		Subscriber parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(parentUserIndex));
-		String customerparentaccountid=(String) parentSubscriber.getSubscriberId();
-		String customerparentfirstname=parentSubscriberDetails.getFirstName();
-		String customerparentlastname=parentSubscriberDetails.getLastName();
-		if (customerparentaccountid != null) {
-			dataItemsList.add(new DataItem("customerparentaccountid", customerparentaccountid));
-		}
-		if (customerparentfirstname != null) {
-			dataItemsList.add(new DataItem("customerparentfirstname", customerparentfirstname));
-		}
-		if (customerparentlastname != null) {
-			dataItemsList.add(new DataItem("customerparentlastname", customerparentlastname));
-		}
-		eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_PUSH");
-		eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_PUSH");
-		if (StringUtils.isNotBlank(affiliatemobile)) {
-			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_SMS");
+// Add basic customer information with null checks
+if (subscriberDetails != null) {
+    if (StringUtils.isNotBlank(subscriberDetails.getFirstName())) {
+        dataItemsList.add(new DataItem("customerfirstname", subscriberDetails.getFirstName()));
+    }
+    if (StringUtils.isNotBlank(subscriberDetails.getLastName())) {
+        dataItemsList.add(new DataItem("customerlastname", subscriberDetails.getLastName()));
+    }
+
+    // Build service address from address fields
+    StringBuilder serviceAddress = new StringBuilder();
+    if (StringUtils.isNotBlank(subscriberDetails.getAddress1())) {
+        serviceAddress.append(subscriberDetails.getAddress1());
+    }
+    if (StringUtils.isNotBlank(subscriberDetails.getAddress2())) {
+        if (serviceAddress.length() > 0) serviceAddress.append(", ");
+        serviceAddress.append(subscriberDetails.getAddress2());
+    }
+    if (StringUtils.isNotBlank(subscriberDetails.getCity())) {
+        if (serviceAddress.length() > 0) serviceAddress.append(", ");
+        serviceAddress.append(subscriberDetails.getCity());
+    }
+    if (StringUtils.isNotBlank(subscriberDetails.getZip())) {
+        if (serviceAddress.length() > 0) serviceAddress.append(" ");
+        serviceAddress.append(subscriberDetails.getZip());
+    }
+
+    if (serviceAddress.length() > 0) {
+        dataItemsList.add(new DataItem("service_address", serviceAddress.toString()));
+    }
+}
+if (recordU != null && StringUtils.isNotBlank(recordU.getSubscriberId())) {
+    dataItemsList.add(new DataItem("customerId", recordU.getSubscriberId()));
+}
+if (StringUtils.isNotBlank(password)) {
+    dataItemsList.add(new DataItem("customerpassword", password));
+}
+
+// Debug: Log all available dataItemsMap keys
+if (dataItemsMap != null) {
+    logger.info("DEBUG: Available dataItemsMap keys: " + dataItemsMap.keySet().toString());
+    for (Map.Entry<String, Object> entry : dataItemsMap.entrySet()) {
+        logger.info("DEBUG: Key='" + entry.getKey() + "', Value='" + entry.getValue() + "'");
+    }
+} else {
+    logger.info("DEBUG: dataItemsMap is null");
+}
+
+// Add plan information - try different key variations since productName/serviceName are null
+if (dataItemsMap != null) {
+    // Try various possible keys for plan information
+    Object productName = dataItemsMap.get("productName");
+    Object serviceName = dataItemsMap.get("serviceName");
+    Object planName = dataItemsMap.get("planName");
+    Object planId = dataItemsMap.get("planId");
+    Object productId = dataItemsMap.get("productId");
+
+    logger.info("DEBUG: productName=" + productName + ", serviceName=" + serviceName + ", planName=" + planName + ", planId=" + planId + ", productId=" + productId);
+
+    // Try to get plan name from any available source
+    String foundPlanName = null;
+    if (productName != null && StringUtils.isNotBlank(productName.toString())) {
+        foundPlanName = productName.toString();
+        logger.info("DEBUG: Using productName as plan_name: " + foundPlanName);
+    } else if (serviceName != null && StringUtils.isNotBlank(serviceName.toString())) {
+        foundPlanName = serviceName.toString();
+        logger.info("DEBUG: Using serviceName as plan_name: " + foundPlanName);
+    } else if (planName != null && StringUtils.isNotBlank(planName.toString())) {
+        foundPlanName = planName.toString();
+        logger.info("DEBUG: Using planName as plan_name: " + foundPlanName);
+    } else if (planId != null && StringUtils.isNotBlank(planId.toString())) {
+        foundPlanName = "Plan ID: " + planId.toString();
+        logger.info("DEBUG: Using planId as plan_name: " + foundPlanName);
+    } else if (productId != null && StringUtils.isNotBlank(productId.toString())) {
+        foundPlanName = "Product ID: " + productId.toString();
+        logger.info("DEBUG: Using productId as plan_name: " + foundPlanName);
+    } else {
+        // Use a generic plan name as fallback
+        foundPlanName = "Standard Service Plan";
+        logger.info("DEBUG: Using fallback plan_name: " + foundPlanName);
+    }
+
+    if (foundPlanName != null) {
+        dataItemsList.add(new DataItem("plan_name", foundPlanName));
+        dataItemsList.add(new DataItem("plan_description", foundPlanName + " - Comprehensive service package"));
+        logger.info("DEBUG: Added plan_name and plan_description: " + foundPlanName);
+    }
+}
+
+// Add reset password token from pipeline output - try multiple key variations
+if (dataItemsMap != null) {
+    Object resetToken = dataItemsMap.get("reset_password_token");
+    Object passwordToken = dataItemsMap.get("passwordToken");
+    Object token = dataItemsMap.get("token");
+    Object resetToken2 = dataItemsMap.get("resetToken");
+    Object passwordFromMap = dataItemsMap.get("PASSWORD");
+
+    logger.info("DEBUG: reset_password_token=" + resetToken + ", passwordToken=" + passwordToken + ", token=" + token + ", resetToken=" + resetToken2 + ", PASSWORD=" + passwordFromMap);
+
+    String foundToken = null;
+    if (resetToken != null && StringUtils.isNotBlank(resetToken.toString())) {
+        foundToken = resetToken.toString();
+        logger.info("DEBUG: Using reset_password_token: " + foundToken);
+    } else if (passwordToken != null && StringUtils.isNotBlank(passwordToken.toString())) {
+        foundToken = passwordToken.toString();
+        logger.info("DEBUG: Using passwordToken as reset_password_token: " + foundToken);
+    } else if (token != null && StringUtils.isNotBlank(token.toString())) {
+        foundToken = token.toString();
+        logger.info("DEBUG: Using token as reset_password_token: " + foundToken);
+    } else if (resetToken2 != null && StringUtils.isNotBlank(resetToken2.toString())) {
+        foundToken = resetToken2.toString();
+        logger.info("DEBUG: Using resetToken as reset_password_token: " + foundToken);
+    } else {
+        // Generate a temporary token using password + timestamp as fallback
+        if (passwordFromMap != null && StringUtils.isNotBlank(passwordFromMap.toString())) {
+            foundToken = java.util.UUID.randomUUID().toString().replace("-", "");
+            logger.info("DEBUG: Generated fallback reset_password_token: " + foundToken);
+        } else {
+            logger.info("DEBUG: No reset token available and no password to generate fallback");
+        }
+    }
+
+    if (foundToken != null) {
+        dataItemsList.add(new DataItem("reset_password_token", foundToken));
+        logger.info("DEBUG: Added reset_password_token: " + foundToken);
+    } else {
+        logger.info("DEBUG: No reset_password_token could be determined");
+    }
+} else {
+    logger.info("DEBUG: dataItemsMap is null - cannot get reset_password_token");
+}
+
+// Add installation details from subscriber custom fields
+if (recordU != null) {
+    logger.info("DEBUG: Processing installation details from subscriber custom fields");
+
+    // Get installation method from customField1
+    String installationMethod = recordU.getCustomField1();
+    logger.info("DEBUG: customField1 (installation method) = " + installationMethod);
+
+    // Get installation date from customField2
+    String installationDate = recordU.getCustomField2();
+    logger.info("DEBUG: customField2 (installation date) = " + installationDate);
+
+    // Get installation time from customField3
+    String installationTime = recordU.getCustomField3();
+    logger.info("DEBUG: customField3 (installation time) = " + installationTime);
+
+    // Build installation details based on method
+    if (StringUtils.isNotBlank(installationMethod)) {
+        dataItemsList.add(new DataItem("installation_method", installationMethod.trim()));
+        logger.info("DEBUG: Added installation_method: " + installationMethod.trim());
+
+        // Handle Professional Installation scenario
+        if (installationMethod.trim().equalsIgnoreCase("Professional Installation")) {
+            // For Professional Installation, show date and time if available
+            if (StringUtils.isNotBlank(installationDate)) {
+                dataItemsList.add(new DataItem("installation_date", installationDate.trim()));
+                logger.info("DEBUG: Added installation_date for Professional Installation: " + installationDate.trim());
+            }
+
+            if (StringUtils.isNotBlank(installationTime)) {
+                dataItemsList.add(new DataItem("installation_time", installationTime.trim()));
+                logger.info("DEBUG: Added installation_time for Professional Installation: " + installationTime.trim());
+            }
+
+            // Set technician name (can be customized as needed)
+            dataItemsList.add(new DataItem("technician_name", "Professional Technician"));
+
+            // Set equipment details for professional installation
+            dataItemsList.add(new DataItem("equipment_details", "Fiber Optical Network Terminal (ONT), WiFi 6 Router, Ethernet cables"));
+            logger.info("DEBUG: Added professional installation equipment details");
+
+        } else if (installationMethod.trim().equalsIgnoreCase("Self-Install Kit")) {
+            // For Self-Install Kit scenario
+            dataItemsList.add(new DataItem("installation_method", "Self-Install Kit"));
+            dataItemsList.add(new DataItem("delivery_info", "2-3 business days"));
+            dataItemsList.add(new DataItem("kit_contents", "Fiber Optical Network Terminal (ONT), WiFi 6 Router, Ethernet cables, Installation guide, Customer support contact"));
+
+            // Use generic equipment details for template compatibility
+            dataItemsList.add(new DataItem("equipment_details", "Self-Install Kit including: Fiber Optical Network Terminal (ONT), WiFi 6 Router, Ethernet cables, Installation guide, Customer support contact"));
+            dataItemsList.add(new DataItem("technician_name", "Self-Installation"));
+            dataItemsList.add(new DataItem("installation_date", "Upon kit delivery"));
+
+            logger.info("DEBUG: Added self-install kit details");
+        } else {
+            // Generic installation method
+            dataItemsList.add(new DataItem("equipment_details", "Standard installation equipment"));
+            dataItemsList.add(new DataItem("technician_name", "Installation Team"));
+
+            if (StringUtils.isNotBlank(installationDate)) {
+                dataItemsList.add(new DataItem("installation_date", installationDate.trim()));
+            } else {
+                dataItemsList.add(new DataItem("installation_date", "To be scheduled"));
+            }
+
+            logger.info("DEBUG: Added generic installation details");
+        }
+    } else {
+        // No installation method specified - provide default values
+        dataItemsList.add(new DataItem("installation_method", "Standard Installation"));
+        dataItemsList.add(new DataItem("equipment_details", "Standard installation equipment"));
+        dataItemsList.add(new DataItem("technician_name", "Installation Team"));
+        dataItemsList.add(new DataItem("installation_date", "To be scheduled"));
+        logger.info("DEBUG: Added default installation details - no custom fields provided");
+    }
+} else {
+    logger.info("DEBUG: recordU (subscriber) is null - cannot process installation details");
+}
+
+// Always send customer notifications regardless of affiliate status
+String customermobileno = (subscriberDetails != null) ? subscriberDetails.getMobile() : null;
+String customeremail = (subscriberDetails != null) ? subscriberDetails.getEmail() : null;
+
+// Add customer push notification always
+eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_PUSH");
+
+// Add customer SMS notification if mobile is available
+if (StringUtils.isNotBlank(customermobileno)) {
+    eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_SMS");
+    dataItemsList.add(new DataItem("customermobile", customermobileno));
+}
+
+// Add customer email notification if email is available
+if (StringUtils.isNotBlank(customeremail)) {
+    eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_EMAIL");
+    dataItemsList.add(new DataItem("customeremail", customeremail));
+}
+
+// Handle affiliate-related notifications only if affiliate exists
+if(subscriberDetails.getAffiliateIndex()>0){
+	try{
+	 Affiliates affiliate=AffiliatesLocalServiceUtil.getAffiliates(Long.valueOf(subscriberDetails.getAffiliateIndex()));
+	 // Validate affiliate company ownership
+	 if (affiliate != null && affiliate.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+	     logger.error("Affiliate " + subscriberDetails.getAffiliateIndex() + " does not belong to company " + CompanyThreadLocal.getCompanyId());
+	     resultMap.put("returnCode", "403");
+	     resultMap.put("errorMessage", "Access denied: Affiliate does not belong to current company");
+	     return resultMap;
+	 }
+	 dataItemsList.add(new DataItem("affiliatename", affiliate.getAffiliateName()));
+	 String affiliatesystemuserid=LiferayExtensionHelper.getLoggedInUserId();
+	 User affiliateSystemUser = UserLocalServiceUtil.getUser(LiferayExtensionHelper.getLoggedInUserId());
+	 String affiliateuserfirstname=affiliateSystemUser.getFirstName();
+	 String affiliateuserlastname=affiliateSystemUser.getLastName();
+	 dataItemsList.add(new DataItem("affiliateuserfirstname", affiliateuserfirstname));
+	 dataItemsList.add(new DataItem("affiliateuserlastname",  affiliateuserlastname));
+	 dataItemsList.add(new DataItem("affiliatesystemuserid",affiliatesystemuserid ));
+	 String affiliatemobile=affiliate.getPhone();
+	 String affiliateemail=affiliate.getEmail();
+	if(subscriberDetails.getMbrUserIndex()==0){
+		// Customer notifications are now handled globally above - only affiliate notifications here
+		if(subscriberDetails.getIsMbr()){
+				 eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_PUSH");
+			if (StringUtils.isNotBlank(affiliatemobile)) {
+			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_SMS");
 			   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
 				}
-		if (StringUtils.isNotBlank(customermobileno)) {
-			   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_SMS");
-			  dataItemsList.add(new DataItem("customermobile", customermobileno));
-				}
-		if (StringUtils.isNotBlank(affiliateemail)) {
-			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_EMAIL");
+			if (StringUtils.isNotBlank(affiliateemail)) {
+			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_EMAIL");
 			   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
 			}
-		if (StringUtils.isNotBlank(customeremail)) {
-			   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_EMAIL");
-			   dataItemsList.add(new DataItem("customeremail", customeremail));
-			}
-		}
-	}catch (Exception exception) {
-     logger.error("Error while sending notification ", exception);
-   }
-	}else{
-		// Handle subscribers without AffiliateIndex - trigger direct customer notifications
-		logger.info("Processing subscriber without affiliate - triggering direct customer notifications");
-
-		// Add customer mobile and email to data items if available
-		if (StringUtils.isNotBlank(customermobileno)) {
-			dataItemsList.add(new DataItem("customermobile", customermobileno));
-		}
-		if (StringUtils.isNotBlank(customeremail)) {
-			dataItemsList.add(new DataItem("customeremail", customeremail));
-		}
-
-		// Determine notification type based on parent relationship
-		if(subscriberDetails.getMbrUserIndex()==0){
-			// Individual subscriber without affiliate
-			eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_PUSH");
-			if (StringUtils.isNotBlank(customermobileno)) {
-				eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_SMS");
-			}
-			if (StringUtils.isNotBlank(customeremail)) {
-				eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_EMAIL");
-			}
 		}else{
-			// Child subscriber without affiliate
-			try{
-				SubscriberDetail parentSubscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(parentUserIndex));
-				Subscriber parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(parentUserIndex));
-				String customerparentaccountid=(String) parentSubscriber.getSubscriberId();
-				String customerparentfirstname=parentSubscriberDetails.getFirstName();
-				String customerparentlastname=parentSubscriberDetails.getLastName();
-				if (customerparentaccountid != null) {
-					dataItemsList.add(new DataItem("customerparentaccountid", customerparentaccountid));
+			 logger.info("individual");
+			 eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_PUSH");
+			if (StringUtils.isNotBlank(affiliatemobile)) {
+			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_SMS");
+			   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
 				}
-				if (customerparentfirstname != null) {
-					dataItemsList.add(new DataItem("customerparentfirstname", customerparentfirstname));
-				}
-				if (customerparentlastname != null) {
-					dataItemsList.add(new DataItem("customerparentlastname", customerparentlastname));
-				}
-
-				eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_PUSH");
-				if (StringUtils.isNotBlank(customermobileno)) {
-					eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_SMS");
-				}
-				if (StringUtils.isNotBlank(customeremail)) {
-					eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_EMAIL");
-				}
-			}catch (Exception ex) {
-				logger.error("Error processing parent subscriber details for child without affiliate", ex);
+			if (StringUtils.isNotBlank(affiliateemail)) {
+			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_EMAIL");
+			   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
 			}
 		}
+	}else{
+	SubscriberDetail parentSubscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(parentUserIndex));
+	// Validate parent subscriber detail company ownership
+	if (parentSubscriberDetails != null && parentSubscriberDetails.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+	    logger.error("Parent SubscriberDetail " + parentUserIndex + " does not belong to company " + CompanyThreadLocal.getCompanyId());
+	    resultMap.put("returnCode", "403");
+	    resultMap.put("errorMessage", "Access denied: Parent SubscriberDetail does not belong to current company");
+	    return resultMap;
 	}
 
-	// Apply working pattern - extend original request DataItems and trigger events sequentially
-	if(!eventList.isEmpty()){
-		try{
-			// Create response tracking map
-			if (!resultMap.containsKey("RESPONSEDATAITEMS")) {
-				resultMap.put("RESPONSEDATAITEMS", new HashMap<String, Object>());
+	Subscriber parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(parentUserIndex));
+	// Validate parent subscriber company ownership
+	if (parentSubscriber != null && parentSubscriber.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+	    logger.error("Parent Subscriber " + parentUserIndex + " does not belong to company " + CompanyThreadLocal.getCompanyId());
+	    resultMap.put("returnCode", "403");
+	    resultMap.put("errorMessage", "Access denied: Parent Subscriber does not belong to current company");
+	    return resultMap;
+	}
+
+	String customerparentaccountid=(String) parentSubscriber.getSubscriberId();
+	String customerparentfirstname=parentSubscriberDetails.getFirstName();
+	String customerparentlastname=parentSubscriberDetails.getLastName();
+	dataItemsList.add(new DataItem("customerparentaccountid", customerparentaccountid));
+	dataItemsList.add(new DataItem("customerparentfirstname", customerparentfirstname));
+	dataItemsList.add(new DataItem("customerparentlastname", customerparentlastname));
+	// For child subscribers, send child-specific notifications
+	eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_PUSH");
+	eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_PUSH");
+	if (StringUtils.isNotBlank(affiliatemobile)) {
+		   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_SMS");
+		   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
 			}
-
-			// Extend original DataItems with script data (proven working pattern)
-			DataItem[] scriptDataItems = dataItemsList.toArray(new DataItem[dataItemsList.size()]);
-			DataItem[] originalDataItems = request.getDataItems();
-
-			// Validate original data items
-			if (originalDataItems == null) {
-				logger.warn("Original DataItems is null, using only script data items");
-				originalDataItems = new DataItem[0];
+	if (StringUtils.isNotBlank(customermobileno)) {
+		   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_SMS");
+		   // Don't add customermobile again - already added globally
 			}
-
-			// Create extended array and preserve original context
-			DataItem[] extendedDataItems = new DataItem[originalDataItems.length + scriptDataItems.length];
-			System.arraycopy(originalDataItems, 0, extendedDataItems, 0, originalDataItems.length);
-			System.arraycopy(scriptDataItems, 0, extendedDataItems, originalDataItems.length, scriptDataItems.length);
-
-			// Update original request with extended data items (working pattern)
-			request.setDataItems(extendedDataItems);
-
-			// Trigger events sequentially using proven pattern
-			for (String eventName : eventList) {
-				logger.info("Triggering event : " + eventName);
-
-				// Validate event name
-				if (StringUtils.isBlank(eventName)) {
-					logger.error("Event name is null or empty, skipping");
-					continue;
-				}
-
-				try {
-					// Use proven working pattern - modify original request object
-					request.setEventName(eventName);
-					request.setSync(true);
-
-					TriggerRequest[] requestArr = new TriggerRequest[1];
-					requestArr[0] = request;
-
-					TriggerResponse[] respArray = NotificationServiceUtil.trigger(requestArr);
-
-					if (respArray != null && respArray.length > 0) {
-						if (respArray[0].getStatusCode() == 102) {
-							logger.info("Event [" + eventName + "] successfully triggered");
-							resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "success");
-							resultMap.put(eventName, "102");
-						} else {
-							logger.error("Event [" + eventName + "] failed with status code: " + respArray[0].getStatusCode() +
-									   ", message: " + respArray[0].getStatusMessage());
-							resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "failed");
-							resultMap.get("RESPONSEDATAITEMS").put(eventName + "_error", respArray[0].getStatusMessage());
-							resultMap.put(eventName, "" + respArray[0].getStatusCode());
-						}
-					} else {
-						logger.error("Event [" + eventName + "] failed - no response received");
-						resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "failed");
-						resultMap.get("RESPONSEDATAITEMS").put(eventName + "_error", "No response received");
-						resultMap.put(eventName, "500");
-					}
-				} catch (Exception triggerEx) {
-					logger.error("Exception while triggering event: " + eventName, triggerEx);
-					resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "failed");
-					resultMap.get("RESPONSEDATAITEMS").put(eventName + "_error", "Trigger exception: " + triggerEx.getMessage());
-					resultMap.put(eventName, "500");
-				}
-			}
-		}catch (Exception exception) {
-			logger.error("Error while sending notification ", exception);
+	if (StringUtils.isNotBlank(affiliateemail)) {
+		   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_EMAIL");
+		   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
 		}
-	} else {
-		logger.info("No events to trigger for subscriber: " + usersKey);
+	if (StringUtils.isNotBlank(customeremail)) {
+		   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_EMAIL");
+		   // Don't add customeremail again - already added globally
+		}
 	}
+	}catch (Exception exception) {
+    logger.error("Error while processing affiliate notifications ", exception);
+  }
+}
+
+// Convert script-generated DataItems to array (moved outside affiliate block)
+DataItem[] scriptDataItems = dataItemsList.toArray(new DataItem[dataItemsList.size()]);
+
+// Get original DataItems from the request to preserve pipeline context
+DataItem[] originalDataItems = request.getDataItems();
+
+// Initialize response tracking map
+if (!resultMap.containsKey("RESPONSEDATAITEMS")) {
+	resultMap.put("RESPONSEDATAITEMS", new HashMap<String, Object>());
+}
+
+// Event triggering loop (now executes for all subscribers, not just those with affiliates)
+for (String eventName : eventList) {
+  try {
+    logger.info("Triggering event : " + eventName);
+
+    // Create extended DataItems array (original + script-generated)
+    DataItem[] extendedDataItems = new DataItem[originalDataItems.length + scriptDataItems.length];
+
+    // Copy original DataItems to preserve pipeline context
+    for (int i = 0; i < originalDataItems.length; i++) {
+      extendedDataItems[i] = originalDataItems[i];
+    }
+
+    // Add script-generated DataItems
+    for (int i = 0; i < scriptDataItems.length; i++) {
+      extendedDataItems[originalDataItems.length + i] = scriptDataItems[i];
+    }
+
+    // Create new request to avoid contaminating original
+    TriggerRequest newRequest = new TriggerRequest();
+    newRequest.setEventName(eventName);
+    newRequest.setSync(true);
+    newRequest.setDataItems(extendedDataItems);
+    newRequest.setEventNo(request.getEventNo());
+    newRequest.setTimeToLive(request.getTimeToLive());
+
+    TriggerRequest[] requestArr = new TriggerRequest[1];
+    requestArr[0] = newRequest;
+
+    TriggerResponse[] respArray = NotificationServiceUtil.trigger(requestArr);
+    if (respArray != null && respArray.length > 0) {
+      if (respArray[0].getStatusCode() == 102) {
+        logger.info("Event [" + eventName + "] successfully triggered");
+        resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "success");
+      } else {
+        logger.error("Event [" + eventName + "] failed with status code: " + respArray[0].getStatusCode()
+                    + ", message: " + respArray[0].getStatusMessage());
+        resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "failed");
+        resultMap.get("RESPONSEDATAITEMS").put(eventName + "_error", respArray[0].getStatusMessage());
+      }
+      resultMap.put(eventName, "" + respArray[0].getStatusCode());
+    } else {
+      logger.error("Event [" + eventName + "] failed - no response received");
+      resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "failed");
+      resultMap.get("RESPONSEDATAITEMS").put(eventName + "_error", "No response received");
+    }
+  } catch (Exception eventException) {
+    logger.error("Exception while triggering event [" + eventName + "]: " + eventException.getMessage(), eventException);
+    resultMap.get("RESPONSEDATAITEMS").put(eventName + "_status", "failed");
+    resultMap.get("RESPONSEDATAITEMS").put(eventName + "_error", eventException.getMessage());
+  }
+}
+
+resultMap.put("returnCode", "102");

@@ -19,19 +19,87 @@ import com.liferay.portal.kernel.dao.orm.*;
 
 try
             {
-                DelegateContext dctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
-                String usersKey = (String) dctx.getValue("subscriberIndex");
+                DelegateContext dctx = null;
+                String usersKey = null;
+
+                // Try to get DelegateContext first
+                try {
+                    dctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
+                    if (dctx != null) {
+                        usersKey = (String) dctx.getValue("subscriberIndex");
+                    }
+                } catch (Exception e) {
+                    logger.warn("DelegateContext not available, using notification DataItems instead");
+                }
+
+                // If DelegateContext is null, try to get subscriberIndex from DataItems
+                if (usersKey == null || StringUtils.isEmpty(usersKey)) {
+                    for (DataItem item : request.getDataItems()) {
+                        if ("subscriberIndex".equals(item.getKey())) {
+                            usersKey = item.getValue();
+                            break;
+                        }
+                    }
+                }
+
+                // If still null, log error and return
+                if (usersKey == null || StringUtils.isEmpty(usersKey)) {
+                    logger.error("subscriberIndex not found in DelegateContext or DataItems - cannot process notification");
+                    resultMap.put("returnCode", "500");
+                    return resultMap;
+                }
+
                 Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(usersKey));
                 SubscriberDetail subscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(usersKey));
                 boolean isAffiliateLoggedIn = LiferayExtensionHelper.getLoggedInAffiliateIndex() > 0 ? true : false;
                 if (isAffiliateLoggedIn)
                 {
-                    SystemUserExtended systemUserExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(dctx.getUser().getUserId());
+                    // Get user data from request DataItems if dctx is null
+                    String firstName = null;
+                    String lastName = null;
+                    String email = null;
+                    String userId = null;
+
+                    if (dctx != null && dctx.getUser() != null) {
+                        firstName = dctx.getUser().getFirstName();
+                        lastName = dctx.getUser().getLastName();
+                        email = dctx.getUser().getEmailAddress();
+                        userId = String.valueOf(dctx.getUser().getUserId());
+                    } else {
+                        // Get data from request DataItems
+                        for (DataItem item : request.getDataItems()) {
+                            if ("firstname".equals(item.getKey())) {
+                                firstName = item.getValue();
+                            } else if ("lastname".equals(item.getKey())) {
+                                lastName = item.getValue();
+                            } else if ("email".equals(item.getKey())) {
+                                email = item.getValue();
+                            } else if ("userId".equals(item.getKey())) {
+                                userId = item.getValue();
+                            }
+                        }
+                    }
+
+                    SystemUserExtended systemUserExtended = null;
+                    if (!StringUtils.isEmpty(userId)) {
+                        try {
+                            systemUserExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(Long.valueOf(userId));
+                        } catch (Exception e) {
+                            logger.warn("Could not load SystemUserExtended for userId: " + userId);
+                        }
+                    }
+
                     List<DataItem> dataItemsList = new ArrayList<DataItem>();
                     List<String> eventList = new ArrayList<String>();
-                    dataItemsList.add(new DataItem("firstname", dctx.getUser().getFirstName()));
-                    dataItemsList.add(new DataItem("lastname", dctx.getUser().getLastName()));
+
+                    if (!StringUtils.isEmpty(firstName)) {
+                        dataItemsList.add(new DataItem("firstname", firstName));
+                    }
+                    if (!StringUtils.isEmpty(lastName)) {
+                        dataItemsList.add(new DataItem("lastname", lastName));
+                    }
                     dataItemsList.add(new DataItem("customerID", subscriber.getSubscriberId()));
+
                     if (subscriberDetails.getIsMbr())
                     {
                         dataItemsList.add(new DataItem("usertype", "root"));
@@ -53,12 +121,12 @@ try
                     dataItemsList.add(new DataItem("date", strDate));
                     eventList.add("SYSTEMUSER_NOTIFICATION_ONBOARD_USER_INAPP");
                     eventList.add("SYSTEMUSER_NOTIFICATION_ONBOARD_USER_PUSH");
-                    if (!StringUtils.isEmpty(dctx.getUser().getEmailAddress()))
+                    if (!StringUtils.isEmpty(email))
                     {
                         eventList.add("SYSTEMUSER_NOTIFICATION_ONBOARD_USER_EMAIL");
-                        dataItemsList.add(new DataItem("email", dctx.getUser().getEmailAddress()));
+                        dataItemsList.add(new DataItem("email", email));
                     }
-                    if (!StringUtils.isEmpty(systemUserExtended.getMobile() + ""))
+                    if (systemUserExtended != null && !StringUtils.isEmpty(systemUserExtended.getMobile() + ""))
                     {
                         eventList.add("SYSTEMUSER_NOTIFICATION_ONBOARD_USER_SMS");
                         dataItemsList.add(new DataItem("mobile", systemUserExtended.getMobile() + ""));
@@ -80,8 +148,12 @@ try
                         }
                     }
                 }
+
+                // Set success return code
+                resultMap.put("returnCode", "102");
             }
             catch (Exception exception)
             {
                 logger.error("Error while sending notification ", exception);
+                resultMap.put("returnCode", "500");
             }
