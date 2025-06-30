@@ -181,5 +181,4 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="referralCount" AND CONTROLLNAME="userDetails_referralCount" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="itemizedBill" AND CONTROLLNAME="userDetails_itemizedBill" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 
-
 set FOREIGN_KEY_CHECKS = 1;
