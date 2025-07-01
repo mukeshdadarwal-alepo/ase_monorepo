@@ -1,203 +1,258 @@
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
-<%@page import="com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@page import="com.liferay.portal.kernel.util.LocaleUtil"%>
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portal.kernel.portlet.PortletURLFactoryUtil"%>
 <%@page import="com.liferay.portal.util.PropsValues"%>
-<%@page import="com.liferay.portal.service.*"%>
-<%@page import="com.liferay.portal.model.*"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
+
+<%-- Alepo imports --%>
+<%@page import="com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil"%>
 <%@page import="com.alepo.se.taglib.util.RoleBasedAccessUtility"%>
 <%@page import="com.alepo.se.extension.model.SystemUserExtended"%>
 <%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
+<%@page import="com.alepo.se.taglib.util.LiferayExtensionHelper"%>
+
+<%-- Liferay service imports --%>
+<%@page import="com.liferay.portal.kernel.service.CountryLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.service.RegionServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.service.*"%>
+
+<%-- JSON imports --%>
+<%@page import="com.liferay.portal.kernel.json.JSONArray"%>
+<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
+
+<%-- Model imports --%>
 <%@page import="com.liferay.portal.kernel.model.*"%>
-<%@page import="com.alepo.se.taglib.util.LiferayExtensionHelper" %>
+
+<%-- Java util imports --%>
+<%@page import="java.util.List"%>
+<%@page import="java.util.ArrayList"%>
+<%@page import="java.util.Arrays"%>
+<%@page import="java.util.Map"%>
+<%@page import="java.util.HashMap"%>
+<%@page import="java.util.Set"%>
+<%@page import="java.util.HashSet"%>
 <%@ include file="../init.jsp" %>
+<%@ taglib uri="http://liferay.com/tld/aui" prefix="aui" %>
 
 <%	
-	String affiliateUser = ParamUtil.getString(renderRequest, "affiliateIndex");
-	String affiliateType = ParamUtil.getString(renderRequest, "affiliateType");
-	String adminRole="";
-	//
-	boolean isAffiliateLoggedIn= LiferayExtensionHelper.getLoggedInAffiliateIndex()>0?true:false;
-	boolean isAffiliateAdminLoggedIn=false;
-	RoleBasedAccessUtility rbaInstance = RoleBasedAccessUtility.getInstance();
-	Map<String, Long> applicationRoleMap = rbaInstance.getApplicationRoleMap(user.getUserId());
-    Map<String, Long> affiliateRolesMap =  rbaInstance.getAffiliateAdminRoleIdNameMap();
-    boolean hideRole=false;
-    for (String roleId : affiliateRolesMap.keySet()) 
-    {
-		if(applicationRoleMap.containsKey(roleId))
-		{
-			applicationRoleMap.remove(roleId);
-		}
-	}
+    // Set the company context for the entire page
+    long currentCompanyId = themeDisplay.getCompanyId();
+    CompanyThreadLocal.setCompanyId(currentCompanyId);
     
-	try
-	{
-		
-	    if(!StringUtils.isEmpty(affiliateUser)){
-	        applicationRoleMap.clear();
-	        adminRole=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PartnerTypeRoleMap", affiliateType);
-			Role role=RoleLocalServiceUtil.getRole(CompanyThreadLocal.getCompanyId(), adminRole);
-			rbaInstance.getChildRoleByParentRole(role.getName(), applicationRoleMap);
-			
-			if( isAffiliateLoggedIn){
-		        applicationRoleMap.remove(adminRole);
-		    }
-	    }    
-	}
-	catch (Exception e)
-	{
-	    
-	}
+    // Initialize variables
+    String affiliateUser = ParamUtil.getString(renderRequest, "affiliateIndex");
+    String affiliateType = ParamUtil.getString(renderRequest, "affiliateType");
+    String adminRole = "";
+    boolean isAffiliateLoggedIn = LiferayExtensionHelper.getLoggedInAffiliateIndex() > 0;
+    boolean isAffiliateAdminLoggedIn = false;
+    boolean hideRole = false;
+    
+    // Initialize maps and sets
+    RoleBasedAccessUtility rbaInstance = RoleBasedAccessUtility.getInstance();
+    Map<String, Long> applicationRoleMap = rbaInstance.getApplicationRoleMap(user.getUserId());
+    Map<String, Long> affiliateRolesMap = rbaInstance.getAffiliateAdminRoleIdNameMap();
+    
+    // Remove affiliate roles
+    for (String roleId : affiliateRolesMap.keySet()) {
+        if (applicationRoleMap.containsKey(roleId)) {
+            applicationRoleMap.remove(roleId);
+        }
+    }
+    
+    try
+    {
+        
+        if(!StringUtils.isEmpty(affiliateUser)){
+            applicationRoleMap.clear();
+            adminRole=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PartnerTypeRoleMap", affiliateType);
+            Role role=RoleLocalServiceUtil.getRole(CompanyThreadLocal.getCompanyId(), adminRole);
+            rbaInstance.getChildRoleByParentRole(role.getName(), applicationRoleMap);
+            
+            if( isAffiliateLoggedIn){
+                applicationRoleMap.remove(adminRole);
+            }
+        }    
+    }
+    catch (Exception e)
+    {
+        
+    }
 
-	actionURL.setParameter("mvcPath", "/liferayusers/agentdetails_form.jsp");	
-	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());
-	
-	actionURL2.setParameter("mvcPath", "/liferayusers/agentdetails_form.jsp");	
-	actionURL2.setParameter("ENTITY", SystemUserExtended.class.getName());
-	actionURL2.setParameter("CMD","processOtpAndIPBindingSettings");
-	
-	Map<String,Integer> phoneTypeMap = new HashMap<String,Integer>();
-	//List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.PHONE);
-	//Constant PHONE is removed from com.liferay.portal.model.impl.ListTypeImpl so direcF value has been used here.
-	List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes("com.liferay.portal.kernel.model.Contact.phone");
-	for(ListType phType : phoneTypes){
-		phoneTypeMap.put(phType.getName(),((Number)phType.getListTypeId()).intValue());
-	}
-	
-	long selectedUserIndex = ParamUtil.getLong(renderRequest,"p_u_i_d");	
-	Set<Long> userRoleSet = new HashSet<Long>();
-	Set<Long> userGroupSet = new HashSet<Long>();
-	Set<Long> userDepartementSet = new HashSet<Long>();
-	User selectedUser = null;
-	SystemUserExtended extendedUser = null;
-	Address selecteUserAddress = null;
-	Phone selectedUserMobile = null;
-	Phone selectedUserHome = null;
-	Phone selectedUserBusiness = null;
-	boolean createUser = true;
-	if(selectedUserIndex != 0){
-		selectedUser = PortalUtil.getSelectedUser(renderRequest,false);
-		if(isAffiliateLoggedIn && rbaInstance.hasRole(adminRole, selectedUser.getUserId())){
-		    hideRole = true;							    
-		}
-		
-		try{
-			extendedUser = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(selectedUser.getUserId());
-		}catch(Exception ex){
-			extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(selectedUser.getUserId());
-		}
-		createUser = false;
-		List<Role>roles = selectedUser.getRoles();			
-		for(Role role :roles){
-			userRoleSet.add(role.getRoleId());
-		}
-		List<Group> groups = selectedUser.getGroups();		
-		for(Group group :groups){
-			userGroupSet.add(group.getGroupId());
-		}
-		
-		List<UserGroup> userGroups = selectedUser.getUserGroups();		
-		for(UserGroup group :userGroups){
-			userDepartementSet.add(group.getUserGroupId());
-		}
-		try{
-			List<Address>  addresses = AddressLocalServiceUtil.getAddresses(selectedUser.getCompanyId(),Contact.class.getName(), selectedUser.getContactId());	
-			if(addresses.size()>0){
-				for(Address address : addresses){
-					if(selecteUserAddress !=null)break;
-					ListType addListType = ListTypeServiceUtil.getListType(address.getTypeId());
-					if(addListType.getName().equalsIgnoreCase("Business")){
-						selecteUserAddress = address;
-					}
-				}
-			}
-			
-		}catch(Exception ex){
-			selecteUserAddress = AddressLocalServiceUtil.createAddress(0);
-		}
-		if(selecteUserAddress == null){
-			selecteUserAddress = AddressLocalServiceUtil.createAddress(0);
-		}
-		
-		try{
-			List<Phone> phones = PhoneLocalServiceUtil.getPhones(selectedUser.getCompanyId(),Contact.class.getName(), selectedUser.getContactId());
-			if(phones.size()>0){
-				for(Phone phone : phones){					
-					ListType phoneListType = ListTypeServiceUtil.getListType(phone.getTypeId());
-					if(phoneListType.getName().equalsIgnoreCase("mobile-phone")){
-						selectedUserMobile = phone;
-					}
-					if(phoneListType.getName().equalsIgnoreCase("business")){
-						selectedUserBusiness = phone;					
-					}
-					if(phoneListType.getName().equalsIgnoreCase("personal")){
-						selectedUserHome = phone;
-					}
-				}
-			}
-			
-		}catch(Exception ex){
-			selectedUserMobile = selectedUserHome = selectedUserBusiness = PhoneLocalServiceUtil.createPhone(0);	
-		}
-		if(selectedUserMobile == null){
-			selectedUserMobile = PhoneLocalServiceUtil.createPhone(0);
-		}
-		if(selectedUserHome == null){
-			selectedUserHome = PhoneLocalServiceUtil.createPhone(0);
-		}
-		if(selectedUserBusiness == null){
-			selectedUserBusiness = PhoneLocalServiceUtil.createPhone(0);
-		}
-	}else{
-		selectedUser = UserLocalServiceUtil.createUser(0);
-		extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(selectedUser.getUserId());
-		selecteUserAddress = AddressLocalServiceUtil.createAddress(0);
-		selectedUserMobile =selectedUserHome =selectedUserBusiness= PhoneLocalServiceUtil.createPhone(0);		
-	}
-	if(createUser){
-		actionURL.setParameter("CMD", "processCreate");
-	}else{
-		actionURL.setParameter("CMD", "processUpdate");
-	}
-	
-	boolean myAccount = (user.getUserId() == selectedUser.getUserId())?true:false;
-	
-	String otpSettingValue = "0";
-	if(extendedUser.getOtpEnabled()){
-		otpSettingValue = "2";
-	}else if(!extendedUser.getOtpEnabled() && extendedUser.getOtpOverrideGroup()){
-		otpSettingValue = "1";
-	}
-	String ipBindingSettings = "0";
-	if(GetterUtil.getString(extendedUser.getStaticIps()).equals("") && extendedUser.getIpBindingFrom()==0 && extendedUser.getIpBindingOverrideGroup()){
-		ipBindingSettings = "1";
-	}else if((!GetterUtil.getString(extendedUser.getStaticIps()).equals("") || extendedUser.getIpBindingFrom()!=0)){
-		ipBindingSettings = "2";
-	}
-	
-	PortletURL renderURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL1.setParameter("CMD","changepassword");
-	renderURL1.setParameter("mvcPath", "/liferayusers/agentdetails_changepassword_form.jsp");
-	renderURL1.setWindowState(LiferayWindowState.POP_UP);
-	renderURL1.setParameter("p_u_i_d",selectedUser.getUserId()+"");
-	
-	String source = "";
-	List<String> defaultValues = new ArrayList<>();
-	try{
-	    defaultValues = Arrays.asList((String[]) user.getExpandoBridge().getAttributeDefault("source"));
-	    String[] sourceArray =  (String[]) selectedUser.getExpandoBridge().getAttribute("source");
-	    if(sourceArray.length>0){
-	        source =sourceArray[0]; 
-	    }
-	  }catch(Exception e){
-	  }  
+    actionURL.setParameter("mvcPath", "/liferayusers/agentdetails_form.jsp");	
+    actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());
+    
+    actionURL2.setParameter("mvcPath", "/liferayusers/agentdetails_form.jsp");	
+    actionURL2.setParameter("ENTITY", SystemUserExtended.class.getName());
+    actionURL2.setParameter("CMD","processOtpAndIPBindingSettings");
+    
+    Map<String,Integer> phoneTypeMap = new HashMap<String,Integer>();
+    //List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.PHONE);
+    //Constant PHONE is removed from com.liferay.portal.model.impl.ListTypeImpl so direcF value has been used here.
+    List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes("com.liferay.portal.kernel.model.Contact.phone");
+    for(ListType phType : phoneTypes){
+        phoneTypeMap.put(phType.getName(),((Number)phType.getListTypeId()).intValue());
+    }
+    
+    long selectedUserIndex = ParamUtil.getLong(renderRequest,"p_u_i_d");	
+    Set<Long> userRoleSet = new HashSet<Long>();
+    Set<Long> userGroupSet = new HashSet<Long>();
+    Set<Long> userDepartementSet = new HashSet<Long>();
+    User selectedUser = null;
+    SystemUserExtended extendedUser = null;
+    Address selecteUserAddress = null;
+    Phone selectedUserMobile = null;
+    Phone selectedUserHome = null;
+    Phone selectedUserBusiness = null;
+    boolean createUser = true;
+    if(selectedUserIndex != 0){
+        selectedUser = PortalUtil.getSelectedUser(renderRequest,false);
+        if(isAffiliateLoggedIn && rbaInstance.hasRole(adminRole, selectedUser.getUserId())){
+            hideRole = true;							    
+        }
+        
+        try{
+            extendedUser = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(selectedUser.getUserId());
+        }catch(Exception ex){
+            extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(selectedUser.getUserId());
+        }
+        createUser = false;
+        List<Role>roles = selectedUser.getRoles();			
+        for(Role role :roles){
+            userRoleSet.add(role.getRoleId());
+        }
+        List<Group> groups = selectedUser.getGroups();		
+        for(Group group :groups){
+            userGroupSet.add(group.getGroupId());
+        }
+        
+        List<UserGroup> userGroups = selectedUser.getUserGroups();		
+        for(UserGroup group :userGroups){
+            userDepartementSet.add(group.getUserGroupId());
+        }
+        try{
+            List<Address>  addresses = AddressLocalServiceUtil.getAddresses(selectedUser.getCompanyId(),Contact.class.getName(), selectedUser.getContactId());	
+            if(addresses.size()>0){
+                for(Address address : addresses){
+                    if(selecteUserAddress !=null)break;
+                    ListType addListType = ListTypeServiceUtil.getListType(address.getTypeId());
+                    if(addListType.getName().equalsIgnoreCase("Business")){
+                        selecteUserAddress = address;
+                    }
+                }
+            }
+            
+        }catch(Exception ex){
+            selecteUserAddress = AddressLocalServiceUtil.createAddress(0);
+        }
+        if(selecteUserAddress == null){
+            selecteUserAddress = AddressLocalServiceUtil.createAddress(0);
+        }
+        
+        try{
+            List<Phone> phones = PhoneLocalServiceUtil.getPhones(selectedUser.getCompanyId(),Contact.class.getName(), selectedUser.getContactId());
+            if(phones.size()>0){
+                for(Phone phone : phones){					
+                    ListType phoneListType = ListTypeServiceUtil.getListType(phone.getTypeId());
+                    if(phoneListType.getName().equalsIgnoreCase("mobile-phone")){
+                        selectedUserMobile = phone;
+                    }
+                    if(phoneListType.getName().equalsIgnoreCase("business")){
+                        selectedUserBusiness = phone;					
+                    }
+                    if(phoneListType.getName().equalsIgnoreCase("personal")){
+                        selectedUserHome = phone;
+                    }
+                }
+            }
+            
+        }catch(Exception ex){
+            selectedUserMobile = selectedUserHome = selectedUserBusiness = PhoneLocalServiceUtil.createPhone(0);	
+        }
+        if(selectedUserMobile == null){
+            selectedUserMobile = PhoneLocalServiceUtil.createPhone(0);
+        }
+        if(selectedUserHome == null){
+            selectedUserHome = PhoneLocalServiceUtil.createPhone(0);
+        }
+        if(selectedUserBusiness == null){
+            selectedUserBusiness = PhoneLocalServiceUtil.createPhone(0);
+        }
+    }else{
+        selectedUser = UserLocalServiceUtil.createUser(0);
+        extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(selectedUser.getUserId());
+        selecteUserAddress = AddressLocalServiceUtil.createAddress(0);
+        selectedUserMobile =selectedUserHome =selectedUserBusiness= PhoneLocalServiceUtil.createPhone(0);		
+    }
+
+    // Fetch countries for the current company
+    List<Country> countries = CountryLocalServiceUtil.getCompanyCountries(currentCompanyId, true);
+    
+    // Create JSON array for countries
+    JSONArray countriesJson = JSONFactoryUtil.createJSONArray();
+    for (Country country : countries) {
+        JSONObject countryJson = JSONFactoryUtil.createJSONObject();
+        countryJson.put("countryId", country.getCountryId());
+        countryJson.put("nameCurrentValue", country.getName(locale));
+        countriesJson.put(countryJson);
+    }
+    
+    // Fetch regions if a country is selected
+    JSONArray regionsJson = JSONFactoryUtil.createJSONArray();
+    if (selecteUserAddress != null && selecteUserAddress.getCountryId() > 0) {
+        List<Region> regions = RegionServiceUtil.getRegions(selecteUserAddress.getCountryId());
+        for (Region region : regions) {
+            if (region.getActive()) {
+                JSONObject regionJson = JSONFactoryUtil.createJSONObject();
+                regionJson.put("regionId", region.getRegionId());
+                regionJson.put("name", region.getName());
+                regionsJson.put(regionJson);
+            }
+        }
+    }
+
+    if(createUser){
+        actionURL.setParameter("CMD", "addSystemUser");
+    }else{
+        actionURL.setParameter("CMD", "updateSystemUser");
+    }
+    
+    boolean myAccount = (user.getUserId() == selectedUser.getUserId())?true:false;
+    
+    String otpSettingValue = "0";
+    if(extendedUser.getOtpEnabled()){
+        otpSettingValue = "2";
+    }else if(!extendedUser.getOtpEnabled() && extendedUser.getOtpOverrideGroup()){
+        otpSettingValue = "1";
+    }
+    String ipBindingSettings = "0";
+    if(GetterUtil.getString(extendedUser.getStaticIps()).equals("") && extendedUser.getIpBindingFrom()==0 && extendedUser.getIpBindingOverrideGroup()){
+        ipBindingSettings = "1";
+    }else if((!GetterUtil.getString(extendedUser.getStaticIps()).equals("") || extendedUser.getIpBindingFrom()!=0)){
+        ipBindingSettings = "2";
+    }
+    
+    PortletURL renderURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+            themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    renderURL1.setParameter("CMD","changepassword");
+    renderURL1.setParameter("mvcPath", "/liferayusers/agentdetails_changepassword_form.jsp");
+    renderURL1.setWindowState(LiferayWindowState.POP_UP);
+    renderURL1.setParameter("p_u_i_d",selectedUser.getUserId()+"");
+    
+    String source = "";
+    List<String> defaultValues = new ArrayList<>();
+    try{
+        defaultValues = Arrays.asList((String[]) user.getExpandoBridge().getAttributeDefault("source"));
+        String[] sourceArray =  (String[]) selectedUser.getExpandoBridge().getAttribute("source");
+        if(sourceArray.length>0){
+            source =sourceArray[0]; 
+        }
+      }catch(Exception e){
+      }  
 %>
 
 
@@ -220,7 +275,7 @@
 					 <label><alepo-core:message key="SYSUSEREMAIL" /> <font color="red">*</font> </label>
 				</div>
 				<div class="row">
-					<input type="text" id="systemUserEmail"   name="<portlet:namespace/>email" size="30" value="<%=selectedUser.getEmailAddress() %>"  class="email required"    />
+					<input type="text" id="systemUserEmail"   name="<portlet:namespace/>emailAddress" size="30" value="<%=selectedUser.getEmailAddress() %>"  class="email required"    />
 				</div>
 			</div>
 			 <% if(createUser){ %>
@@ -257,28 +312,32 @@
 				</div>
 			</div>
 			<% } %>
-			<div class="col-md-6 pb-2 myaccount departments">
-				<%			                        
-				List<UserGroup> userGroups  = UserGroupLocalServiceUtil.getUserGroups(0, UserGroupLocalServiceUtil.getUserGroupsCount());
+			<!-- In the departments section, change the select name from userGroupsSearchContainerPrimaryKeys to department -->
+
+            <div class="col-md-6 pb-2 myaccount departments">
+            	<%
+            	List<UserGroup> userGroups = UserGroupLocalServiceUtil.getUserGroups(0, UserGroupLocalServiceUtil.getUserGroupsCount());
                 %>
-				<div class="row">
-					<label>
+            	<div class="row">
+            		<label>
                            <alepo-core:message key="SYSUSERGROUPS" />
                     </label>
-				</div>
-				<div class="row input-group" style="max-width: 97%;">
-					<select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys"  id="userGroupsSearchContainerPrimaryKeys" multiple="multiple" class="" style="max-width: 96%;" >
+            	</div>
+            	<div class="row input-group" style="max-width: 97%;">
+            		<select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys" id="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys" multiple="multiple" class="multiSelect" style="max-width: 96%;">
                            <%for (UserGroup group : userGroups) {
                               String selected = "";
                               if(userDepartementSet.contains(group.getUserGroupId())){
                               	selected = "selected=selected";
                               }
                               %>
-                           <option value="<%=group.getUserGroupId() %>" <%=selected %>><%=group.getName() %></option>
+                           <option value="<%=group.getUserGroupId() %>" optionval="<%=group.getName() %>" <%=selected %>><%=group.getName() %></option>
                            <%} %>
                     </select>
-				</div>
-			</div>
+                    <input type="hidden" name="<portlet:namespace/>department" id="<portlet:namespace/>department" />
+                    <input type="hidden" name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys_hidden" class="required" />
+            	</div>
+            </div>
 			<div class="col-md-6 pb-2 myaccount" style="display: none">
 				<%			
 				List<Group> groups  = GroupLocalServiceUtil.getGroups(0, GroupLocalServiceUtil.getGroupsCount());
@@ -310,7 +369,7 @@
 					<label><alepo-core:message key="SYSUSERLIFERAYROLEID" /><font color="red">*</font></label>
 				</div>
 				<div class="row roleIdWrapper">
-                   <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
+                   <select name="<portlet:namespace/>rolename" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
                        <%	for (String roleName : applicationRoleMap.keySet()) 
                           {	
                           	String selected = "";
@@ -319,7 +378,7 @@
                           		selected = "selected = selected";
                           	}
                           %>
-                       	<option value="<%=applicationRoleMap.get(roleName) %>" <%=selected %>><%=roleName %></option>
+                       	<option value="<%=roleName %>" <%=selected %>><%=roleName %></option>
                        <%	} %>
                    </select>
 				</div>
@@ -331,7 +390,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input id="systemUserFirstName" name="firstName" value="<%=selectedUser.getFirstName() %>" />
+					<alepo-core:input id="systemUserFirstName" name="firstName" value="<%=selectedUser.getFirstName() %>" class="required"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -351,7 +410,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input type="text"  name="lastName" value="<%=selectedUser.getLastName() %>" />
+					<alepo-core:input type="text" name="lastName" value="<%=selectedUser.getLastName() %>" class="required"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -361,7 +420,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selectedUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
+					<alepo-core:input type="text" name="mobile" value="<%=selectedUserMobile.getNumber() %>" maxlength="16" id="mobile" class="phoneNumbers required"/>
 					<%if(!createUser &&  selectedUserMobile.getNumber().isEmpty()){%>
                        	<liferay-ui:icon-help message="phoneNumber3-help" />
                     <%}%>
@@ -377,11 +436,12 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selectedUserHome.getNumber() %>"  maxlength="16" class="phoneNumbers" />
-                    <input type="hidden" name="phoneNumber1"  value="<%=selectedUserHome.getNumber() %>"  maxlength="16"/>
-                    <input type="hidden" name="<portlet:namespace/>phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
-                    <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selectedUserHome.getPhoneId() %>" />
-                    <input type="hidden" name="<portlet:namespace/>phoneExtension1"  value="0" />
+					<input type="text" id="homePhoneNumber" name="<portlet:namespace/>phonehome" value="<%=selectedUserHome.getNumber() %>" maxlength="16" class="phoneNumbers" />
+					<input type="hidden" name="<portlet:namespace/>phoneNumber1" value="<%=selectedUserHome.getNumber() %>" maxlength="16"/>
+					<input type="hidden" name="<portlet:namespace/>phoneTypeId1" value="<%=phoneTypeMap.get("personal") %>" />
+					<input type="hidden" name="<portlet:namespace/>phoneId1" value="<%=selectedUserHome.getPhoneId() %>" />
+					<input type="hidden" name="<portlet:namespace/>phoneExtension1" value="0" />
+					<input type="hidden" name="<portlet:namespace/>phonePrimary1" value="1" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -391,11 +451,11 @@
                     </label>
 				</div>
 				<div class="row">
-					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
-                        <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
-                        <input type="hidden" name="<portlet:namespace/>phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selectedUserBusiness.getPhoneId() %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneExtension2"  value="0" />
+					<input type="text" id="businessPhoneNumber" name="<portlet:namespace/>phonework" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
+					<input type="hidden" name="<portlet:namespace/>phoneNumber2" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers"/>
+					<input type="hidden" name="<portlet:namespace/>phoneTypeId2" value="<%=phoneTypeMap.get("business") %>" />
+					<input type="hidden" name="<portlet:namespace/>phoneId2" value="<%=selectedUserBusiness.getPhoneId() %>" />
+					<input type="hidden" name="<portlet:namespace/>phoneExtension2" value="0" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2 pt-4">
@@ -546,7 +606,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="systemUserAddressStreet1" value="<%=selecteUserAddress.getStreet1() %>" name="<portlet:namespace/>addressStreet1_1"/>
+					<input type="text" id="systemUserAddressStreet1" value="<%=selecteUserAddress.getStreet1() %>" name="<portlet:namespace/>address1"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -556,7 +616,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="systemUseraddressStreet2" value="<%=selecteUserAddress.getStreet2() %>" name="<portlet:namespace/>addressStreet2_1"/>
+					<input type="text" id="systemUseraddressStreet2" value="<%=selecteUserAddress.getStreet2() %>" name="<portlet:namespace/>address2"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -567,8 +627,16 @@
 				</div>
 				<div class="row">
 					<select name="<portlet:namespace/>addressCountryId1" id="<portlet:namespace/>addressCountryId1">
-                           <option value="">-- Select --</option>
-                    </select>
+						<option value="">-- Select --</option>
+						<% for (Country country : countries) { %>
+							<option value="<%= country.getCountryId() %>" 
+									<%= selecteUserAddress.getCountryId() == country.getCountryId() ? "selected" : "" %>>
+								<%= country.getName(locale) %>
+							</option>
+						<% } %>
+					</select>
+					<input type="hidden" name="<portlet:namespace/>country" id="<portlet:namespace/>countryName" 
+						   value="<%= selecteUserAddress.getCountryId() > 0 ? CountryLocalServiceUtil.getCountry(selecteUserAddress.getCountryId()).getName(locale) : "" %>" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -578,7 +646,22 @@
                     </label>
 				</div>
 				<div class="row">
-					 <select id="<portlet:namespace/>addressRegionId1"   name="<portlet:namespace/>addressRegionId1"></select>
+					<select id="<portlet:namespace/>addressRegionId1" name="<portlet:namespace/>addressRegionId1">
+						<option value="">-- Select --</option>
+						<% if (selecteUserAddress != null && selecteUserAddress.getCountryId() > 0) {
+							List<Region> regions = RegionServiceUtil.getRegions(selecteUserAddress.getCountryId());
+							for (Region region : regions) {
+								if (region.getActive()) { %>
+									<option value="<%= region.getRegionId() %>"
+											<%= selecteUserAddress.getRegionId() == region.getRegionId() ? "selected" : "" %>>
+										<%= region.getName() %>
+									</option>
+								<% }
+							}
+						} %>
+					</select>
+					<input type="hidden" name="<portlet:namespace/>state" id="<portlet:namespace/>stateName" 
+						   value="<%= selecteUserAddress.getRegionId() > 0 ? RegionServiceUtil.getRegion(selecteUserAddress.getRegionId()).getName() : "" %>" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -588,7 +671,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="addressCity1" value="<%=selecteUserAddress.getCity() %>" name="<portlet:namespace/>addressCity1"    />
+					<input type="text" id="addressCity1" value="<%=selecteUserAddress.getCity() %>" name="<portlet:namespace/>city" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -598,7 +681,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="addressZip1" value="<%=selecteUserAddress.getZip() %>" name="<portlet:namespace/>addressZip1" />
+					<input type="text" id="addressZip1" value="<%=selecteUserAddress.getZip() %>" name="<portlet:namespace/>zip" />
 				</div>
 			</div>
 			<%
@@ -644,8 +727,14 @@
             <input type="hidden" value="true" name="<portlet:namespace/>addressMailing1">
             <input type="hidden" value="<%=selecteUserAddress.getAddressId() %>" name="<portlet:namespace/>addressId1">
             <input type="hidden" value="1,2,3" name="<portlet:namespace/>phonesIndexes">
-            <input type="hidden" name="<portlet:namespace/>affiliateIndex"/>
-			<%
+            <%
+            if(!StringUtils.isEmpty(affiliateUser)) {
+            %>
+                <input type="hidden" name="<portlet:namespace/>affiliateIndex"/>
+            <%
+            }
+            %>
+            <%
                   //List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.ADDRESS);
            	      //Constant ADDRESS is removed from com.liferay.portal.model.impl.ListTypeImpl so direct value has been used here.
                   List<ListType> addressTypes = ListTypeServiceUtil.getListTypes("com.liferay.portal.kernel.model.Contact.address");
@@ -673,31 +762,103 @@
 </div>
 		
 <script type="text/javascript">
-         jQuery(
-         	function () {
-         		new Liferay.DynamicSelect(
-         			[
-         				{
-         					select: "<portlet:namespace/>addressCountryId1",
-         					selectId: "countryId",
-         					selectDesc: "nameCurrentValue",
-         					selectVal: "<%=selecteUserAddress.getCountryId() %>",
-         					selectData: Liferay.Address.getCountries
-         				},
-         				{
-         					select: "<portlet:namespace/>addressRegionId1",
-         					selectId: "regionId",
-         					selectDesc: "name",
-         					selectVal: "<%=selecteUserAddress.getRegionId() %>",
-         					selectData: Liferay.Address.getRegions
-         				}
-         			]
-         		);
-         	}
-         );
-</script>
+// Initialize dropdowns when document is ready
+$(document).ready(function() {
+    // Cache jQuery selectors
+    var countrySelect = $('#<portlet:namespace/>addressCountryId1');
+    var regionSelect = $('#<portlet:namespace/>addressRegionId1');
+    var countryNameInput = $('#<portlet:namespace/>countryName');
+    var stateNameInput = $('#<portlet:namespace/>stateName');
+    
+    // Handle country change
+    countrySelect.on('change', function() {
+        var selectedOption = $(this).find('option:selected');
+        countryNameInput.val(selectedOption.text());
+        
+        // Reset region dropdown
+        regionSelect.empty().append('<option value="">-- Select --</option>');
+        stateNameInput.val('');
+        
+        var countryId = $(this).val();
+        if (countryId) {
+            Liferay.Service(
+                '/region/get-regions',
+                {
+                    countryId: parseInt(countryId),
+                    active: true
+                },
+                function(regions) {
+                    if (regions && regions.length > 0) {
+                        regions.forEach(function(region) {
+                            if (region.active) {
+                                $('<option>')
+                                    .val(region.regionId)
+                                    .text(region.name)
+                                    .appendTo(regionSelect);
+                            }
+                        });
+                        
+                        // Set the previously selected region if it exists
+                        var selectedRegionId = '<%= selecteUserAddress.getRegionId() %>';
+                        if (selectedRegionId > 0) {
+                            regionSelect.val(selectedRegionId);
+                            var selectedRegionText = regionSelect.find('option:selected').text();
+                            stateNameInput.val(selectedRegionText);
+                        }
+                    }
+                }
+            );
+        }
+    });
+    
+    // Handle region change
+    regionSelect.on('change', function() {
+        var selectedOption = $(this).find('option:selected');
+        stateNameInput.val(selectedOption.text() || '');
+    });
+    
+    // Trigger initial country change if a country is selected
+    if (countrySelect.val()) {
+        countrySelect.trigger('change');
+    }
+});
 
-<script type="text/javascript">
+// Add the missing showHideIPRange function
+function showHideIPRange(ipCriteria, ipBindingSettings) {
+    if (ipBindingSettings == '2') {
+        if (ipCriteria == 'STATICIP') {
+            $('#ipstaticval').show();
+            $('#ipfromval').hide();
+            $('#iptoval').hide();
+        } else if (ipCriteria == 'IPRANGE') {
+            $('#ipstaticval').hide();
+            $('#ipfromval').show();
+            $('#iptoval').show();
+        }
+    } else {
+        $('#ipstaticval').hide();
+        $('#ipfromval').hide();
+        $('#iptoval').hide();
+    }
+}
+
+// Initialize IP binding settings
+$(document).ready(function() {
+    var ipCriteria = $('#ipcriteria').val();
+    var ipBindingSettings = $('#ipBindingSettings').val();
+    showHideIPRange(ipCriteria, ipBindingSettings);
+    
+    // Handle IP criteria change
+    $('#ipcriteria').on('change', function() {
+        showHideIPRange($(this).val(), $('#ipBindingSettings').val());
+    });
+    
+    // Handle IP binding settings change
+    $('#ipBindingSettings').on('change', function() {
+        showHideIPRange($('#ipcriteria').val(), $(this).val());
+    });
+});
+
 var isAffiliateLoggedIn='<%=isAffiliateLoggedIn %>';
 function resetFormLater(){
 	setTimeout(function(){
@@ -772,23 +933,60 @@ function resetFormLater(){
 		});
 		
 		updatePhoneNumbers();
+		
+		// Initialize multiSelect for departments
+		$("#<portlet:namespace/>userGroupsSearchContainerPrimaryKeys").multiSelect({ 
+			oneOrMoreSelected: '*',
+			showTooltip: true,
+			noneSelected: 'Select options',
+			selectedList: true,
+			selectedText: function(numChecked, numTotal, checkedItems) {
+				return numChecked + ' departments selected';
+			},
+			onSelect: function() {
+				updateDepartmentValues();
+			},
+			onDeselect: function() {
+				updateDepartmentValues();
+			},
+			onCreate: function() {
+				// Copy optionval to the generated checkboxes
+				var select = $("#<portlet:namespace/>userGroupsSearchContainerPrimaryKeys");
+				select.find("option").each(function() {
+					var value = $(this).val();
+					var optionval = $(this).attr("optionval");
+					$(".multiSelectOptions input[value='" + value + "']").attr("optionval", optionval);
+				});
+				updateDepartmentValues();
+			}
+		});
+		
+		// Initial update of department values
+		updateDepartmentValues();
 	});
 	function updatePhoneNumbers()
 	{
-		if('<%=selectedUserHome.getNumber() %>' == "0")
-			{
-				$("#homePhoneNumber").val("");
-			}
-		else{
-				$("#homePhoneNumber").val('<%=selectedUserHome.getNumber() %>');
-			}
-		if('<%=selectedUserBusiness.getNumber() %>' == "0")
-			{
-				$("#businessPhoneNumber").val("");
-			}
-		else{
-				$("#businessPhoneNumber").val('<%=selectedUserBusiness.getNumber() %>');
-			}
+		if('<%=selectedUserHome.getNumber() %>' == "0") {
+			$("#homePhoneNumber").val("");
+			$("[name=<portlet:namespace/>phonehome]").val("");
+			$("[name=<portlet:namespace/>phoneNumber1]").val("0");
+		} else {
+			var homePhone = '<%=selectedUserHome.getNumber() %>';
+			$("#homePhoneNumber").val(homePhone);
+			$("[name=<portlet:namespace/>phonehome]").val(homePhone);
+			$("[name=<portlet:namespace/>phoneNumber1]").val(homePhone);
+		}
+		
+		if('<%=selectedUserBusiness.getNumber() %>' == "0") {
+			$("#businessPhoneNumber").val("");
+			$("[name=<portlet:namespace/>phonework]").val("");
+			$("[name=<portlet:namespace/>phoneNumber2]").val("0");
+		} else {
+			var workPhone = '<%=selectedUserBusiness.getNumber() %>';
+			$("#businessPhoneNumber").val(workPhone);
+			$("[name=<portlet:namespace/>phonework]").val(workPhone);
+			$("[name=<portlet:namespace/>phoneNumber2]").val(workPhone);
+		}
 	}
 	function enableDisableOTP(val){
 		if(val=='0'){
@@ -818,74 +1016,67 @@ function resetFormLater(){
 		}
 		showHideIPRange($("#ipcriteria").val(),val);
 	}
-	function showHideIPRange(val,enableDisabelFlag){
-		    $("#ipBindingTo,#ipBindingFrom,#staticIps").html("");	
-			$("[name=<portlet:namespace/>ipBindingFrom],[name=<portlet:namespace/>ipBindingTo],[name=<portlet:namespace/>staticIps]").removeClass("required");	
-			if(val == 'STATICIP'){
-				//$("#ipstaticval").show();
-				$("#iptoval").hide();
-				$("#ipfromval").hide();
-				if(enableDisabelFlag=='2'){
-					$("#staticIps").html("<font color=\"red\">*</font>");
-					$("[name=<portlet:namespace/>staticIps]").addClass("required");
-				}
-			}else{
-				$("#ipstaticval").hide();
-				$("#iptoval").show();
-				$("#ipfromval").show();
-				if(enableDisabelFlag=='2'){
-					$("#ipBindingTo,#ipBindingFrom").html("<font color=\"red\">*</font>");
-					$("[name=<portlet:namespace/>ipBindingFrom],[name=<portlet:namespace/>ipBindingTo]").addClass("required");
-				}
-			}
-			if(enableDisabelFlag!='2'){
-				$("[name=<portlet:namespace/>staticIps]").val("");
-				$("[name=<portlet:namespace/>ipBindingFromField]").val("");
-				$("[name=<portlet:namespace/>ipBindingToIdField]").val("");
-			}
-	}
 	
 	 function saveCustomerForm(){
-		//update values of multiselect	
-	 
-		 $(".populateIpAddress").each(function(){
-			 if($(this).val()!=""){
+		//update values of multiselect
+		$(".populateIpAddress").each(function(){
+			if($(this).val()!=""){
 				$("[name="+$(this).attr("id")+"]").val("[ip]"+$(this).val());		
-			 }
-		 }); 		 
-		 $(".checkboxField").each(function(){
-				if($(this).is(":checked")){
-					$("[name="+$(this).attr("id")+"]").val("true");	
-				}else{
-					$("[name="+$(this).attr("id")+"]").val("false");
-				}			 
-		 });
-		 $("[name=<portlet:namespace/>staticIps]").removeAttr("disabled");
-		 //set phoneindexes
-		 var phoneIndexes = [];
-
-		if ($.trim($("#homePhoneNumber").val()) == "") {
-			$("[name=phoneNumber1]").val("0");
-
+			}
+		}); 		 
+		
+		$(".checkboxField").each(function(){
+			if($(this).is(":checked")){
+				$("[name="+$(this).attr("id")+"]").val("true");	
+			}else{
+				$("[name="+$(this).attr("id")+"]").val("false");
+			}			 
+		});
+		
+		$("[name=<portlet:namespace/>staticIps]").removeAttr("disabled");
+		
+		// Handle phones
+		var homePhone = $.trim($("#homePhoneNumber").val());
+		if (homePhone == "") {
+			$("[name=<portlet:namespace/>phoneNumber1]").val("0");
+			$("[name=<portlet:namespace/>phonehome]").val("");
 		} else {
-			$("[name=phoneNumber1]").val($("#homePhoneNumber").val());
+			$("[name=<portlet:namespace/>phoneNumber1]").val(homePhone);
+			$("[name=<portlet:namespace/>phonehome]").val(homePhone);
 		}
-		phoneIndexes.push("1");
 		
-		if ($.trim($("#businessPhoneNumber").val()) == "") {
+		var workPhone = $.trim($("#businessPhoneNumber").val());
+		if (workPhone == "") {
 			$("[name=<portlet:namespace/>phoneNumber2]").val("0");
-	 	} else {
-			$("[name=<portlet:namespace/>phoneNumber2]").val($("#businessPhoneNumber").val());
+			$("[name=<portlet:namespace/>phonework]").val("");
+		} else {
+			$("[name=<portlet:namespace/>phoneNumber2]").val(workPhone);
+			$("[name=<portlet:namespace/>phonework]").val(workPhone);
 		}
-		phoneIndexes.push("2");
 		
-		if ($.trim($("[name=<portlet:namespace/>phoneNumber3]").val()) != "") {
-			phoneIndexes.push("3");
-		}
-		$("[name=<portlet:namespace/>phonesIndexes]").val(phoneIndexes);
+		// Update country and state names
+       var countrySelect = $("#<portlet:namespace/>addressCountryId1")[0];
+       var stateSelect = $("#<portlet:namespace/>addressRegionId1")[0];
+
+       if (countrySelect && countrySelect.selectedIndex > 0) {
+           var selectedCountry = countrySelect.options[countrySelect.selectedIndex];
+           if (selectedCountry && selectedCountry.text !== "-- Select --") {
+               $("#<portlet:namespace/>countryName").val(selectedCountry.text);
+           }
+       }
+
+       if (stateSelect && stateSelect.selectedIndex > 0) {
+           var selectedState = stateSelect.options[stateSelect.selectedIndex];
+           if (selectedState && selectedState.text !== "-- Select --") {
+               $("#<portlet:namespace/>stateName").val(selectedState.text);
+           }
+       }
+
+		// Final update of department values before submit
+		updateDepartmentValues();
 		
-		 return true;
-	 }
+		return true;
+	}
 
   	function onSuccessExecute(data)
 	{
@@ -958,6 +1149,21 @@ function resetFormLater(){
 			});		 
 		}
 	}
+
+	function updateDepartmentValues() {
+		var selectedNames = [];
+		
+		// Get selected department names from the rendered checkboxes
+		$(".multiSelectOptions label.checked input[type='checkbox']").not('.selectAll').each(function() {
+			var optionval = $(this).attr('optionval');
+			if (optionval) {
+				selectedNames.push(optionval);
+			}
+		});
+		
+		// Set the department names
+		$("[name='<portlet:namespace/>department']").val(selectedNames.join(","));
+	}
 </script>
 <style type="text/css">
 	#otpmethodnotification .portlet-msg-success,#ipbidningmethodnotification .portlet-msg-success{
@@ -970,3 +1176,106 @@ function resetFormLater(){
 		float:left;		
 	}
 </style>
+
+<input type="hidden" name="<portlet:namespace/>addressTypeId1" value="<%=addressTypes.get(0).getListTypeId() %>" />
+<input type="hidden" name="<portlet:namespace/>addressPrimary1" value="1" />
+<input type="hidden" name="<portlet:namespace/>addressMailing1" value="1" />
+
+<aui:script>
+$(document).ready(function() {
+    // Cache jQuery selectors
+    var countrySelect = $('#<portlet:namespace/>addressCountryId1');
+    var regionSelect = $('#<portlet:namespace/>addressRegionId1');
+    var countryNameInput = $('#<portlet:namespace/>countryName');
+    var stateNameInput = $('#<portlet:namespace/>stateName');
+    
+    // Handle country change
+    countrySelect.on('change', function() {
+        var selectedOption = $(this).find('option:selected');
+        countryNameInput.val(selectedOption.text());
+        
+        // Reset region dropdown
+        regionSelect.empty().append('<option value="">-- Select --</option>');
+        stateNameInput.val('');
+        
+        var countryId = $(this).val();
+        if (countryId) {
+            Liferay.Service(
+                '/region/get-regions',
+                {
+                    countryId: parseInt(countryId),
+                    active: true
+                },
+                function(regions) {
+                    if (regions && regions.length > 0) {
+                        regions.forEach(function(region) {
+                            if (region.active) {
+                                $('<option>')
+                                    .val(region.regionId)
+                                    .text(region.name)
+                                    .appendTo(regionSelect);
+                            }
+                        });
+                        
+                        // Set the previously selected region if it exists
+                        var selectedRegionId = '<%= selecteUserAddress.getRegionId() %>';
+                        if (selectedRegionId > 0) {
+                            regionSelect.val(selectedRegionId);
+                            var selectedRegionText = regionSelect.find('option:selected').text();
+                            stateNameInput.val(selectedRegionText);
+                        }
+                    }
+                }
+            );
+        }
+    });
+    
+    // Handle region change
+    regionSelect.on('change', function() {
+        var selectedOption = $(this).find('option:selected');
+        stateNameInput.val(selectedOption.text() || '');
+    });
+    
+    // Trigger initial country change if a country is selected
+    if (countrySelect.val()) {
+        countrySelect.trigger('change');
+    }
+});
+
+// Add the missing showHideIPRange function
+function showHideIPRange(ipCriteria, ipBindingSettings) {
+    if (ipBindingSettings == '2') {
+        if (ipCriteria == 'STATICIP') {
+            $('#ipstaticval').show();
+            $('#ipfromval').hide();
+            $('#iptoval').hide();
+        } else if (ipCriteria == 'IPRANGE') {
+            $('#ipstaticval').hide();
+            $('#ipfromval').show();
+            $('#iptoval').show();
+        }
+    } else {
+        $('#ipstaticval').hide();
+        $('#ipfromval').hide();
+        $('#iptoval').hide();
+    }
+}
+
+// Initialize IP binding settings
+$(document).ready(function() {
+    var ipCriteria = $('#ipcriteria').val();
+    var ipBindingSettings = $('#ipBindingSettings').val();
+    showHideIPRange(ipCriteria, ipBindingSettings);
+    
+    // Handle IP criteria change
+    $('#ipcriteria').on('change', function() {
+        showHideIPRange($(this).val(), $('#ipBindingSettings').val());
+    });
+    
+    // Handle IP binding settings change
+    $('#ipBindingSettings').on('change', function() {
+        showHideIPRange($('#ipcriteria').val(), $(this).val());
+    });
+});
+</aui:script>
+

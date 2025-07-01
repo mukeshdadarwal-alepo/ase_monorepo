@@ -173,18 +173,22 @@
     formatSettings.put("timeFormat", "");
     formatSettings.put("currencyFormat", "");
     formatSettings.put("selectedLanguage", "en_US");
-    formatSettings.put("selectedCurrency", "USD");
-    formatSettings.put("selectedTimeZone", "Pacific/Midway");
+    formatSettings.put("selectedCurrency", "");
+    formatSettings.put("selectedTimeZone", "");
     
     try {
         String queryStr = SqlQueriesUtil.getInstance().getQuery("TENANT_FORMAT_SETTINGS");
         queryStr = queryStr.replace("WHERE_CLAUSE", "companyId=" + recId);
-        
         List<Object> dbFormatSettings = CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null);
         if (dbFormatSettings != null && !dbFormatSettings.isEmpty()) {
             formatSettings.put("dateFormat", (String)dbFormatSettings.get(0));
             formatSettings.put("timeFormat", (String)dbFormatSettings.get(1));
+            if (recId == 0 && ! Boolean.parseBoolean(PropsUtil.get("legacy.application"))) {
+                formatSettings.put("dateFormat", "dd-MM-yyyy");
+                formatSettings.put("timeFormat", "");
+            }
             formatSettings.put("currencyFormat", (String)dbFormatSettings.get(2));
+            formatSettings.put("selectedCurrency", (String)dbFormatSettings.get(3));
         }
     } catch (Exception ex) {
     	logger.info("Could not retrieve format settings: " + ex.getMessage());
@@ -192,6 +196,8 @@
     
     Set<Locale> supportedLocales = LanguageUtil.getSupportedLocales();
     request.setAttribute("supportedLocales", supportedLocales);
+    Map<String, String> availableCurrenciesMap = ConfUtil.getInstance().getKeyValues("[AvailableCurrencies]", "admin.conf");
+    request.setAttribute("availableCurrenciesMap", availableCurrenciesMap);
     
     if (recId == 0) {
         actionURL.setParameter("CMD", "addTenant");
@@ -296,7 +302,7 @@
                                     </alepo-core:span>
                                 </div>
                                 <div class="row">
-                                    <alepo-core:input id="webId" name="webId" maxchars="75" class="form-control required" />
+                                    <alepo-core:input id="webId" name="webId" maxchars="75" class="form-control required" pattern="[a-zA-Z0-9]+" title="Invalid format: Only alphanumeric values are allowed." />
                                 </div>
                             </c:otherwise>
                         </c:choose>
@@ -383,7 +389,10 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="dateFormat" maxchars="20" class="form-control required" value="${dateFormat}" />
+                            <select name="dateFormat" class="form-control required">
+                                <option value="dd-MM-yyyy" <c:if test="${dateFormat eq 'dd-MM-yyyy'}">selected</c:if>>dd-MM-yyyy</option>
+                                <option value="dd-MMM-yyyy" <c:if test="${dateFormat eq 'dd-MMM-yyyy'}">selected</c:if>>dd-MMM-yyyy</option>
+                            </select>
                         </div>
                     </alepo-core:div>
                     
@@ -394,7 +403,10 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="timeFormat" maxchars="20" class="form-control" value="${timeFormat}" />
+                            <select name="timeFormat" class="form-control">
+                                <option value="" <c:if test="${timeFormat eq ''}">selected</c:if>></option>
+                                <option value="HH:mm:ss" <c:if test="${timeFormat eq 'HH:mm:ss'}">selected</c:if>>HH:mm:ss</option>
+                            </select>
                         </div>
                     </alepo-core:div>
                     
@@ -434,22 +446,11 @@
                         </div>
                         <div class="row">
                             <select name="selectedCurrency" id="selectedCurrency" class="form-control required">
-                                <option value="USD" <c:if test="${selectedCurrency eq 'USD'}">selected</c:if>>United States - USD</option>
-                                <option value="EUR" <c:if test="${selectedCurrency eq 'EUR'}">selected</c:if>>European Union - EUR</option>
-                                <option value="GBP" <c:if test="${selectedCurrency eq 'GBP'}">selected</c:if>>United Kingdom - GBP</option>
-                                <option value="JPY" <c:if test="${selectedCurrency eq 'JPY'}">selected</c:if>>Japan - JPY</option>
-                                <option value="AUD" <c:if test="${selectedCurrency eq 'AUD'}">selected</c:if>>Australia - AUD</option>
-                                <option value="CAD" <c:if test="${selectedCurrency eq 'CAD'}">selected</c:if>>Canada - CAD</option>
-                                <option value="CHF" <c:if test="${selectedCurrency eq 'CHF'}">selected</c:if>>Switzerland - CHF</option>
-                                <option value="CNY" <c:if test="${selectedCurrency eq 'CNY'}">selected</c:if>>China - CNY</option>
-                                <option value="HKD" <c:if test="${selectedCurrency eq 'HKD'}">selected</c:if>>Hong Kong - HKD</option>
-                                <option value="NZD" <c:if test="${selectedCurrency eq 'NZD'}">selected</c:if>>New Zealand - NZD</option>
-                                <option value="SEK" <c:if test="${selectedCurrency eq 'SEK'}">selected</c:if>>Sweden - SEK</option>
-                                <option value="KRW" <c:if test="${selectedCurrency eq 'KRW'}">selected</c:if>>South Korea - KRW</option>
-                                <option value="SGD" <c:if test="${selectedCurrency eq 'SGD'}">selected</c:if>>Singapore - SGD</option>
-                                <option value="NOK" <c:if test="${selectedCurrency eq 'NOK'}">selected</c:if>>Norway - NOK</option>
-                                <option value="MXN" <c:if test="${selectedCurrency eq 'MXN'}">selected</c:if>>Mexico - MXN</option>
-                                <option value="INR" <c:if test="${selectedCurrency eq 'INR'}">selected</c:if>>India - INR</option>
+                                <c:forEach items="${availableCurrenciesMap}" var="currency">
+                                    <option value="${currency.key}" <c:if test="${selectedCurrency eq currency.key}">selected</c:if>>
+                                        ${currency.key}
+                                    </option>
+                                </c:forEach>
                             </select>
                         </div>
                     </alepo-core:div>
@@ -461,7 +462,10 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="currencyFormat" maxchars="20" class="form-control required" value="${currencyFormat}" />
+                            <select name="currencyFormat" class="form-control required">
+                                <option value="#0.00" <c:if test="${currencyFormat eq '#0.00'}">selected</c:if>>#0.00</option>
+                                <option value="#0.0000" <c:if test="${currencyFormat eq '#0.0000'}">selected</c:if>>#0.0000</option>
+                            </select>
                         </div>
                     </alepo-core:div>
                     
@@ -641,7 +645,7 @@
             $('#webId').on('input', function() {
                 var webId = $(this).val();
                 if(webId) {
-                    $('#virtualHost').val(webId + '.alepo.com');
+                    $('#virtualHost').val(webId + '.bss.alepo.com');
                     $('#mx').val(webId + '.com');
                 } else {
                     $('#virtualHost').val('');
@@ -667,10 +671,6 @@
             $('#hiddenRegionId').val(regionId);
         });
         
-        $('#selectedCurrency').change(function() {
-            updateCurrencyFormat($(this).val());
-        });
-        
         jQuery('#save-button').on('click', function() {
             if (jQuery('#alepo-tenant-fm').valid()) {
                 showLoadingOverlay();
@@ -678,10 +678,6 @@
         });
     }
 })(jQuery);
-
-function updateCurrencyFormat(currency) {
-    $('input[name="currencyFormat"]').val('#,##0.00');
-}
 
 function getEditUrl(pKey) {
     var url = "<%=editURL%>";
@@ -697,7 +693,6 @@ function resetForm(formId) {
     jQuery('#webId').trigger('input');
     $('#hiddenCountryId').val('');
     $('#hiddenRegionId').val('');
-    updateCurrencyFormat('USD');
 }
 
 function setState(countryId) {
@@ -722,7 +717,6 @@ function setState(countryId) {
         countryId);
 }
 
-
 function onSuccessExecute(data) {
     hideLoadingOverlay();
     
@@ -744,6 +738,5 @@ function showLoadingOverlay() {
 function hideLoadingOverlay() {
     jQuery('#loadingOverlay').css('display', 'none');
 }
-
 
 </script>
