@@ -59,6 +59,7 @@ CREATE TABLE webhook_config (
   async smallint(6) DEFAULT NULL COMMENT 'Flag indicating if webhook should execute asynchronously',
   secret varchar(1045) DEFAULT NULL COMMENT 'Secret key for webhook authentication/validation',
   httpBody varchar(4096) DEFAULT NULL COMMENT 'HTTP request body content for webhook',
+  serviceTags VARCHAR(1024) DEFAULT NULL COMMENT 'Comma-separated list of service tags for filtering webhooks',
   PRIMARY KEY (webhookConfigId) USING BTREE,
   UNIQUE KEY IDX_WEBHOOK_CONFIG_UNIQUE (companyId, eventType, httpMethod, executionOrder) USING BTREE
 );
