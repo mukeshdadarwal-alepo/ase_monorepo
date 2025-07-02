@@ -212,7 +212,7 @@ public class SelfcareService {
         
         // Add "source":"alepo" to the output
         outputObj.put("source", "alepo");
-        
+        outputObj.put("defaultCommunity",companyId+"ISP");
         // Update company-specific fields
         outputObj.put("virtualHost", virtualHost);
         outputObj.put("mailDomain", mailDomain);
