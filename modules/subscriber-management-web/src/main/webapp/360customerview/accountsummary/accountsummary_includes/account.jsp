@@ -688,7 +688,6 @@
 				</alepo-core:div>
 
 				<alepo-core:div dependson="enableSelfCareAccess" id="enableSelfCareAccess">
-				<%=isShowable("enableSelfCareAccess") %>
                     <div class="row nowrap pb-2 mb-1"  id="block1_enableSelfCareAccess">
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
                             <label class="pull-text-right"><liferay-ui:message key="ENABLE_SELF_CARE_ACCESS" /></label>
