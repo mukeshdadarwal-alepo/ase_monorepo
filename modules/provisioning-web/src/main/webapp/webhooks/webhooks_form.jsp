@@ -575,6 +575,19 @@ function openSchemaTable() {
 				</alepo-core:div>
 
                 <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row" dependson="serviceTags">
+                        <label>
+                            <liferay-ui:message key="service-tags-filter" />
+                        </label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="serviceTags">
+                        <alepo-core:textarea id="serviceTags" name="serviceTags" class="form-control" rows="3" cols="35" 
+                            placeholder="Enter comma-separated service tags (e.g., 4GCellular,WiFi). Leave empty to trigger for all services."
+                            maxlength="2048"><%= Validator.isNotNull(webhookConfig.getServiceTags()) ? webhookConfig.getServiceTags() : "" %></alepo-core:textarea>
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row" dependson="secret">
                         <label><liferay-ui:message key="Secret" /> <font color="red">*</font></label>
                     </alepo-core:div>
