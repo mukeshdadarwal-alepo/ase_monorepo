@@ -44,7 +44,6 @@ public class FFMRestCallFacade
     private ProvisioningTargets provisioningTarget = null;
     private String operation = StringPool.BLANK;
 
-
     /**
      * Initializes a new instance of the FFMRestCallFacade with the given configuration.
      * This constructor takes a configuration string which typically contains information

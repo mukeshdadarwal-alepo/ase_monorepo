@@ -52,7 +52,6 @@ public class ExternalAPIMethodCallFacade
     private AlepoRESTClient alepoRest = null;
     private ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
 
-
     /**
      * Constructs a new instance of ExternalAPIMethodCallFacade, initializing it with the
      * specified external system. This constructor ensures that the provided external

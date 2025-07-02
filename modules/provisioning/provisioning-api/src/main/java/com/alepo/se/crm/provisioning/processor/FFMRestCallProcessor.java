@@ -28,7 +28,6 @@ public class FFMRestCallProcessor extends RequestProcessorAbstract
 
     private String configurationString = StringPool.BLANK;
 
-
     /**
      * Constructs a new FFMRestCallProcessor with the specified configuration parameter.
      * This constructor initializes the processor with necessary configuration details

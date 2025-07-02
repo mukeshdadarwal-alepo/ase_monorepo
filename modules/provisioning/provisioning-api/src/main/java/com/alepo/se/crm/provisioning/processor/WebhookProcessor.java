@@ -39,7 +39,6 @@ public class WebhookProcessor extends GenericEntityProcessor
     private static final String HEADER_TYPE = "header";
     private static final String BODY_TYPE = "body";
 
-
     /**
      * Constructor for the WebhookProcessor
      */

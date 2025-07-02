@@ -25,7 +25,6 @@ public class EventMessage implements Serializable, JSONSerializable
     private Map<String, Object> modelData;
     private String modelName;
 
-
     public EventMessage()
     {
         this.eventTime = new Date();

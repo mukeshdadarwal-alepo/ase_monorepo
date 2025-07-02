@@ -114,7 +114,8 @@ create table webhook_config (
 	httpMethod VARCHAR(75) null,
 	active BOOLEAN,
 	secret VARCHAR(75) null,
-	httpBody VARCHAR(75) null
+	httpBody VARCHAR(75) null,
+	serviceTags VARCHAR(75) null
 );
 
 create table webhook_parameter (

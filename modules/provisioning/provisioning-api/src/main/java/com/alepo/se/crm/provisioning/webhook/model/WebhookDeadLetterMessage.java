@@ -3,109 +3,155 @@ package com.alepo.se.crm.provisioning.webhook.model;
 import java.util.Date;
 import java.util.Map;
 
+
 /**
- * Model class for webhook messages that failed delivery and are stored in the
- * dead letter queue.
+ * Model class for webhook messages that failed delivery and are stored in the dead letter
+ * queue.
  */
-public class WebhookDeadLetterMessage {
-	private long webhookConfigId;
-	private String url;
-	private String method;
-	private String body;
-	private Map<String, String> headers;
-	private int responseCode;
-	private String response;
-	private String failureReason;
-	private Date lastAttemptTime;
-	private int retryCount;
-	private Date nextRetryTime;
+public class WebhookDeadLetterMessage
+{
 
-	// Getters and Setters
-	public long getWebhookConfigId() {
-		return webhookConfigId;
-	}
+    private long webhookConfigId;
+    private String url;
+    private String method;
+    private String body;
+    private Map<String, String> headers;
+    private int responseCode;
+    private String response;
+    private String failureReason;
+    private Date lastAttemptTime;
+    private int retryCount;
+    private Date nextRetryTime;
 
-	public void setWebhookConfigId(long webhookConfigId) {
-		this.webhookConfigId = webhookConfigId;
-	}
+    // Getters and Setters
+    public long getWebhookConfigId()
+    {
+        return webhookConfigId;
+    }
 
-	public String getUrl() {
-		return url;
-	}
 
-	public void setUrl(String url) {
-		this.url = url;
-	}
+    public void setWebhookConfigId(long webhookConfigId)
+    {
+        this.webhookConfigId = webhookConfigId;
+    }
 
-	public String getMethod() {
-		return method;
-	}
 
-	public void setMethod(String method) {
-		this.method = method;
-	}
+    public String getUrl()
+    {
+        return url;
+    }
 
-	public String getBody() {
-		return body;
-	}
 
-	public void setBody(String body) {
-		this.body = body;
-	}
+    public void setUrl(String url)
+    {
+        this.url = url;
+    }
 
-	public Map<String, String> getHeaders() {
-		return headers;
-	}
 
-	public void setHeaders(Map<String, String> headers) {
-		this.headers = headers;
-	}
+    public String getMethod()
+    {
+        return method;
+    }
 
-	public int getResponseCode() {
-		return responseCode;
-	}
 
-	public void setResponseCode(int responseCode) {
-		this.responseCode = responseCode;
-	}
+    public void setMethod(String method)
+    {
+        this.method = method;
+    }
 
-	public String getResponse() {
-		return response;
-	}
 
-	public void setResponse(String response) {
-		this.response = response;
-	}
+    public String getBody()
+    {
+        return body;
+    }
 
-	public String getFailureReason() {
-		return failureReason;
-	}
 
-	public void setFailureReason(String failureReason) {
-		this.failureReason = failureReason;
-	}
+    public void setBody(String body)
+    {
+        this.body = body;
+    }
 
-	public Date getLastAttemptTime() {
-		return lastAttemptTime;
-	}
 
-	public void setLastAttemptTime(Date lastAttemptTime) {
-		this.lastAttemptTime = lastAttemptTime;
-	}
+    public Map<String, String> getHeaders()
+    {
+        return headers;
+    }
 
-	public int getRetryCount() {
-		return retryCount;
-	}
 
-	public void setRetryCount(int retryCount) {
-		this.retryCount = retryCount;
-	}
+    public void setHeaders(Map<String, String> headers)
+    {
+        this.headers = headers;
+    }
 
-	public Date getNextRetryTime() {
-		return nextRetryTime;
-	}
 
-	public void setNextRetryTime(Date nextRetryTime) {
-		this.nextRetryTime = nextRetryTime;
-	}
+    public int getResponseCode()
+    {
+        return responseCode;
+    }
+
+
+    public void setResponseCode(int responseCode)
+    {
+        this.responseCode = responseCode;
+    }
+
+
+    public String getResponse()
+    {
+        return response;
+    }
+
+
+    public void setResponse(String response)
+    {
+        this.response = response;
+    }
+
+
+    public String getFailureReason()
+    {
+        return failureReason;
+    }
+
+
+    public void setFailureReason(String failureReason)
+    {
+        this.failureReason = failureReason;
+    }
+
+
+    public Date getLastAttemptTime()
+    {
+        return lastAttemptTime;
+    }
+
+
+    public void setLastAttemptTime(Date lastAttemptTime)
+    {
+        this.lastAttemptTime = lastAttemptTime;
+    }
+
+
+    public int getRetryCount()
+    {
+        return retryCount;
+    }
+
+
+    public void setRetryCount(int retryCount)
+    {
+        this.retryCount = retryCount;
+    }
+
+
+    public Date getNextRetryTime()
+    {
+        return nextRetryTime;
+    }
+
+
+    public void setNextRetryTime(Date nextRetryTime)
+    {
+        this.nextRetryTime = nextRetryTime;
+    }
 }

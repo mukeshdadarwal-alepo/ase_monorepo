@@ -119,6 +119,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="active" type="com.liferay.portal.dao.orm.hibernate.BooleanType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="secret" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="httpBody" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="serviceTags" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 	</class>
 	<class name="com.alepo.se.crm.provisioning.model.impl.WebhookExecutionLogImpl" table="WebhookExecutionLog">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="executionLogId" type="long">

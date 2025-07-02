@@ -10,7 +10,6 @@ public class WebhookResult
     private int responseCode;
     private String response;
 
-
     public boolean isSuccess()
     {
         return success;

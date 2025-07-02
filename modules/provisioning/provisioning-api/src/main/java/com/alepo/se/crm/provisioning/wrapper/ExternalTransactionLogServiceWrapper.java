@@ -32,7 +32,6 @@ public class ExternalTransactionLogServiceWrapper extends ExternalTransactionLog
     private static final Log _logger = LogFactoryUtil.getLog(ExternalTransactionLogServiceWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "ExternalTransactionLog entity does not belong to the current company";
 
-
     public ExternalTransactionLogServiceWrapper()
     {
         super(null);

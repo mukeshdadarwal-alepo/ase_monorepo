@@ -88,7 +88,6 @@ public class ScriptExecutor
     String scriptFilePath;
     Date currentDate;
 
-
     /**
      * Constructs a new ScriptExecutor with the specified file name. This constructor
      * initializes the ScriptExecutor with a script file, setting up the necessary
@@ -449,7 +448,6 @@ public class ScriptExecutor
         private long lastModified;
         private Script script;
 
-
         /**
          * Gets the timestamp of the last modification of the script.
          *
@@ -521,7 +519,6 @@ public class ScriptExecutor
             return instance;
         }
     }
-
 
     /**
      * Retrieves a list of data store entities that require post-processing based on the

@@ -25,7 +25,6 @@ public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
 
     private static final long serialVersionUID = 1L;
 
-
     /**
      * The method add, attempts to append a provisioning command to the list of
      * provisioning operations. It ensures that the list maintains a valid state after the

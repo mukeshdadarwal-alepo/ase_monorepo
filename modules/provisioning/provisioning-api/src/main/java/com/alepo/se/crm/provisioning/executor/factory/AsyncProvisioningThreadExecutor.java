@@ -38,7 +38,6 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     TokenThreadObject tokenThreadObject;
     private ServiceContext serviceContext;
 
-
     /**
      * Constructs an AsyncProvisioningThreadExecutor with the specified list of
      * provisioning commands, request identifier, and token thread object. This
@@ -49,7 +48,7 @@ public class AsyncProvisioningThreadExecutor implements Runnable
      * @param requestId The unique identifier for the provisioning request.
      * @param tokenThreadObject The token object that manages thread synchronization and
      *            state.
-     * @param serviceContext 
+     * @param serviceContext
      *
      * @AIGeneratedComment.
      */

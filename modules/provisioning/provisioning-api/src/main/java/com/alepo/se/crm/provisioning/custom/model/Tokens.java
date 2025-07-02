@@ -19,7 +19,6 @@ public class Tokens
     private String ratingTokens = StringPool.BLANK;
     private String subscriptionTokens = StringPool.BLANK;
 
-
     /**
      * Retrieves the priority tokens associated with this instance. Priority tokens are
      * typically used to determine the precedence of certain operations or services.
@@ -48,7 +47,6 @@ public class Tokens
     }
 
     private String priorityTokens = StringPool.BLANK;
-
 
     /**
      * Constructs a new Tokens instance with specified values for rating, subscription,

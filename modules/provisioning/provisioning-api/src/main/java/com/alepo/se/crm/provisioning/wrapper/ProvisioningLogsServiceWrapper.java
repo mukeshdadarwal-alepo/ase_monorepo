@@ -31,7 +31,6 @@ public class ProvisioningLogsServiceWrapper extends ProvisioningLogsLocalService
 
     private static final String COMPANY_MISMATCH_MESSAGE = "ProvisioningLogs entity does not belong to the current company";
 
-
     public ProvisioningLogsServiceWrapper()
     {
         super(null);

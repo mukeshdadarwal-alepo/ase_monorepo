@@ -40,7 +40,6 @@ public class WebhookConfigServiceWrapper extends WebhookConfigLocalServiceWrappe
     private static final Log _logger = LogFactoryUtil.getLog(WebhookConfigServiceWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "WebhookConfig entity does not belong to the current company";
 
-
     /**
      * Default constructor for WebhookConfigServiceWrapper.
      */

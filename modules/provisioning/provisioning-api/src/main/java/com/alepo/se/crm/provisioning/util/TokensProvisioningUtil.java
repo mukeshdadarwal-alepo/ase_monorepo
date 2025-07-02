@@ -41,7 +41,6 @@ public final class TokensProvisioningUtil
 
     private static Log logger = LogFactoryUtil.getLog(TokensProvisioningUtil.class);
 
-
     /**
      * Retrieves a Tokens object for a specific provisioning target index and a single
      * service transaction. This method is used when tokens are needed for a particular

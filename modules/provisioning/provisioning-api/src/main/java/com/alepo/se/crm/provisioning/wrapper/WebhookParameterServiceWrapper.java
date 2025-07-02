@@ -33,7 +33,6 @@ public class WebhookParameterServiceWrapper extends WebhookParameterLocalService
     private static final Log _logger = LogFactoryUtil.getLog(WebhookParameterServiceWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "WebhookParameter entity does not belong to the current company";
 
-
     public WebhookParameterServiceWrapper()
     {
         super(null);

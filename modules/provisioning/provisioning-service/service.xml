@@ -178,6 +178,7 @@
         <column name="active" type="boolean" db-name="active"/>
         <column name="secret" type="String" db-name="secret"/>
         <column name="httpBody" type="String" db-name="httpBody"/>
+        <column name="serviceTags" type="String" db-name="serviceTags"/>
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
         </finder>

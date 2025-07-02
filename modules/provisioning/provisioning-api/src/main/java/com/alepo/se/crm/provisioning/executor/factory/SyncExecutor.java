@@ -27,7 +27,6 @@ public class SyncExecutor implements IExecutor
 
     private static Log logger = LogFactoryUtil.getLog(SyncExecutor.class);
 
-
     /**
      * Executes a single provisioning command represented by a ProvisioningCommandVO
      * object. This method processes the command and applies the necessary changes to the

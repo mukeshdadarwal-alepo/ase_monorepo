@@ -48,7 +48,6 @@ public class ProvisioningCommandVO implements Cloneable
     private int retryCount = -1;
     private long companyId = 0;
 
-
     /**
      * Constructs a new ProvisioningCommandVO with the specified details of the
      * provisioning operation. This includes information about the subscriber, the

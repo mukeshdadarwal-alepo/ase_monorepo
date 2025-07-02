@@ -52,7 +52,6 @@ public class WebhookUtil
     // Thread pool for asynchronous webhook execution
     private static final ExecutorService _executorService = Executors.newFixedThreadPool(5);
 
-
     /**
      * Returns the list of available event types for webhooks
      *
@@ -183,13 +182,12 @@ public class WebhookUtil
                     eventMessage.getCompanyId(), eventMessage.getEventType(), eventMessage.getModelName(), modelId, processedUrl,
                     webhook.getHttpMethod(), processedBody, result.getResponseCode(), StringUtil.shorten(result.getResponse(), 4000),
                     result.isSuccess(), result.isSuccess() ? "" : "Error: Response code " + result.getResponseCode());
-            
             // Set the userIndex
-            if (userIndex > 0) {
+            if (userIndex > 0)
+            {
                 executionlog.setUserIndex(userIndex);
                 WebhookExecutionLogLocalServiceUtil.updateWebhookExecutionLog(executionlog);
             }
-            
             // Also log to application log
             if (result.isSuccess())
             {
@@ -236,21 +234,27 @@ public class WebhookUtil
             webhookExecutionLog.setResponseBody(StringUtil.shorten(result.getResponse(), 4000));
             webhookExecutionLog.setStatus(result.isSuccess());
             webhookExecutionLog.setErrorMessage(result.isSuccess() ? "" : "Error: Response code " + result.getResponseCode());
-
-            // Preserve existing userIndex if it exists, or try to extract from request body
-            if (webhookExecutionLog.getUserIndex() == 0 && StringUtils.isNotBlank(processedBody)) {
-                try {
+            // Preserve existing userIndex if it exists, or try to extract from request
+            // body
+            if (webhookExecutionLog.getUserIndex() == 0 && StringUtils.isNotBlank(processedBody))
+            {
+                try
+                {
                     JSONObject jsonBody = JSONFactoryUtil.createJSONObject(processedBody);
-                    if (jsonBody.has("subscriberIndex")) {
+                    if (jsonBody.has("subscriberIndex"))
+                    {
                         webhookExecutionLog.setUserIndex(jsonBody.getLong("subscriberIndex"));
-                    } else if (jsonBody.has("id")) {
+                    }
+                    else if (jsonBody.has("id"))
+                    {
                         webhookExecutionLog.setUserIndex(jsonBody.getLong("id"));
                     }
-                } catch (JSONException e) {
+                }
+                catch (JSONException e)
+                {
                     _log.debug("Could not parse request body as JSON to extract userIndex", e);
                 }
             }
-
             // Update log entry in database
             WebhookExecutionLogLocalServiceUtil.updateWebhookExecutionLog(webhookExecutionLog);
             // Also log to application log

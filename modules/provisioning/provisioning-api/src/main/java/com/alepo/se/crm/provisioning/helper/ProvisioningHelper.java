@@ -37,7 +37,6 @@ public class ProvisioningHelper
 
     private static final Log logger = LogFactoryUtil.getLog(ProvisioningHelper.class.getName());
 
-
     /**
      * Fetches a mapping of provisioning target parameters by service index. This method
      * is typically used to retrieve configuration parameters that are necessary for
