@@ -77,7 +77,7 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
             }
 
             // Get subscriber's location
-            long subscriberLocationIndex = getSubscriberLocationIndex(subscriberIndex);
+            long subscriberLocationIndex = getSubscriberLocationIndex(subscriberIndex, ctx);
             logger_.debug("Subscriber location index: " + subscriberLocationIndex);
 
             // Get company ID
@@ -119,19 +119,33 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
     /**
      * Get the location index for a subscriber
      */
-    private long getSubscriberLocationIndex(long subscriberIndex)
+    private long getSubscriberLocationIndex(long subscriberIndex, DelegateContext ctx)
     {
         try
         {
-            // Get subscriber detail
-            SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
-            if (subscriberDetail == null)
+            String locationName = null;
+            
+            // Check if NewCity is provided in context first
+            String newCity = ctx.getStringValue("NewCity");
+            if (StringUtils.isNotEmpty(newCity))
             {
-                return 0;
+                locationName = newCity;
+                logger_.debug("Using NewCity from context: " + locationName);
             }
+            else
+            {
+                // Get subscriber detail
+                SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
+                if (subscriberDetail == null)
+                {
+                    return 0;
+                }
 
-            // Get location name from city field
-            String locationName = subscriberDetail.getCity();
+                // Get location name from city field
+                locationName = subscriberDetail.getCity();
+                logger_.debug("Using city from subscriber detail: " + locationName);
+            }
+            
             if (Validator.isNull(locationName))
             {
                 return 0;
@@ -143,12 +157,7 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
             {
                 return GetterUtil.getLong(allowedLocations.get(locationName), 0);
             }
-
-            // Check for "All" location
-            if ("All".equalsIgnoreCase(locationName))
-            {
-                return 0;
-            }
+            return 0;
         }
         catch (Exception e)
         {

@@ -83,10 +83,10 @@ public class ValidatePlanLocationForAddressUpdateProcessor extends RequestProces
                 return response;
             }
 
-            // Get the new location index based on the new city
-            long newLocationIndex = getLocationIndexByCity(newCity);
-
-            // Get subscriber's current plan
+            // Get allowed locations from system configurations (fetch once to avoid duplication)
+            Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", "");
+            
+            // Get subscriber's current plan first
             long currentPlanIndex = subscriber.getProductIndex();
             if (currentPlanIndex <= 0) {
                 _log.debug("Subscriber has no current plan, skipping validation");
@@ -94,6 +94,51 @@ public class ValidatePlanLocationForAddressUpdateProcessor extends RequestProces
             }
 
             Plan currentPlan = PlanLocalServiceUtil.getPlan(currentPlanIndex);
+
+            // Check if the city exists in allowedplanlocations configuration
+            boolean cityExistsInConfig = isCityInAllowedLocations(newCity, allowedLocations);
+            
+            long newLocationIndex;
+            
+            // If city is not in allowedplanlocations, check if current plan is available for All locations (0)
+            if (!cityExistsInConfig) {
+                _log.debug("City '" + newCity + "' not found in allowedplanlocations configuration, checking if current plan is available for All locations");
+                newLocationIndex = 0; // All locations
+                
+                // Check if current plan is available for All locations (locationIndex = 0)
+                boolean isPlanValidForAllLocations = isPlanAvailableForLocation(currentPlan, 0);
+                
+                if (isPlanValidForAllLocations) {
+                    _log.debug("Current plan is available for All locations, allowing address update");
+                    ctx.setValue("planLocationValidationFailed", false);
+                    return response;
+                } else {
+                    _log.warn("City '" + newCity + "' not found in configuration and current plan '" + currentPlan.getPlanName() + "' is not available for All locations");
+                    
+                    // Set flag indicating plan validation failed
+                    ctx.setValue("planLocationValidationFailed", true);
+                    ctx.setValue("invalidPlanName", currentPlan.getPlanName());
+                    ctx.setValue("newCity", newCity);
+                    ctx.setValue("newLocationIndex", 0);
+
+                    // Fetch available plans for All locations
+                    List<Plan> availablePlans = getAvailablePlansForLocation(0, subscriber.getCompanyId());
+                    ctx.setValue("availablePlansForNewLocation", availablePlans);
+
+                    // Also set the response values for client-side access
+                    response.setValue("planLocationValidationFailed", true);
+                    response.setValue("invalidPlanName", currentPlan.getPlanName());
+                    response.setValue("newCity", newCity);
+                    response.setValue("availablePlansForNewLocation", availablePlans);
+
+                    // Set error response
+                    response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION, currentPlan.getPlanName(), newCity);
+                    return response;
+                }
+            }
+
+            // Get the new location index based on the new city (city exists in configuration)
+            newLocationIndex = getLocationIndexByCity(newCity, allowedLocations);
 
             // Check if current plan is available for the new location
             boolean isPlanValidForNewLocation = isPlanAvailableForLocation(currentPlan, newLocationIndex);
@@ -133,27 +178,36 @@ public class ValidatePlanLocationForAddressUpdateProcessor extends RequestProces
     }
 
     /**
+     * Check if a city exists in the allowedplanlocations configuration
+     */
+    private boolean isCityInAllowedLocations(String city, Map<String, String> allowedLocations) {
+        try {
+            if (Validator.isNull(city)) {
+                return false;
+            }
+
+            return allowedLocations != null && allowedLocations.containsKey(city);
+        } catch (Exception e) {
+            _log.error("Error checking if city exists in allowedplanlocations: " + city, e);
+            return false;
+        }
+    }
+
+    /**
      * Get location index by city name
      */
-    private long getLocationIndexByCity(String city) {
+    private long getLocationIndexByCity(String city, Map<String, String> allowedLocations) {
         try {
             if (Validator.isNull(city)) {
                 return 0;
             }
-
-            // Get allowed locations from system configurations
-            Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", "");
 
             if (allowedLocations != null && allowedLocations.containsKey(city)) {
                 String locationIndexStr = allowedLocations.get(city);
                 return GetterUtil.getLong(locationIndexStr, 0);
             } else {
                 _log.debug("City '" + city + "' not found in allowedplanlocations configuration");
-
-                // Check if this might be the "All" location
-                if ("All".equalsIgnoreCase(city)) {
-                    return 0;
-                }
+                return 0;
             }
         } catch (Exception e) {
             _log.error("Error getting location index for city: " + city, e);

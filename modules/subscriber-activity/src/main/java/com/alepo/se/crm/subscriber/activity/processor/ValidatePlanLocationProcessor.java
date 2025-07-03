@@ -141,7 +141,7 @@ public class ValidatePlanLocationProcessor extends RequestProcessorAbstract {
             }
 
             // Get subscriber's location
-            long subscriberLocationIndex = getSubscriberLocationIndex(subscriber);
+            long subscriberLocationIndex = getSubscriberLocationIndex(subscriber, ctx);
 
             // Check if plan is available for subscriber's location
             boolean isLocationValid = isPlanAvailableForLocation(plan, subscriberLocationIndex);
@@ -208,31 +208,42 @@ public class ValidatePlanLocationProcessor extends RequestProcessorAbstract {
 
     /**
      * Get the location index for a subscriber based on their configured location.
-     * This method retrieves the location from subscriber's city field and maps it
-     * to the location index from systemconfigurations.
+     * This method first checks for NewCity in context, then falls back to retrieving 
+     * the location from subscriber's city field and maps it to the location index from systemconfigurations.
      *
      * @param subscriber The subscriber object
+     * @param ctx The delegate context
      * @return The location index, or 0 if not found
      */
-    private long getSubscriberLocationIndex(Subscriber subscriber) {
+    private long getSubscriberLocationIndex(Subscriber subscriber, DelegateContext ctx) {
         try {
-            // Get subscriber detail to retrieve location information
-            SubscriberDetail subscriberDetail = null;
+            String locationName = null;
+            
+            // Check if NewCity is provided in context first
+            String newCity = ctx.getStringValue("NewCity");
+            if (Validator.isNotNull(newCity)) {
+                locationName = newCity;
+                _log.debug("Using NewCity from context: " + locationName);
+            } else {
+                // Get subscriber detail to retrieve location information
+                SubscriberDetail subscriberDetail = null;
 
-            // Try to get subscriber detail using the subscriberIndex
-            try {
-                subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-            } catch (Exception e) {
-                _log.debug("Could not get SubscriberDetail using getSubscriberDetail, trying query approach");
+                // Try to get subscriber detail using the subscriberIndex
+                try {
+                    subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
+                } catch (Exception e) {
+                    _log.debug("Could not get SubscriberDetail using getSubscriberDetail, trying query approach");
+                }
+
+                if (subscriberDetail == null) {
+                    _log.warn("SubscriberDetail not found for subscriber: " + subscriber.getSubscriberIndex());
+                    return 0;
+                }
+
+                // Get the location name from subscriber detail
+                locationName = subscriberDetail.getCity();
+                _log.debug("Using city from subscriber detail: " + locationName);
             }
-
-            if (subscriberDetail == null) {
-                _log.warn("SubscriberDetail not found for subscriber: " + subscriber.getSubscriberIndex());
-                return 0;
-            }
-
-            // Get the location name from subscriber detail
-            String locationName = subscriberDetail.getCity();
 
             if (Validator.isNull(locationName)) {
                 _log.debug("No location configured for subscriber: " + subscriber.getSubscriberIndex());
@@ -247,12 +258,8 @@ public class ValidatePlanLocationProcessor extends RequestProcessorAbstract {
                 return GetterUtil.getLong(locationIndexStr, 0);
             } else {
                 _log.debug("Location '" + locationName + "' not found in allowedplanlocations configuration");
-
-                // Check if this might be the "All" location
-                if (allowedLocations != null && allowedLocations.containsKey("All") &&
-                        "All".equalsIgnoreCase(locationName)) {
-                    return 0; // Return 0 for "All" locations
-                }
+                return 0; // Return 0 for "All" locations
+                
             }
 
         } catch (Exception e) {
