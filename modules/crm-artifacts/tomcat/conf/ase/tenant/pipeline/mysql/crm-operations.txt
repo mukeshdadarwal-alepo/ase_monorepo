@@ -301,6 +301,11 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@com.
 
 [updateAddressDetails][This operation is used to update Subscriber's Address details]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidatePlanLocationForAddressUpdateProcessor@|@true
+ErrorCondition@|@PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION@|@errorCode
+<errorCodeProcessors>
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@planLocationValidationFailed,invalidPlanName,newCity,availablePlansForNewLocation
+</errorCodeProcessors>
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateSubscriberProcessor@|@
 
 [updateContactDetails][This operation is used to update Subscriber's Contact details]
@@ -744,6 +749,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 [getProductsListForSwitch][This will provide the list of plans for Switch plan operation]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.list.SwitchProductListProcessor@|@
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"productIndex:plans.planIndex:in;paramTrue:1:eq;affiliateIndex:affiliateplans.affiliateIndex:in;","response":"plans.planIndex:planIndex;Plans.allowedRoles:planRoles;plans.planName:planName;plans.description:description;affiliateplans.affiliateIndex:affiliateIndex;","query":"getProducts","maxresultset":"1000","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.list.FilterPlansByLocationProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.pc.processor.FilterPlansBasedOnUserRoles@|@
 
 [updateInventoryTypes][This operation updates the already existing inventory type in system]
