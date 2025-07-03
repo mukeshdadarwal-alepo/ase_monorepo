@@ -51,6 +51,7 @@
     context.setValue("switchType", "now");
     context.setValue("isAdmin", "1");
     context.setValue("subscriberIndex", subscriberIndex);
+    context.setValue("NewCity", newCity);
 
     try {
         DelegateResponse delegateResponse = DelegateHandler.getInstance().process(context);
@@ -72,6 +73,7 @@
     PortletURL switchPlanActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     switchPlanActionURL.setParameter("CMD", "SwitchProduct");
     switchPlanActionURL.setParameter("switchType", "now");
+    switchPlanActionURL.setParameter("NewCity", newCity);
 
 
     PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -192,7 +194,7 @@
             beforeFormSubmit();
         });
 
-        // Initialize AJAX form submission with error handling
+        // Initialize AJAX form submission with custom callbacks
         makeAjaxSubmit('change-plan-location-form', false, true, onSuccessExecute, onErrorExecute);
 
         // Handle plan selection change
@@ -207,9 +209,7 @@
             }
 
             if(productIndex && productIndex != "") {
-                console.log('Loading services for plan:', productName, 'with index:', productIndex);
-
-                // Show loading - use simpler approach
+                // Show loading
                 if (typeof $.blockUI !== 'undefined') {
                     $.blockUI({ message: "Loading services for selected plan..." });
                 }
@@ -224,13 +224,11 @@
 
                 // Load services for the selected plan
                 var serviceUrl = '<%=renderServices%>&productName=' + encodeURIComponent(productName) + '&purchaseMode=1&subscriberIndex=<%=subscriberIndex%>';
-                console.log('Service URL:', serviceUrl);
 
                 previousrequest = $.ajax({
                     url: serviceUrl,
                     type: 'GET',
                     success: function(data) {
-                        console.log('Services loaded successfully');
                         $("#ServiceViewer").html(data);
 
                         // Show the service section
@@ -244,8 +242,6 @@
                         }
                     },
                     error: function(xhr, status, error) {
-                        console.error('Failed to load services:', status, error);
-                        console.error('Response:', xhr.responseText);
                         $("#ServiceViewer").html('<div class="alert alert-danger">Failed to load services. Please try again.</div>');
                         if (typeof $.unblockUI !== 'undefined') {
                             $.unblockUI();
@@ -264,28 +260,34 @@
 
 
     function onSuccessExecute(data) {
-        if (data.statusCode === 'SUCCESS') {
+        // Check for success - handle both string "0" and number 0
+        var isSuccess = (data.statusCode == 0) || (data.statusCode === "0") || 
+                       (data.statusText && data.statusText.indexOf('Request Processed Successfully') > -1);
+        
+        if (isSuccess) {
             // Clear session storage
             sessionStorage.removeItem('availablePlansForNewLocation');
             sessionStorage.removeItem('addressUpdateData');
             sessionStorage.removeItem('currentPlanName');
             sessionStorage.removeItem('newCity');
 
-            // Show success message
-            alert('Address updated successfully and plan switched to new location');
-
-            // Close popup and refresh parent
-            if (parent && parent.window) {
-                parent.window.location.reload();
-            }
-            Liferay.Popup.close(this);
+            // Close popup after 2 seconds, then click update button
+            setTimeout(function() {
+                closePopup('plan-selection-dialog');
+                
+                // Click the update button in parent updateUsers.jsp
+                setTimeout(function() {
+                    if (parent && parent.$("#u1").length > 0) {
+                        parent.$("#u1").click();
+                    }
+                }, 300);
+            }, 2000);
         } else {
             showErrorAlert($('#change-plan-location-form'), data.statusText || 'Failed to update. Please try again.');
         }
     }
 
     function onErrorExecute(data) {
-        console.log('Error response:', data);
         if (data && data.statusText) {
             showErrorAlert($('#change-plan-location-form'), data.statusText);
         } else {
@@ -359,7 +361,7 @@
 
 
         <div class="action-buttons">
-            <button type="button" class="btn btn-secondary" onclick="Liferay.Popup.close(this);">
+            <button type="button" class="btn btn-secondary" onclick="closePopup('plan-selection-dialog');">
                 <i class="fa fa-times"></i> Cancel
             </button>
             <button type="submit" id="submitBtn" class="btn btn-primary update-button" disabled>

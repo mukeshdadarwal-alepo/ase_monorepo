@@ -30,6 +30,11 @@
             		// First, show the error message
             		showErrorAlert($('#addressdetails-fm'), data.statusText);
 
+            		// Re-enable the update button in updateUsers popup if it's open
+            		if (window.updateUsersPopup && window.updateUsersPopup.enableUpdateButton) {
+            			window.updateUsersPopup.enableUpdateButton();
+            		}
+
             		// Check if this is a plan location validation error by checking the status text
             		if (data && (data.statusCode === 'PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION' ||
             		    (data.statusText && data.statusText.indexOf('is not available in') > -1))) {
@@ -90,8 +95,42 @@
             		console.error('onErrorExecute was not defined properly');
             	}
 
+            	// Function to submit address update after plan switch
+            	window.submitAddressUpdateAfterPlanSwitch = function() {
+            		// Get the stored address data
+            		var addressData = sessionStorage.getItem('addressUpdateData');
+            		if (addressData) {
+            			// Clear the validation error since plan has been switched
+            			$('#addressdetails-fm').find('.alert-danger').remove();
+
+            			// Close the updateUsers popup if it's still open
+            			if (window.updateUsersPopup && window.updateUsersPopup.closeUpdateUsersPopup) {
+            				window.updateUsersPopup.closeUpdateUsersPopup();
+            				window.updateUsersPopup = null;
+            			}
+
+            			// Submit the form again
+            			$('#addressdetails-fm').submit();
+
+            			// Clear session storage
+            			sessionStorage.removeItem('addressUpdateData');
+            			sessionStorage.removeItem('currentPlanName');
+            			sessionStorage.removeItem('newCity');
+            			sessionStorage.removeItem('availablePlansForNewLocation');
+            		}
+            	};
+
+            	// Success callback for address update
+            	window.onAddressUpdateSuccess = function(data) {
+            		// Close the updateUsers popup if it's open
+            		if (window.updateUsersPopup && window.updateUsersPopup.closeUpdateUsersPopup) {
+            			window.updateUsersPopup.closeUpdateUsersPopup();
+            			window.updateUsersPopup = null;
+            		}
+            	};
+
             	// Setup AJAX form with error handling enabled
-            	makeAjaxSubmit('addressdetails-fm', false, true, null, null, false, null, true);
+            	makeAjaxSubmit('addressdetails-fm', false, true, onAddressUpdateSuccess, null, false, null, true);
                   new Liferay.DynamicSelect(
                         [
                               {

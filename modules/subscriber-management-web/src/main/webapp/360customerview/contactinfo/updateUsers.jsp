@@ -16,11 +16,38 @@ String operationComment=request.getParameter("operationComment");
 		$(document).ready(function() {
 			$("#u1").click(function(){
 				if($('#updateusers-fm').valid()){
+					// Store the comment value in parent window
 					parent.window.jQuery("#<%=operationComment%>").val($("#operationComment").val());
+
+					// Store reference to this popup in parent window
+					parent.window.updateUsersPopup = window;
+
+					// Make onErrorExecute and onAddressUpdateSuccess available in this window context for AJAX callbacks
+					if (parent.window.onErrorExecute && !window.onErrorExecute) {
+						window.onErrorExecute = parent.window.onErrorExecute;
+					}
+					if (parent.window.onAddressUpdateSuccess && !window.onAddressUpdateSuccess) {
+						window.onAddressUpdateSuccess = parent.window.onAddressUpdateSuccess;
+					}
+
+					// Submit the parent form but don't close this popup yet
+					// The popup will be closed by parent window after successful submission
 					parent.window.jQuery('#<%=formId%>').submit();
-					$('[name=popup-close]').click();
-				}			
+
+					// Disable the update button to prevent multiple submissions
+					$("#u1").prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+				}
 			});
+
+			// Function to be called from parent window to close this popup
+			window.closeUpdateUsersPopup = function() {
+				$('[name=popup-close]').click();
+			};
+
+			// Function to re-enable the update button if there's an error
+			window.enableUpdateButton = function() {
+				$("#u1").prop('disabled', false).html('<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>');
+			};
 	    });
 		
 	
