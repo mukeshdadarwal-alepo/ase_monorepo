@@ -21,18 +21,7 @@
 	provisioninglogsURL.setParameter("userIndex", recId);
 	provisioninglogsURL.setParameter("userId", subscriber.getSubscriberId());
 	provisioninglogsURL.setWindowState(LiferayWindowState.POP_UP);
-	PortletURL webhooklogsURL = null;
-	
-	if (!(GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) || GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true))){
-		String webhooklogspName = "webhooklogs_WAR_provisioning";
-		long webhooklogsplidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, webhooklogspName);
-		webhooklogsURL = PortletURLFactoryUtil.create(request, webhooklogspName, webhooklogsplidVal, PortletRequest.RENDER_PHASE);
-		webhooklogsURL.setParameter("mvcPath","/webhooklogs/webhooklogs_list.jsp");
-		webhooklogsURL.setParameter("CMD","list");
-		webhooklogsURL.setParameter("isFromCust360", "true");
-		webhooklogsURL.setParameter("userIndex", recId);
-		webhooklogsURL.setWindowState(LiferayWindowState.POP_UP);
-	}
+
 	String email = "";
 	try {
 		if (subscriberDetail != null) {
@@ -196,7 +185,6 @@ hr{
 		</c:if>
 	</c:if>
 	
-	<% if (GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) || GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), true)) { %>
 	<alepo-core:div class="row qk-row"  dependson="provisioningStatus">
 		<div class="col-lg-12">
 			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',1100,590);  return false;">
@@ -204,13 +192,4 @@ hr{
 			</a>
 		</div>
 	</alepo-core:div>
-	<% } else { %>
-	<alepo-core:div class="row qk-row"  dependson="webhookStatus">
-        <div class="col-lg-12">
-            <a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="WEBHOOK_STATUS" />', '<%=webhooklogsURL.toString()%>',1100,590);  return false;">
-                <liferay-ui:message key="WEBHOOK_STATUS"/>
-            </a>
-        </div>
-    </alepo-core:div>
-	<% } %>
    
