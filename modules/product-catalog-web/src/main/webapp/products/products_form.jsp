@@ -309,7 +309,6 @@
 						<% 	if (mode.equals("form") || mode.equals("360")) { %>
 								<alepo-core:div dependson="productLocation" class="row">
 									<alepo-core:select name="productLocations" multiple="multiple" class="">
-									<option  selected value="All">All</option>
 								<% 	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
 								allowedLocations.remove("All","All");															
 									for(Map.Entry<String,String> entry : allowedLocations.entrySet()) 
@@ -321,7 +320,6 @@
 						<% } else { %>
 								<alepo-core:div dependson="productLocation" class="row">
 									<alepo-core:select name="productLocations"  multiple="multiple" class="">
-									<option value="All" <%= locationList.contains(Long.parseLong("0")) ? "selected" :"" %>> All</option>
 								<%	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
 								allowedLocations.remove("All","All");								
 									for(Map.Entry<String,String> entry : allowedLocations.entrySet()) 
