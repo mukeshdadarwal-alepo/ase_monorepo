@@ -3855,26 +3855,44 @@
 	<changeSet author='adarsh.kotian' id='26June2025_11:7:56_tag'>
 		<tagDatabase tag='14.0.0_26June2025_11:7:56' />
 	</changeSet>
-	 <changeSet author='Mukesh.Dadarwal' id='04July2025_12:45:30'>
-        <comment>SBN-591: Data migration failure: Bills table data not moved to BillsHistory table when user is deleted</comment>
-        <sql>
-            <![CDATA[
-				ALTER TABLE BILLSSECTIONSHISTORY ADD COLUMN parentBillSectionIndex SMALLINT(6) DEFAULT -1 AFTER COMPANYID;
-				ALTER TABLE BILLSHISTORY ADD COLUMN taxTransId varchar(128) DEFAULT NULL AFTER COMPANYID;
-				ALTER TABLE SERVICESTRANSACTIONSHIST ADD COLUMN TaxExemptionCode varchar(32) DEFAULT NULL AFTER billingActionPerformed,ADD COLUMN TaxSitusRule varchar(32) DEFAULT NULL AFTER TaxExemptionCode,ADD COLUMN RegulatoryCode varchar(32) DEFAULT NULL AFTER TaxSitusRule;
-			]]>
-        </sql>
-        <rollback>
-            <sql>
-                <![CDATA[
-					ALTER TABLE BILLSSECTIONSHISTORY DROP COLUMN parentBillSectionIndex;
-                    ALTER TABLE BILLSHISTORY DROP COLUMN taxTransId;
-                    ALTER TABLE SERVICESTRANSACTIONSHIST DROP COLUMN TaxExemptionCode,DROP COLUMN TaxSitusRule, DROP COLUMN RegulatoryCode;
-				]]>
-            </sql>
-        </rollback>
-    </changeSet>
-    <changeSet author='Mukesh.Dadarwal' id='04July2025_12:45:30_tag'>
-        <tagDatabase tag='14.0.0_04July2025_12:45:30' />
-    </changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='04July2025_12:45:30'>
+	  <comment>SBN-591: Data migration failure: Bills table data not moved to BillsHistory table when user is deleted</comment>
+	  <sql>
+	      <![CDATA[
+		ALTER TABLE BILLSSECTIONSHISTORY ADD COLUMN parentBillSectionIndex SMALLINT(6) DEFAULT -1 AFTER COMPANYID;
+		ALTER TABLE BILLSHISTORY ADD COLUMN taxTransId varchar(128) DEFAULT NULL AFTER COMPANYID;
+		ALTER TABLE SERVICESTRANSACTIONSHIST ADD COLUMN TaxExemptionCode varchar(32) DEFAULT NULL AFTER billingActionPerformed,ADD COLUMN TaxSitusRule varchar(32) DEFAULT NULL AFTER TaxExemptionCode,ADD COLUMN RegulatoryCode varchar(32) DEFAULT NULL AFTER TaxSitusRule;
+	]]>
+	  </sql>
+	  <rollback>
+	      <sql>
+	          <![CDATA[
+				  ALTER TABLE BILLSSECTIONSHISTORY DROP COLUMN parentBillSectionIndex;
+	              ALTER TABLE BILLSHISTORY DROP COLUMN taxTransId;
+	              ALTER TABLE SERVICESTRANSACTIONSHIST DROP COLUMN TaxExemptionCode,DROP COLUMN TaxSitusRule, DROP COLUMN RegulatoryCode;
+		]]>
+	      </sql>
+	  </rollback>
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='04July2025_12:45:30_tag'>
+	    <tagDatabase tag='14.0.0_04July2025_12:45:30' />
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='04July2025_16:35:30'>
+	  <comment>SBN-644: Inventory Sales Configuration - When admin tries to add inventory sales configuration, should accept none as discount</comment>
+	  <sql>
+	      <![CDATA[
+	        UPDATE portletfieldstable SET MANDATORY = 0,SYSTEMMANDATORY=0 WHERE CONTROLLKEY="DISCOUNT_POLICY_INDEX";
+	      ]]>
+	  </sql>
+	  <rollback>
+	      <sql>
+	          <![CDATA[
+	            UPDATE portletfieldstable SET MANDATORY = 1,SYSTEMMANDATORY=1 WHERE CONTROLLKEY="DISCOUNT_POLICY_INDEX";
+		      ]]>
+	      </sql>
+	  </rollback>
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='04July2025_16:35:30_tag'>
+	    <tagDatabase tag='14.0.0_04July2025_16:35:30' />
+	</changeSet>
 </databaseChangeLog>
