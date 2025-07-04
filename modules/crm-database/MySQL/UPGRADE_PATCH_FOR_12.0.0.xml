@@ -3895,4 +3895,22 @@
 	<changeSet author='Mukesh.Dadarwal' id='04July2025_16:35:30_tag'>
 	    <tagDatabase tag='14.0.0_04July2025_16:35:30' />
 	</changeSet>
+	<changeSet author='adarsh.kotian' id='07July2025_11:7:56'>
+		<comment>SBN-236 : Plan Validation when changing Address/City from CRM 360</comment>
+		<sql>
+		<![CDATA[	
+			Update systemconfigurations SET CONFIGVALUE="0" where  CONFIGGROUP="allowedplanlocations" and CONFIGKEY="All";
+		]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				Update systemconfigurations SET CONFIGVALUE="All" where  CONFIGGROUP="allowedplanlocations" and CONFIGKEY="0";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='07July2025_11:7:56_tag'>
+		<tagDatabase tag='14.0.0_07July2025_11:7:56' />
+	</changeSet>
 </databaseChangeLog>
