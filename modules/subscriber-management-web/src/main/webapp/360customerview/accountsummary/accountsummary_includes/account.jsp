@@ -651,7 +651,8 @@
 
 									<%if(isParentChildType) {%>
 										</br>
-										<a href="javascript:;;" id="gotoViewUserHierarchy" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("VIEW_USER_HIERARCHY") %>);"><liferay-ui:message key="VIEW_HIERARCHY" /></a>
+										<a href="javascript: void(0);" id="gotoViewUserHierarchy" onclick="modalPopup('<liferay-ui:message key="VIEW_HIERARCHY" />',
+									'${openPageUrl}&CMD=userHierarchy&mvcPath=/360customerview/accountsummary/accountsummary_includes/userHierarchy.jsp', '500', '290');"> <liferay-ui:message key="VIEW_HIERARCHY" /></a>
 									<%}%>
 
 								</alepo-core:span>
