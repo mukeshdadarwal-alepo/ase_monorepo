@@ -3,6 +3,7 @@
 <%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
 <%@page import="com.alepo.se.taglib.util.RoleBasedAccessUtility"%>
 <%@page import="com.alepo.se.crm.pg.model.PaymentGatewayConfig"%>
+<%@page import="com.alepo.se.utils.constants.AdminConstants" %>
 <%
 	String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
 	boolean isFromAff360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
@@ -19,7 +20,7 @@
 	downloadResource.setParameter("CMD", "generateReport");
 	downloadResource.setParameter("dir", "payment_receipt");
 	downloadResource.setParameter("group", "Misc");
-	downloadResource.setParameter("key", "GlobalFileBasePath");
+	downloadResource.setParameter("key", AdminConstants.getTemplatesFolderPath());
 	downloadResource.setParameter("design-file", "paymentreceipt.rptdesign");
 	downloadResource.setParameter("downloadRequest", "downloadRequest");
 
