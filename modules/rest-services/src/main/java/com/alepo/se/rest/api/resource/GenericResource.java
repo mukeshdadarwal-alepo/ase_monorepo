@@ -7,6 +7,7 @@ import com.alepo.se.rest.api.service.RestResource;
 import com.alepo.se.rest.api.service.RestService;
 import com.alepo.se.rest.api.util.RestConverter;
 import com.alepo.se.rest.api.util.RestUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -59,7 +60,6 @@ public class GenericResource extends RestResource
 {
 
     private static final Log _log = LogFactoryUtil.getLog(GenericResource.class);
-
 
     public GenericResource(RestService restLocalService)
     {
@@ -186,7 +186,7 @@ public class GenericResource extends RestResource
             }
             //
             String extension = fileName.substring(fileName.lastIndexOf('.') + 1);
-            String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "");
+            String outputfilePath = AdminConstants.getTemplatesFolderPath();
             outputfilePath += "/Ticket_Attachments/" + troubleTicketIndex + File.separator;
             //
             File uploadDir = new File(outputfilePath);
