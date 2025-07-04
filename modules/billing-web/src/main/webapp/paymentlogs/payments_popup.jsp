@@ -12,13 +12,13 @@
 <%@page	import="com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
 <%@page import="com.alepo.se.administrator.utils.CommonUtils" %>
+<%@page import="com.alepo.se.utils.constants.AdminConstants" %>
 <%
 		Log logger = LogFactoryUtil.getLog("view payment jsp");
 		logger.info("................................."+request.getParameter("paymentIndex"));
 		String paymentIndex=request.getParameter("paymentIndex");
 		JSONObject json = JSONFactoryUtil.createJSONObject();
-		String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath",
-        "Message.properties");
+		String outputfilePath = AdminConstants.getTemplatesFolderPath();
 		logger.info("outputfilePath................................."+outputfilePath);
         String templateFile=outputfilePath+File.separator+"paymentreceipt.rptdesign";
         String outputfileName = "paymentReceipt"+paymentIndex+"."+CommonUtils.getRPTFileExtension();
