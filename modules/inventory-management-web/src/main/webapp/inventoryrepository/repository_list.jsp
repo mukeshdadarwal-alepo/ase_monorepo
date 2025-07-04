@@ -2,6 +2,7 @@
 <%@ page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
 <%@ page import="com.alepo.se.workflow.utils.AjaxHelper"%>
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
+<%@page import="com.alepo.se.utils.constants.AdminConstants" %>
 
 <%@ include file="../init.jsp" %>
 <%@ page import="java.io.File"%>
@@ -14,7 +15,7 @@ long timeStamp=new Date().getTime();
 	ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
   	downloadResource.setParameter("dir", "stock_transfer_notes");
   	downloadResource.setParameter("group", "Misc");
- 	downloadResource.setParameter("key", "GlobalFileBasePath");
+ 	downloadResource.setParameter("key", AdminConstants.getTemplatesFolderPath());
   	downloadResource.setParameter("downloadRequest", "downloadRequest");
 	String dir =  "logs" + File.separator + "import" + File.separator;
 	ResourceURL downloaderrorResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
