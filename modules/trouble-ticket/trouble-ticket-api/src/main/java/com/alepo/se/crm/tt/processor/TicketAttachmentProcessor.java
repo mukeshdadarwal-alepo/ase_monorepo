@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 
 import java.io.File;
 import java.io.IOException;
@@ -46,7 +47,6 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
 {
 
     final protected static Log logger = LogFactoryUtil.getLog(TicketAttachmentProcessor.class);
-
 
     /**
      * Constructor for TicketAttachmentProcessor which initializes the processor. May
@@ -253,7 +253,7 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
     {
         try
         {
-            String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "");
+            String outputfilePath = AdminConstants.getTemplatesFolderPath();
             outputfilePath += "/Ticket_Attachments/";
             TicketAttachments ticketAttachments = TicketAttachmentsLocalServiceUtil
                     .getTicketAttachments(GetterUtil.getLong(ctx.getValue("attachmentIndex").toString()));
