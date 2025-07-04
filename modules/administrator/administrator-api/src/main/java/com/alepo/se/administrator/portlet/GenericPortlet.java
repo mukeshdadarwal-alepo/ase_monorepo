@@ -10,6 +10,7 @@ import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.Status;
 import com.alepo.se.administrator.utils.StatusCodeUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -78,7 +79,6 @@ public class GenericPortlet extends MVCPortlet
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
     String[] pKeys;
-
 
     /**
      * Processes the given action request and updates the action response accordingly.
@@ -822,7 +822,7 @@ public class GenericPortlet extends MVCPortlet
         String dir = String.valueOf(ctx.getValue("dir"));
         if (ctx.containsKey("key") && ctx.containsKey("group"))
         {
-            path = ConfUtil.getInstance().getKeyValue(group, key, "Message.properties");
+            path = AdminConstants.getTemplatesFolderPath();
             if (ctx.containsKey("design-file"))
             {
                 String designFile = path + File.separator + ctx.getValue("design-file");
