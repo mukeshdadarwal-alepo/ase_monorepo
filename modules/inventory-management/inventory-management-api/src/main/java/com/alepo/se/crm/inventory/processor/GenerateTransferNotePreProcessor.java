@@ -19,6 +19,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 
 import java.io.File;
 
@@ -112,8 +113,7 @@ public class GenerateTransferNotePreProcessor extends RequestProcessor
                 response.setStatusKey(operation, KEY_TRANSFER_NOTE_NOT_FOUND, noteIndex.toString());
                 return response;
             }
-            StringBuilder outputfilePath = new StringBuilder(
-                    SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "GlobalFileBasePath"));
+            StringBuilder outputfilePath = new StringBuilder(AdminConstants.getTemplatesFolderPath());
             String templateFileName = outputfilePath + File.separator + "stocktransfernote.rptdesign";
             String outputfileName = "stocktransfernotes_" + noteIndex + "." + CommonUtils.getRPTFileExtension();
             outputfilePath.append(File.separator);
