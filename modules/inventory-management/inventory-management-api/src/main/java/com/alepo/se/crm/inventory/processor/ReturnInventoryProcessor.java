@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 
 import java.io.File;
 import java.text.DateFormat;
@@ -173,7 +174,7 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
      */
     private String setParametersForPdfGeneration(DelegateContext ctx, SalesReturn salesReturn)
     {
-        String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+        String globalFilePath = AdminConstants.getTemplatesFolderPath();
         String outputFilePath = globalFilePath + File.separator + "salereturn" + File.separator;
         String templateFileName = globalFilePath + File.separator + "salereturn.rptdesign";
         String fileName = getReturnOrderPath(salesReturn.getDateOfReturn(), salesReturn.getReturnIndex());

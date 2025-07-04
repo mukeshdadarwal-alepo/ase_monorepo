@@ -24,6 +24,7 @@ import com.alepo.se.crm.inventory.service.SalesOrderLocalServiceUtil;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -74,7 +75,6 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
 
     private static Log logger = LogFactoryUtil.getLog(DispatchOrderProcessor.class);
     private final String SUBSCRIBER_QUERY_ID = "airtimereversal.userindex";
-
 
     /**
      * Constructor for DispatchOrderProcessor class. Initializes a new instance of the
@@ -226,7 +226,7 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
      */
     private String setParametersForPdfGeneration(DelegateContext ctx, DispatchOrder dispatchOrder)
     {
-        String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+        String globalFilePath = AdminConstants.getTemplatesFolderPath();
         String outputFilePath = globalFilePath + File.separator + "dispatch" + File.separator;
         String templateFileName = globalFilePath + File.separator + "dispatchorder.rptdesign";
         String fileName = getDispatchOrderPath(dispatchOrder.getDispatchDate(), dispatchOrder.getDispatchOrderIndex());

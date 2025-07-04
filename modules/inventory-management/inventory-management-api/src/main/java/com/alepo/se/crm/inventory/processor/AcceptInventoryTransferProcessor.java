@@ -13,6 +13,7 @@ import com.alepo.se.crm.inventory.service.StockTransferNotesLocalServiceUtil;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.processor.AffiliateAllowedStateUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -214,8 +215,7 @@ public class AcceptInventoryTransferProcessor extends RequestProcessor
      */
     private void deleteStockTransferNotesFile(StockTransferNotes stockTransferNotes) throws SystemException
     {
-        StringBuilder filePath = new StringBuilder(
-                SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "GlobalFileBasePath"));
+        StringBuilder filePath = new StringBuilder(AdminConstants.getTemplatesFolderPath());
         String fileName = "stocktransfernotes_" + stockTransferNotes.getNoteIndex() + "." + CommonUtils.getRPTFileExtension();
         filePath.append(File.separator);
         filePath.append("stock_transfer_notes");
