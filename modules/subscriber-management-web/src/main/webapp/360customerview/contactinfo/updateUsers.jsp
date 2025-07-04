@@ -35,7 +35,7 @@ String operationComment=request.getParameter("operationComment");
 					parent.window.jQuery('#<%=formId%>').submit();
 
 					// Disable the update button to prevent multiple submissions
-					$("#u1").prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+					$("#u1").prop('disabled', true);
 				}
 			});
 
@@ -46,7 +46,7 @@ String operationComment=request.getParameter("operationComment");
 
 			// Function to re-enable the update button if there's an error
 			window.enableUpdateButton = function() {
-				$("#u1").prop('disabled', false).html('<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>');
+				$("#u1").prop('disabled', false);
 			};
 	    });
 		

@@ -296,28 +296,28 @@
     }
 </script>
 
-<div class="plan-selection-container">
+<alepo-core:div class="plan-selection-container">
     <form id="change-plan-location-form" name="<portlet:namespace/>fm" action="<%= switchPlanActionURL %>" method="POST">
         <input type="hidden" name="<portlet:namespace/>switchType" value="now" />
         <input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%= subscriberIndex %>" />
 
-        <div class="plan-selection-header">
-            <div class="plan-selection-message">
+        <alepo-core:div class="plan-selection-header">
+            <alepo-core:div class="plan-selection-message">
                 <i class="fa fa-exclamation-triangle"></i>
                 Your current plan "<%= currentPlanName %>" is not available in <%= newCity %>
-            </div>
-            <div class="plan-selection-info">
+            </alepo-core:div>
+            <alepo-core:div class="plan-selection-info">
                 Please select a new plan that is available in your new location to continue with the address update.
-            </div>
-        </div>
+            </alepo-core:div>
+        </alepo-core:div>
 
         <% if (StringUtils.isNotEmpty(errorMessage)) { %>
-            <div class="alert alert-danger">
+            <alepo-core:div class="alert alert-danger">
                 <%= errorMessage %>
-            </div>
+            </alepo-core:div>
         <% } %>
 
-        <div class="form-group">
+        <alepo-core:div class="form-group">
             <label for="productIndex">
                 <liferay-ui:message key="SELECT_NEW_PLAN" />
                 <span class="required-mark">*</span>
@@ -340,16 +340,16 @@
                     <option value="" disabled>No plans available for your location</option>
                 <% } %>
             </select>
-        </div>
+        </alepo-core:div>
 
-        <div class="form-group" id="service-section">
+        <alepo-core:div class="form-group" id="service-section">
             <label id="service-label"><liferay-ui:message key="PLAN_SELECT"/></label>
-            <div id="ServiceViewer">
+            <alepo-core:div id="ServiceViewer">
                 <!-- Services will be loaded here -->
-            </div>
-        </div>
+            </alepo-core:div>
+        </alepo-core:div>
 
-        <div class="form-group">
+        <alepo-core:div class="form-group">
             <label for="operationComment">
                 <liferay-ui:message key="Comments" />
                 <span class="required-mark">*</span>
@@ -357,16 +357,16 @@
             <textarea id="operationComment" name="<portlet:namespace/>operationComment"
                       class="form-control required" rows="3" maxlength="750"
                       placeholder="Please provide reason for this change"></textarea>
-        </div>
+        </alepo-core:div>
 
 
-        <div class="action-buttons">
-            <button type="button" class="btn btn-secondary" onclick="closePopup('plan-selection-dialog');">
-                <i class="fa fa-times"></i> Cancel
+        <alepo-core:div class="action-buttons">
+            <button type="button" class="cancel-button" onclick="closePopup('plan-selection-dialog');">
+                <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key='CANCEL'/>
             </button>
             <button type="submit" id="submitBtn" class="btn btn-primary update-button" disabled>
-                <i class="fa fa-check"></i> Update Address & Switch Plan
+                <i class="fa fa-check"></i><liferay-ui:message key='UPDATE_ADDRESS_AND_SWITCH_PLAN'/>
             </button>
-        </div>
+        </alepo-core:div>
     </form>
-</div>
+</alepo-core:div>
