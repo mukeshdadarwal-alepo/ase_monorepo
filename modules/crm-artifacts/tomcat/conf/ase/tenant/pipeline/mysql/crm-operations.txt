@@ -213,7 +213,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@t
 JavaProcessor@|@com.alepo.se.crm.tt.processor.TroubleTicketSubCategoryDetailProcessor@|@
 
 [addSubscriber][This operation add subscriber in crm]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@productName,email
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@productName,firstName,lastName,mobile,email,address1,city,zip,country,state
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateUniqueEmailProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.CheckAndValidateValuesProcessor@|@SetupFeeWaiverAmount:long,DepositWaiverAmount:long
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAllowedStateProcessor@|@Active
