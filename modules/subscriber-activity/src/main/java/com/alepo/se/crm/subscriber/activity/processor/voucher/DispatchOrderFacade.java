@@ -23,6 +23,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -59,7 +60,6 @@ public class DispatchOrderFacade
 {
 
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
-
 
     /**
      * Provides a singleton instance of the DispatchOrderFacade. This method ensures that
@@ -270,7 +270,7 @@ public class DispatchOrderFacade
      */
     private String getDownloadFilePath(DispatchOrder dispatchOrder)
     {
-        String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+        String globalFilePath = AdminConstants.getTemplatesFolderPath();
         String outputFilePath = globalFilePath + File.separator + "dispatch" + File.separator;
         String fileName = getDispatchOrderPath(dispatchOrder.getDispatchDate(), dispatchOrder.getDispatchOrderIndex());
         return outputFilePath + File.separator + fileName;

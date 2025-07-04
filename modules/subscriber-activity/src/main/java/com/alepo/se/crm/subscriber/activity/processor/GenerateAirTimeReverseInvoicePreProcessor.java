@@ -13,6 +13,7 @@ import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 
 import java.io.File;
 
@@ -110,8 +111,7 @@ public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessorA
                 response.setStatusKey(operation, InventoryErrorKeys.KEY_AIRTIME_REVERSE_NOT_FOUND, airtimeReversalIndex.toString());
                 return response;
             }
-            StringBuilder outputfilePath = new StringBuilder(
-                    SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "GlobalFileBasePath"));
+            StringBuilder outputfilePath = new StringBuilder(AdminConstants.getTemplatesFolderPath());
             String templateFileName = outputfilePath + File.separator + "airtimereversalinvoice.rptdesign";
             String outputfileName = "airtimereversalinvoice_" + airtimeReversalIndex + "." + CommonUtils.getRPTFileExtension();
             outputfilePath.append(File.separator);
