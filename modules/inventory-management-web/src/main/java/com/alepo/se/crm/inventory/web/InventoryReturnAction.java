@@ -11,6 +11,7 @@ import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.SalesReturnDetailLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.SalesReturnLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -40,7 +41,6 @@ public class InventoryReturnAction extends GenericPortlet
 {
 
     private static Log log = LogFactoryUtil.getLog(InventoryReturnAction.class);
-
 
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
@@ -72,7 +72,7 @@ public class InventoryReturnAction extends GenericPortlet
         {
             try
             {
-                String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                String globalFilePath = AdminConstants.getTemplatesFolderPath();
                 String outputFilePath = globalFilePath + File.separator + "dispatch" + File.separator;
                 String templateFileName = globalFilePath + File.separator + "dispatchorder.rptdesign";
                 long dispatchOrderIndex = ParamUtil.getLong(actionRequest, "dispatchOrderIndex");
@@ -94,7 +94,7 @@ public class InventoryReturnAction extends GenericPortlet
         {
             try
             {
-                String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                String globalFilePath = AdminConstants.getTemplatesFolderPath();
                 String outputFilePath = globalFilePath + File.separator + "salereturn" + File.separator;
                 String templateFileName = globalFilePath + File.separator + "salereturn.rptdesign";
                 long returnIndex = ParamUtil.getLong(actionRequest, "returnIndex");
