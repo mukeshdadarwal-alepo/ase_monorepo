@@ -128,9 +128,6 @@
 		    return value !== "0" && value !== "";
 		  }, "This field is required.");
 		  
-		  $("#discountPolicyIndex").rules("add", {
-		    notEqualToZero: true
-		  });
 		});
 	
 	function populateTaxPolicy(children,taxTypeIndex)

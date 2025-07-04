@@ -50,7 +50,7 @@
 						</label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<alepo-core:select name="discountPolicyIndex" id="discountPolicyIndex" class="required">
+						<alepo-core:select name="discountPolicyIndex" id="discountPolicyIndex">
 							<option value="0">None</option>
 							<c:forEach var="discountPolicy" items="${discountPoliciesList}">
 								<option	 value=${discountPolicy.discountPolicyIndex}
