@@ -264,6 +264,13 @@ public class SMPPConfigurationLocalServiceWrapper implements ServiceWrapper<SMPP
     }
 
 
+    @Override
+    public com.alepo.se.notification.model.SMPPConfiguration getOrCreateSMPPConfigurationByCompanyId(long companyId) throws Exception
+    {
+        return _smppConfigurationLocalService.getOrCreateSMPPConfigurationByCompanyId(companyId);
+    }
+
+
     /**
      * Returns the OSGi service identifier.
      *
@@ -300,6 +307,16 @@ public class SMPPConfigurationLocalServiceWrapper implements ServiceWrapper<SMPP
             throws com.liferay.portal.kernel.exception.PortalException
     {
         return _smppConfigurationLocalService.getSMPPConfiguration(recId);
+    }
+
+
+    /**
+     * Gets SMPP configuration by recId and companyId for multi-tenant safety
+     */
+    @Override
+    public com.alepo.se.notification.model.SMPPConfiguration getSMPPConfigurationByRecIdAndCompanyId(int recId, long companyId) throws Exception
+    {
+        return _smppConfigurationLocalService.getSMPPConfigurationByRecIdAndCompanyId(recId, companyId);
     }
 
 
@@ -353,10 +370,11 @@ public class SMPPConfigurationLocalServiceWrapper implements ServiceWrapper<SMPP
      *
      * @param smppConfiguration the smpp configuration
      * @return the smpp configuration that was updated
+     * @throws SystemException
      */
     @Override
     public com.alepo.se.notification.model.SMPPConfiguration updateSMPPConfiguration(
-            com.alepo.se.notification.model.SMPPConfiguration smppConfiguration)
+            com.alepo.se.notification.model.SMPPConfiguration smppConfiguration) throws com.liferay.portal.kernel.exception.SystemException
     {
         return _smppConfigurationLocalService.updateSMPPConfiguration(smppConfiguration);
     }

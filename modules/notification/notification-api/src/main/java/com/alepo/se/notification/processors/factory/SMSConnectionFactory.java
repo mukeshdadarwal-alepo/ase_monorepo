@@ -9,6 +9,7 @@ import com.alepo.se.notification.service.SMPPConfigurationLocalServiceUtil;
 import com.alepo.se.notification.utils.PropertiesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.util.PropsUtil;
 
@@ -45,7 +46,6 @@ public final class SMSConnectionFactory
     private NumberingPlanIndicator destNPI;
     private GSMSpecificFeature emsClass;
 
-
     /**
      * Private constructor for SMSConnectionFactory to prevent instantiation from outside
      * the class. This is a part of the singleton design pattern to control the creation
@@ -76,7 +76,6 @@ public final class SMSConnectionFactory
         private static final SMSConnectionFactory INSTANCE = new SMSConnectionFactory();
     }
 
-
     /**
      * Provides the singleton instance of the SMSConnectionFactory. This method ensures
      * that there is only one instance of the factory used throughout the application,
@@ -89,6 +88,26 @@ public final class SMSConnectionFactory
     public static SMSConnectionFactory getInstance()
     {
         return SMSConnectionFactorySingletonHelper.INSTANCE;
+    }
+
+
+    /**
+     * Gets the current company ID from the thread local context. Returns 0 if no company
+     * context is available.
+     *
+     * @return The current company ID or 0 if not available
+     */
+    private long getCurrentCompanyId()
+    {
+        try
+        {
+            return CompanyThreadLocal.getCompanyId();
+        }
+        catch (Exception e)
+        {
+            _log.debug("Unable to get company ID from thread local", e);
+            return 0;
+        }
     }
 
 
@@ -107,13 +126,47 @@ public final class SMSConnectionFactory
             SMPPConfiguration conf = null;
             try
             {
-                conf = SMPPConfigurationLocalServiceUtil
-                        .getSMPPConfiguration(GetterUtil.getInteger(PropsUtil.get("notification.smppconfiguration.id"), 1));
+                // First check if we have a company-specific configuration ID in
+                // properties
+                // This allows different companies to use different SMPP configurations
+                long currentCompanyId = getCurrentCompanyId();
+                String companySpecificProp = "notification.smppconfiguration.id." + currentCompanyId;
+                String defaultProp = "notification.smppconfiguration.id";
+                // Try company-specific property first
+                String configProp = PropsUtil.get(companySpecificProp);
+                if (configProp != null && !configProp.isEmpty())
+                {
+                    int configId = GetterUtil.getInteger(configProp);
+                    conf = SMPPConfigurationLocalServiceUtil.getSMPPConfiguration(configId);
+                }
+                else
+                {
+                    // Fall back to default property or company-based lookup
+                    int defaultConfigId = GetterUtil.getInteger(PropsUtil.get(defaultProp), -1);
+                    if (defaultConfigId > 0)
+                    {
+                        conf = SMPPConfigurationLocalServiceUtil.getSMPPConfiguration(defaultConfigId);
+                    }
+                    else
+                    {
+                        // Use company-specific configuration
+                        conf = SMPPConfigurationLocalServiceUtil.getOrCreateSMPPConfigurationByCompanyId(currentCompanyId);
+                    }
+                }
             }
             catch (Exception ex)
             {
-                _log.error("Failed to get configations of SMSC with configured properties, reading default");
-                conf = SMPPConfigurationLocalServiceUtil.getSMPPConfiguration(1);
+                _log.error("Failed to get configurations of SMSC with configured properties, trying fallback");
+                try
+                {
+                    // Try to get/create default company configuration
+                    conf = SMPPConfigurationLocalServiceUtil.getOrCreateSMPPConfigurationByCompanyId(0);
+                }
+                catch (Exception fallbackEx)
+                {
+                    _log.error("Failed to get default configuration", fallbackEx);
+                    throw new IOException("Unable to retrieve SMPP configuration");
+                }
             }
             String hostAddr = conf.getHost();
             int portNo = GetterUtil.getInteger(conf.getPort());

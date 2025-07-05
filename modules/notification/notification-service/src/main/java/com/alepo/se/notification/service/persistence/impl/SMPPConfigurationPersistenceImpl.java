@@ -92,7 +92,6 @@ public class SMPPConfigurationPersistenceImpl extends BasePersistenceImpl<SMPPCo
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the smpp configurations where companyId = &#63;.
      *
@@ -571,7 +570,201 @@ public class SMPPConfigurationPersistenceImpl extends BasePersistenceImpl<SMPPCo
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "smppConfiguration.companyId = ?";
+    private FinderPath _finderPathFetchByRecIdAndCompanyId;
+    private FinderPath _finderPathCountByRecIdAndCompanyId;
 
+    /**
+     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchSMPPConfigurationException</code> if it could not be found.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @return the matching smpp configuration
+     * @throws NoSuchSMPPConfigurationException if a matching smpp configuration could not
+     *             be found
+     */
+    @Override
+    public SMPPConfiguration findByRecIdAndCompanyId(int recId, long companyId) throws NoSuchSMPPConfigurationException
+    {
+        SMPPConfiguration smppConfiguration = fetchByRecIdAndCompanyId(recId, companyId);
+        if (smppConfiguration == null)
+        {
+            StringBundler sb = new StringBundler(6);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("recId=");
+            sb.append(recId);
+            sb.append(", companyId=");
+            sb.append(companyId);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchSMPPConfigurationException(sb.toString());
+        }
+        return smppConfiguration;
+    }
+
+
+    /**
+     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @return the matching smpp configuration, or <code>null</code> if a matching smpp
+     *         configuration could not be found
+     */
+    @Override
+    public SMPPConfiguration fetchByRecIdAndCompanyId(int recId, long companyId)
+    {
+        return fetchByRecIdAndCompanyId(recId, companyId, true);
+    }
+
+
+    /**
+     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching smpp configuration, or <code>null</code> if a matching smpp
+     *         configuration could not be found
+     */
+    @Override
+    public SMPPConfiguration fetchByRecIdAndCompanyId(int recId, long companyId, boolean useFinderCache)
+    {
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{recId, companyId};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = dummyFinderCache.getResult(_finderPathFetchByRecIdAndCompanyId, finderArgs);
+        }
+        if (result instanceof SMPPConfiguration)
+        {
+            SMPPConfiguration smppConfiguration = (SMPPConfiguration) result;
+            if ((recId != smppConfiguration.getRecId()) || (companyId != smppConfiguration.getCompanyId()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_SQL_SELECT_SMPPCONFIGURATION_WHERE);
+            sb.append(_FINDER_COLUMN_RECIDANDCOMPANYID_RECID_2);
+            sb.append(_FINDER_COLUMN_RECIDANDCOMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(recId);
+                queryPos.add(companyId);
+                List<SMPPConfiguration> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        dummyFinderCache.putResult(_finderPathFetchByRecIdAndCompanyId, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    SMPPConfiguration smppConfiguration = list.get(0);
+                    result = smppConfiguration;
+                    cacheResult(smppConfiguration);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (SMPPConfiguration) result;
+        }
+    }
+
+
+    /**
+     * Removes the smpp configuration where recId = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @return the smpp configuration that was removed
+     */
+    @Override
+    public SMPPConfiguration removeByRecIdAndCompanyId(int recId, long companyId) throws NoSuchSMPPConfigurationException
+    {
+        SMPPConfiguration smppConfiguration = findByRecIdAndCompanyId(recId, companyId);
+        return remove(smppConfiguration);
+    }
+
+
+    /**
+     * Returns the number of smpp configurations where recId = &#63; and companyId =
+     * &#63;.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @return the number of matching smpp configurations
+     */
+    @Override
+    public int countByRecIdAndCompanyId(int recId, long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByRecIdAndCompanyId;
+        Object[] finderArgs = new Object[]{recId, companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_COUNT_SMPPCONFIGURATION_WHERE);
+            sb.append(_FINDER_COLUMN_RECIDANDCOMPANYID_RECID_2);
+            sb.append(_FINDER_COLUMN_RECIDANDCOMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(recId);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_RECIDANDCOMPANYID_RECID_2 = "smppConfiguration.recId = ? AND ";
+    private static final String _FINDER_COLUMN_RECIDANDCOMPANYID_COMPANYID_2 = "smppConfiguration.companyId = ?";
 
     public SMPPConfigurationPersistenceImpl()
     {
@@ -595,6 +788,8 @@ public class SMPPConfigurationPersistenceImpl extends BasePersistenceImpl<SMPPCo
     public void cacheResult(SMPPConfiguration smppConfiguration)
     {
         dummyEntityCache.putResult(SMPPConfigurationImpl.class, smppConfiguration.getPrimaryKey(), smppConfiguration);
+        dummyFinderCache.putResult(_finderPathFetchByRecIdAndCompanyId, new Object[]{smppConfiguration.getRecId(), smppConfiguration.getCompanyId()},
+                smppConfiguration);
     }
 
 
@@ -665,6 +860,14 @@ public class SMPPConfigurationPersistenceImpl extends BasePersistenceImpl<SMPPCo
         {
             dummyEntityCache.removeResult(SMPPConfigurationImpl.class, primaryKey);
         }
+    }
+
+
+    protected void cacheUniqueFindersCache(SMPPConfigurationModelImpl smppConfigurationModelImpl)
+    {
+        Object[] args = new Object[]{smppConfigurationModelImpl.getRecId(), smppConfigurationModelImpl.getCompanyId()};
+        dummyFinderCache.putResult(_finderPathCountByRecIdAndCompanyId, args, Long.valueOf(1));
+        dummyFinderCache.putResult(_finderPathFetchByRecIdAndCompanyId, args, smppConfigurationModelImpl);
     }
 
 
@@ -813,6 +1016,7 @@ public class SMPPConfigurationPersistenceImpl extends BasePersistenceImpl<SMPPCo
             closeSession(session);
         }
         dummyEntityCache.putResult(SMPPConfigurationImpl.class, smppConfigurationModelImpl, false, true);
+        cacheUniqueFindersCache(smppConfigurationModelImpl);
         if (isNew)
         {
             smppConfiguration.setNew(false);
@@ -1129,6 +1333,10 @@ public class SMPPConfigurationPersistenceImpl extends BasePersistenceImpl<SMPPCo
                 new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
         _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
                 new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
+        _finderPathFetchByRecIdAndCompanyId = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByRecIdAndCompanyId",
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"recid", "companyId"}, true);
+        _finderPathCountByRecIdAndCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByRecIdAndCompanyId",
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"recid", "companyId"}, false);
     }
 
 
@@ -1172,7 +1380,6 @@ public class SMPPConfigurationPersistenceImpl extends BasePersistenceImpl<SMPPCo
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No SMPPConfiguration exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(SMPPConfigurationPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"recId", "password"});
-
 
     @Override
     protected FinderCache getFinderCache()

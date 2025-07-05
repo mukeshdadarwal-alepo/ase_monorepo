@@ -45,13 +45,13 @@ import org.osgi.util.tracker.ServiceTracker;
  */
 public class SMPPConfigurationUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify this class directly. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
      */
@@ -333,6 +333,83 @@ public class SMPPConfigurationUtil
     public static int countByCompanyId(long companyId)
     {
         return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchSMPPConfigurationException</code> if it could not be found.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @return the matching smpp configuration
+     * @throws NoSuchSMPPConfigurationException if a matching smpp configuration could not
+     *             be found
+     */
+    public static SMPPConfiguration findByRecIdAndCompanyId(int recId, long companyId)
+            throws com.alepo.se.notification.exception.NoSuchSMPPConfigurationException
+    {
+        return getPersistence().findByRecIdAndCompanyId(recId, companyId);
+    }
+
+
+    /**
+     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @return the matching smpp configuration, or <code>null</code> if a matching smpp
+     *         configuration could not be found
+     */
+    public static SMPPConfiguration fetchByRecIdAndCompanyId(int recId, long companyId)
+    {
+        return getPersistence().fetchByRecIdAndCompanyId(recId, companyId);
+    }
+
+
+    /**
+     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching smpp configuration, or <code>null</code> if a matching smpp
+     *         configuration could not be found
+     */
+    public static SMPPConfiguration fetchByRecIdAndCompanyId(int recId, long companyId, boolean useFinderCache)
+    {
+        return getPersistence().fetchByRecIdAndCompanyId(recId, companyId, useFinderCache);
+    }
+
+
+    /**
+     * Removes the smpp configuration where recId = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @return the smpp configuration that was removed
+     */
+    public static SMPPConfiguration removeByRecIdAndCompanyId(int recId, long companyId)
+            throws com.alepo.se.notification.exception.NoSuchSMPPConfigurationException
+    {
+        return getPersistence().removeByRecIdAndCompanyId(recId, companyId);
+    }
+
+
+    /**
+     * Returns the number of smpp configurations where recId = &#63; and companyId =
+     * &#63;.
+     *
+     * @param recId the rec ID
+     * @param companyId the company ID
+     * @return the number of matching smpp configurations
+     */
+    public static int countByRecIdAndCompanyId(int recId, long companyId)
+    {
+        return getPersistence().countByRecIdAndCompanyId(recId, companyId);
     }
 
 
