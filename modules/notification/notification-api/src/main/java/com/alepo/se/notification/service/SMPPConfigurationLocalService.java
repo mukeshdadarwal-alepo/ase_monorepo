@@ -11,7 +11,6 @@
  */
 package com.alepo.se.notification.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.notification.model.SMPPConfiguration;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -48,10 +47,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SMPPConfigurationLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -63,6 +61,7 @@ public interface SMPPConfigurationLocalService extends BaseLocalService, Persist
      * SMPPConfigurationLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds the smpp configuration to the database. Also notifies the appropriate model
      * listeners.
@@ -242,6 +241,10 @@ public interface SMPPConfigurationLocalService extends BaseLocalService, Persist
     public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public SMPPConfiguration getOrCreateSMPPConfigurationByCompanyId(long companyId) throws Exception;
+
+
     /**
      * Returns the OSGi service identifier.
      *
@@ -268,6 +271,13 @@ public interface SMPPConfigurationLocalService extends BaseLocalService, Persist
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public SMPPConfiguration getSMPPConfiguration(int recId) throws PortalException;
+
+
+    /**
+     * Gets SMPP configuration by recId and companyId for multi-tenant safety
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public SMPPConfiguration getSMPPConfigurationByRecIdAndCompanyId(int recId, long companyId) throws Exception;
 
 
     /**
@@ -314,7 +324,8 @@ public interface SMPPConfigurationLocalService extends BaseLocalService, Persist
      *
      * @param smppConfiguration the smpp configuration
      * @return the smpp configuration that was updated
+     * @throws SystemException
      */
     @Indexable(type = IndexableType.REINDEX)
-    public SMPPConfiguration updateSMPPConfiguration(SMPPConfiguration smppConfiguration);
+    public SMPPConfiguration updateSMPPConfiguration(SMPPConfiguration smppConfiguration) throws SystemException;
 }

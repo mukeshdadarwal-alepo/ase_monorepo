@@ -16,6 +16,7 @@ import com.alepo.se.notification.model.SMPPConfiguration;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -38,7 +39,6 @@ import java.util.List;
  */
 public class SMPPConfigurationLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +46,7 @@ public class SMPPConfigurationLocalServiceUtil
      * <code>com.alepo.se.notification.service.impl.SMPPConfigurationLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the smpp configuration to the database. Also notifies the appropriate model
      * listeners.
@@ -258,6 +259,12 @@ public class SMPPConfigurationLocalServiceUtil
     }
 
 
+    public static SMPPConfiguration getOrCreateSMPPConfigurationByCompanyId(long companyId) throws Exception
+    {
+        return getService().getOrCreateSMPPConfigurationByCompanyId(companyId);
+    }
+
+
     /**
      * Returns the OSGi service identifier.
      *
@@ -289,6 +296,15 @@ public class SMPPConfigurationLocalServiceUtil
     public static SMPPConfiguration getSMPPConfiguration(int recId) throws PortalException
     {
         return getService().getSMPPConfiguration(recId);
+    }
+
+
+    /**
+     * Gets SMPP configuration by recId and companyId for multi-tenant safety
+     */
+    public static SMPPConfiguration getSMPPConfigurationByRecIdAndCompanyId(int recId, long companyId) throws Exception
+    {
+        return getService().getSMPPConfigurationByRecIdAndCompanyId(recId, companyId);
     }
 
 
@@ -340,8 +356,9 @@ public class SMPPConfigurationLocalServiceUtil
      *
      * @param smppConfiguration the smpp configuration
      * @return the smpp configuration that was updated
+     * @throws SystemException
      */
-    public static SMPPConfiguration updateSMPPConfiguration(SMPPConfiguration smppConfiguration)
+    public static SMPPConfiguration updateSMPPConfiguration(SMPPConfiguration smppConfiguration) throws SystemException
     {
         return getService().updateSMPPConfiguration(smppConfiguration);
     }
