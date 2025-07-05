@@ -80,6 +80,11 @@
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
         </finder>
+        <!-- Add finder for recId and companyId for multi-tenant safety -->
+        <finder name="RecIdAndCompanyId" return-type="SMPPConfiguration" unique="true">
+            <finder-column name="recId" />
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="NotificationObj" table="notifications"
 		local-service="true" cache-enabled="false">
