@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds"
+	package-path="com.alepo.se.notification">
+	<namespace>notification</namespace>
+	<!-- web-service -->
+	<entity name="Notification" table="supplier" local-service="true"
+		remote-service="true">
+		<!-- Skipping to add company id as this is a dummy entity for exposing the soap webservice -->
+	</entity>
+	<entity name="Event" table="event" local-service="true" cache-enabled="false">
+		<column name="eventIndex" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
+		<column name="eventname" type="String"/>
+		<column name="eventtype" type="int" />
+		<column name="subject" type="String" />
+		<column name="contents" type="String" />
+		<column name="sentfrom" type="String" />
+		<column name="beforesc" type="String" />
+		<column name="aftersc" type="String" />
+		<column name="custom1" type="String" />
+		<column name="custom2" type="String" />
+		<column name="custom3" type="String" />
+		<column name="custom4" type="String" />
+		<column name="isUpdatableByCustomer" type="boolean" />
+		<column name="displayName" type="String" />
+		<column name="eventCategory" type="int" />
+		 <finder name="EventNameAndCompanyId" return-type="Event">
+            <finder-column name="eventname" />
+            <finder-column name="companyId" />
+        </finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="EventType" table="eventtype" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="eventtypeid" type="int" primary="true" db-name="eventtypeid" />
+		<column name="classname" type="String" />
+		<column name="typename" type="String" />
+		<column name="htmlcontents" type="String" />
+		<column name="fieldconfig" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="EventVariables" table="eventvariables"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="variableName" type="String" primary="true"
+			db-name="variableName" />
+		<column name="executeScript" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="SMPPConfiguration" table="smppconfigurations"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="recId" type="int" primary="true" db-name="recid" />
+		<column name="host" type="String" />
+		<column name="port" type="String" />
+		<column name="systemtype" type="String" />
+		<column name="typeofnumberbind" type="String" />
+		<column name="planindicatorbind" type="String" />
+		<column name="servicetype" type="String" />
+		<column name="typeofnumberdest" type="String" />
+		<column name="planindicatordest" type="String" />
+		<column name="esmclass" type="String" />
+		<column name="typeofnumbersource" type="String" />
+		<column name="planindicatorsource" type="String" />
+		<column name="sourceaddress" type="String" />
+		<column name="systemid" type="String" />
+		<column name="password" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+        <!-- Add finder for recId and companyId for multi-tenant safety -->
+        <finder name="RecIdAndCompanyId" return-type="SMPPConfiguration" unique="true">
+            <finder-column name="recId" />
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="NotificationObj" table="notifications"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="notificationId" type="long" primary="true"
+			db-name="notificationId" />
+		<column name="contents" type="String" />
+		<column name="createdDate" type="Date" />
+		<column name="lastProcessDate" type="Date" />
+		<column name="responseCode" type="int" />
+		<column name="responseString" type="String" />
+		<column name="retryCount" type="int" />
+		<column name="timetolive" type="long" />
+		<column name="sync" type="boolean" />
+		<column name="eventName" type="String" />
+		<column name="eventTypeIndex" type="long" />
+		<column name="serializedObj" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="NotificationLog" table="notificationlogs"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="notificationLogId" type="long" primary="true"
+			db-name="notificationLogId" />
+		<column name="notificationId" type="long" />
+		<column name="createdDate" type="Date" />
+		<column name="processDate" type="Date" />
+		<column name="responseCode" type="int" />
+		<column name="responseString" type="String" />
+		<column name="currentRetryCount" type="int" />
+		<column name="contents" type="String" db-name="Contents" />
+		<column name="eventName" type="String" db-name="EventName" />
+		<column name="eventTypeIndex" type="long" db-name="EventTypeIndex" />
+		<column name="timeToLive" type="long" db-name="TimeToLive" />
+		<column name="sync" type="boolean" db-name="Sync" />
+		<column name="serializedObj" type="String" db-name="SerializedObj" />
+		<finder name="notificationId" return-type="Collection">
+			<finder-column name="notificationId" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="EmailRule" table="emailrule" local-service="true"
+		cache-enabled="true">
+		<column name="companyId" type="long"/>
+		<column name="ruleIndex" type="long" primary="true" db-name="ruleIndex"></column>
+		<column name="ruleName" type="String" db-name="ruleName"></column>
+		<column name="run" type="String" db-name="run"></column>
+		<column name="runSchedule" type="String" db-name="runSchedule"></column>
+		<column name="runScheduleDescription" type="String" db-name="runScheduleDescription"></column>
+		<column name="emailEventName" type="String" db-name="emailEventName"></column>
+		<column name="smsEventName" type="String" db-name="smsEventName"></column>
+		<column name="deliveryReports" type="String" db-name="deliveryReports"></column>
+		<column name="sendDeliveryReportTo" type="String" db-name="sendDeliveryReportTo"></column>
+		<column name="successfulEmails" type="String" db-name="successfulEmails"></column>
+		<column name="toSqlStatement" type="String" db-name="toSqlStatement"></column>
+		<column name="templateIndex" type="long" db-name="templateIndex" />
+		<column name="isDisabled" type="int" db-name="isDisabled"/>
+		<column name="startDate" type="Date" db-name="startDate"/>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="EmailRuleLog" table="emailRuleLog" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="emailRuleLogIndex" type="long" primary="true" db-name="emailRuleLogIndex"></column>
+		<column name="executionTime" type="Date" db-name="executionTime"/>
+		<column name="ruleName" type="String" db-name="ruleName"></column>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="EmailRuleTransactionLog" table="emailRuleTransactionLog" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="emailRuleTransactionLogIndex" type="long" primary="true" db-name="emailRuleTransactionLogIndex"></column>
+		<column name="emailRuleLogIndex" type="long" db-name="emailRuleLogIndex"></column>
+		<column name="userIndex" type="String" db-name="userIndex"/>
+		<column name="emailEvent" type="String" db-name="emailEvent"></column>
+		<column name="smsEvent" type="String" db-name="smsEvent"></column>
+		<column name="failureReason" type="String" db-name="failureReason"></column>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+</service-builder>
