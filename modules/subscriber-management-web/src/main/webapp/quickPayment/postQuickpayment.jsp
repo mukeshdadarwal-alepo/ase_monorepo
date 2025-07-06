@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.utils.constants.AdminConstants" %>
 
 	<%
 	
@@ -13,7 +14,7 @@
   	downloadResource.setParameter("CMD", "generateReport");
   	downloadResource.setParameter("dir", "payment_receipt");
   	downloadResource.setParameter("group", "Misc");
-  	downloadResource.setParameter("key", "GlobalFileBasePath");
+  	downloadResource.setParameter("key", AdminConstants.getTemplatesFolderPath());
   	downloadResource.setParameter("design-file", "paymentreceipt.rptdesign");
   	downloadResource.setParameter("downloadRequest", "downloadRequest");
 	%>

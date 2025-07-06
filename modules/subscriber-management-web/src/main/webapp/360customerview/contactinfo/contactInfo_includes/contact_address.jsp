@@ -23,7 +23,114 @@
 <script type="text/javascript">
       jQuery(
             function () {
-            	makeAjaxSubmit('addressdetails-fm', false, true);	
+            	// Define global function for error handling that makeAjaxSubmit expects
+            	window.onErrorExecute = function(data) {
+            		console.log('onErrorExecute called with data:', data);
+
+            		// First, show the error message
+            		showErrorAlert($('#addressdetails-fm'), data.statusText);
+
+            		// Re-enable the update button in updateUsers popup if it's open
+            		if (window.updateUsersPopup && window.updateUsersPopup.enableUpdateButton) {
+            			window.updateUsersPopup.enableUpdateButton();
+            		}
+
+            		// Check if this is a plan location validation error by checking the status text
+            		if (data && (data.statusCode === 'PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION' ||
+            		    (data.statusText && data.statusText.indexOf('is not available in') > -1))) {
+
+            			console.log('Plan location validation failed, preparing to show plan selection popup');
+
+            			// Extract plan name and city from the error message if not in response data
+            			var planName = '';
+            			var newCity = '';
+            			var availablePlans = [];
+
+            			// Try to get from outputParameters first
+            			if (data.outputParameters) {
+            				planName = data.outputParameters.invalidPlanName || '';
+            				newCity = data.outputParameters.newCity || '';
+            				availablePlans = data.outputParameters.availablePlansForNewLocation || [];
+            			}
+
+            			// If not found, try to extract from error message
+            			if (!planName && data.statusText) {
+            				var match = data.statusText.match(/plan "([^"]+)" is not available in ([^.]+)/i);
+            				if (match) {
+            					planName = match[1];
+            					newCity = match[2];
+            				}
+            			}
+
+            			// If we still don't have the city, get it from the form
+            			if (!newCity) {
+            				newCity = $('#city').val();
+            			}
+
+            			console.log('Extracted - Plan:', planName, 'City:', newCity, 'Available plans count:', availablePlans.length);
+
+            			// Store the response data for the popup
+            			sessionStorage.setItem('availablePlansForNewLocation', JSON.stringify(availablePlans));
+            			sessionStorage.setItem('addressUpdateData', JSON.stringify($('#addressdetails-fm').serializeArray()));
+            			sessionStorage.setItem('currentPlanName', planName);
+            			sessionStorage.setItem('newCity', newCity);
+
+            			// Show the plan selection popup after a short delay to ensure error message is visible
+            			setTimeout(function() {
+            				// Create popup URL using the existing popup pattern
+            				var popupUrl = '<%=openUpdatePup.toString()%>';
+            				popupUrl = popupUrl.replace('updateUsers.jsp', 'selectPlanForLocationWithServices.jsp');
+            				popupUrl = popupUrl + '&subscriberIndex=<%=subscriberOj.getSubscriberIndex()%>';
+            				popupUrl = popupUrl + '&currentPlanName=' + encodeURIComponent(planName);
+            				popupUrl = popupUrl + '&newCity=' + encodeURIComponent(newCity);
+
+            				console.log('Opening popup with URL:', popupUrl);
+            				modalPopup('Select New Plan', popupUrl, 800, 700, 'plan-selection-dialog');
+            			}, 500);
+            		}
+            	};
+
+            	// Override the global onErrorExecute to ensure it's available
+            	if (typeof window.onErrorExecute === 'undefined') {
+            		console.error('onErrorExecute was not defined properly');
+            	}
+
+            	// Function to submit address update after plan switch
+            	window.submitAddressUpdateAfterPlanSwitch = function() {
+            		// Get the stored address data
+            		var addressData = sessionStorage.getItem('addressUpdateData');
+            		if (addressData) {
+            			// Clear the validation error since plan has been switched
+            			$('#addressdetails-fm').find('.alert-danger').remove();
+
+            			// Close the updateUsers popup if it's still open
+            			if (window.updateUsersPopup && window.updateUsersPopup.closeUpdateUsersPopup) {
+            				window.updateUsersPopup.closeUpdateUsersPopup();
+            				window.updateUsersPopup = null;
+            			}
+
+            			// Submit the form again
+            			$('#addressdetails-fm').submit();
+
+            			// Clear session storage
+            			sessionStorage.removeItem('addressUpdateData');
+            			sessionStorage.removeItem('currentPlanName');
+            			sessionStorage.removeItem('newCity');
+            			sessionStorage.removeItem('availablePlansForNewLocation');
+            		}
+            	};
+
+            	// Success callback for address update
+            	window.onAddressUpdateSuccess = function(data) {
+            		// Close the updateUsers popup if it's open
+            		if (window.updateUsersPopup && window.updateUsersPopup.closeUpdateUsersPopup) {
+            			window.updateUsersPopup.closeUpdateUsersPopup();
+            			window.updateUsersPopup = null;
+            		}
+            	};
+
+            	// Setup AJAX form with error handling enabled
+            	makeAjaxSubmit('addressdetails-fm', false, true, onAddressUpdateSuccess, null, false, null, true);
                   new Liferay.DynamicSelect(
                         [
                               {
