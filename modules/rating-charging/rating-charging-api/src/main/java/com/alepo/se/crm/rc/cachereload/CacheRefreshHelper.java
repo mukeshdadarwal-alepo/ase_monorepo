@@ -4,6 +4,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -32,7 +33,6 @@ public class CacheRefreshHelper
 
     private static final Log logger = LogFactoryUtil.getLog(CacheRefreshHelper.class);
 
-
     /**
      * Schedules a cache refresh operation to be executed after a delay. The specific
      * command and parameters are set for the operation.
@@ -44,12 +44,14 @@ public class CacheRefreshHelper
      */
     public void sendDelayedRequest(String command, String params)
     {
+        // Get the current companyId from the calling thread
+        long companyId = CompanyThreadLocal.getCompanyId();
         Thread runnableObj = new Thread()
         {
 
             private String command;
             private String params;
-
+            private long companyId;
 
             /**
              * The core method that is executed when the thread starts. It triggers the
@@ -60,6 +62,8 @@ public class CacheRefreshHelper
             @Override
             public void run()
             {
+                // Set the companyId in the new thread context
+                CompanyThreadLocal.setCompanyId(companyId);
                 long timeout = GetterUtil.getLong(ConfUtil.get("cache.refresh.timeout.millis"));
                 try
                 {
@@ -103,15 +107,17 @@ public class CacheRefreshHelper
              *
              * @param command The command to set for the cache refresh operation.
              * @param params The parameters to accompany the command.
+             * @param companyId The company ID associated with the command.
              * @return The thread that is prepared to execute the cache refresh operation
              *         with the given command and parameters.
              *
              * @AIGeneratedComment.
              */
-            public Thread setCommandParam(String command, String params)
+            public Thread setCommandParam(String command, String params, long companyId)
             {
                 this.command = command;
                 this.params = params;
+                this.companyId = companyId;
                 return this;
             }
 
@@ -140,7 +146,7 @@ public class CacheRefreshHelper
             {
                 return params;
             }
-        }.setCommandParam(command, params);
+        }.setCommandParam(command, params, companyId);
         int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Misc", "CacheRefreshThreads", "admin.conf"), 10);
         ExecutorService executor = Executors.newFixedThreadPool(threadCount, new CacheRefreshHelper.CacheRefreshThreadFactory(threadCount));
         executor.execute(runnableObj);
@@ -167,7 +173,6 @@ public class CacheRefreshHelper
         private final AtomicInteger integer = new AtomicInteger(1);
         //
         int threadCount = 0;
-
 
         /**
          * Constructs a new CacheRefreshThreadFactory with the specified initial thread
