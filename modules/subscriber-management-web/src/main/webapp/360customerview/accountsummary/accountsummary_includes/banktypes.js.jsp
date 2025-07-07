@@ -30,6 +30,7 @@
 	var eventMMSMap = new Map();
 	var eventCTuneMap = new Map();
 	var eventBPointsMap = new Map();
+	var defaultCurrencySymbol = '<%=defaultCurrencySymbol%>';
 	
 	$(document).ready(function(){
 
@@ -510,14 +511,21 @@
 			}
 			convertedValue = convertSmallUnitToBigUnit(categoryValue, objValue);
 			var unitValue = (getBankTypeUnitAndValue(categoryValue))[0];
-			if(isNegative == true) {
-			   
-				return "-"+convertedValue + " " +unitValue;
+			if(unitValue && unitValue === defaultCurrencySymbol) {
+				if(isNegative == true) {
+					return '-' + unitValue + ' ' + convertedValue;
+				} else {
+					return unitValue + ' ' + convertedValue;
+				}
 			} else {
-				return convertedValue + " " +unitValue;
+				if(isNegative == true) {
+					return '-' + convertedValue + ' ' + unitValue;
+				} else {
+					return convertedValue + ' ' + unitValue;
+				}
 			}
 		}else{
 			return '0';
 		}
 	}
- </script>
+</script>
