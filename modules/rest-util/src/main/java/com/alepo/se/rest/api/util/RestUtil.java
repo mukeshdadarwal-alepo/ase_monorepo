@@ -50,7 +50,9 @@ public class RestUtil
         }
         else if (!isRequiredKeyExist)
         {
-            queryParams.add("invalidQueryParam", GetterUtil.getString(queryParams.entrySet().stream().findFirst().get().getKey(), StringPool.BLANK));
+            // More efficient than stream operation
+            String firstKey = queryParams.isEmpty() ? StringPool.BLANK : queryParams.keySet().iterator().next();
+            queryParams.add("invalidQueryParam", GetterUtil.getString(firstKey, StringPool.BLANK));
         }
         return isRequiredKeyExist;
     }
@@ -118,22 +120,41 @@ public class RestUtil
         }
         else if (!jsonBody.isEmpty())
         {
-            // This handles the case when the body contains "key1=value1&key2=value2" format
-            String[] pairs = jsonBody.split(FORM_PARAM_SEPARATOR);
-            for (String pair : pairs)
+            // More efficient parsing using indexOf instead of split
+            int start = 0;
+            int separatorIndex;
+            
+            while ((separatorIndex = jsonBody.indexOf(FORM_PARAM_SEPARATOR, start)) != -1)
             {
-                if (!pair.isEmpty())
-                {
-                    String[] keyValue = pair.split(KEY_VALUE_SEPARATOR, 2);
-                    if (keyValue.length == 2)
-                    {
-                        String key = keyValue[0];
-                        String value = keyValue[1];
-                        formParams.add(key, value);
-                    }
-                }
+                processKeyValuePair(jsonBody.substring(start, separatorIndex), formParams);
+                start = separatorIndex + 1;
+            }
+            // Process the last pair
+            if (start < jsonBody.length())
+            {
+                processKeyValuePair(jsonBody.substring(start), formParams);
             }
         }
         return formParams;
+    }
+    
+    /**
+     * Helper method to process a single key-value pair from form data.
+     * Optimized to avoid multiple string splits.
+     */
+    private static void processKeyValuePair(String pair, MultivaluedMap<String, String> formParams)
+    {
+        if (pair.isEmpty())
+        {
+            return;
+        }
+        
+        int equalIndex = pair.indexOf(KEY_VALUE_SEPARATOR);
+        if (equalIndex > 0 && equalIndex < pair.length() - 1)
+        {
+            String key = pair.substring(0, equalIndex);
+            String value = pair.substring(equalIndex + 1);
+            formParams.add(key, value);
+        }
     }
 }
