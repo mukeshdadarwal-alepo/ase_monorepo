@@ -113,9 +113,12 @@
 						},
 						success: function(data)
 						{					
-							var zNodes = jQuery.parseJSON(data.additional.additional);
-							treeObj.removeChildNodes(treeNode);
-							var newNodes = treeObj.addNodes(treeNode, 0, zNodes);					
+							if(data.additional) {
+								var zNodes = jQuery.parseJSON(data.additional.additional);
+								treeObj.removeChildNodes(treeNode);
+								var newNodes = treeObj.addNodes(treeNode, 0, zNodes);	
+							}
+												
 						},
 						error: function(data)
 						{
