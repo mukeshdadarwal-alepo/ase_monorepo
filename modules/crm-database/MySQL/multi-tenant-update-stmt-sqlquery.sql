@@ -544,7 +544,7 @@ UPDATE sqlquery SET SQLQUERY='SELECT TAXTYPEINDEX FROM STOCKTRANSFERPOLICYDETAIL
 
 UPDATE sqlquery SET SQLQUERY='SELECT count(*) FROM user_ usr LEFT JOIN systemuserextended sysUser ON (sysUser.USERID=usr.userId AND sysUser.companyId=usr.companyId) WHERE usr.status=0 AND sysUser.affiliateIndex = @affiliateIndex@ AND usr.companyId=${CompanyId} GROUP BY usr.SCREENNAME' WHERE QUERYID='systemaffiliateusers.count';
 
-UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE from AirtimeTransferHistory ath inner join AirtimeTransaction at on at.historyIndex=ath.historyIndex AND at.companyId=ath.companyId where ath.companyId=${CompanyId} and WHERE_CLAUSE' WHERE QUERYID='AIRTIMETRANSFERHISTORY.LIST';
+UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE from AirtimeTransferHistory inner join AirtimeTransaction on AirtimeTransaction.historyIndex=AirtimeTransferHistory.historyIndex AND AirtimeTransaction.companyId=AirtimeTransferHistory.companyId where AirtimeTransferHistory.companyId=${CompanyId} and WHERE_CLAUSE' WHERE QUERYID='AIRTIMETRANSFERHISTORY.LIST';
 
 UPDATE sqlquery SET SQLQUERY='SELECT [SELECT_CLAUSE] FROM servicesTransactions st JOIN users u ON st.UserIndex=u.UserIndex AND st.companyId=u.companyId AND (st.EndDate Is Null Or st.EndDate <= @APPLICATION_DATE@) JOIN services s ON st.ServiceIndex=s.ServiceIndex AND s.companyId=st.companyId JOIN serviceoptions so ON (u.planIndex=st.planIndex) AND st.ServiceIndex=so.ServiceIndex AND st.ServiceOptionIndex=so.ServiceOptionIndex AND so.companyId=st.companyId LEFT JOIN serviceParameters sp ON (sp.serviceIndex=s.serviceindex) AND (sp.ServiceOptionIndex=so.ServiceOptionIndex OR sp.ServiceOptionIndex=0) AND sp.companyId=s.companyId WHERE st.companyId=${CompanyId} and state<> 2 [WHERE_CLAUSE] ORDER BY so.purchaseoption, sp.displayorder' WHERE QUERYID='GETUSERSEXPIREDANDACTIVESERVICES';
 
@@ -708,7 +708,7 @@ UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE from refillhistoryallowance w
 
 UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE from troubletickets troubletickets where troubletickets.companyId=${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID='troubleticket.list';
 
-UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE from airtimereversals ar inner join affiliates af on ar.AFFILIATEINDEX=af.AFFILIATEINDEX AND ar.companyId=af.companyId inner join users u on ar.debitedFrom=u.userIndex AND ar.companyId=u.companyId inner join dispatchorderdetail dod on ar.DISPATCHORDERDETAILINDEX=dod.DISPATCHORDERDETAILINDEX AND ar.companyId=dod.companyId where ar.companyId=${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID='reversalairtimedetails.list';
+UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE from airtimereversals inner join affiliates on airtimereversals.AFFILIATEINDEX=affiliates.AFFILIATEINDEX AND airtimereversals.companyId=affiliates.companyId inner join users on airtimereversals.debitedFrom=users.userIndex AND airtimereversals.companyId=users.companyId inner join dispatchorderdetail on airtimereversals.DISPATCHORDERDETAILINDEX=dispatchorderdetail.DISPATCHORDERDETAILINDEX AND airtimereversals.companyId=dispatchorderdetail.companyId where airtimereversals.companyId=${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID='reversalairtimedetails.list';
 
 UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE from refillhistorylog where dispatchorderdetailindex=WHERE_CLAUSE AND companyId=${CompanyId}' WHERE QUERYID='logrefillhistory';
 
