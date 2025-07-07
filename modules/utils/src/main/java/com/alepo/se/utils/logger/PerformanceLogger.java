@@ -36,7 +36,10 @@ public class PerformanceLogger
     {
         try
         {
-            logger_.info("[Class=" + className.getSimpleName() + "] -  Total Processing Time:" + processingTime + " ms.");
+            StringBuilder msg = new StringBuilder(100);
+            msg.append("[Class=").append(className.getSimpleName())
+               .append("] -  Total Processing Time:").append(processingTime).append(" ms.");
+            logger_.info(msg.toString());
         }
         catch (RuntimeException e)
         {
@@ -44,7 +47,7 @@ public class PerformanceLogger
         }
         catch (Exception e)
         {
-            logger_.error("Error occured while logging output " + e.getMessage());
+            logger_.error("Error occurred while logging output: " + e.getMessage(), e);
         }
     }
 
@@ -64,8 +67,11 @@ public class PerformanceLogger
     {
         try
         {
-            logger_.info(
-                    "[Class=" + className.getSimpleName() + ", CommandName=" + commandName + "] -  Total Processing Time:" + processingTime + " ms.");
+            StringBuilder msg = new StringBuilder(150);
+            msg.append("[Class=").append(className.getSimpleName())
+               .append(", CommandName=").append(commandName)
+               .append("] -  Total Processing Time:").append(processingTime).append(" ms.");
+            logger_.info(msg.toString());
         }
         catch (RuntimeException e)
         {
@@ -73,7 +79,7 @@ public class PerformanceLogger
         }
         catch (Exception e)
         {
-            logger_.error("Error occured while logging output" + e.getMessage());
+            logger_.error("Error occurred while logging output: " + e.getMessage(), e);
         }
     }
 
@@ -95,8 +101,13 @@ public class PerformanceLogger
     {
         try
         {
-            logger_.info("[Class=" + className.getSimpleName() + ", CommandName=" + commandName + ", ReturnCode=" + returnCode + ", ReturnMessage="
-                    + returnMessage + "] -  Total Processing Time:" + processingTime + " ms.");
+            StringBuilder msg = new StringBuilder(200);
+            msg.append("[Class=").append(className.getSimpleName())
+               .append(", CommandName=").append(commandName)
+               .append(", ReturnCode=").append(returnCode)
+               .append(", ReturnMessage=").append(returnMessage)
+               .append("] -  Total Processing Time:").append(processingTime).append(" ms.");
+            logger_.info(msg.toString());
         }
         catch (RuntimeException e)
         {
@@ -104,7 +115,7 @@ public class PerformanceLogger
         }
         catch (Exception e)
         {
-            logger_.error("Error occured while logging output" + e.getMessage());
+            logger_.error("Error occurred while logging output: " + e.getMessage(), e);
         }
     }
 
@@ -130,17 +141,22 @@ public class PerformanceLogger
     {
         try
         {
-            StringBuffer buff = new StringBuffer();
-            buff.append("Class=" + className.getSimpleName());
-            buff.append(", CommandName=" + commandName);
+            // Use StringBuilder instead of StringBuffer for better performance
+            StringBuilder buff = new StringBuilder(250);
+            buff.append("Class=").append(className.getSimpleName())
+                .append(", CommandName=").append(commandName);
             if (userIndex != null)
             {
-                buff.append(", UserIndex=" + userIndex);
+                buff.append(", UserIndex=").append(userIndex);
             }
-            buff.append(", ReturnCode=" + returnCode);
-            buff.append(", ReturnMessage=" + returnMessage);
-            buff.append(", StatusKey=" + statusKey);
-            logger_.info("[" + buff.toString() + "] -  Total Processing Time:" + processingTime + " ms.");
+            buff.append(", ReturnCode=").append(returnCode)
+                .append(", ReturnMessage=").append(returnMessage)
+                .append(", StatusKey=").append(statusKey);
+            
+            StringBuilder msg = new StringBuilder(300);
+            msg.append("[").append(buff).append("] -  Total Processing Time:")
+               .append(processingTime).append(" ms.");
+            logger_.info(msg.toString());
         }
         catch (RuntimeException e)
         {
@@ -148,7 +164,7 @@ public class PerformanceLogger
         }
         catch (Exception e)
         {
-            logger_.error("Error occured while logging output" + e.getMessage());
+            logger_.error("Error occurred while logging output: " + e.getMessage(), e);
         }
     }
 }

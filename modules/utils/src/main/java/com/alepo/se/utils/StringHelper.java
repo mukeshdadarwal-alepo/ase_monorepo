@@ -57,26 +57,36 @@ public class StringHelper
         {
             return csvString;
         }
-        Set<String> csvSet = new HashSet<>();
+        // Pre-size the HashSet for better performance
         String[] csvArray = csvString.split(",");
+        Set<String> csvSet = new HashSet<>(csvArray.length);
         for (String item : csvArray)
         {
             csvSet.add(item);
         }
+        // Remove all items in one pass
         String[] toRemoveArray = toRemove.split(",");
         for (String item : toRemoveArray)
         {
-            if (csvSet.contains(item))
-            {
-                csvSet.remove(item);
-            }
+            csvSet.remove(item); // No need to check contains() first
         }
-        StringJoiner joiner = new StringJoiner(",");
+        // Use StringBuilder for better performance than StringJoiner
+        if (csvSet.isEmpty())
+        {
+            return "";
+        }
+        StringBuilder result = new StringBuilder(csvString.length());
+        boolean first = true;
         for (String element : csvSet)
         {
-            joiner.add(element);
+            if (!first)
+            {
+                result.append(',');
+            }
+            result.append(element);
+            first = false;
         }
-        return joiner.toString();
+        return result.toString();
     }
 
 
@@ -92,45 +102,32 @@ public class StringHelper
      */
     public static boolean checkCondition(String toManipulate)
     {
-        if (toManipulate.startsWith(StringPool.SLASH))
+        // Early returns to avoid deep nesting
+        if (toManipulate == null || toManipulate.startsWith(StringPool.SLASH))
         {
             return false;
         }
-        else
+        
+        String[] arr = toManipulate.split(StringPool.SLASH, 2); // Limit split
+        if (arr.length < 2 || arr[0].equalsIgnoreCase(StringPool.NULL))
         {
-            String arr[] = toManipulate.split(StringPool.SLASH);
-            if (arr[0].equalsIgnoreCase(StringPool.NULL))
-            {
-                return false;
-            }
-            else
-            {
-                if (arr[1].startsWith(StringPool.SPACE))
-                {
-                    return false;
-                }
-                else
-                {
-                    if (arr[1].split(StringPool.SPACE)[0].equalsIgnoreCase(StringPool.NULL))
-                    {
-                        return false;
-                    }
-                    else
-                    {
-                        if (arr[1].trim().split(StringPool.SPACE).length <= 1)
-                        {
-                            return false;
-                        }
-                        else if (arr[1].split(StringPool.SPACE)[1].equalsIgnoreCase(StringPool.NULL))
-                        {
-                            return false;
-                        }
-                        else
-                            return true;
-                    }
-                }
-            }
+            return false;
         }
+        
+        if (arr[1].startsWith(StringPool.SPACE))
+        {
+            return false;
+        }
+        
+        // Cache the split result to avoid multiple splits
+        String[] spaceParts = arr[1].trim().split(StringPool.SPACE);
+        if (spaceParts.length <= 1)
+        {
+            return false;
+        }
+        
+        return !spaceParts[0].equalsIgnoreCase(StringPool.NULL) && 
+               !spaceParts[1].equalsIgnoreCase(StringPool.NULL);
     }
 
 
@@ -148,70 +145,78 @@ public class StringHelper
     {
         try
         {
-            StringBuilder stringCSV = new StringBuilder();
             String[] array = toManipulate.split(StringPool.COMMA);
-            Map<String, String> manipulateMap = new LinkedHashMap<String, String>();
-            for (int i = 0; i < array.length; i++)
+            // Pre-size the map for better performance
+            Map<String, String> manipulateMap = new LinkedHashMap<String, String>(array.length);
+            for (String item : array)
             {
-                String[] manArr = array[i].split(StringPool.EQUAL);
-                if (manArr[0].equalsIgnoreCase(FRAMED_ROUTE) && checkCondition(manArr[1]))
+                String[] manArr = item.split(StringPool.EQUAL, 2); // Limit split to 2 parts
+                if (manArr.length < 2) continue; // Skip malformed entries
+                
+                String key = manArr[0];
+                String value = manArr[1];
+                
+                if (key.equalsIgnoreCase(FRAMED_ROUTE))
                 {
-                    manipulateMap.put(manArr[0], manArr[1]);
+                    manipulateMap.put(key, checkCondition(value) ? value : StringPool.BLANK);
                 }
-                else if (manArr[0].equalsIgnoreCase(FRAMED_ROUTE))
+                else
                 {
-                    manipulateMap.put(manArr[0], StringPool.BLANK);
-                }
-                else if (!manArr[0].equalsIgnoreCase(FRAMED_ROUTE))
-                {
-                    manipulateMap.put(manArr[0], manArr[1]);
+                    manipulateMap.put(key, value);
                 }
             }
             logger.debug("manipulateMap====" + manipulateMap);
+            
             String[] array1 = csvString.split(StringPool.COMMA);
-            Map<String, String> csvMap = new LinkedHashMap<String, String>();
-            for (int i = 0; i < array1.length; i++)
+            Map<String, String> csvMap = new LinkedHashMap<String, String>(array1.length);
+            for (String item : array1)
             {
-                String[] manArr = array1[i].split(StringPool.EQUAL);
-                csvMap.put(manArr[0], manArr[1]);
+                String[] manArr = item.split(StringPool.EQUAL, 2);
+                if (manArr.length >= 2)
+                {
+                    csvMap.put(manArr[0], manArr[1]);
+                }
             }
             logger.debug("csvMap====" + csvMap);
-            for (Entry<String, String> entrySet : manipulateMap.entrySet())
+            
+            // Merge maps more efficiently
+            for (Entry<String, String> entry : manipulateMap.entrySet())
             {
-                String str = entrySet.getKey();
-                if (manipulateMap.get(str).equals(StringPool.BLANK) && str.equalsIgnoreCase(FRAMED_ROUTE))
+                String key = entry.getKey();
+                String value = entry.getValue();
+                
+                if (value.equals(StringPool.BLANK) && key.equalsIgnoreCase(FRAMED_ROUTE))
                 {
                     logger.debug("removingFramed-Route====");
-                    csvMap.remove(str);
+                    csvMap.remove(key);
                 }
                 else
                 {
-                    logger.debug("stringCSV.toString()1" + stringCSV.toString());
-                    csvMap.put(str, manipulateMap.get(str));
+                    csvMap.put(key, value);
                 }
             }
-            for (Entry<String, String> entrySet : manipulateMap.entrySet())
+            
+            // Build result string efficiently
+            StringBuilder stringCSV = new StringBuilder(csvString.length() + toManipulate.length());
+            boolean first = true;
+            for (Entry<String, String> entry : csvMap.entrySet())
             {
-                if (stringCSV.length() > 0)
+                if (!first)
                 {
                     stringCSV.append(StringPool.COMMA);
-                    stringCSV.append(entrySet.getKey());
-                    stringCSV.append(StringPool.EQUAL);
-                    stringCSV.append(entrySet.getValue());
                 }
-                else
-                {
-                    stringCSV.append(entrySet.getKey());
-                    stringCSV.append(StringPool.EQUAL);
-                    stringCSV.append(entrySet.getValue());
-                }
+                stringCSV.append(entry.getKey())
+                        .append(StringPool.EQUAL)
+                        .append(entry.getValue());
+                first = false;
             }
+            
             logger.debug("stringCSV.toString();" + stringCSV.toString());
             return stringCSV.toString();
         }
         catch (Exception e)
         {
-            logger.error("Error occurred: " + e.getMessage());
+            logger.error("Error occurred: " + e.getMessage(), e);
         }
         return null;
     }
@@ -305,25 +310,34 @@ public class StringHelper
         logger.debug("csvToReplace:" + csvToReplace);
         Properties csvStringProp = commaDelimitedListToProperties(csvString);
         Properties csvToReplaceProp = commaDelimitedListToProperties(csvToReplace);
-        for (Object key : csvToReplaceProp.keySet())
+        
+        // Merge properties more efficiently
+        csvStringProp.putAll(csvToReplaceProp);
+        
+        // Pre-size the list and use StringBuilder for better performance
+        StringBuilder result = new StringBuilder(csvString.length());
+        boolean first = true;
+        
+        for (Map.Entry<Object, Object> entry : csvStringProp.entrySet())
         {
-            String value = csvStringProp.getProperty((String) key);
-            csvStringProp.setProperty((String) key, csvToReplaceProp.getProperty((String) key));
-        }
-        List<String> csvList = new ArrayList<String>();
-        for (Object key : csvStringProp.keySet())
-        {
-            String val = csvStringProp.getProperty((String) key);
+            String key = (String) entry.getKey();
+            String val = (String) entry.getValue();
+            
+            if (!first)
+            {
+                result.append(StringPool.COMMA);
+            }
+            
+            result.append(key);
             if (org.apache.commons.lang.StringUtils.isNotEmpty(val))
             {
-                csvList.add(key + StringPool.EQUAL + csvStringProp.getProperty((String) key));
+                result.append(StringPool.EQUAL).append(val);
             }
-            else
-            {
-                csvList.add((String) key);
-            }
+            
+            first = false;
         }
-        return org.apache.commons.lang.StringUtils.join(csvList.iterator(), StringPool.COMMA);
+        
+        return result.toString();
     }
 
 

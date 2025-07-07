@@ -66,10 +66,14 @@ public final class FileUtils
         List<String> returnList = new ArrayList<String>();
         if (file.exists())
         {
-            FileInputStream fileInputStream = new FileInputStream(file);
-            DataInputStream dataInputStream = new DataInputStream(fileInputStream);
-            returnList = FileImpl.getInstance().toList(new InputStreamReader(dataInputStream, Charset.defaultCharset()));
-            logger.warn("File successfully read!!!");
+            // Use try-with-resources to ensure streams are closed properly
+            try (FileInputStream fileInputStream = new FileInputStream(file);
+                 DataInputStream dataInputStream = new DataInputStream(fileInputStream);
+                 InputStreamReader reader = new InputStreamReader(dataInputStream, Charset.defaultCharset()))
+            {
+                returnList = FileImpl.getInstance().toList(reader);
+                logger.debug("File successfully read: " + file.getAbsolutePath());
+            }
         }
         return returnList;
     }
@@ -92,21 +96,19 @@ public final class FileUtils
     {
         try
         {
-            for (Iterator<String> iterator = writeContent.iterator(); iterator.hasNext();)
+            // Use enhanced for loop for better readability
+            for (String content : writeContent)
             {
-                String content = (String) iterator.next();
                 FileImpl.getInstance().write(file, content, false, append);
             }
-            logger.warn("File successfully written!!!");
+            logger.debug("File successfully written: " + file.getAbsolutePath());
+            return true;
         }
         catch (Exception e)
         {
-            logger.debug(e);
-            logger.error(e);
-            logger.warn(e.getMessage());
+            logger.error("Error writing to file: " + file.getAbsolutePath(), e);
             return false;
         }
-        return true;
     }
 
 
@@ -191,15 +193,47 @@ public final class FileUtils
     // Deletes the given folder and its all files
     public static boolean deleteDirectory(File folder)
     {
-            File[] allFiles = folder.listFiles();
+        if (folder == null || !folder.exists())
+        {
+            return true; // Nothing to delete
+        }
+        
+        if (!folder.isDirectory())
+        {
+            return folder.delete();
+        }
+        
+        File[] allFiles = folder.listFiles();
+        if (allFiles != null)
+        {
             for (File f : allFiles)
             {
-                if (!f.delete())
+                if (f.isDirectory())
                 {
-                    logger.warn("File not deleted :" + f.getAbsolutePath());
+                    // Recursively delete subdirectories
+                    if (!deleteDirectory(f))
+                    {
+                        logger.warn("Failed to delete directory: " + f.getAbsolutePath());
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!f.delete())
+                    {
+                        logger.warn("Failed to delete file: " + f.getAbsolutePath());
+                        return false;
+                    }
                 }
             }
-            return folder.delete();
-       
+        }
+        
+        // Finally delete the empty directory
+        boolean deleted = folder.delete();
+        if (!deleted)
+        {
+            logger.warn("Failed to delete directory: " + folder.getAbsolutePath());
+        }
+        return deleted;
     }
 }
