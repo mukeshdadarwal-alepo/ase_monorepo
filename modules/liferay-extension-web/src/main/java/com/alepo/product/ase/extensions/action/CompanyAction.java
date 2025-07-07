@@ -148,9 +148,7 @@ public class CompanyAction extends GenericCRUDPortlet
             updateLanguageAndTimeZone(company.getCompanyId(), ParamUtil.getString(req, "selectedLanguage", "en_US"),
                     ParamUtil.getString(req, "timeZone", "UTC"));
             sendTenantCreationNotification(company, req);
-            createTenantInSelfcare(company.getWebId(), company.getVirtualHostname(), company.getMx(), dateFormat, timeFormat, ParamUtil.getString(req, "timeZone", "UTC"));
             logger.info("Successfully created new company: " + webId);
-         
             return new ActionResponseClass(0, "Tenant Added Successfully", company);
         }
         catch (Exception ex)
@@ -161,26 +159,7 @@ public class CompanyAction extends GenericCRUDPortlet
     }
 
 
-    private void createTenantInSelfcare(String webId, String virtualHostname, String mx, String dateFormat, String timeFormat, String timeZone) {
-    	logger.info("Invoking selfcareService API");
-    	new Thread(() -> {
-            try {
-            	
-            	SelfcareService selfcareService = new SelfcareService(
-            											GetterUtil.getString(PropsUtil.get("selfcare.url"), "http://localhost:1337"),
-            											GetterUtil.getString(PropsUtil.get("selfcare.auth.username"), "superadmin"),
-            											GetterUtil.getString(PropsUtil.get("selfcare.auth.password"), "superadmin"),
-            											GetterUtil.getString(PropsUtil.get("selfcare.auth.systemName"), "Alepo Technologies"));
-                selfcareService.createCompany(webId, virtualHostname, mx, dateFormat, timeFormat, timeZone);
-            }
-            catch (Exception e) {
-                logger.error("Error in tenant creation in selfcare thread", e);
-            }
-        }).start();
-	}
-
-
-	/**
+    /**
      * Updates the details of an existing company based on the information provided in the
      * request.
      *
