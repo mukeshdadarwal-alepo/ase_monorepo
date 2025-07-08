@@ -7,6 +7,7 @@ import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.base.SystemUserExtendedLocalServiceBaseImpl;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.mail.kernel.model.MailMessage;
 import com.liferay.mail.kernel.service.MailServiceUtil;
 import com.liferay.portal.aop.AopService;
@@ -528,8 +529,8 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
         }
         try
         {
-            String query = "DELETE FROM DATATABLEVIEWPREFERENCES WHERE COMPANYID=${CompanyId} AND USERID = '[USERID]'";
-            query = query.replace("[USERID]", String.valueOf(userId));
+            String query = SqlQueriesUtil.getInstance().getQuery("LIFERAY.DATATABLEVIEWPREFERENCES.DELETE_BY_USERID");
+            query = query.replace("${USERID}", String.valueOf(userId));
             CustomQueryLocalServiceUtil.queryExecute(query, null);
         }
         catch (Exception e)
