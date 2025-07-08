@@ -7,6 +7,7 @@ import com.alepo.se.batchjob.bulkprocess.vo.ParallelProcessData;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import javax.portlet.ActionRequest;
@@ -26,6 +27,7 @@ public class ParallelProcessThread extends Thread
 
     private int minIndex;
     private int maxIndex;
+    private long companyId;
 
 
     /**
@@ -121,6 +123,7 @@ public class ParallelProcessThread extends Thread
         this.pKeys = parallelProcessData.getpKeys();
         this.genericPortlet = parallelProcessData.getGenericAction();
         this.concurrentProcessorUtil = parallelProcessData.getConcurrentProcessorUtil();
+        this.companyId = parallelProcessData.getCompanyId();
     }
 
 
@@ -134,6 +137,7 @@ public class ParallelProcessThread extends Thread
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(companyId);
             ActionResponseClass actionResponseClass = new ActionResponseClass();
             String multipleParamName = ParamUtil.getString(this.actionRequest, "processParamName");
             long startTime = System.currentTimeMillis();

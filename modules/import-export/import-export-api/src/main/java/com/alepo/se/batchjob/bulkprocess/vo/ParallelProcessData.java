@@ -151,6 +151,7 @@ public class ParallelProcessData
     private GenericPortlet genericPortlet;
     private ConcurrentProcessorUtil concurrentProcessorUtil;
     private ActionRequest actionRequest;
+    private long companyId;
 
 
     /**
@@ -183,4 +184,25 @@ public class ParallelProcessData
     {
         this.actionRequest = actionRequest;
     }
+
+    /**
+     * Gets the company ID for multi-tenant context.
+     *
+     * @return The company ID
+     */
+    public long getCompanyId()
+    {
+        return companyId;
+    }
+
+    /**
+     * Sets the company ID for multi-tenant context.
+     *
+     * @param companyId The company ID to set
+     */
+    public void setCompanyId(long companyId)
+    {
+        this.companyId = companyId;
+    }
+
 }
