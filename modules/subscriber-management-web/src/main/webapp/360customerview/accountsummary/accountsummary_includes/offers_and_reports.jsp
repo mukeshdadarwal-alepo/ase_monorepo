@@ -1,5 +1,6 @@
 
 
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 
 
 <style type="text/css">
@@ -88,7 +89,8 @@ font-weight: normal;
 				</alepo-core:div>
 				<alepo-core:div class="row nowrap" id="provisioningStatus_body" dependson="PreferredCurrency">
 					<%
-					String query = "select errorCode, operationName from provisioninglogs where companyId=${CompanyId} and userIndex= "+recId+" order by dateOfProvisioning desc " ;
+					String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.PROVISIONINGLOGS.RECENT_STATUS");
+					query = query.replace("${USERINDEX}", recId);
 					List list = CustomQueryLocalServiceUtil.queryResultSet(query, 5);
 					if(list.size()>0){
 						for(Object obj: list){
