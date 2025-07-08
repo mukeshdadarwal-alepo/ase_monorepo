@@ -1,5 +1,6 @@
 <%@include file="../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 <%
 	final Log logger = LogFactoryUtil.getLog("AssignCashRegister.jsp");
 	actionURL.setParameter("ENTITY", CashRegister.class.getName());	
@@ -20,7 +21,8 @@
     List<Object> list = CustomQueryLocalServiceUtil.queryResultSet(queryString, 100);
     Map<String,String> affilaiteUserMap=new TreeMap<String,String>();
     
-    List<Object> assigedToList = CustomQueryLocalServiceUtil.queryResultSet("select ASSIGNEDTO from cashregister where companyId=${CompanyId} and ASSIGNEDTO!='0'", 100);
+    String assignedUsersQuery = SqlQueriesUtil.getInstance().getQuery("BILLING.CASHREGISTER.GET_ASSIGNED_USERS");
+    List<Object> assigedToList = CustomQueryLocalServiceUtil.queryResultSet(assignedUsersQuery, 100);
     
     for(Object affiliateArray:list){
         Object[] affiliate=(Object[])affiliateArray;
