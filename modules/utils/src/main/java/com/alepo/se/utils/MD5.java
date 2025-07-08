@@ -44,17 +44,23 @@ public final class MD5
      */
     public static byte[] getNextNonce()
     {
+        if (random == null)
+        {
+            throw new IllegalStateException("Random generator not initialized");
+        }
+        
         byte[] nextNonce = new byte[16];
         random.nextBytes(nextNonce);
-        int indexFirst;
-        for (int indexSecond = 0; indexSecond < nextNonce.length; ++indexSecond)
+        
+        // Process bytes more efficiently
+        for (int i = 0; i < nextNonce.length; i++)
         {
-            indexFirst = nextNonce[indexSecond] & 0x000000ff;
-            if (indexFirst < 32 || indexFirst > 128)
+            int unsignedByte = nextNonce[i] & 0xFF;
+            // Only transform bytes outside the printable ASCII range (32-128)
+            if (unsignedByte < 32 || unsignedByte > 128)
             {
-                int modulo = indexFirst % 64;
-                int bt = 32 + modulo;
-                nextNonce[indexSecond] = (byte) bt;
+                // Map to printable ASCII range [32, 95] more efficiently
+                nextNonce[i] = (byte) (32 + (unsignedByte & 0x3F)); // Use bitwise AND instead of modulo
             }
         }
         return nextNonce;
@@ -72,8 +78,21 @@ public final class MD5
      */
     public static byte[] digest(byte[] data)
     {
-        md.reset();
-        return md.digest(data);
+        if (md == null)
+        {
+            throw new IllegalStateException("MessageDigest not initialized");
+        }
+        if (data == null)
+        {
+            throw new IllegalArgumentException("Data cannot be null");
+        }
+        
+        // Synchronize to ensure thread safety
+        synchronized (md)
+        {
+            md.reset();
+            return md.digest(data);
+        }
     }
 
 
@@ -91,7 +110,9 @@ public final class MD5
         }
         catch (Exception e)
         {
-            LogFactoryUtil.getLog(MD5.class).error(e);
+            LogFactoryUtil.getLog(MD5.class).error("Failed to initialize MD5 utilities", e);
+            // Re-throw as runtime exception to prevent silent failures
+            throw new ExceptionInInitializerError("Failed to initialize MD5 utilities: " + e.getMessage());
         }
     }
 }

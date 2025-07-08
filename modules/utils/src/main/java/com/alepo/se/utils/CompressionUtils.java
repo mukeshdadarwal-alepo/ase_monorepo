@@ -52,9 +52,12 @@ public final class CompressionUtils
         Deflater deflater = new Deflater();
         deflater.setInput(data);
         deflater.setLevel(Deflater.BEST_COMPRESSION);
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream(data.length);
+        // Pre-allocate with estimated compressed size (typically 50-70% of original)
+        int initialSize = Math.max(data.length / 2, 1024);
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream(initialSize);
         deflater.finish();
-        byte[] buffer = new byte[1024];
+        // Increased buffer size from 1024 to 8192 for better performance
+        byte[] buffer = new byte[8192];
         while (!deflater.finished())
         {
             int count = deflater.deflate(buffer); // returns the generated code... index
@@ -85,8 +88,11 @@ public final class CompressionUtils
     {
         Inflater inflater = new Inflater();
         inflater.setInput(data);
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream(data.length);
-        byte[] buffer = new byte[1024];
+        // Pre-allocate with estimated decompressed size (typically 2-3x compressed size)
+        int initialSize = Math.max(data.length * 2, 1024);
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream(initialSize);
+        // Increased buffer size from 1024 to 8192 for better performance
+        byte[] buffer = new byte[8192];
         while (!inflater.finished())
         {
             int count = inflater.inflate(buffer);

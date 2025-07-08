@@ -58,7 +58,7 @@ public final class BillingHelper
      *
      * @AIGeneratedComment.
      */
-    @SuppressWarnings({"static-access", "deprecation"})
+    @SuppressWarnings({"static-access"})
     public static Date calculateExpirationDate(Date userStartDate, int accountPeriod, int accountNumPeriods, boolean billAnniversary, int billingDate,
             Date dateStamp)
     {
@@ -108,14 +108,18 @@ public final class BillingHelper
         {
             Calendar tmExpDateCalendar = new GregorianCalendar();
             tmExpDateCalendar.setTime(expireDate);
-            if (isDayBeyondEndOfMonth(expireDate, tmExpDateCalendar.get(tmExpDateCalendar.DAY_OF_MONTH)))
+            if (isDayBeyondEndOfMonth(expireDate, tmExpDateCalendar.get(Calendar.DAY_OF_MONTH)))
             {
                 expireDate = getLastDayOfMonth(expireDate);
+                tmExpDateCalendar.setTime(expireDate); // Update calendar with adjusted date
             }
             logger.debug("Expire Date : " + expireDate);
-            expireDate.setHours(0);
-            expireDate.setMinutes(0);
-            expireDate.setSeconds(0);
+            // Use Calendar methods instead of deprecated Date methods
+            tmExpDateCalendar.set(Calendar.HOUR_OF_DAY, 0);
+            tmExpDateCalendar.set(Calendar.MINUTE, 0);
+            tmExpDateCalendar.set(Calendar.SECOND, 0);
+            tmExpDateCalendar.set(Calendar.MILLISECOND, 0);
+            expireDate = tmExpDateCalendar.getTime();
             logger.debug("Expire Date update : " + expireDate);
         }
         return expireDate;
@@ -383,7 +387,7 @@ public final class BillingHelper
         Calendar tmExpDateCalendar = Calendar.getInstance();
         tmExpDateCalendar.setTime(currentDate);
         logger.debug("It is " + (billAnniversary ? "Billing on Anniversary, so setting it based on user's start date." : "Fixed Date Billing."));
-        tmExpDateCalendar.set(Calendar.HOUR, 0);
+        tmExpDateCalendar.set(Calendar.HOUR_OF_DAY, 0);
         tmExpDateCalendar.set(Calendar.MINUTE, 0);
         tmExpDateCalendar.set(Calendar.SECOND, 0);
         tmExpDateCalendar.set(Calendar.MILLISECOND, 0);
@@ -414,7 +418,7 @@ public final class BillingHelper
         logger.debug("Daily Billing Policy");
         Calendar tmExpDateCalendar = Calendar.getInstance();
         tmExpDateCalendar.setTime(currentDate);
-        tmExpDateCalendar.set(Calendar.HOUR, 0);
+        tmExpDateCalendar.set(Calendar.HOUR_OF_DAY, 0);
         tmExpDateCalendar.set(Calendar.MINUTE, 0);
         tmExpDateCalendar.set(Calendar.SECOND, 0);
         tmExpDateCalendar.set(Calendar.MILLISECOND, 0);
@@ -484,17 +488,14 @@ public final class BillingHelper
     private static boolean isEndOfMonth(Date tmDate)
     {
         logger.debug("Date received : " + tmDate);
-        Calendar objCalendar = new GregorianCalendar();
+        Calendar objCalendar = Calendar.getInstance();
         objCalendar.setTime(tmDate);
         int dayOfMonth = objCalendar.get(Calendar.DAY_OF_MONTH);
         logger.debug("dayOfMonth : " + dayOfMonth);
         int lastDate = objCalendar.getActualMaximum(Calendar.DATE);
         logger.debug("lastDate : " + lastDate);
-        if (dayOfMonth != lastDate)
-        {
-            return true;
-        }
-        return false;
+        // Fixed logic: return true only if it IS the last day of month
+        return dayOfMonth == lastDate;
     }
 
 
@@ -511,21 +512,15 @@ public final class BillingHelper
      *
      * @AIGeneratedComment.
      */
-    @SuppressWarnings("deprecation")
     private static boolean isDayBeyondEndOfMonth(Date tmDate, int index)
     {
+        Calendar dateCalendar = Calendar.getInstance();
+        dateCalendar.setTime(tmDate);
         Calendar objCalendar = Calendar.getInstance();
-        objCalendar.set(Calendar.YEAR, tmDate.getYear());
-        objCalendar.set(Calendar.MONTH, tmDate.getMonth());
+        objCalendar.set(Calendar.YEAR, dateCalendar.get(Calendar.YEAR));
+        objCalendar.set(Calendar.MONTH, dateCalendar.get(Calendar.MONTH));
         objCalendar.set(Calendar.DAY_OF_MONTH, index);
-        if (objCalendar.get(Calendar.DAY_OF_MONTH) != index)
-        {
-            return (true);
-        }
-        else
-        {
-            return (false);
-        }
+        return objCalendar.get(Calendar.DAY_OF_MONTH) != index;
     }
 
 
@@ -539,21 +534,12 @@ public final class BillingHelper
      *
      * @AIGeneratedComment.
      */
-    @SuppressWarnings("static-access")
     private static Date getLastDayOfMonth(Date tmExpDate)
     {
-        // Set the day to 28, which can be the last day for feb.
-        int lastDayCalValue = 28;
-        Calendar tmExpDateCalendar = new GregorianCalendar();
+        Calendar tmExpDateCalendar = Calendar.getInstance();
         tmExpDateCalendar.setTime(tmExpDate);
-        // Repeatedly call Call IsDayBeyondEndOfMonth() until we get beyond
-        // the end of the given month.
-        while (!isDayBeyondEndOfMonth(tmExpDate, lastDayCalValue))
-        {
-            lastDayCalValue++;
-        }
-        // Set the day to a day before the one we found.
-        tmExpDateCalendar.set(tmExpDateCalendar.DAY_OF_MONTH, lastDayCalValue - 1);
+        // Use Calendar's built-in method to get the last day of month
+        tmExpDateCalendar.set(Calendar.DAY_OF_MONTH, tmExpDateCalendar.getActualMaximum(Calendar.DAY_OF_MONTH));
         return tmExpDateCalendar.getTime();
     }
 
