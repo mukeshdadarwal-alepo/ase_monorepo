@@ -1,8 +1,9 @@
 
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 <%
     String eleSelector=ParamUtil.getString(request, "affiliateELE");
-    String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE" ;	
+    String affiliateQuery = SqlQueriesUtil.getInstance().getQuery("INVENTORY.AFFILIATES.SELECT_DYNAMIC");	
 %>
 <script type="text/javascript">
 var eleSelector= ""	;
