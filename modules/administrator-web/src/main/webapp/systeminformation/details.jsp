@@ -13,6 +13,7 @@
 <%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 <%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.json.JSONObject"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 <%
 	String defaultTenantWebId=PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID);
     JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -33,16 +34,18 @@
     {
         if (filter_clause.equalsIgnoreCase("totalUsers"))
         {
-            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT count(affiliateIndex) FROM affiliates where companyId=${CompanyId}", null, null, null);
+            String affCountQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.AFFILIATES.COUNT");
+            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet(affCountQuery, null, null, null);
             long affCount = Long.parseLong(String.valueOf(affObj.get(0)));
-            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet("select count(users.userIndex) from users where companyId=${CompanyId}",null, null, null);
+            String userCountQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.USERS.COUNT");
+            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(userCountQuery, null, null, null);
             long uCount = Long.parseLong(String.valueOf(obj.get(0)));
             totalCount = String.valueOf(uCount - affCount);
         }
         else if (filter_clause.equalsIgnoreCase("nasConfigured"))
         {
-            List<Object> totalNas = CustomQueryLocalServiceUtil.queryResultSet(
-                    "select count(nasIndex) from nasConfig where companyId=${CompanyId}", null, null, null);
+            String nasCountQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.NASCONFIG.COUNT");
+            List<Object> totalNas = CustomQueryLocalServiceUtil.queryResultSet(nasCountQuery, null, null, null);
             totalCount = String.valueOf(totalNas.get(0));
         }
         else if (filter_clause.equalsIgnoreCase("systemUsersOnline"))
@@ -52,46 +55,53 @@
         }
         else if (filter_clause.equalsIgnoreCase("totalActiveUsers"))
         {
-            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT count(affiliateIndex) FROM affiliates where companyId=${CompanyId}", null, null, null);
+            String affCountQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.AFFILIATES.COUNT");
+            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet(affCountQuery, null, null, null);
             long affCount = Long.parseLong(String.valueOf(affObj.get(0)));
-            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet("select count(users.userIndex) from users where companyId=${CompanyId} and userActive=1",null, null, null);
+            String activeUserCountQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.USERS.ACTIVE_COUNT");
+            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(activeUserCountQuery, null, null, null);
             long uCount = Long.parseLong(String.valueOf(obj.get(0)));
             totalCount = String.valueOf(uCount - affCount);
         }
         else if (filter_clause.equalsIgnoreCase("newCustomers"))
         {
-            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet("SELECT COUNT(users.userIndex) FROM users WHERE companyId=${CompanyId} and startDate >= CURDATE() - INTERVAL 30 DAY",null, null, null);
+            String newCustomersQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.USERS.NEW_CUSTOMERS_COUNT");
+            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(newCustomersQuery, null, null, null);
             long uCount = Long.parseLong(String.valueOf(obj.get(0)));
             totalCount = String.valueOf(uCount);
         }
         else if (filter_clause.equalsIgnoreCase("totalAffiliates"))
         {
-            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT count(affiliateIndex) FROM affiliates where companyId=${CompanyId}", null, null, null);
+            String affCountQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.AFFILIATES.COUNT");
+            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet(affCountQuery, null, null, null);
             long affCount = Long.parseLong(String.valueOf(affObj.get(0)));
             totalCount = String.valueOf(affCount);
         }
         else if (filter_clause.equalsIgnoreCase("ocsSessions"))
         {
-            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
-                    "select count(sessionId) from Sessions where companyId=${CompanyId} and applicationId='" +  ocsId + "' and parentSessionId=''", null, null, null);
+            String ocsSessionsQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.SESSIONS.OCS_COUNT");
+            ocsSessionsQuery = ocsSessionsQuery.replace("${APPLICATION_ID}", ocsId);
+            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(ocsSessionsQuery, null, null, null);
             totalCount = String.valueOf(obj1.get(0));
         }
         else if (filter_clause.equalsIgnoreCase("policySessions"))
         {
-            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
-                    "select count(sessionId) from Sessions where companyId=${CompanyId} and applicationId='"+ pcrfId +"' and parentSessionId=''", null, null, null);
+            String policySessionsQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.SESSIONS.POLICY_COUNT");
+            policySessionsQuery = policySessionsQuery.replace("${APPLICATION_ID}", pcrfId);
+            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(policySessionsQuery, null, null, null);
             totalCount = String.valueOf(obj1.get(0));
         }
         else if (filter_clause.equalsIgnoreCase("totalSessions"))
         {
-            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
-                    "select count(sessionId) from Sessions where companyId=${CompanyId} and parentSessionId=''", null, null, null);
+            String totalSessionsQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.SESSIONS.TOTAL_COUNT");
+            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(totalSessionsQuery, null, null, null);
             totalCount = String.valueOf(obj1.get(0));
         }
         else if (filter_clause.equalsIgnoreCase("totalTenants"))
         {
-            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
-                    "select count(companyId) from company where webId != '" + defaultTenantWebId + "'", null, null, null);
+            String totalTenantsQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.COMPANY.TENANT_COUNT");
+            totalTenantsQuery = totalTenantsQuery.replace("${DEFAULT_TENANT_WEB_ID}", defaultTenantWebId);
+            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(totalTenantsQuery, null, null, null);
             totalCount = String.valueOf(obj1.get(0));
         }
         else if (filter_clause.equalsIgnoreCase("totalActiveTenants"))
