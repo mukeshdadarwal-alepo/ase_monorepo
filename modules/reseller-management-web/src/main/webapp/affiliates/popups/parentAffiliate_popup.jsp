@@ -1,5 +1,6 @@
 
 <%@ include file="../../init.jsp"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 
 <%
 			Log logger = LogFactoryUtil.getLog("parentAffiliate_popup.jsp");			
@@ -28,7 +29,7 @@
 			   appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
 			   pushVariables ="appFilter="+appFilter;			
 		    }						
-			String affiliateQuery = "select SELECT_CLAUSE from affiliates join affiliatehierarchy affiliatehierarchy on affiliatehierarchy.affiliateIndex= affiliates.affiliateIndex and  affiliatehierarchy.companyId=affiliates.companyId where affiliates.companyId=${CompanyId} and affiliates.accountstatus=0 and  affiliatehierarchy.noofchildallowed > 0 and WHERE_CLAUSE" ;	
+			String affiliateQuery = SqlQueriesUtil.getInstance().getQuery("RESELLER.AFFILIATES.SELECT_PARENT_ELIGIBLE");	
 						
 %>
 <script type="text/javascript">
