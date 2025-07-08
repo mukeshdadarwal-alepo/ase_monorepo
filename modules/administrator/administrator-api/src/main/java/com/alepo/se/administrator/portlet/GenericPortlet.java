@@ -243,9 +243,9 @@ public class GenericPortlet extends MVCPortlet
             Runnable concurrentProcessor = (Runnable) constructor.newInstance(new Object[]{this, actionRequest, pKeys});
             Thread concurrentProcessorThread = new Thread(concurrentProcessor);
             concurrentProcessorThread.start();
-            Status status = StatusCodeUtil.getInstance().getStatusCodeAndMessage(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY);
+            Status status = StatusCodeUtil.getInstance().getStatusCodeAndMessage(operation, AdminErrorCodes.KEY_DELETION_INITIATED);
             actionResponseClass = new ActionResponseClass();
-            delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY,
+            delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_DELETION_INITIATED, String.valueOf(pKeys.length),
                     LanguageUtil.get(CommonUtils.getUserLocale(), entityName));
             actionResponseClass.setStatusText(delegateResponse.getStatusMessage());
             actionResponseClass.setStatusCode(status.getStatusCode());
