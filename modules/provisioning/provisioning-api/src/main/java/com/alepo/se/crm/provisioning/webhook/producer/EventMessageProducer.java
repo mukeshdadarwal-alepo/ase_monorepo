@@ -15,6 +15,7 @@ import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.alepo.se.crm.provisioning.webhook.util.WebhookCommonUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -570,11 +571,9 @@ public class EventMessageProducer
         List<String> tags = new ArrayList<>();
         try
         {
-            String query = "SELECT TAG_TOKEN FROM tagsandtokens " +
-                    "WHERE ENTITY = 'com.alepo.se.crm.pc.model.Services' " +
-                    "AND ENTITYINDEX = ? AND TYPE = 0";
-            String[] filters = new String[]{String.valueOf(serviceIndex)};
-            List<Object> results = CustomQueryLocalServiceUtil.queryResultSet(query, filters, null, null, 0, Integer.MAX_VALUE);
+            String query = SqlQueriesUtil.getInstance().getQuery("PROVISIONING.TAGSANDTOKENS.GET_SERVICE_TAGS");
+            query = query.replace("${ENTITYINDEX}", String.valueOf(serviceIndex));
+            List<Object> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, Integer.MAX_VALUE);
             for (Object result : results)
             {
                 if (result instanceof Object[])
