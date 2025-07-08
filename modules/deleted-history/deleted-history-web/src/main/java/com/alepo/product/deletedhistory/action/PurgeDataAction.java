@@ -9,6 +9,7 @@ import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.extension.constants.RoleBasedAccessConstants;
 import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -117,13 +118,23 @@ public class PurgeDataAction extends GenericPortlet
                 response.setStatusText("Purge Date Cannot be Empty");
                 return response;
             }
-            String sqlQuery = "Delete From " + tableNamePurge + " Where companyId=${CompanyId} and " + columnNamePurge + "<=" + AjaxHelper.getDbDateFormat(purgeToDate);
+            String sqlQuery;
             if (tableNamePurge.equalsIgnoreCase("statgroups") || tableNamePurge.equalsIgnoreCase("statgroupsdaily")
                     || tableNamePurge.equalsIgnoreCase("statnas") || tableNamePurge.equalsIgnoreCase("statradius")
                     || tableNamePurge.equalsIgnoreCase("statsystem"))
             {
                 Date date = AjaxHelper.convertStringToDate(purgeToDate);
-                sqlQuery = "Delete From " + tableNamePurge + " Where companyId=${CompanyId} and " + columnNamePurge + "<='" + formattoQuery.format(date) + "'";
+                sqlQuery = SqlQueriesUtil.getInstance().getQuery("DELETED_HISTORY.PURGE_STATS_DATA");
+                sqlQuery = sqlQuery.replace("${TABLE_NAME}", tableNamePurge);
+                sqlQuery = sqlQuery.replace("${COLUMN_NAME}", columnNamePurge);
+                sqlQuery = sqlQuery.replace("${PURGE_DATE}", formattoQuery.format(date));
+            }
+            else
+            {
+                sqlQuery = SqlQueriesUtil.getInstance().getQuery("DELETED_HISTORY.PURGE_DATA");
+                sqlQuery = sqlQuery.replace("${TABLE_NAME}", tableNamePurge);
+                sqlQuery = sqlQuery.replace("${COLUMN_NAME}", columnNamePurge);
+                sqlQuery = sqlQuery.replace("${PURGE_DATE}", AjaxHelper.getDbDateFormat(purgeToDate));
             }
             logger.debug("SQL Query to fire=" + sqlQuery);
             int result = executeQuery(sqlQuery);
