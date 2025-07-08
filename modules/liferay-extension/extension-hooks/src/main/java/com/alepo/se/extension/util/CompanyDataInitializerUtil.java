@@ -1,6 +1,7 @@
 package com.alepo.se.extension.util;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.jdbc.DataAccess;
 import com.liferay.portal.kernel.dao.orm.ORMException;
@@ -85,8 +86,9 @@ public class CompanyDataInitializerUtil
     private static Set<String> getAutoIncrementColumns(String tableName) throws Exception
     {
         Set<String> autoIncrementColumns = new HashSet<>();
-        String autoIncrementQuery = "SELECT COLUMN_NAME FROM information_schema.columns " + "WHERE table_name = '" + tableName + "' "
-                + "AND table_schema = " + StringPool.APOSTROPHE + DB_NAME + StringPool.APOSTROPHE + " " + "AND EXTRA like '%auto_increment%'";
+        String autoIncrementQuery = SqlQueriesUtil.getInstance().getQuery("LIFERAY.INFORMATION_SCHEMA.GET_AUTO_INCREMENT_COLUMNS");
+        autoIncrementQuery = autoIncrementQuery.replace("${TABLE_NAME}", tableName);
+        autoIncrementQuery = autoIncrementQuery.replace("${DB_NAME}", DB_NAME);
         List<Object> columns = CustomQueryLocalServiceUtil.queryResultSet(autoIncrementQuery, 200);
         for (Object column : columns)
         {
@@ -100,8 +102,9 @@ public class CompanyDataInitializerUtil
     {
         try
         {
-            String checkColumnQuery = "SELECT COUNT(*) FROM information_schema.columns " + "WHERE table_name = '" + tableName + "' "
-                    + "AND column_name = 'companyId' " + "AND table_schema = " + StringPool.APOSTROPHE + DB_NAME + StringPool.APOSTROPHE;
+            String checkColumnQuery = SqlQueriesUtil.getInstance().getQuery("LIFERAY.INFORMATION_SCHEMA.CHECK_COLUMN_EXISTS");
+            checkColumnQuery = checkColumnQuery.replace("${TABLE_NAME}", tableName);
+            checkColumnQuery = checkColumnQuery.replace("${DB_NAME}", DB_NAME);
             List<Object> columnCheck = CustomQueryLocalServiceUtil.queryResultSet(checkColumnQuery, 1);
             if (columnCheck.isEmpty())
             {

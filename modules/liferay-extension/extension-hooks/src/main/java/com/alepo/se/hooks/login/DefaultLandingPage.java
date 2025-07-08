@@ -2,6 +2,7 @@ package com.alepo.se.hooks.login;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
@@ -107,10 +108,10 @@ public class DefaultLandingPage implements LifecycleAction
                 _log.info("Checking Communities to get the community logo");
                 HttpSession session = request.getSession();
                 session.setAttribute("publicPages", true);
-                String query = "SELECT image.imageId,image.height,image.width FROM group_,affiliatehierarchy,systemuserextended,layoutset,image WHERE image.imageId=layoutset.logoId AND layoutset.privateLayout=0 AND layoutset.groupId=group_.groupId AND group_.active_=1 AND group_.name = affiliatehierarchy.AFFILIATENAME AND affiliatehierarchy.AFFILIATEINDEX = systemuserextended.AFFILIATEINDEX AND systemuserextended.USERID ="
-                        + session.getAttribute("j_username");
-                String queryforRootIndex = "SELECT image.imageId,image.height,image.width FROM systemuserextended,affiliatehierarchy,affiliates,group_,layoutset,image WHERE image.imageId=layoutset.logoId AND layoutset.privateLayout=0 AND layoutset.groupId=group_.groupId AND group_.active_=1 AND group_.name = affiliates.AFFILIATENAME AND affiliates.AFFILIATEINDEX = affiliatehierarchy.ROOTPARENT AND affiliatehierarchy.AFFILIATEINDEX = systemuserextended.AFFILIATEINDEX AND USERID ="
-                        + session.getAttribute("j_username");
+                String query = SqlQueriesUtil.getInstance().getQuery("LIFERAY.GROUP.GET_COMMUNITY_LOGO");
+                query = query.replace("${USERID}", String.valueOf(session.getAttribute("j_username")));
+                String queryforRootIndex = SqlQueriesUtil.getInstance().getQuery("LIFERAY.GROUP.GET_ROOT_COMMUNITY_LOGO");
+                queryforRootIndex = queryforRootIndex.replace("${USERID}", String.valueOf(session.getAttribute("j_username")));
                 List<Object> getDefaultGroupUrl = (List<Object>) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
                 if (null != getDefaultGroupUrl && getDefaultGroupUrl.size() > 0)
                 {
