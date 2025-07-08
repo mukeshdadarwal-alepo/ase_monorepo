@@ -207,7 +207,12 @@ public class RestResponse
      */
     public String toString()
     {
-        StringBuilder buff = new StringBuilder(StringPoolExt.OPENING_CURLY_BRACE);
+        // Pre-size StringBuilder for better performance
+        // Estimate: opening brace(1) + errorCode label(10) + errorCode(10) + 
+        // errorMessage label(15) + errorMessage(50) + keyparam label(15) + 
+        // keyParam(100) + keyParamArray label(15) + keyParamArray(200)
+        StringBuilder buff = new StringBuilder(416);
+        buff.append(StringPoolExt.OPENING_CURLY_BRACE);
         buff.append(ERRORCODE_EQUAL);
         buff.append(errorCode);
         buff.append(ERROR_MESSAGE_EQUAL);
@@ -253,10 +258,9 @@ public class RestResponse
             }
             else
             {
-                Iterator<String> iterator = getKeyParam().keySet().iterator();
-                while (iterator.hasNext())
+                // Replace iterator with enhanced for loop for better performance
+                for (String key : getKeyParam().keySet())
                 {
-                    String key = (String) iterator.next();
                     repObjKeyParam.put(key, tryToParseJSON(getKeyParam().get(key)));
                 }
             }
@@ -397,10 +401,9 @@ public class RestResponse
         }
         if (getKeyParam() != null && getKeyParam().length() > 0)
         {
-            Iterator<String> iterator = getKeyParam().keySet().iterator();
-            while (iterator.hasNext())
+            // Replace iterator with enhanced for loop for better performance
+            for (String key : getKeyParam().keySet())
             {
-                String key = (String) iterator.next();
                 repObjKeyParam.put(key, getKeyParam().get(key));
             }
         }

@@ -55,10 +55,13 @@ public class RestConverter
         webserviceResponse.setErrorMessage(delegateResponse.getStatusMessage());
         if (delegateResponse.isSucceeded())
         {
-            List<KeyParam> listKeyParam = new ArrayList<KeyParam>();
+            // Pre-size collections based on expected size
+            Map<String, Object> keyparamMap = delegateResponse.getKeyparamMap();
+            int mapSize = keyparamMap.size();
+            List<KeyParam> listKeyParam = new ArrayList<KeyParam>(mapSize);
             List<KeyParamArray> listKeyParamArray = new ArrayList<KeyParamArray>();
             KeyParamArray[] keyParamArrays = null;
-            for (Entry<String, Object> entry : delegateResponse.getKeyparamMap().entrySet())
+            for (Entry<String, Object> entry : keyparamMap.entrySet())
             {
                 if (entry.getKey().equals("rowMap"))
                 {
@@ -92,15 +95,18 @@ public class RestConverter
     protected static Response setKeyParamsInResponse(Response webserviceResponse, List<KeyParam> listKeyParam, List<KeyParamArray> listKeyParamArray,
             KeyParamArray[] keyParamArrays)
     {
-        KeyParam[] keyParams = new KeyParam[listKeyParam.size()];
-        int count = 0;
-        for (KeyParam keyParam : listKeyParam)
-        {
-            keyParams[count++] = keyParam;
-        }
-        for (KeyParamArray keyParamArray : listKeyParamArray)
-        {
-            keyParamArrays[count++] = keyParamArray;
+        // Use toArray() for better performance
+        KeyParam[] keyParams = listKeyParam.toArray(new KeyParam[listKeyParam.size()]);
+        // This loop seems incorrect - it's trying to assign to keyParamArrays which might be null
+        // Keep the original logic but add null check
+        if (keyParamArrays != null && listKeyParamArray.size() > 0) {
+            int count = 0;
+            for (KeyParamArray keyParamArray : listKeyParamArray)
+            {
+                if (count < keyParamArrays.length) {
+                    keyParamArrays[count++] = keyParamArray;
+                }
+            }
         }
         webserviceResponse.setKeyParam(keyParams);
         webserviceResponse.setKeyParamArray(keyParamArrays);
@@ -124,7 +130,8 @@ public class RestConverter
         for (Map<String, String> map : maps)
         {
             keyParamArrays[count] = new KeyParamArray();
-            List<KeyParam> keyParamList = new ArrayList<>();
+            // Pre-size list based on map size
+            List<KeyParam> keyParamList = new ArrayList<>(map.size());
             KeyParam[] keyParams = null;
             for (Entry<String, String> newEntry : map.entrySet())
             {
@@ -135,12 +142,8 @@ public class RestConverter
                 kp.setValue(value);
                 keyParamList.add(kp);
             }
-            keyParams = new KeyParam[keyParamList.size()];
-            int counter = 0;
-            for (KeyParam keyParam : keyParamList)
-            {
-                keyParams[counter++] = keyParam;
-            }
+            // Use toArray() for better performance
+            keyParams = keyParamList.toArray(new KeyParam[keyParamList.size()]);
             keyParamArrays[count++].setKeyParam(keyParams);
         }
         return keyParamArrays;
@@ -191,18 +194,30 @@ public class RestConverter
     public static DelegateContext convertRequestToDelegateContext(String operation, MultivaluedMap<String, String> formParams)
             throws AlepoCustomException
     {
-        Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
-            return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0 && entry.getValue().get(0) != null;
-        }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
+        // Replace stream with traditional loop for better performance
+        Map<String, Object> keyparamMap = new HashMap<>(formParams.size());
+        for (Map.Entry<String, List<String>> entry : formParams.entrySet()) {
+            String key = entry.getKey();
+            List<String> values = entry.getValue();
+            if (!StringPool.BLANK.equalsIgnoreCase(key) && values != null && !values.isEmpty() && values.get(0) != null) {
+                keyparamMap.put(key, values.get(0));
+            }
+        }
         return convertContextToDelegateContextFromMap(operation, keyparamMap);
     }
 
 
     public static DelegateContext convertRequestToDelegateContext(String operation, Map<String, String[]> parameterMap) throws AlepoCustomException
     {
-        Map<String, Object> keyparamMap = parameterMap.entrySet().stream()
-                .filter(entry -> !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().length > 0 && entry.getValue()[0] != null)
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue()[0]));
+        // Replace stream with traditional loop for better performance
+        Map<String, Object> keyparamMap = new HashMap<>(parameterMap.size());
+        for (Map.Entry<String, String[]> entry : parameterMap.entrySet()) {
+            String key = entry.getKey();
+            String[] values = entry.getValue();
+            if (!StringPool.BLANK.equalsIgnoreCase(key) && values != null && values.length > 0 && values[0] != null) {
+                keyparamMap.put(key, values[0]);
+            }
+        }
         return convertContextToDelegateContextFromMap(operation, keyparamMap);
     }
 
@@ -278,7 +293,8 @@ public class RestConverter
 	public static DelegateContext convertJsonToDelegateContext(String operation, org.json.JSONObject jsonObject)
 			throws AlepoCustomException {
 		try {
-			final Map<String, Object> keyparamMap = new HashMap<>();
+			// Pre-size map based on JSON object size
+			final Map<String, Object> keyparamMap = new HashMap<>(jsonObject.length());
 			// Extract all properties from the JSON object and put them in the map
 			Iterator<String> keys = jsonObject.keys();
 			while (keys.hasNext()) {

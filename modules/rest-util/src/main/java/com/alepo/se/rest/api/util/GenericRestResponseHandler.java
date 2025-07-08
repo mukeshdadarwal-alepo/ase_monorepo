@@ -32,6 +32,19 @@ public class GenericRestResponseHandler implements Filter
 {
 
     private static final Log _log = LogFactoryUtil.getLog(GenericRestResponseHandler.class);
+    
+    // Cache the ObjectMapper instance as a static final field for reuse
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    
+    // Pre-compute error messages as constants
+    private static final String ERROR_BAD_REQUEST = "Bad Request";
+    private static final String ERROR_UNAUTHORIZED = "Unauthorized Access";
+    private static final String ERROR_FORBIDDEN = "Access Forbidden";
+    private static final String ERROR_NOT_FOUND = "Resource Not Found";
+    private static final String ERROR_METHOD_NOT_ALLOWED = "Method Not Allowed";
+    private static final String ERROR_INTERNAL_SERVER = "Internal Server Error";
+    private static final String ERROR_SERVICE_UNAVAILABLE = "Service Unavailable";
+    private static final String ERROR_UNKNOWN = "Unknown Error";
 
     // Define ResponseWrapper as inner class
     private static class ResponseWrapper extends HttpServletResponseWrapper
@@ -204,8 +217,8 @@ public class GenericRestResponseHandler implements Filter
         }
         try
         {
-            ObjectMapper objectMapper = new ObjectMapper();
-            objectMapper.readTree(jsonString);
+            // Use cached ObjectMapper instance
+            OBJECT_MAPPER.readTree(jsonString);
             return true;
         }
         catch (Exception e)
@@ -217,37 +230,24 @@ public class GenericRestResponseHandler implements Filter
 
     private String getErrorMessage(int statusCode)
     {
-        if (statusCode == HttpServletResponse.SC_BAD_REQUEST)
-        {
-            return "Bad Request";
-        }
-        else if (statusCode == HttpServletResponse.SC_UNAUTHORIZED)
-        {
-            return "Unauthorized Access";
-        }
-        else if (statusCode == HttpServletResponse.SC_FORBIDDEN)
-        {
-            return "Access Forbidden";
-        }
-        else if (statusCode == HttpServletResponse.SC_NOT_FOUND)
-        {
-            return "Resource Not Found";
-        }
-        else if (statusCode == HttpServletResponse.SC_METHOD_NOT_ALLOWED)
-        {
-            return "Method Not Allowed";
-        }
-        else if (statusCode == HttpServletResponse.SC_INTERNAL_SERVER_ERROR)
-        {
-            return "Internal Server Error";
-        }
-        else if (statusCode == HttpServletResponse.SC_SERVICE_UNAVAILABLE)
-        {
-            return "Service Unavailable";
-        }
-        else
-        {
-            return "Unknown Error";
+        // Use pre-computed error messages
+        switch (statusCode) {
+            case HttpServletResponse.SC_BAD_REQUEST:
+                return ERROR_BAD_REQUEST;
+            case HttpServletResponse.SC_UNAUTHORIZED:
+                return ERROR_UNAUTHORIZED;
+            case HttpServletResponse.SC_FORBIDDEN:
+                return ERROR_FORBIDDEN;
+            case HttpServletResponse.SC_NOT_FOUND:
+                return ERROR_NOT_FOUND;
+            case HttpServletResponse.SC_METHOD_NOT_ALLOWED:
+                return ERROR_METHOD_NOT_ALLOWED;
+            case HttpServletResponse.SC_INTERNAL_SERVER_ERROR:
+                return ERROR_INTERNAL_SERVER;
+            case HttpServletResponse.SC_SERVICE_UNAVAILABLE:
+                return ERROR_SERVICE_UNAVAILABLE;
+            default:
+                return ERROR_UNKNOWN;
         }
     }
 
@@ -258,7 +258,7 @@ public class GenericRestResponseHandler implements Filter
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         String errorJson = String.format("{\"errorCode\": \"%d\"," + "\"errorMessage\": \"%s\"}", HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
-                "Internal Server Error");
+                ERROR_INTERNAL_SERVER);
         response.getWriter().write(errorJson);
     }
 
