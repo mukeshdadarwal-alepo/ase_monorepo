@@ -1,5 +1,6 @@
 
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 
 <%
 			Log logger = LogFactoryUtil.getLog("transferTo.jsp");
@@ -67,7 +68,7 @@
 			}
 		}
 
-		String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE";
+		String affiliateQuery = SqlQueriesUtil.getInstance().getQuery("INVENTORY.AFFILIATES.SELECT_DYNAMIC");
 		String pushVariables ="appFilter="+appFilter;
 %>
 <script type="text/javascript">

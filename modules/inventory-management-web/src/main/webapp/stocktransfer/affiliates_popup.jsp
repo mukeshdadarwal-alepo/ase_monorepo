@@ -1,9 +1,10 @@
 
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 <%
 	String pushVariables = "ADD_NO_SELECT=ADD_NO_SELECT";    
     String displaySelector=ParamUtil.getString(request, "affiliateDisplayELE");
-    String affiliateQuery = "select affiliates.affiliateName,affiliates.affiliateIndex,1 from affiliates where  WHERE_CLAUSE" ;	
+    String affiliateQuery = SqlQueriesUtil.getInstance().getQuery("INVENTORY.AFFILIATES.SELECT_FOR_POPUP");	
 %>
 <script type="text/javascript">
 var displaySelector= ""	;
