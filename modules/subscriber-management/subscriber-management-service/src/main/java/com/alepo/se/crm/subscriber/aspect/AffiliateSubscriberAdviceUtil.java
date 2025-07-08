@@ -13,6 +13,7 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -217,8 +218,9 @@ public class AffiliateSubscriberAdviceUtil
         {
             SubscriberLocalServiceUtil.deleteSubscriber(SubscriberLocalServiceUtil.getSubscriber(affiliate.getUserIndex()));
             SubscriberDetailLocalServiceUtil.deleteSubscriberDetail(SubscriberDetailLocalServiceUtil.getSubscriberDetail(affiliate.getUserIndex()));
-            CustomQueryLocalServiceUtil.queryExecute(
-                    "DELETE FROM USERDOCUMENTS WHERE companyId=${CompanyId} and " + " SUBSCRIBERINDEX = " + affiliate.getUserIndex(), null);
+            String deleteQuery = SqlQueriesUtil.getInstance().getQuery("AFFILIATE.USERDOCUMENTS.DELETE");
+            deleteQuery = deleteQuery.replace("${SUBSCRIBERINDEX}", String.valueOf(affiliate.getUserIndex()));
+            CustomQueryLocalServiceUtil.queryExecute(deleteQuery, null);
         }
         catch (PortalException e)
         {
