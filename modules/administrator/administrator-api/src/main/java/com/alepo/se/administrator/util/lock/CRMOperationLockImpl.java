@@ -4,6 +4,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.dao.orm.ORMException;
@@ -145,14 +146,16 @@ public class CRMOperationLockImpl implements OperationLockService
     {
         if (userIndex != 0L)
         {
-            List<Object> lockObject = CustomQueryLocalServiceUtil
-                    .queryResultSet("select userIndex from useroperationlock where userindex  = " + userIndex, 1);
+            String checkQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.USEROPERATIONLOCK.CHECK_EXISTS");
+            checkQuery = checkQuery.replace("${USERINDEX}", String.valueOf(userIndex));
+            List<Object> lockObject = CustomQueryLocalServiceUtil.queryResultSet(checkQuery, 1);
             if (lockObject.isEmpty())
             {
                 logger_.info("Creating lock object for userIndex " + userIndex);
-                CustomQueryLocalServiceUtil.queryExecute(
-                        "insert into useroperationlock (userindex, companyId) values (" + userIndex + "," + CompanyThreadLocal.getCompanyId() + ")",
-                        null);
+                String insertQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.USEROPERATIONLOCK.INSERT");
+                insertQuery = insertQuery.replace("${USERINDEX}", String.valueOf(userIndex));
+                insertQuery = insertQuery.replace("${companyId}", String.valueOf(CompanyThreadLocal.getCompanyId()));
+                CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
             }
         }
     }
@@ -222,9 +225,10 @@ public class CRMOperationLockImpl implements OperationLockService
      */
     private long getSubscriberIndexFromSubscriberId(String subscriberId) throws SystemException
     {
-        List<Object> userList_ = CustomQueryLocalServiceUtil.queryResultSet(
-                "Select userIndex from users where companyId = " + CompanyThreadLocal.getCompanyId() + " and userId=\'" + subscriberId + "\'", null,
-                null, null, 1);
+        String query = SqlQueriesUtil.getInstance().getQuery("ADMIN.USERS.GET_USERINDEX_BY_USERID");
+        query = query.replace("${companyId}", String.valueOf(CompanyThreadLocal.getCompanyId()));
+        query = query.replace("${USERID}", subscriberId);
+        List<Object> userList_ = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
         if (userList_ != null && !userList_.isEmpty())
         {
             return ((Number) userList_.get(0)).longValue();
@@ -269,11 +273,8 @@ public class CRMOperationLockImpl implements OperationLockService
             try
             {
                 Session session = TransactionHandlerLocalServiceUtil.getSession();
-                String lockQuery = "select userindex from useroperationlock where userindex = " + userIndex + " limit 1 for update";
-                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE)
-                {
-                    lockQuery = "SELECT userindex FROM useroperationlock WHERE userindex = " + userIndex + "  AND ROWNUM <= 1 FOR UPDATE";
-                }
+                String lockQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.USEROPERATIONLOCK.ACQUIRE_LOCK");
+                lockQuery = lockQuery.replace("${USERINDEX}", String.valueOf(userIndex));
                 SQLQuery query = session.createSQLQuery(lockQuery);
                 query.list();
                 logger_.info("Thread got the lock on " + userIndex + " for update");

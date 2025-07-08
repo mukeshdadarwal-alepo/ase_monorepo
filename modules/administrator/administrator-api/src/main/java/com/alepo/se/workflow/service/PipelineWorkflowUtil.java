@@ -13,6 +13,7 @@ import com.alepo.se.administrator.service.PipelineBeanShellsLocalServiceUtil;
 import com.alepo.se.administrator.service.PipelineOperationsLocalServiceUtil;
 import com.alepo.se.administrator.service.PipelineProcessorsLocalServiceUtil;
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.PipelineWorkflowComnands;
@@ -104,11 +105,11 @@ public class PipelineWorkflowUtil
             String query = null;
             if (cls.getSimpleName().equals("PipelineOperations"))
             {
-                query = "select max(operationIndex),1 from pipelineoperations";
+                query = SqlQueriesUtil.getInstance().getQuery("ADMIN.PIPELINEOPERATIONS.GET_MAX_INDEX");
             }
             else if (cls.getSimpleName().equals("PipelineProcessors"))
             {
-                query = "select max(processorIndex),1 from pipelineprocessors";
+                query = SqlQueriesUtil.getInstance().getQuery("ADMIN.PIPELINEPROCESSORS.GET_MAX_INDEX");
             }
             CounterLocalServiceUtil.reset(companyId + "_" + cls.getName());
             List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, 0, 1);
@@ -119,17 +120,23 @@ public class PipelineWorkflowUtil
                 counterVal = GetterUtil.getLong(String.valueOf(values[0]));
                 try
                 {
-                    String updateQuery = "update counter set currentId=" + counterVal + " where name = '${companyId}_" + cls.getName() + "'";
+                    String updateQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.COUNTER.UPDATE");
+                    updateQuery = updateQuery.replace("${CURRENTID}", String.valueOf(counterVal));
+                    updateQuery = updateQuery.replace("${CLASSNAME}", cls.getName());
                     int queryExecute = CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
                     if (queryExecute == 0)
                     {
-                        String insertQuery = "insert into counter (name,currentId) values('${companyId}_" + cls.getName() + "'," + counterVal + ")";
+                        String insertQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.COUNTER.INSERT");
+                        insertQuery = insertQuery.replace("${CURRENTID}", String.valueOf(counterVal));
+                        insertQuery = insertQuery.replace("${CLASSNAME}", cls.getName());
                         CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                     }
                 }
                 catch (Exception ex)
                 {
-                    String insertQuery = "insert into counter (name,currentId) values('${companyId}_" + cls.getName() + "'," + counterVal + ")";
+                    String insertQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.COUNTER.INSERT");
+                    insertQuery = insertQuery.replace("${CURRENTID}", String.valueOf(counterVal));
+                    insertQuery = insertQuery.replace("${CLASSNAME}", cls.getName());
                     CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                 }
             }
