@@ -5,6 +5,7 @@ import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -109,13 +110,23 @@ public class PurgeDataAction extends GenericCRUDPortlet
             response.setStatusText("Purge Date Cannot be Empty");
             return response;
         }
-        String sqlQuery = "Delete From " + tableNamePurge + " Where " + columnNamePurge + "<=" + AjaxHelper.getDbDateFormat(purgeToDate);
+        String sqlQuery;
         if (tableNamePurge.equalsIgnoreCase("statgroups") || tableNamePurge.equalsIgnoreCase("statgroupsdaily")
                 || tableNamePurge.equalsIgnoreCase("statnas") || tableNamePurge.equalsIgnoreCase("statradius")
                 || tableNamePurge.equalsIgnoreCase("statsystem"))
         {
             Date date = AjaxHelper.convertStringToDate(purgeToDate);
-            sqlQuery = "Delete From " + tableNamePurge + " Where " + columnNamePurge + "<='" + formattoQuery.format(date) + "'";
+            sqlQuery = SqlQueriesUtil.getInstance().getQuery("IMPORT_EXPORT.PURGE_STATS_DATA");
+            sqlQuery = sqlQuery.replace("${TABLE_NAME}", tableNamePurge);
+            sqlQuery = sqlQuery.replace("${COLUMN_NAME}", columnNamePurge);
+            sqlQuery = sqlQuery.replace("${PURGE_DATE}", formattoQuery.format(date));
+        }
+        else
+        {
+            sqlQuery = SqlQueriesUtil.getInstance().getQuery("IMPORT_EXPORT.PURGE_DATA");
+            sqlQuery = sqlQuery.replace("${TABLE_NAME}", tableNamePurge);
+            sqlQuery = sqlQuery.replace("${COLUMN_NAME}", columnNamePurge);
+            sqlQuery = sqlQuery.replace("${PURGE_DATE}", AjaxHelper.getDbDateFormat(purgeToDate));
         }
         logger.info("SQL Query to fire=" + sqlQuery);
         int result = executeQuery(sqlQuery);
