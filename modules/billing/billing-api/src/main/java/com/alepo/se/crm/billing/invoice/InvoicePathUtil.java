@@ -3,6 +3,7 @@ package com.alepo.se.crm.billing.invoice;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.io.FileUtils;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
@@ -52,7 +53,8 @@ public final class InvoicePathUtil
         {
             String webInvoicePath = AdminConstants.ASE_FOLDER + File.separator + CompanyThreadLocal.getCompanyId() + File.separator + "templates"
                     + File.separator;
-            String mainquery = "select bills.Status from bills where companyId=${CompanyId} and billIndex=" + invoiceNumber;
+            String mainquery = SqlQueriesUtil.getInstance().getQuery("BILLING.BILLS.GET_STATUS");
+            mainquery = mainquery.replace("${BILLINDEX}", invoiceNumber);
             List<Object> status = CustomQueryLocalServiceUtil.queryResultSet(mainquery, 1000);
             String fileName = "";
             if (status.contains(0))
