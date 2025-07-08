@@ -3,6 +3,7 @@
 <%@page import="com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil"%>
 <%@page import="java.util.ArrayList"%>
 <%@page import="java.util.List"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 
 <head>
 	<meta http-equiv="X-UA-Compatible" content="IE=8">
@@ -27,7 +28,9 @@
 	String tableName = (String)request.getAttribute("referenceTableName");
 	int totalChannelCount = 0;
 	try {
-	    List countResult = CustomQueryLocalServiceUtil.queryResultSet("select count(*) from " + tableName + " where 1=1", 1);
+	    String countQuery = SqlQueriesUtil.getInstance().getQuery("PRODUCT_CATALOG.TABLE_COUNT");
+	    countQuery = countQuery.replace("${TABLE_NAME}", tableName);
+	    List countResult = CustomQueryLocalServiceUtil.queryResultSet(countQuery, 1);
 	    if (countResult != null && !countResult.isEmpty()) {
 	        Object countObj = countResult.get(0);
 	        countObj = (countObj instanceof Object[]) ? ((Object[])countObj)[0] : countObj;
