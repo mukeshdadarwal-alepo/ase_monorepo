@@ -13,6 +13,7 @@ import java.util.concurrent.TimeUnit;
 
 import javax.portlet.ActionRequest;
 
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import org.apache.commons.lang.StringUtils;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -90,6 +91,8 @@ public class ConcurrentProcessorUtil implements Runnable
     private StatusReporter statusReporter_;
     private BatchImportData importData;
     private long batchLogIndex;
+    private long companyId;
+
 
 
     /**
@@ -127,10 +130,12 @@ public class ConcurrentProcessorUtil implements Runnable
      */
     public ConcurrentProcessorUtil(GenericPortlet genericPortlet, ActionRequest actionRequest, String[] pKeys) throws SystemException
     {
+        this.companyId = CompanyThreadLocal.getCompanyId();
         int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("BulkOperation", "BulkOperationThreadCount", ""), 5);
         BatchImportLogs importObj = BatchImportLogsLocalServiceUtil
                 .createBatchImportLogs(CounterLocalServiceUtil.increment(BatchImportLogs.class.getName()));
         String networkUUID = StringPool.BLANK;
+        importObj.setCompanyId(CompanyThreadLocal.getCompanyId());
         importObj.setIdentifier(getNetworkUUID());
         importObj.setImportDate(new Date());
         importObj.setImportedBy(UserObjectThreadLocal.getObject().getUser().getScreenName());
@@ -138,6 +143,7 @@ public class ConcurrentProcessorUtil implements Runnable
         importObj.setNumOfThreads(threadCount);
         importObj.setImportFileName("Generic Action API");
         importObj.setImportInfo("<table class='statusTable'><tr><td></td>Queued for Parallel processing</td></table>");
+        importObj.setCompanyId(this.companyId);
         importObj = BatchImportLogsLocalServiceUtil.addBatchImportLogs(importObj);
         batchLogIndex = importObj.getBatchImportLogIndex();
         this.importData = new BatchImportData();
@@ -179,6 +185,7 @@ public class ConcurrentProcessorUtil implements Runnable
             parallelProcessData.setConcurrentProcessorUtil(this);
             parallelProcessData.setGenericAction(genericPortlet);
             parallelProcessData.setpKeys(pKeys);
+            parallelProcessData.setCompanyId(this.companyId);
             for (int i = 0; i < pKeys.length; i += processPerThread)
             {
                 logger.info("Thread created " + i);
