@@ -1,5 +1,6 @@
 <%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 <%
     long timeStamp=new Date().getTime();
     String subscriberIndex=ParamUtil.getString(request, "userIndex");
@@ -13,7 +14,8 @@
         <% for(String eventType:eventTypesSupported) { %>
             <liferay-ui:section>
                <%
-					String queryToProcess = "select SELECT_CLAUSE from  event join eventtype on event.EVENTTYPE= eventtype.EVENTTYPEID left join UserNotificationPreferences on event.EVENTNAME = UserNotificationPreferences.EVENTNAME and  UserNotificationPreferences.USERINDEX="+subscriberIndex+" where isUpdatableByCustomer =1  and WHERE_CLAUSE";
+					String queryToProcess = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.NOTIFICATION_PREFERENCES.SELECT_EVENTS");
+					queryToProcess = queryToProcess.replace("${USERINDEX}", subscriberIndex);
 					String tableIdentifier = "oTableUserNotificationPreferences_"+eventType;
 					Map<String, String> map = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "NotificationCategories");
 				    map.remove("");

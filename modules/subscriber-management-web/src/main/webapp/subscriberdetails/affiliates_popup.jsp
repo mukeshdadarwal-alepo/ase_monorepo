@@ -1,10 +1,11 @@
 
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 
 <%
     String eleSelector=ParamUtil.getString(request, "affiliateELE");
 	String eleDisplaySelector=ParamUtil.getString(request, "affiliateELEdisplay");
-    String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE" ;	
+    String affiliateQuery = SqlQueriesUtil.getInstance().getQuery("INVENTORY.AFFILIATES.SELECT_DYNAMIC");	
 	Map<String, String> PartnerTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","PartnerType");
 %>
 
