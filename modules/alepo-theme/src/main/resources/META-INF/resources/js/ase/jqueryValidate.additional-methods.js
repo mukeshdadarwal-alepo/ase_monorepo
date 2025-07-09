@@ -1755,5 +1755,194 @@ $.validator.addMethod("mobileUS", function(phone_number, element) {
     /^\+1\.\d{3}\.\d{3}\.\d{4}$/.test(phone_number)       // +1.123.456.7890
   );
 }, "Please enter a valid US mobile number");
+
+//Global phone number validator based on country selection
+$.validator.addMethod("phoneGlobal", function(phone_number, element) {
+  if (this.optional(element)) {
+    return true;
+  }
+  
+  // Get selected country
+  var selectedCountry = $("#country").val();
+  console.log("Selected country:", selectedCountry); // Debug logging
+  
+  // Clean the number for basic checks
+  var digits = phone_number.replace(/\D/g, "");
+  
+  // US/CANADA NUMBER VALIDATION
+  if (selectedCountry === "58849" || selectedCountry === "United States" || 
+      selectedCountry === "57577" || selectedCountry === "Canada") {
+    
+    // Check length for North American numbers
+    if (digits.length !== 10 && digits.length !== 11) {
+      return false;
+    }
+    
+    // For 11-digit numbers, first digit must be 1 (US/Canada country code)
+    if (digits.length === 11 && digits.charAt(0) !== '1') {
+      return false;
+    }
+    
+    // Get positions of area code and exchange code
+    var areaCodeStart = digits.length === 11 ? 1 : 0;
+    var exchangeCodeStart = areaCodeStart + 3;
+    
+    // Area code cannot start with 0 or 1
+    if (digits.charAt(areaCodeStart) === '0' || digits.charAt(areaCodeStart) === '1') {
+      return false;
+    }
+    
+    // Exchange code cannot start with 0 or 1
+    if (digits.charAt(exchangeCodeStart) === '0' || digits.charAt(exchangeCodeStart) === '1') {
+      return false;
+    }
+    
+    // Check US/Canada formats
+    return (
+      // Basic formats (no country code)
+      /^\(\d{3}\)\s\d{3}-\d{4}$/.test(phone_number) ||     // (123) 456-7890
+      /^\(\d{3}\)\d{3}-\d{4}$/.test(phone_number) ||       // (123)456-7890
+      /^\d{3}-\d{3}-\d{4}$/.test(phone_number) ||          // 123-456-7890
+      /^\d{3}\.\d{3}\.\d{4}$/.test(phone_number) ||        // 123.456.7890
+      /^\d{10}$/.test(phone_number) ||                     // 1234567890
+      /^\d{3}\s\d{3}-\d{4}$/.test(phone_number) ||         // 123 456-7890
+      // With country code "1" (no plus)
+      /^1\s\(\d{3}\)\s\d{3}-\d{4}$/.test(phone_number) ||  // 1 (123) 456-7890
+      /^1\(\d{3}\)\d{3}-\d{4}$/.test(phone_number) ||      // 1(123)456-7890
+      /^1-\d{3}-\d{3}-\d{4}$/.test(phone_number) ||        // 1-123-456-7890
+      /^1\.\d{3}\.\d{3}\.\d{4}$/.test(phone_number) ||     // 1.123.456.7890
+      // With plus and country code "+1"
+      /^\+1\s\(\d{3}\)\s\d{3}-\d{4}$/.test(phone_number) || // +1 (123) 456-7890
+      /^\+1\(\d{3}\)\d{3}-\d{4}$/.test(phone_number) ||     // +1(123)456-7890
+      /^\+1\s\d{3}-\d{3}-\d{4}$/.test(phone_number) ||      // +1 123-456-7890
+      /^\+1-\d{3}-\d{3}-\d{4}$/.test(phone_number) ||       // +1-123-456-7890
+      /^\+1\.\d{3}\.\d{3}\.\d{4}$/.test(phone_number)       // +1.123.456.7890
+    );
+  }
+  
+  // UK NUMBER VALIDATION
+  else if (selectedCountry === "58631" || selectedCountry === "GB" || selectedCountry === "UK" || 
+           selectedCountry === "GBR" || selectedCountry === "United Kingdom") {
+    
+    // UK mobile numbers typically start with '07' and are 11 digits long
+    // UK landlines have various formats with area codes
+    if (/^((\+44|0)7\d{9})$/.test(digits)) {
+      return true; // UK mobile
+    }
+    
+    // Check for UK landline formats
+    return (
+      /^(\+44|0)\d{10}$/.test(digits) || // Standard format
+      /^(\+44|0)\d{9}$/.test(digits) ||  // Some areas have 9 digits after code
+      // Common formatted versions
+      /^\+44\s\d{2,4}\s\d{4}\s\d{4}$/.test(phone_number) ||
+      /^\+44\s\d{2,4}\s\d{3}\s\d{4}$/.test(phone_number) ||
+      /^\+44\s\d{2,4}\s\d{7,8}$/.test(phone_number) ||
+      /^0\d{2,4}\s\d{3}\s\d{4}$/.test(phone_number) ||
+      /^0\d{2,4}\s\d{7,8}$/.test(phone_number) ||
+      /^0\d{2,4}-\d{3}-\d{4}$/.test(phone_number) ||
+      /^0\d{2,4}-\d{7,8}$/.test(phone_number)
+    );
+  }
+  
+  // INDIA NUMBER VALIDATION
+  else if (selectedCountry === "57888" ||selectedCountry === "IN" || selectedCountry === "IND" || 
+           selectedCountry === "India") {
+    
+    // Indian mobile numbers are 10 digits and start with 6, 7, 8, or 9
+    // Check for valid Indian formats
+    if (digits.length === 10 && /^[6789]/.test(digits)) {
+      return true;
+    }
+    
+    // With country code (91)
+    if (digits.length === 12 && /^91[6789]/.test(digits)) {
+      return true;
+    }
+    
+    // Check for formatted versions
+    return (
+      /^\+91\s\d{10}$/.test(phone_number) ||       // +91 9876543210
+      /^\+91-\d{10}$/.test(phone_number) ||        // +91-9876543210
+      /^\+91\s\d{5}\s\d{5}$/.test(phone_number) || // +91 98765 43210
+      /^0\d{10}$/.test(phone_number) ||            // 09876543210
+      /^\d{3}-\d{3}-\d{4}$/.test(phone_number) ||  // 987-654-3210
+      /^\d{5}\s\d{5}$/.test(phone_number)          // 98765 43210
+    );
+  }
+  
+  // INTERNATIONAL NUMBER VALIDATION (for all other countries)
+  else {
+    // Basic international format check for numbers from other countries
+    // - Should have minimum 7 digits (excluding country code)
+    // - Total digits (including country code) should be between 8 and 15
+    
+    // Strip the + if present
+    var hasPlus = phone_number.startsWith('+');
+    
+    // General formats that international numbers typically follow
+    if (hasPlus) {
+      // Check for proper international format with + sign
+      return (
+        // +CC-NNNN-NNNN format variants
+        /^\+\d{1,4}[\s.-]?\d{1,5}[\s.-]?\d{1,12}$/.test(phone_number) ||
+        // +CC (NNN) NNN-NNNN format variants
+        /^\+\d{1,4}\s?\(\d{1,5}\)\s?\d{1,12}$/.test(phone_number) ||
+        // Full E.164 format (just digits, 8-15 characters)
+        /^\+\d{8,15}$/.test(phone_number)
+      ) && digits.length >= 8 && digits.length <= 15;
+    } else {
+      // No plus, but could still be a valid local format
+      // This is more permissive and assumes local format knowledge
+      return digits.length >= 7 && digits.length <= 15 && 
+             /^[0-9\s\(\)\.\-]{7,20}$/.test(phone_number);
+    }
+  }
+}, "Please enter a valid phone number for the selected country");
+
+
+//Replace the mobileUS validator with our new phoneGlobal validator
+$(document).ready(function() {
+  // Find all elements with mobileUS class and update them
+  $(".mobileUS").removeClass("mobileUS").addClass("phoneGlobal");
+  
+  
+  // Store original phone values to detect changes
+  var phoneFields = $("#mobile, #phonehome, #phoneWork");
+  phoneFields.each(function() {
+    $(this).data('lastValue', $(this).val());
+  });
+  
+  // Re-validate phone fields when country changes
+  $("#country").on("change", function() {
+    // Force validation of all phone fields when country changes
+    phoneFields.each(function() {
+      if ($(this).val()) {
+        // Clear and re-apply the value to force validation
+        var currentValue = $(this).val();
+        $(this).val('').val(currentValue);
+        
+        // Explicitly trigger validation
+        $(this).valid();
+      }
+    });
+  });
+  
+  // Set up event handlers for phone fields to store their values
+  phoneFields.on("change keyup", function() {
+    var currentValue = $(this).val();
+    if (currentValue !== $(this).data('lastValue')) {
+      $(this).data('lastValue', currentValue);
+      
+      // If country is already selected, validate the field
+      if ($("#country").val()) {
+        setTimeout(function() {
+          $(this).valid();
+        }.bind(this), 0);
+      }
+    }
+  });
+});
+
 return $;
 }));
