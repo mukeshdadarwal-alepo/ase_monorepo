@@ -6,6 +6,7 @@ import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.base.ServiceOptionsFeesLocalServiceBaseImpl;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -58,8 +59,9 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
      */
     public List<Object> getReferenceColumns(String referenceTable) throws SystemException
     {
-        List<Object> columnList_ = CustomQueryLocalServiceUtil.queryResultSet("Select * FROM " + referenceTable + " where companyId=${CompanyId} ",
-                1000);
+        String query = SqlQueriesUtil.getInstance().getQuery("PRODUCT_CATALOG.REFERENCE_TABLE.SELECT_ALL");
+        query = query.replace("${TABLE_NAME}", referenceTable);
+        List<Object> columnList_ = CustomQueryLocalServiceUtil.queryResultSet(query, 1000);
         if (columnList_ != null && !columnList_.isEmpty())
         {
             return columnList_;
