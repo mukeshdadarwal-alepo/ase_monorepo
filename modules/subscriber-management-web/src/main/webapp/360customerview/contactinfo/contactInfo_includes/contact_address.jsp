@@ -1,10 +1,63 @@
-
-
-
-
 <%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState" %>
+<%@page import="com.liferay.portal.kernel.model.Company" %>
+<%@page import="com.liferay.portal.kernel.model.Country" %>
+<%@page import="com.liferay.portal.kernel.model.Region" %>
+<%@page import="com.liferay.portal.kernel.model.Address" %>
+<%@page import="com.liferay.portal.kernel.service.CompanyLocalServiceUtil" %>
+<%@page import="com.liferay.portal.kernel.service.CountryLocalServiceUtil" %>
+<%@page import="com.liferay.portal.kernel.service.RegionServiceUtil" %>
+<%@page import="com.liferay.portal.kernel.service.AddressLocalServiceUtil" %>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal" %>
+<%@page import="java.util.List" %>
+<%@page import="com.liferay.portal.kernel.log.Log" %>
+<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil" %>
 
 <%
+	// Initialize logger first to avoid "cannot find symbol" error
+	final Log logger = LogFactoryUtil.getLog("contact_address.jsp");
+
+	// Set the company context for the entire page
+	long currentCompanyId = themeDisplay.getCompanyId();
+	CompanyThreadLocal.setCompanyId(currentCompanyId);
+
+	// Get current company information
+	Company currentCompany = null;
+	String companyName = "";
+	String companyState = "";
+
+	try {
+		currentCompany = CompanyLocalServiceUtil.getCompany(currentCompanyId);
+		companyName = currentCompany.getName();
+
+		// Get the company's state if available
+		// Company class doesn't have getRegionId() method, so we need to handle this differently
+		try {
+			// Try to get region information from the company's address
+			List<Address> companyAddresses = AddressLocalServiceUtil.getAddresses(
+				currentCompany.getCompanyId(),
+				Company.class.getName(),
+				currentCompany.getCompanyId());
+
+			// Look for a primary address with a region
+			for (Address address : companyAddresses) {
+				if (address.isPrimary() && address.getRegionId() > 0) {
+					Region region = RegionServiceUtil.getRegion(address.getRegionId());
+					if (region != null) {
+						companyState = region.getName();
+						break;
+					}
+				}
+			}
+		} catch (Exception e) {
+			logger.error("Error retrieving company region: " + e.getMessage(), e);
+		}
+	} catch (Exception e) {
+		logger.error("Error retrieving company information: " + e.getMessage(), e);
+	}
+
+	// Fetch countries for the current company
+	List<Country> countries = CountryLocalServiceUtil.getCompanyCountries(currentCompanyId, true);
+
 	PortletURL addressDetailsActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	addressDetailsActionURL.setParameter("CMD", "updateAddressDetails");
 	addressDetailsActionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
@@ -18,7 +71,6 @@
 	openUpdatePup.setParameter("functionId", "addressdetails");
 	
 	openUpdatePup.setWindowState(LiferayWindowState.POP_UP);
-	final Log logger = LogFactoryUtil.getLog("contact_address.jsp");
 %>
 <script type="text/javascript">
       jQuery(
@@ -131,6 +183,52 @@
 
             	// Setup AJAX form with error handling enabled
             	makeAjaxSubmit('addressdetails-fm', false, true, onAddressUpdateSuccess, null, false, null, true);
+
+                  // Convert JSP countries list to JavaScript array for country dropdowns
+                  var companyCountries = [
+                      {countryId: "", nameCurrentValue: "-- Select --"}
+                      <% for (Country country : countries) { %>
+                      ,{countryId: "<%= country.getCountryId() %>", nameCurrentValue: "<%= country.getName(locale) %>"}
+                      <% } %>
+                  ];
+
+                  // Function to get countries for the current company
+                  function getCompanyCountries(callback) {
+                      callback(companyCountries);
+                  }
+
+                  // Function to get regions for a specific country
+                  function getCompanyRegions(callback, countryId) {
+                      if (!countryId) {
+                          callback([]);
+                          return;
+                      }
+
+                      // Use Liferay service to get regions for the selected country
+                      Liferay.Service(
+                          '/region/get-regions',
+                          {
+                              countryId: parseInt(countryId),
+                              active: true
+                          },
+                          function(regions) {
+                              var formattedRegions = [];
+                              if (regions && regions.length > 0) {
+                                  regions.forEach(function(region) {
+                                      if (region.active) {
+                                          formattedRegions.push({
+                                              regionId: region.regionId,
+                                              name: region.name
+                                          });
+                                      }
+                                  });
+                              }
+                              callback(formattedRegions);
+                          }
+                      );
+                  }
+
+                  // Initialize country/state dropdowns with company-specific data
                   new Liferay.DynamicSelect(
                         [
                               {
@@ -138,29 +236,29 @@
                                     selectId: "countryId",
                                     selectDesc: "nameCurrentValue",
                                     selectVal: "<%=subscriberDetailOj.getCountry() %>",
-                                    selectData: Liferay.Address.getCountries
+                                    selectData: getCompanyCountries
                               },
                               {
                                     select: "<portlet:namespace/>state",
                                     selectId: "regionId",
                                     selectDesc: "name",
                                     selectVal: "<%=subscriberDetailOj.getState()%>",
-                                    selectData: Liferay.Address.getRegions
+                                    selectData: getCompanyRegions
                               },
 							  {
                                     select: "<portlet:namespace/>shippingcountry",
                                     selectId: "countryId",
                                     selectDesc: "nameCurrentValue",
                                     selectVal: "<%=subscriberDetailOj.getShippingcountry() %>",
-                                    selectData: Liferay.Address.getCountries
-                              },
-                              {
+                                    selectData: getCompanyCountries
+							  },
+							  {
                                     select: "<portlet:namespace/>shippingstate",
                                     selectId: "regionId",
                                     selectDesc: "name",
                                     selectVal: "<%=subscriberDetailOj.getShippingstate()%>",
-                                    selectData: Liferay.Address.getRegions
-                              }
+                                    selectData: getCompanyRegions
+							  }
                         ]
                   );
             }
@@ -179,11 +277,55 @@
 			$('#shippingcity').prop("readonly", true);
 			$("#shippingzip").val($("#zip").val());
 			$('#shippingzip').prop("readonly", true);
-			$("#<portlet:namespace/>shippingcountry").val($("#<portlet:namespace/>country").val());
-			setShippingState($("#<portlet:namespace/>country").val());
-			setTimeout(function() {
-	            $("#<portlet:namespace/>shippingstate").val($("#<portlet:namespace/>state").val());
-	        }, 100);
+
+			// Get billing country value
+			var countryVal = $("#<portlet:namespace/>country").val();
+
+			// Set shipping country to same as billing country
+			$("#<portlet:namespace/>shippingcountry").val(countryVal);
+
+			// Get billing state value
+			var stateVal = $("#<portlet:namespace/>state").val();
+
+			// If country is selected, get regions for that country
+			if (countryVal) {
+				// Use Liferay service to get regions for the selected country
+				Liferay.Service(
+					'/region/get-regions',
+					{
+						countryId: parseInt(countryVal),
+						active: true
+					},
+					function(regions) {
+						var $shippingStateSelect = $('#<portlet:namespace/>shippingstate');
+
+						// Clear existing options
+						$shippingStateSelect.empty();
+
+						// Add the default empty option
+						$shippingStateSelect.append('<option value="0"></option>');
+
+						// Add each state as an option
+						if (regions && regions.length > 0) {
+							regions.forEach(function(region) {
+								if (region.active) {
+									$shippingStateSelect.append(
+										$('<option></option>')
+										.val(region.regionId)
+										.text(region.name)
+									);
+								}
+							});
+
+							// Now set the shipping state to match the billing state
+							// Use a short timeout to ensure DOM is updated
+							setTimeout(function() {
+								$shippingStateSelect.val(stateVal);
+							}, 100);
+						}
+					}
+				);
+			}
 		}
 		else
 		{
@@ -202,7 +344,14 @@
 	}
 	
 	function setShippingState(countryId) {
-	    Liferay.Address.getRegions(
+	    if (!countryId) {
+	        $('#<portlet:namespace/>shippingstate').empty()
+	            .append('<option selected value="0"></option>');
+	        return;
+	    }
+
+	    // Use the same function that Liferay.DynamicSelect uses
+	    getCompanyRegions(
 	        function(stateTable) {
 	            var $stateSelect = $('#<portlet:namespace/>shippingstate');
 
@@ -227,7 +376,10 @@
 
 	<form id="addressdetails-fm" name="<portlet:namespace/>fm" action="<%= addressDetailsActionURL %>" method="POST" >
 		<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
+
 		<div class="taglib-search-iterator row px-4 pt-3">
+	
+
 			<alepo-core:div class="col-md-6 pb-2">
 				<alepo-core:div class="row"><label for="address1"><alepo-core:message key="BILLING_ADDRESS" /></label></alepo-core:div>
 			    &nbsp;&nbsp;

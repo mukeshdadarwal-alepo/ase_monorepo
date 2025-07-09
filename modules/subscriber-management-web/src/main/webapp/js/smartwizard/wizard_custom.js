@@ -38,21 +38,14 @@ $().ready(function() {
 	
 });	
 
+// Country and state dropdowns are now handled directly in customer_info.jsp
+// using server-side data for tenant-specific countries
+/*
 jQuery(function() {
-	new Liferay.DynamicSelect([ {
-		select : "country",
-		selectId : "countryId",
-		selectDesc : "nameCurrentValue",
-		selectVal : "0",
-		selectData : Liferay.Address.getCountries
-	}, {
-		select : "state",
-		selectId : "regionId",
-		selectDesc : "name",
-		selectVal : "0",
-		selectData : Liferay.Address.getRegions
-	} ]);
+	// Commented out - now handled in customer_info.jsp
+	// This was causing issues with tenant-specific data
 });
+*/
 
 
 function chkPWD() {
