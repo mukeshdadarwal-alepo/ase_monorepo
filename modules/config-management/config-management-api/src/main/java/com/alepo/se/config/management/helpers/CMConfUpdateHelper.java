@@ -12,6 +12,7 @@ import com.alepo.se.config.management.model.Configurations;
 import com.alepo.se.config.management.service.ConfNodeLocalServiceUtil;
 import com.alepo.se.config.management.service.ConfigurationNodesLocalServiceUtil;
 import com.alepo.se.config.management.service.ConfigurationsLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -80,9 +81,7 @@ public final class CMConfUpdateHelper extends Thread
             try
             {
                 _log.info("configuration loop called...");
-                String query = "SELECT MAX(CN.CONFIGID), CN.NODEID, C.CONFPATHID,C.CONFIGTYPE FROM CONFIGURATIONNODES CN,"
-                        + "CONFIGURATIONS C WHERE  CN.COMPANYID = C.COMPANYID and C.COMPANYID=${CompanyId} and CN.CONFIGID = C.CONFIGID AND CN.ISPROCESSED = 0 "
-                        + "GROUP BY CN.NODEID, C.CONFPATHID,C.CONFIGTYPE";
+                String query = SqlQueriesUtil.getInstance().getQuery("CONFIG_MANAGEMENT.NODES.SELECT_UNPROCESSED_MAX");
                 _log.debug("configuration Query = " + query);
                 List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
                 for (Object item : items)
@@ -113,10 +112,10 @@ public final class CMConfUpdateHelper extends Thread
                         }
                         else
                         {
-                            String query1 = "SELECT CN.RECID FROM CONFIGURATIONNODES CN, "
-                                    + "CONFIGURATIONS C WHERE  CN.CONFIGID = C.CONFIGID AND CN.ISPROCESSED = 0 " + "and CN.NODEID = "
-                                    + node.getRecId() + " and CN.CONFIGID <= " + conf.getConfigId() + " and C.CONFIGTYPE = '" + conf.getConfigType()
-                                    + "'";
+                            String query1 = SqlQueriesUtil.getInstance().getQuery("CONFIG_MANAGEMENT.NODES.SELECT_UNPROCESSED_BY_NODE");
+                            query1 = query1.replace("${NODE_ID}", String.valueOf(node.getRecId()));
+                            query1 = query1.replace("${CONFIG_ID}", String.valueOf(conf.getConfigId()));
+                            query1 = query1.replace("${CONFIG_TYPE}", "'" + conf.getConfigType() + "'");
                             _log.info("configuration Query = " + query1);
                             List<Object> itemtoupdate = CustomQueryLocalServiceUtil.queryResultSet(query1, null, null, null);
                             for (Object itemupdate : itemtoupdate)
