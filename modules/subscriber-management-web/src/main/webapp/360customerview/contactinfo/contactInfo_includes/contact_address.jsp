@@ -277,11 +277,55 @@
 			$('#shippingcity').prop("readonly", true);
 			$("#shippingzip").val($("#zip").val());
 			$('#shippingzip').prop("readonly", true);
-			$("#<portlet:namespace/>shippingcountry").val($("#<portlet:namespace/>country").val());
-			setShippingState($("#<portlet:namespace/>country").val());
-			setTimeout(function() {
-	            $("#<portlet:namespace/>shippingstate").val($("#<portlet:namespace/>state").val());
-	        }, 100);
+
+			// Get billing country value
+			var countryVal = $("#<portlet:namespace/>country").val();
+
+			// Set shipping country to same as billing country
+			$("#<portlet:namespace/>shippingcountry").val(countryVal);
+
+			// Get billing state value
+			var stateVal = $("#<portlet:namespace/>state").val();
+
+			// If country is selected, get regions for that country
+			if (countryVal) {
+				// Use Liferay service to get regions for the selected country
+				Liferay.Service(
+					'/region/get-regions',
+					{
+						countryId: parseInt(countryVal),
+						active: true
+					},
+					function(regions) {
+						var $shippingStateSelect = $('#<portlet:namespace/>shippingstate');
+
+						// Clear existing options
+						$shippingStateSelect.empty();
+
+						// Add the default empty option
+						$shippingStateSelect.append('<option value="0"></option>');
+
+						// Add each state as an option
+						if (regions && regions.length > 0) {
+							regions.forEach(function(region) {
+								if (region.active) {
+									$shippingStateSelect.append(
+										$('<option></option>')
+										.val(region.regionId)
+										.text(region.name)
+									);
+								}
+							});
+
+							// Now set the shipping state to match the billing state
+							// Use a short timeout to ensure DOM is updated
+							setTimeout(function() {
+								$shippingStateSelect.val(stateVal);
+							}, 100);
+						}
+					}
+				);
+			}
 		}
 		else
 		{
@@ -334,35 +378,7 @@
 		<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
 
 		<div class="taglib-search-iterator row px-4 pt-3">
-			<!-- Company Information Section -->
-			<alepo-core:div class="col-md-12 pb-2">
-				<alepo-core:div class="row">
-					<alepo-core:div class="col-md-6">
-						<fieldset>
-							<legend><h4><alepo-core:message key="COMPANY_INFORMATION" /></h4></legend>
-							<div class="taglib-search-iterator row px-4">
-								<alepo-core:div class="col-md-6 pb-2">
-									<alepo-core:div class="row">
-										<label><alepo-core:message key="COMPANY_NAME" /></label>
-									</alepo-core:div>
-									<alepo-core:div class="row pb-2">
-										<input type="text" class="form-control" value="<%= companyName %>" readonly="readonly" />
-									</alepo-core:div>
-								</alepo-core:div>
-								<alepo-core:div class="col-md-6 pb-2">
-									<alepo-core:div class="row">
-										<label><alepo-core:message key="COMPANY_STATE" /></label>
-									</alepo-core:div>
-									<alepo-core:div class="row pb-2">
-										<input type="text" class="form-control" value="<%= companyState %>" readonly="readonly" />
-									</alepo-core:div>
-								</alepo-core:div>
-							</div>
-						</fieldset>
-					</alepo-core:div>
-				</alepo-core:div>
-			</alepo-core:div>
-			<!-- End Company Information Section -->
+	
 
 			<alepo-core:div class="col-md-6 pb-2">
 				<alepo-core:div class="row"><label for="address1"><alepo-core:message key="BILLING_ADDRESS" /></label></alepo-core:div>
