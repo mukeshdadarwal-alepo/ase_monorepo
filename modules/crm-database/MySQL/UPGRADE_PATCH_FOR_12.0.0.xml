@@ -4140,6 +4140,121 @@
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('IMPORT_EXPORT.RESET_STATS', 'Delete From ${TABLE_NAME} ${WHERE_CLAUSE}', 'ALL', 'Reset statistics table by deleting all or filtered records', 0);
 
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('ADMIN.CUSTOM_FIELDS.LIST_ENTITIES', 'SELECT entityName from customFieldsEntity where companyId=${CompanyId} group by entityName order by entityName', 'ALL', 'List distinct entity names from custom fields', 0);
+			
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.OPERATIONS_HISTORY.INSERT_RENEW_BANKS', 'INSERT INTO OPERATIONSHISTORY (USERINDEX, OPERATIONSEVENTINDEX, EVENTDATE, COMMENTS, SOURCE, OPERATORID, SOURCEIP, CHANNELID, companyId) VALUES (${USER_INDEX}, ${OPERATION_EVENT_INDEX}, ${EVENT_DATE}, ${COMMENTS}, ${SOURCE}, ${OPERATOR_ID}, ${SOURCE_IP}, ${CHANNEL_ID}, ${COMPANY_ID})', 'ALL', 'Insert operation history for renew subscriber banks', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RESELLER.AFFILIATE_ALLOWANCES.DELETE_BY_AFFILIATE', 'DELETE FROM AFFILIATEALLOWANCES WHERE AFFILIATEINDEX = ${AFFILIATE_INDEX}', 'ALL', 'Delete affiliate allowances by affiliate index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.SUBSCRIPTIONS_HISTORY.INSERT_FROM_SUBSCRIPTIONS', 'INSERT INTO SUBSCRIPTIONSHISTORY SELECT SUBSCRIPTIONS.*, ${SYSTEM_DATE} AS HISTORYDATE FROM SUBSCRIPTIONS WHERE companyId=${CompanyId} and SUBSCRIPTIONINDEX = ${SUBSCRIPTION_INDEX}', 'ALL', 'Insert subscription history from subscriptions table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.SELECT_BY_CONTENT_LABEL', 'SELECT * FROM ${TABLE_NAME} WHERE companyId=${CompanyId} AND contentlabel=${CONTENT_LABEL}', 'ALL', 'Check if content label exists in rate reference table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.INSERT_RATE_DATA', 'INSERT INTO ${TABLE_NAME} (${COLUMNS}) VALUES (${VALUES})', 'ALL', 'Insert rate data into reference table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.CREATE_CONTENT_RATE_TABLE', 'CREATE TABLE ${TABLE_NAME} (SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT, CONTENTLABEL VARCHAR(100) NOT NULL, CATEGORY VARCHAR(100) NOT NULL, DESCRIPTION VARCHAR(400), RATE1 DOUBLE NOT NULL, RATE2 DOUBLE NOT NULL DEFAULT 0, RATE3 DOUBLE NOT NULL DEFAULT 0, companyId int(11) NOT NULL, PRIMARY KEY (SERVICECATEGORYINDEX), KEY IX_SQLQUERY_COMPANYID (companyId))', 'MYSQL', 'Create content rate table for MySQL/MariaDB', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.CREATE_CONTENT_RATE_TABLE_ORACLE', 'CREATE TABLE ${TABLE_NAME} (SERVICECATEGORYINDEX NUMBER(10) NOT NULL, CONTENTLABEL VARCHAR2(100) NOT NULL, CATEGORY VARCHAR2(100) NOT NULL, DESCRIPTION VARCHAR2(400), RATE1 NUMBER (38, 6) NOT NULL, RATE2 NUMBER (38, 6) NOT NULL DEFAULT 0, RATE3 NUMBER (38, 6) NOT NULL DEFAULT 0, PRIMARY KEY (SERVICECATEGORYINDEX))', 'ORACLE', 'Create content rate table for Oracle', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.CREATE_SEQUENCE_ORACLE', 'CREATE SEQUENCE ${SEQUENCE_NAME} START WITH 1 INCREMENT BY 1', 'ORACLE', 'Create sequence for Oracle table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.CREATE_TRIGGER_ORACLE', 'CREATE TRIGGER ${TRIGGER_NAME} BEFORE INSERT OR UPDATE ON ${TABLE_NAME} FOR EACH ROW DECLARE iCounter ${TABLE_NAME}.SERVICECATEGORYINDEX%TYPE; cannot_change_counter EXCEPTION; BEGIN IF INSERTING THEN SELECT ${SEQUENCE_NAME}.NEXTVAL INTO iCounter FROM Dual; :new.SERVICECATEGORYINDEX := iCounter; END IF; EXCEPTION WHEN cannot_change_counter THEN raise_application_error(-20000, ''Cannot Change Counter Value''); END;', 'ORACLE', 'Create trigger for Oracle table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('ADMINISTRATOR.SYSTEM_CONFIGURATIONS.SELECT_DISTINCT_CONFIG_GROUPS', 'SELECT DISTINCT(configGroup), 1 FROM systemconfigurations WHERE companyId=${CompanyId} ORDER BY configGroup ASC', 'ALL', 'Select distinct configuration groups', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('PRODUCT_CATALOG.TROUBLE_TICKETS_HISTORY.SELECT_COMMENTS', 'SELECT INTERNALCOMMENTS, EXTERNALCOMMENTS, OPERATOR, LASTMODIFY FROM troubleticketshistory WHERE companyId=${CompanyId} AND TROUBLETICKETINDEX = ${TICKET_INDEX}', 'ALL', 'Select trouble ticket history comments', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RESELLER.USER_DOCUMENTS.SELECT_MBR_USERS', 'SELECT users.userIndex, users.userid FROM users users, userDetails userDetails, plans plans, billingpolicies billingpolicies WHERE userDetails.userIndex=users.userIndex AND plans.planindex = users.planindex AND billingpolicies.billingpolicyindex = users.billingpolicyindex AND userdetails.mbrUserIndex = ${MBR_USER_INDEX}', 'ALL', 'Select users by MBR user index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER.USER_DOCUMENTS.SELECT_MBR_USERS_INNER_JOIN', 'SELECT u.userIndex, u.userid FROM users u INNER JOIN userDetails ud ON ud.userIndex = u.userIndex AND u.companyId = ud.companyId INNER JOIN plans p ON p.planindex = u.planindex AND u.companyId = p.companyId INNER JOIN billingpolicies bp ON bp.billingpolicyindex = u.billingpolicyindex AND u.companyId = bp.companyId WHERE u.companyId = ${CompanyId} AND ud.mbrUserIndex = ${MBR_USER_INDEX}', 'ALL', 'Select users by MBR user index using inner joins', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('TROUBLE_TICKET.HISTORY.SELECT_COMMENTS', 'SELECT INTERNALCOMMENTS, EXTERNALCOMMENTS, OPERATOR, LASTMODIFY FROM troubleticketshistory WHERE companyId=${CompanyId} AND TROUBLETICKETINDEX = ${TICKET_INDEX}', 'ALL', 'Select trouble ticket history comments', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.BILLS.SELECT_WITH_USER', 'SELECT b.*, u.userId FROM bills b JOIN users u ON b.userindex = u.userindex and b.companyId = u.companyId WHERE u.companyId=${CompanyId} AND b.billindex = ${BILL_INDEX}', 'ALL', 'Select bills with user information', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.BILLS_SECTIONS.SELECT_BY_BILL_INDEX', 'SELECT * FROM billssections WHERE companyId=${CompanyId} AND billindex=${BILL_INDEX}', 'ALL', 'Select bill sections by bill index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.USERS.SELECT_BY_USER_ID', 'SELECT * FROM users WHERE companyId=${CompanyId} AND userid=${USER_ID}', 'ALL', 'Select user by user ID', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.USER_DETAILS.SELECT_BY_USER_INDEX', 'SELECT * FROM userdetails WHERE companyId=${CompanyId} AND userindex=${USER_INDEX}', 'ALL', 'Select user details by user index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.REWARD_POINTS_STATEMENT.SELECT_HISTORY_INDEX', 'SELECT HISTORYINDEX FROM rewardpointsstatement WHERE companyId=${CompanyId} AND SUBSCRIBERINDEX=${SUBSCRIBER_INDEX} ORDER BY HISTORYINDEX ASC', 'ALL', 'Select reward points history indexes', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.SUBSCRIBER_REWARD_POINT_HISTORY.SELECT_HISTORY_INDEX', 'SELECT rewardpointhistoryindex FROM subscriberrewardpointhistory WHERE companyId=${CompanyId} AND userindex=${USER_INDEX} ORDER BY rewardpointhistoryindex ASC', 'ALL', 'Select subscriber reward point history indexes', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.PAYMENTS.SELECT_CREATE_DATE_BY_PAYMENT_NUMBER', 'SELECT CREATEDATE FROM payments WHERE companyId=${CompanyId} AND PAYMENTNUMBER = ${PAYMENT_NUMBER}', 'ALL', 'Select payment creation date by payment number', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('IMPORT_EXPORT.BANK_TYPES.SELECT_BY_BANK_NAME', 'SELECT * FROM banktypes WHERE companyId=${CompanyId} AND bankname = ${BANK_NAME}', 'ALL', 'Select bank type by bank name', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('IMPORT_EXPORT.BANK_TYPES.SELECT_INDEX_BY_BANK_NAME', 'SELECT banktypeindex FROM banktypes WHERE companyId=${CompanyId} AND bankname = ${BANK_NAME}', 'ALL', 'Select bank type index by bank name', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('NOTIFICATION.USER_ROLES.SELECT_COADMIN_EMAILS', 'SELECT emailAddress FROM user_ JOIN users_roles ON users_roles.userid = user_.userid AND users_roles.companyId = user_.companyId JOIN role_ ON role_.roleid = users_roles.roleid AND role_.companyId = users_roles.companyId WHERE user_.companyId=${companyId} AND role_.name="Co-Admin" AND role_.subtype="System Admin"', 'ALL', 'Select Co-Admin email addresses', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('PRODUCT_CATALOG.REFERENCE_TABLE.SELECT_CATEGORIES', 'SELECT CATEGORY FROM ${TABLE_NAME} WHERE companyId=${CompanyId}', 'ALL', 'Select categories from reference table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('PRODUCT_CATALOG.INFORMATION_SCHEMA.SELECT_COLUMN_NAMES', 'SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = ${TABLE_NAME}', 'ALL', 'Select column names from information schema', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_MANAGEMENT.CREDIT_TRANSFER_HISTORY.SUM_TODAY_BALANCE', 'SELECT SUM(BALANCETRANSFERRED) FROM credittransferhistory WHERE companyId=${CompanyId} AND SOURCESUBSCRIBERINDEX = ${SOURCE_SUB_INDEX} AND BANKTYPEINDEX = ${BANK_TYPE_INDEX} AND CAST(TRANSACTIONDATE AS DATE) = CAST(NOW() AS DATE)', 'ALL', 'Sum of balance transferred today', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_MANAGEMENT.CREDIT_TRANSFER_HISTORY.SUM_MONTH_BALANCE', 'SELECT SUM(BALANCETRANSFERRED) FROM credittransferhistory WHERE companyId=${CompanyId} AND SOURCESUBSCRIBERINDEX = ${SOURCE_SUB_INDEX} AND BANKTYPEINDEX = ${BANK_TYPE_INDEX} AND (CAST(TRANSACTIONDATE AS DATE) BETWEEN ${START_DATE} AND ${END_DATE})', 'ALL', 'Sum of balance transferred in a month', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_MANAGEMENT.CREDIT_TRANSFER_HISTORY.SUM_BILLING_CYCLE_BALANCE', 'SELECT SUM(BALANCETRANSFERRED) FROM credittransferhistory WHERE companyId=${CompanyId} AND SOURCESUBSCRIBERINDEX = ${SOURCE_SUB_INDEX} AND BANKTYPEINDEX = ${BANK_TYPE_INDEX} AND (CAST(TRANSACTIONDATE AS DATE) BETWEEN ${START_DATE} AND ${END_DATE})', 'ALL', 'Sum of balance transferred in billing cycle', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('TROUBLE_TICKET.SUBCATEGORY_DEPT.SELECT_USER_GROUPS', 'SELECT usergroup.name, usergroup.name FROM ttsubcategorydept JOIN usergroup ON ttsubcategorydept.TTUSERGROUPINDEX=usergroup.userGroupId AND ttsubcategorydept.companyId=usergroup.companyId WHERE usergroup.companyId=${CompanyId} AND TTCATEGORYINDEX=${CATEGORY_INDEX}', 'ALL', 'Select user groups for trouble ticket category', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.REWARD_POINTS.SELECT_SUM_TRANSACTION_VALUE', 'SELECT SUM(TRANSACTIONVALUE) FROM rewardpointsstatement WHERE companyId=${CompanyId} AND EXPIRYDATE>=STR_TO_DATE(${BILLING_DATE}, ''%Y-%m-%d %H:%i:%s'') AND SUBSCRIBERINDEX=${USER_INDEX}', 'ALL', 'Select sum of reward points transaction values', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.REWARD_POINTS.SELECT_REWARD_POINT_INDEX', 'SELECT REWARDPOINTINDEX FROM subscriberrewardpoints WHERE companyId=${CompanyId} AND USERINDEX=${USER_INDEX}', 'ALL', 'Select reward point index for user', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.BANK_INSTANCES.UPDATE_RENEWAL', 'UPDATE BANKINSTANCES SET VALIDITYDATE=${VALIDITY_DATE}, PREVIOUSBALANCE=${PREVIOUS_BALANCE}, BALANCE=${BALANCE}, ACCUMULATEDUSAGE=0.00 WHERE BANKINSTANCEINDEX=${BANK_INSTANCE_INDEX}', 'ALL', 'Update bank instances for renewal', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.OPERATIONS_EVENT.SELECT_BY_COMMAND', 'SELECT OPERATIONSEVENTINDEX FROM operationsevent WHERE companyId=${CompanyId} AND COMMANDNAME = ${COMMAND_NAME}', 'ALL', 'Select operation event index by command name', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('PRODUCT_CATALOG.REFERENCE_TABLE.SELECT_ALL', 'SELECT * FROM ${TABLE_NAME} WHERE companyId=${CompanyId}', 'ALL', 'Select all from reference table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('PROVISIONING.TARGETS.SELECT_ACTIVE', 'SELECT PROVISIONINGTARGETINDEX FROM provisioningtargets WHERE companyId=${CompanyId} AND ACTIVE=1', 'ALL', 'Select active provisioning targets', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER.SERVICE_STATUS_HISTORY.DELETE_BY_SUBSCRIBER', 'DELETE FROM ServiceStatusHistory WHERE companyId=${CompanyId} AND SUBSCRIBERINDEX = ${SUBSCRIBER_INDEX}', 'ALL', 'Delete service status history by subscriber index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER.PROVISIONING_TARGETS.SELECT_ACTIVE_NO_COMPANY', 'SELECT PROVISIONINGTARGETINDEX FROM provisioningtargets WHERE ACTIVE=1', 'ALL', 'Select active provisioning targets without company filter', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER.AFFILIATES.SELECT_BY_USER_INDEX', 'SELECT * FROM affiliates WHERE userIndex=${USER_INDEX}', 'ALL', 'Select affiliates by user index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('CUSTOM_FIELDS.ENTITY.SELECT_ENABLED_FIELDS', 'SELECT fieldName FROM customFieldsEntity WHERE companyId=${CompanyId} AND entityName = ${ENTITY_NAME} AND enabled=''1'' ORDER BY orderNumber, fieldName', 'ALL', 'Select enabled custom fields by entity name', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('CONFIG_MANAGEMENT.NODES.SELECT_UNPROCESSED_MAX', 'SELECT MAX(CN.CONFIGID), CN.NODEID, C.CONFPATHID, C.CONFIGTYPE FROM CONFIGURATIONNODES CN, CONFIGURATIONS C WHERE CN.COMPANYID = C.COMPANYID AND C.COMPANYID=${CompanyId} AND CN.CONFIGID = C.CONFIGID AND CN.ISPROCESSED = 0 GROUP BY CN.NODEID, C.CONFPATHID, C.CONFIGTYPE', 'ALL', 'Select unprocessed configuration nodes with max config ID', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('CONFIG_MANAGEMENT.NODES.SELECT_UNPROCESSED_BY_NODE', 'SELECT CN.RECID FROM CONFIGURATIONNODES CN, CONFIGURATIONS C WHERE CN.CONFIGID = C.CONFIGID AND CN.ISPROCESSED = 0 AND CN.NODEID = ${NODE_ID} AND CN.CONFIGID <= ${CONFIG_ID} AND C.CONFIGTYPE = ${CONFIG_TYPE}', 'ALL', 'Select unprocessed configuration nodes by node ID and config type', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SSO.AFFILIATES.SELECT_NAME_BY_INDEX', 'SELECT affiliateName FROM affiliates WHERE companyId=${CompanyId} AND affiliateIndex=${AFFILIATE_INDEX}', 'ALL', 'Select affiliate name by affiliate index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('PRODUCT_CATALOG.USERS.COUNT_BY_CONTRACT', 'SELECT COUNT(*) FROM users WHERE companyId=${CompanyId} AND contractIndex=${CONTRACT_INDEX}', 'ALL', 'Count users by contract index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('PRODUCT_CATALOG.PLAN_CONTRACT_MAPPING.COUNT_BY_CONTRACT', 'SELECT COUNT(*) FROM plancontractmapping WHERE companyId=${CompanyId} AND contractIndex=${CONTRACT_INDEX}', 'ALL', 'Count plan contract mappings by contract index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.SERVICE_OPTIONS.SELECT_RATING_TOKENS', 'SELECT RATINGTOKENS FROM serviceoptions WHERE companyId=${CompanyId} AND ratingtokens != ''''', 'ALL', 'Select non-empty rating tokens from service options', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RESELLER.BANK_TYPES.SELECT_INDEX_BY_NAME', 'SELECT banktypeindex FROM banktypes WHERE companyId=${CompanyId} AND bankname = ${BANK_NAME}', 'ALL', 'Select bank type index by bank name', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RESELLER.AFFILIATE_HIERARCHY.SELECT_BY_PARENT_OR_ROOT', 'SELECT affiliateIndex FROM affiliateHierarchy WHERE companyId=${CompanyId} AND (PARENTAFFILIATEINDEX=${CHECK_INDEX} OR (ROOTPARENT=${CHECK_INDEX} AND PARENTAFFILIATEINDEX NOT IN (${CHECK_INDEX},0)))', 'ALL', 'Select affiliate hierarchy by parent or root parent', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('INVENTORY.REPOSITORY.SELECT_STATUS_BY_INDEX', 'SELECT Status, Location, UserIndex, esimStatus FROM inventoryrepository WHERE companyId=${CompanyId} AND inventoryRepositoryIndex=${INVENTORY_REPOSITORY_INDEX}', 'ALL', 'Select inventory repository status by index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('INVENTORY.USERS.SELECT_USER_BY_INDEX', 'SELECT userId, userIndex FROM users WHERE companyId=${CompanyId} AND userIndex=${USER_INDEX}', 'ALL', 'Select user by user index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('INVENTORY.REPOSITORY.COUNT_AVAILABLE_BY_TYPE_AND_LOCATION', 'SELECT COUNT(inventoryRepositoryIndex) FROM inventoryrepository inventoryrepository JOIN inventorytype inventorytype ON inventoryrepository.InventoryTypeIndex=inventorytype.InventoryTypeIndex AND inventoryrepository.companyId=inventorytype.companyId WHERE inventoryrepository.companyId=${CompanyId} AND inventoryrepository.status = ''0'' AND inventorytype.inventorytypename = ${INVENTORY_TYPE_NAME} AND inventoryrepository.location = ${AFFILIATE_NAME}', 'ALL', 'Count available inventory by type and location', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN_AND_LOCATION', 'SELECT COUNT(*) as count FROM locationplanmappings WHERE PLANINDEX = ${PLAN_INDEX} AND (LOCATIONINDEX = ${LOCATION_INDEX} OR LOCATIONINDEX = 0) AND companyId = ${COMPANY_ID}', 'ALL', 'Count location plan mappings by plan and location', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN', 'SELECT COUNT(*) FROM locationplanmappings WHERE PLANINDEX = ${PLAN_INDEX}', 'ALL', 'Count location plan mappings by plan', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.SELECT_DISTINCT_PLANS_BY_LOCATION', 'SELECT DISTINCT PLANINDEX FROM locationplanmappings WHERE (LOCATIONINDEX = ${LOCATION_INDEX} OR LOCATIONINDEX = 0) AND companyId = ${COMPANY_ID}', 'ALL', 'Select distinct plan indices available for location', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.SERVICE_OPTIONS.SELECT_PROVIDES_TOKENS_BY_PLAN', 'SELECT serviceoptions.PROVIDESTOKENS FROM serviceoptions LEFT JOIN planserviceoptions ON serviceoptions.SERVICEOPTIONINDEX=planserviceoptions.SERVICEOPTIONINDEX AND serviceoptions.companyId = planserviceoptions.companyId WHERE serviceoptions.companyId = ${CompanyId} AND planserviceoptions.PLANINDEX=${PLAN_INDEX}', 'ALL', 'Select service options provides tokens by plan', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER.PLP_MEMBERS.CHECK_DUPLICATE', 'SELECT p.* FROM users u, subscriptions sb, PLPMembers p WHERE u.companyId=sb.companyId AND p.companyId=sb.companyId AND u.userIndex=sb.subscriberId AND sb.SUBSCRIPTIONINDEX=p.SUBSCRIPTIONINDEX AND u.companyId=${CompanyId} AND u.userid=${USER_ID} AND p.PLPMEMBER=${PLP_MEMBER}', 'ALL', 'Check for duplicate PLP member for subscriber', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER.USER_DOCUMENTS.DELETE_SUBSCRIBER_PHOTO', 'DELETE FROM userdocuments WHERE companyId=${CompanyId} AND document=''Subscriber Photograph'' AND subscriberindex=${SUBSCRIBER_INDEX}', 'ALL', 'Delete subscriber photograph document', 0);
+
 		]]>
 		</sql>
 	</changeSet>
