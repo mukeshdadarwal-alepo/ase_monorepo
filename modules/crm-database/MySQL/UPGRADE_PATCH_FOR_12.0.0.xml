@@ -4094,6 +4094,52 @@
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER.NOTIFICATION_PREFERENCES.SELECT_EVENTS', 'SELECT SELECT_CLAUSE FROM event JOIN eventtype ON event.EVENTTYPE = eventtype.EVENTTYPEID LEFT JOIN UserNotificationPreferences ON event.EVENTNAME = UserNotificationPreferences.EVENTNAME AND UserNotificationPreferences.USERINDEX=${USERINDEX} WHERE isUpdatableByCustomer = 1 AND WHERE_CLAUSE', 'ALL', 'Select notification events with user preferences', 0);
 
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RESELLER.AFFILIATES.SELECT_PARENT_ELIGIBLE', 'SELECT SELECT_CLAUSE FROM affiliates JOIN affiliatehierarchy ON affiliatehierarchy.affiliateIndex = affiliates.affiliateIndex AND affiliatehierarchy.companyId = affiliates.companyId WHERE affiliates.companyId=${CompanyId} AND affiliates.accountstatus = 0 AND affiliatehierarchy.noofchildallowed > 0 AND WHERE_CLAUSE', 'ALL', 'Select affiliates eligible to be parent in hierarchy', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.CUSTOMER_VIEW_TABS.ACTIVATE', 'UPDATE customerviewtabs SET ACTIVE = 1 WHERE companyId = ${DEFAULT_COMPANY_ID}', 'ALL', 'Activate customer view tabs for a company', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.PORTLET_FIELDS.UPDATE_HIDDEN', 'UPDATE PORTLETFIELDSTABLE SET HIDDEN=0 WHERE companyId = ${CompanyId}', 'ALL', 'Update portlet fields to set hidden to 0', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.PORTLET_FIELDS.UPDATE_MANDATORY', 'UPDATE PORTLETFIELDSTABLE SET MANDATORY = 0 , SYSTEMMANDATORY=0 WHERE companyId = ${CompanyId}', 'ALL', 'Update portlet fields to set mandatory to 0', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.PORTLET_FIELDS.UPDATE_MANDATORY_WHERE_HIDDEN', 'UPDATE PORTLETFIELDSTABLE SET MANDATORY = 0 , SYSTEMMANDATORY=0 WHERE HIDDEN=1 AND COMPANYID = ${DEFAULT_COMPANY_ID}', 'ALL', 'Update portlet fields to set mandatory to 0 where hidden is 1', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.SYSTEM_CONFIGURATIONS.UPDATE_SUBSYSTEM_INDEX', 'UPDATE systemconfigurations sysConfig INNER JOIN subsystems newSubSys ON sysConfig.companyId = newSubSys.companyId AND sysConfig.SUBSYSTEMINDEX = (SELECT SUBSYSTEMINDEX FROM subsystems seedSubSys WHERE seedSubSys.companyId = ${DEFAULT_COMPANY_ID} AND seedSubSys.SUBSYSTEMID = newSubSys.SUBSYSTEMID LIMIT 1) SET sysConfig.SUBSYSTEMINDEX = newSubSys.SUBSYSTEMINDEX WHERE sysConfig.companyId = ${CompanyId}', 'ALL', 'Update system configurations subsystem index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.PROVISIONING_TARGET.UPDATE_PARAMETERS', 'UPDATE provisioningtargetparameters p INNER JOIN provisioningtargets origTarget ON origTarget.PROVISIONINGTARGETINDEX = p.PROVISIONINGTARGETINDEX INNER JOIN provisioningtargets newTarget ON newTarget.PROVISIONINGTARGETNAME = origTarget.PROVISIONINGTARGETNAME AND newTarget.companyId = ${CompanyId} SET p.PROVISIONINGTARGETINDEX = newTarget.PROVISIONINGTARGETINDEX WHERE p.companyId = ${CompanyId}', 'ALL', 'Update provisioning target parameters', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.EVENT.UPDATE_EVENTTYPE_REFERENCES', 'UPDATE event e INNER JOIN eventtype newEventType ON e.companyId = newEventType.companyId AND e.EVENTTYPE = (SELECT et.EVENTTYPEID FROM eventtype et WHERE et.companyId = ${DEFAULT_COMPANY_ID} AND et.TYPENAME = newEventType.TYPENAME AND et.CLASSNAME = newEventType.CLASSNAME LIMIT 1) SET e.EVENTTYPE = newEventType.EVENTTYPEID WHERE e.companyId = ${CompanyId}', 'ALL', 'Update event type references in event table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.INFORMATION_SCHEMA.GET_COLUMNS', 'SELECT COLUMN_NAME FROM information_schema.columns WHERE table_name = ${TABLE_NAME} AND table_schema = ${DB_NAME} ORDER BY ORDINAL_POSITION', 'ALL', 'Get column names for a table from information schema', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.GENERIC.INSERT_SELECT', 'INSERT INTO ${TABLE_NAME} (${INSERT_COLUMNS}) SELECT ${SELECT_COLUMNS} FROM ${TABLE_NAME} WHERE companyId = ${DEFAULT_COMPANY_ID}', 'ALL', 'Generic insert-select query for copying data between companies', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('PRODUCT_CATALOG.SERVICE_OPTIONS.UPDATE_ALLOWED', 'update serviceoptions set UPDATEALLOWED = 0 where companyId=${CompanyId} and serviceoptionIndex = ${SERVICE_OPTION_INDEX}', 'ALL', 'Update service options to set update allowed to 0', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('ADMINISTRATOR.CUSTOM_QUERY.UPDATE_TABLE', 'UPDATE ${TABLE_NAME} SET ${SET_CLAUSE} WHERE 1=1 ${WHERE_CLAUSE}', 'ALL', 'Generic update query for any table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('ADMINISTRATOR.CUSTOM_QUERY.DELETE_FROM_TABLE', 'Delete from ${TABLE_NAME} where 1=1 ${WHERE_CLAUSE}', 'ALL', 'Generic delete query for any table', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('DELETED_HISTORY.RESET_STATS', 'Delete From ${TABLE_NAME} ${WHERE_CLAUSE}', 'ALL', 'Reset statistics table by deleting all or filtered records', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('ADMIN.COMPANY.ACTIVE_TENANT_COUNT', 'select count(companyId) from company where active_=1 and webId != ${DEFAULT_TENANT_WEB_ID}', 'ALL', 'Count active tenants excluding default', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('ADMIN.BILLS.TOTAL_AMOUNT_ALL_TENANTS', 'SELECT SUM(TOTAL) FROM BILLS', 'ALL', 'Get total billed amount for all tenants', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('ADMIN.BILLS.TOTAL_AMOUNT_BY_TENANT', 'SELECT SUM(TOTAL) FROM BILLS WHERE COMPANYID = ${CompanyId}', 'ALL', 'Get total billed amount for specific tenant', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('TROUBLE_TICKET.SUBCATEGORY.DELETE_BY_CATEGORY', 'delete from troubleticketsubcategory where companyId=${CompanyId} and ttCategoryIndex = ${TT_CATEGORY_INDEX}', 'ALL', 'Delete trouble ticket subcategories by category index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('TROUBLE_TICKET.SUBCATEGORY_DEPT.DELETE_BY_SUBCATEGORY', 'delete from ttsubcategorydept where companyId=${CompanyId} and ttSubcategoryIndex = ${TT_SUBCATEGORY_INDEX}', 'ALL', 'Delete trouble ticket subcategory departments by subcategory index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE_TABLE.DELETE_BY_SERVICE_CATEGORY', 'delete from ${TABLE_NAME} where companyId=${CompanyId} and servicecategoryindex = ${SERVICE_CATEGORY_INDEX}', 'ALL', 'Delete from rate reference table by service category index', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('ADMIN.TENANT.USER_COUNT_BY_TENANT', 'SELECT company.webId, COUNT(DISTINCT users.USERINDEX) FROM company LEFT JOIN users ON company.companyId = users.companyId AND users.isAffiliate = 0 WHERE company.webId != ${DEFAULT_TENANT_WEB_ID} GROUP BY company.webId ORDER BY company.webId', 'ALL', 'Get user count per tenant excluding affiliates', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER.SEARCH.CHECK_USERS', 'SELECT USERS.USERINDEX, USERS.USERID FROM USERS, USERDETAILS WHERE USERS.companyId=USERDETAILS.companyId AND companyId=${CompanyId} and USERS.USERINDEX=USERDETAILS.USERINDEX AND 1=1 ${FILTER_CLAUSE}', 'ALL', 'Check users with filter clause for search', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('IMPORT_EXPORT.RESET_STATS', 'Delete From ${TABLE_NAME} ${WHERE_CLAUSE}', 'ALL', 'Reset statistics table by deleting all or filtered records', 0);
+
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('ADMIN.CUSTOM_FIELDS.LIST_ENTITIES', 'SELECT entityName from customFieldsEntity where companyId=${CompanyId} group by entityName order by entityName', 'ALL', 'List distinct entity names from custom fields', 0);
 		]]>
 		</sql>
 	</changeSet>
