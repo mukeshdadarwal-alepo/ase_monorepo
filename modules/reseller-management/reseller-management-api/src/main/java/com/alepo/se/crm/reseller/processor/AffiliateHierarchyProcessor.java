@@ -13,6 +13,7 @@ import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -390,8 +391,8 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
                     return response;
                 }
                 String checkIndex = String.valueOf(loggedInAffiliate.getAffiliateIndex());
-                String checkEligibleAffiliateIndexQuery = "select affiliateIndex from affiliateHierarchy where companyId=${CompanyId} and PARENTAFFILIATEINDEX=" + checkIndex
-                        + " or (ROOTPARENT=" + checkIndex + " and PARENTAFFILIATEINDEX not in (" + checkIndex + ",0))";
+                String checkEligibleAffiliateIndexQuery = SqlQueriesUtil.getInstance().getQuery("RESELLER.AFFILIATE_HIERARCHY.SELECT_BY_PARENT_OR_ROOT");
+                checkEligibleAffiliateIndexQuery = checkEligibleAffiliateIndexQuery.replace("${CHECK_INDEX}", checkIndex);
                 logger.info("Executing Query : " + checkEligibleAffiliateIndexQuery);
                 eligibleIndexList = (List) CustomQueryLocalServiceUtil.queryResultSet(checkEligibleAffiliateIndexQuery,
                         AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchiesCount());

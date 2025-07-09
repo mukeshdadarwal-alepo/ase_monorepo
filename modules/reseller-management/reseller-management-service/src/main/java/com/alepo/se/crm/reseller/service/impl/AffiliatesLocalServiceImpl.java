@@ -174,7 +174,9 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
                 for (Object allowanceObj : affiliateallowances)
                 {
                     AffiliateAllowances allowanceData = (AffiliateAllowances) allowanceObj;
-                    CustomQueryLocalServiceUtil.queryExecute("DELETE FROM AFFILIATEALLOWANCES WHERE" + " AFFILIATEINDEX = " + affiliateIndex, null);
+                    String deleteQuery = SqlQueriesUtil.getInstance().getQuery("RESELLER.AFFILIATE_ALLOWANCES.DELETE_BY_AFFILIATE");
+                    deleteQuery = deleteQuery.replace("${AFFILIATE_INDEX}", String.valueOf(affiliateIndex));
+                    CustomQueryLocalServiceUtil.queryExecute(deleteQuery, null);
                     ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) allowanceData);
                 }
             }
