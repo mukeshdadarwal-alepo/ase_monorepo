@@ -113,10 +113,9 @@ public class CompanyDataInitializerUtil
             }
             Set<String> autoIncrementColumns = getAutoIncrementColumns(tableName);
             LOGGER.debug("Auto-increment columns for table " + tableName + ": " + autoIncrementColumns);
-            StringBuilder insertQuery = new StringBuilder();
-            insertQuery.append("INSERT INTO ").append(tableName).append(" (");
-            String columnQuery = "SELECT COLUMN_NAME FROM information_schema.columns " + "WHERE table_name = '" + tableName + "' "
-                    + "AND table_schema = " + StringPool.APOSTROPHE + DB_NAME + StringPool.APOSTROPHE + " " + "ORDER BY ORDINAL_POSITION";
+            String columnQuery = SqlQueriesUtil.getInstance().getQuery("COMPANY.INFORMATION_SCHEMA.GET_COLUMNS");
+            columnQuery = columnQuery.replace("${TABLE_NAME}", "'" + tableName + "'");
+            columnQuery = columnQuery.replace("${DB_NAME}", "'" + DB_NAME + "'");
             List<Object> columns = CustomQueryLocalServiceUtil.queryResultSet(columnQuery, 200);
             List<String> insertColumns = new ArrayList<>();
             List<String> selectColumns = new ArrayList<>();
@@ -138,9 +137,12 @@ public class CompanyDataInitializerUtil
                     selectColumns.add(columnName);
                 }
             }
-            insertQuery.append(String.join(", ", insertColumns)).append(") SELECT ").append(String.join(", ", selectColumns)).append(" FROM ")
-                    .append(tableName).append(" WHERE companyId = " + DEFAULT_COMPANY_ID);
-            CustomQueryLocalServiceUtil.queryExecute(insertQuery.toString(), null);
+            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.GENERIC.INSERT_SELECT");
+            query = query.replace("${TABLE_NAME}", tableName);
+            query = query.replace("${INSERT_COLUMNS}", String.join(", ", insertColumns));
+            query = query.replace("${SELECT_COLUMNS}", String.join(", ", selectColumns));
+            query = query.replace("${DEFAULT_COMPANY_ID}", String.valueOf(DEFAULT_COMPANY_ID));
+            CustomQueryLocalServiceUtil.queryExecute(query, null);
             if (tableName.equalsIgnoreCase("systemconfigurations"))
             {
                 processUpdateSubsystemIndex();
@@ -173,10 +175,9 @@ public class CompanyDataInitializerUtil
     {
         try
         {
-            StringBuilder queryBuilder = new StringBuilder();
-            queryBuilder.append("UPDATE customerviewtabs SET ACTIVE = 1 ");
-            queryBuilder.append("WHERE companyId = ").append(DEFAULT_COMPANY_ID);
-            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
+            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.CUSTOMER_VIEW_TABS.ACTIVATE");
+            query = query.replace("${DEFAULT_COMPANY_ID}", String.valueOf(DEFAULT_COMPANY_ID));
+            CustomQueryLocalServiceUtil.queryExecute(query, null);
             LOGGER.info("Successfully activated customer view tabs");
         }
         catch (SystemException e)
@@ -190,17 +191,9 @@ public class CompanyDataInitializerUtil
     {
         try
         {
-            StringBuilder queryBuilder = new StringBuilder();
-            queryBuilder.append("UPDATE systemconfigurations sysConfig ");
-            queryBuilder.append("INNER JOIN subsystems newSubSys ");
-            queryBuilder.append("ON sysConfig.companyId = newSubSys.companyId ");
-            queryBuilder.append("AND sysConfig.SUBSYSTEMINDEX = (");
-            queryBuilder.append("SELECT SUBSYSTEMINDEX FROM subsystems seedSubSys ");
-            queryBuilder.append("WHERE seedSubSys.companyId = ").append(DEFAULT_COMPANY_ID).append(" ");
-            queryBuilder.append("AND seedSubSys.SUBSYSTEMID = newSubSys.SUBSYSTEMID LIMIT 1) ");
-            queryBuilder.append("SET sysConfig.SUBSYSTEMINDEX = newSubSys.SUBSYSTEMINDEX ");
-            queryBuilder.append("WHERE sysConfig.companyId = ").append(CompanyThreadLocal.getCompanyId());
-            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
+            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.SYSTEM_CONFIGURATIONS.UPDATE_SUBSYSTEM_INDEX");
+            query = query.replace("${DEFAULT_COMPANY_ID}", String.valueOf(DEFAULT_COMPANY_ID));
+            CustomQueryLocalServiceUtil.queryExecute(query, null);
             LOGGER.info("Successfully updated SUBSYSTEMINDEX in systemconfigurations table");
         }
         catch (SystemException e)
@@ -214,16 +207,8 @@ public class CompanyDataInitializerUtil
     {
         try
         {
-            StringBuilder queryBuilder = new StringBuilder();
-            queryBuilder.append("UPDATE provisioningtargetparameters p ");
-            queryBuilder.append("INNER JOIN provisioningtargets origTarget ");
-            queryBuilder.append("    ON origTarget.PROVISIONINGTARGETINDEX = p.PROVISIONINGTARGETINDEX ");
-            queryBuilder.append("INNER JOIN provisioningtargets newTarget ");
-            queryBuilder.append("    ON newTarget.PROVISIONINGTARGETNAME = origTarget.PROVISIONINGTARGETNAME ");
-            queryBuilder.append("    AND newTarget.companyId = ").append(CompanyThreadLocal.getCompanyId()).append(" ");
-            queryBuilder.append("SET p.PROVISIONINGTARGETINDEX = newTarget.PROVISIONINGTARGETINDEX ");
-            queryBuilder.append("WHERE p.companyId = ").append(CompanyThreadLocal.getCompanyId());
-            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
+            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.PROVISIONING_TARGET.UPDATE_PARAMETERS");
+            CustomQueryLocalServiceUtil.queryExecute(query, null);
             LOGGER.info("Successfully updated PROVISIONINGTARGETINDEX in provisioningtargetparameters table");
         }
         catch (SystemException e)
@@ -237,21 +222,9 @@ public class CompanyDataInitializerUtil
     {
         try
         {
-            StringBuilder queryBuilder = new StringBuilder();
-            queryBuilder.append("UPDATE event e ");
-            queryBuilder.append("INNER JOIN eventtype newEventType ");
-            queryBuilder.append("ON e.companyId = newEventType.companyId ");
-            queryBuilder.append("AND e.EVENTTYPE = (");
-            queryBuilder.append("    SELECT et.EVENTTYPEID ");
-            queryBuilder.append("    FROM eventtype et ");
-            queryBuilder.append("    WHERE et.companyId = ").append(DEFAULT_COMPANY_ID).append(" ");
-            queryBuilder.append("    AND et.TYPENAME = newEventType.TYPENAME ");
-            queryBuilder.append("    AND et.CLASSNAME = newEventType.CLASSNAME ");
-            queryBuilder.append("    LIMIT 1");
-            queryBuilder.append(") ");
-            queryBuilder.append("SET e.EVENTTYPE = newEventType.EVENTTYPEID ");
-            queryBuilder.append("WHERE e.companyId = ").append(CompanyThreadLocal.getCompanyId());
-            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
+            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.EVENT.UPDATE_EVENTTYPE_REFERENCES");
+            query = query.replace("${DEFAULT_COMPANY_ID}", String.valueOf(DEFAULT_COMPANY_ID));
+            CustomQueryLocalServiceUtil.queryExecute(query, null);
             LOGGER.info("Successfully updated EVENTTYPE references in event table");
         }
         catch (SystemException e)
@@ -265,10 +238,8 @@ public class CompanyDataInitializerUtil
     {
         try
         {
-            StringBuilder queryBuilder = new StringBuilder();
-            queryBuilder.append("UPDATE PORTLETFIELDSTABLE SET HIDDEN=0 ");
-            queryBuilder.append("WHERE HIDDEN=1 AND COMPANYID = ").append(DEFAULT_COMPANY_ID);
-            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
+            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.PORTLET_FIELDS.UPDATE_HIDDEN");
+            CustomQueryLocalServiceUtil.queryExecute(query, null);
             LOGGER.info("Successfully updated Legacy Field Permissions");
         }
         catch (SystemException e)
@@ -282,10 +253,9 @@ public class CompanyDataInitializerUtil
     {
         try
         {
-            StringBuilder queryBuilder = new StringBuilder();
-            queryBuilder.append("UPDATE PORTLETFIELDSTABLE SET MANDATORY = 0 , SYSTEMMANDATORY=0 ");
-            queryBuilder.append("WHERE HIDDEN=1 AND COMPANYID = ").append(DEFAULT_COMPANY_ID);
-            CustomQueryLocalServiceUtil.queryExecute(queryBuilder.toString(), null);
+            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.PORTLET_FIELDS.UPDATE_MANDATORY_WHERE_HIDDEN");
+            query = query.replace("${DEFAULT_COMPANY_ID}", String.valueOf(DEFAULT_COMPANY_ID));
+            CustomQueryLocalServiceUtil.queryExecute(query, null);
             LOGGER.info("Successfully updated Tenant Field Permissions");
         }
         catch (SystemException e)
