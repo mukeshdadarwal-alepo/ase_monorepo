@@ -85,19 +85,19 @@ public class ValidateContractProcessor extends RequestProcessorAbstract
         DelegateResponse response = new DelegateResponse();
         logger_.info("contract response primarykey.... " + ctx.getStringValue("primaryKey"));
         String contractIndex = ctx.getStringValue("primaryKey");
-        String query = "select count(*) from users where  companyId=${CompanyId} and contractIndex=" + contractIndex;
-        String planQuery = "select count(*) from plancontractmapping where companyId=${CompanyId} and contractIndex=" + contractIndex;
-        String sqlQuery = SqlQueriesUtil.getInstance().getQuery(query);
+        String query = SqlQueriesUtil.getInstance().getQuery("PRODUCT_CATALOG.USERS.COUNT_BY_CONTRACT");
+        query = query.replace("${CONTRACT_INDEX}", contractIndex);
         try
         {
-            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(sqlQuery, 1);
+            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(query, 1);
             if (NumberUtils.toInt(obj.get(0).toString()) > 0)
             {
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_DELETE_CONTRACT);
                 return response;
             }
-            String planQueries = SqlQueriesUtil.getInstance().getQuery(planQuery);
-            List<Object> plansMapping = CustomQueryLocalServiceUtil.queryResultSet(planQueries, 1);
+            String planQuery = SqlQueriesUtil.getInstance().getQuery("PRODUCT_CATALOG.PLAN_CONTRACT_MAPPING.COUNT_BY_CONTRACT");
+            planQuery = planQuery.replace("${CONTRACT_INDEX}", contractIndex);
+            List<Object> plansMapping = CustomQueryLocalServiceUtil.queryResultSet(planQuery, 1);
             if (NumberUtils.toInt(plansMapping.get(0).toString()) > 0)
             {
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_DELETE_CONTRACT);
