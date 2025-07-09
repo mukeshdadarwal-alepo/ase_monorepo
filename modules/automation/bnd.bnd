@@ -1,7 +1,11 @@
 Bundle-Name: Alepo Configuration Automation
 Bundle-SymbolicName: com.alepo.se.automation
 Bundle-Version: 12.3.1
-Export-Package: com.alepo.se.automation.api
+Export-Package: \
+	com.alepo.se.automation.api,\
+	com.alepo.se.automation.api.constants,\
+	com.alepo.se.automation.api.provider,\
+	com.alepo.se.automation.api.util
 Import-Package: !com.google.crypto.*,\
 	!net.shibboleth.utilities*,\
 	!org.bouncycastle.*,\
