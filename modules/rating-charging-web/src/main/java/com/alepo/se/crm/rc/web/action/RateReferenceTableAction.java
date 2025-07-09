@@ -12,6 +12,7 @@ import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.helper.CRUDOperationVO;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -167,7 +168,9 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
             {
                 for (int i = 0; i < pKeys.length; i++)
                 {
-                    String _deleteQuery = "delete from " + rateReferenceTableName + " where companyId=${CompanyId} and servicecategoryindex = " + pKeys[i];
+                    String _deleteQuery = SqlQueriesUtil.getInstance().getQuery("RATING_CHARGING.RATE_REFERENCE_TABLE.DELETE_BY_SERVICE_CATEGORY");
+                    _deleteQuery = _deleteQuery.replace("${TABLE_NAME}", rateReferenceTableName);
+                    _deleteQuery = _deleteQuery.replace("${SERVICE_CATEGORY_INDEX}", pKeys[i]);
                     CustomQueryLocalServiceUtil.queryExecute(_deleteQuery, null);
                     count++;
                 }
