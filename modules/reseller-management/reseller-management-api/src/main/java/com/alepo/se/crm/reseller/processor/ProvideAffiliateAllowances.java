@@ -12,6 +12,7 @@ import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -136,7 +137,8 @@ public class ProvideAffiliateAllowances extends RequestProcessorAbstract
     public String bankTypeIndexFromBankName(String bankName)
     {
         String bankTypeIndex = "";
-        String bankTypeQuery = "select banktypeindex from banktypes where companyId=${CompanyId} and bankname = '" + bankName + "'";
+        String bankTypeQuery = SqlQueriesUtil.getInstance().getQuery("RESELLER.BANK_TYPES.SELECT_INDEX_BY_NAME");
+        bankTypeQuery = bankTypeQuery.replace("${BANK_NAME}", "'" + bankName + "'");
         logger.info("Executing Query : " + bankTypeQuery);
         try
         {
