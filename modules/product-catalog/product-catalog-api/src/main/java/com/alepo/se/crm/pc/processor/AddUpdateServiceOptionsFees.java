@@ -15,6 +15,7 @@ import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -134,8 +135,8 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
             if (serviceTagsList.contains("Alacarte"))
             {
                 logger.info("Alacarte Service Found");
-                String updateQuery = "update serviceoptions set UPDATEALLOWED = 0 where companyId=${CompanyId} and serviceoptionIndex = "
-                        + serviceOption.getServiceOptionIndex();
+                String updateQuery = SqlQueriesUtil.getInstance().getQuery("PRODUCT_CATALOG.SERVICE_OPTIONS.UPDATE_ALLOWED");
+                updateQuery = updateQuery.replace("${SERVICE_OPTION_INDEX}", String.valueOf(serviceOption.getServiceOptionIndex()));
                 CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
             }
         }
