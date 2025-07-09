@@ -2,8 +2,17 @@
 
 
 <%@ include file="../init.jsp"%>
+<%@page import="com.liferay.portal.kernel.model.Country"%>
+<%@page import="com.liferay.portal.kernel.model.Region"%>
+<%@page import="com.liferay.portal.kernel.service.CountryLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.service.RegionServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 
-<% 
+<%
+	// Set the company context for the entire page
+	long currentCompanyId = themeDisplay.getCompanyId();
+	CompanyThreadLocal.setCompanyId(currentCompanyId);
+
 	Map<String, String> salutationOptions = new LinkedHashMap<String, String>();
 
 	Map<String, String> userCategory = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
@@ -12,7 +21,7 @@
 	Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin","","UserGender");
 	Map<String, String> taxExemptionCodesMap = ConfUtil.getInstance().getConfiguration("admin","","TaxExemptionCodesForSubscriber");
 	String availableGlobalTags = ConfUtil.getInstance().getMapValuesAsCommaSeparatedString("admin", "", "SubscriberTags");
-	
+
 	String salutationName = ConfUtil.getInstance().getKeyValue("salutation", "salutationKeys", "Message.properties");
 	if(salutationName != null)
 	{
@@ -22,18 +31,21 @@
 			salutationOptions.put(salutationKey, salutationKey);
 		}
 	}
-	
+
 	request.setAttribute("userCategory", userCategory);
 	request.setAttribute("preferredLanguage", paramPreferredLanguage);
 	request.setAttribute("userGenderMap", userGenderMap);
 	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
 	String loggedInAffiliateId = "";
 	if(loggedInAffiliateIndex >0){
-	
+
 		loggedInAffiliateId = AffiliatesLocalServiceUtil.getAffiliates(loggedInAffiliateIndex).getAffiliateName();
 		session.setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX,loggedInAffiliateIndex);
 	}
-%>	
+
+	// Fetch countries for the current company
+	List<Country> countries = CountryLocalServiceUtil.getCompanyCountries(currentCompanyId, true);
+%>
 
 <script type="text/javascript">
 	$("#ui-datepicker-div").bind("click", function() {
@@ -63,7 +75,7 @@
 						String values[] = userSubCategory.get(key).split(",");
 						for(String value : values){
 							%>
-							
+
 							if(attrVal == '<%=key%>'){
 								$("[name=<portlet:namespace/>userSubCategory]").append('<option value="<%=value%>"><%=value%></option>');
 							}
@@ -93,7 +105,7 @@
 						String values[] = userSubCategory.get(key).split(",");
 						for(String value : values){
 							%>
-							
+
 							if(attrVal == '<%=key%>'){
 								$("[name=<portlet:namespace/>userSubCategory]").append('<option value="<%=value%>"><%=value%></option>');
 							}
@@ -105,6 +117,45 @@
 			%>
 		}
 	}
+</script>
+
+<script type="text/javascript">
+// Handle country change to load regions
+$(document).ready(function() {
+	// Remove the old Liferay.DynamicSelect initialization for country/state
+	// We'll handle it manually now
+
+	// Handle country change
+	$('#country').on('change', function() {
+		var countryId = $(this).val();
+		var stateSelect = $('#state');
+
+		// Clear state dropdown
+		stateSelect.empty().append('<option value="">-- Select --</option>');
+
+		if (countryId && countryId !== "") {
+			// Use Liferay's region service to get regions
+			Liferay.Service(
+				'/region/get-regions',
+				{
+					countryId: parseInt(countryId)
+				},
+				function(regions) {
+					if (regions && regions.length > 0) {
+						$.each(regions, function(index, region) {
+							if (region.active) {
+								stateSelect.append(
+									'<option value="' + region.regionId + '">' +
+									region.name + '</option>'
+								);
+							}
+						});
+					}
+				}
+			);
+		}
+	});
+});
 </script>
 
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -298,7 +349,7 @@
 								<alepo-core:message key="City" dependson="city"/></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:input type="text" name="city" id="cityLocation" maxchars="180" onchange="loadProducts();" />									
+							<alepo-core:input type="text" name="city" id="cityLocation" maxchars="180" onchange="loadProducts();" />
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2" dependson="zip">
@@ -306,8 +357,8 @@
 							<label>
 								<alepo-core:message key="Zip" dependson="zip"/></label>
 						</alepo-core:div>
-						<alepo-core:div class="row">									
-							<alepo-core:input type="text" name="zip"  maxchars="30" class="RegularExpression" expression="^[a-z A-Z 0-9]*$" />	
+						<alepo-core:div class="row">
+							<alepo-core:input type="text" name="zip"  maxchars="30" class="RegularExpression" expression="^[a-z A-Z 0-9]*$" />
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2" dependson="country">
@@ -318,7 +369,12 @@
 						</alepo-core:div>
 						<alepo-core:div class="row" >
 							<alepo-core:select name="country" id="country" >
-								<option value="">-- Select --</option>       
+								<option value="">-- Select --</option>
+								<% for (Country country : countries) { %>
+									<option value="<%= country.getCountryId() %>">
+										<%= country.getName(locale) %>
+									</option>
+								<% } %>
 							</alepo-core:select>
 						</alepo-core:div>
 					</alepo-core:div>
@@ -329,6 +385,7 @@
 						</alepo-core:div>
 						<alepo-core:div class="row" dependson="state">
 							<alepo-core:select id="state" name="state" dependson="state" >
+								<option value="">-- Select --</option>
 							</alepo-core:select>
 						</alepo-core:div>
 					</alepo-core:div>
