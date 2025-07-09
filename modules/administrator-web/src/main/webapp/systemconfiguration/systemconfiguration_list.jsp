@@ -28,7 +28,8 @@
 			resourceURL.setParameter("queryId", "systemConguration.list");
 			
 			StringBuilder mapStringBuilder = new StringBuilder();
-			List<Object> configGroupList = CustomQueryLocalServiceUtil.queryResultSet("Select distinct(configGroup), 1 from systemconfigurations where companyId=${CompanyId} order by configGroup asc", 1000); 
+			String configGroupQuery = SqlQueriesUtil.getInstance().getQuery("ADMINISTRATOR.SYSTEM_CONFIGURATIONS.SELECT_DISTINCT_CONFIG_GROUPS");
+			List<Object> configGroupList = CustomQueryLocalServiceUtil.queryResultSet(configGroupQuery, 1000); 
 			for(Object obj:configGroupList)
 			{
 				mapStringBuilder.append(",");
