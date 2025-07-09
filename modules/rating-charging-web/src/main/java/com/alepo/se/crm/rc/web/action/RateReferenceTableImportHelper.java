@@ -4,6 +4,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.utils.io.FileUtils;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
@@ -101,7 +102,9 @@ public class RateReferenceTableImportHelper
             {
                 String[] dataRowArray = columnList.split("\\|", -1);
                 String contentLabelValue = dataRowArray[0];
-                String insertQuery1 = "select * from " + tableName + " where companyId=${CompanyId} and contentlabel='" + contentLabelValue + "'";
+                String insertQuery1 = SqlQueriesUtil.getInstance().getQuery("RATING_CHARGING.RATE_REFERENCE.SELECT_BY_CONTENT_LABEL");
+                insertQuery1 = insertQuery1.replace("${TABLE_NAME}", tableName);
+                insertQuery1 = insertQuery1.replace("${CONTENT_LABEL}", "'" + contentLabelValue + "'");
                 List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(insertQuery1, 10);
                 if (obj.isEmpty())
                 {
@@ -112,8 +115,10 @@ public class RateReferenceTableImportHelper
                     }
                     String dataRowStr = StringUtils.join(dataRowArray, StringPool.COMMA) + StringPool.COMMA + StringPool.APOSTROPHE + companyId
                             + StringPool.APOSTROPHE;
-                    String insertQuery = "Insert into " + tableName + StringPool.OPEN_PARENTHESIS + templateStr + StringPool.CLOSE_PARENTHESIS
-                            + " values  " + StringPool.OPEN_PARENTHESIS + dataRowStr + StringPool.CLOSE_PARENTHESIS;
+                    String insertQuery = SqlQueriesUtil.getInstance().getQuery("RATING_CHARGING.RATE_REFERENCE.INSERT_RATE_DATA");
+                    insertQuery = insertQuery.replace("${TABLE_NAME}", tableName);
+                    insertQuery = insertQuery.replace("${COLUMNS}", templateStr);
+                    insertQuery = insertQuery.replace("${VALUES}", dataRowStr);
                     CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                 }
                 else
@@ -160,11 +165,8 @@ public class RateReferenceTableImportHelper
         }
         else
         {
-            String _queryColums = "SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT ," + "CONTENTLABEL VARCHAR(100) NOT NULL, "
-                    + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE1 DOUBLE NOT NULL ,"
-                    + "RATE2 DOUBLE NOT NULL DEFAULT 0," + "RATE3 DOUBLE NOT NULL DEFAULT 0," + "companyId int(11) NOT NULL,"
-                    + "PRIMARY KEY (SERVICECATEGORYINDEX)," + "KEY IX_SQLQUERY_COMPANYID (companyId)";
-            String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " );";
+            String _createQuery = SqlQueriesUtil.getInstance().getQuery("RATING_CHARGING.RATE_REFERENCE.CREATE_CONTENT_RATE_TABLE");
+            _createQuery = _createQuery.replace("${TABLE_NAME}", referenceTableName);
             CustomQueryLocalServiceUtil.queryExecute(_createQuery, null);
         }
     }
@@ -186,33 +188,22 @@ public class RateReferenceTableImportHelper
     {
         try
         {
-            String _queryColums = "SERVICECATEGORYINDEX NUMBER(10) NOT NULL, " + "CONTENTLABEL VARCHAR2(100) NOT NULL, "
-                    + "CATEGORY VARCHAR2(100) NOT NULL, " + "DESCRIPTION VARCHAR2(400), " + "RATE1 NUMBER (38, 6) NOT NULL, "
-                    + "RATE2 NUMBER (38, 6) NOT NULL DEFAULT 0, " + "RATE3 NUMBER (38, 6) NOT NULL DEFAULT 0, "
-                    + "PRIMARY KEY (SERVICECATEGORYINDEX)";
-            String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " )";
+            String _createQuery = SqlQueriesUtil.getInstance().getQuery("RATING_CHARGING.RATE_REFERENCE.CREATE_CONTENT_RATE_TABLE_ORACLE");
+            _createQuery = _createQuery.replace("${TABLE_NAME}", referenceTableName);
             logger.debug("create table query : " + _createQuery);
             CustomQueryLocalServiceUtil.queryExecute(_createQuery, null);
             String sequenceIdentifier = referenceTableName + "_seq";
-            String sequenceQuery = "create sequence " + sequenceIdentifier + " start with 1 increment by 1";
+            String sequenceQuery = SqlQueriesUtil.getInstance().getQuery("RATING_CHARGING.RATE_REFERENCE.CREATE_SEQUENCE_ORACLE");
+            sequenceQuery = sequenceQuery.replace("${SEQUENCE_NAME}", sequenceIdentifier);
             logger.debug("create secquence query : " + sequenceQuery);
             CustomQueryLocalServiceUtil.queryExecute(sequenceQuery, null);
             String triggerIdentifier = referenceTableName + "_trigger";
-            String triggerQuery = "CREATE TRIGGER " + triggerIdentifier + " BEFORE INSERT OR UPDATE ON " + referenceTableName + " FOR EACH ROW "
-                    + " DECLARE " + "    iCounter " + referenceTableName + ".SERVICECATEGORYINDEX%TYPE; " + "     cannot_change_counter EXCEPTION; "
-                    + " BEGIN " + "     IF INSERTING THEN " + "         Select " + sequenceIdentifier + ".NEXTVAL INTO iCounter FROM Dual; "
-                    + "         :percentageParams iCounter;" + "     END IF;" + " EXCEPTION" + "      WHEN cannot_change_counter THEN"
-                    + "          raise_application_error(-20000, 'Cannot Change Counter Value');" + " END;";
+            String triggerQuery = SqlQueriesUtil.getInstance().getQuery("RATING_CHARGING.RATE_REFERENCE.CREATE_TRIGGER_ORACLE");
+            triggerQuery = triggerQuery.replace("${TRIGGER_NAME}", triggerIdentifier);
+            triggerQuery = triggerQuery.replace("${TABLE_NAME}", referenceTableName);
+            triggerQuery = triggerQuery.replace("${SEQUENCE_NAME}", sequenceIdentifier);
             logger.debug("create trigger query : " + triggerQuery);
-            /**
-             * Initializes a new HashMap to store filters that will be applied to the rate
-             * reference table.
-             *
-             * @AIGeneratedComment.
-             */
-            Map<String, Object> filters = new HashMap<String, Object>();
-            filters.put("percentageParams", ":new.SERVICECATEGORYINDEX :=");
-            CustomQueryLocalServiceUtil.queryExecute(triggerQuery, filters);
+            CustomQueryLocalServiceUtil.queryExecute(triggerQuery, null);
             CustomQueryLocalServiceUtil.queryExecute("commit;", null);
         }
         catch (Exception e)
