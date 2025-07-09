@@ -12,6 +12,7 @@ import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -251,8 +252,8 @@ public class ServiceParameterAction extends GenericPortlet
          * @AIGeneratedComment.
          */
         List<String> tagsGroupList = new ArrayList<String>();
-        String companyIdClause = " where companyId=${CompanyId} ";
-        String tagsQuery = "select CATEGORY from " + referenceTableName + companyIdClause;
+        String tagsQuery = SqlQueriesUtil.getInstance().getQuery("PRODUCT_CATALOG.REFERENCE_TABLE.SELECT_CATEGORIES");
+        tagsQuery = tagsQuery.replace("${TABLE_NAME}", referenceTableName);
         tagsGroupList = (List) CustomQueryLocalServiceUtil.queryResultSet(tagsQuery, null, null, null);
         /**
          * Initializes a concurrent hash map to store unique tags with their corresponding
@@ -323,7 +324,8 @@ public class ServiceParameterAction extends GenericPortlet
          * @AIGeneratedComment.
          */
         List<String> additionalColumns = new ArrayList<String>();
-        String columnsInfoQuery = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME ='" + referenceTableName + "'";
+        String columnsInfoQuery = SqlQueriesUtil.getInstance().getQuery("PRODUCT_CATALOG.INFORMATION_SCHEMA.SELECT_COLUMN_NAMES");
+        columnsInfoQuery = columnsInfoQuery.replace("${TABLE_NAME}", "'" + referenceTableName + "'");
         List<Object> columnsMetaData = (List) CustomQueryLocalServiceUtil.queryResultSet(columnsInfoQuery, null, null, null);
         for (Object column : columnsMetaData)
         {
