@@ -14,6 +14,7 @@ import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
@@ -364,8 +365,9 @@ public class TemplateContentGenerator
                     if (columns[i].contains("Bank") && null != _columnData[i] && _columnData[i].contains(":"))
                     {
                         String[] bankName = _columnData[i].split(":");
-                        List<Object> bankList = CustomQueryLocalServiceUtil
-                                .queryResultSet("Select * from banktypes where companyId=${CompanyId} and bankname = '" + bankName[0] + "'", null, null, null);
+                        String bankQuery = SqlQueriesUtil.getInstance().getQuery("IMPORT_EXPORT.BANK_TYPES.SELECT_BY_BANK_NAME");
+                        bankQuery = bankQuery.replace("${BANK_NAME}", "'" + bankName[0] + "'");
+                        List<Object> bankList = CustomQueryLocalServiceUtil.queryResultSet(bankQuery, null, null, null);
                         logger.debug("Bank List : " + bankList.toString());
                         if (bankList.size() == 0)
                         {
@@ -377,8 +379,9 @@ public class TemplateContentGenerator
                         }
                         else
                         {
-                            List<Object> bankIndex = CustomQueryLocalServiceUtil
-                                    .queryResultSet("Select banktypeindex from banktypes where companyId=${CompanyId} and bankname = '" + bankName[0] + "'", null, null, null);
+                            String bankIndexQuery = SqlQueriesUtil.getInstance().getQuery("IMPORT_EXPORT.BANK_TYPES.SELECT_INDEX_BY_BANK_NAME");
+                            bankIndexQuery = bankIndexQuery.replace("${BANK_NAME}", "'" + bankName[0] + "'");
+                            List<Object> bankIndex = CustomQueryLocalServiceUtil.queryResultSet(bankIndexQuery, null, null, null);
                             _columnData[i] = _columnData[i].replaceAll(bankName[0], bankIndex.get(0).toString());
                             logger.debug("After replacing bank name with its index [" + _columnData[i] + "]");
                             validBankRecordFlag = true;
