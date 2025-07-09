@@ -11,6 +11,7 @@ import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -268,8 +269,8 @@ public class InventoryRepoHistoryAdvice
     {
         try
         {
-            String query = "Select Status, Location, UserIndex, esimStatus from inventoryrepository where companyId=${CompanyId} and inventoryRepositoryIndex="
-                    + inventoryRepositoryIndex;
+            String query = SqlQueriesUtil.getInstance().getQuery("INVENTORY.REPOSITORY.SELECT_STATUS_BY_INDEX");
+            query = query.replace("${INVENTORY_REPOSITORY_INDEX}", String.valueOf(inventoryRepositoryIndex));
             logger.debug("Query to fetch status and location " + query);
             List<Object[]> status = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
             if (status.size() == 1)
@@ -460,7 +461,8 @@ public class InventoryRepoHistoryAdvice
     {
         try
         {
-            String query = "Select userId,userIndex from users where companyId=${CompanyId} and userIndex=" + userIndex;
+            String query = SqlQueriesUtil.getInstance().getQuery("INVENTORY.USERS.SELECT_USER_BY_INDEX");
+            query = query.replace("${USER_INDEX}", userIndex);
             logger.debug("Query to fetch userId " + query);
             List<Object[]> userIds = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
             if (userIds.size() == 1)

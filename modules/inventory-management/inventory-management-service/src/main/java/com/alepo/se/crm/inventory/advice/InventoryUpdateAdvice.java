@@ -10,6 +10,7 @@ import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -76,11 +77,9 @@ public class InventoryUpdateAdvice
                             .getInventoryDepletionThreshold(affiliates.getAffiliateIndex(), inventoryType.getInventoryTypeIndex());
                     if (inventoryDepletionThreshold != null && inventoryDepletionThreshold.getDepletionAlertThreshold() > 0)
                     {
-                        customQuery = "SELECT count(inventoryRepositoryIndex) FROM inventoryrepository inventoryrepository      "
-                                + "join inventorytype inventorytype on inventoryrepository.InventoryTypeIndex=inventorytype.InventoryTypeIndex and inventoryrepository.companyId=inventorytype.companyId WHERE companyId=${CompanyId} and (inventoryrepository.status = '0' AND "
-                                + "inventorytype.inventorytypename = '@INVENTORYTYPENAME@' AND inventoryrepository.location = '@AffiliateName@')";
-                        customQuery = customQuery.replace("@INVENTORYTYPENAME@", inventoryType.getInventoryTypeName());
-                        customQuery = customQuery.replace("@AffiliateName@", afflilateName);
+                        customQuery = SqlQueriesUtil.getInstance().getQuery("INVENTORY.REPOSITORY.COUNT_AVAILABLE_BY_TYPE_AND_LOCATION");
+                        customQuery = customQuery.replace("${INVENTORY_TYPE_NAME}", "'" + inventoryType.getInventoryTypeName() + "'");
+                        customQuery = customQuery.replace("${AFFILIATE_NAME}", "'" + afflilateName + "'");
                         List<Object> countList = CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, null, null, 1);
                         long count = -1;
                         if (countList != null)
