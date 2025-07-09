@@ -5,10 +5,7 @@ import com.alepo.se.automation.api.provider.KeycloakProvider;
 import com.alepo.se.automation.api.provider.SSOProvider;
 import com.alepo.se.automation.api.provider.SSOProviderFactory;
 import com.alepo.se.automation.api.util.ConfigurationUtil;
-import com.liferay.configuration.admin.web.internal.model.ConfigurationModel;
-import com.liferay.configuration.admin.web.internal.util.ConfigurationModelRetriever;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClassDefinition;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -37,9 +34,6 @@ public class OpenIdConfigHelper {
     private static final String FACTORY_PID = 
         "com.liferay.portal.security.sso.openid.connect.internal.configuration.OpenIdConnectProviderConfiguration";
     
-    @Reference(target = "(!(filter.visibility=*))")
-    private ConfigurationModelRetriever _configurationModelRetriever;
-    
     @Reference
     private ConfigurationAdmin _configurationAdmin;
     
@@ -58,15 +52,6 @@ public class OpenIdConfigHelper {
         
         try {
             long companyId = company.getCompanyId();
-            
-            // Create configuration model
-            ConfigurationModel configModel = ConfigurationUtil.createConfigurationModel(
-                _configurationModelRetriever, companyId, FACTORY_PID, String.valueOf(companyId));
-            
-            if (configModel == null) {
-                _log.error("Failed to create configuration model for company: " + companyId);
-                return false;
-            }
             
             // Get or create configuration
             Configuration configuration = createOrReturnCompanyConfiguration(companyId);
@@ -90,10 +75,7 @@ public class OpenIdConfigHelper {
             properties.put(ConfigurationAdmin.SERVICE_FACTORYPID, FACTORY_PID);
             properties.put(Constants.SERVICE_PID, configuration.getPid());
             properties.put("companyId", companyId);
-            
-            if (configModel.isFactory()) {
-                properties.put("configuration.cleaner.ignore", "true");
-            }
+            properties.put("configuration.cleaner.ignore", "true");
             
             // Update configuration
             boolean success = ConfigurationUtil.updateConfiguration(configuration, properties);

@@ -1,9 +1,6 @@
 package com.alepo.se.automation.api.util;
 
 import com.alepo.se.automation.api.constants.SSOConstants;
-import com.liferay.configuration.admin.web.internal.model.ConfigurationModel;
-import com.liferay.configuration.admin.web.internal.model.ConfigurationModelRetriever;
-import com.liferay.portal.configuration.metatype.definitions.ExtendedObjectClassDefinition;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import org.osgi.service.cm.Configuration;
@@ -163,38 +160,6 @@ public class ConfigurationUtil {
         }
     }
     
-    /**
-     * Creates a configuration model for company-scoped configurations.
-     */
-    public static ConfigurationModel createConfigurationModel(
-            ConfigurationModelRetriever configurationModelRetriever,
-            long companyId, String pid, String factoryInstanceId) {
-        
-        if (configurationModelRetriever == null) {
-            _log.error("ConfigurationModelRetriever is null");
-            return null;
-        }
-        
-        try {
-            ExtendedObjectClassDefinition.Scope scope = 
-                ExtendedObjectClassDefinition.Scope.COMPANY;
-            
-            ConfigurationModel configurationModel = 
-                configurationModelRetriever.getConfigurationModel(
-                    pid, scope, String.valueOf(companyId));
-            
-            if (configurationModel == null) {
-                configurationModel = new ConfigurationModel(
-                    null, pid, factoryInstanceId, null, null, false);
-            }
-            
-            return configurationModel;
-            
-        } catch (Exception e) {
-            _log.error("Failed to create configuration model: " + e.getMessage(), e);
-            return null;
-        }
-    }
     
     /**
      * Validates that all required SSO configuration properties are present and non-blank.
