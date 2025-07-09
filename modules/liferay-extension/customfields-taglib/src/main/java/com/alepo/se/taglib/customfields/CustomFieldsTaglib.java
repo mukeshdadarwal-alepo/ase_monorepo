@@ -10,6 +10,7 @@ import com.alepo.se.taglib.util.PortletMapClass;
 import com.alepo.se.taglib.util.RoleBasedAccess;
 import com.alepo.se.taglib.util.TagInf;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.language.LanguageUtil;
@@ -150,9 +151,8 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
             catch (Exception e)
             {
             }
-            String query = String.format(
-                    "SELECT fieldName from customFieldsEntity where companyId=${CompanyId} and entityName ='%s' and enabled='1' order by orderNumber,fieldName",
-                    entityName);
+            String query = SqlQueriesUtil.getInstance().getQuery("CUSTOM_FIELDS.ENTITY.SELECT_ENABLED_FIELDS");
+            query = query.replace("${ENTITY_NAME}", "'" + entityName + "'");
             List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
             if (items.size() > 0)
             {
