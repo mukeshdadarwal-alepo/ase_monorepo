@@ -3,6 +3,7 @@ package com.alepo.se.extension.keycloak;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.automation.api.OpenIdConfigHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.security.EncryptDecrypt;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -868,9 +869,9 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            List<Object> affiliateindexList_ = CustomQueryLocalServiceUtil.queryResultSet(
-                    "Select affiliateName from affiliates where companyId=${CompanyId} and affiliateIndex=\'" + String.valueOf(affiliateIndex) + "\'",
-                    null, null, null, 1);
+            String query = SqlQueriesUtil.getInstance().getQuery("SSO.AFFILIATES.SELECT_NAME_BY_INDEX");
+            query = query.replace("${AFFILIATE_INDEX}", String.valueOf(affiliateIndex));
+            List<Object> affiliateindexList_ = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
             if (affiliateindexList_ != null && !affiliateindexList_.isEmpty())
             {
                 return String.valueOf(affiliateindexList_.get(0));
