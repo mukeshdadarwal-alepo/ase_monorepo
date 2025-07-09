@@ -2,12 +2,14 @@
 <%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.json.JSONObject"%>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 
 
 <%
     JSONObject json = JSONFactoryUtil.createJSONObject();
     String filter_clause = request.getParameter("filter-clause");
-    String usersQuery = "SELECT USERS.USERINDEX, USERS.USERID FROM USERS, USERDETAILS WHERE USERS.companyId=USERDETAILS.companyId AND companyId=${CompanyId} and USERS.USERINDEX=USERDETAILS.USERINDEX AND 1=1 " + filter_clause;
+    String usersQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.SEARCH.CHECK_USERS");
+    usersQuery = usersQuery.replace("${FILTER_CLAUSE}", filter_clause != null ? filter_clause : "");
     boolean directRedirect = false;
     try
     {
