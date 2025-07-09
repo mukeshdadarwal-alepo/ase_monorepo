@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 <%
     String strutsPath = "/ase/customfields_action";
     
@@ -14,7 +15,7 @@
 	resourceURL.setParameter("queryId", "customfields.list");
 	
 	StringBuilder mapStringBuilder = new StringBuilder();
-	String query = "SELECT entityName from customFieldsEntity where companyId=${CompanyId} group by entityName order by entityName";
+	String query = SqlQueriesUtil.getInstance().getQuery("ADMIN.CUSTOM_FIELDS.LIST_ENTITIES");
 	List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
 	for(Object obj:items)
 	{

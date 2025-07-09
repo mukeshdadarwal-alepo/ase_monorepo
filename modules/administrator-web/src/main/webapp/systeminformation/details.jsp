@@ -106,18 +106,21 @@
         }
         else if (filter_clause.equalsIgnoreCase("totalActiveTenants"))
         {
-            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
-                    "select count(companyId) from company where active_=1 and webId != '" + defaultTenantWebId + "'", null, null, null);
+            String totalActiveTenantsQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.COMPANY.ACTIVE_TENANT_COUNT");
+            totalActiveTenantsQuery = totalActiveTenantsQuery.replace("${DEFAULT_TENANT_WEB_ID}", "'" + defaultTenantWebId + "'");
+            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(totalActiveTenantsQuery, null, null, null);
             totalCount = String.valueOf(obj1.get(0));
         }
         else if (filter_clause.equalsIgnoreCase("totalBilledAmountForAllTenants"))
         {
-            List<Object> amountObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT SUM(TOTAL) FROM BILLS", null, null, null);
+            String totalBilledAmountQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.BILLS.TOTAL_AMOUNT_ALL_TENANTS");
+            List<Object> amountObj = CustomQueryLocalServiceUtil.queryResultSet(totalBilledAmountQuery, null, null, null);
             totalCount = (amountObj != null && !amountObj.isEmpty() && amountObj.get(0) != null) ? String.valueOf(amountObj.get(0)) : "0";
         }
         else if (filter_clause.equalsIgnoreCase("totalBilledAmountForTenant"))
         {
-            List<Object> amountObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT SUM(TOTAL) FROM BILLS WHERE COMPANYID = " + CompanyThreadLocal.getCompanyId() , null, null, null);
+            String totalBilledAmountByTenantQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.BILLS.TOTAL_AMOUNT_BY_TENANT");
+            List<Object> amountObj = CustomQueryLocalServiceUtil.queryResultSet(totalBilledAmountByTenantQuery, null, null, null);
             totalCount = (amountObj != null && !amountObj.isEmpty() && amountObj.get(0) != null) ? String.valueOf(amountObj.get(0)) : "0";
         }
     }
