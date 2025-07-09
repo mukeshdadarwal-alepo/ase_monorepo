@@ -11,6 +11,7 @@ import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -117,15 +118,16 @@ public class TroubleTicketUtil
                 DynamicQuery getSubcategoryIndex = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("ttCategoryIndex").eq(ttCategorySubcategoryIndex));
                 List<Object> subcategoryObjList = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery(getSubcategoryIndex);
-                String deleteSubcategory = "delete from troubleticketsubcategory where companyId=${CompanyId} and ttCategoryIndex = '" + ttCategorySubcategoryIndex + "'";
+                String deleteSubcategory = SqlQueriesUtil.getInstance().getQuery("TROUBLE_TICKET.SUBCATEGORY.DELETE_BY_CATEGORY");
+                deleteSubcategory = deleteSubcategory.replace("${TT_CATEGORY_INDEX}", String.valueOf(ttCategorySubcategoryIndex));
                 CustomQueryLocalServiceUtil.queryExecute(deleteSubcategory, null);
                 if (!subcategoryObjList.isEmpty())
                 {
                     for (Object object : subcategoryObjList)
                     {
                         TroubleTicketSubcategory subcategoryObj = (TroubleTicketSubcategory) object;
-                        String deleteSubcategoryDept = "delete from ttsubcategorydept where companyId=${CompanyId} and ttSubcategoryIndex = '"
-                                + subcategoryObj.getTtSubcategoryIndex() + "'";
+                        String deleteSubcategoryDept = SqlQueriesUtil.getInstance().getQuery("TROUBLE_TICKET.SUBCATEGORY_DEPT.DELETE_BY_SUBCATEGORY");
+                        deleteSubcategoryDept = deleteSubcategoryDept.replace("${TT_SUBCATEGORY_INDEX}", String.valueOf(subcategoryObj.getTtSubcategoryIndex()));
                         CustomQueryLocalServiceUtil.queryExecute(deleteSubcategoryDept, null);
                     }
                 }
@@ -135,7 +137,8 @@ public class TroubleTicketUtil
                 logger.info("Deleting Subcategory and subcategory department");
                 TroubleTicketSubcategoryLocalServiceUtil.deleteTroubleTicketSubcategory(
                         TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(ttCategorySubcategoryIndex));
-                String deleteSubcategoryDept = "delete from ttsubcategorydept where companyId=${CompanyId} and ttSubcategoryIndex = '" + ttCategorySubcategoryIndex + "'";
+                String deleteSubcategoryDept = SqlQueriesUtil.getInstance().getQuery("TROUBLE_TICKET.SUBCATEGORY_DEPT.DELETE_BY_SUBCATEGORY");
+                deleteSubcategoryDept = deleteSubcategoryDept.replace("${TT_SUBCATEGORY_INDEX}", String.valueOf(ttCategorySubcategoryIndex));
                 CustomQueryLocalServiceUtil.queryExecute(deleteSubcategoryDept, null);
             }
         }
