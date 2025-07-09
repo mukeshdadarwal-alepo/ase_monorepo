@@ -161,15 +161,18 @@ public class PurgeDataAction extends GenericCRUDPortlet
         String whereClause = null;
         String tableNameReset = req.getParameter("tableNameReset");
         logger.debug("tableNameReset=" + tableNameReset);
-        StringBuilder sqlQuery = new StringBuilder("Delete From ");
-        sqlQuery.append(tableNameReset);
+        String sqlQuery = SqlQueriesUtil.getInstance().getQuery("IMPORT_EXPORT.RESET_STATS");
+        sqlQuery = sqlQuery.replace("${TABLE_NAME}", tableNameReset);
         if (!StringUtils.isEmpty(whereClause))
         {
-            sqlQuery.append(" WHERE ");
-            sqlQuery.append(whereClause);
+            sqlQuery = sqlQuery.replace("${WHERE_CLAUSE}", " WHERE " + whereClause);
+        }
+        else
+        {
+            sqlQuery = sqlQuery.replace("${WHERE_CLAUSE}", "");
         }
         logger.info("SQL Query to fire=" + sqlQuery);
-        int result = executeQuery(sqlQuery.toString());
+        int result = executeQuery(sqlQuery);
         ActionResponseClass response = new ActionResponseClass();
         response.setStatusCode(0);
         response.setStatusText(result + " records from " + tableNameReset + " deleted successfully.");
