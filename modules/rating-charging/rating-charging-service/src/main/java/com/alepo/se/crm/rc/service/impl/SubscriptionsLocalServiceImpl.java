@@ -7,6 +7,7 @@ import com.alepo.se.crm.rc.model.Subscriptions;
 import com.alepo.se.crm.rc.service.SubscriptionsLocalServiceUtil;
 import com.alepo.se.crm.rc.service.base.SubscriptionsLocalServiceBaseImpl;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
@@ -16,8 +17,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
@@ -46,9 +45,6 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
      */
 
     private static final Log _logger = LogFactoryUtil.getLog(SubscriptionsLocalServiceImpl.class);
-    private static final List<String> SQL_QUERIES = Collections
-            .unmodifiableList(Arrays.asList("INSERT INTO SUBSCRIPTIONSHISTORY SELECT SUBSCRIPTIONS.*,[SYSTEM_DATE] AS HISTORYDATE FROM SUBSCRIPTIONS"
-                    + " WHERE companyId=${CompanyId} and SUBSCRIPTIONINDEX = '[SUBSCRIPTIONINDEX]'"));
 
 
     /**
@@ -170,11 +166,9 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
      */
     private void writeHistory(Subscriptions subscriptions)
     {
-        for (String query : SQL_QUERIES)
-        {
-            query = query.replace("[SUBSCRIPTIONINDEX]", subscriptions.getSubscriptionIndex() + "");
-            execute(query);
-        }
+        String query = SqlQueriesUtil.getInstance().getQuery("RATING_CHARGING.SUBSCRIPTIONS_HISTORY.INSERT_FROM_SUBSCRIPTIONS");
+        query = query.replace("${SUBSCRIPTION_INDEX}", "'" + subscriptions.getSubscriptionIndex() + "'");
+        execute(query);
     }
 
 
@@ -195,7 +189,7 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
         {
             dateSQL = "now()";
         }
-        updatedQuery = updatedQuery.replace("[SYSTEM_DATE]", dateSQL);
+        updatedQuery = updatedQuery.replace("${SYSTEM_DATE}", dateSQL);
         try
         {
             CustomQueryLocalServiceUtil.queryExecute(updatedQuery, null);

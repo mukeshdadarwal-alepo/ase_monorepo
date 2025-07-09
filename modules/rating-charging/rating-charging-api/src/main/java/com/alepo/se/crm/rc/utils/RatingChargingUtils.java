@@ -3,6 +3,7 @@ package com.alepo.se.crm.rc.utils;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.rc.constants.RatingErrorKeys;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -85,7 +86,7 @@ public final class RatingChargingUtils
     {
         try
         {
-            String query = "select RATINGTOKENS from serviceoptions where companyId=${CompanyId} and  ratingtokens != ''";
+            String query = SqlQueriesUtil.getInstance().getQuery("RATING_CHARGING.SERVICE_OPTIONS.SELECT_RATING_TOKENS");
             for (Object token : CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null))
             {
                 String tokenStr = String.valueOf(token);
