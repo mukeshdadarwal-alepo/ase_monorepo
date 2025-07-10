@@ -219,7 +219,7 @@ public final class TokensProvisioningUtil
         try
         {
             String key = servicesTransactionsHistory.getServiceIndex() + "_" + servicesTransactionsHistory.getServiceOptionIndex();
-            Map<String, Object> objectAsMap = UIHelper.getObjectPropertiesAsMap(servicesTransactionsHistory);
+            Map<String, Object> objectAsMap = servicesTransactionsHistory.getModelAttributes();
             ServicesTransactions dummyServicesTransactions = (ServicesTransactions) UIHelper.getObject(objectAsMap,
                     UIHelper.returnEntityIMPL(ServicesTransactions.class));
             Map<String, ServicesTransactions> transactionMap = new HashMap<>();
