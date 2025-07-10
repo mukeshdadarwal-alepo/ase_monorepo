@@ -12,6 +12,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -173,10 +174,10 @@ public class ValidatePlanLocationProcessor extends RequestProcessorAbstract {
     private boolean isPlanAvailableForLocation(Plan plan, long locationIndex) {
         try {
             // Query to check if plan is mapped to the location or to location 0 (all locations)
-            String query = "SELECT COUNT(*) as count FROM locationplanmappings " +
-                    "WHERE PLANINDEX = " + plan.getPlanIndex() +
-                    " AND (LOCATIONINDEX = " + locationIndex + " OR LOCATIONINDEX = 0)" +
-                    " AND companyId = " + plan.getCompanyId();
+            String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN_AND_LOCATION");
+            query = query.replace("${PLAN_INDEX}", String.valueOf(plan.getPlanIndex()))
+                         .replace("${LOCATION_INDEX}", String.valueOf(locationIndex))
+                         .replace("${COMPANY_ID}", String.valueOf(plan.getCompanyId()));
 
             List<?> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, 1);
 

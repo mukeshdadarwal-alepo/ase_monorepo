@@ -10,6 +10,7 @@ import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -128,8 +129,8 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessorAbstract
                     for (String PT : planTagList)
                         tokenArray.put(PT);
                     planObj.getPlanIndex();
-                    String query = "select serviceoptions.PROVIDESTOKENS from serviceoptions left join planserviceoptions on serviceoptions.SERVICEOPTIONINDEX=planserviceoptions.SERVICEOPTIONINDEX and serviceoptions.companyId = planserviceoptions.companyId where serviceoptions.companyId = ${CompanyId} and planserviceoptions.PLANINDEX="
-                            + planObj.getPlanIndex();
+                    String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.SERVICE_OPTIONS.SELECT_PROVIDES_TOKENS_BY_PLAN");
+                    query = query.replace("${PLAN_INDEX}", String.valueOf(planObj.getPlanIndex()));
                     List<String> subscripTionTOKENS = (List) CustomQueryLocalServiceUtil.queryResultSet(query, 1000);
                     for (String sToken : subscripTionTOKENS)
                     {

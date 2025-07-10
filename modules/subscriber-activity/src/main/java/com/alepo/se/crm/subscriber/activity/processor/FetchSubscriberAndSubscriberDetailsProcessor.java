@@ -9,6 +9,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -73,7 +74,8 @@ public class FetchSubscriberAndSubscriberDetailsProcessor extends RequestProcess
         {
             try
             {
-                String query = "select * from users where userid='" + ctx.getValue("subscriberId").toString() + "'";
+                String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.USERS.SELECT_BY_USER_ID");
+                query = query.replace("${USER_ID}", "'" + ctx.getValue("subscriberId").toString() + "'");
                 Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
                 classMap.put("subscriber", SubscriberImpl.class);
                 List<Subscriber> subscriberObject = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, classMap, null, 0, 1);
@@ -82,8 +84,8 @@ public class FetchSubscriberAndSubscriberDetailsProcessor extends RequestProcess
                     subscriber = subscriberObject.get(0);
                 }
                 ctx.setValue("subscriberIndex", String.valueOf(subscriber.getSubscriberIndex()));
-                String subscriberDetailsQuery = "select * from userdetails where companyId=${CompanyId} and userindex="
-                        + subscriber.getSubscriberIndex();
+                String subscriberDetailsQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.USER_DETAILS.SELECT_BY_USER_INDEX");
+                subscriberDetailsQuery = subscriberDetailsQuery.replace("${USER_INDEX}", String.valueOf(subscriber.getSubscriberIndex()));
                 classMap.put("subscriberDetail", SubscriberDetailImpl.class);
                 classMap.remove("subscriber");
                 List<SubscriberDetail> subscriberDetailsObject = (List) CustomQueryLocalServiceUtil.queryResultSet(subscriberDetailsQuery, null,

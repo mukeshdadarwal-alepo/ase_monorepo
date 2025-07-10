@@ -10,6 +10,7 @@ import com.alepo.se.crm.subscriber.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -222,7 +223,8 @@ public class ValidatePlanLocationForAddressUpdateProcessor extends RequestProces
     private boolean isPlanAvailableForLocation(Plan plan, long locationIndex) {
         try {
             // First check if any location mappings exist for this plan
-            String checkQuery = "SELECT COUNT(*) as count FROM locationplanmappings WHERE PLANINDEX = " + plan.getPlanIndex();
+            String checkQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN");
+            checkQuery = checkQuery.replace("${PLAN_INDEX}", String.valueOf(plan.getPlanIndex()));
             List<?> checkResults = CustomQueryLocalServiceUtil.queryResultSet(checkQuery, null, null, null, 0, 1);
 
             int totalMappings = 0;
@@ -245,10 +247,10 @@ public class ValidatePlanLocationForAddressUpdateProcessor extends RequestProces
             }
 
             // Check if plan is mapped to the specific location or to location 0 (all locations)
-            String query = "SELECT COUNT(*) as count FROM locationplanmappings " +
-                    "WHERE PLANINDEX = " + plan.getPlanIndex() +
-                    " AND (LOCATIONINDEX = " + locationIndex + " OR LOCATIONINDEX = 0)" +
-                    " AND companyId = " + plan.getCompanyId();
+            String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN_AND_LOCATION");
+            query = query.replace("${PLAN_INDEX}", String.valueOf(plan.getPlanIndex()));
+            query = query.replace("${LOCATION_INDEX}", String.valueOf(locationIndex));
+            query = query.replace("${COMPANY_ID}", String.valueOf(plan.getCompanyId()));
 
             List<?> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, 1);
 
@@ -284,12 +286,9 @@ public class ValidatePlanLocationForAddressUpdateProcessor extends RequestProces
 
         try {
             // Query to get all plan indices available for the location
-            String query = "SELECT DISTINCT PLANINDEX FROM locationplanmappings " +
-                    "WHERE (LOCATIONINDEX = " + locationIndex + " OR LOCATIONINDEX = 0)";
-
-            if (companyId > 0) {
-                query += " AND companyId = " + companyId;
-            }
+            String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.SELECT_DISTINCT_PLANS_BY_LOCATION");
+            query = query.replace("${LOCATION_INDEX}", String.valueOf(locationIndex));
+            query = query.replace("${COMPANY_ID}", String.valueOf(companyId));
 
             List<?> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, 1000);
 

@@ -11,6 +11,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.Validator;
 
@@ -175,14 +176,10 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
         try
         {
             // Query to check if plan is mapped to the location or to location 0 (all locations)
-            String query = "SELECT COUNT(*) as count FROM locationplanmappings " +
-                    "WHERE PLANINDEX = " + planIndex +
-                    " AND (LOCATIONINDEX = " + locationIndex + " OR LOCATIONINDEX = 0)";
-
-            if (companyId > 0)
-            {
-                query += " AND companyId = " + companyId;
-            }
+            String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN_AND_LOCATION");
+            query = query.replace("${PLAN_INDEX}", String.valueOf(planIndex));
+            query = query.replace("${LOCATION_INDEX}", String.valueOf(locationIndex));
+            query = query.replace("${COMPANY_ID}", String.valueOf(companyId));
 
             List<?> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, 1);
 
@@ -208,7 +205,8 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
                 if (count == 0)
                 {
                     // Check if ANY location mapping exists for this plan
-                    String checkQuery = "SELECT COUNT(*) FROM locationplanmappings WHERE PLANINDEX = " + planIndex;
+                    String checkQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN");
+                    checkQuery = checkQuery.replace("${PLAN_INDEX}", String.valueOf(planIndex));
                     List<?> checkResults = CustomQueryLocalServiceUtil.queryResultSet(checkQuery, null, null, null, 0, 1);
 
                     if (checkResults != null && !checkResults.isEmpty())
