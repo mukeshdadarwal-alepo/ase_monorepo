@@ -143,7 +143,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             String currencySymbol = constantsMap.get("CurrencySymbol");
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             Date expiryDate = subscriber.getExpiryDate();
-            Map<String, Object> subscriberObjectMap = UIHelper.getObjectPropertiesAsMap(subscriber);
+            Map<String, Object> subscriberObjectMap = subscriber.getModelAttributes();
             subscriberObjectMap.remove("password");
             subscriberObjectMap.remove("pin");
             subscriberObjectMap.remove("ccEncryptionMethod");
