@@ -29,6 +29,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -449,7 +450,8 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         List<Object> queryResults = PaymentsLocalServiceUtil.dynamicQuery(dynamicQuery);
         String customQuery = StringPool.BLANK;
         int paymentNumberIndex = Integer.parseInt(ctx.getStringValue("reversePaymentNumber"));
-        customQuery = "SELECT CREATEDATE FROM payments WHERE companyId=${CompanyId} and PAYMENTNUMBER =" + paymentNumberIndex;
+        customQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.PAYMENTS.SELECT_CREATE_DATE_BY_PAYMENT_NUMBER");
+        customQuery = customQuery.replace("${PAYMENT_NUMBER}", String.valueOf(paymentNumberIndex));
         List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(customQuery, 0, 10000);
         for (Object obj : items)
         {

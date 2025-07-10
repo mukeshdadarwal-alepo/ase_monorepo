@@ -7,6 +7,7 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -71,8 +72,8 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
         try
         {
             String billIndex = ctx.getStringValue("billIndex");
-            String mainquery = "SELECT b.*, u.userId FROM bills b JOIN users u ON b.userindex = u.userindex and b.companyId = u.companyId WHERE u.companyId=${CompanyId} b.billindex = "
-                    + billIndex;
+            String mainquery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.BILLS.SELECT_WITH_USER");
+            mainquery = mainquery.replace("${BILL_INDEX}", billIndex);
             logger.debug("Executing query to fetch bills table data for bill index " + billIndex + " : " + mainquery);
             List<Object> billsobjectList = CustomQueryLocalServiceUtil.queryResultSet(mainquery, 1000);
             if (billsobjectList.size() == 0)
@@ -130,7 +131,8 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
                 billsjson.put("subscriberid", values[42] != null ? values[42] : "");
             }
             jsonObject = billsjson;
-            String query = "select * from billssections where billindex=" + billIndex;
+            String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.BILLS_SECTIONS.SELECT_BY_BILL_INDEX");
+            query = query.replace("${BILL_INDEX}", billIndex);
             JSONArray billSectionsArray = new JSONArray();
             logger.debug("Executing query to fetch bills sections table data for bill index " + billIndex + " : " + query);
             List<Object> objectList = CustomQueryLocalServiceUtil.queryResultSet(query, 1000);

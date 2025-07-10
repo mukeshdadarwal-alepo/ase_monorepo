@@ -15,6 +15,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -81,10 +82,10 @@ public class GetRedemptionHistoryProcessor extends RequestProcessorAbstract
         Long subscriberId = Long.parseLong(ctx.getStringValue("subscriberIndex"));
         try
         {
-            String query1 = "select HISTORYINDEX from rewardpointsstatement where companyId=${CompanyId} and SUBSCRIBERINDEX=" + subscriberId
-                    + " order by HISTORYINDEX asc";
-            String query2 = "select rewardpointhistoryindex from subscriberrewardpointhistory where companyId=${CompanyId} and userindex="
-                    + subscriberId + " order by rewardpointhistoryindex asc";
+            String query1 = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.REWARD_POINTS_STATEMENT.SELECT_HISTORY_INDEX");
+            query1 = query1.replace("${SUBSCRIBER_INDEX}", String.valueOf(subscriberId));
+            String query2 = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.SUBSCRIBER_REWARD_POINT_HISTORY.SELECT_HISTORY_INDEX");
+            query2 = query2.replace("${USER_INDEX}", String.valueOf(subscriberId));
             logger_.info("Executing query1:" + query1);
             logger_.info("Executing query2:" + query2);
             List<Object> rewardPointStatmentList = CustomQueryLocalServiceUtil.queryResultSet(query1, 100);

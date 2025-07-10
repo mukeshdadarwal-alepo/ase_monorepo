@@ -14,6 +14,7 @@ import com.alepo.se.crm.subscriber.service.RewardPointsStatementLocalServiceUtil
 import com.alepo.se.crm.subscriber.service.SubscriberRewardPointHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -113,8 +114,9 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
         logger.debug("Fetched user bank " + transactionList.size());
         List<Long> serviceOptionsList = new ArrayList<>();
         List<Object> carryRewardPoint = new ArrayList<>();
-        String queryForCarryRewardPoint = "select sum(TRANSACTIONVALUE) from rewardpointsstatement where companyId=${CompanyId} and EXPIRYDATE>=STR_TO_DATE('"
-                + billingDate + "','%Y-%m-%d %H:%i:%s') and SUBSCRIBERINDEX=" + userIndex;
+        String queryForCarryRewardPoint = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.REWARD_POINTS.SELECT_SUM_TRANSACTION_VALUE");
+        queryForCarryRewardPoint = queryForCarryRewardPoint.replace("${BILLING_DATE}", "'" + billingDate + "'");
+        queryForCarryRewardPoint = queryForCarryRewardPoint.replace("${USER_INDEX}", String.valueOf(userIndex));
         logger.info("query to excecute :" + queryForCarryRewardPoint);
         carryRewardPoint = CustomQueryLocalServiceUtil.queryResultSet(queryForCarryRewardPoint, 0, 1);
         Long rewardPointsCarry = CollectionUtils.isNotEmpty(carryRewardPoint)
@@ -158,8 +160,8 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                             subscriberRewardPointHistory.setOperationCode("RenewServiceBank");
                             SubscriberRewardPointHistoryLocalServiceUtil.addSubscriberRewardPointHistory(subscriberRewardPointHistory);
                             List<Object> rewardPointIndexList = new ArrayList<>();
-                            String queryForRewardPointIndex = "select REWARDPOINTINDEX from subscriberrewardpoints where companyId=${CompanyId} and  USERINDEX="
-                                    + Long.parseLong(String.valueOf(transaction[3]));
+                            String queryForRewardPointIndex = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.REWARD_POINTS.SELECT_REWARD_POINT_INDEX");
+                            queryForRewardPointIndex = queryForRewardPointIndex.replace("${USER_INDEX}", String.valueOf(transaction[3]));
                             rewardPointIndexList = CustomQueryLocalServiceUtil.queryResultSet(queryForRewardPointIndex, 0, 1);
                             Long rewardPointIndex = CollectionUtils.isNotEmpty(rewardPointIndexList)
                                     ? Long.parseLong((String.valueOf(rewardPointIndexList.get(0) != null ? rewardPointIndexList.get(0) : "0")))
@@ -210,9 +212,11 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                     }
                 }
                 double balance = Double.valueOf(String.valueOf(transaction[11]));
-                String bankStatement = "UPDATE BANKINSTANCES SET VALIDITYDATE='" + dateFormat.format(endDate) + "',PREVIOUSBALANCE="
-                        + String.valueOf(transaction[10]) + ",BALANCE=" + (balance + rollOveredBalance)
-                        + ",ACCUMULATEDUSAGE=0.00 WHERE BANKINSTANCEINDEX=" + String.valueOf(transaction[9]) + ";";
+                String bankStatement = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.BANK_INSTANCES.UPDATE_RENEWAL");
+                bankStatement = bankStatement.replace("${VALIDITY_DATE}", "'" + dateFormat.format(endDate) + "'");
+                bankStatement = bankStatement.replace("${PREVIOUS_BALANCE}", String.valueOf(transaction[10]));
+                bankStatement = bankStatement.replace("${BALANCE}", String.valueOf(balance + rollOveredBalance));
+                bankStatement = bankStatement.replace("${BANK_INSTANCE_INDEX}", String.valueOf(transaction[9]));
                 statments.add(bankStatement);
             }
         }
@@ -382,10 +386,9 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
         }
         try
         {
-            // Use parameter binding for secure query
-            String query = "SELECT OPERATIONSEVENTINDEX FROM operationsevent WHERE  companyId=${CompanyId} and COMMANDNAME = ?";
-            String[] filters = new String[]{commandName};  // Convert to array for the API
-            List<Object> result = CustomQueryLocalServiceUtil.queryResultSet(query, filters, null, null);
+            String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.OPERATIONS_EVENT.SELECT_BY_COMMAND");
+            query = query.replace("${COMMAND_NAME}", "'" + commandName + "'");
+            List<Object> result = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
             if (CollectionUtils.isNotEmpty(result) && result.get(0) != null)
             {
                 return Long.parseLong(String.valueOf(result.get(0)));

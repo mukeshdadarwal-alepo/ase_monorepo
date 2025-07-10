@@ -193,11 +193,16 @@ public final class GenerateRenewServiceRecords
                             {
                                 CustomQueryLocalServiceUtil.queryExecute(query, null);
                             }
-                            String operationHistoryInsert = "INSERT INTO OPERATIONSHISTORY (USERINDEX, OPERATIONSEVENTINDEX, EVENTDATE, COMMENTS, SOURCE, OPERATORID, SOURCEIP,CHANNELID,companyId) VALUES ('"
-                                    + String.valueOf(objArray[0]) + "', '" + renewBanksOperationsEventIndex + "', '"
-                                    + (new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")).format(new Date())
-                                    + "', 'Renew Subscriber Banks', 'Bulk update', 'System', '" + sourceIP + "','" + channelId + "', '" + companyId
-                                    + "')";
+                            String operationHistoryInsert = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.OPERATIONS_HISTORY.INSERT_RENEW_BANKS");
+                            operationHistoryInsert = operationHistoryInsert.replace("${USER_INDEX}", String.valueOf(objArray[0]));
+                            operationHistoryInsert = operationHistoryInsert.replace("${OPERATION_EVENT_INDEX}", String.valueOf(renewBanksOperationsEventIndex));
+                            operationHistoryInsert = operationHistoryInsert.replace("${EVENT_DATE}", "'" + (new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")).format(new Date()) + "'");
+                            operationHistoryInsert = operationHistoryInsert.replace("${COMMENTS}", "'Renew Subscriber Banks'");
+                            operationHistoryInsert = operationHistoryInsert.replace("${SOURCE}", "'Bulk update'");
+                            operationHistoryInsert = operationHistoryInsert.replace("${OPERATOR_ID}", "'System'");
+                            operationHistoryInsert = operationHistoryInsert.replace("${SOURCE_IP}", "'" + sourceIP + "'");
+                            operationHistoryInsert = operationHistoryInsert.replace("${CHANNEL_ID}", "'" + channelId + "'");
+                            operationHistoryInsert = operationHistoryInsert.replace("${COMPANY_ID}", String.valueOf(companyId));
                             CustomQueryLocalServiceUtil.queryExecute(operationHistoryInsert, null);
                         }
                         catch (Exception e)
