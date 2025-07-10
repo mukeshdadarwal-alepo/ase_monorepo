@@ -361,29 +361,13 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
         String countQuery = "";
         if (method.equals("search"))
         {
-            countQuery = "select sum(open) as open, sum(resolved) as resolved, " + "sum(inprogress) as inprogress, " + "sum(verified) as verified, "
-                    + "sum(closed) as closed," + "sum(overdue) as overdue " + "from " + "(select u.name as department, "
-                    + "case when (t.status = '1') then count(*) else 0 end as 'open', "
-                    + "case when (t.status = '2') then count(*) else 0 end as 'resolved',"
-                    + "case when (t.status = '3') then count(*) else 0 end as 'inprogress',"
-                    + "case when (t.status = '4') then count(*) else 0 end as 'verified',"
-                    + "case when (t.status = '99') then count(*) else 0 end as 'closed',"
-                    + "case when (t.status != '99' and now() >t.ticketduedate) then count(*) else 0 end as 'overdue' " + "from "
-                    + "troubletickets t left join usergroup u on t.usergroupindex = u.usergroupid   and createDate >='" + fromDate
-                    + "' and createDate <='" + toDate + "' " + "group " + "by u.name, t.status) a  where createDate >='" + fromDate
-                    + "' and createDate <='" + toDate + "' "+" and companyId=${CompanyId} ";
+            countQuery = SqlQueriesUtil.getInstance().getQuery("TROUBLE_TICKET.COUNT.BY_STATUS_WITH_DATE");
+            countQuery = countQuery.replace("${FROM_DATE}", fromDate.toString());
+            countQuery = countQuery.replace("${TO_DATE}", toDate.toString());
         }
         else
         {
-            countQuery = "select sum(open) as open, sum(resolved) as resolved, " + "sum(inprogress) as inprogress, " + "sum(verified) as verified, "
-                    + "sum(closed) as closed," + "sum(overdue) as overdue " + "from " + "(select u.name as department, "
-                    + "case when (t.status = '1') then count(*) else 0 end as 'open', "
-                    + "case when (t.status = '2') then count(*) else 0 end as 'resolved',"
-                    + "case when (t.status = '3') then count(*) else 0 end as 'inprogress',"
-                    + "case when (t.status = '4') then count(*) else 0 end as 'verified',"
-                    + "case when (t.status = '99') then count(*) else 0 end as 'closed',"
-                    + "case when (t.status != '99' and now() >t.ticketduedate) then count(*) else 0 end as 'overdue' " + "from "
-                    + "troubletickets t left join usergroup u on t.usergroupindex = u.usergroupid and t.companyId = u.companyId where companyId=${CompanyId} " + "group " + "by u.name, t.status) a ";
+            countQuery = SqlQueriesUtil.getInstance().getQuery("TROUBLE_TICKET.COUNT.BY_STATUS");
         }
         List<Object> summaryList = CustomQueryLocalServiceUtil.queryResultSet(countQuery, null, null, null);
         JSONObject obj = JSONFactoryUtil.createJSONObject();
