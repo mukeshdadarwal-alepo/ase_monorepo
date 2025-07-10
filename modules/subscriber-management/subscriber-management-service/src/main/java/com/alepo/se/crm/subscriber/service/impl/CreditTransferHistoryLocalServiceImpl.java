@@ -4,6 +4,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.CreditTransferHistory;
 import com.alepo.se.crm.subscriber.service.CreditTransferHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.CreditTransferHistoryLocalServiceBaseImpl;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -165,8 +166,9 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
      */
     public double getTotalBalanceTransferredToday(long sourceSubIndex, long bankTypeIndex) throws SystemException
     {
-        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where companyId=${CompanyId} and SOURCESUBSCRIBERINDEX ="
-                + sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex + " and cast(TRANSACTIONDATE as date)  = cast(now() as date)";
+        String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_MANAGEMENT.CREDIT_TRANSFER_HISTORY.SUM_TODAY_BALANCE");
+        query = query.replace("${SOURCE_SUB_INDEX}", String.valueOf(sourceSubIndex))
+                     .replace("${BANK_TYPE_INDEX}", String.valueOf(bankTypeIndex));
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
         if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null)
@@ -193,9 +195,11 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
     public double getTotalBalanceTransferredThisMonth(long sourceSubIndex, long bankTypeIndex, String startDate, String endDate)
             throws SystemException
     {
-        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where companyId=${CompanyId} and SOURCESUBSCRIBERINDEX ="
-                + sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '"
-                + endDate + "')";
+        String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_MANAGEMENT.CREDIT_TRANSFER_HISTORY.SUM_MONTH_BALANCE");
+        query = query.replace("${SOURCE_SUB_INDEX}", String.valueOf(sourceSubIndex))
+                     .replace("${BANK_TYPE_INDEX}", String.valueOf(bankTypeIndex))
+                     .replace("${START_DATE}", "'" + startDate + "'")
+                     .replace("${END_DATE}", "'" + endDate + "'");
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
         if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null)
@@ -223,9 +227,11 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
     public double getTotalBalanceTransferredThisBillingCycle(long sourceSubIndex, long bankTypeIndex, String startDate, String endDate)
             throws SystemException
     {
-        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where companyId=${CompanyId} and SOURCESUBSCRIBERINDEX ="
-                + sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '"
-                + endDate + "')";
+        String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_MANAGEMENT.CREDIT_TRANSFER_HISTORY.SUM_BILLING_CYCLE_BALANCE");
+        query = query.replace("${SOURCE_SUB_INDEX}", String.valueOf(sourceSubIndex))
+                     .replace("${BANK_TYPE_INDEX}", String.valueOf(bankTypeIndex))
+                     .replace("${START_DATE}", "'" + startDate + "'")
+                     .replace("${END_DATE}", "'" + endDate + "'");
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
         if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null)

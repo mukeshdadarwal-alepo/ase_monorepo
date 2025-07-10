@@ -3411,9 +3411,9 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             String PLPMEMBER = inputParameters.get("PLPMEMBER");
             if (inputParameters.containsKey("PLPMEMBER") && StringUtils.isNotEmpty(PLPMEMBER))
             {
-                String plpDuplicateQuery = "select p.* from users u,subscriptions sb,PLPMembers p where u.companyId=sb.companyId and p.companyId=sb.companyId and u.userIndex=sb.subscriberId "
-                        + " and sb.SUBSCRIPTIONINDEX=p.SUBSCRIPTIONINDEX and u.companyId=${CompanyId} and u.userid='" + subscriber.getSubscriberId()
-                        + "' and p.PLPMEMBER='" + PLPMEMBER + "'";
+                String plpDuplicateQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.PLP_MEMBERS.CHECK_DUPLICATE");
+                plpDuplicateQuery = plpDuplicateQuery.replace("${USER_ID}", "'" + subscriber.getSubscriberId() + "'");
+                plpDuplicateQuery = plpDuplicateQuery.replace("${PLP_MEMBER}", "'" + PLPMEMBER + "'");
                 List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(plpDuplicateQuery, 1);
                 logger.debug("PlpDuplicateQuery ResultSet :" + queryResultSet.size());
                 if (!queryResultSet.isEmpty())

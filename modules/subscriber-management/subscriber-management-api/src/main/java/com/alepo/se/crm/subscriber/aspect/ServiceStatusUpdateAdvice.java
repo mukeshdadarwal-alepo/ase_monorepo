@@ -8,6 +8,7 @@ import com.alepo.se.crm.subscriber.service.ServiceStatusHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -109,8 +110,9 @@ public class ServiceStatusUpdateAdvice
         logger.info("deleting entries of ServiceStatusHistory with subscriberIndex:" + subscriberIndex);
         try
         {
-            int count = CustomQueryLocalServiceUtil
-                    .queryExecute("delete from ServiceStatusHistory where companyId=${CompanyId} and SUBSCRIBERINDEX =" + subscriberIndex, null);
+            String deleteQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.SERVICE_STATUS_HISTORY.DELETE_BY_SUBSCRIBER");
+            deleteQuery = deleteQuery.replace("${SUBSCRIBER_INDEX}", String.valueOf(subscriberIndex));
+            int count = CustomQueryLocalServiceUtil.queryExecute(deleteQuery, null);
             logger.info("Total no of entries deleted :" + count);
         }
         catch (SystemException e)

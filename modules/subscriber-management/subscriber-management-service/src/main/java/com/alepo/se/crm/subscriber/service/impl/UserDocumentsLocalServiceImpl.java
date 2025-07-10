@@ -4,6 +4,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.UserDocuments;
 import com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.UserDocumentsLocalServiceBaseImpl;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -94,8 +95,8 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
      */
     public void deletePhotoOfSubscriber(long subscriberIndex)
     {
-        String deleteQuery = "delete from userdocuments where companyId=${CompanyId} and document='Subscriber Photograph' and subscriberindex= "
-                + subscriberIndex;
+        String deleteQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.USER_DOCUMENTS.DELETE_SUBSCRIBER_PHOTO");
+        deleteQuery = deleteQuery.replace("${SUBSCRIBER_INDEX}", String.valueOf(subscriberIndex));
         try
         {
             CustomQueryLocalServiceUtil.queryExecute(deleteQuery, null);
