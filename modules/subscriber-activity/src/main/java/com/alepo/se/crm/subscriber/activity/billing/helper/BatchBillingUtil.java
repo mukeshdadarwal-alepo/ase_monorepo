@@ -105,7 +105,7 @@ public class BatchBillingUtil
         DelegateContext ctx = new DelegateContext();
         try
         {
-            Map<String, Object> methods = UIHelper.getObjectPropertiesAsMap(provisioningTransaction);
+            Map<String, Object> methods = provisioningTransaction.getModelAttributes();
             for (Map.Entry<String, Object> mapEntry : methods.entrySet())
             {
                 ctx.setValue(mapEntry.getKey(), String.valueOf(mapEntry.getValue()));
