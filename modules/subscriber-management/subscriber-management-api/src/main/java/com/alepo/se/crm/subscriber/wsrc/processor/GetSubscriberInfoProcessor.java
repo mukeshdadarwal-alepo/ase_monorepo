@@ -160,7 +160,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             response.setValue("userId", subscriber.getSubscriberId());
             response.setValue("userIndex", subscriber.getSubscriberIndex());
             SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
-            for (Map.Entry<String, Object> entry : UIHelper.getObjectPropertiesAsMap(subscriberDetail).entrySet())
+            for (Map.Entry<String, Object> entry : subscriberDetail.getModelAttributes().entrySet())
             {
                 response.getKeyparamMap().put(entry.getKey(), Optional.ofNullable(entry.getValue()).orElse(""));
             }
