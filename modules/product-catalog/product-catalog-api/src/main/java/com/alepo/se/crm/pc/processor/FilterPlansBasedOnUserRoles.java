@@ -39,7 +39,6 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
 
     private static final Log logger_ = LogFactoryUtil.getLog(FilterPlansBasedOnUserRoles.class.getName());
 
-
     /**
      * Constructor for FilterPlansBasedOnUserRoles. Initializes the object and throws an
      * AlepoCustomException if an error occurs during initialization.
@@ -139,7 +138,7 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
                         parameterMap.put("flatDiscount", tempMap.get("fixedDiscount"));
                         parameterMap.put("percentDiscount", tempMap.get("percentDiscount"));
                         parameterMap.put("discountPolicyName", tempMap.get("discountPolicyName"));
-                        parameterMap.put("discountPolicyDescription", tempMap.get("description"));
+                        parameterMap.put("discountPolicyDescription", tempMap.get("discountPolicyDescription"));
                         if (!planTags.isEmpty())
                         {
                             parameterMap.put("tags", planTags);
