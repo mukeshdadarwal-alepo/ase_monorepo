@@ -1,5 +1,7 @@
 
 <%@ include file="../init.jsp"%>
+<%@ page import="java.util.stream.Collectors" %>
+<%@ page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal" %>
 
 
 
@@ -68,7 +70,11 @@
 	    taxTypesListFlag = true;
 	}
 
-	List<Region> regions = RegionServiceUtil.getRegions();
+	// Get regions filtered by companyId
+	List<Region> regions = RegionServiceUtil.getRegions(true)
+	    .stream()
+	    .filter(region -> region.getCompanyId() == CompanyThreadLocal.getCompanyId())
+	    .collect(Collectors.toList());
 	
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	backURL.setParameter("mvcPath", "/inventorytypetaxdiscount/inventorytypetaxdiscount_list.jsp");
