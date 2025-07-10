@@ -40,8 +40,8 @@ import org.osgi.service.component.annotations.Reference;
 @Component(
     immediate = true, 
     property = {
-        "key=application.startup.events", 
-        "service.ranking:Integer=10"
+        "key=portal.instance.lifecycle.events", 
+        "service.ranking:Integer=-100"
     }, 
     service = LifecycleAction.class
 )
