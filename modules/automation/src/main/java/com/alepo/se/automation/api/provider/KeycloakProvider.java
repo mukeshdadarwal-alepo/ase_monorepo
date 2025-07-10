@@ -34,8 +34,9 @@ public class KeycloakProvider implements SSOProvider {
                       baseURL + SSOConstants.KEYCLOAK_JWKS_URI_SUFFIX);
         
         // Keycloak-specific settings
-        dictionary.put(SSOConstants.CONFIG_KEY_ID_TOKEN_SIGNING_ALGORITHMS, "[\"RS256\"]");
-        dictionary.put(SSOConstants.CONFIG_KEY_SUBJECT_TYPES, "[\"public\",\"pairwise\"]");
+        dictionary.put(SSOConstants.CONFIG_KEY_ID_TOKEN_SIGNING_ALGORITHMS, new String[]{"RS256"});
+        dictionary.put(SSOConstants.CONFIG_KEY_SUBJECT_TYPES, new String[]{"public", "pairwise"});
+        dictionary.put("discoveryEndPoint", "");
         
         if (_log.isDebugEnabled()) {
             _log.debug("Configured Keycloak endpoints for issuerURL: " + issuerURL);

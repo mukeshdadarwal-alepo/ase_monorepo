@@ -27,11 +27,11 @@ public final class SSOConstants {
     
     // Configuration Dictionary Keys
     public static final String CONFIG_KEY_PROVIDER_NAME = "providerName";
-    public static final String CONFIG_KEY_SECRET = "secret";
+    public static final String CONFIG_KEY_SECRET = "openIdConnectClientSecret";
     public static final String CONFIG_KEY_ISSUER_URL = "issuerURL";
     public static final String CONFIG_KEY_CLIENT_ID = "openIdConnectClientId";
     public static final String CONFIG_KEY_AUTH_ENDPOINT = "authorizationEndPoint";
-    public static final String CONFIG_KEY_ID_TOKEN_SIGNING_ALGORITHMS = "idTokenSigningAlgorithms";
+    public static final String CONFIG_KEY_ID_TOKEN_SIGNING_ALGORITHMS = "idTokenSigningAlgValues";
     public static final String CONFIG_KEY_JWKS_URI = "jwksURI";
     public static final String CONFIG_KEY_SUBJECT_TYPES = "subjectTypes";
     public static final String CONFIG_KEY_TOKEN_CONNECTION_TIMEOUT = "tokenConnectionTimeout";

@@ -34,8 +34,9 @@ public class OktaProvider implements SSOProvider {
                       baseURL + SSOConstants.OKTA_JWKS_URI_SUFFIX);
         
         // Okta-specific settings
-        dictionary.put(SSOConstants.CONFIG_KEY_ID_TOKEN_SIGNING_ALGORITHMS, "[\"RS256\"]");
-        dictionary.put(SSOConstants.CONFIG_KEY_SUBJECT_TYPES, "[\"public\"]");
+        dictionary.put(SSOConstants.CONFIG_KEY_ID_TOKEN_SIGNING_ALGORITHMS, new String[]{"RS256"});
+        dictionary.put(SSOConstants.CONFIG_KEY_SUBJECT_TYPES, new String[]{"public"});
+        dictionary.put("discoveryEndPoint", issuerURL + "/.well-known/openid-configuration");
         
         if (_log.isDebugEnabled()) {
             _log.debug("Configured Okta endpoints for issuerURL: " + issuerURL);
