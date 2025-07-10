@@ -478,8 +478,8 @@
 </script>
 <%for(int i=0;i<categoryList.size();i++){
 	TroubleTicketCategory category = (TroubleTicketCategory)categoryList.get(i);
-	String customQuery="select usergroup.name, usergroup.name from ttsubcategorydept join "+
-	" usergroup on ttsubcategorydept.TTUSERGROUPINDEX=usergroup.userGroupId and ttsubcategorydept.companyId=usergroup.companyId where usergroup.companyId=${CompanyId} and TTCATEGORYINDEX="+category.getTtCategoryIndex();
+	String customQuery = SqlQueriesUtil.getInstance().getQuery("TROUBLE_TICKET.SUBCATEGORY_DEPT.SELECT_USER_GROUPS");
+	customQuery = customQuery.replace("${CATEGORY_INDEX}", String.valueOf(category.getTtCategoryIndex()));
 	List<Object> membersResultSet = CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, null, null);
 	Set<String> keySet=new TreeSet<String>();
 	 for (Object item : membersResultSet)
