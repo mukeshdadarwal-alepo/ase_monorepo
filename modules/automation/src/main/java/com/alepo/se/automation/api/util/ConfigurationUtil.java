@@ -217,6 +217,12 @@ public class ConfigurationUtil {
         dictionary.put(SSOConstants.CONFIG_KEY_TOKEN_CONNECTION_TIMEOUT, 
                       String.valueOf(SSOConstants.TOKEN_CONNECTION_TIMEOUT));
         
+        if (_log.isDebugEnabled()) {
+            _log.debug("Created configuration dictionary with: providerName=" + providerName +
+                      ", issuerURL=" + issuerURL + ", clientId=" + clientId + 
+                      ", clientSecret=" + (clientSecret != null ? "[HIDDEN]" : "null"));
+        }
+        
         return dictionary;
     }
     
