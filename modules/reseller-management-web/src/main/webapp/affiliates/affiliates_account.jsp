@@ -154,8 +154,8 @@
 	
 	boolean haveSystemUsers = false;
 	if(recordId != 0L){
-	String sqlRoleQuery = SqlQueriesUtil.getInstance().getQuery("RESELLER.SYSTEM_AFFILIATE_USERS.COUNT");
-	sqlRoleQuery = sqlRoleQuery.replace("${AFFILIATE_INDEX}",String.valueOf(recordId));
+	String sqlRoleQuery = SqlQueriesUtil.getInstance().getQuery("systemaffiliateusers.count");
+	sqlRoleQuery = sqlRoleQuery.replace("@affiliateIndex@",String.valueOf(recordId));
 	 List<String> systemUserList = (List) CustomQueryLocalServiceUtil.queryResultSet(sqlRoleQuery, null, null, null);
      	 haveSystemUsers = systemUserList.size() >0 ? true:false;
 	}
