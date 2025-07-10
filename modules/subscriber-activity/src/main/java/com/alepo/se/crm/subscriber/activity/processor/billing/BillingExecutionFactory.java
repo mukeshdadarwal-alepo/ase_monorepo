@@ -119,7 +119,6 @@ public final class BillingExecutionFactory
             subscriberId = (String) ctx.getValue("subscriberId");
             subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
             LOGGER.debug("Subscriber object before billing call : \n" + subscriber);
-            LOGGER.debug("ctx : \n" + ctx.getKeyparamMapForLog());
             subscriberState = subscriber.getState();
         }
         if (NEW_USER_COMMAND.equalsIgnoreCase(command))
