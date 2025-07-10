@@ -577,8 +577,8 @@ public class SubscriberImpl extends SubscriberBaseImpl
      */
     public void checkProvisioningStatusForSuccess() throws SystemException, AlepoRollBackException
     {
-        List<Object> provisioningParameters = CustomQueryLocalServiceUtil
-                .queryResultSet("SELECT PROVISIONINGTARGETINDEX  FROM provisioningtargets where ACTIVE=1", 50);
+        String activeTargetsQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.PROVISIONING_TARGETS.SELECT_ACTIVE_NO_COMPANY");
+        List<Object> provisioningParameters = CustomQueryLocalServiceUtil.queryResultSet(activeTargetsQuery, 50);
         String provisioningStatusQuery = SqlQueriesUtil.getInstance().getQuery("PROVISIONINGSTATUS.QUERY");
         provisioningStatusQuery = provisioningStatusQuery.replace("@USERINDEX@", String.valueOf(getSubscriberIndex()));
         List<Object> provisioningFailureLogs = CustomQueryLocalServiceUtil.queryResultSet(provisioningStatusQuery, provisioningParameters.size());
@@ -2164,8 +2164,9 @@ public class SubscriberImpl extends SubscriberBaseImpl
      */
     public boolean isAffilaiteSubscriber() throws PortalException, SystemException, AlepoRollBackException
     {
-        List<Object> queryResultSet = CustomQueryLocalServiceUtil
-                .queryResultSet("SELECT * FROM affiliates where userIndex=" + this.getSubscriberIndex(), 1);
+        String affiliatesQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.AFFILIATES.SELECT_BY_USER_INDEX");
+        affiliatesQuery = affiliatesQuery.replace("${USER_INDEX}", String.valueOf(this.getSubscriberIndex()));
+        List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(affiliatesQuery, 1);
         if (!queryResultSet.isEmpty())
         {
             return true;
