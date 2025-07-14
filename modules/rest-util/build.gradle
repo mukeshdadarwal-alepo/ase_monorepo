@@ -46,6 +46,9 @@ dependencies {
     compileOnly project(":modules:administrator:administrator-api")
     compileOnly project(":modules:liferay-extension:liferay-extension-api")
     compileInclude group: 'org.json', name: 'json', version: '20210307'
+    compileInclude 'io.jsonwebtoken:jjwt-api:0.11.5'
+    compileInclude 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    compileInclude 'io.jsonwebtoken:jjwt-jackson:0.11.5'
 }
 
 jacocoTestReport {
