@@ -24,18 +24,10 @@
 <%@page import="com.alepo.se.crm.subscriber.activity.processor.*"%>
 <%@page import="com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil"%>
 <%
+
 	final Log logger = LogFactoryUtil.getLog("accountSummaryScriptlet.jsp");
 	
-	// Get child subscribers
 	String[] childSubscribers = SubscriberLocalServiceUtil.getChildSubscribersForParentSubscriber(Integer.parseInt(recId));
-	
-	// Basic data setup
-	String userIndex[] = { recId };
-	Map<String, String[]> resultValuesMBR = new HashMap<String, String[]>();
-	String userId = subscriber.getSubscriberId();
-	long subscriberIndex = subscriber.getSubscriberIndex();
-	long productIndex = subscriber.getProductIndex();
-	long newproductIndex = subscriberDetail.getNewPlanIndex();
 	
 	// Create URL helper instance
 	AccountSummaryUrlHelper urlHelper = new AccountSummaryUrlHelper(request, themeDisplay, recId, subscriber);
@@ -47,152 +39,164 @@
 		openDeletePopup.setParameter("NOOFCHILDS", String.valueOf(childSubscribers.length));
 	}
 	
-	// Get all the URLs from the helper
-	PortletURL renderURL1 = urls.get("manualExpiration");
+	String userIndex[] = { recId };
+	Map<String, String[]> resultValuesMBR = new HashMap<String, String[]>();
+	String userId = subscriber.getSubscriberId();
+	long subscriberIndex = subscriber.getSubscriberIndex();
+	long productIndex = subscriber.getProductIndex();
+	long newproductIndex = subscriberDetail.getNewPlanIndex();
+	
+	// Manual expiration URL (custom - not in helper)
+	PortletURL renderURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL1.setParameter("mvcPath", "/ase/manualexpiration_view");
+	renderURL1.setParameter("userId",userId);
+	renderURL1.setWindowState(LiferayWindowState.POP_UP);
+	
+	SubscriberState currentState = subscriber.getState();
+	
+	//added ajax specific code
+	String strutsActionPath = "";
+	
+	actionURL.setParameter("CMD", "edit");
+	actionURL.setParameter("recId", recId);
+
+	// Get URLs from helper
 	PortletURL renderURL12 = urls.get("extendExpiryDate");
 	PortletURL barUnBarAAA = urls.get("barUnBarAAA");
 	PortletURL barUnBarICMS = urls.get("barUnBarICMS");
 	PortletURL updateVolumeQuotaURL1 = urls.get("updateVolumeQuota");
 	PortletURL renderURL2 = urls.get("blockUnBlock");
-	PortletURL accessDetailsMoreURL = urls.get("accessDetailsMore");
-	PortletURL accountInformationMoreURL = urls.get("accountInformationMore");
 	
-	// Additional URLs not in helper (custom ones)
-	PortletURL accessDetailsMore = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	accessDetailsMore.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
-	accessDetailsMore.setParameter("CMD", "accessDetailsMore"); 
-	accessDetailsMore.setWindowState(LiferayWindowState.POP_UP);
+	// Custom URLs not in helper
+	PortletURL accessDetailsMoreURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	accessDetailsMoreURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
+	accessDetailsMoreURL.setParameter("CMD", "accessDetailsMore"); 
+	accessDetailsMoreURL.setWindowState(LiferayWindowState.POP_UP);
 	
-	PortletURL accountInformationMore = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	accountInformationMore.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
-	accountInformationMore.setParameter("CMD", "accountInformationMore"); 
-	accountInformationMore.setWindowState(LiferayWindowState.POP_UP);
+	PortletURL accountInformationMoreURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	accountInformationMoreURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
+	accountInformationMoreURL.setParameter("CMD", "accountInformationMore"); 
+	accountInformationMoreURL.setWindowState(LiferayWindowState.POP_UP);
+    
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
+	String section = "Server";
+	String key = "File1";
 	
-	// Manual expiration URL
-	PortletURL manualExpirationURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	manualExpirationURL.setParameter("mvcPath", "/ase/manualexpiration_view");
-	manualExpirationURL.setParameter("userId", userId);
-	manualExpirationURL.setWindowState(LiferayWindowState.POP_UP);
+	//Scriptlet For Subscription section 
+	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+    String currencySymbol = constantsMap.get("CurrencySymbol");
+    
+	Map<String, String> creditTransferConfigMap = ConfUtil.getInstance().getKeyValues("[CreditTransfer]", "admin.conf");
 	
-	// Get subscriber state
-	SubscriberState currentState = subscriber.getState();
-	
-	// Setup action URL
-	String strutsActionPath = "";
-	actionURL.setParameter("CMD", "edit");
-	actionURL.setParameter("recId", recId);
-	
-	// Get more URLs from helper
-	PortletURL editBankURL = urls.get("editBank");
-	PortletURL editWalletURL = urls.get("editWallet");
-	PortletURL editWalletStatementURL = urls.get("editWalletStatement");
+    // Get bank and wallet URLs from helper
+    PortletURL editBankURL = urls.get("editBank");
+    PortletURL editWalletURL = urls.get("editWallet");
+    PortletURL editWalletStatementURL = urls.get("editWalletStatement");
+    
+    boolean isRewardPolicyDefine=RewardPointPoliciesLocalServiceUtil.isRewardPointPolicyDefine(subscriber.getProductIndex());
+    long maxPaymentDebt = 0;
+    double userBonusPoints = 0;
+    BillingPolicy billingPolicy =  BillingPolicyLocalServiceUtil.getBillingPolicy(Long.valueOf(subscriber.getBillingPolicyIndex()));
+	maxPaymentDebt = billingPolicy.getMaxPaymentDebt();
+    
+	// Get credit and redeem URLs from helper
 	PortletURL creditTransferURL = urls.get("creditTransfer");
 	PortletURL creditTransferHistoryURL = urls.get("creditTransferHistory");
 	PortletURL redeemURL = urls.get("redeem");
 	PortletURL redeemHistoryURL = urls.get("redeemHistory");
-	PortletURL bankTableRenderURL = urls.get("bankTableRender");
+    
+	// Custom bank table render URL
+	PortletURL bankTableRenderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	bankTableRenderURL.setParameter("mvcPath", "/360customerview/accountsummary/accountsummary_includes/subscriptionBanksTabular.jsp");
+	bankTableRenderURL.setParameter("CMD", "subscriptionBanksTabular"); 
+	bankTableRenderURL.setWindowState(LiferayWindowState.POP_UP);
+	bankTableRenderURL.setParameter("recId", recId);
+	
+	// Get bank statement URLs from helper
 	PortletURL bankStatementURL = urls.get("bankStatement");
-	PortletURL ValidityStatementURL = urls.get("validityStatement");
-	
-	// Bank table render URL (custom)
-	PortletURL bankTableRender = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	bankTableRender.setParameter("mvcPath", "/360customerview/accountsummary/accountsummary_includes/subscriptionBanksTabular.jsp");
-	bankTableRender.setParameter("CMD", "subscriptionBanksTabular"); 
-	bankTableRender.setWindowState(LiferayWindowState.POP_UP);
-	bankTableRender.setParameter("recId", recId);
-	
-	// Configuration and constants
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
-	String section = "Server";
-	String key = "File1";
-	
-	// Get configuration values
-	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
-	String currencySymbol = constantsMap.get("CurrencySymbol");
-	
-	Map<String, String> creditTransferConfigMap = ConfUtil.getInstance().getKeyValues("[CreditTransfer]", "admin.conf");
-	
-	// Billing policy and reward points
-	boolean isRewardPolicyDefine = RewardPointPoliciesLocalServiceUtil.isRewardPointPolicyDefine(subscriber.getProductIndex());
-	long maxPaymentDebt = 0;
-	double userBonusPoints = 0;
-	BillingPolicy billingPolicy = BillingPolicyLocalServiceUtil.getBillingPolicy(Long.valueOf(subscriber.getBillingPolicyIndex()));
-	maxPaymentDebt = billingPolicy.getMaxPaymentDebt();
-	
-	// Portal layout IDs for different modules
-	long plidPost = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
-	long plidValRewardStatement = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "rewardPointStatement_WAR_subscribermanagement");
-	
-	// Quick link configuration
-	boolean quickLinkEnabled = true;
-	boolean bankChartEnabled = true;
-	Map<String, String> quickLinkMap = null;
-	try {
-		quickLinkMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "QuickLinks");
-		if (!quickLinkMap.isEmpty()) {
-			quickLinkEnabled = GetterUtil.get(quickLinkMap.get("enabled"), false);
-			bankChartEnabled = GetterUtil.get(quickLinkMap.get("bankChartEnabled"), false);
-			request.setAttribute("quickLinkMap", quickLinkMap);
-		}
-	} catch (SystemException e) {
-		logger.debug("Failed to get configuration for quick links.");
+	PortletURL ValidityStatementURL = urls.get("validityStatement");				
+					
+					
+	long plidPost=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
+	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rewardPointStatement_WAR_subscribermanagement");
+	boolean quickLinkEnabled=true;
+	boolean bankChartEnabled=true;
+	Map<String, String> quickLinkMap =null;
+	try
+	{
+	    quickLinkMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "QuickLinks");
+	    if(!quickLinkMap.isEmpty())
+	    {
+	    	quickLinkEnabled=GetterUtil.get(quickLinkMap.get("enabled"), false);
+	    	bankChartEnabled=GetterUtil.get(quickLinkMap.get("bankChartEnabled"), false);
+	    	request.setAttribute("quickLinkMap", quickLinkMap);
+	    }
 	}
-	
-	// Alepo PCRF deployment check
+	catch (SystemException e)
+	{
+	    logger.debug("Failed to get configuration for quick links.");
+	}
 	boolean isAlepoPCRFDeployed = true;
-	Map<String, String> alepoDeployedSystems = null;
-	try {
-		alepoDeployedSystems = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "AlepoDeployedSystems");
-		if (!alepoDeployedSystems.isEmpty()) {
-			isAlepoPCRFDeployed = GetterUtil.get(alepoDeployedSystems.get("PCRF"), false);
-		}
-	} catch (SystemException e) {
-		logger.debug("Failed to get configuration for Alepo Deployed System.");
-	}
 	
-	// Speed configurations
+	Map<String, String> alepoDeployedSyatems = null;
+	try
+	{
+	    alepoDeployedSyatems = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "AlepoDeployedSystems");
+	    if(!alepoDeployedSyatems.isEmpty())
+	    {
+	        isAlepoPCRFDeployed = GetterUtil.get(alepoDeployedSyatems.get("PCRF"), false);
+	    }
+	}
+	catch (SystemException e)
+	{
+	    logger.debug("Failed to get configuration for Alepo Deployed System.");
+	}
 	String UpLoadSpeed = "";
 	Map<String, String> UpLoadSpeedMap = null;
-	try {
-		UpLoadSpeedMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "UpLoadSpeed");
-		if (!UpLoadSpeedMap.isEmpty()) {
-			UpLoadSpeed = GetterUtil.get(UpLoadSpeedMap.get(subscriber.getCustomField1()), "");
-			logger.info("UploadSpeed : " + UpLoadSpeed);
-		}
-	} catch (SystemException e) {
-		logger.debug("Failed to get configuration for UpLoadSpeed.");
+	try
+	{
+	    UpLoadSpeedMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "UpLoadSpeed");
+	    if(!UpLoadSpeedMap.isEmpty())
+	    {
+	        UpLoadSpeed = GetterUtil.get(UpLoadSpeedMap.get(subscriber.getCustomField1()), "");
+	        logger.info("UploadSpeed : "+UpLoadSpeed);
+	    }
 	}
-	
+	catch (SystemException e)
+	{
+	    logger.debug("Failed to get configuration for UpLoadSpeed.");
+	}
 	String DownLoadSpeed = "";
 	Map<String, String> DownLoadSpeedMap = null;
-	try {
-		DownLoadSpeedMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "DownLoadSpeed");
-		if (!DownLoadSpeedMap.isEmpty()) {
-			DownLoadSpeed = GetterUtil.get(DownLoadSpeedMap.get(subscriber.getCustomField1()), "");
-			logger.info("DownLoadSpeed : " + DownLoadSpeed);
-		}
-	} catch (SystemException e) {
-		logger.debug("Failed to get configuration for DownLoadSpeed.");
+	try
+	{
+	    DownLoadSpeedMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "DownLoadSpeed");
+	    if(!DownLoadSpeedMap.isEmpty())
+	    {
+	        DownLoadSpeed = GetterUtil.get(DownLoadSpeedMap.get(subscriber.getCustomField1()), "");
+	        logger.info("DownLoadSpeed : "+DownLoadSpeed);
+	    }
 	}
-	
-	// Check if subscriber is MBR
+	catch (SystemException e)
+	{
+	    logger.debug("Failed to get configuration for DownLoadSpeed.");
+	}                        
 	boolean isMBR = false;
-	if (subscriber != null && subscriberDetail != null) {
-		if (subscriberDetail.getIsMbr()) {
-			List<Subscriber> subscriberList = subscriber.fetchChlidSubscribers();
-			if (subscriberList != null && !subscriberList.isEmpty()) {
-				isMBR = true;
-			}
-		}
+	if(subscriber != null && subscriberDetail != null)
+	{
+	    if(subscriberDetail.getIsMbr())
+	    {
+	        List<Subscriber> subscriberList = subscriber.fetchChlidSubscribers();
+	        if(subscriberList != null && !subscriberList.isEmpty())
+	        {
+	            isMBR = true;
+	        }
+	    }
 	}
-	
-	// Calculate advance payment
 	double advancePayment = billingPolicy.isIsPrepaid()
 			? 0
 			: PaymentAllocationLocalServiceUtil.getAdvancePayment(Long.parseLong(recId));
-	
-	// Set request attributes
-	request.setAttribute("subscriberRewardPoints", SubscriberRewardPointLocalServiceUtil.getActiveRewardPoints(Long.parseLong(recId)));
+	request.setAttribute("subscriberRewardPoints", SubscriberRewardPointLocalServiceUtil.getActiveRewardPoints(Long.parseLong(recId))) ;
 	request.setAttribute("quickLinksEnabled", quickLinkEnabled);
 	request.setAttribute("bankChartEnabled", bankChartEnabled);
 	request.setAttribute(Subscriber.class.getName(), subscriber);
@@ -202,21 +206,26 @@
 	request.setAttribute("advancePayment", advancePayment);
 	request.setAttribute("_currentState", currentState.name());
 	
-	// Get switch product config
 	List<SwitchProductConfigEOP> recordList = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOPsByUserIndexAndOperationType(Long.parseLong(recId), "SWITCHPRODUCT_EOP");
 	
-	// Get remaining URLs from helper
+	// Get transaction and action URLs from helper
 	PortletURL viewTransactionsURL = urls.get("viewTransactions");
 	PortletURL revokeFinalizeUrl = urls.get("revokeFinalizeUrl");
 	PortletURL blockUnblockURL = urls.get("blockUnBlock");
 	PortletURL freezeUnFreezeURL = urls.get("freezeUnFreeze");
+
+	// Get plan and payment URLs from helper
 	PortletURL changePlanURL = urls.get("changePlan");
 	PortletURL postPaymentURL = urls.get("postPayment");
 	PortletURL generateProformaInvoiceUrl = urls.get("generateProformaInvoice");
+
+	// Get invoice, payment and adjustment URLs from helper
 	PortletURL viewInvoiceURL = urls.get("viewInvoice");
 	PortletURL viewPaymentURL = urls.get("viewPayment");
 	PortletURL balanceAdjustment = urls.get("balanceAdjustment");
 	PortletURL bankAdjustURL = urls.get("bankAdjust");
+
+	// Get EOP and voucher URLs from helper
 	PortletURL changeEOP_URL = urls.get("changeEOP");
 	PortletURL changePlanEOPInfo_URL = urls.get("changePlanEOPInfo");
 	PortletURL revokechangePlanEOP_URL = urls.get("revokeChangePlanEOP");
@@ -225,21 +234,13 @@
 	PortletURL SOSCreditURL = urls.get("SOSCredit");
 	PortletURL manageSharingURL = urls.get("manageSharing");
 	PortletURL bankValidityAdjustURL = urls.get("bankValidityAdjust");
-	PortletURL showExpiredBanks = urls.get("showExpiredBanks");
-	PortletURL recurringGift = urls.get("recurringGift");
-	PortletURL rewardPointRedeemURL = urls.get("rewardPointRedeem");
-	PortletURL rewardPointStatementURL = urls.get("rewardPointStatement");
-	PortletURL approveAccountURL = urls.get("approveAccount");
-	PortletURL approvePaymentPendingURL = urls.get("approvePaymentPending");
-	PortletURL revokeSuspendDunningURL = urls.get("revokeSuspendDunning");
-	PortletURL resumeDunningURL = urls.get("resumeDunning");
-	PortletURL removeDunningURL = urls.get("removeDunning");
-	PortletURL terminateContractURL = urls.get("terminateContract");
-	PortletURL purchaseContractURL = urls.get("purchaseContract");
-	PortletURL applyOTCChargeView = urls.get("applyOTCChargeView");
-	PortletURL listOTCCharges = urls.get("listOTCCharges");
 	
-	// View payments URL (custom - not in helper)
+	// Update changePlanEOPInfo_URL with newproductIndex
+	if (changePlanEOPInfo_URL != null) {
+		changePlanEOPInfo_URL.setParameter("productIndex", String.valueOf(newproductIndex));
+	}
+
+	// View Payments URL
 	String pNameViewPayments = "payments_WAR_ase";
 	long plidViewPayments = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, pNameViewPayments);
 	PortletURL viewPayments = PortletURLFactoryUtil.create(request, pNameViewPayments, plidViewPayments, PortletRequest.RENDER_PHASE);
@@ -248,17 +249,32 @@
 	viewPayments.setParameter("isFromCust360", "true");
 	viewPayments.setParameter("CMD", "view");
 	viewPayments.setWindowState(LiferayWindowState.POP_UP);
-	
-	// Update changePlanEOPInfo_URL with newproductIndex
-	if (changePlanEOPInfo_URL != null) {
-		changePlanEOPInfo_URL.setParameter("productIndex", String.valueOf(newproductIndex));
-	}
+
+	// Get expired banks and reward URLs from helper
+	PortletURL showExpiredBanks = urls.get("showExpiredBanks");
+	PortletURL recurringGift = urls.get("recurringGift");
+	PortletURL rewardPointRedeemURL = urls.get("rewardPointRedeem");
+	PortletURL rewardPointStatementURL = urls.get("rewardPointStatement");
+
+	// Get approval and dunning URLs from helper
+	PortletURL approveAccountURL = urls.get("approveAccount");
+	PortletURL approvePaymentPendingURL = urls.get("approvePaymentPending");
+	PortletURL revokeSuspendDunningURL = urls.get("revokeSuspendDunning");
+	PortletURL resumeDunningURL = urls.get("resumeDunning");
+	PortletURL removeDunningURL = urls.get("removeDunning");
+
+	// Get contract and OTC URLs from helper
+	PortletURL terminateContractURL = urls.get("terminateContract");
+	PortletURL purchaseContractURL = urls.get("purchaseContract");
+	PortletURL applyOTCChargeView = urls.get("applyOTCChargeView");
+	PortletURL listOTCCharges = urls.get("listOTCCharges");
 	
 	// Update terminateContractURL with contractIndex
 	if (terminateContractURL != null) {
 		terminateContractURL.setParameter("contractIndex", String.valueOf(subscriber.getContractIndex()));
 	}
 %>
+
 
 <!-- Generic Url; CMD appended to it to achieve specific functionality -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="openPageUrl">

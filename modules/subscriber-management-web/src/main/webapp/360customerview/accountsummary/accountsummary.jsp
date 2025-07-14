@@ -1,5 +1,5 @@
 <jsp:directive.include file= "360CustomerView.js.jsp"/>
-<jsp:directive.include file= "accountSummaryScriptlet_refactored.jsp"/>
+<jsp:directive.include file= "accountSummaryScriptlet.jsp"/>
 <%@page import="com.alepo.se.crm.pc.model.FreezeAccountPolicy"%>
 <%@page import="com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException"%>
 <%@page import="com.alepo.se.crm.billing.service.*"%>
