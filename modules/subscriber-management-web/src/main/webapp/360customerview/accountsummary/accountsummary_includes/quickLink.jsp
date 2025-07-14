@@ -70,8 +70,8 @@ hr{
 	</alepo-core:div>
 	<alepo-core:div class="row qk-row" dependson="resetPassword">
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/resetPassword.jsp&CMD=requestPassword&recId=<%=recId%>&subscriberId=<%=subscriber.getSubscriberId()%>&email=<%=com.liferay.portal.kernel.util.HtmlUtil.escapeURL(email)%>', 500, 300); return false;">
-				<liferay-ui:message key="RESET_PASSWORD"/>
+			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD_LINK" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/resetPassword.jsp&CMD=requestPassword&recId=<%=recId%>&subscriberId=<%=subscriber.getSubscriberId()%>&email=<%=com.liferay.portal.kernel.util.HtmlUtil.escapeURL(email)%>', 500, 300); return false;">
+				<liferay-ui:message key="RESET_PASSWORD_LINK"/>
 			</a>
 		</div>
 	</alepo-core:div>
