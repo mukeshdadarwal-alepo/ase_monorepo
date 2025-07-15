@@ -324,7 +324,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     {
         try
         {
-            SubSystems subSystemId = subSystemsPersistence.findBySubSystemId(subsystemId, CompanyThreadLocal.getCompanyId());
+            SubSystems subSystemId = subSystemsPersistence.findBySubSystemId(subsystemId, 0);
             return subSystemId.getSubSystemIndex();
         }
         catch (NoSuchSubSystemsException e)
