@@ -622,7 +622,7 @@ UPDATE sqlquery SET SQLQUERY='select DISTINCT ServicesTransactions.ServiceTransa
 
 UPDATE sqlquery SET SQLQUERY='SELECT [SELECT_CLAUSE] FROM plans p join billingpolicies bp on p.BILLINGPOLICYINDEX=bp.BILLINGPOLICYINDEX AND p.companyId=bp.companyId join locationplanmappings lpm on p.planIndex=lpm.planIndex AND p.companyId=lpm.companyId join affiliatePlans ap on p.planIndex=ap.planIndex AND p.companyId=ap.companyId left join tagsandtokens tt on p.planIndex=tt.ENTITYINDEX AND p.companyId=tt.companyId WHERE p.companyId=${CompanyId} and p.active=1 and (p.startDate is null or p.endDate is null or now() between p.startDate AND p.endDate) [WHERE_CLAUSE] group by p.planIndex, p.planName, p.allowedRoles, p.DESCRIPTION, ap.affiliateIndex' WHERE QUERYID='productdetails.list';
 
-UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE from event e join eventtype et on e.EVENTTYPE=et.EVENTTYPEID AND e.companyId=et.companyId join systemconfigurations sys on sys.CONFIGKEY=e.eventCategory and sys.CONFIGGROUP=''NotificationCategories'' left join UserNotificationPreferences unp on e.EVENTNAME=unp.EVENTNAME and unp.USERINDEX=[subscriberIndex] AND e.companyId=unp.companyId where e.isUpdatableByCustomer=1 AND e.companyId=${CompanyId} [WHERE_CLAUSE]' WHERE QUERYID='FETCH_USER_NOTIFICATION_PREFERENCES';
+UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE from event e join eventtype et on e.EVENTTYPE=et.EVENTTYPEID join systemconfigurations sys on sys.CONFIGKEY=e.eventCategory and sys.CONFIGGROUP=''NotificationCategories'' left join UserNotificationPreferences unp on e.EVENTNAME=unp.EVENTNAME and unp.USERINDEX=[subscriberIndex] AND e.companyId=unp.companyId where e.isUpdatableByCustomer=1 AND e.companyId=${CompanyId} [WHERE_CLAUSE]' WHERE QUERYID='FETCH_USER_NOTIFICATION_PREFERENCES';
 
 UPDATE sqlquery SET SQLQUERY='SELECT u.userId,u.expiryDate from users u join billingpolicies bp ON u.billingpolicyindex=bp.billingpolicyindex AND u.companyId=bp.companyId where u.accountStatus=0 and u.ExpiryDate >= now() and u.mauticid > 0 AND u.companyId=${CompanyId}' WHERE QUERYID='MAUTIC_SUBSCRIBERS.LIST';
 
@@ -753,8 +753,6 @@ UPDATE sqlquery SET SQLQUERY='SELECT [SELECT_CLAUSE] FROM ServicesTransactions S
 UPDATE sqlquery SET SQLQUERY='SELECT serviceoptionindex FROM serviceoptions WHERE FIND_IN_SET([DISCOUNTPOLICYINDEX],DISCOUNTPOLICYINDEXES) AND companyId=${CompanyId}' WHERE QUERYID='DiscountPolicyDependencyCheckOnServiceOptions';
 
 UPDATE sqlquery SET SQLQUERY='SELECT userindex FROM users WHERE FIND_IN_SET([DISCOUNTPOLICYINDEX],DISCOUNTPOLICYINDEX) AND companyId=${CompanyId}' WHERE QUERYID='DiscountPolicyDependencyCheckOnUsers';
-
-UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE FROM EventType WHERE EventType.companyId=${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID='EventType.list';
 
 UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE FROM SubscriptionsHistory sh LEFT JOIN UsersHistory uh ON sh.SubscriberId=uh.UserIndex AND sh.companyId=uh.companyId WHERE sh.companyId=${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID='SUBSCRIPTIONSHISTORY.LIST';
 
