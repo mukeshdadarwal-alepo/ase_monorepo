@@ -151,10 +151,6 @@ public class CompanyDataInitializerUtil
             {
                 processUpdateProvisioningTargetIndex();
             }
-            else if (tableName.equalsIgnoreCase("event"))
-            {
-                updateEventTypeReferences();
-            }
         }
         catch (Exception e)
         {
@@ -214,22 +210,6 @@ public class CompanyDataInitializerUtil
         catch (SystemException e)
         {
             LOGGER.error("Error updating PROVISIONINGTARGETINDEX in provisioningtargetparameters table: ", e);
-        }
-    }
-
-
-    private static void updateEventTypeReferences()
-    {
-        try
-        {
-            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.EVENT.UPDATE_EVENTTYPE_REFERENCES");
-            query = query.replace("${DEFAULT_COMPANY_ID}", String.valueOf(DEFAULT_COMPANY_ID));
-            CustomQueryLocalServiceUtil.queryExecute(query, null);
-            LOGGER.info("Successfully updated EVENTTYPE references in event table");
-        }
-        catch (SystemException e)
-        {
-            LOGGER.error("Error updating EVENTTYPE references in event table: ", e);
         }
     }
 
