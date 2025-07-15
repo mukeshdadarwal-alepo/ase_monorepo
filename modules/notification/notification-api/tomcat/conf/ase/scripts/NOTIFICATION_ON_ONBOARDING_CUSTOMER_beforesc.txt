@@ -1,10 +1,12 @@
-import org.apache.commons.lang.StringUtils;	
+import org.apache.commons.lang.StringUtils;
 import java.util.*;
 import com.alepo.notification.processors.vo.*;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.liferay.portal.kernel.log.*;
 import com.liferay.portal.kernel.dao.orm.*;
 import com.alepo.se.notification.service.NotificationServiceUtil;
@@ -161,46 +163,68 @@ if (dataItemsMap != null) {
     logger.info("DEBUG: dataItemsMap is null");
 }
 
-// Add plan information - try different key variations since productName/serviceName are null
-if (dataItemsMap != null) {
-    // Try various possible keys for plan information
-    Object productName = dataItemsMap.get("productName");
-    Object serviceName = dataItemsMap.get("serviceName");
-    Object planName = dataItemsMap.get("planName");
-    Object planId = dataItemsMap.get("planId");
-    Object productId = dataItemsMap.get("productId");
+// FETCH PLAN DETAILS USING THE SAME APPROACH AS SUBSCRIBER_WELCOME_EMAIL
+String planName = "";
+String planDescription = "";
+try {
+    String productName = recordU.getProductName();
+    logger.info("Product name from subscriber: " + productName);
 
-    logger.info("DEBUG: productName=" + productName + ", serviceName=" + serviceName + ", planName=" + planName + ", planId=" + planId + ", productId=" + productId);
+    if (StringUtils.isNotBlank(productName)) {
+        // Try to get plan details by product name
+        try {
+            Plan plan = PlanLocalServiceUtil.getPlan(productName);
+            if (plan != null) {
+                planName = StringUtils.isNotBlank(plan.getPlanName()) ? plan.getPlanName() : productName;
+                planDescription = StringUtils.isNotBlank(plan.getDescription()) ? plan.getDescription() : "Comprehensive service package";
 
-    // Try to get plan name from any available source
-    String foundPlanName = null;
-    if (productName != null && StringUtils.isNotBlank(productName.toString())) {
-        foundPlanName = productName.toString();
-        logger.info("DEBUG: Using productName as plan_name: " + foundPlanName);
-    } else if (serviceName != null && StringUtils.isNotBlank(serviceName.toString())) {
-        foundPlanName = serviceName.toString();
-        logger.info("DEBUG: Using serviceName as plan_name: " + foundPlanName);
-    } else if (planName != null && StringUtils.isNotBlank(planName.toString())) {
-        foundPlanName = planName.toString();
-        logger.info("DEBUG: Using planName as plan_name: " + foundPlanName);
-    } else if (planId != null && StringUtils.isNotBlank(planId.toString())) {
-        foundPlanName = "Plan ID: " + planId.toString();
-        logger.info("DEBUG: Using planId as plan_name: " + foundPlanName);
-    } else if (productId != null && StringUtils.isNotBlank(productId.toString())) {
-        foundPlanName = "Product ID: " + productId.toString();
-        logger.info("DEBUG: Using productId as plan_name: " + foundPlanName);
+                logger.info("Plan details fetched successfully - Name: " + planName + ", Description: " + planDescription);
+            } else {
+                // Fallback to just product name
+                planName = productName;
+                planDescription = productName + " - Comprehensive service package";
+                logger.info("Plan not found, using product name fallback: " + planName);
+            }
+        } catch (Exception planEx) {
+            logger.warn("Could not fetch plan by name, using product name: " + planEx.getMessage());
+            planName = productName;
+            planDescription = productName + " - Comprehensive service package";
+        }
     } else {
-        // Use a generic plan name as fallback
-        foundPlanName = "Standard Service Plan";
-        logger.info("DEBUG: Using fallback plan_name: " + foundPlanName);
-    }
+        // Check if plan information is in dataItemsMap
+        if (dataItemsMap != null) {
+            Object productNameObj = dataItemsMap.get("productName");
+            Object serviceNameObj = dataItemsMap.get("serviceName");
+            Object planNameObj = dataItemsMap.get("planName");
 
-    if (foundPlanName != null) {
-        dataItemsList.add(new DataItem("plan_name", foundPlanName));
-        dataItemsList.add(new DataItem("plan_description", foundPlanName + " - Comprehensive service package"));
-        logger.info("DEBUG: Added plan_name and plan_description: " + foundPlanName);
+            if (productNameObj != null && StringUtils.isNotBlank(productNameObj.toString())) {
+                planName = productNameObj.toString();
+            } else if (serviceNameObj != null && StringUtils.isNotBlank(serviceNameObj.toString())) {
+                planName = serviceNameObj.toString();
+            } else if (planNameObj != null && StringUtils.isNotBlank(planNameObj.toString())) {
+                planName = planNameObj.toString();
+            } else {
+                planName = "Standard Service Plan";
+            }
+            planDescription = planName + " - Comprehensive service package";
+            logger.info("Using plan name from dataItemsMap: " + planName);
+        } else {
+            // Use default values
+            planName = "Standard Service Plan";
+            planDescription = "Standard Service Plan - Comprehensive service package";
+            logger.info("No product name found, using default plan name");
+        }
     }
+} catch (Exception e) {
+    logger.error("Error fetching plan details: " + e.getMessage(), e);
+    planName = "Standard Service Plan";
+    planDescription = "Standard Service Plan - Comprehensive service package";
 }
+
+// Add plan information to dataItemsList
+dataItemsList.add(new DataItem("plan_name", planName));
+dataItemsList.add(new DataItem("plan_description", planDescription));
+logger.info("Added plan details to dataItemsList - Name: " + planName + ", Description: " + planDescription);
 
 // Add reset password token from pipeline output - try multiple key variations
 if (dataItemsMap != null) {
@@ -245,82 +269,75 @@ if (dataItemsMap != null) {
     logger.info("DEBUG: dataItemsMap is null - cannot get reset_password_token");
 }
 
-// Add installation details from subscriber custom fields
 if (recordU != null) {
     logger.info("DEBUG: Processing installation details from subscriber custom fields");
 
-    // Get installation method from customField1
+    // Get installation method from customField1 (now checking for "technician" or "self")
     String installationMethod = recordU.getCustomField1();
     logger.info("DEBUG: customField1 (installation method) = " + installationMethod);
 
-    // Get installation date from customField2
+    // Get installation date from customField2 (for technician) or not used for self
     String installationDate = recordU.getCustomField2();
     logger.info("DEBUG: customField2 (installation date) = " + installationDate);
 
-    // Get installation time from customField3
+    // Get installation time from customField3 (for technician) or delivery time for self
     String installationTime = recordU.getCustomField3();
-    logger.info("DEBUG: customField3 (installation time) = " + installationTime);
+    logger.info("DEBUG: customField3 (installation time/delivery time) = " + installationTime);
 
-    // Build installation details based on method
+    // Build installation details text based on method
+    String installationDetails = "";
+
     if (StringUtils.isNotBlank(installationMethod)) {
-        dataItemsList.add(new DataItem("installation_method", installationMethod.trim()));
-        logger.info("DEBUG: Added installation_method: " + installationMethod.trim());
+        if (installationMethod.trim().equalsIgnoreCase("technician")) {
+            // Format: "Installation confirmed for Jun 21, 2025 at 10:00 AM - 12:00 PM. Our Technician will call 30 minutes before arrival."
+            installationDetails = "Installation confirmed for ";
 
-        // Handle Professional Installation scenario
-        if (installationMethod.trim().equalsIgnoreCase("Professional Installation")) {
-            // For Professional Installation, show date and time if available
             if (StringUtils.isNotBlank(installationDate)) {
-                dataItemsList.add(new DataItem("installation_date", installationDate.trim()));
-                logger.info("DEBUG: Added installation_date for Professional Installation: " + installationDate.trim());
+                installationDetails += installationDate.trim();
+            } else {
+                installationDetails += "[Date to be confirmed]";
             }
 
             if (StringUtils.isNotBlank(installationTime)) {
-                dataItemsList.add(new DataItem("installation_time", installationTime.trim()));
-                logger.info("DEBUG: Added installation_time for Professional Installation: " + installationTime.trim());
+                installationDetails += " at " + installationTime.trim();
             }
 
-            // Set technician name (can be customized as needed)
-            dataItemsList.add(new DataItem("technician_name", "Professional Technician"));
+            installationDetails += ". Our Technician will call 30 minutes before arrival.";
 
-            // Set equipment details for professional installation
-            dataItemsList.add(new DataItem("equipment_details", "Fiber Optical Network Terminal (ONT), WiFi 6 Router, Ethernet cables"));
-            logger.info("DEBUG: Added professional installation equipment details");
+        } else if (installationMethod.trim().equalsIgnoreCase("self")) {
+            // Format: "Your self-install kit will arrive in 2-3 business days. Follow the included setup guide for easy installation."
+            // Use customField3 for delivery timeframe if available, otherwise default to "2-3 business days"
+            String deliveryTimeframe = "2-3 business days";
+            if (StringUtils.isNotBlank(installationTime)) {
+                deliveryTimeframe = installationTime.trim();
+            }
 
-        } else if (installationMethod.trim().equalsIgnoreCase("Self-Install Kit")) {
-            // For Self-Install Kit scenario
-            dataItemsList.add(new DataItem("installation_method", "Self-Install Kit"));
-            dataItemsList.add(new DataItem("delivery_info", "2-3 business days"));
-            dataItemsList.add(new DataItem("kit_contents", "Fiber Optical Network Terminal (ONT), WiFi 6 Router, Ethernet cables, Installation guide, Customer support contact"));
+            installationDetails = "Your self-install kit will arrive in " + deliveryTimeframe + ". Follow the included setup guide for easy installation.";
 
-            // Use generic equipment details for template compatibility
-            dataItemsList.add(new DataItem("equipment_details", "Self-Install Kit including: Fiber Optical Network Terminal (ONT), WiFi 6 Router, Ethernet cables, Installation guide, Customer support contact"));
-            dataItemsList.add(new DataItem("technician_name", "Self-Installation"));
-            dataItemsList.add(new DataItem("installation_date", "Upon kit delivery"));
-
-            logger.info("DEBUG: Added self-install kit details");
         } else {
-            // Generic installation method
-            dataItemsList.add(new DataItem("equipment_details", "Standard installation equipment"));
-            dataItemsList.add(new DataItem("technician_name", "Installation Team"));
-
+            // Generic installation method - use provided data if available
+            installationDetails = "Installation details: ";
             if (StringUtils.isNotBlank(installationDate)) {
-                dataItemsList.add(new DataItem("installation_date", installationDate.trim()));
+                installationDetails += "Date - " + installationDate.trim();
+                if (StringUtils.isNotBlank(installationTime)) {
+                    installationDetails += ", Time - " + installationTime.trim();
+                }
             } else {
-                dataItemsList.add(new DataItem("installation_date", "To be scheduled"));
+                installationDetails += "To be scheduled";
             }
-
-            logger.info("DEBUG: Added generic installation details");
         }
     } else {
-        // No installation method specified - provide default values
-        dataItemsList.add(new DataItem("installation_method", "Standard Installation"));
-        dataItemsList.add(new DataItem("equipment_details", "Standard installation equipment"));
-        dataItemsList.add(new DataItem("technician_name", "Installation Team"));
-        dataItemsList.add(new DataItem("installation_date", "To be scheduled"));
-        logger.info("DEBUG: Added default installation details - no custom fields provided");
+        // No installation method specified - provide default message
+        installationDetails = "Installation details will be provided shortly.";
     }
+
+    // Add the single installation_details field
+    dataItemsList.add(new DataItem("installation_details", installationDetails));
+    logger.info("DEBUG: Added installation_details: " + installationDetails);
+
 } else {
     logger.info("DEBUG: recordU (subscriber) is null - cannot process installation details");
+    dataItemsList.add(new DataItem("installation_details", "Installation details will be provided shortly."));
 }
 
 // Always send customer notifications regardless of affiliate status
@@ -344,95 +361,95 @@ if (StringUtils.isNotBlank(customeremail)) {
 
 // Handle affiliate-related notifications only if affiliate exists
 if(subscriberDetails.getAffiliateIndex()>0){
-	try{
-	 Affiliates affiliate=AffiliatesLocalServiceUtil.getAffiliates(Long.valueOf(subscriberDetails.getAffiliateIndex()));
-	 // Validate affiliate company ownership
-	 if (affiliate != null && affiliate.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
-	     logger.error("Affiliate " + subscriberDetails.getAffiliateIndex() + " does not belong to company " + CompanyThreadLocal.getCompanyId());
-	     resultMap.put("returnCode", "403");
-	     resultMap.put("errorMessage", "Access denied: Affiliate does not belong to current company");
-	     return resultMap;
-	 }
-	 dataItemsList.add(new DataItem("affiliatename", affiliate.getAffiliateName()));
-	 String affiliatesystemuserid=LiferayExtensionHelper.getLoggedInUserId();
-	 User affiliateSystemUser = UserLocalServiceUtil.getUser(LiferayExtensionHelper.getLoggedInUserId());
-	 String affiliateuserfirstname=affiliateSystemUser.getFirstName();
-	 String affiliateuserlastname=affiliateSystemUser.getLastName();
-	 dataItemsList.add(new DataItem("affiliateuserfirstname", affiliateuserfirstname));
-	 dataItemsList.add(new DataItem("affiliateuserlastname",  affiliateuserlastname));
-	 dataItemsList.add(new DataItem("affiliatesystemuserid",affiliatesystemuserid ));
-	 String affiliatemobile=affiliate.getPhone();
-	 String affiliateemail=affiliate.getEmail();
-	if(subscriberDetails.getMbrUserIndex()==0){
-		// Customer notifications are now handled globally above - only affiliate notifications here
-		if(subscriberDetails.getIsMbr()){
-				 eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_PUSH");
-			if (StringUtils.isNotBlank(affiliatemobile)) {
-			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_SMS");
-			   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
-				}
-			if (StringUtils.isNotBlank(affiliateemail)) {
-			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_EMAIL");
-			   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
-			}
-		}else{
-			 logger.info("individual");
-			 eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_PUSH");
-			if (StringUtils.isNotBlank(affiliatemobile)) {
-			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_SMS");
-			   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
-				}
-			if (StringUtils.isNotBlank(affiliateemail)) {
-			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_EMAIL");
-			   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
-			}
-		}
-	}else{
-	SubscriberDetail parentSubscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(parentUserIndex));
-	// Validate parent subscriber detail company ownership
-	if (parentSubscriberDetails != null && parentSubscriberDetails.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
-	    logger.error("Parent SubscriberDetail " + parentUserIndex + " does not belong to company " + CompanyThreadLocal.getCompanyId());
-	    resultMap.put("returnCode", "403");
-	    resultMap.put("errorMessage", "Access denied: Parent SubscriberDetail does not belong to current company");
-	    return resultMap;
-	}
+    try{
+     Affiliates affiliate=AffiliatesLocalServiceUtil.getAffiliates(Long.valueOf(subscriberDetails.getAffiliateIndex()));
+     // Validate affiliate company ownership
+     if (affiliate != null && affiliate.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+         logger.error("Affiliate " + subscriberDetails.getAffiliateIndex() + " does not belong to company " + CompanyThreadLocal.getCompanyId());
+         resultMap.put("returnCode", "403");
+         resultMap.put("errorMessage", "Access denied: Affiliate does not belong to current company");
+         return resultMap;
+     }
+     dataItemsList.add(new DataItem("affiliatename", affiliate.getAffiliateName()));
+     String affiliatesystemuserid=LiferayExtensionHelper.getLoggedInUserId();
+     User affiliateSystemUser = UserLocalServiceUtil.getUser(LiferayExtensionHelper.getLoggedInUserId());
+     String affiliateuserfirstname=affiliateSystemUser.getFirstName();
+     String affiliateuserlastname=affiliateSystemUser.getLastName();
+     dataItemsList.add(new DataItem("affiliateuserfirstname", affiliateuserfirstname));
+     dataItemsList.add(new DataItem("affiliateuserlastname",  affiliateuserlastname));
+     dataItemsList.add(new DataItem("affiliatesystemuserid",affiliatesystemuserid ));
+     String affiliatemobile=affiliate.getPhone();
+     String affiliateemail=affiliate.getEmail();
+    if(subscriberDetails.getMbrUserIndex()==0){
+        // Customer notifications are now handled globally above - only affiliate notifications here
+        if(subscriberDetails.getIsMbr()){
+                 eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_PUSH");
+            if (StringUtils.isNotBlank(affiliatemobile)) {
+               eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_SMS");
+               dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
+                }
+            if (StringUtils.isNotBlank(affiliateemail)) {
+               eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_EMAIL");
+               dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
+            }
+        }else{
+             logger.info("individual");
+             eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_PUSH");
+            if (StringUtils.isNotBlank(affiliatemobile)) {
+               eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_SMS");
+               dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
+                }
+            if (StringUtils.isNotBlank(affiliateemail)) {
+               eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_EMAIL");
+               dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
+            }
+        }
+    }else{
+    SubscriberDetail parentSubscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(parentUserIndex));
+    // Validate parent subscriber detail company ownership
+    if (parentSubscriberDetails != null && parentSubscriberDetails.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+        logger.error("Parent SubscriberDetail " + parentUserIndex + " does not belong to company " + CompanyThreadLocal.getCompanyId());
+        resultMap.put("returnCode", "403");
+        resultMap.put("errorMessage", "Access denied: Parent SubscriberDetail does not belong to current company");
+        return resultMap;
+    }
 
-	Subscriber parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(parentUserIndex));
-	// Validate parent subscriber company ownership
-	if (parentSubscriber != null && parentSubscriber.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
-	    logger.error("Parent Subscriber " + parentUserIndex + " does not belong to company " + CompanyThreadLocal.getCompanyId());
-	    resultMap.put("returnCode", "403");
-	    resultMap.put("errorMessage", "Access denied: Parent Subscriber does not belong to current company");
-	    return resultMap;
-	}
+    Subscriber parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(parentUserIndex));
+    // Validate parent subscriber company ownership
+    if (parentSubscriber != null && parentSubscriber.getCompanyId() != CompanyThreadLocal.getCompanyId()) {
+        logger.error("Parent Subscriber " + parentUserIndex + " does not belong to company " + CompanyThreadLocal.getCompanyId());
+        resultMap.put("returnCode", "403");
+        resultMap.put("errorMessage", "Access denied: Parent Subscriber does not belong to current company");
+        return resultMap;
+    }
 
-	String customerparentaccountid=(String) parentSubscriber.getSubscriberId();
-	String customerparentfirstname=parentSubscriberDetails.getFirstName();
-	String customerparentlastname=parentSubscriberDetails.getLastName();
-	dataItemsList.add(new DataItem("customerparentaccountid", customerparentaccountid));
-	dataItemsList.add(new DataItem("customerparentfirstname", customerparentfirstname));
-	dataItemsList.add(new DataItem("customerparentlastname", customerparentlastname));
-	// For child subscribers, send child-specific notifications
-	eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_PUSH");
-	eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_PUSH");
-	if (StringUtils.isNotBlank(affiliatemobile)) {
-		   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_SMS");
-		   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
-			}
-	if (StringUtils.isNotBlank(customermobileno)) {
-		   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_SMS");
-		   // Don't add customermobile again - already added globally
-			}
-	if (StringUtils.isNotBlank(affiliateemail)) {
-		   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_EMAIL");
-		   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
-		}
-	if (StringUtils.isNotBlank(customeremail)) {
-		   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_EMAIL");
-		   // Don't add customeremail again - already added globally
-		}
-	}
-	}catch (Exception exception) {
+    String customerparentaccountid=(String) parentSubscriber.getSubscriberId();
+    String customerparentfirstname=parentSubscriberDetails.getFirstName();
+    String customerparentlastname=parentSubscriberDetails.getLastName();
+    dataItemsList.add(new DataItem("customerparentaccountid", customerparentaccountid));
+    dataItemsList.add(new DataItem("customerparentfirstname", customerparentfirstname));
+    dataItemsList.add(new DataItem("customerparentlastname", customerparentlastname));
+    // For child subscribers, send child-specific notifications
+    eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_PUSH");
+    eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_PUSH");
+    if (StringUtils.isNotBlank(affiliatemobile)) {
+           eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_SMS");
+           dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
+            }
+    if (StringUtils.isNotBlank(customermobileno)) {
+           eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_SMS");
+           // Don't add customermobile again - already added globally
+            }
+    if (StringUtils.isNotBlank(affiliateemail)) {
+           eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_EMAIL");
+           dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
+        }
+    if (StringUtils.isNotBlank(customeremail)) {
+           eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_EMAIL");
+           // Don't add customeremail again - already added globally
+        }
+    }
+    }catch (Exception exception) {
     logger.error("Error while processing affiliate notifications ", exception);
   }
 }
@@ -445,7 +462,7 @@ DataItem[] originalDataItems = request.getDataItems();
 
 // Initialize response tracking map
 if (!resultMap.containsKey("RESPONSEDATAITEMS")) {
-	resultMap.put("RESPONSEDATAITEMS", new HashMap<String, Object>());
+    resultMap.put("RESPONSEDATAITEMS", new HashMap<String, Object>());
 }
 
 // Event triggering loop (now executes for all subscribers, not just those with affiliates)
