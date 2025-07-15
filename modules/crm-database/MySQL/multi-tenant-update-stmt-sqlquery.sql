@@ -238,7 +238,7 @@ UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USERBANKLOGHISTORY USE
 
 UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from payments left join users on payments.companyId = users.companyId AND payments.UserIndex = users.Userindex Left Join UserDetails On UserDetails.companyId = users.companyId AND UserDetails.UserIndex = users.UserIndex Left Join SystemConfigurations s On (s.configGroup = ''UserCategory'' and s.configkey = UserDetails.UserCategory and s.companyId=payments.companyId) where payments.companyId = ${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID = 'PAYMENTLOGS.LIST';
 
-UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from event, eventtype where event.companyId = eventtype.companyId AND event.eventtype = eventtype.eventtypeid and event.companyId = ${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID = 'NOTIFICATION.EVENT_LIST';
+UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from event, eventtype where event.eventtype = eventtype.eventtypeid and event.companyId = ${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID = 'NOTIFICATION.EVENT_LIST';
 
 UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from notifications where companyId = ${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID = 'NOTIFICATION.LOGS_LIST';
 
