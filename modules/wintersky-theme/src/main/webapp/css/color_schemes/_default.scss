@@ -4447,3 +4447,8 @@ body.guest-site.signed-out .flex-fill {
 .lfr-icon-menu-open,div.yui3-widget.overlay.overlay-focused{
     z-index: 900 !important;
 }
+
+.breadcrumb-link > .breadcrumb-text-truncate:hover, .breadcrumb-link > .breadcrumb-text-truncate:focus {
+    text-decoration: none  !important;
+    cursor: text  !important;
+}
