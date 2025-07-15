@@ -87,9 +87,6 @@
 		});
     });
 </script>
-<div id="ajaxLoaderBackdrop" style="display: none;">
-    <div class="loader"></div>
-</div>
 <div class="d-flex flex-column min-vh-100">
 	<#if show_control_menu!false>
         <@liferay.control_menu />
