@@ -64,7 +64,7 @@ public class CompanyAction extends GenericCRUDPortlet
 {
 
     private static final Log logger = LogFactoryUtil.getLog(CompanyAction.class);
-    private static final Long ADMIN_SUBSYSTEM_IDx = 1l;
+    private static final long ADMIN_SUBSYSTEM_IDx = 1;
     private static final String DATE_FORMAT_KEY = "admin.date.format";
     private static final String TIME_FORMAT_KEY = "admin.time.format";
     private static final String JAVASCRIPT_DATE_FORMAT_KEY = "admin.javascript.dateformat";
