@@ -143,11 +143,7 @@ public class CompanyDataInitializerUtil
             query = query.replace("${SELECT_COLUMNS}", String.join(", ", selectColumns));
             query = query.replace("${DEFAULT_COMPANY_ID}", String.valueOf(DEFAULT_COMPANY_ID));
             CustomQueryLocalServiceUtil.queryExecute(query, null);
-            if (tableName.equalsIgnoreCase("systemconfigurations"))
-            {
-                processUpdateSubsystemIndex();
-            }
-            else if (tableName.equalsIgnoreCase("provisioningtargetparameters"))
+            if (tableName.equalsIgnoreCase("provisioningtargetparameters"))
             {
                 processUpdateProvisioningTargetIndex();
             }
@@ -179,22 +175,6 @@ public class CompanyDataInitializerUtil
         catch (SystemException e)
         {
             LOGGER.error("Error activating customer view tabs: ", e);
-        }
-    }
-
-
-    private static void processUpdateSubsystemIndex()
-    {
-        try
-        {
-            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.SYSTEM_CONFIGURATIONS.UPDATE_SUBSYSTEM_INDEX");
-            query = query.replace("${DEFAULT_COMPANY_ID}", String.valueOf(DEFAULT_COMPANY_ID));
-            CustomQueryLocalServiceUtil.queryExecute(query, null);
-            LOGGER.info("Successfully updated SUBSYSTEMINDEX in systemconfigurations table");
-        }
-        catch (SystemException e)
-        {
-            LOGGER.error("Error updating SUBSYSTEMINDEX in systemconfigurations table: ", e);
         }
     }
 
