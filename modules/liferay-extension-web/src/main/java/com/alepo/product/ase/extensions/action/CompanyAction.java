@@ -64,7 +64,7 @@ public class CompanyAction extends GenericCRUDPortlet
 {
 
     private static final Log logger = LogFactoryUtil.getLog(CompanyAction.class);
-    private static final String ADMIN_SUBSYSTEM_ID = "admin";
+    private static final Long ADMIN_SUBSYSTEM_IDx = 1l;
     private static final String DATE_FORMAT_KEY = "admin.date.format";
     private static final String TIME_FORMAT_KEY = "admin.time.format";
     private static final String JAVASCRIPT_DATE_FORMAT_KEY = "admin.javascript.dateformat";
@@ -461,11 +461,10 @@ public class CompanyAction extends GenericCRUDPortlet
     {
         try
         {
-            long subSystemIndex = getAdminSubsystemIndex();
             SystemConfigurationsPK configPK = new SystemConfigurationsPK();
             configPK.setConfigGroup(group);
             configPK.setConfigKey(key);
-            configPK.setSubSystemIndex(subSystemIndex);
+            configPK.setSubSystemIndex(ADMIN_SUBSYSTEM_IDx);
             SystemConfigurations systemConfig = SystemConfigurationsLocalServiceUtil.getSystemConfigurations(configPK);
             if (!value.equals(systemConfig.getConfigValue()))
             {
@@ -481,36 +480,6 @@ public class CompanyAction extends GenericCRUDPortlet
         {
             logger.error("Failed to update system configuration (" + group + "." + key + "): " + e.getMessage(), e);
             throw e;
-        }
-    }
-
-
-    /**
-     * Gets the admin subsystem index, using a cached value if available.
-     * 
-     * @return The admin subsystem index
-     * @throws PortalException If the admin subsystem cannot be found
-     */
-    private long getAdminSubsystemIndex() throws PortalException
-    {
-        try
-        {
-            List<SubSystems> subsystems = SubSystemsLocalServiceUtil.getSubSystemses(0, SubSystemsLocalServiceUtil.getSubSystemsesCount());
-            Optional<SubSystems> adminSubsystem = subsystems.stream().filter(subsys -> ADMIN_SUBSYSTEM_ID.equalsIgnoreCase(subsys.getSubSystemId()))
-                    .findFirst();
-            if (adminSubsystem.isPresent())
-            {
-                return adminSubsystem.get().getSubSystemIndex();
-            }
-            else
-            {
-                throw new PortalException("Admin subsystem not found");
-            }
-        }
-        catch (Exception e)
-        {
-            logger.error("Failed to get admin subsystem index: " + e.getMessage(), e);
-            throw new PortalException("Error getting admin subsystem index", e);
         }
     }
 
