@@ -13214,7 +13214,7 @@ Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This conf
 				ALTER TABLE BANKINSTANCES ADD COLUMN ORIGINALBALANCE decimal(65,2) NOT NULL DEFAULT '0.00';
 				
 				-- Remove unique constraint to allow multiple instances per subscriber per bank type
-				ALTER TABLE BANKINSTANCES DROP INDEX UK_SUBSCRIPTION_BANKTYPE;
+				ALTER TABLE BANKINSTANCES DROP INDEX IF EXISTS UK_SUBSCRIPTION_BANKTYPE;
 				
 				-- Add new indexes for performance optimization
 				CREATE INDEX IDX_PRIORITY_SEARCH ON BANKINSTANCES 
@@ -13233,8 +13233,8 @@ Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This conf
 				UNIQUE (SUBSCRIPTIONINDEX, BANKTYPEINDEX);
 				
 				-- Drop performance indexes
-				DROP INDEX IDX_PRIORITY_SEARCH ON BANKINSTANCES;
-				DROP INDEX IDX_EXPIRATION_CHECK ON BANKINSTANCES;
+				DROP INDEX IF EXISTS IDX_PRIORITY_SEARCH ON BANKINSTANCES;
+				DROP INDEX IF EXISTS IDX_EXPIRATION_CHECK ON BANKINSTANCES;
 				
 				-- Remove added columns (data will be lost)
 				ALTER TABLE BANKINSTANCES DROP COLUMN PRIORITYLEVEL;
