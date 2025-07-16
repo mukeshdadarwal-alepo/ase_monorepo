@@ -13203,4 +13203,50 @@ Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This conf
 		<tagDatabase tag='11.3.6.13_16Apr2024_18:30:00' />
 	</changeSet>
 
+	<changeSet author='mangesh.sawant' id='16Jul2025_14:30:00'>
+		<comment>SA-1203: Database Schema Changes for OCS Datapass Queueing - Adding priority-based datapass queueing functionality</comment>
+		<sql>
+			<![CDATA[
+				-- Add new columns to BANKINSTANCES table for priority-based consumption
+				ALTER TABLE BANKINSTANCES ADD COLUMN PRIORITYLEVEL INT DEFAULT 999;
+				ALTER TABLE BANKINSTANCES ADD COLUMN ACTIVATIONSTATUS INT DEFAULT 1;
+				ALTER TABLE BANKINSTANCES ADD COLUMN VALIDITYDAYS INT DEFAULT 0;
+				ALTER TABLE BANKINSTANCES ADD COLUMN ORIGINALBALANCE decimal(65,2) NOT NULL DEFAULT '0.00';
+				
+				-- Remove unique constraint to allow multiple instances per subscriber per bank type
+				ALTER TABLE BANKINSTANCES DROP INDEX UK_SUBSCRIPTION_BANKTYPE;
+				
+				-- Add new indexes for performance optimization
+				CREATE INDEX IDX_PRIORITY_SEARCH ON BANKINSTANCES 
+					(SUBSCRIPTIONINDEX, ACTIVATIONSTATUS, BANKTYPEINDEX, PRIORITYLEVEL);
+				
+				-- Add index for expiration queries
+				CREATE INDEX IDX_EXPIRATION_CHECK ON BANKINSTANCES 
+					(ACTIVATIONSTATUS, VALIDITYDATE);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				-- Re-add unique constraint (only if no duplicates exist)
+				ALTER TABLE BANKINSTANCES 
+				ADD CONSTRAINT UK_SUBSCRIPTION_BANKTYPE 
+				UNIQUE (SUBSCRIPTIONINDEX, BANKTYPEINDEX);
+				
+				-- Drop performance indexes
+				DROP INDEX IDX_PRIORITY_SEARCH ON BANKINSTANCES;
+				DROP INDEX IDX_EXPIRATION_CHECK ON BANKINSTANCES;
+				
+				-- Remove added columns (data will be lost)
+				ALTER TABLE BANKINSTANCES DROP COLUMN PRIORITYLEVEL;
+				ALTER TABLE BANKINSTANCES DROP COLUMN ACTIVATIONSTATUS;
+				ALTER TABLE BANKINSTANCES DROP COLUMN VALIDITYDAYS;
+				ALTER TABLE BANKINSTANCES DROP COLUMN ORIGINALBALANCE;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mangesh.sawant' id='16Jul2025_14:30:00_tag'>
+		<tagDatabase tag='11.3.7.0_16Jul2025_14:30:00' />
+	</changeSet>
+
 </databaseChangeLog>
