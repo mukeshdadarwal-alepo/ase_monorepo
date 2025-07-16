@@ -1,5 +1,9 @@
 package com.alepo.se.automation.api;
 
+import com.alepo.se.automation.api.constants.SSOConstants;
+import com.alepo.se.automation.api.provider.SSOProvider;
+import com.alepo.se.automation.api.provider.SSOProviderFactory;
+import com.alepo.se.automation.api.util.ConfigurationUtil;
 import com.liferay.configuration.admin.web.internal.display.context.ConfigurationScopeDisplayContext;
 import com.liferay.configuration.admin.web.internal.model.ConfigurationModel;
 import com.liferay.configuration.admin.web.internal.util.ConfigurationModelRetriever;
@@ -19,211 +23,218 @@ import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.IOException;
-import java.security.ProviderException;
 import java.util.Dictionary;
-import java.util.Hashtable;
 import java.util.Map;
 
 import org.osgi.framework.Constants;
-import org.osgi.framework.InvalidSyntaxException;
 import org.osgi.service.cm.Configuration;
 import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
-@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=10"}, service = LifecycleAction.class)
-public class OpenIDConfigAction implements LifecycleAction
-{
-
-    public static Log _logger = LogFactoryUtil.getLog(OpenIDConfigAction.class);
-    private static final String PROVIDER_KEYCLOAK = "keycloak";
-    private static final String PROVIDER_OKTA = "okta";
-    //
+/**
+ * Lifecycle action that automatically configures OpenID Connect SSO settings
+ * based on portal properties during application startup.
+ */
+@Component(
+    immediate = true, 
+    property = {
+        "key=portal.instance.lifecycle.events", 
+        "service.ranking:Integer=-100"
+    }, 
+    service = LifecycleAction.class
+)
+public class OpenIDConfigAction implements LifecycleAction {
+    
+    private static final Log _log = LogFactoryUtil.getLog(OpenIDConfigAction.class);
+    
+    private static final String FACTORY_PID = "com.liferay.portal.security.sso.openid.connect.internal.configuration.OpenIdConnectProviderConfiguration";
+    
     @Reference(target = "(!(filter.visibility=*))")
     private ConfigurationModelRetriever _configurationModelRetriever;
-    //
+    
     @Reference
     private ConfigurationAdmin _configurationAdmin;
 
 
     @Override
-    public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
-    {
-        if (GetterUtil.getBoolean(PropsUtil.get("alepo.sso.enabled"), false))
-        {
-            _logger.info("'alepo.sso.enabled' is set to be true, will configure openID connect configuration ! ");
-            createOpenIDConnectConfiguration();
-            _logger.info("createOpenIDConnectConfiguration called successfully !");
-        }
-        else
-        {
-            _logger.info("'alepo.sso.enabled' is set to be false, will delete existing openID connect configuration ! ");
-            deleteOpenIDConnectConfiguration();
-            _logger.info("deleteOpenIDConnectConfiguration called successfully !");
+    public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
+        boolean ssoEnabled = GetterUtil.getBoolean(
+            PropsUtil.get(SSOConstants.SSO_ENABLED_KEY), false);
+        
+        if (ssoEnabled) {
+            _log.info("SSO is enabled, configuring OpenID Connect...");
+            if (createOpenIDConnectConfiguration()) {
+                _log.info("OpenID Connect configuration created successfully");
+            } else {
+                _log.error("Failed to create OpenID Connect configuration");
+                throw new ActionException("Failed to configure SSO");
+            }
+        } else {
+            _log.info("SSO is disabled, removing OpenID Connect configuration...");
+            if (deleteOpenIDConnectConfiguration()) {
+                _log.info("OpenID Connect configuration removed successfully");
+            }
         }
     }
 
 
-    public void createOpenIDConnectConfiguration()
-    {
-        try
-        {
-            Company company = CompanyLocalServiceUtil.getCompanyByWebId(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
+    /**
+     * Creates or updates the OpenID Connect configuration based on portal properties.
+     *
+     * @return true if successful, false otherwise
+     */
+    private boolean createOpenIDConnectConfiguration() {
+        try {
+            // Get default company for system-wide configuration
+            Company company = CompanyLocalServiceUtil.getCompanyByWebId(
+                PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
             String languageId = LanguageUtil.getLanguage().getLanguageId(company.getLocale());
-            String factoryPid = "com.liferay.portal.security.sso.openid.connect.internal.configuration.OpenIdConnectProviderConfiguration";
-            //
+            
+            // Get configuration model
             ExtendedObjectClassDefinition.Scope scope = ExtendedObjectClassDefinition.Scope.SYSTEM;
-            ConfigurationScopeDisplayContext configurationScopeDisplayContext = new ConfigurationScopeDisplayContext(scope, null);
-            Map<String, ConfigurationModel> configurationModels = _configurationModelRetriever.getConfigurationModels(languageId,
-                    configurationScopeDisplayContext.getScope(), configurationScopeDisplayContext.getScopePK());
-            //
-            ConfigurationModel configurationModel = configurationModels.get(factoryPid);
-            Configuration configuration = createOrReturnFactoryConfiguration(factoryPid);
-            configurationModel = new ConfigurationModel(configurationModel.getBundleLocation(), configurationModel.getBundleSymbolicName(),
-                    configurationModel.getClassLoader(), configuration, configurationModel.getExtendedObjectClassDefinition(),
-                    configurationModel.isFactory());
-            _logger.info(" Configuration PID :" + configuration.getPid() + " FactoryPID:" + configuration.getFactoryPid());
-            Dictionary<String, Object> configuredProperties = getConfigurationDictionary();
-            configuredProperties.put(ConfigurationAdmin.SERVICE_FACTORYPID, factoryPid);
-            configuredProperties.put(Constants.SERVICE_PID, configuration.getPid());
-            if (configurationModel.isFactory())
-            {
-                configuredProperties.put("configuration.cleaner.ignore", "true");
+            ConfigurationScopeDisplayContext context = new ConfigurationScopeDisplayContext(scope, null);
+            
+            Map<String, ConfigurationModel> configurationModels = 
+                _configurationModelRetriever.getConfigurationModels(
+                    languageId, context.getScope(), context.getScopePK());
+            
+            ConfigurationModel configModel = configurationModels.get(FACTORY_PID);
+            if (configModel == null) {
+                _log.warn("Configuration model not found for PID: " + FACTORY_PID);
             }
-            configuration.update(configuredProperties);
-            _logger.info(" OpenID connect configuration updated successfully !");
-        }
-        catch (PortalException | IOException e)
-        {
-            _logger.error(" ProviderException : " + e.getMessage());
+            
+            // Create or get existing configuration
+            Configuration configuration = ConfigurationUtil.createOrReturnFactoryConfiguration(
+                _configurationAdmin, FACTORY_PID, StringPool.QUESTION);
+            
+            if (configuration == null) {
+                _log.error("Failed to create configuration for PID: " + FACTORY_PID);
+                return false;
+            }
+            
+            if (_log.isDebugEnabled()) {
+                _log.debug("Configuration PID: " + configuration.getPid() + 
+                          ", FactoryPID: " + configuration.getFactoryPid());
+            }
+            
+            // Build and validate configuration properties
+            Dictionary<String, Object> properties = buildConfigurationDictionary();
+            if (properties == null) {
+                return false;
+            }
+            
+            // Add OSGi-specific properties
+            properties.put(ConfigurationAdmin.SERVICE_FACTORYPID, FACTORY_PID);
+            properties.put(Constants.SERVICE_PID, configuration.getPid());
+            
+            if (configModel != null && configModel.isFactory()) {
+                properties.put("configuration.cleaner.ignore", "true");
+            }
+            
+            // Update configuration
+            return ConfigurationUtil.updateConfiguration(configuration, properties);
+            
+        } catch (PortalException e) {
+            _log.error("Portal exception during SSO configuration: " + e.getMessage(), e);
+            return false;
+        } catch (Exception e) {
+            _log.error("Unexpected error during SSO configuration: " + e.getMessage(), e);
+            return false;
         }
     }
 
 
-    public void deleteOpenIDConnectConfiguration()
-    {
-        try
-        {
-            String factoryPid = "com.liferay.portal.security.sso.openid.connect.internal.configuration.OpenIdConnectProviderConfiguration";
-            Configuration configuration = returnFactoryConfiguration(factoryPid);
-            if (configuration != null)
-            {
-                configuration.delete();
-                _logger.info("OpenID connect Configuration Deleted successfully !");
+    /**
+     * Deletes the existing OpenID Connect configuration.
+     *
+     * @return true if successful or no configuration exists, false on error
+     */
+    private boolean deleteOpenIDConnectConfiguration() {
+        try {
+            Configuration configuration = ConfigurationUtil.returnFactoryConfiguration(
+                _configurationAdmin, FACTORY_PID, StringPool.QUESTION);
+            
+            if (configuration == null) {
+                if (_log.isDebugEnabled()) {
+                    _log.debug("No OpenID Connect configuration to delete");
+                }
+                return true;
             }
-        }
-        catch (Exception e)
-        {
-            _logger.error(" ProviderException : " + e.getMessage());
+            
+            return ConfigurationUtil.deleteConfiguration(configuration);
+            
+        } catch (Exception e) {
+            _log.error("Failed to delete OpenID Connect configuration: " + e.getMessage(), e);
+            return false;
         }
     }
 
 
-    private Configuration returnFactoryConfiguration(String factoryPid)
-    {
-        Configuration configuration = null;
-        try
-        {
-            Configuration[] listConfigurations = _configurationAdmin.listConfigurations("(service.factoryPid=" + factoryPid + ")");
-            if (listConfigurations != null && listConfigurations.length > 0)
-            {
-                configuration = listConfigurations[0];
-                _logger.info(" Checking existing configuration : " + configuration);
-            }
-        }
-        catch (Exception e)
-        {
-            _logger.error(" Exception : " + e.getMessage());
-        }
-        return configuration;
-    }
+    // These methods have been moved to ConfigurationUtil to eliminate duplication
 
 
-    private Configuration createOrReturnFactoryConfiguration(String factoryPid)
-    {
-        Configuration configuration = null;
-        try
-        {
-            Configuration[] listConfigurations = _configurationAdmin.listConfigurations("(service.factoryPid=" + factoryPid + ")");
-            if (listConfigurations != null && listConfigurations.length > 0)
-            {
-                configuration = listConfigurations[0];
-                _logger.info(" Updating existing configuration : " + configuration);
-            }
-            else
-            {
-                configuration = _configurationAdmin.createFactoryConfiguration(factoryPid, StringPool.QUESTION);
-                _logger.trace("Created new configuration : " + configuration);
-            }
+    /**
+     * Builds the configuration dictionary from portal properties.
+     *
+     * @return Configuration dictionary or null if validation fails
+     */
+    private Dictionary<String, Object> buildConfigurationDictionary() {
+        // Read configuration from portal properties
+        String provider = GetterUtil.getString(
+            PropsUtil.get(SSOConstants.SSO_PROVIDER_KEY), StringPool.BLANK);
+        String providerName = GetterUtil.getString(
+            PropsUtil.get(SSOConstants.SSO_PROVIDER_NAME_KEY), StringPool.BLANK);
+        String issuerURL = GetterUtil.getString(
+            PropsUtil.get(SSOConstants.SSO_ISSUER_URL_KEY), StringPool.BLANK);
+        String clientId = GetterUtil.getString(
+            PropsUtil.get(SSOConstants.SSO_CLIENT_ID_KEY), StringPool.BLANK);
+        String clientSecret = GetterUtil.getString(
+            PropsUtil.get(SSOConstants.SSO_CLIENT_SECRET_KEY), StringPool.BLANK);
+        
+        // Validate configuration
+        if (!ConfigurationUtil.validateSSOConfiguration(
+                provider, providerName, issuerURL, clientId, clientSecret)) {
+            
+            _log.error("Invalid SSO configuration in portal-ext.properties:");
+            _log.error("  " + SSOConstants.SSO_PROVIDER_KEY + " = " + 
+                      (provider.isEmpty() ? "[MISSING]" : provider));
+            _log.error("  " + SSOConstants.SSO_PROVIDER_NAME_KEY + " = " + 
+                      (providerName.isEmpty() ? "[MISSING]" : providerName));
+            _log.error("  " + SSOConstants.SSO_ISSUER_URL_KEY + " = " + 
+                      (issuerURL.isEmpty() ? "[MISSING]" : issuerURL));
+            _log.error("  " + SSOConstants.SSO_CLIENT_ID_KEY + " = " + 
+                      (clientId.isEmpty() ? "[MISSING]" : clientId));
+            _log.error("  " + SSOConstants.SSO_CLIENT_SECRET_KEY + " = " + 
+                      (clientSecret.isEmpty() ? "[MISSING]" : "[HIDDEN]"));
+            
+            return null;
         }
-        catch (IOException | InvalidSyntaxException e)
-        {
-            _logger.error(" Exception : " + e.getMessage());
+        
+        // Get provider implementation
+        SSOProvider ssoProvider = SSOProviderFactory.getProvider(provider);
+        if (ssoProvider == null) {
+            _log.error("Unsupported SSO provider: " + provider);
+            return null;
         }
-        return configuration;
-    }
-
-
-    public Dictionary<String, Object> getConfigurationDictionary()
-    {
-        Dictionary<String, Object> dictionary = new Hashtable<String, Object>();
-        try
-        {
-            //
-            String issuerURL = GetterUtil.getString(PropsUtil.get("alepo.sso.issuerURL"), StringPool.BLANK);
-            String openIdConnectClientId = GetterUtil.getString(PropsUtil.get("alepo.sso.openIdConnectClientId"), StringPool.BLANK);
-            String openIdConnectClientSecret = GetterUtil.getString(PropsUtil.get("alepo.sso.openIdConnectClientSecret"), StringPool.BLANK);
-            String providerName = GetterUtil.getString(PropsUtil.get("alepo.sso.providerName"), StringPool.BLANK);
-            String provider = GetterUtil.getString(PropsUtil.get("alepo.sso.provider"), StringPool.BLANK);
-            if (issuerURL.isBlank() || openIdConnectClientId.isBlank() || openIdConnectClientId.isBlank() || providerName.isBlank()
-                    || provider.isBlank())
-            {
-                _logger.error("Please check the following configuration properties in portal-ext.properties");
-                _logger.error(" alepo.sso.issuerURL                 = " + issuerURL);
-                _logger.error(" alepo.sso.openIdConnectClientId     = " + openIdConnectClientId);
-                _logger.error(" alepo.sso.openIdConnectClientSecret = " + openIdConnectClientSecret);
-                _logger.error(" alepo.sso.providerName              = " + providerName);
-                _logger.error(" alepo.sso.provider              = " + provider);
-                throw new ProviderException("OpenId Connect provider information is not properly configured ! ");
-            }
-            //
-            dictionary.put("openIdConnectClientId", openIdConnectClientId);
-            dictionary.put("openIdConnectClientSecret", openIdConnectClientSecret);
-            dictionary.put("providerName", providerName);
-            dictionary.put("issuerURL", issuerURL);
-            /**
-             * Added "offline_access" scope to request refresh tokens from the OpenID
-             * provider. Without this scope, the authentication flow will not return
-             * refresh tokens, which are necessary for maintaining user sessions without
-             * requiring re-authentication when access tokens expire.
-             */
-            dictionary.put("scopes", "openid email profile");
-            dictionary.put("subjectTypes", new String[]{"public"});
-            dictionary.put("tokenConnectionTimeout", 1000);
-            dictionary.put("idTokenSigningAlgValues", new String[]{"RS256"});
-            dictionary.put("discoveryEndPointCacheInMillis", 360000);
-            if (PROVIDER_KEYCLOAK.equals(provider.toLowerCase()))
-            {
-                dictionary.put("authorizationEndPoint", issuerURL + "/protocol/openid-connect/auth");
-                dictionary.put("jwksURI", issuerURL + "/protocol/openid-connect/certs");
-                dictionary.put("tokenEndPoint", issuerURL + "/protocol/openid-connect/token");
-                dictionary.put("userInfoEndPoint", issuerURL + "/protocol/openid-connect/userinfo");
-                dictionary.put("discoveryEndPoint", "");
-            }
-            else if (PROVIDER_OKTA.equals(provider.toLowerCase()))
-            {
-                dictionary.put("authorizationEndPoint", issuerURL + "/oauth2/v1/authorize");
-                dictionary.put("jwksURI", issuerURL + "/oauth2/v1/keys");
-                dictionary.put("tokenEndPoint", issuerURL + "/oauth2/v1/token");
-                dictionary.put("userInfoEndPoint", issuerURL + "/oauth2/v1/userinfo");
-                dictionary.put("discoveryEndPoint", issuerURL + "/.well-known/openid-configuration");
-            }
+        
+        // Create base configuration
+        Dictionary<String, Object> dictionary = 
+            ConfigurationUtil.createBaseConfigurationDictionary(
+                providerName, issuerURL, clientId, clientSecret);
+        
+        // Add common OpenID Connect settings
+        dictionary.put("scopes", "openid email profile");
+        dictionary.put("discoveryEndPointCacheInMillis", "360000");
+        
+        // Configure provider-specific endpoints
+        ssoProvider.configureEndpoints(dictionary, issuerURL);
+        
+        if (_log.isDebugEnabled()) {
+            _log.debug("Built configuration for provider: " + provider);
         }
-        catch (Exception e)
-        {
-            _logger.error(" ProviderException : " + e.getMessage());
-        }
+        
         return dictionary;
     }
 }
