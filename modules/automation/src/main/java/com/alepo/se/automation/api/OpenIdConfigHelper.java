@@ -86,12 +86,9 @@ public class OpenIdConfigHelper {
             }
             
             return success;
-            
-        } catch (PortalException e) {
-            _log.error("Portal exception during SSO configuration for company " + 
-                      company.getCompanyId() + ": " + e.getMessage(), e);
-            return false;
-        } catch (Exception e) {
+
+        }
+        catch (Exception e) {
             _log.error("Unexpected error during SSO configuration for company " + 
                       company.getCompanyId() + ": " + e.getMessage(), e);
             return false;
