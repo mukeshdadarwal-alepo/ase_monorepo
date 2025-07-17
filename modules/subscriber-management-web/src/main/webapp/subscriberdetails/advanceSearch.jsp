@@ -1,5 +1,14 @@
 <%@ include file="../init.jsp" %>
+<%@page import="com.liferay.portal.kernel.model.Country"%>
+<%@page import="com.liferay.portal.kernel.model.Region"%>
+<%@page import="com.liferay.portal.kernel.service.CountryLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.service.RegionServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%
+	// Set the company context for the entire page
+	long currentCompanyId = themeDisplay.getCompanyId();
+	CompanyThreadLocal.setCompanyId(currentCompanyId);
+
 	Map<Integer, Map<String, String[]>> productResultMap = (Map<Integer, Map<String, String[]>>) request.getAttribute("productResultMap");
 		
 	String ccHolderCountry = "";
@@ -47,30 +56,55 @@
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#checkAffiliateIndexValue");
 	affListURL.setParameter("affiliateELEdisplay", "#checkAffiliateIndexName");
+	
+	// Fetch countries for the current company
+	List<Country> countries = CountryLocalServiceUtil.getCompanyCountries(currentCompanyId, true);
 %>
 
 <script type="text/javascript">
-		jQuery(
-		        function () {
-		              new Liferay.DynamicSelect(
-		                    [
-		                          {
-		                                select: "<portlet:namespace/>country",
-		                                selectId: "countryId",
-		                                selectDesc: "nameCurrentValue",
-		                                selectData: Liferay.Address.getCountries
-		                          },
-		                          {
-		                                select: "<portlet:namespace/>state",
-		                                selectId: "regionId",
-		                                selectDesc: "name",
-		                                selectData: Liferay.Address.getRegions
-		                          }
-		                    ]
-		              );
-		        }
-		  );
-  
+	// Handle country change to load regions
+	$(document).ready(function() {
+		// Handle country change
+		$('#<portlet:namespace/>country').on('change', function() {
+			var countryId = $(this).val();
+			var stateSelect = $('#<portlet:namespace/>state');
+			
+			// Update hidden field with country value
+			$('#countryValue').val(countryId);
+			
+			// Clear state dropdown
+			stateSelect.empty().append('<option value="">-- Select --</option>');
+			$('#stateValue').val('');
+			
+			if (countryId && countryId !== "") {
+				// Use Liferay's region service to get regions
+				Liferay.Service(
+					'/region/get-regions',
+					{
+						countryId: parseInt(countryId)
+					},
+					function(regions) {
+						if (regions && regions.length > 0) {
+							$.each(regions, function(index, region) {
+								if (region.active) {
+									stateSelect.append(
+										'<option value="' + region.regionId + '">' +
+										region.name + '</option>'
+									);
+								}
+							});
+						}
+					}
+				);
+			}
+		});
+		
+		// Handle state change to update hidden field
+		$('#<portlet:namespace/>state').on('change', function() {
+			$('#stateValue').val($(this).val());
+		});
+	});
+	
 	jQuery(document).ready(function() 
 	{
 		// function to convert bytes to Mb
@@ -431,7 +465,12 @@
 														</select>
 													</alepo-core:div>	
 													<select name="<portlet:namespace/>country" class="bdr-right" style="min-width: 50%; max-width: 100%" id="<portlet:namespace/>country">
-												       <option value="">-- Select --</option>       
+												       <option value="">-- Select --</option>
+												       <% for (Country country : countries) { %>
+												           <option value="<%= country.getCountryId() %>">
+												               <%= country.getName(locale) %>
+												           </option>
+												       <% } %>
 												    </select>
 													<input type="hidden" name="table.userDetails.country" id="countryValue"  size="16" class="search"  searchCondition="country" /> 
 												</alepo-core:div>
@@ -445,7 +484,9 @@
 															<option value="eq">Is</option>
 														</select>
 													</alepo-core:div>	
-													<select id="<portlet:namespace/>state" class="bdr-right" style="min-width: 50%; max-width: 100%"  name="<portlet:namespace/>state"></select>
+													<select id="<portlet:namespace/>state" class="bdr-right" style="min-width: 50%; max-width: 100%"  name="<portlet:namespace/>state">
+														<option value="">-- Select --</option>
+													</select>
 													<input type="hidden" name="table.userDetails.state" id="stateValue"  size="16" class="search countryName"  searchCondition="state" />
 												</alepo-core:div>
 							</alepo-core:div>
