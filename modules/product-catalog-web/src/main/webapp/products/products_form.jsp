@@ -310,10 +310,11 @@
 								<alepo-core:div dependson="productLocation" class="row">
 									<alepo-core:select name="productLocations" multiple="multiple" class="">
 								<% 	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
-								allowedLocations.remove("All","All");															
 									for(Map.Entry<String,String> entry : allowedLocations.entrySet()) 
-									{%>	
-										<option value="<%=entry.getValue()%>"> <%=entry.getKey() %> </option>
+									{
+										boolean isSelected = "All".equals(entry.getKey()) && "0".equals(entry.getValue());
+									%>	
+										<option value="<%=entry.getValue()%>" <%= isSelected ? "selected" : "" %>> <%=entry.getKey() %> </option>
 									<%} %>
 									</alepo-core:select>
 								</alepo-core:div>
