@@ -34,4 +34,3 @@ create index IX_62A006F8 on subsystems (SubSystemId[$COLUMN_LENGTH:75$], company
 create index IX_5D1B2D3E on subsystems (companyId);
 
 create index IX_3AE44916 on systemconfigurations (ConfigGroup[$COLUMN_LENGTH:75$], SubSystemIndex, companyId);
-create index IX_EE6ED1F6 on systemconfigurations (companyId);

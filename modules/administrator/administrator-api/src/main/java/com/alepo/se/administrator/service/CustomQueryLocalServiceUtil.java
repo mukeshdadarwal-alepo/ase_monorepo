@@ -39,7 +39,6 @@ import java.util.Map;
  */
 public class CustomQueryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class CustomQueryLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.CustomQueryLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the custom query to the database. Also notifies the appropriate model
      * listeners.

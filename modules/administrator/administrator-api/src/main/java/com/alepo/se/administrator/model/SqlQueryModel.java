@@ -38,13 +38,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SqlQueryModel extends BaseModel<SqlQuery>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a sql
      * query model instance should use the {@link SqlQuery} interface instead.
      */
+
     /**
      * Returns the primary key of this sql query.
      *

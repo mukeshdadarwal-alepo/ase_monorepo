@@ -90,7 +90,6 @@ public abstract class TransactionHandlerLocalServiceBaseImpl extends BaseLocalSe
             IdentifiableOSGiService,
             TransactionHandlerLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class TransactionHandlerLocalServiceBaseImpl extends BaseLocalSe
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>TransactionHandlerLocalServiceUtil</code>.
      */
+
     /**
      * Adds the transaction handler to the database. Also notifies the appropriate model
      * listeners.

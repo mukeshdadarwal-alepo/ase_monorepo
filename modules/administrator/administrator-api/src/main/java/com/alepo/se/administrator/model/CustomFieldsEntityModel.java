@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomFieldsEntityModel extends BaseModel<CustomFieldsEntity>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface CustomFieldsEntityModel extends BaseModel<CustomFieldsEntity>, 
      * fields entity model instance should use the {@link CustomFieldsEntity} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this custom fields entity.
      *

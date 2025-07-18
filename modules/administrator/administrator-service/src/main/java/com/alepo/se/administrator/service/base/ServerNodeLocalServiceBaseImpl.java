@@ -90,7 +90,6 @@ public abstract class ServerNodeLocalServiceBaseImpl extends BaseLocalServiceImp
             IdentifiableOSGiService,
             ServerNodeLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class ServerNodeLocalServiceBaseImpl extends BaseLocalServiceImp
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>ServerNodeLocalServiceUtil</code>.
      */
+
     /**
      * Adds the server node to the database. Also notifies the appropriate model
      * listeners.

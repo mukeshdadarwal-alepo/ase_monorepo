@@ -90,7 +90,6 @@ public abstract class SubSystemsLocalServiceBaseImpl extends BaseLocalServiceImp
             IdentifiableOSGiService,
             SubSystemsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class SubSystemsLocalServiceBaseImpl extends BaseLocalServiceImp
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SubSystemsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the sub systems to the database. Also notifies the appropriate model
      * listeners.

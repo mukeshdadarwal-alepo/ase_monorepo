@@ -88,7 +88,6 @@ public abstract class LanguageResourcesLocalServiceBaseImpl extends BaseLocalSer
             IdentifiableOSGiService,
             LanguageResourcesLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -97,6 +96,7 @@ public abstract class LanguageResourcesLocalServiceBaseImpl extends BaseLocalSer
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>LanguageResourcesLocalServiceUtil</code>.
      */
+
     /**
      * Adds the language resources to the database. Also notifies the appropriate model
      * listeners.

@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class OperationsHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class OperationsHistoryLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.OperationsHistoryLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds a new OperationsHistory record to the system with the provided details. This
      * method is responsible for creating an audit trail of operations performed by users,

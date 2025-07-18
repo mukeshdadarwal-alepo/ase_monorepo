@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface LogedInTableauClientIpPersistence extends BasePersistence<LogedInTableauClientIp>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface LogedInTableauClientIpPersistence extends BasePersistence<Loged
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns the loged in tableau client ip where clientIp = &#63; and companyId = &#63;
      * or throws a <code>NoSuchLogedInTableauClientIpException</code> if it could not be

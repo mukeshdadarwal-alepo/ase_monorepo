@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PipelineBeanShellsModel extends BaseModel<PipelineBeanShells>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface PipelineBeanShellsModel extends BaseModel<PipelineBeanShells>, 
      * pipeline bean shells model instance should use the {@link PipelineBeanShells}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this pipeline bean shells.
      *

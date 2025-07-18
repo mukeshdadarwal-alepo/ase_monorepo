@@ -39,7 +39,6 @@ import java.util.Map;
  */
 public class SqlQueryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class SqlQueryLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.SqlQueryLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the sql query to the database. Also notifies the appropriate model listeners.
      *

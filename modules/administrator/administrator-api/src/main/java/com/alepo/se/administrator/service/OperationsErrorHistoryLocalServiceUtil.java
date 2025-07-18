@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class OperationsErrorHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class OperationsErrorHistoryLocalServiceUtil
      * OperationsErrorHistoryLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the operations error history to the database. Also notifies the appropriate
      * model listeners.

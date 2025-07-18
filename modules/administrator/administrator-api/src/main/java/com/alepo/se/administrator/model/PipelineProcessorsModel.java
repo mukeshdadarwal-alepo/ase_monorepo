@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PipelineProcessorsModel extends BaseModel<PipelineProcessors>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface PipelineProcessorsModel extends BaseModel<PipelineProcessors>, 
      * pipeline processors model instance should use the {@link PipelineProcessors}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this pipeline processors.
      *

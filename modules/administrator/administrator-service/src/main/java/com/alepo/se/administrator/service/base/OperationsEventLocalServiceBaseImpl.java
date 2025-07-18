@@ -90,7 +90,6 @@ public abstract class OperationsEventLocalServiceBaseImpl extends BaseLocalServi
             IdentifiableOSGiService,
             OperationsEventLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class OperationsEventLocalServiceBaseImpl extends BaseLocalServi
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>OperationsEventLocalServiceUtil</code>.
      */
+
     /**
      * Adds the operations event to the database. Also notifies the appropriate model
      * listeners.

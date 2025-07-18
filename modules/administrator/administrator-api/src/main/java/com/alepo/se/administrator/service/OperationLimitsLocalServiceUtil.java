@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class OperationLimitsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class OperationLimitsLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.OperationLimitsLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the operation limits to the database. Also notifies the appropriate model
      * listeners.

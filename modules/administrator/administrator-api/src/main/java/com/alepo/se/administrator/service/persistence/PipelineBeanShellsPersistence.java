@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PipelineBeanShellsPersistence extends BasePersistence<PipelineBeanShells>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PipelineBeanShellsPersistence extends BasePersistence<PipelineB
      * PipelineBeanShellsUtil} to access the pipeline bean shells persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the pipeline bean shellses where companyId = &#63;.
      *

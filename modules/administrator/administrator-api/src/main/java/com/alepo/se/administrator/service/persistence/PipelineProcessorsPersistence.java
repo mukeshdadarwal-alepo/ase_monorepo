@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PipelineProcessorsPersistence extends BasePersistence<PipelineProcessors>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PipelineProcessorsPersistence extends BasePersistence<PipelineP
      * PipelineProcessorsUtil} to access the pipeline processors persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the pipeline processorses where companyId = &#63;.
      *

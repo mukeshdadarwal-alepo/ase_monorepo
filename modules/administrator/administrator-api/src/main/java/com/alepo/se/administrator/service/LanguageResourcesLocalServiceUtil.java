@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class LanguageResourcesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class LanguageResourcesLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.LanguageResourcesLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the language resources to the database. Also notifies the appropriate model
      * listeners.

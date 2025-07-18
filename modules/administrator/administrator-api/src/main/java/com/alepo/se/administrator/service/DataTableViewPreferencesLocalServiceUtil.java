@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class DataTableViewPreferencesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class DataTableViewPreferencesLocalServiceUtil
      * DataTableViewPreferencesLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the data table view preferences to the database. Also notifies the appropriate
      * model listeners.

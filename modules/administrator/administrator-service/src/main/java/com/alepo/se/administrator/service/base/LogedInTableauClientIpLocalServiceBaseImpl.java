@@ -87,7 +87,6 @@ public abstract class LogedInTableauClientIpLocalServiceBaseImpl extends BaseLoc
             IdentifiableOSGiService,
             LogedInTableauClientIpLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -96,6 +95,7 @@ public abstract class LogedInTableauClientIpLocalServiceBaseImpl extends BaseLoc
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>LogedInTableauClientIpLocalServiceUtil</code>.
      */
+
     /**
      * Adds the loged in tableau client ip to the database. Also notifies the appropriate
      * model listeners.

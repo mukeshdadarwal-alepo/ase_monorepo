@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class TransactionHandlerLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class TransactionHandlerLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.TransactionHandlerLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the transaction handler to the database. Also notifies the appropriate model
      * listeners.

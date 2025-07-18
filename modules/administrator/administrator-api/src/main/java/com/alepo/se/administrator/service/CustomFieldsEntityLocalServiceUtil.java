@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class CustomFieldsEntityLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class CustomFieldsEntityLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.CustomFieldsEntityLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the custom fields entity to the database. Also notifies the appropriate model
      * listeners.

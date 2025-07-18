@@ -174,7 +174,7 @@ public class SystemConfigurationsCacheModel implements CacheModel<SystemConfigur
         disabled = objectInput.readBoolean();
         whoCanUpdate = objectInput.readInt();
         tags = objectInput.readUTF();
-        systemConfigurationsPK = new SystemConfigurationsPK(subSystemIndex, configGroup, configKey);
+        systemConfigurationsPK = new SystemConfigurationsPK(companyId, subSystemIndex, configGroup, configKey);
     }
 
 

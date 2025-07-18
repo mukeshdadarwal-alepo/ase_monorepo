@@ -91,7 +91,6 @@ public abstract class SystemConfigurationsLocalServiceBaseImpl extends BaseLocal
             IdentifiableOSGiService,
             SystemConfigurationsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -100,6 +99,7 @@ public abstract class SystemConfigurationsLocalServiceBaseImpl extends BaseLocal
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SystemConfigurationsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the system configurations to the database. Also notifies the appropriate model
      * listeners.
@@ -323,7 +323,7 @@ public abstract class SystemConfigurationsLocalServiceBaseImpl extends BaseLocal
         actionableDynamicQuery.setBaseLocalService(systemConfigurationsLocalService);
         actionableDynamicQuery.setClassLoader(getClassLoader());
         actionableDynamicQuery.setModelClass(SystemConfigurations.class);
-        actionableDynamicQuery.setPrimaryKeyPropertyName("primaryKey.subSystemIndex");
+        actionableDynamicQuery.setPrimaryKeyPropertyName("primaryKey.companyId");
         return actionableDynamicQuery;
     }
 
@@ -335,7 +335,7 @@ public abstract class SystemConfigurationsLocalServiceBaseImpl extends BaseLocal
         indexableActionableDynamicQuery.setBaseLocalService(systemConfigurationsLocalService);
         indexableActionableDynamicQuery.setClassLoader(getClassLoader());
         indexableActionableDynamicQuery.setModelClass(SystemConfigurations.class);
-        indexableActionableDynamicQuery.setPrimaryKeyPropertyName("primaryKey.subSystemIndex");
+        indexableActionableDynamicQuery.setPrimaryKeyPropertyName("primaryKey.companyId");
         return indexableActionableDynamicQuery;
     }
 
@@ -345,7 +345,7 @@ public abstract class SystemConfigurationsLocalServiceBaseImpl extends BaseLocal
         actionableDynamicQuery.setBaseLocalService(systemConfigurationsLocalService);
         actionableDynamicQuery.setClassLoader(getClassLoader());
         actionableDynamicQuery.setModelClass(SystemConfigurations.class);
-        actionableDynamicQuery.setPrimaryKeyPropertyName("primaryKey.subSystemIndex");
+        actionableDynamicQuery.setPrimaryKeyPropertyName("primaryKey.companyId");
     }
 
 

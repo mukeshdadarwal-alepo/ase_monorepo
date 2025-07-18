@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface LogedInTableauClientIpModel extends BaseModel<LogedInTableauClientIp>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface LogedInTableauClientIpModel extends BaseModel<LogedInTableauCli
      * in tableau client ip model instance should use the {@link LogedInTableauClientIp}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this loged in tableau client ip.
      *

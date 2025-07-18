@@ -13,6 +13,7 @@ package com.alepo.se.administrator.service.persistence;
 
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.io.Serializable;
 
@@ -24,6 +25,7 @@ import java.io.Serializable;
 public class SystemConfigurationsPK implements Comparable<SystemConfigurationsPK>, Serializable
 {
 
+    public long companyId;
     public long subSystemIndex;
     public String configGroup;
     public String configKey;
@@ -31,14 +33,34 @@ public class SystemConfigurationsPK implements Comparable<SystemConfigurationsPK
 
     public SystemConfigurationsPK()
     {
+        this.companyId = CompanyThreadLocal.getCompanyId();
+    }
+
+
+    public SystemConfigurationsPK(long companyId, long subSystemIndex, String configGroup, String configKey)
+    {
+        this(subSystemIndex, configGroup, configKey);
     }
 
 
     public SystemConfigurationsPK(long subSystemIndex, String configGroup, String configKey)
     {
+        this.companyId = CompanyThreadLocal.getCompanyId();
         this.subSystemIndex = subSystemIndex;
         this.configGroup = configGroup;
         this.configKey = configKey;
+    }
+
+
+    public long getCompanyId()
+    {
+        return companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        this.companyId = companyId;
     }
 
 
@@ -86,6 +108,22 @@ public class SystemConfigurationsPK implements Comparable<SystemConfigurationsPK
             return -1;
         }
         int value = 0;
+        if (companyId < pk.companyId)
+        {
+            value = -1;
+        }
+        else if (companyId > pk.companyId)
+        {
+            value = 1;
+        }
+        else
+        {
+            value = 0;
+        }
+        if (value != 0)
+        {
+            return value;
+        }
         if (subSystemIndex < pk.subSystemIndex)
         {
             value = -1;
@@ -128,7 +166,8 @@ public class SystemConfigurationsPK implements Comparable<SystemConfigurationsPK
             return false;
         }
         SystemConfigurationsPK pk = (SystemConfigurationsPK) object;
-        if ((subSystemIndex == pk.subSystemIndex) && configGroup.equals(pk.configGroup) && configKey.equals(pk.configKey))
+        if ((companyId == pk.companyId) && (subSystemIndex == pk.subSystemIndex) && configGroup.equals(pk.configGroup)
+                && configKey.equals(pk.configKey))
         {
             return true;
         }
@@ -143,6 +182,7 @@ public class SystemConfigurationsPK implements Comparable<SystemConfigurationsPK
     public int hashCode()
     {
         int hashCode = 0;
+        hashCode = HashUtil.hash(hashCode, companyId);
         hashCode = HashUtil.hash(hashCode, subSystemIndex);
         hashCode = HashUtil.hash(hashCode, configGroup);
         hashCode = HashUtil.hash(hashCode, configKey);
@@ -153,9 +193,11 @@ public class SystemConfigurationsPK implements Comparable<SystemConfigurationsPK
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append("{");
-        sb.append("subSystemIndex=");
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append(", subSystemIndex=");
         sb.append(subSystemIndex);
         sb.append(", configGroup=");
         sb.append(configGroup);

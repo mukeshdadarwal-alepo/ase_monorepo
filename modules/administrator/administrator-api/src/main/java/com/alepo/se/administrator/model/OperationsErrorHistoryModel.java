@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface OperationsErrorHistoryModel extends BaseModel<OperationsErrorHistory>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface OperationsErrorHistoryModel extends BaseModel<OperationsErrorHi
      * operations error history model instance should use the {@link
      * OperationsErrorHistory} interface instead.
      */
+
     /**
      * Returns the primary key of this operations error history.
      *

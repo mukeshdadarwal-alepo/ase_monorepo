@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.SqlQuery;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -49,10 +48,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SqlQueryLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -63,6 +61,7 @@ public interface SqlQueryLocalService extends BaseLocalService, PersistedModelLo
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
      * SqlQueryLocalServiceUtil} if injection and service tracking are not available.
      */
+
     /**
      * Adds the sql query to the database. Also notifies the appropriate model listeners.
      *

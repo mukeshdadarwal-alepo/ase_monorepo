@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PipelineOperationsModel extends BaseModel<PipelineOperations>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface PipelineOperationsModel extends BaseModel<PipelineOperations>, 
      * pipeline operations model instance should use the {@link PipelineOperations}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this pipeline operations.
      *

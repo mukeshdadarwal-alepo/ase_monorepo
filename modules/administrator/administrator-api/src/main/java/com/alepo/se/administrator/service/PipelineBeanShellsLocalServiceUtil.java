@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class PipelineBeanShellsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class PipelineBeanShellsLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.PipelineBeanShellsLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the pipeline bean shells to the database. Also notifies the appropriate model
      * listeners.

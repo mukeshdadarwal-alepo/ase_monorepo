@@ -90,7 +90,6 @@ public abstract class OperationsHistoryLocalServiceBaseImpl extends BaseLocalSer
             IdentifiableOSGiService,
             OperationsHistoryLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class OperationsHistoryLocalServiceBaseImpl extends BaseLocalSer
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>OperationsHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the operations history to the database. Also notifies the appropriate model
      * listeners.

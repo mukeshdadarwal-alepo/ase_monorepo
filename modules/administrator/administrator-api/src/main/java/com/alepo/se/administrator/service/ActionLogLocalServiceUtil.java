@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class ActionLogLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class ActionLogLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.ActionLogLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the action log to the database. Also notifies the appropriate model listeners.
      *

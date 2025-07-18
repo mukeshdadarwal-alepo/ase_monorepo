@@ -35,7 +35,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface DataTableViewPreferencesPersistence extends BasePersistence<DataTableViewPreferences>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -44,6 +43,7 @@ public interface DataTableViewPreferencesPersistence extends BasePersistence<Dat
      * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
      * this interface.
      */
+
     /**
      * Returns all the data table view preferenceses where companyId = &#63;.
      *

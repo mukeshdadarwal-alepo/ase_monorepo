@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class SubSystemsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class SubSystemsLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.SubSystemsLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the sub systems to the database. Also notifies the appropriate model
      * listeners.

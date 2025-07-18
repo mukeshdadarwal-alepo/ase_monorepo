@@ -45,13 +45,13 @@ import org.osgi.util.tracker.ServiceTracker;
  */
 public class PipelineProcessorsUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify this class directly. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
      */

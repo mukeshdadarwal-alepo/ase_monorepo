@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ActionLogModel extends BaseModel<ActionLog>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a action
      * log model instance should use the {@link ActionLog} interface instead.
      */
+
     /**
      * Returns the primary key of this action log.
      *

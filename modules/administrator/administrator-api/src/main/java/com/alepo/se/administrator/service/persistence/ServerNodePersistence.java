@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServerNodePersistence extends BasePersistence<ServerNode>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ServerNodePersistence extends BasePersistence<ServerNode>
      * ServerNodeUtil} to access the server node persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the server nodes where companyId = &#63;.
      *

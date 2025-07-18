@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SystemConfigurationsModel extends BaseModel<SystemConfigurations>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface SystemConfigurationsModel extends BaseModel<SystemConfiguration
      * configurations model instance should use the {@link SystemConfigurations} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this system configurations.
      *

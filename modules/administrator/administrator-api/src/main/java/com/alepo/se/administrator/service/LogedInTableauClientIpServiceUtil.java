@@ -24,7 +24,6 @@ package com.alepo.se.administrator.service;
  */
 public class LogedInTableauClientIpServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class LogedInTableauClientIpServiceUtil
      * <code>com.alepo.se.administrator.service.impl.LogedInTableauClientIpServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

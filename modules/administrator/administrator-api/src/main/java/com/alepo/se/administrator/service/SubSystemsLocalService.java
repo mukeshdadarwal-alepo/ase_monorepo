@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.SubSystems;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -48,10 +47,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SubSystemsLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -62,6 +60,7 @@ public interface SubSystemsLocalService extends BaseLocalService, PersistedModel
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
      * SubSystemsLocalServiceUtil} if injection and service tracking are not available.
      */
+
     /**
      * Adds the sub systems to the database. Also notifies the appropriate model
      * listeners.

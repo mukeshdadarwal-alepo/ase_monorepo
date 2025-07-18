@@ -40,7 +40,6 @@ import java.util.Map;
  */
 public class SystemConfigurationsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class SystemConfigurationsLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.SystemConfigurationsLocalServiceImpl<
      * /code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the system configurations to the database. Also notifies the appropriate model
      * listeners.

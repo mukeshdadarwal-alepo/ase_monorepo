@@ -678,7 +678,7 @@ public class SystemConfigurationsPersistenceImpl extends BasePersistenceImpl<Sys
     private static final String _FINDER_COLUMN_CONFIGGROUPANDSUBSYSTEMINDEX_CONFIGGROUP_2 = "systemConfigurations.id.configGroup = ? AND ";
     private static final String _FINDER_COLUMN_CONFIGGROUPANDSUBSYSTEMINDEX_CONFIGGROUP_3 = "(systemConfigurations.id.configGroup IS NULL OR systemConfigurations.id.configGroup = '') AND ";
     private static final String _FINDER_COLUMN_CONFIGGROUPANDSUBSYSTEMINDEX_SUBSYSTEMINDEX_2 = "systemConfigurations.id.subSystemIndex = ? AND ";
-    private static final String _FINDER_COLUMN_CONFIGGROUPANDSUBSYSTEMINDEX_COMPANYID_2 = "systemConfigurations.companyId = ?";
+    private static final String _FINDER_COLUMN_CONFIGGROUPANDSUBSYSTEMINDEX_COMPANYID_2 = "systemConfigurations.id.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
@@ -1163,7 +1163,7 @@ public class SystemConfigurationsPersistenceImpl extends BasePersistenceImpl<Sys
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "systemConfigurations.companyId = ?";
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "systemConfigurations.id.companyId = ?";
 
 
     public SystemConfigurationsPersistenceImpl()
@@ -1795,7 +1795,8 @@ public class SystemConfigurationsPersistenceImpl extends BasePersistenceImpl<Sys
     private static final Log _log = LogFactoryUtil.getLog(SystemConfigurationsPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"subSystemIndex", "configGroup", "configKey", "configValue",
             "valueType", "description", "listValue", "disabled", "whoCanUpdate"});
-    private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(new String[]{"subSystemIndex", "configGroup", "configKey"});
+    private static final Set<String> _compoundPKColumnNames = SetUtil
+            .fromArray(new String[]{"companyId", "subSystemIndex", "configGroup", "configKey"});
 
 
     @Override

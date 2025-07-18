@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SqlQueryPersistence extends BasePersistence<SqlQuery>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface SqlQueryPersistence extends BasePersistence<SqlQuery>
      * to access the sql query persistence. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the sql queries where databasetype = &#63; and companyId = &#63;.
      *

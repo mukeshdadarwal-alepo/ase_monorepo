@@ -90,7 +90,6 @@ public abstract class OperationsErrorHistoryLocalServiceBaseImpl extends BaseLoc
             IdentifiableOSGiService,
             OperationsErrorHistoryLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class OperationsErrorHistoryLocalServiceBaseImpl extends BaseLoc
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>OperationsErrorHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the operations error history to the database. Also notifies the appropriate
      * model listeners.

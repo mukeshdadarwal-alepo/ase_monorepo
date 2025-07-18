@@ -37,7 +37,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface TransactionHandlerModel extends BaseModel<TransactionHandler>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public interface TransactionHandlerModel extends BaseModel<TransactionHandler>, 
      * transaction handler model instance should use the {@link TransactionHandler}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this transaction handler.
      *

@@ -35,7 +35,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomFieldsEntityPersistence extends BasePersistence<CustomFieldsEntity>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -43,6 +42,7 @@ public interface CustomFieldsEntityPersistence extends BasePersistence<CustomFie
      * CustomFieldsEntityUtil} to access the custom fields entity persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the custom fields entities where entityName = &#63; and companyId =
      * &#63;.

@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface OperationsErrorHistoryPersistence extends BasePersistence<OperationsErrorHistory>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface OperationsErrorHistoryPersistence extends BasePersistence<Opera
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns all the operations error histories where companyId = &#63;.
      *

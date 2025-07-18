@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface OperationsHistoryPersistence extends BasePersistence<OperationsHistory>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface OperationsHistoryPersistence extends BasePersistence<Operations
      * OperationsHistoryUtil} to access the operations history persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the operations histories where userIndex = &#63; and
      * operationsEventIndex = &#63; and companyId = &#63;.
