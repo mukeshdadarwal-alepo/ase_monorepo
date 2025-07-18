@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface OperationLimitsPersistence extends BasePersistence<OperationLimits>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface OperationLimitsPersistence extends BasePersistence<OperationLim
      * OperationLimitsUtil} to access the operation limits persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the operation limitses where operationsEventIndex = &#63; and companyId
      * = &#63;.

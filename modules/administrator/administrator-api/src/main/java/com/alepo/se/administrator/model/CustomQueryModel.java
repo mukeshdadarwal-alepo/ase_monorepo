@@ -37,13 +37,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomQueryModel extends BaseModel<CustomQuery>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a custom
      * query model instance should use the {@link CustomQuery} interface instead.
      */
+
     /**
      * Returns the primary key of this custom query.
      *

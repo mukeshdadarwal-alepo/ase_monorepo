@@ -90,7 +90,6 @@ public abstract class OperationLimitsLocalServiceBaseImpl extends BaseLocalServi
             IdentifiableOSGiService,
             OperationLimitsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class OperationLimitsLocalServiceBaseImpl extends BaseLocalServi
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>OperationLimitsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the operation limits to the database. Also notifies the appropriate model
      * listeners.

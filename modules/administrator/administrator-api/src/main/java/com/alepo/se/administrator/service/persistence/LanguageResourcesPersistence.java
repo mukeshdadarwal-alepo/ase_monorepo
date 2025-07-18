@@ -35,7 +35,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface LanguageResourcesPersistence extends BasePersistence<LanguageResources>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -43,6 +42,7 @@ public interface LanguageResourcesPersistence extends BasePersistence<LanguageRe
      * LanguageResourcesUtil} to access the language resources persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Caches the language resources in the entity cache if it is enabled.
      *

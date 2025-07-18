@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class OperationsEventLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class OperationsEventLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.OperationsEventLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the operations event to the database. Also notifies the appropriate model
      * listeners.

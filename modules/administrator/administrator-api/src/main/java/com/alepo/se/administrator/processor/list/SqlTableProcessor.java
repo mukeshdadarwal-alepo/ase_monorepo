@@ -559,7 +559,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             {
                                 logger_.error("Database Type: " + DBManagerUtil.getDB().getDBType().getName() + " Not Supported");
                             }
-                            if(StringUtils.isEmpty(actualValue))
+                            if (StringUtils.isEmpty(actualValue))
                             {
                                 continue;
                             }

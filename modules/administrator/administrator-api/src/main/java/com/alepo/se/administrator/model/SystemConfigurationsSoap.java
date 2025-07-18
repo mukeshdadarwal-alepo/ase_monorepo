@@ -96,12 +96,13 @@ public class SystemConfigurationsSoap implements Serializable
 
     public SystemConfigurationsPK getPrimaryKey()
     {
-        return new SystemConfigurationsPK(_subSystemIndex, _configGroup, _configKey);
+        return new SystemConfigurationsPK(_companyId, _subSystemIndex, _configGroup, _configKey);
     }
 
 
     public void setPrimaryKey(SystemConfigurationsPK pk)
     {
+        setCompanyId(pk.companyId);
         setSubSystemIndex(pk.subSystemIndex);
         setConfigGroup(pk.configGroup);
         setConfigKey(pk.configKey);

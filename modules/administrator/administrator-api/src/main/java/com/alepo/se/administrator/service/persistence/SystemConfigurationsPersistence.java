@@ -35,7 +35,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SystemConfigurationsPersistence extends BasePersistence<SystemConfigurations>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -43,6 +42,7 @@ public interface SystemConfigurationsPersistence extends BasePersistence<SystemC
      * SystemConfigurationsUtil} to access the system configurations persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the system configurationses where configGroup = &#63; and
      * subSystemIndex = &#63; and companyId = &#63;.

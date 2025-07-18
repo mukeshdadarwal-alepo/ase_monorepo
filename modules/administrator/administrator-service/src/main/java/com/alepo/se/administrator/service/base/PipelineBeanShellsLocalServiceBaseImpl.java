@@ -90,7 +90,6 @@ public abstract class PipelineBeanShellsLocalServiceBaseImpl extends BaseLocalSe
             IdentifiableOSGiService,
             PipelineBeanShellsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class PipelineBeanShellsLocalServiceBaseImpl extends BaseLocalSe
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>PipelineBeanShellsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the pipeline bean shells to the database. Also notifies the appropriate model
      * listeners.

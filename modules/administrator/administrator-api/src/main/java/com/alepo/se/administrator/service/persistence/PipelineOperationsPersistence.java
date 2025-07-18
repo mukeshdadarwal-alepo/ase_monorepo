@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PipelineOperationsPersistence extends BasePersistence<PipelineOperations>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PipelineOperationsPersistence extends BasePersistence<PipelineO
      * PipelineOperationsUtil} to access the pipeline operations persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the pipeline operations where operationName = &#63; and companyId = &#63;
      * or throws a <code>NoSuchPipelineOperationsException</code> if it could not be

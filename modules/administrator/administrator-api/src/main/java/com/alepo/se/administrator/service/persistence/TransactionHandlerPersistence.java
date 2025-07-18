@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface TransactionHandlerPersistence extends BasePersistence<TransactionHandler>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface TransactionHandlerPersistence extends BasePersistence<Transacti
      * TransactionHandlerUtil} to access the transaction handler persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Caches the transaction handler in the entity cache if it is enabled.
      *

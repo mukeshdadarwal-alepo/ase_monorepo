@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface DataTableViewPreferencesModel extends BaseModel<DataTableViewPreferences>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface DataTableViewPreferencesModel extends BaseModel<DataTableViewPr
      * table view preferences model instance should use the {@link
      * DataTableViewPreferences} interface instead.
      */
+
     /**
      * Returns the primary key of this data table view preferences.
      *

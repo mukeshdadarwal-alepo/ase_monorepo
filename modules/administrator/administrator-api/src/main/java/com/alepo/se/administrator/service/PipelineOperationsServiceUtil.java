@@ -24,7 +24,6 @@ package com.alepo.se.administrator.service;
  */
 public class PipelineOperationsServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class PipelineOperationsServiceUtil
      * <code>com.alepo.se.administrator.service.impl.PipelineOperationsServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

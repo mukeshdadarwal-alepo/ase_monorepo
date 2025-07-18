@@ -52,10 +52,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface TransactionHandlerLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -67,6 +66,7 @@ public interface TransactionHandlerLocalService extends BaseLocalService, Persis
      * TransactionHandlerLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds the transaction handler to the database. Also notifies the appropriate model
      * listeners.

@@ -90,7 +90,6 @@ public abstract class PipelineOperationsLocalServiceBaseImpl extends BaseLocalSe
             IdentifiableOSGiService,
             PipelineOperationsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class PipelineOperationsLocalServiceBaseImpl extends BaseLocalSe
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>PipelineOperationsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the pipeline operations to the database. Also notifies the appropriate model
      * listeners.

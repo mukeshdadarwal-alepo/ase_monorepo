@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface OperationsEventModel extends BaseModel<OperationsEvent>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface OperationsEventModel extends BaseModel<OperationsEvent>, Sharde
      * operations event model instance should use the {@link OperationsEvent} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this operations event.
      *

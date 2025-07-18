@@ -86,7 +86,6 @@ import org.osgi.service.component.annotations.Reference;
  */
 public abstract class ActionLogLocalServiceBaseImpl extends BaseLocalServiceImpl implements ActionLogLocalService, AopService, IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -95,6 +94,7 @@ public abstract class ActionLogLocalServiceBaseImpl extends BaseLocalServiceImpl
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>ActionLogLocalServiceUtil</code>.
      */
+
     /**
      * Adds the action log to the database. Also notifies the appropriate model listeners.
      *

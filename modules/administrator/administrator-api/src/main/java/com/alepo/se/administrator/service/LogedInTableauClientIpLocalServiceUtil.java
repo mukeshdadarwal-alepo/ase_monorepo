@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class LogedInTableauClientIpLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class LogedInTableauClientIpLocalServiceUtil
      * LogedInTableauClientIpLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the loged in tableau client ip to the database. Also notifies the appropriate
      * model listeners.

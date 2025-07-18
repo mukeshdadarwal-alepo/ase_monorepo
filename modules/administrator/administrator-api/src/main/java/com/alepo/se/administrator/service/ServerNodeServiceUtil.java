@@ -24,7 +24,6 @@ package com.alepo.se.administrator.service;
  */
 public class ServerNodeServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class ServerNodeServiceUtil
      * <code>com.alepo.se.administrator.service.impl.ServerNodeServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

@@ -86,7 +86,6 @@ import org.osgi.service.component.annotations.Reference;
  */
 public abstract class SqlQueryLocalServiceBaseImpl extends BaseLocalServiceImpl implements AopService, IdentifiableOSGiService, SqlQueryLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -95,6 +94,7 @@ public abstract class SqlQueryLocalServiceBaseImpl extends BaseLocalServiceImpl 
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SqlQueryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the sql query to the database. Also notifies the appropriate model listeners.
      *

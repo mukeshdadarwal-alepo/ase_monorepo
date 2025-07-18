@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.OperationsHistory;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -48,10 +47,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface OperationsHistoryLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -63,6 +61,7 @@ public interface OperationsHistoryLocalService extends BaseLocalService, Persist
      * OperationsHistoryLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds a new OperationsHistory record to the system with the provided details. This
      * method is responsible for creating an audit trail of operations performed by users,

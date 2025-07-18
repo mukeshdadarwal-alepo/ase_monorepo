@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class PipelineOperationsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class PipelineOperationsLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.PipelineOperationsLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the pipeline operations to the database. Also notifies the appropriate model
      * listeners.

@@ -49,10 +49,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface OperationsEventLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -64,6 +63,7 @@ public interface OperationsEventLocalService extends BaseLocalService, Persisted
      * OperationsEventLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds the operations event to the database. Also notifies the appropriate model
      * listeners.

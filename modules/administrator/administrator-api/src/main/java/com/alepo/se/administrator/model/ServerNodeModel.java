@@ -38,13 +38,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServerNodeModel extends BaseModel<ServerNode>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a server
      * node model instance should use the {@link ServerNode} interface instead.
      */
+
     /**
      * Returns the primary key of this server node.
      *

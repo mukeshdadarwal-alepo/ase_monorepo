@@ -83,10 +83,10 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
         TABLE_COLUMNS_MAP.put("WhoCanUpdate", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("tags", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table systemconfigurations (companyId LONG,SubSystemIndex LONG not null,ConfigGroup VARCHAR(75) not null,ConfigKey VARCHAR(75) not null,ConfigValue VARCHAR(75) null,ValueType VARCHAR(75) null,Description VARCHAR(75) null,ListValue VARCHAR(75) null,Disabled BOOLEAN,WhoCanUpdate INTEGER,tags VARCHAR(75) null,primary key (SubSystemIndex, ConfigGroup, ConfigKey))";
+    public static final String TABLE_SQL_CREATE = "create table systemconfigurations (companyId LONG not null,SubSystemIndex LONG not null,ConfigGroup VARCHAR(75) not null,ConfigKey VARCHAR(75) not null,ConfigValue VARCHAR(75) null,ValueType VARCHAR(75) null,Description VARCHAR(75) null,ListValue VARCHAR(75) null,Disabled BOOLEAN,WhoCanUpdate INTEGER,tags VARCHAR(75) null,primary key (companyId, SubSystemIndex, ConfigGroup, ConfigKey))";
     public static final String TABLE_SQL_DROP = "drop table systemconfigurations";
-    public static final String ORDER_BY_JPQL = " ORDER BY systemConfigurations.id.subSystemIndex ASC, systemConfigurations.id.configGroup ASC, systemConfigurations.id.configKey ASC";
-    public static final String ORDER_BY_SQL = " ORDER BY systemconfigurations.SubSystemIndex ASC, systemconfigurations.ConfigGroup ASC, systemconfigurations.ConfigKey ASC";
+    public static final String ORDER_BY_JPQL = " ORDER BY systemConfigurations.id.companyId ASC, systemConfigurations.id.subSystemIndex ASC, systemConfigurations.id.configGroup ASC, systemConfigurations.id.configKey ASC";
+    public static final String ORDER_BY_SQL = " ORDER BY systemconfigurations.companyId ASC, systemconfigurations.SubSystemIndex ASC, systemconfigurations.ConfigGroup ASC, systemconfigurations.ConfigKey ASC";
     public static final String DATA_SOURCE = "liferayDataSource";
     public static final String SESSION_FACTORY = "liferaySessionFactory";
     public static final String TX_MANAGER = "liferayTransactionManager";
@@ -138,13 +138,14 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
     @Override
     public SystemConfigurationsPK getPrimaryKey()
     {
-        return new SystemConfigurationsPK(_subSystemIndex, _configGroup, _configKey);
+        return new SystemConfigurationsPK(_companyId, _subSystemIndex, _configGroup, _configKey);
     }
 
 
     @Override
     public void setPrimaryKey(SystemConfigurationsPK primaryKey)
     {
+        setCompanyId(primaryKey.companyId);
         setSubSystemIndex(primaryKey.subSystemIndex);
         setConfigGroup(primaryKey.configGroup);
         setConfigKey(primaryKey.configKey);
@@ -154,7 +155,7 @@ public class SystemConfigurationsModelImpl extends BaseModelImpl<SystemConfigura
     @Override
     public Serializable getPrimaryKeyObj()
     {
-        return new SystemConfigurationsPK(_subSystemIndex, _configGroup, _configKey);
+        return new SystemConfigurationsPK(_companyId, _subSystemIndex, _configGroup, _configKey);
     }
 
 

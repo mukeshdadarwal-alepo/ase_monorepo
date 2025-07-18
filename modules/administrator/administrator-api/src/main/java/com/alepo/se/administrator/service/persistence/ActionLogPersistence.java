@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ActionLogPersistence extends BasePersistence<ActionLog>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ActionLogPersistence extends BasePersistence<ActionLog>
      * to access the action log persistence. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the action logs where companyId = &#63;.
      *

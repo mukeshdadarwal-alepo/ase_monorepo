@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubSystemsPersistence extends BasePersistence<SubSystems>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface SubSystemsPersistence extends BasePersistence<SubSystems>
      * SubSystemsUtil} to access the sub systems persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the sub systems where subSystemId = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubSystemsException</code> if it could not be found.

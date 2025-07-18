@@ -38,13 +38,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubSystemsModel extends BaseModel<SubSystems>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a sub
      * systems model instance should use the {@link SubSystems} interface instead.
      */
+
     /**
      * Returns the primary key of this sub systems.
      *

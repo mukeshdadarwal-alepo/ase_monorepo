@@ -28,7 +28,7 @@ public class SystemConfigurationsTable extends BaseTable<SystemConfigurationsTab
 {
 
     public static final SystemConfigurationsTable INSTANCE = new SystemConfigurationsTable();
-    public final Column<SystemConfigurationsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+    public final Column<SystemConfigurationsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SystemConfigurationsTable, Long> subSystemIndex = createColumn("SubSystemIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<SystemConfigurationsTable, String> configGroup = createColumn("ConfigGroup", String.class, Types.VARCHAR,

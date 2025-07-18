@@ -80,6 +80,7 @@ public class GenericPortlet extends MVCPortlet
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
     String[] pKeys;
 
+
     /**
      * Processes the given action request and updates the action response accordingly.
      * This method is responsible for handling action requests within the portlet's action

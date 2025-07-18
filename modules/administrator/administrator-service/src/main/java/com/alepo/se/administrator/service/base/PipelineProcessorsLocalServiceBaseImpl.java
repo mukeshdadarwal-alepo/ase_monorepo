@@ -90,7 +90,6 @@ public abstract class PipelineProcessorsLocalServiceBaseImpl extends BaseLocalSe
             IdentifiableOSGiService,
             PipelineProcessorsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -99,6 +98,7 @@ public abstract class PipelineProcessorsLocalServiceBaseImpl extends BaseLocalSe
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>PipelineProcessorsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the pipeline processors to the database. Also notifies the appropriate model
      * listeners.

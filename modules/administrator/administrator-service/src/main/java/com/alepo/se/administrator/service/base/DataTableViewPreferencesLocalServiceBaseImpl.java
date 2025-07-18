@@ -91,7 +91,6 @@ public abstract class DataTableViewPreferencesLocalServiceBaseImpl extends BaseL
             DataTableViewPreferencesLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -100,6 +99,7 @@ public abstract class DataTableViewPreferencesLocalServiceBaseImpl extends BaseL
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>DataTableViewPreferencesLocalServiceUtil</code>.
      */
+
     /**
      * Adds the data table view preferences to the database. Also notifies the appropriate
      * model listeners.

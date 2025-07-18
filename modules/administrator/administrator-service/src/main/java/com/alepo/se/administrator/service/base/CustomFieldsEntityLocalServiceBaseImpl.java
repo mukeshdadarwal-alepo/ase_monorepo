@@ -91,7 +91,6 @@ public abstract class CustomFieldsEntityLocalServiceBaseImpl extends BaseLocalSe
             CustomFieldsEntityLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -100,6 +99,7 @@ public abstract class CustomFieldsEntityLocalServiceBaseImpl extends BaseLocalSe
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>CustomFieldsEntityLocalServiceUtil</code>.
      */
+
     /**
      * Adds the custom fields entity to the database. Also notifies the appropriate model
      * listeners.

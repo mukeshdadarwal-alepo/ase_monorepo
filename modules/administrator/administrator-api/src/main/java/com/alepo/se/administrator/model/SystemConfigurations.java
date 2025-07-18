@@ -40,6 +40,29 @@ public interface SystemConfigurations extends PersistedModel, SystemConfiguratio
      * rerun ServiceBuilder to automatically copy the method declarations to this
      * interface.
      */
+    public static final Accessor<SystemConfigurations, Long> COMPANY_ID_ACCESSOR = new Accessor<SystemConfigurations, Long>()
+    {
+
+        @Override
+        public Long get(SystemConfigurations systemConfigurations)
+        {
+            return systemConfigurations.getCompanyId();
+        }
+
+
+        @Override
+        public Class<Long> getAttributeClass()
+        {
+            return Long.class;
+        }
+
+
+        @Override
+        public Class<SystemConfigurations> getTypeClass()
+        {
+            return SystemConfigurations.class;
+        }
+    };
     public static final Accessor<SystemConfigurations, Long> SUB_SYSTEM_INDEX_ACCESSOR = new Accessor<SystemConfigurations, Long>()
     {
 

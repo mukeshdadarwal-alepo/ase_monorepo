@@ -11,8 +11,6 @@
  */
 package com.alepo.se.administrator.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.jsonwebservice.JSONWebService;
@@ -36,10 +34,9 @@ import org.osgi.annotation.versioning.ProviderType;
 @AccessControlled
 @JSONWebService
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SqlQueryService extends BaseService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -50,6 +47,7 @@ public interface SqlQueryService extends BaseService
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link SqlQueryServiceUtil}
      * if injection and service tracking are not available.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

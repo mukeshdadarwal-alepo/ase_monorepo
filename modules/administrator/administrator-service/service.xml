@@ -157,7 +157,7 @@
 	<!-- SystemConfigurations -->
 	<entity name="SystemConfigurations" table="systemconfigurations"
 		local-service="true" cache-enabled="true" remote-service="false">
-		<column name="companyId" type="long"/>
+		<column name="companyId" type="long" primary="true"/>
 		<column name="subSystemIndex" type="long" primary="true"
 			db-name="SubSystemIndex"></column>
 		<column name="configGroup" type="String" primary="true"

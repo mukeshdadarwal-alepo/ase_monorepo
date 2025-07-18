@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class ServerNodeLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class ServerNodeLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.ServerNodeLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the server node to the database. Also notifies the appropriate model
      * listeners.

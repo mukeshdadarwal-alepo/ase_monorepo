@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class PipelineProcessorsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class PipelineProcessorsLocalServiceUtil
      * <code>com.alepo.se.administrator.service.impl.PipelineProcessorsLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the pipeline processors to the database. Also notifies the appropriate model
      * listeners.

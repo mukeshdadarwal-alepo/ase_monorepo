@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface OperationsEventPersistence extends BasePersistence<OperationsEvent>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface OperationsEventPersistence extends BasePersistence<OperationsEv
      * OperationsEventUtil} to access the operations event persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the operations event where commandName = &#63; and companyId = &#63; or
      * throws a <code>NoSuchOperationsEventException</code> if it could not be found.

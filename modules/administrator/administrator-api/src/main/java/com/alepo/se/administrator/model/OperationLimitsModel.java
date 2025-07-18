@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface OperationLimitsModel extends BaseModel<OperationLimits>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface OperationLimitsModel extends BaseModel<OperationLimits>, Sharde
      * operation limits model instance should use the {@link OperationLimits} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this operation limits.
      *

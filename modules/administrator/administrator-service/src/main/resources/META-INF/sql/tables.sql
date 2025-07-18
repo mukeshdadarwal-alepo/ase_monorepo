@@ -175,7 +175,7 @@ create table subsystems (
 );
 
 create table systemconfigurations (
-	companyId LONG,
+	companyId LONG not null,
 	SubSystemIndex LONG not null,
 	ConfigGroup VARCHAR(75) not null,
 	ConfigKey VARCHAR(75) not null,
@@ -186,5 +186,5 @@ create table systemconfigurations (
 	Disabled BOOLEAN,
 	WhoCanUpdate INTEGER,
 	tags VARCHAR(75) null,
-	primary key (SubSystemIndex, ConfigGroup, ConfigKey)
+	primary key (companyId, SubSystemIndex, ConfigGroup, ConfigKey)
 );

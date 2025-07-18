@@ -24,7 +24,6 @@ package com.alepo.se.administrator.service;
  */
 public class PipelineBeanShellsServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class PipelineBeanShellsServiceUtil
      * <code>com.alepo.se.administrator.service.impl.PipelineBeanShellsServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *
