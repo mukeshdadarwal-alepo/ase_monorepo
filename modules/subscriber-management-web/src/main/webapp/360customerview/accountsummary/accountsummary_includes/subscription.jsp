@@ -190,6 +190,7 @@
 			</div>
 		</alepo-core:div>
 	</c:if>
+	<% if(GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false) ) {  %>
 	<alepo-core:div class="">
 		<alepo-core:div class="customer360card usagebalanceCard pb-2 mb-3" id="block4" dependson="subscriptionInformation">
 			<div class="customer-card-header ">
@@ -282,6 +283,7 @@
 						<%@ include file="subscriptionBanksTabular.jsp"%>
 					</c:if>
 				</alepo-core:div>
-			</div>	
+			</div>
 		</alepo-core:div>
 	</alepo-core:div>
+	<%} %>

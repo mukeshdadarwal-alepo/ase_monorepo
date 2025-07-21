@@ -10,18 +10,18 @@
 	CompanyThreadLocal.setCompanyId(currentCompanyId);
 
 	Map<Integer, Map<String, String[]>> productResultMap = (Map<Integer, Map<String, String[]>>) request.getAttribute("productResultMap");
-		
+
 	String ccHolderCountry = "";
 	String ccHolderState = "";
 	String selectedCountry = "";
-	String selectedState = "";	
+	String selectedState = "";
 
 	String tabsNameString = "";
-	
+
 	    tabsNameString = "BILLING_ADDRESS";
-	
-	    
-	
+
+
+
 	    if(StringUtils.isEmpty(tabsNameString))
 	    {
 	    	tabsNameString = "ACCOUNT_DETAILS";
@@ -30,7 +30,7 @@
 	    {
 	        tabsNameString += ",ACCOUNT_DETAILS";
 	    }
-		
+
 		boolean isViewEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
 		boolean enableAffiliateSearch = false;
 		boolean isExternalAffiliate = false;
@@ -39,20 +39,20 @@
 		{
 			enableAffiliateSearch = true;
 		}else if(isViewEnabled)
-		{			
+		{
 			loggedInAffiliateIndex = Integer.parseInt((sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) + ""));
 			isExternalAffiliate =AffiliatesLocalServiceUtil.getAffiliates((long) loggedInAffiliateIndex).getPartnerType() == 3 ? true:false;
 			if(!isExternalAffiliate)
 			{
 				enableAffiliateSearch = true;
 			}
-		}		
+		}
 
-		
+
 
 	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	affListURL.setParameter("mvcPath", "/subscriberdetails/affiliates_popup.jsp");
-	affListURL.setParameter("CMD", "affiliateList");	
+	affListURL.setParameter("CMD", "affiliateList");
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#checkAffiliateIndexValue");
 	affListURL.setParameter("affiliateELEdisplay", "#checkAffiliateIndexName");
@@ -108,16 +108,16 @@
 	jQuery(document).ready(function() 
 	{
 		// function to convert bytes to Mb
-		$('#input_fromUserKBBank').keyup(function() 
+		$('#input_fromUserKBBank').keyup(function()
 		{
-			if($('#input_fromUserKBBank').val() != "" || $('#input_fromUserKBBank').val() != null) 
+			if($('#input_fromUserKBBank').val() != "" || $('#input_fromUserKBBank').val() != null)
 			{
 		  		var fromUserMBBank = parseInt($('#input_fromUserKBBank').val()) * 1024 * 1024;
 		  		if(isNaN(fromUserMBBank))
 		  		{
 			  		$('#fromUserKBBank').val("");
 		  		}
-		  		else 
+		  		else
 		  		{
 		  			$('#fromUserKBBank').val(fromUserMBBank);
 		  		}
@@ -127,9 +127,9 @@
 				$('#fromUserKBBank').val("");
 			}
 		});
-	
+
 		// function to convert bytes to Mb
-		$('#input_toUserKBBank').keyup(function() 
+		$('#input_toUserKBBank').keyup(function()
 		{
 			if($('#input_toUserKBBank').val() != "" || $('#input_toUserKBBank').val() != null)
 			{
@@ -148,14 +148,14 @@
 		  		$('#toUserKBBank').val("");
 			}
 		});
-	
+
 		// function to convert time to hours
-		$('#input_fromUserTimeBank').keyup(function() 
+		$('#input_fromUserTimeBank').keyup(function()
 		{
 			if($('#input_fromUserTimeBank').val() != "" || $('#input_fromUserTimeBank').val() != null)
 			{
 		  		var hourBank = parseInt($('#input_fromUserTimeBank').val()) * 60 * 60;
-		  		if(isNaN(hourBank)) 
+		  		if(isNaN(hourBank))
 		  		{
 		  			$('#fromUserTimeBank').val("");
 		  		}
@@ -169,11 +169,11 @@
 		  		$('#fromUserTimeBank').val("");
 			}
 		});
-	
+
 		// function to convert time to hours
-		$('#input_toUserTimeBank').keyup(function() 
+		$('#input_toUserTimeBank').keyup(function()
 		{
-			if($('#input_toUserTimeBank').val() != "" || $('#input_toUserTimeBank').val() != null) 
+			if($('#input_toUserTimeBank').val() != "" || $('#input_toUserTimeBank').val() != null)
 			{
 		  		var hourBank = parseInt($('#input_toUserTimeBank').val()) * 60 * 60;
 		  		if(isNaN(hourBank))
@@ -203,7 +203,7 @@
                <label>
                   <liferay-ui:message key="USER_ID" />
                </label>
-               <br> 
+               <br>
                <div class="form-group search-field-group input-group ">
                   <div class="input-group-prepend">
                      <select id="userId" class="search-condition-select form-control">
@@ -221,7 +221,7 @@
                <label>
                   <liferay-ui:message key="MOBILE" />
                </label>
-               <br> 
+               <br>
                <div class="form-group search-field-group input-group ">
                   <div class="input-group-prepend">
                      <select id="mobile" class="search-condition-select form-control">
@@ -239,7 +239,7 @@
                <label>
                   <liferay-ui:message key="USER_ACTIVE" />
                </label>
-               <br> 
+               <br>
                <select class="search" name="table.users.userActive" searchCondition="userActive" >
                   <option value="" >Both</option>
                   <option value="1" >Active</option>
@@ -252,7 +252,7 @@
                <label>
                   <liferay-ui:message key="FIRST_NAME" />
                </label>
-               <br> 
+               <br>
                <div class="form-group search-field-group input-group ">
                   <div class="input-group-prepend">
                      <select id="firstName" class="search-condition-select form-control">
@@ -270,7 +270,7 @@
                <label>
                   <liferay-ui:message key="LAST_NAME" />
                </label>
-               <br> 
+               <br>
                <div class="form-group search-field-group input-group ">
                   <div class="input-group-prepend">
                      <select id="lastName" class="search-condition-select form-control">
@@ -288,7 +288,7 @@
                <label>
                   <liferay-ui:message key="ACCOUNT_STATUS" />
                </label>
-               <br> 
+               <br>
                <select class="search" name="table.users.accountStatus" searchCondition="accountStatus" >
                   <option value="" >All</option>
                   <option value="6" >Blocked</option>
@@ -303,7 +303,7 @@
                <label>
                   <liferay-ui:message key="EMAIL_ADDRESS" />
                </label>
-               <br> 
+               <br>
                <div class="form-group search-field-group input-group ">
                   <div class="input-group-prepend">
                      <select id="email" class="search-condition-select form-control">
@@ -321,7 +321,7 @@
                <label>
                   <liferay-ui:message key="NATIONALID_PASSPORT" />
                </label>
-               <br> 
+               <br>
                <div class="form-group search-field-group input-group ">
                   <div class="input-group-prepend">
                      <select id="userIdentificationNo" class="search-condition-select form-control">
@@ -339,7 +339,7 @@
                <label>
                   <liferay-ui:message key="USE_MANUAL_EXPIRATION_ACCOUNT" />
                </label>
-               <br> 
+               <br>
                <select class="search" name="table.billingpolicies.ISPREPAID" searchCondition="useManualExpiration" >
                   <option value="" >Both</option>
                   <option value="1" >Prepaid</option>
@@ -352,7 +352,7 @@
                <label>
                   <liferay-ui:message key="CUSTOMER_TYPE" />
                </label>
-               <br> 
+               <br>
                <select class="search" name="table.userDetails.userCategory" searchCondition="userCategory">
                   <option value="" selected="selected">All</option>
                   <%
@@ -372,7 +372,7 @@
                <label>
                   <liferay-ui:message key="SEARCH_IS_MBR" />
                </label>
-               <br> 
+               <br>
                <select id="isMBR" class="search" name="table.userhierarchy.isroot" searchCondition="isroot" >
                   <option value="">Both</option>
                   <option value="1" >Root</option>
@@ -401,12 +401,12 @@
                <label>
                   <liferay-ui:message key="PRODUCT" />
                </label>
-               <br> 
+               <br>
 			   <div class="form-group search-field-group input-group ">
 			   <input type="hidden" id="productIndex" value="in" />
                <select class="search form-control" name="table.users.planIndex" searchCondition="productIndex" size='6' multiple="multiple">
                   <option value="" selected="selected">All</option>
-                  <% 
+                  <%
                      List<Plan> listAutoregAccounts = PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
                      Map<String,String> autoregAccountsMap=new TreeMap<String,String>(String.CASE_INSENSITIVE_ORDER);
                      for(Plan autoRegAccounts :listAutoregAccounts){
@@ -427,7 +427,7 @@
                <label>
                   <liferay-ui:message key="ACCOUNT_TYPE" />
                </label>
-               <br> 
+               <br>
 			   <div class="form-group search-field-group input-group ">
 			   <input type="hidden" id="checkAccountIndex" value="in" />
                <select class="search form-control" name="table.users.BILLINGPOLICYINDEX" size='6' searchCondition="checkAccountIndex" multiple="multiple">
@@ -451,7 +451,7 @@
 <alepo-core:div class="taglib-search-iterator">
 	<alepo-core:div class="row px-3">
 		<alepo-core:div class="col-md-12 pb-2" id="alepo-liferay-tabs">
-			
+
 			<liferay-ui:tabs names="<%=tabsNameString %>" refresh="false">
 				<liferay-ui:section>
 					<alepo-core:div class="taglib-search-iterator mt-3">
@@ -472,7 +472,7 @@
 												           </option>
 												       <% } %>
 												    </select>
-													<input type="hidden" name="table.userDetails.country" id="countryValue"  size="16" class="search"  searchCondition="country" /> 
+													<input type="hidden" name="table.userDetails.country" id="countryValue"  size="16" class="search"  searchCondition="country" />
 												</alepo-core:div>
 							</alepo-core:div>
 
