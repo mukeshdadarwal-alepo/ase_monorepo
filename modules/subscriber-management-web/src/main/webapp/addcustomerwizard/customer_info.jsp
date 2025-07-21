@@ -1,6 +1,3 @@
-
-
-
 <%@ include file="../init.jsp"%>
 <%@page import="com.liferay.portal.kernel.model.Country"%>
 <%@page import="com.liferay.portal.kernel.model.Region"%>
