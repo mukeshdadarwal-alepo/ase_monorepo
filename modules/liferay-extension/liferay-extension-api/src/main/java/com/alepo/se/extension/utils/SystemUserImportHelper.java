@@ -57,7 +57,9 @@ public class SystemUserImportHelper
         {
         	ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
             Thread thread = new Thread(() -> {
-            	ServiceContextThreadLocal.pushServiceContext(serviceContext);
+            	if (serviceContext != null) {
+            		ServiceContextThreadLocal.pushServiceContext(serviceContext);
+            	}
                 CompanyThreadLocal.setCompanyId(waitForDependencies(company));
                 logger.info("Calling import System User ");
                 importSystemUser(importFile, company);
