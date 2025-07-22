@@ -40,8 +40,8 @@ import org.osgi.service.component.annotations.Reference;
 @Component(
     immediate = true, 
     property = {
-        "key=portal.instance.lifecycle.events", 
-        "service.ranking:Integer=-100"
+        "key=application.startup.events",
+        "service.ranking:Integer=10"
     }, 
     service = LifecycleAction.class
 )
@@ -128,7 +128,7 @@ public class OpenIDConfigAction implements LifecycleAction {
             // Add OSGi-specific properties
             properties.put(ConfigurationAdmin.SERVICE_FACTORYPID, FACTORY_PID);
             properties.put(Constants.SERVICE_PID, configuration.getPid());
-            
+
             if (configModel != null && configModel.isFactory()) {
                 properties.put("configuration.cleaner.ignore", "true");
             }
