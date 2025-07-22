@@ -1151,10 +1151,6 @@ public class SubscriberImpl extends SubscriberBaseImpl
         sb.append(getAccountStatusDate());
         sb.append(", firstActivationDate=");
         sb.append(getFirstActivationDate());
-        sb.append(", prorateCoefficient=");
-        sb.append(getProrateCoefficient());
-        sb.append(", passwordExpiryDate=");
-        sb.append(getPasswordExpiry());
         sb.append("}");
         return sb.toString();
     }
