@@ -73,6 +73,28 @@ public class SubscriberResource extends RestResource
     }
 
 
+    @POST
+    @Path("{subscriberId}/getTroubleTicketList")
+    @Produces({"application/json"})
+    @Consumes({"application/json"})
+    public Response getTroubleTicketList(@HeaderParam("Authorization") String authHeader, @PathParam("operationName") String operationName,
+            String jsonPayload, @Context HttpServletRequest httpServletRequest)
+    {
+        RestResponse restResponse = getRestLocalService().post("getTroubleTicketList", jsonPayload);
+        return restResponse.createResponse(true);
+    }
+    
+    @POST
+    @Path("{subscriberId}/getTroubleTicketDetails")
+    @Produces({"application/json"})
+    @Consumes({"application/json"})
+    public Response getTroubleTicketDetails(@HeaderParam("Authorization") String authHeader, @PathParam("operationName") String operationName,
+            String jsonPayload, @Context HttpServletRequest httpServletRequest)
+    {
+        RestResponse restResponse = getRestLocalService().post("getTroubleTicketDetails", jsonPayload);
+        return restResponse.createResponse(true);
+    }
+
     /**
      * Perform operation on subscriber.
      * 
