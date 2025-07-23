@@ -55,6 +55,7 @@
 	context.setValue("origAccountIndex",subscriber.getProductIndex()+"");
 	context.setValue("switchType","eop" );
 	context.setValue("isAdmin","1" );
+	context.setValue("subscriberIndex",userIndex );
 	DelegateResponse delegateResponse = DelegateHandler.getInstance()
 			.process(context);
 	if (delegateResponse.getStatusCode() == 0) {

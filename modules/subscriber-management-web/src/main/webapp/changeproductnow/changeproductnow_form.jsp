@@ -25,6 +25,7 @@
 	context.setValue("origAccountIndex",subscriber.getProductIndex()+"");
 	context.setValue("switchType","now" );
 	context.setValue("isAdmin","1" );
+	context.setValue("subscriberIndex",subscriberIndex );
 	String affIndex = null;
 	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { 
 	    affIndex = String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
