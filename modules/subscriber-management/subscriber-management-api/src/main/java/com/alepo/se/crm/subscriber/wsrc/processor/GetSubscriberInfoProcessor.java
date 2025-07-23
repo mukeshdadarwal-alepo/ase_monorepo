@@ -369,6 +369,24 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             {
                 response.setValue("countryName", "");
             }
+            String shippingState = subscriberDetail.getShippingstate();
+            if (shippingState != null && !shippingState.isEmpty())
+            {
+                try
+                {
+                    response.setValue("shippingStateName", RegionLocalServiceUtil.getRegion(Long.parseLong(shippingState)).getName());
+                }
+                catch (Exception e)
+                {
+                    logger.warn("Could not retrieve shipping state name for subscriber: " + subscriber.getSubscriberId() + ", shippingState: " + shippingState);
+                    response.setValue("shippingStateName", "");
+                }
+            }
+            else
+            {
+                response.setValue("shippingStateName", "");
+            }
+            response.setValue("shippingCountryName", subscriberDetail.getShippingCountryName());
             checkEsimAssociation(subscriber, response);
             checkPortInIdentifierAssociation(subscriber, response);
         }
