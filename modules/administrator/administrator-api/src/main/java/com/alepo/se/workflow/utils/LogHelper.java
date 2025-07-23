@@ -86,7 +86,8 @@ public class LogHelper
         logContext.put("inputParameters", contextMap);
         requestContext.put("requestContext", logContext);
         logger_.debug(requestContext.toString());
-        ctx.setLastLoggedKeyParamMap();
+        // TODO: NEED to fix the memory leak issue in line ctx.setLastLoggedKeyParamMap();
+       // ctx.setLastLoggedKeyParamMap();
     }
 
 
