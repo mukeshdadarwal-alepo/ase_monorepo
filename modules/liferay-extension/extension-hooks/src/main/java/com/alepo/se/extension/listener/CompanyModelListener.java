@@ -18,8 +18,6 @@ import com.liferay.portal.kernel.model.BaseModelListener;
 import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.model.ModelListener;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
-import com.liferay.portal.kernel.service.ServiceContext;
-import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.webcache.WebCachePoolUtil;
@@ -54,7 +52,6 @@ public class CompanyModelListener extends BaseModelListener<Company>
     public void onAfterCreate(Company company) throws ModelListenerException
     {
         String webId = company.getWebId();
-        ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
         LOGGER.info("Starting company initialization process for WebId: " + webId);
         try
         {
@@ -63,7 +60,6 @@ public class CompanyModelListener extends BaseModelListener<Company>
             {
                 clearCache();
                 Thread thread = new Thread(() -> {
-                	ServiceContextThreadLocal.pushServiceContext(serviceContext);
                     processDataImport(company);
                 });
                 thread.start();
