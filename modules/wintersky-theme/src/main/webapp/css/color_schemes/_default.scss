@@ -2293,7 +2293,7 @@ table.dataTable.no-footer {
   }
 
  .qk-line{
-     padding-bottom: 20px !important;
+     padding-bottom: 0.5rem !important;
      border-bottom: 0.2px solid var(--alepo-card-header-border);
      margin-bottom: 10px;
      .moon & {
@@ -3048,7 +3048,7 @@ padding-right: 10px !important;
       }
     }
   }
-  
+
   #total_revenue_icon {
     #Ellipse_548,
     #Ellipse_549,
@@ -3062,7 +3062,7 @@ padding-right: 10px !important;
         }
       }
     }
-    
+
     #money_symbol {
       #dollar_sign,
       #dollar_curve_top {
@@ -3073,7 +3073,7 @@ padding-right: 10px !important;
       }
     }
   }
-  
+
 
 #total_ustomers_icon {
   #Group_5100 {
@@ -3904,7 +3904,7 @@ border-bottom: none !important;
 }
 .moon .cke_chrome {
     border: 2px solid var(--alepo-dark800) !important;
-}    
+}
 .moon .cke_editable {
     background-color: var(--alepo-dark700) !important;
     color: var(--alepo-gray-light) !important;
@@ -4451,4 +4451,56 @@ body.guest-site.signed-out .flex-fill {
 .breadcrumb-link > .breadcrumb-text-truncate:hover, .breadcrumb-link > .breadcrumb-text-truncate:focus {
     text-decoration: none  !important;
     cursor: text  !important;
+}
+
+/* Custom CSS for consistent row spacing in 360 Customer View */
+.customer-info-row {
+    padding-bottom: 0.5rem !important;
+    margin-bottom: 0.25rem !important;
+
+    > div {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+}
+
+/* Apply consistent spacing to 360customerview cards */
+.customer360card {
+    .customer-info-row,
+    .row {
+        padding-bottom: 0rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    /* Reset special sections that need different spacing */
+    .row.py-2.px-4.my-2 {
+        padding: 0.5rem 1.5rem !important;
+        margin: 0.5rem 0 !important;
+    }
+
+    /* Ensure consistent spacing for horizontal lines */
+    .h-line,
+    .qk-line {
+        margin-top: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Billing toggler styles */
+.billing-toggler {
+    color: var(--alepo-color500);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0rem 1rem;
+    display: inline-block;
+    transition: all 0.3s ease;
+
+    &:hover {
+        color: var(--alepo-color600);
+        text-decoration: none;
+    }
+
+    i {
+        transition: transform 0.3s ease;
+    }
 }
