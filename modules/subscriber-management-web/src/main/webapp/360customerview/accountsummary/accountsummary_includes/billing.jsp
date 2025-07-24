@@ -1,3 +1,5 @@
+<%@ page import="com.liferay.portal.kernel.util.GetterUtil" %>
+<%@ page import="com.liferay.portal.kernel.util.PropsUtil" %>
 <%
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
@@ -228,7 +230,7 @@
 			<alepo-core:div dependson="billingInformation">
 
             <alepo-core:div class="row py-2 px-4 my-2" >
-                <alepo-core:div class="col-4 pb-2" id="block2_outstandingBalance" dependson="outstandingBalance">
+                <alepo-core:div class="col-4" id="block2_outstandingBalance" dependson="outstandingBalance">
                     <alepo-core:div class="row pb-2">
 	                    <label class="pull-text-right main-gray-text" style="font-size: 16px !important;">
 	                    	<liferay-ui:message key="OUTSTANDING_BALANCE"/>
@@ -257,7 +259,7 @@
                     </alepo-core:div>
                 </alepo-core:div>
 
-                <alepo-core:div class="col-4 pb-2" id="block2_lastInvoiceAmount" dependson="lastInvoiceAmount">
+                <alepo-core:div class="col-4" id="block2_lastInvoiceAmount" dependson="lastInvoiceAmount">
                     <alepo-core:div class="row pb-2">
                      	<label class="pull-text-right main-gray-text" style="font-size: 16px !important;">
 	                    	<liferay-ui:message key="LAST_INVOICE_AMOUNT"/>
@@ -268,7 +270,7 @@
                     </alepo-core:div>
                 </alepo-core:div>
                 
-               <alepo-core:div class="col-4 pb-2" id="block2_expiryDate" dependson="expiryDate">
+               <alepo-core:div class="col-4" id="block2_expiryDate" dependson="expiryDate">
 					 <alepo-core:div class="row pb-2">
 							<c:choose >
 								<c:when test="${cusPojo.subscriber.isPrepaid}">
@@ -303,13 +305,24 @@
 				</alepo-core:div>
             </alepo-core:div>
 
-            <div id="hiddenContent" class="hidden-content row px-4" style="display: block;">
+            <% if((GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false))){ %>
+            <div class="row px-4">
+                <div class="col-12 text-left">
+                    <a href="javascript:void(0);" id="billingToggler" class="billing-toggler" onclick="toggleBillingContent();">
+                        <span class="toggler-text"><liferay-ui:message key="SHOW_MORE" /></span>
+                        <i class="fa fa-chevron-down ml-1"></i>
+                    </a>
+                </div>
+            </div>
+            <% } %>
+
+            <div id="hiddenContent" class="hidden-content px-4" style="display: block;">
             <div class="qk-line"></div>
-			<alepo-core:div class="row nowrap pb-2 mb-1" dependson="manualexpiration" id="block2_manualexpiration">
-					<div class="col-4 pb-2">
+			<alepo-core:div class="row nowrap customer-info-row" dependson="manualexpiration" id="block2_manualexpiration">
+					<div class="col-4">
 						<label class="pull-text-right"><liferay-ui:message key="USE_MANUAL_EXPIRATION_ACCOUNT" /></label>
 					</div>
-					<div class="col-4 pb-2 pl-1 expirationAccount">
+					<div class="col-4 pl-1 expirationAccount">
 						<c:choose >
 							<c:when test="${cusPojo.subscriber.isPrepaid }">
 								<label><liferay-ui:message key="PREPAID_CONTRACT_TYPE" /></label>
@@ -321,11 +334,11 @@
 					</div>
 				</alepo-core:div>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_discountPolicyIndex" dependson="discountPolicyIndex">
-					<div class="col-4 pb-2">
+				<alepo-core:div class="row nowrap customer-info-row" id="block2_discountPolicyIndex" dependson="discountPolicyIndex">
+					<div class="col-4">
 						<label class="pull-text-right"><liferay-ui:message key="DISCOUNT_POLICY_INDEX" /></label>
 					</div>
-					<div class="col-4 pb-2 pl-1 discountPolicyIndex">
+					<div class="col-4 pl-1 discountPolicyIndex">
 						<c:choose>
 							<c:when test="${empty billingInfo.userDiscounts }">
 								<label><liferay-ui:message key="NONE" /></label>
@@ -354,11 +367,11 @@
 				</alepo-core:div>
 
 				<c:if test="${not cusPojo.subscriber.isPrepaid}">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastInvoiceDate" dependson="lastInvoiceDate">
-						<div class="col-4 pb-2">
+					<alepo-core:div class="row nowrap customer-info-row" id="block2_lastInvoiceDate" dependson="lastInvoiceDate">
+						<div class="col-4">
 							<label class="pull-text-right"><liferay-ui:message key="LAST_INVOICE_DATE"/></label>
 						</div>
-						<div class="col-4 pb-2 pl-1">
+						<div class="col-4 pl-1">
 							<label for="allowedOutstanding">${billingInfo.lastBill.createDateString }</label>
 						</div>
 					</alepo-core:div>
@@ -366,11 +379,11 @@
 
 				</c:if>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastPaymentDate" dependson="lastPaymentDate">
-					<div class="col-4 pb-2">
+				<alepo-core:div class="row nowrap customer-info-row" id="block2_lastPaymentDate" dependson="lastPaymentDate">
+					<div class="col-4">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAYMENT_DATE"/></label>
 					</div>
-					<div class="col-4 pb-2 pl-1">
+					<div class="col-4 pl-1">
 						 <label for="allowedOutstanding">
 				            <c:choose>
 				                <c:when test="${lastPaidAmount lt 0}">
@@ -388,13 +401,13 @@
 				</alepo-core:div>
 				
 			
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_paymentType" dependson="paymentType">
-                    <div class="col-4 pb-2">
+				<alepo-core:div class="row nowrap customer-info-row" id="block2_paymentType" dependson="paymentType">
+                    <div class="col-4">
                         <label class="pull-text-right">
                             <liferay-ui:message key="ENABLE_DIRECT_DEBIT"/>
                         </label>
                     </div>
-                    <div class="d-flex align-items-center col-4 pb-2 pl-1">
+                    <div class="d-flex align-items-center col-4 pl-1">
                         <label class="switch" style="top: 0 !important;">
                             <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();"
                                    <%=subscriberObj.getPaymentType() == 0 ? "disabled" : ""%>>
@@ -422,11 +435,11 @@
                 </alepo-core:div>
 
 				<c:if test="${cusPojo.subscriber.paymentType eq 1}">
-					<alepo-core:div class="row nowrap pb-2 mb-1 d-none" id="block2_directDebitStatus" dependson="status">
-						<div class="col-4 pb-2">
+					<alepo-core:div class="row nowrap customer-info-row d-none" id="block2_directDebitStatus" dependson="status">
+						<div class="col-4">
 							<label class="pull-text-right"><liferay-ui:message key="DIRECT_DEBIT_STATUS"/></label>
 						</div>
-						<div class="col-4 pb-2 pl-1">
+						<div class="col-4 pl-1">
 							<%if(subscriberAccount.getStatus() == 0 || subscriberAccount.getStatus() == 2){ %>
 								<span style="color:#980000;font-weight:bold"><label for="allowedOutstanding"><%=subscriberAccountStatus%></label></span>
 							<%}else{ %>
@@ -437,11 +450,11 @@
 				</c:if>
 
 				<% if("true".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","Misc","enableAutoDataTopup"))) { %>
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_autoDataTopup" dependson="autoDataTopup">
-					<div class="col-4 pb-2">
+					<alepo-core:div class="row nowrap customer-info-row" id="block2_autoDataTopup" dependson="autoDataTopup">
+					<div class="col-4">
 						<label class="pull-text-right"><liferay-ui:message key="AUTO_DATA_POP_UP_LABEL"/></label>
 					</div>
-					<div class="col-4 pb-2 pl-1">
+					<div class="col-4 pl-1">
 						<label for="autoDataTopup"><%=autoTopUpValue%></label>
 						<% if(autoTopUpValue == "Yes") { %>
 							<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange mt-3" onclick="modalPopup('<liferay-ui:message key="AUTO_DATA_TOP_UP_DETAILS"/>', '${openPageUrl}&CMD=autoTopupDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/autoTopupDetails.jsp', 400, 300);">
@@ -454,41 +467,41 @@
 
 
 				<c:if test="${not empty cusPojo.subscriber.suspendDate && cusPojo.subscriber.accountStatus eq 6 }">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_suspendDate" dependson="suspendDate">
-						<div class="col-4 pb-2">
+					<alepo-core:div class="row nowrap customer-info-row" id="block2_suspendDate" dependson="suspendDate">
+						<div class="col-4">
 							<label class="pull-text-right"><liferay-ui:message key="SUSPEND_DATE"/></label>
 						</div>
-						<div class="col-4 pb-2 pl-1">
+						<div class="col-4 pl-1">
 							<label for="suspendDate">${cusPojo.subscriber.suspendDateString}</label>
 						</div>
 					</alepo-core:div>
 
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_blockedDate" dependson="blockedDate">
-						<div class="col-4 pb-2">
+					<alepo-core:div class="row nowrap customer-info-row" id="block2_blockedDate" dependson="blockedDate">
+						<div class="col-4">
 							<label class="pull-text-right"><liferay-ui:message key="BLOCKED_DATE"/></label>
 						</div>
-						<div class="col-4 pb-2 pl-1">
+						<div class="col-4 pl-1">
 							<label for="accountStatusDate">${cusPojo.subscriber.accountStatusDateString}</label>
 						</div>
 					</alepo-core:div>
 				</c:if>
 
 				<c:if test="${!cusPojo.subscriber.isPrepaid }">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_gracePeriodDate" dependson="gracePeriodDate">
-						<div class="col-4 pb-2">
+					<alepo-core:div class="row nowrap customer-info-row" id="block2_gracePeriodDate" dependson="gracePeriodDate">
+						<div class="col-4">
 							<label class="pull-text-right"><liferay-ui:message key="GRACE_PERIOD_DATE"/></label>
 						</div>
-						<div class="col-4 pb-2 pl-1">
+						<div class="col-4 pl-1">
 							<label for="gracePeriodDate">${billingInfo.paymentDueDate}</label>
 						</div>
 					</alepo-core:div>
 				</c:if>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_itemizedBill" dependson="itemizedBill">
-					<div class="col-4 pb-2">
+				<alepo-core:div class="row nowrap customer-info-row" id="block2_itemizedBill" dependson="itemizedBill">
+					<div class="col-4">
 						<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
 					</div>
-					<div class="col-4 pb-2 pl-1">
+					<div class="col-4 pl-1">
 							<label class="switch" style="top: 0 !important;">
 	  							<input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
 								<div class="slider round"></div>
@@ -497,11 +510,11 @@
 				</alepo-core:div>
 				
 				<alepo-core:div dependson="INVOICE_PREFERENCE" id="invoicePreference" >
-		    		<div class="row nowrap pb-2 mb-1" id="block2_invoicePreference" >
-						<div class="col-4 pb-2 ">
+		    		<div class="row nowrap customer-info-row" id="block2_invoicePreference" >
+						<div class="col-4">
 							<label class="pull-text-right"><liferay-ui:message key="INVOICE_PREFERENCE"/></label>
 						</div>
-						<div class="col-4 pb-2 pl-1 invoicePreference">
+						<div class="col-4 pl-1 invoicePreference">
 							<label for="invoicePreference">${invoicePreference}</label>
 							<alepo-core:span   dependson="invoicePreference">
 							   <a href="javascript: void(0);" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="UPDATE_INVOICE_PREFERENCE" />', '${openPageUrl}&CMD=InvoicePreferenceEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/invoicePreferenceEdit.jsp', 400, 300);">
@@ -723,6 +736,23 @@
                     // Handle error
                 }
             });
+        }
+
+        function toggleBillingContent() {
+            var hiddenContent = $('#hiddenContent');
+            var toggler = $('#billingToggler');
+            var togglerText = toggler.find('.toggler-text');
+            var togglerIcon = toggler.find('i');
+            
+            if (hiddenContent.is(':visible')) {
+                hiddenContent.slideUp(400);
+                togglerText.html('<liferay-ui:message key="SHOW_MORE" />');
+                togglerIcon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+            } else {
+                hiddenContent.slideDown(400);
+                togglerText.html('<liferay-ui:message key="SHOW_LESS" />');
+                togglerIcon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+            }
         }
 
     </script>
