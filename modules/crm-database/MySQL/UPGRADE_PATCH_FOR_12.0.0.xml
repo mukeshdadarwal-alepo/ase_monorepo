@@ -4260,4 +4260,50 @@
 	<changeSet author='mukesh.dadarwal' id='08July2025_17:30:00_tag'>
 		<tagDatabase tag='14.0.0_08July2025_17:30:00' />
 	</changeSet>
+	<changeSet author='adarsh.kotian' id='24July2025_11:7:56'>
+		<comment>SBN-904 : Drop unused triggers from subscriber tables.</comment>
+		<sql>
+		<![CDATA[	
+			DROP TRIGGER TRIGGER_LICENSEVALIDATIONINSERTUSER;
+			DROP TRIGGER TRIGGER_LICENSEVALIDATIONUPDATEUSER;
+			CREATE INDEX idx_provisioningLogIndex ON provisioninglogs(PROVISIONINGLOGINDEX);
+			CREATE INDEX idx_company_subscriber ON REWARDPOINTSSTATEMENT(companyId, SUBSCRIBERINDEX);
+				
+		]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+			CREATE TRIGGER TRIGGER_LICENSEVALIDATIONINSERTUSER AFTER INSERT ON USERS 
+				FOR EACH ROW
+				BEGIN
+				IF NEW.userActive = 1 THEN 
+					UPDATE LICENSEVALIDATIONUSERCOUNT SET userCount = userCount + 1, activeUserCount = activeUserCount + 1 WHERE LICENSEVALIDATIONINDEX = 1;
+				END IF;
+				IF NEW.userActive = 0 THEN
+					UPDATE LICENSEVALIDATIONUSERCOUNT SET userCount = userCount + 1 WHERE LICENSEVALIDATIONINDEX = 1;
+				END IF;
+				END;
+			GO
+			CREATE TRIGGER TRIGGER_LICENSEVALIDATIONUPDATEUSER AFTER UPDATE ON USERS 
+				FOR EACH ROW
+				BEGIN
+				IF NEW.userActive != OLD.userActive AND NEW.userActive = 1 THEN 
+					UPDATE LICENSEVALIDATIONUSERCOUNT SET activeUserCount = activeUserCount + 1 WHERE LICENSEVALIDATIONINDEX = 1;
+				END IF;
+				IF NEW.userActive != OLD.userActive AND NEW.userActive = 0 THEN 
+					UPDATE LICENSEVALIDATIONUSERCOUNT SET activeUserCount = activeUserCount - 1 WHERE LICENSEVALIDATIONINDEX = 1 AND activeUserCount > 0;	
+				END IF;
+				END;
+			GO
+
+			DROP INDEX idx_provisioningLogIndex;
+			DROP INDEX idx_company_subscriber;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='24July2025_11:7:56_tag'>
+		<tagDatabase tag='14.0.0_24July2025_11:7:56' />
+	</changeSet>
 </databaseChangeLog>
