@@ -13208,7 +13208,7 @@ Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This conf
 		<sql>
 			<![CDATA[
 				-- Add new columns to BANKINSTANCES table for priority-based consumption
-				ALTER TABLE BANKINSTANCES ADD COLUMN PRIORITYLEVEL INT DEFAULT 999;
+				ALTER TABLE BANKINSTANCES ADD COLUMN PRIORITYLEVEL INT DEFAULT 5;
 				ALTER TABLE BANKINSTANCES ADD COLUMN ACTIVATIONSTATUS INT DEFAULT 1;
 				ALTER TABLE BANKINSTANCES ADD COLUMN VALIDITYDAYS INT DEFAULT 0;
 				ALTER TABLE BANKINSTANCES ADD COLUMN ORIGINALBALANCE decimal(65,2) NOT NULL DEFAULT '0.00';
@@ -13249,6 +13249,25 @@ Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This conf
 	</changeSet>
 	<changeSet author='mangesh.sawant' id='16Jul2025_14:30:00_tag'>
 		<tagDatabase tag='11.3.7.0_16Jul2025_14:30:00' />
+	</changeSet>
+
+	<changeSet author='mangesh.sawant' id='24Jul2025_12:00:00'>
+		<comment>SA-1228: Add missing FailedAcctLogEnable configuration for OCS</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) 
+				VALUES ('FailedAcctLogEnable','1','text',1,'Accounting','Enable/disable failed accounting log feature in OCS (0=disabled, 1=enabled)','',0,'0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'FailedAcctLogEnable' AND CONFIGGROUP = 'Accounting';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mangesh.sawant' id='24Jul2025_12:00:00_tag'>
+		<tagDatabase tag='11.3.7.0_24Jul2025_12:00:00' />
 	</changeSet>
 
 </databaseChangeLog>
