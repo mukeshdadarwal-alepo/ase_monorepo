@@ -4265,7 +4265,10 @@
 		<sql>
 		<![CDATA[	
 			DROP TRIGGER TRIGGER_LICENSEVALIDATIONINSERTUSER;
-			DROP TRIGGER TRIGGER_LICENSEVALIDATIONUPDATEUSER;	
+			DROP TRIGGER TRIGGER_LICENSEVALIDATIONUPDATEUSER;
+			CREATE INDEX idx_provisioningLogIndex ON provisioninglogs(PROVISIONINGLOGINDEX);
+			CREATE INDEX idx_company_subscriber ON REWARDPOINTSSTATEMENT(companyId, SUBSCRIBERINDEX);
+				
 		]]>
 		</sql>
 		<rollback>
@@ -4293,6 +4296,9 @@
 				END IF;
 				END;
 			GO
+
+			DROP INDEX idx_provisioningLogIndex;
+			DROP INDEX idx_company_subscriber;
 			]]>
 			</sql>
 		</rollback>
