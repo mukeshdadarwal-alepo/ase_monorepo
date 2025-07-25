@@ -776,7 +776,7 @@ UPDATE sqlquery SET SQLQUERY='Select [SELECT_CLAUSE] from SwitchProductConfigEOP
 
 UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE FROM switchproductconfigeop spc JOIN switchproductconfigeopdetails spcd ON spc.PlanChangeRequestIndex=spcd.PlanChangeRequestIndex AND spc.companyId=spcd.companyId JOIN Services s ON spcd.ServiceIndex=s.ServiceIndex AND spcd.companyId=s.companyId JOIN ServiceOptions so ON spcd.ServiceOptionIndex=so.ServiceOptionIndex AND spcd.companyId=so.companyId WHERE spc.companyId=${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID='EOPPRODUCTDETAILS.QUERY';
 
-UPDATE sqlquery SET SQLQUERY='update servicesTransactions set state=2 where serviceTransactionindex=@serviceTransactionindex@ AND companyId=${CompanyId}' WHERE QUERYID='CANCEL_EOP_SERVICE_UPDATE';
+UPDATE sqlquery SET SQLQUERY='update servicesTransactions set state=2 where companyId=${CompanyId} AND serviceTransactionindex=' WHERE QUERYID='CANCEL_EOP_SERVICE_UPDATE';
 
 UPDATE sqlquery SET SQLQUERY='SELECT PROVISIONINGLOGS.ERRORCODE FROM PROVISIONINGLOGS JOIN SERVICESTRANSACTIONS ON PROVISIONINGLOGS.SERVICETRANSACTIONINDEX=SERVICESTRANSACTIONS.SERVICETRANSACTIONINDEX AND PROVISIONINGLOGS.companyId=SERVICESTRANSACTIONS.companyId AND PROVISIONINGLOGS.USERINDEX=@USERINDEX@ ORDER BY DATEOFPROVISIONING DESC' WHERE QUERYID='PROVISIONINGSTATUS.COMMAND';
 
