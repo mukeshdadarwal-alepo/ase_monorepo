@@ -1,8 +1,11 @@
 <%@ include	file="../init.jsp"%>
+<%@page import="java.util.ArrayList"%>
+<%@page import="java.util.Collections"%>
+<%@page import="java.util.Comparator"%>
 <%
     String configGroup = GetterUtil.getString(request.getParameter("configGroup"));
 	String fieldset = null;
-	String subsystemIndex = null;	
+	String subsystemIndex = null;
     actionURL.setParameter("CMD","updateGroup");
 	actionURL.setParameter("generatePrimaryKey","false");
 	String struts_path = "/ase/systemconfiguration_action";
@@ -25,51 +28,68 @@ function onSuccessExecute(data){
 	<div class="row px-4 taglib-search-iterator">
 	<legend><%=configGroup%></legend>
 		<%
-				DynamicQuery query = SystemConfigurationsLocalServiceUtil.dynamicQuery().add(
-										PropertyFactoryUtil.forName("primaryKey.configGroup").eq(configGroup)).addOrder(
-												OrderFactoryUtil.asc("primaryKey.subSystemIndex"));
-				List<Object> configs = SystemConfigurationsLocalServiceUtil.dynamicQuery(query);
-				if(configs.size() > 0){
-					for(Object systemConfig : configs)
+				// Get the current company ID
+				long companyId = themeDisplay.getCompanyId();
+
+				// Get SQL query from SqlQueriesUtil
+				String sql = SqlQueriesUtil.getInstance().getQuery("ADMINISTRATOR.SYSTEM_CONFIGURATIONS.SELECT_BY_CONFIG_GROUP");
+				// Replace placeholders
+				sql = sql.replace("${CompanyId}", String.valueOf(companyId));
+				sql = sql.replace("${ConfigGroup}", "'" + configGroup.replace("'", "''") + "'");
+
+				List<Object> results = CustomQueryLocalServiceUtil.queryResultSet(sql, 1000);
+
+				if(results.size() > 0){
+					for(Object result : results)
 					{
-						SystemConfigurations systemConfiguration = (SystemConfigurations)systemConfig;
-						if(systemConfiguration.isDisabled())
-						{
-							continue;
-						}
-						
+						if(result instanceof Object[]) {
+							Object[] row = (Object[]) result;
+							// Extract values from the result row
+							long subSystemIndex = GetterUtil.getLong(row[0]);
+							String configKey = GetterUtil.getString(row[2]);
+							String configValue = GetterUtil.getString(row[3]);
+							String valueType = GetterUtil.getString(row[4]);
+							String description = GetterUtil.getString(row[5]);
+							String listValue = GetterUtil.getString(row[6]);
+							boolean disabled = GetterUtil.getBoolean(row[7]);
+
+							// Skip if disabled (though we already filter in SQL)
+							if(disabled) {
+								continue;
+							}
 		%>
 		<div class="col-sm-6 pb-2">
 			<div class="row">
-				<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey().replace(' ', '.')%>"/></label>
-				<% if(!StringUtils.isEmpty(systemConfiguration.getDescription())){ %>
-					<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription()) %>"/>
+				<label><liferay-ui:message key="<%=configKey.replace(' ', '.')%>"/></label>
+				<% if(!StringUtils.isEmpty(description)){ %>
+					<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(description) %>"/>
 				<% } %>
 			</div>
 			<div class="row">
-				<input type="hidden" name="subsystemIndex" value="<%=systemConfiguration.getSubSystemIndex() %>" >
-						<input type="hidden" name="configKey" value="<%=systemConfiguration.getConfigKey() %>" >
-						<input type="hidden" name="configGroup" value="<%=systemConfiguration.getConfigGroup() %>" >
-						<%if(systemConfiguration.getValueType().equalsIgnoreCase("list")){%>
+				<input type="hidden" name="subsystemIndex" value="<%=subSystemIndex %>" >
+						<input type="hidden" name="configKey" value="<%=configKey %>" >
+						<input type="hidden" name="configGroup" value="<%=configGroup %>" >
+						<%if(valueType.equalsIgnoreCase("list")){%>
 						<select name="configValue">
 							<%
-							String[] listValues=GetterUtil.getString(systemConfiguration.getListValue()).split("," , -1);
-							for(String listValue: listValues){
-								String[] keyValue=listValue.split("=", -1);
+							String[] listValues=GetterUtil.getString(listValue).split("," , -1);
+							for(String listVal: listValues){
+								String[] keyValue=listVal.split("=", -1);
 								if(keyValue.length == 2){
 							%>
-							<option value="<%=keyValue[0] %>" <%=(keyValue[0].equals(systemConfiguration.getConfigValue()))?"selected=selected" :"" %>><%=keyValue[1] %></option>
+							<option value="<%=keyValue[0] %>" <%=(keyValue[0].equals(configValue))?"selected=selected" :"" %>><%=keyValue[1] %></option>
 							<%}} %>
 						</select>
-						<%} else if (systemConfiguration.getValueType().equalsIgnoreCase("textarea")) {%>
-						<textarea name="configValue" style="width:90%"><%=systemConfiguration.getConfigValue() %></textarea>
+						<%} else if (valueType.equalsIgnoreCase("textarea")) {%>
+						<textarea name="configValue" style="width:90%"><%=configValue %></textarea>
 						<%} else{ %>
-						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" style="width:90%;float: left">
+						<input type="text" name="configValue" value="<%=configValue %>" style="width:90%;float: left">
 						<%}%>
 			</div>
 		</div>
-		<%						    
-			}
+		<%
+					}
+				}
 		%>
 			
 		<%
