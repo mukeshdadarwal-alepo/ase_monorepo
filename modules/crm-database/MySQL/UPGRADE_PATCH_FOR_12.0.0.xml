@@ -4306,4 +4306,31 @@
 	<changeSet author='adarsh.kotian' id='24July2025_11:7:56_tag'>
 		<tagDatabase tag='14.0.0_24July2025_11:7:56' />
 	</changeSet>
+    <changeSet author='adarsh.kotian' id='28July2024_11:45:00'>
+        <comment>SBN-881: Not able to update system parameter from GUI</comment>
+        <sql>
+            <![CDATA[
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId)
+			VALUES (
+				'ADMINISTRATOR.SYSTEM_CONFIGURATIONS.SELECT_BY_CONFIG_GROUP',
+				'SELECT SubSystemIndex, ConfigGroup, ConfigKey, ConfigValue, ValueType, Description, ListValue, Disabled, WhoCanUpdate, tags FROM systemconfigurations WHERE companyId = ${CompanyId} AND ConfigGroup = ${ConfigGroup} AND Disabled = 0 ORDER BY SubSystemIndex',
+				'ALL',
+				'Select system configurations by config group for grouped configuration update',
+				0
+			);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+				DELETE FROM sqlquery
+				WHERE QUERYID = 'ADMINISTRATOR.SYSTEM_CONFIGURATIONS.SELECT_BY_CONFIG_GROUP'
+				AND companyId = 0;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='adarsh.kotian' id='28July2024_11:45:00_tag'>
+        <tagDatabase tag='14.0.0_28July2024_11:45:00' />
+    </changeSet>
 </databaseChangeLog>
