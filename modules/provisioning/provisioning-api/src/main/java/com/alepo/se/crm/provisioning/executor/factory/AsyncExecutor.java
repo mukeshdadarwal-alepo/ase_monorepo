@@ -8,6 +8,7 @@ import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 
 import java.util.concurrent.ExecutorService;
@@ -53,9 +54,10 @@ public class AsyncExecutor implements IExecutor
     {
         try
         {
+            long companyId=CompanyThreadLocal.getCompanyId();
             String requestId = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
             AsyncProvisioningThreadExecutor execturorThread = new AsyncProvisioningThreadExecutor(commandList, requestId,
-                    TokenObjectThreadLocal.getObject(), UserObjectThreadLocal.getObject(), ServiceContextThreadLocal.getServiceContext());
+                    TokenObjectThreadLocal.getObject(), UserObjectThreadLocal.getObject(), ServiceContextThreadLocal.getServiceContext(),companyId);
             executor.execute(execturorThread);
         }
         catch (RuntimeException ex)

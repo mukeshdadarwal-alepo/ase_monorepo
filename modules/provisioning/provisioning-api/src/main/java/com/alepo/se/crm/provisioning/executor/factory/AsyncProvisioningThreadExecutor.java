@@ -12,10 +12,9 @@ import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
-
-import org.apache.log4j.MDC;
 
 
 /**
@@ -37,6 +36,7 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     private static Log logger = LogFactoryUtil.getLog(AsyncProvisioningThreadExecutor.class);
     TokenThreadObject tokenThreadObject;
     private ServiceContext serviceContext;
+    private long companyId;
 
     /**
      * Constructs an AsyncProvisioningThreadExecutor with the specified list of
@@ -53,13 +53,14 @@ public class AsyncProvisioningThreadExecutor implements Runnable
      * @AIGeneratedComment.
      */
     public AsyncProvisioningThreadExecutor(ProvisioningList commandList, String requestId, TokenThreadObject tokenThreadObject,
-            UserThreadObject userThreadObject, ServiceContext serviceContext)
+            UserThreadObject userThreadObject, ServiceContext serviceContext,long companyId)
     {
         this.commandList = commandList;
         this.requestId = requestId;
         this.tokenThreadObject = tokenThreadObject;
         this.userThreadObject = userThreadObject;
         this.serviceContext = serviceContext;
+        this.companyId=companyId;
     }
 
 
@@ -75,6 +76,7 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             MDCHelper.put("RequestId", requestId);
             TokenObjectThreadLocal.setObject(this.tokenThreadObject);
             UserObjectThreadLocal.setObject(userThreadObject);
@@ -111,6 +113,9 @@ public class AsyncProvisioningThreadExecutor implements Runnable
             TokenObjectThreadLocal.remove();
             UserObjectThreadLocal.remove();
             ServiceContextThreadLocal.popServiceContext();
+            CompanyThreadLocal.setCompanyId(0L);
+            companyId=0;
+            
         }
     }
 }
