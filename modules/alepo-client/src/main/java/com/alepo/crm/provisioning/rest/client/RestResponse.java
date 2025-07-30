@@ -84,7 +84,7 @@ public class RestResponse
                         this.statusCode = jObject.getInt("errorCode", response.statusCode());
                         this.statusMessage = jObject.getString("message", "Error Occured.");
                     }
-                    else if (jObject.has("errorCode"))
+                    else if (jObject.has("errorCode") && StringUtils.isNotBlank(jObject.getString("errorCode")))
                     {
                         this.statusCode = jObject.getInt("errorCode", 404);
                         this.statusMessage = jObject.getString("errorMessage", "Error Occured.");
