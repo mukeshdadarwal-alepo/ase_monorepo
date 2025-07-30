@@ -163,7 +163,9 @@
 		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',700,310);
 		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){
 		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','<%=listOTCCharges%>',1000,670);
-		    }  
+		    }else if($(this).parent().attr('class').indexOf('generatePerformaInvoice')>-1){
+                modalPopup('<liferay-ui:message key="PROFORMA_INVOICE" />','<%=generateProformaInvoiceUrl%>',700,450);
+            }
 		});
 	});
 </script>
@@ -222,6 +224,13 @@
 								<liferay-ui:icon  message="viewOTCCharge" target="_blank" id="viewOTCCharges" cssClass="viewOTCCharges" url="#"/>
 							<%} %>
 						</c:if>
+						<% if((GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false))){ %>
+						<c:if test="${!cusPojo.subscriber.isPrepaid && _currentState ne 'FINALIZED' &&  _currentState ne 'NOT_STARTED' }">
+                            <%if(isShowable("generatePerformaInvoice")) {%>
+                                <liferay-ui:icon  message="GENERATE_PROFORMA_BILL" target="_blank" id="generatePerformaInvoice" cssClass="generatePerformaInvoice" url="#"/>
+                            <%} %>
+                        </c:if>
+                        <% } %>
 				</liferay-ui:icon-menu>
 				</div>
 		</div>
