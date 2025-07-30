@@ -4,6 +4,8 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.apache.commons.lang.StringUtils;
+
 import com.alepo.websevice.generic.KeyParam;
 import com.alepo.websevice.generic.KeyParamArray;
 import com.alepo.websevice.generic.Response;
@@ -171,7 +173,7 @@ public class SoapResponse
      */
     public String getStatusMessage()
     {
-        return statusMessage.trim();
+        return StringUtils.isBlank(statusMessage) ? "" : statusMessage.trim();
     }
 
 
