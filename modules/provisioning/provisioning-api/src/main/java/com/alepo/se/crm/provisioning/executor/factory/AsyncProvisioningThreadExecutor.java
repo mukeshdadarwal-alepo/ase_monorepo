@@ -113,7 +113,7 @@ public class AsyncProvisioningThreadExecutor implements Runnable
             TokenObjectThreadLocal.remove();
             UserObjectThreadLocal.remove();
             ServiceContextThreadLocal.popServiceContext();
-            CompanyThreadLocal.setCompanyId(0l);
+            CompanyThreadLocal.setCompanyId(0L);
             companyId=0;
             
         }
