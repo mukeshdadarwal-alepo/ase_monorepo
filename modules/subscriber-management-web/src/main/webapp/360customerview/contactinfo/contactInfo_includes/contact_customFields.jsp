@@ -25,7 +25,16 @@
 
 <script type="text/javascript">	
 	jQuery(document).ready(function() {
-		makeAjaxSubmit('customFields-fm', false, true);
+		// Define success callback for custom fields update
+		window.onCustomFieldsUpdateSuccess = function(data) {
+			// Close the updateUsers popup if it's open
+			if (window.updateUsersPopup && window.updateUsersPopup.closeUpdateUsersPopup) {
+				window.updateUsersPopup.closeUpdateUsersPopup();
+				window.updateUsersPopup = null;
+			}
+		};
+
+		makeAjaxSubmit('customFields-fm', false, true, onCustomFieldsUpdateSuccess);
 		$('#customFields-fm td').each(function(){
 			$(this).removeAttr("width");
 		});

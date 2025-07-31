@@ -22,7 +22,16 @@
 
 <script type="text/javascript">	
 	jQuery(document).ready(function() {
-		makeAjaxSubmit('customFieldsUsers-fm', false, false);
+		// Success callback for custom users update
+		window.onCustomUsersUpdateSuccess = function(data) {
+			// Close the updateUsers popup if it's open
+			if (window.updateUsersPopup && window.updateUsersPopup.closeUpdateUsersPopup) {
+				window.updateUsersPopup.closeUpdateUsersPopup();
+				window.updateUsersPopup = null;
+			}
+		};
+
+		makeAjaxSubmit('customFieldsUsers-fm', false, false, onCustomUsersUpdateSuccess);
 		$('#customFieldsUsers-fm td').each(function(){
 			$(this).removeAttr("width");
 		});

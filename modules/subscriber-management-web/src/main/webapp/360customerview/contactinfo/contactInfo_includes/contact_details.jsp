@@ -22,7 +22,16 @@
 <script type="text/javascript">
       jQuery(
             function () {
-            	makeAjaxSubmit('contactdetails-fm', false, true);	
+            	// Success callback for contact details update
+            	window.onContactDetailsUpdateSuccess = function(data) {
+            		// Close the updateUsers popup if it's open
+            		if (window.updateUsersPopup && window.updateUsersPopup.closeUpdateUsersPopup) {
+            			window.updateUsersPopup.closeUpdateUsersPopup();
+            			window.updateUsersPopup = null;
+            		}
+            	};
+
+            	makeAjaxSubmit('contactdetails-fm', false, true, onContactDetailsUpdateSuccess);
             }
       );
 </script>
