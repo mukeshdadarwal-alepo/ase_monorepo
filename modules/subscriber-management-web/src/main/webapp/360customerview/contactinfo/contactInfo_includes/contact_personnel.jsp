@@ -100,7 +100,17 @@ jQuery(document).ready(function() {
 	$('#firstName').val("<%=subscriberDetailOj.getFirstName()%>");
 	$('#middleName').val("<%=subscriberDetailOj.getMiddleName()%>");
 	$('#lastName').val("<%=subscriberDetailOj.getLastName()%>");
-	makeAjaxSubmit('personneldetails-fm', false, true);
+
+	// Success callback for personnel details update
+	window.onPersonnelUpdateSuccess = function(data) {
+		// Close the updateUsers popup if it's open
+		if (window.updateUsersPopup && window.updateUsersPopup.closeUpdateUsersPopup) {
+			window.updateUsersPopup.closeUpdateUsersPopup();
+			window.updateUsersPopup = null;
+		}
+	};
+
+	makeAjaxSubmit('personneldetails-fm', false, true, onPersonnelUpdateSuccess);
 	Tags('#myTags', subscriberTagsArray,availableGlobalTagsArray,'tags');
 
 
