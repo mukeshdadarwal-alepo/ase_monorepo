@@ -2489,8 +2489,8 @@ LIMIT 1]]></xml-property>
                 </structure>
                 <structure>
                     <property name="name">Column Binding_4</property>
-                    <text-property name="displayName">UserIndex</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["UserIndex"]</expression>
+                    <text-property name="displayName">UserId</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["UserId"]</expression>
                     <property name="dataType">integer</property>
                     <property name="allowExport">true</property>
                 </structure>
