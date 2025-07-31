@@ -52,7 +52,7 @@
             <property name="dataType">string</property>
             <property name="distinct">true</property>
             <simple-property-list name="defaultValue">
-                <value type="constant">jdbc:mariadb://10.79.8.212:3306/crmsaas_sales?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true</value>
+                <value type="constant">jdbc:mariadb://10.79.8.212:3306/crmsaas?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true</value>
             </simple-property-list>
             <property name="paramType">simple</property>
             <property name="controlType">text-box</property>
@@ -1405,7 +1405,12 @@ WHERE
             </list-property>
             <xml-property name="queryText"><![CDATA[SELECT
     IFNULL(MAX(CASE WHEN ec.name = 'addressLine1' THEN SUBSTRING_INDEX(ev.data_, ' ', 1) END), '') AS companyName1,
-    IFNULL(MAX(CASE WHEN ec.name = 'addressLine1' THEN SUBSTRING_INDEX(SUBSTRING_INDEX(ev.data_, ' ', 2), ' ', -1) END), '') AS companyName2,
+    IFNULL(MAX(CASE WHEN ec.name = 'addressLine1' THEN 
+	CASE
+            WHEN LOCATE(' ', ev.data_) > 0 THEN SUBSTRING_INDEX(SUBSTRING_INDEX(ev.data_, ' ', 2), ' ', -1)
+            ELSE ''
+        END
+    END), '') AS companyName2,
     IFNULL(MAX(CASE WHEN ec.name = 'addressLine1' THEN ev.data_ END), '') AS addressLine1,
     IFNULL(MAX(CASE WHEN ec.name = 'addressLine2' THEN ev.data_ END), '') AS addressLine2,
     IFNULL(MAX(CASE WHEN ec.name = 'city' THEN ev.data_ END), '') AS city,
@@ -2209,7 +2214,9 @@ AND bs.billindex =? order by bs.BILLSECTIONINDEX;]]></xml-property>
                 </structure>
                 <structure>
                     <property name="name">FormattedDueDate</property>
-                    <expression name="expression">Formatter.format(row["curDueDate"],"MM/dd/yy")</expression>
+                    <expression name="expression">[row["curDueDate"] != null ? Formatter.format(row["curDueDate"], "MM/dd/yy") : Formatter.format(row["curStartDate"], "MM/dd/yy")]&#13;
+.filter(function(item) { return item != null &amp;&amp; item != ""; })&#13;
+.join("");</expression>
                     <property name="dataType">string</property>
                 </structure>
             </list-property>
