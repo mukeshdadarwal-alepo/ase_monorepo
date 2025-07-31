@@ -244,6 +244,10 @@ function openInvoicePopUp(billIndex, ele) {
 		 if(status == '1'){
             if(DueDate == '--')
             {
+            	if(invoiceamount == PaidAmount)
+                {
+                    return 'Paid';
+                }
                 return 'Overdue';
             }
 			if(DueDate > currentDate  &&  PaidAmount == parseFloat(currAmount))
