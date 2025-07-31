@@ -61,6 +61,7 @@ public class GenericResource extends RestResource
 
     private static final Log _log = LogFactoryUtil.getLog(GenericResource.class);
 
+
     public GenericResource(RestService restLocalService)
     {
         super(restLocalService);
@@ -111,6 +112,18 @@ public class GenericResource extends RestResource
         queryParams.add("MSISDN", param);
         RestResponse restResponse = this.getRestLocalService().get(operationName, queryParams);
         return restResponse.createResponse(false);
+    }
+
+
+    @POST
+    @Path("addTroubleTicket")
+    @Produces({"application/json"})
+    @Consumes({"application/json"})
+    public Response addTroubleTicket(@HeaderParam("Authorization") String authHeader, @PathParam("operationName") String operationName,
+            String jsonPayload, @Context HttpServletRequest httpServletRequest)
+    {
+        RestResponse restResponse = getRestLocalService().post("addTroubleTicket", jsonPayload);
+        return restResponse.createResponse(true);
     }
 
 
