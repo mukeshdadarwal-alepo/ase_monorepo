@@ -759,8 +759,9 @@
 	                        ${cusPojo.subscriber.lastModifyString}
 	                    </div>
 	                </div>
-                </alepo-core:div>
+                			</alepo-core:div>
 
+				<% if((GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false))){ %>
 				<alepo-core:div  dependson="hotlinestatus" id="hotlinestatus">
 					<div class="row nowrap customer-info-row" dependson="hotlinestatus"  id="block1_hotlineStatus">
 		    			<div class="col-lg-6 col-md-6 col-xs-6  ">
@@ -780,6 +781,8 @@
 						</div>
 					</div>
 				</alepo-core:div>
+				<%} %>
+				<% if((GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false))){ %>
 				<alepo-core:div id="block2_affiliateId" dependson="updateAffiliateBlock">
                     <div class="row nowrap customer-info-row"  id="block1_affiliateId">
                         <div class="col-lg-6 col-md-6 col-xs-6 pt-1 ">
@@ -809,6 +812,7 @@
                         </div>
                     </div>
                 </alepo-core:div>
+				<%} %>
                 <alepo-core:div class="row nowrap customer-info-row" dependson="comments" id="block1_comments">
                     <div class="col-lg-6 col-md-6 col-xs-6">
                         <label class="pull-text-right"><liferay-ui:message key="NOTES" /></label>
