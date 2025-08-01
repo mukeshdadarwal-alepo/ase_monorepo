@@ -31,7 +31,6 @@ public class RestResponse
     private JSONArray responseArray = JSONFactoryUtil.createJSONArray();
     private String subscriberId = "";
 
-
     /**
      * Creates a RestResponse object with a specific status code and message. This
      * constructor is typically used when creating a response to send to the client.
@@ -84,7 +83,7 @@ public class RestResponse
                         this.statusCode = jObject.getInt("errorCode", response.statusCode());
                         this.statusMessage = jObject.getString("message", "Error Occured.");
                     }
-                    else if (jObject.has("errorCode"))
+                    else if (jObject.has("errorCode") && StringUtils.isNotBlank(jObject.getString("errorCode")))
                     {
                         this.statusCode = jObject.getInt("errorCode", 404);
                         this.statusMessage = jObject.getString("errorMessage", "Error Occured.");

@@ -3,6 +3,7 @@ package com.alepo.crm.provisioning.client;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
+import org.apache.commons.lang.StringUtils;
 
 import com.alepo.websevice.generic.KeyParam;
 import com.alepo.websevice.generic.KeyParamArray;
@@ -31,7 +32,6 @@ public class SoapResponse
      * @AIGeneratedComment.
      */
     private Map<String, Object> keyparamMap = new ConcurrentHashMap<String, Object>();
-
 
     /**
      * Sets the status message of the SOAP response. This method updates the status
@@ -64,7 +64,6 @@ public class SoapResponse
 
     private String statusMessage;
     private long statusCode;
-
 
     /**
      * Constructs a new SoapResponse object with the specified status code and message.
@@ -171,7 +170,7 @@ public class SoapResponse
      */
     public String getStatusMessage()
     {
-        return statusMessage.trim();
+        return StringUtils.isBlank(statusMessage) ? "" : statusMessage.trim();
     }
 
 
