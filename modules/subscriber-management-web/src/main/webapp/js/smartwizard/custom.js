@@ -361,17 +361,29 @@ $(document).ready(function () {
    // Leave step event is used for validating the forms
    $("#smartwizard").on("leaveStep", function (e, anchorObject, currentStepIdx, nextStepIdx, stepDirection) {
 
-       // Always validate current step before leaving, regardless of direction
-       let form = document.getElementById('releaseId');
-       if (form) {
-           var isValid = $('#releaseId').valid();
+       // Only validate when moving forward
+       if (stepDirection === 'forward') {
+           let form = document.getElementById('releaseId');
+           if (form) {
+               var isValid = $('#releaseId').valid();
 
-           if (!isValid) {
-               $('#smartwizard').smartWizard("setState", [currentStepIdx], 'error');
-               $("#smartwizard").smartWizard('fixHeight');
-               return false;
+               if (!isValid) {
+                   $('#smartwizard').smartWizard("setState", [currentStepIdx], 'error');
+                   $("#smartwizard").smartWizard('fixHeight');
+                   return false;
+               }
+
+               $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
            }
-
+       } else if (stepDirection === 'backward') {
+           // Clear validation errors when going back from product details page (step 1)
+           if (currentStepIdx === 1) {
+               // Clear productName validation error
+               $('#productName').removeClass('error');
+               $('#productName-error').remove();
+               $('#msg_product').empty();
+           }
+           // Clear error state for the current step
            $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
        }
 
