@@ -660,7 +660,7 @@ UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE from users users, userDetails
 
 UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE from users users, userDetails userDetails, plans p, billingpolicies bp where userDetails.userIndex=users.userIndex AND users.companyId=userDetails.companyId and users.useractive=''1'' and users.barringstatus=''0'' and p.planIndex=users.planIndex AND p.companyId=users.companyId and bp.BILLINGPOLICYINDEX=users.BILLINGPOLICYINDEX AND bp.companyId=users.companyId and (userDetails.ISMBR=''1'' or userDetails.MBRUSERINDEX<>0 and userDetails.PAYMENTRESPONSIBLE=''1'') and users.companyId=${CompanyId} and WHERE_CLAUSE' WHERE QUERYID='customerMbr2.query';
 
-UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE FROM passwordhistory group by subscriberIndex having max(updatedtimestamp)< TIME_STAMP AND companyId=${CompanyId}' WHERE QUERYID='PASSWORDHISTORY';
+UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE FROM passwordhistory where companyId=${CompanyId} group by subscriberIndex having max(updatedtimestamp)< TIME_STAMP' WHERE QUERYID='PASSWORDHISTORY';
 
 UPDATE sqlquery SET SQLQUERY='SELECT [SELECT_CLAUSE] FROM customerpasswordpolicy WHERE companyId=${CompanyId}' WHERE QUERYID='CUSTOMER.PASSWORD.POLICY.LIST';
 
