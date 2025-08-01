@@ -429,9 +429,11 @@
 						
 						<c:choose>
 							<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
+							<% if((GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false))){ %>
 								<%if(isShowable("changePassword")) {%>
 								<liferay-ui:icon message="CHANGE_PASSWORD" target="_blank" id="changePasswordURL" cssClass="changePassword" url="#"/>
 								<%} %>
+							<%} %>
 								<c:choose>
 									<c:when test="${cusPojo.subscriber.passwordEncryptionMethod eq '1'}">
 										<%if(isShowable("resetPassword")) {%>
