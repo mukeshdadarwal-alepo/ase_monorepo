@@ -162,14 +162,11 @@ INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMIN
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="paymentResponsible" AND CONTROLLNAME="userDetails_paymentResponsible" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="customerType" AND CONTROLLNAME="userDetails_customerType" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="firstLogon" AND CONTROLLNAME="userDetails_firstLogon" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
-	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="updateAffiliateBlock" AND CONTROLLNAME="userDetails_updateAffiliateBlock" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="comments" AND CONTROLLNAME="userDetails_comments" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET CONTROLLNAME = "userDetails_userAccountTypeEdit", CONTROLLKEY = "userAccountType" WHERE CONTROLLNAME = "userDetails_userAccountType_edit" AND CONTROLLKEY = "userAccountType_edit";
 	UPDATE portletfieldstable SET CONTROLLNAME = "userDetails_enableSelfCareAccessEdit", CONTROLLKEY = "enableSelfCareAccessEdit" WHERE CONTROLLNAME = "userDetails_enableSelfCareAccess_edit" AND CONTROLLKEY = "enableSelfCareAccess_edit";
-	UPDATE portletfieldstable SET CONTROLLNAME = "userDetails_hotlinestatusEdit", CONTROLLKEY = "hotlinestatusEdit" WHERE CONTROLLNAME = "userDetails_hotlinestatus_edit" AND CONTROLLKEY = "hotlinestatus_edit";
 	UPDATE portletfieldstable SET CONTROLLNAME = "userDetails_addDataPassEdit", CONTROLLKEY = "addDataPassEdit" WHERE CONTROLLNAME = "userDetails_addDataPass_edit" AND CONTROLLKEY = "addDataPass_edit";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="enableSelfCareAccess" AND CONTROLLNAME="userDetails_enableSelfCareAccess" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
-	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="hotlinestatus" AND CONTROLLNAME="userDetails_hotlinestatus" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="lockoutTime" AND CONTROLLNAME="userDetails_lockoutTime" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="lockoutCount" AND CONTROLLNAME="userDetails_lockoutCount" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
 	UPDATE portletfieldstable SET HIDDEN = 1 WHERE CONTROLLKEY="lockoutReason" AND CONTROLLNAME="userDetails_lockoutReason" AND PORTLETNAME="customerview_WAR_subscribermanagement5231";
