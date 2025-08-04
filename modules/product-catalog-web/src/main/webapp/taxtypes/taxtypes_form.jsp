@@ -1,4 +1,5 @@
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
+<%@page import="com.liferay.portal.kernel.util.PropsUtil"%>
 <%@ include file="../init.jsp" %>
 
 <script src="${pageContext.request.contextPath}/js/taxtypes.js?"></script>
@@ -20,8 +21,39 @@
 	request.setAttribute("extended", extended);
     Map<String, String> regionMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
     request.setAttribute("stateName", regionMap);
-    Country country=CountryLocalServiceUtil.getCountryByA2(CompanyThreadLocal.getCompanyId(), "US");
-    List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId());
+
+    // Check if it's legacy or multitenant mode
+    boolean legacyEnabled = GetterUtil.getBoolean(PropsUtil.get("legacy.application"), true);
+    List<Region> regions = new ArrayList<Region>();
+
+    if (legacyEnabled) {
+        // Legacy mode: Get all regions globally (not just US)
+        regions = RegionServiceUtil.getRegions();
+    } else {
+        // Multitenant mode: Get current company ID to avoid cross-tenant data
+        long currentCompanyId = CompanyThreadLocal.getCompanyId();
+
+        // Get US country for the current company
+        Country country = CountryLocalServiceUtil.getCountryByA2(currentCompanyId, "US");
+
+        // Get regions for the US country - this will be properly filtered by company
+        if (country != null) {
+            // Use the regions that belong to this specific country instance
+            regions = RegionServiceUtil.getRegions(country.getCountryId());
+        }
+    }
+
+    // Deduplicate regions by name to handle any duplicate entries
+    Map<String, Region> uniqueRegions = new TreeMap<String, Region>(String.CASE_INSENSITIVE_ORDER);
+    for (Region r : regions) {
+        if (!uniqueRegions.containsKey(r.getName())) {
+            uniqueRegions.put(r.getName(), r);
+        }
+    }
+
+    // Convert back to list
+    regions = new ArrayList<Region>(uniqueRegions.values());
+
     request.setAttribute("regions", regions);
     Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");
     request.setAttribute("GLCodes", GLCodes);
