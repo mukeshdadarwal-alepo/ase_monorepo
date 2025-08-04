@@ -45,7 +45,6 @@ public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
     private static final int DAYS = 4;
     private static final int MONTHS = 5;
 
-
     /**
      * Constructor for PasswordHistoryImpl. Initializes a new instance of the
      * PasswordHistoryImpl class, setting up any necessary internal structures or initial
@@ -126,6 +125,8 @@ public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
     {
         int validity = 0;
         String expiryDate = null;
+		 // TODO: NEED to fix the memory leak issue in line PasswordHistoryLocalServiceUtil.findBySubscriberIndex(subscriberIndex)
+       /*  try
         try
         {
             List<CustomerPasswordPolicy> customerPasswordPolicyList = CustomerPasswordPolicyLocalServiceUtil.getCustomerPasswordPolicies(0, 1);
@@ -156,7 +157,7 @@ public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
         {
             log_.error("Error while fetching customer password history data :");
             log_.error(e);
-        }
+        }*/
         return expiryDate;
     }
 }
