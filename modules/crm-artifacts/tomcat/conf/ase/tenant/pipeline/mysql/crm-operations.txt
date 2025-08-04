@@ -2360,7 +2360,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscribe
 [getProductDetailsList][This operation getting list of product details]
 JavaProcessor@|@com.alepo.se.crm.pc.processor.PlanWeekDayFilterProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.reseller.model.Affiliates","sourceColumn":"affiliateName","destinationColumn":"affiliateIndex"}
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"AVAILABLEONDAYS:(AVAILABLEONDAYS & [WEEKNUMBER]):ne;locationIndex:locationplanmappings.locationIndex:eq;contractType:billingpolicies.ISPREPAID:eq;affiliateIndex:affiliateplans.affiliateIndex:eq;tags:tagsandtokens.TAG_TOKEN:in;autoApprove:plans.autoApprove:eq","response":"Plans.planIndex:planIndex;Plans.allowedRoles:planRoles;plans.planName:planName;plans.DESCRIPTION:description;affiliateplans.affiliateIndex:affiliateIndex","query":"productdetails.list","maxresultset":"1000","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"AVAILABLEONDAYS:(AVAILABLEONDAYS & [WEEKNUMBER]):ne;locationIndex:locationplanmappings.locationIndex:eq;contractType:billingpolicies.ISPREPAID:eq;affiliateIndex:affiliateplans.affiliateIndex:eq;tags:tagsandtokens.TAG_TOKEN:in;autoApprove:plans.autoApprove:eq","response":"p.planIndex:planIndex;p.allowedRoles:planRoles;p.planName:planName;p.DESCRIPTION:description;ap.affiliateIndex:affiliateIndex","query":"productdetails.list","maxresultset":"1000","orderby":"ASC"}
 JavaProcessor@|@com.alepo.se.crm.pc.processor.FilterPlansBasedOnUserRoles@|@
 
 [generateInvoiceEstimate]
