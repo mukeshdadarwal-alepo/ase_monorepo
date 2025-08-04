@@ -42,7 +42,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.AllocatePaymentPr
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.list.GetProductSwitchingChargeProcessor@|@
 
 [fetchSubscriberByAttribute][this operation used by billing to cancel fixed validity services subscriber]
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@SubscriberDetail:mobile|Subscriber:subscriberId|Subscriber:deviceToken
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@SubscriberDetail:mobile|SubscriberDetail:email|Subscriber:subscriberId|Subscriber:deviceToken
 JavaProcessor@|@com.alepo.se.crm.subscriber.wsrc.processor.GetSubscriberInfoProcessor@|@
 
 [addSystemUser][This operation is used to create both System User or an Affiliate]
@@ -214,6 +214,34 @@ JavaProcessor@|@com.alepo.se.crm.tt.processor.TroubleTicketSubCategoryDetailProc
 
 [addSubscriber][This operation add subscriber in crm]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@productName,firstName,lastName,mobile,email,address1,city,zip,country,state
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.liferay.portal.kernel.model.Region;
+import com.liferay.portal.kernel.service.RegionLocalServiceUtil;
+import com.liferay.portal.kernel.model.Country;
+import com.liferay.portal.kernel.service.CountryLocalServiceUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+
+try{
+Country country = CountryLocalServiceUtil.fetchCountryByA2(CompanyThreadLocal.getCompanyId(), ctx.getStringValue("country"));
+ctx.setValue("country", country.getCountryId());
+logger.info("country :"+country.getCountryId());
+
+Region region = RegionLocalServiceUtil.getRegion(country.getCountryId(), ctx.getStringValue("state"));
+ctx.setValue("state",region.getRegionId());
+logger.info("State :"+ctx.getStringValue("state"));
+
+Country country2 = CountryLocalServiceUtil.fetchCountryByA2(CompanyThreadLocal.getCompanyId(), ctx.getStringValue("shippingcountry"));
+ctx.setValue("shippingcountry", country2.getCountryId());
+logger.info("shippingcountry :"+country2.getCountryId());
+
+Region region2 = RegionLocalServiceUtil.getRegion(country2.getCountryId(), ctx.getStringValue("shippingstate"));
+ctx.setValue("shippingstate",region2.getRegionId());
+logger.info("shippingstate :"+ctx.getStringValue("shippingstate"));
+
+}catch(Exception e){
+}
+</beanshell>
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateUniqueEmailProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.CheckAndValidateValuesProcessor@|@SetupFeeWaiverAmount:long,DepositWaiverAmount:long
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAllowedStateProcessor@|@Active
@@ -629,7 +657,7 @@ JavaProcessor@|@com.alepo.se.crm.provisioning.processor.ExternalSystemCallProces
 [getProductList][This operation getting list of products]
 JavaProcessor@|@com.alepo.se.crm.pc.processor.PlanWeekDayFilterProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.reseller.model.Affiliates","sourceColumn":"affiliateName","destinationColumn":"affiliateIndex"}
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"AVAILABLEONDAYS:(AVAILABLEONDAYS & [WEEKNUMBER]):ne;locationIndex:locationplanmappings.locationIndex:eq;contractType:billingpolicies.ISPREPAID:eq;affiliateIndex:affiliateplans.affiliateIndex:in;","response":"Plans.planIndex:planIndex;Plans.allowedRoles:planRoles;plans.planName:planName;plans.DESCRIPTION:description;affiliateplans.affiliateIndex:affiliateIndex;plans.customInfo1:customInfo1;plans.customInfo2:customInfo2;plans.customInfo3:customInfo3;plans.customInfo4:customInfo4;dp.FixedDiscount:FixedDiscount;dp.PercentDiscount:percentDiscount;dp.discountPolicyName:discountPolicyName;dp.description as discountPolicyDescription:discountPolicyDescription;","query":"products.list","maxresultset":"1000","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"AVAILABLEONDAYS:(AVAILABLEONDAYS & [WEEKNUMBER]):ne;location:systemconfigurations.CONFIGKEY:eq;contractType:billingpolicies.ISPREPAID:eq;affiliateIndex:affiliateplans.affiliateIndex:in;","response":"Plans.planIndex:planIndex;Plans.allowedRoles:planRoles;plans.planName:planName;plans.DESCRIPTION:description;affiliateplans.affiliateIndex:affiliateIndex;plans.customInfo1:customInfo1;plans.customInfo2:customInfo2;plans.customInfo3:customInfo3;plans.customInfo4:customInfo4;dp.FixedDiscount:FixedDiscount;dp.PercentDiscount:percentDiscount;dp.discountPolicyName:discountPolicyName;dp.description as discountPolicyDescription:discountPolicyDescription;","query":"products.list","maxresultset":"1000","orderby":"ASC"}
 JavaProcessor@|@com.alepo.se.crm.pc.processor.FilterPlansBasedOnUserRoles@|@
 
 [approveSubscriber][This operation activate unapproved subscriber]
@@ -1800,7 +1828,7 @@ JavaProcessor@|@com.alepo.se.crm.rc.processor.MediationEDRPostProcessor@|@
 
 [fetchLastPayment][This operation will fetch the latest payment]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@SubscriberDetail:mobile|Subscriber:subscriberId
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:users.userId:eq;","response":"payments.paymentNumber:paymentNumber;Payments.paymentMethod:paymentMethod;Payments.amount:amount;Payments.transactionFee:transactionFee;Payments.paymentReceiver:paymentReceiver;Payments.remark:remark;Payments.CREATEDATE[d]:PaymentAppliedDate","query":"GETPAYMENTLIST","maxresultset":"1","orderby":"DESC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:u.userId:eq;","response":"p.paymentNumber:paymentNumber;p.paymentMethod:paymentMethod;p.amount:amount;p.transactionFee:transactionFee;p.paymentReceiver:paymentReceiver;p.remark:remark;p.CREATEDATE[d]:PaymentAppliedDate","query":"GETPAYMENTLIST","maxresultset":"1","orderby":"DESC"}
 
 [createTroubleTicket] [This operation is used to create trouble ticket only with problem description it will need changes in default processor value]
 JavaProcessor@|@com.alepo.se.crm.tt.processor.DefaultTroubleTicketCategoryProcessor@|@{'synopsis':'WhatsApp Ticket','Severity':'High','Priority':'2','status':'1','TTCategoryName':'WhatsAppTicket','TTSubcategoryName':'WhatsAppSubTicket'}
@@ -2791,7 +2819,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GenerateAirTimeTr
 
 [getOperationsHistory][This Operation is used to fetch Operation History Object]
 JavaProcessor@|@com.alepo.se.administrator.processor.generic.OperationsHistoryAPIProcessor@|@
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"fromEventDate:ophist.EVENTDATE[d]:ge;toEventDate:ophist.EVENTDATE[d]:le;subscriberId:us.userid:eq;performedBy:ophist.OPERATORID:eq;operationEventName:opevent.COMMANDNAME:eq;affiliateIndex:uds.AFFILIATEINDEX:eq;source:ophist.source:eq;","response":"ophist.OPERATORID:PerformedBy;opevent.COMMANDNAME:operationEventName;ophist.EVENTLOGINDEX:eventLogIndex;ophist.USERINDEX:userIndex;us.USERID:userId;ophist.EVENTDATE[d]:eventDate;ophist.UPDATESUMMARY:updateSummary;ophist.COMMENTS:comments;ophist.SOURCE:source;ophist.SOURCEIP:sourceIP;ophist.TRANSACTIONID:transactionID;","query":"select [SELECT_CLAUSE] from operationshistory ophist left join users us on us.userindex=ophist.userindex left join userdetails uds on ophist.userindex=uds.userindex join operationsevent opevent on opevent.OPERATIONSEVENTINDEX=ophist.OPERATIONSEVENTINDEX where 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"fromEventDate:ophist.EVENTDATE[d]:ge;toEventDate:ophist.EVENTDATE[d]:le;subscriberId:us.userid:eq;performedBy:ophist.OPERATORID:eq;operationEventName:opevent.COMMANDNAME:eq;affiliateIndex:uds.AFFILIATEINDEX:eq;source:ophist.source:eq;","response":"ophist.OPERATORID:PerformedBy;opevent.COMMANDNAME:operationEventName;ophist.EVENTLOGINDEX:eventLogIndex;ophist.USERINDEX:userIndex;us.USERID:userId;ophist.EVENTDATE[d]:eventDate;ophist.UPDATESUMMARY:updateSummary;ophist.COMMENTS:comments;ophist.SOURCE:source;ophist.SOURCEIP:sourceIP;ophist.TRANSACTIONID:transactionID;opevent.displayEventName:displayEventName","query":"select [SELECT_CLAUSE] from operationshistory ophist left join users us on us.userindex=ophist.userindex left join userdetails uds on ophist.userindex=uds.userindex join operationsevent opevent on opevent.OPERATIONSEVENTINDEX=ophist.OPERATIONSEVENTINDEX where 1=1 [WHERE_CLAUSE]","maxresultset":"3","orderby":"ASC"}
 
 [downloadInvoice]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@billIndex
@@ -3109,3 +3137,10 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.PaymentGatewayDetailsProcessor@|@
+
+[getPaymentsList][This operation will fetch the latest payment]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@SubscriberDetail:mobile|Subscriber:subscriberId
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:u.userId:eq;","response":"p.paymentNumber:paymentNumber;p.paymentMethod:paymentMethod;p.amount:amount;p.transactionFee:transactionFee;p.paymentReceiver:paymentReceiver;p.remark:remark;p.CREATEDATE[d]:PaymentAppliedDate","query":"GETPAYMENTLIST","maxresultset":"5","orderby":"DESC"}
+
+[getTroubleTicketCategory]
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"tttype:troubleticketcategory.tttype:eq","response":"troubleticketcategory.ttcategoryindex:ttcategoryindex;troubleticketcategory.tttype:tttype;troubleticketcategory.ttcategoryname:ttcategoryname;troubleticketcategory.ttcategorydescription:ttcategorydescription;troubleticketcategory.ttApplicableFor:ttApplicableFor","query":"GETTTCATEGORYLIST","maxresultset":"","orderby":"ASC"}
