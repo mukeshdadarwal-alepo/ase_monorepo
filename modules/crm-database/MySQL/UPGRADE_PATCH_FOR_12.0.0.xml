@@ -4306,7 +4306,7 @@
 	<changeSet author='adarsh.kotian' id='24July2025_11:7:56_tag'>
 		<tagDatabase tag='14.0.0_24July2025_11:7:56' />
 	</changeSet>
-    <changeSet author='adarsh.kotian' id='28July2024_11:45:00'>
+    <changeSet author='adarsh.kotian' id='28July2025_11:45:00'>
         <comment>SBN-881: Not able to update system parameter from GUI</comment>
         <sql>
             <![CDATA[
@@ -4330,7 +4330,29 @@
             </sql>
         </rollback>
     </changeSet>
-    <changeSet author='adarsh.kotian' id='28July2024_11:45:00_tag'>
-        <tagDatabase tag='14.0.0_28July2024_11:45:00' />
+    <changeSet author='adarsh.kotian' id='28July2025_11:45:00_tag'>
+        <tagDatabase tag='14.0.0_28July2025_11:45:00' />
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='04August2025_14:40:00'>
+        <comment>SBN-960 : Incorporate the API and database changes shared by Jitendra</comment>
+        <sql>
+            <![CDATA[
+				UPDATE SET `SQLQUERY` = 'SELECT [SELECT_CLAUSE] FROM plans JOIN billingpolicies ON plans.companyId = billingpolicies.companyId AND plans.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX JOIN locationplanmappings ON plans.companyId = locationplanmappings.companyId AND plans.planIndex = locationplanmappings.planIndex JOIN systemconfigurations ON systemconfigurations.configGroup = \'allowedplanlocations\' AND systemconfigurations.CONFIGVALUE = locationplanmappings.LOCATIONINDEX AND systemconfigurations.companyId = locationplanmappings.companyId JOIN affiliatePlans ON plans.companyId = affiliatePlans.companyId AND plans.planIndex = affiliatePlans.planIndex LEFT JOIN discountpolicies dp ON billingpolicies.companyId = dp.companyId AND FIND_IN_SET(dp.DiscountPolicyIndex, billingpolicies.discountPolicyIndexes) > 0 WHERE 1=1 AND plans.active = 1 AND (plans.startDate IS NULL OR plans.endDate IS NULL OR NOW() BETWEEN plans.startDate AND plans.endDate) AND plans.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE QUERYID="products.list";
+				INSERT INTO operationsevent VALUES (0, 'resetPassword', 'Resets the subscriber password', 'password,passwordChangeDate,passwordExpiry,lastPasswordChange', 'com.alepo.se.crm.subscriber.model.Subscriber', 1, NULL, 0, '', 1, 0, 0);
+				INSERT INTO operationsevent VALUES (0, 'requestPassword', 'Requests password reset for subscriber', 'passwordResetToken,passwordResetDate,passwordResetExpiry', 'com.alepo.se.crm.subscriber.model.Subscriber', 1, NULL, 0, '', 1, 0, 0);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE SET `SQLQUERY` = 'SELECT [SELECT_CLAUSE] FROM plans JOIN billingpolicies ON plans.companyId = billingpolicies.companyId AND plans.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX JOIN locationplanmappings ON plans.companyId = locationplanmappings.companyId AND plans.planIndex = locationplanmappings.planIndex JOIN affiliatePlans ON plans.companyId = affiliatePlans.companyId AND plans.planIndex = affiliatePlans.planIndex LEFT JOIN discountpolicies dp ON billingpolicies.companyId = dp.companyId AND FIND_IN_SET(dp.DiscountPolicyIndex, billingpolicies.discountPolicyIndexes) > 0 WHERE 1=1 AND plans.active = 1 AND (plans.startDate IS NULL OR plans.endDate IS NULL OR NOW() BETWEEN plans.startDate AND plans.endDate) AND plans.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE QUERYID="products.list";
+					DELETE FROM operationsevent WHERE COMMANDNAME="resetPassword";
+					DELETE FROM operationsevent WHERE COMMANDNAME="requestPassword";
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='04August2025_14:40:00_tag'>
+        <tagDatabase tag='14.0.0_04August2025_14:40:00' />
     </changeSet>
 </databaseChangeLog>
