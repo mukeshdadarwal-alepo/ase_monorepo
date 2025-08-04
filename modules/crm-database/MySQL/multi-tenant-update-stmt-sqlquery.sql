@@ -558,7 +558,7 @@ UPDATE sqlquery SET SQLQUERY='select SELECT_CLAUSE From (Users users Join UserDe
 
 UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE from affiliates affiliates where affiliates.companyId=${CompanyId} AND WHERE_CLAUSE and affiliates.ACCOUNTSTATUS="0"' WHERE QUERYID='AFFILIATEPOPUP.QUERY';
 
-UPDATE sqlquery SET SQLQUERY='SELECT [SELECT_CLAUSE] from payments p left join users u on p.UserIndex=u.Userindex AND p.companyId=u.companyId Left Join UserDetails ud On ud.UserIndex=u.UserIndex AND ud.companyId=u.companyId Left Join SystemConfigurations s On (s.configGroup=''UserCategory'' and s.configkey = ud.UserCategory) where p.companyId=${CompanyId} AND 1=1 [WHERE_CLAUSE] order by p.createDate [ORDERBY_CLAUSE]' WHERE QUERYID='GETPAYMENTLIST';
+UPDATE sqlquery SET SQLQUERY='SELECT DISTINCT [SELECT_CLAUSE] from payments p left join users u on p.UserIndex=u.Userindex AND p.companyId=u.companyId Left Join UserDetails ud On ud.UserIndex=u.UserIndex AND ud.companyId=u.companyId Left Join SystemConfigurations s On (s.configGroup=''UserCategory'' and s.configkey = ud.UserCategory) where p.companyId=${CompanyId} AND 1=1 [WHERE_CLAUSE] order by p.createDate [ORDERBY_CLAUSE]' WHERE QUERYID='GETPAYMENTLIST';
 
 UPDATE sqlquery SET SQLQUERY='select [SELECT_CLAUSE] From (Users users Join UserDetails c On users.UserIndex = c.UserIndex AND users.companyId = c.companyId) Join mediationedr a On a.SubscriberId = users.userid AND a.companyId = users.companyId Where users.companyId=${CompanyId} AND 1=1 [WHERE_CLAUSE] order by a.StartTime [ORDERBY_CLAUSE]' WHERE QUERYID='MEDIATION.EDR';
 
