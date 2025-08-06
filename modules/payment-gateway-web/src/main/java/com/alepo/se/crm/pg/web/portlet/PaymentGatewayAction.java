@@ -213,7 +213,7 @@ public class PaymentGatewayAction extends GenericCRUDPortlet
     {
         int paramCounter = ParamUtil.getInteger(req, "parameterCounter");
         long paymentGatewayParametersCounter = GetterUtil
-                .getLong(ConfUtil.getInstance().getKeyValue("Misc", "PaymentGatewayParametersCounter", StringPool.BLANK), 0);
+                .getLong(ConfUtil.getInstance().getKeyValue("Misc", "PaymentGatewayParametersCounter", StringPool.BLANK), 5000);
         for (int i = 1; i <= paramCounter; i++)
         {
             String paramName = ParamUtil.getString(req, "parameterName_" + i);
@@ -280,7 +280,7 @@ public class PaymentGatewayAction extends GenericCRUDPortlet
             if (ParamUtil.get(req, "generatePrimaryKey", false))
             {
                 long paymentGatewayConfigCounter = GetterUtil.getLong(ConfUtil.getInstance().getKeyValue("Misc", "PaymentGatewayConfigCounter", ""),
-                        0);
+                        5000);
                 logger.debug("generatePrimaryKey is set to true using counterLocalService");
                 Map<String, Method> methods = AjaxHelper.getSetterMethods(entity);
                 Method pkMethod = methods.get(StringPoolExt.PRIMARYKEY);
