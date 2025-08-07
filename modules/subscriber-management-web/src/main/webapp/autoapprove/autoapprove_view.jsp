@@ -80,6 +80,7 @@ function renderURL(userId, userIndex){
      searchColumns="
 	        table.users.userId,
 	        table.userdetails.firstName,
+	        table.userdetails.lastName,
 	        table.plans.planName,
 	        table.billingPolicies.billingPolicyName,
 	        table.users.accountStatus,
