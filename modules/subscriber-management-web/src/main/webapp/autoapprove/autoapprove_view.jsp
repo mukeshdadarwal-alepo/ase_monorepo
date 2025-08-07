@@ -70,7 +70,7 @@ function renderURL(userId, userIndex){
               checkbox,
 	          table.users.userIndex,
 			  table.users.userId,
-		      table.userdetails.firstName,
+		      table.userDetails.firstName,
 			  table.userdetails.lastName,
 			  [d]table.userdetails.createDate,
 	          table.plans.planName,
