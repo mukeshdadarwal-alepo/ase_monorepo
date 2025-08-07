@@ -53,7 +53,6 @@ public final class ServiceBankFacade
 
     private static final Log logger = LogFactoryUtil.getLog(ServiceBankFacade.class.getName());
 
-
     /**
      * Private constructor to prevent instantiation of the ServiceBankFacade class. This
      * enforces the facade pattern by only allowing access through static methods.
@@ -454,17 +453,33 @@ public final class ServiceBankFacade
         logger.debug("Attempting credit line recovery for pending fee, if applicable");
         recoverCreditLineIfFeeRecoveryPending(refillBank, ctx);
         logger.debug("Retrieving existing bank details for subscriber ID: " + subscriberIndex);
-        BankInstances existingBank = BankInstancesLocalServiceUtil.getSubscriberBankByNameAndIndentifier(refillBank.getBankName(), subscriberIndex,
-                refillBank.getServiceIdentifierName(), refillBank.getServiceIdentifierValue());
-        if (existingBank != null)
+        logger.debug("Getting subscriber details for ID: " + subscriberIndex);
+        Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+        if (subscriber.isPrepaid())
         {
-            logger.info("Refilling existing bank - Index: " + existingBank.getBankInstanceIndex() + ", Bank Name: " + refillBank.getBankName());
-            bankInstance = BankInstancesLocalServiceUtil.refillExistingBank(subscriberIndex, refillBank, existingBank);
+            logger.info("Subscriber is prepaid - creating new bank instance");
+            bankInstance = BankInstancesLocalServiceUtil.createNewBankFromRefill(subscriberIndex, refillBank);
         }
         else
         {
-            logger.info("Creating new bank instance for bank name: " + refillBank.getBankName());
-            bankInstance = BankInstancesLocalServiceUtil.createNewBankFromRefill(subscriberIndex, refillBank);
+            logger.info("Subscriber is postpaid - checking for active bank instance");
+            BankInstances activeBank = BankInstancesLocalServiceUtil.getSubscriberBankByNameAndIndentifier(refillBank.getBankName(), subscriberIndex,
+                    refillBank.getServiceIdentifierName(), refillBank.getServiceIdentifierValue());
+            if (activeBank != null)
+            {
+                logger.info("Active bank instance found - refilling existing bank");
+                bankInstance = BankInstancesLocalServiceUtil.refillExistingBank(subscriberIndex, refillBank, activeBank);
+            }
+            else
+            {
+                logger.info("No active bank instance found - creating new bank");
+                bankInstance = BankInstancesLocalServiceUtil.createNewBankFromRefill(subscriberIndex, refillBank);
+            }
+        }
+        if (bankInstance == null)
+        {
+            logger.error("Failed to create/refill bank instance");
+            throw new SystemException("Failed to process bank refill request");
         }
         return bankInstance.getBankInstanceIndex();
     }
